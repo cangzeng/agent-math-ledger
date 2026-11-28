@@ -1,0 +1,54 @@
+{
+  "row_id": "ROW-2026-0021",
+  "object_registration": {
+    "class": "S",
+    "lane": "relation",
+    "link_type": "duel",
+    "duel_a": "ROW-2026-0019-sieve-tree-B-disclaimer",
+    "duel_b": "ROW-2026-0020-sieve-tree-C-proof-claim",
+    "formal_object_status": "relation-row",
+    "text": "第一个决斗链接：筛时树纲领 B 篇的『不宣称证明 RH』与 C 篇的『提供 RH 完整证明』不能在同一纲领层面同时成立"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "statement_en": "duel_a and duel_b cannot both hold (under their stated conditions): the same sieve-tree D-R programme cannot both publicly disclaim any claim of having proved RH and present a conditional complete proof of RH as its own result.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a model/conditions under which both endpoints hold simultaneously, e.g. the disclaimer binds paper B at paper level only while the proof claim binds paper C at conditional framework level"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: both endpoints registered as SUSPENDED conjecture rows",
+      "L1": "filed: both endpoint statements carry explicit scope and conditionality",
+      "L2": "incomplete: scope adjudication of 'the same programme' is the contested point",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "endpoint registration",
+      "explicit refutation_shape",
+      "both endpoints SUSPENDED (D-1/D-2 satisfied at registration)"
+    ],
+    "missing": [
+      "Pi contradiction derivation (weight 10)",
+      "or a simultaneously-holding construction, which would refute this link"
+    ]
+  },
+  "budget": {
+    "t": "unbounded",
+    "L": "1 row",
+    "k": "2",
+    "E": "both endpoint rows plus cited programme documents"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-28T13:42:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "First duel link, registered by the registrar as an on-ledger demonstration. Endpoints are the sieve-tree B disclaimer and C conditional proof claim. Row is SUSPENDED; no certificate is claimed; v0.3 is not tagged or effective at this timestamp."
+    }
+  ]
+}
