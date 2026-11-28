@@ -1,1 +1,219 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwojIGNoZWNrX3JlZ2lzdGVyX3YwMy5weSDigJQgTUVSR0VEIHZlcmlmaWNhdGlvbiBlbnRyeSwgYXV0aG9yZWQgYWdhaW5zdCB0aGUgQUNUVUFMIG9uLWNoYWluCiMgdjAuMiBzb3VyY2UgKDIwMjYtMTEtMjgpLiBDb250YWluczogZXZlcnkgb24tY2hhaW4gdjAuMiBnYXRlIChGMS9GMi9GMy9GNSwgaGlzdG9yeSwKIyBiZWFjb24sIEFydC40LCBkdWFsLWxhbmUgc2NvcmVib2FyZCkgKyB2MC4zIEFydC4xMi0xNCBnYXRlcyArIHRocmVlIHJlYWwgZml4ZXMuCiMgRklYTE9HOiAoYSkgUlVMRUJPT0sgR0FURSBpcyBub3cgYSBSRUFMIGdhdGUgKG1pc3NpbmcvRFJBRlQvZ2FyYmFnZSB0YWcgLT4gZXhpdCAxOwojICAgICAgICAgb24tY2hhaW4gdjAuMiBwcmludGVkIEJMT0NLIGJ1dCBleGl0ZWQgMCDigJQgcHJlLWV4aXN0aW5nIGZha2UgZ2F0ZSwgbm93IGNsb3NlZCk7CiMgICAgIChiKSBkdWVsIGxpZmVjeWNsZSBnYWlucyBTUEVOVC9WT0lEIChELTMgZmxpcCBpcyBUUkFOU0FDVElPTkFMOiB0aGUgY2xvc2luZyBQUiBtdXN0CiMgICAgICAgICBjYXJyeSB0aGUgcGFydG5lciByb3cncyBkdWVsLWVsaW1pbmF0aW9uIGVudHJ5LCBlbHNlIHJlamVjdCk7CiMgICAgIChjKSByb3dzIGFyZSBpbmRleGVkIGJ5IHJvd19pZCBGSUVMRDsgZmlsZW5hbWUgIT0gcm93X2lkIC0+IHJlamVjdC4KIyBFeGl0IDAgYWNjZXB0IC8gZXhpdCAxIHJlamVjdC4gU3RkbGliIG9ubHkuCmltcG9ydCBqc29uLCBzeXMsIG9zLCBnbG9iLCBoYXNobGliLCByZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCgpXRUlHSFRTID0geyJQaSI6IDEwLCAiVSI6IDgsICJTaWdtYSI6IDQsICJMMSI6IDIsICJMMiI6IDMsICJMMyI6IDAuNSwgIkwwIjogMH0KU1RBVEVTID0geyJWRVJJRklFRCIsICJGQUxTSUZJRUQiLCAiU1VTUEVOREVEIn0KU0lYID0gWyJvYmplY3RfcmVnaXN0cmF0aW9uIiwgInByb3Bvc2l0aW9uX3JlZ2lzdHJhdGlvbiIsICJjZXJ0aWZpY2F0ZV9zdGF0dXMiLAogICAgICAgInByb3RvY29sX3Nsb3RzIiwgImJ1ZGdldCIsICJoaXN0b3J5Il0KVE9QTEVWRUxfRVhUUkEgPSB7InJlcGxhY2VzIiwgInBsYW50ZWRfZGVmZWN0In0gICAjIHYwLjMgd2hpdGVsaXN0ZWQgdG9wLWxldmVsIGZpZWxkcwpSRUdJU1RSQVIgPSAicmVnaXN0cmFyIgpCRUFDT05fSUQgPSAiUk9XLTIwMjYtMDAwNiIKUkVHX0VWRU5UUyA9ICgicmVnaXN0ZXJlZCIsICJiZWFjb25fcmVnaXN0ZXJlZCIsICJyZWdpc3RyYXJfb3duX2NsYWltX2RlbW90ZWQiKQoKZGVmIGZhaWwobXNnKToKICAgIHByaW50KGYiQ0hFQ0sgUkVKRUNUOiB7bXNnfSIpOyBzeXMuZXhpdCgxKQoKZGVmIGxlZ2FsX3RyYW5zaXRpb24ocHJldiwgbnh0LCBtYXJrcyk6CiAgICBpZiBwcmV2IGlzIE5vbmU6CiAgICAgICAgcmV0dXJuIG54dCBpbiBTVEFURVMsICJpbml0aWFsIHN0YXRlIG11c3QgYmUgbGVnYWwiCiAgICBpZiBwcmV2ID09ICJTVVNQRU5ERUQiOgogICAgICAgIHJldHVybiBUcnVlLCAiU1VTUEVOREVEIG1heSBnbyBhbnl3aGVyZSIKICAgIGlmIHByZXYgaW4gKCJWRVJJRklFRCIsICJGQUxTSUZJRUQiKToKICAgICAgICBpZiBueHQgPT0gcHJldjogcmV0dXJuIFRydWUsICJhYnNvcmJpbmciCiAgICAgICAgaWYgbnh0ID09ICJTVVNQRU5ERUQiOgogICAgICAgICAgICBoYXNfZHVhbCA9IGFueSgicHJldmlvdXNseSBwYXNzZWQiIGluIHN0cihtKSBhbmQgImxhdGVyIHVuZGVjaWRhYmxlIiBpbiBzdHIobSkgZm9yIG0gaW4gbWFya3MpCiAgICAgICAgICAgIHJldHVybiBoYXNfZHVhbCwgIi0+IFNVU1BFTkRFRCByZXF1aXJlcyBkdWFsIG1hcmtzIgogICAgICAgIHJldHVybiBGYWxzZSwgIm5vIGRpcmVjdCBWRVJJRklFRDwtPkZBTFNJRklFRCIKICAgIHJldHVybiBGYWxzZSwgInVua25vd24gcHJldmlvdXMgc3RhdGUiCgpkZWYgbG9hZChyb3dzX2Rpcik6CiAgICByb3dzID0ge30KICAgIGZvciBwIGluIHNvcnRlZChnbG9iLmdsb2Iob3MucGF0aC5qb2luKHJvd3NfZGlyLCAiKi5qc29uIikpKToKICAgICAgICByID0ganNvbi5sb2FkKG9wZW4ocCwgZW5jb2Rpbmc9InV0Zi04IikpCiAgICAgICAgcmlkID0gci5nZXQoInJvd19pZCIpCiAgICAgICAgaWYgbm90IHJpZDogZmFpbChmIntwfTogcm93X2lkIG1pc3NpbmciKQogICAgICAgIGlmIHJpZCAhPSBvcy5wYXRoLmJhc2VuYW1lKHApWzotNV06CiAgICAgICAgICAgIGZhaWwoZiJ7cmlkfTogZmlsZW5hbWUgIT0gcm93X2lkIChpbmRleCBieSByb3dfaWQgZmllbGQ7IHNlZSBGSVhMT0cgYykiKQogICAgICAgIGlmIHJpZCBpbiByb3dzOiBmYWlsKGYie3JpZH06IGR1cGxpY2F0ZSByb3dfaWQiKQogICAgICAgIHJvd3NbcmlkXSA9IHIKICAgIHJldHVybiByb3dzCgpkZWYgYmFzZV9jaGVjayhyaWQsIHIpOgogICAgYWxsb3dlZCA9IHNldChTSVggKyBbInJvd19pZCJdKSB8IFRPUExFVkVMX0VYVFJBCiAgICBpZiBub3Qgc2V0KHIua2V5cygpKSA8PSBhbGxvd2VkOiBmYWlsKGYie3JpZH06IGlsbGVnYWwgdG9wLWxldmVsIGZpZWxkcyIpCiAgICBpZiBhbnkoayBub3QgaW4gciBmb3IgayBpbiBTSVggKyBbInJvd19pZCJdKTogZmFpbChmIntyaWR9OiBtaXNzaW5nIHNpeC1maWVsZCBjb21wb25lbnQiKQogICAgY3MgPSByWyJjZXJ0aWZpY2F0ZV9zdGF0dXMiXQogICAgaWYgY3MuZ2V0KCJzdGF0ZSIpIG5vdCBpbiBTVEFURVM6IGZhaWwoZiJ7cmlkfTogaWxsZWdhbCBzdGF0ZSB7Y3MuZ2V0KCdzdGF0ZScpIXJ9IikKICAgIGlmIGNzLmdldCgibWFya2VyX3Njb3BlIikgIT0gImNlcnRpZmljYXRlLW9ubHkiOiBmYWlsKGYie3JpZH06IEFydC4zIG1hcmtlcl9zY29wZSIpCiAgICBmb3IgTCBpbiAoIkwwIiwgIkwxIiwgIkwyIiwgIkwzIik6CiAgICAgICAgaWYgTCBub3QgaW4gY3MuZ2V0KCJhbGlnbm1lbnQiLCB7fSk6IGZhaWwoZiJ7cmlkfTogYWxpZ25tZW50IGxheWVyIHtMfSBtaXNzaW5nIikKICAgIGlmIGNzWyJzdGF0ZSJdID09ICJWRVJJRklFRCIgYW5kIG5vdCBjcy5nZXQoImNlcnRpZmljYXRlcyIpOgogICAgICAgIGZhaWwoZiJ7cmlkfTogVkVSSUZJRUQgd2l0aG91dCBjZXJ0aWZpY2F0ZSIpCiAgICBoaXN0ID0gclsiaGlzdG9yeSJdCiAgICBpZiBub3QgaGlzdDogZmFpbChmIntyaWR9OiBoaXN0b3J5IGVtcHR5IikKICAgIGlmIG5vdCBzdHIoaGlzdFswXS5nZXQoImV2ZW50IiwgIiIpKS5zdGFydHN3aXRoKFJFR19FVkVOVFMpOgogICAgICAgIGZhaWwoZiJ7cmlkfTogZmlyc3QgaGlzdG9yeSBldmVudCBtdXN0IGJlIGEgcmVnaXN0cmF0aW9uIGV2ZW50IikKICAgIHByZXYsIG1hcmtzID0gIlNVU1BFTkRFRCIsIFtdCiAgICBmb3IgaCBpbiBoaXN0OgogICAgICAgIGlmICJ0aW1lc3RhbXAiIG5vdCBpbiBoIG9yICJldmVudCIgbm90IGluIGg6IGZhaWwoZiJ7cmlkfTogaGlzdG9yeSBlbnRyeSBsYWNrcyB0cy9ldmVudCIpCiAgICAgICAgZXYgPSBzdHIoaC5nZXQoImV2ZW50IiwgIiIpKQogICAgICAgIGlmICJyZXZlcmlmIiBpbiBldi5sb3dlcigpIG9yICJyZS12ZXJpZiIgaW4gZXYubG93ZXIoKToKICAgICAgICAgICAgbWFya3MgKz0gW2guZ2V0KCJub3RlIiwgIiIpLCBoLmdldCgic291cmNlIiwgIiIpXQogICAgICAgIGlmIGV2ID09ICJzdGF0ZV90cmFuc2l0aW9uIjoKICAgICAgICAgICAgb2ssIHdoeSA9IGxlZ2FsX3RyYW5zaXRpb24ocHJldiwgaC5nZXQoInRvIiksIG1hcmtzKQogICAgICAgICAgICBpZiBub3Qgb2s6IGZhaWwoZiJ7cmlkfTogaWxsZWdhbCB0cmFuc2l0aW9uIHtwcmV2fS0+e2guZ2V0KCd0bycpfToge3doeX0iKQogICAgICAgICAgICBwcmV2ID0gaC5nZXQoInRvIikKICAgIGlmIHByZXYgIT0gY3NbInN0YXRlIl06CiAgICAgICAgZmFpbChmIntyaWR9OiBoaXN0b3J5IGVuZHMgYXQge3ByZXZ9LCBjZXJ0aWZpY2F0ZV9zdGF0dXMgc2F5cyB7Y3NbJ3N0YXRlJ119IikKICAgIGZvciBrIGluICgidCIsICJMIiwgImsiLCAiRSIpOgogICAgICAgIGlmIGsgbm90IGluIHJbImJ1ZGdldCJdOiBmYWlsKGYie3JpZH06IGJ1ZGdldCBjb21wb25lbnQge2t9IG1pc3NpbmciKQogICAgZm9yIGMgaW4gY3MuZ2V0KCJjZXJ0aWZpY2F0ZXMiLCBbXSk6CiAgICAgICAgaWYgYy5nZXQoImNsYXNzIikgPT0gIkktIiBhbmQgYy5nZXQoInR5cGUiKSBpbiBXRUlHSFRTOgogICAgICAgICAgICBmYWlsKGYie3JpZH06IEFydC40OiBJLSBjZXJ0aWZpY2F0ZSBjbGFzcyBlbXB0eSBieSBkZWZpbml0aW9uIikKCiMgLS0tLS0tLS0tLSB2MC4zIGdhdGVzIC0tLS0tLS0tLS0KZGVmIGdhdGVfY29uamVjdHVyZShyb3dzKToKICAgIGZvciByaWQsIHIgaW4gcm93cy5pdGVtcygpOgogICAgICAgIGlmIHJbIm9iamVjdF9yZWdpc3RyYXRpb24iXS5nZXQoImxhbmUiKSA9PSAiY29uamVjdHVyZSI6CiAgICAgICAgICAgIHByID0gclsicHJvcG9zaXRpb25fcmVnaXN0cmF0aW9uIl0KICAgICAgICAgICAgaWYgcHIuZ2V0KCJzZXR0bGVtZW50X2NlcnRpZmljYXRlX2NsYXNzIikgbm90IGluICgiUGkiLCAiVSIsICJTaWdtYSIpOgogICAgICAgICAgICAgICAgZmFpbChmIntyaWR9OiBDLTEgc2V0dGxlbWVudF9jZXJ0aWZpY2F0ZV9jbGFzcyBtaXNzaW5nL2lsbGVnYWwiKQogICAgICAgICAgICBpZiBub3QgcHIuZ2V0KCJyZWZ1dGF0aW9uX3NoYXBlIik6IGZhaWwoZiJ7cmlkfTogQy0yIHJlZnV0YXRpb25fc2hhcGUgbWlzc2luZyAoZXNzYXktZ2F0ZSkiKQogICAgY250ID0gQ291bnRlcigpCiAgICBmb3IgcmlkLCByIGluIHJvd3MuaXRlbXMoKToKICAgICAgICBpZiByWyJvYmplY3RfcmVnaXN0cmF0aW9uIl0uZ2V0KCJsYW5lIikgPT0gImNvbmplY3R1cmUiIGFuZCByWyJjZXJ0aWZpY2F0ZV9zdGF0dXMiXVsic3RhdGUiXSA9PSAiU1VTUEVOREVEIjoKICAgICAgICAgICAgY2xhaW1hbnQgPSBuZXh0KChzdHIoaC5nZXQoImFjdG9yIiwgIj8iKSkgZm9yIGggaW4gclsiaGlzdG9yeSJdCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgc3RyKGguZ2V0KCJldmVudCIsICIiKSkuc3RhcnRzd2l0aCgicmVnaXN0ZXJlZCIpKSwgIj8iKQogICAgICAgICAgICBjbnRbY2xhaW1hbnRdICs9IDEKICAgIGZvciBjLCBuIGluIGNudC5pdGVtcygpOgogICAgICAgIGlmIG4gPiAzOiBmYWlsKGYiQy00OiBjbGFpbWFudCB7Y30gaG9sZHMge259IFNVU1BFTkRFRCBjb25qZWN0dXJlcyAoY2FwIDMpIikKCmRlZiBkdWVsX3JlZnV0ZWRfbm9ybWFsbHkocik6CiAgICByZXR1cm4gYW55KCJyZWZ1dGF0aW9uIiBpbiBzdHIoaC5nZXQoImV2ZW50IiwgIiIpKS5sb3dlcigpIGFuZAogICAgICAgICAgICAgICAiZHVlbCIgbm90IGluIHN0cihoLmdldCgiZXZlbnQiLCAiIikpLmxvd2VyKCkgZm9yIGggaW4gclsiaGlzdG9yeSJdKQoKZGVmIGdhdGVfZHVlbChyb3dzKToKICAgIGxpbmtzID0ge3JpZDogciBmb3IgcmlkLCByIGluIHJvd3MuaXRlbXMoKQogICAgICAgICAgICAgaWYgclsib2JqZWN0X3JlZ2lzdHJhdGlvbiJdLmdldCgibGlua190eXBlIikgPT0gImR1ZWwifQogICAgc2VlbiA9IHNldCgpCiAgICBmb3IgcmlkLCByIGluIGxpbmtzLml0ZW1zKCk6CiAgICAgICAgYSA9IHJbIm9iamVjdF9yZWdpc3RyYXRpb24iXS5nZXQoImR1ZWxfYSIpOyBiID0gclsib2JqZWN0X3JlZ2lzdHJhdGlvbiJdLmdldCgiZHVlbF9iIikKICAgICAgICBpZiBub3QgYSBvciBub3QgYiBvciBhID09IGIgb3IgYSA9PSByaWQgb3IgYiA9PSByaWQ6IGZhaWwoZiJ7cmlkfTogRC0xIHJlZmxleGl2ZS9tYWxmb3JtZWQgbGluayIpCiAgICAgICAgaWYgYSBub3QgaW4gcm93cyBvciBiIG5vdCBpbiByb3dzOiBmYWlsKGYie3JpZH06IEQtMSBlbmRwb2ludCB7YSBpZiBhIG5vdCBpbiByb3dzIGVsc2UgYn0gbWlzc2luZyIpCiAgICAgICAgcGFpciA9IHR1cGxlKHNvcnRlZChbYSwgYl0pKQogICAgICAgIGlmIHBhaXIgaW4gc2VlbjogZmFpbChmIntyaWR9OiBELTEgZHVwbGljYXRlIGxpbmsge3BhaXJ9IikKICAgICAgICBzZWVuLmFkZChwYWlyKQogICAgICAgIHBoYXNlID0gclsib2JqZWN0X3JlZ2lzdHJhdGlvbiJdLmdldCgibGlua19waGFzZSIsICJBQ1RJVkUiIGlmIHJbImNlcnRpZmljYXRlX3N0YXR1cyJdWyJzdGF0ZSJdID09ICJWRVJJRklFRCIgZWxzZSAiUEVORElORyIpCiAgICAgICAgc2EgPSByb3dzW2FdWyJjZXJ0aWZpY2F0ZV9zdGF0dXMiXVsic3RhdGUiXTsgc2IgPSByb3dzW2JdWyJjZXJ0aWZpY2F0ZV9zdGF0dXMiXVsic3RhdGUiXQogICAgICAgIGlmIHJbImNlcnRpZmljYXRlX3N0YXR1cyJdWyJzdGF0ZSJdID09ICJWRVJJRklFRCIgYW5kIHBoYXNlID09ICJBQ1RJVkUiOgogICAgICAgICAgICBpZiBzYSAhPSAiU1VTUEVOREVEIiBvciBzYiAhPSAiU1VTUEVOREVEIjoKICAgICAgICAgICAgICAgICMgRC0zIHRyYW5zYWN0aW9uYWwgZmxpcDogZXhhY3RseSBvbmUgZW5kcG9pbnQgY2xvc2VkIC0+IHBhcnRuZXIgbXVzdCBjYXJyeSBlbGltaW5hdGlvbiBlbnRyeQogICAgICAgICAgICAgICAgY2xvc2VkLCBvdGhlciA9IChhLCBiKSBpZiBzYSA9PSAiVkVSSUZJRUQiIGVsc2UgKGIsIGEpIGlmIHNiID09ICJWRVJJRklFRCIgZWxzZSAoTm9uZSwgTm9uZSkKICAgICAgICAgICAgICAgIGlmIGNsb3NlZDoKICAgICAgICAgICAgICAgICAgICBpZiByb3dzW290aGVyXVsiY2VydGlmaWNhdGVfc3RhdHVzIl1bInN0YXRlIl0gIT0gIkZBTFNJRklFRCI6CiAgICAgICAgICAgICAgICAgICAgICAgIGZhaWwoZiJ7cmlkfTogZHVlbCBlbGltaW5hdGlvbiBwZW5kaW5nOiB7b3RoZXJ9IG11c3QgYmUgRkFMU0lGSUVEIGluIHRoaXMgUFIgKEQtMyB0cmFuc2FjdGlvbmFsKSIpCiAgICAgICAgICAgICAgICAgICAgaWYgbm90IGFueSgiZHVlbCBlbGltaW5hdGlvbiIgaW4gc3RyKGguZ2V0KCJldmVudCIsICIiKSkgYW5kIGNsb3NlZCBpbiBzdHIoaC5nZXQoImV2aWRlbmNlIiwgIiIpKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZm9yIGggaW4gcm93c1tvdGhlcl1bImhpc3RvcnkiXSk6CiAgICAgICAgICAgICAgICAgICAgICAgIGZhaWwoZiJ7cmlkfTogRC0zOiB7b3RoZXJ9IGxhY2tzIGR1ZWwtZWxpbWluYXRpb24gZW50cnkgY2l0aW5nIHtjbG9zZWR9IikKICAgICAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICAgICAgZmFpbChmIntyaWR9OiBELTI6IEFDVElWRSB2ZXJpZmllZCBsaW5rIHJlcXVpcmVzIGJvdGggZW5kcG9pbnRzIFNVU1BFTkRFRCIpCiAgICAgICAgaWYgclsiY2VydGlmaWNhdGVfc3RhdHVzIl1bInN0YXRlIl0gaW4gKCJWRVJJRklFRCIsICJTVVNQRU5ERUQiKToKICAgICAgICAgICAgZm9yIGUgaW4gKGEsIGIpOiAgIyBELTUgdm9pZCBydWxlCiAgICAgICAgICAgICAgICBpZiByb3dzW2VdWyJjZXJ0aWZpY2F0ZV9zdGF0dXMiXVsic3RhdGUiXSA9PSAiRkFMU0lGSUVEIiBhbmQgZHVlbF9yZWZ1dGVkX25vcm1hbGx5KHJvd3NbZV0pOgogICAgICAgICAgICAgICAgICAgIGlmIHJbIm9iamVjdF9yZWdpc3RyYXRpb24iXS5nZXQoImxpbmtfcGhhc2UiKSAhPSAiVk9JRCI6CiAgICAgICAgICAgICAgICAgICAgICAgIGZhaWwoZiJ7cmlkfTogRC01OiBlbmRwb2ludCB7ZX0gcmVmdXRlZCBpbmRlcGVuZGVudGx5OyBsaW5rIG11c3QgYmUgVk9JRCIpCgpkZWYgZ2F0ZV9yZXBhaXIocm93cyk6CiAgICBmb3IgcmlkLCByIGluIHJvd3MuaXRlbXMoKToKICAgICAgICBjaWQgPSByLmdldCgicmVwbGFjZXMiKQogICAgICAgIGlmIG5vdCBjaWQ6IGNvbnRpbnVlCiAgICAgICAgaWYgY2lkIG5vdCBpbiByb3dzOiBmYWlsKGYie3JpZH06IFItMSBjb3Jwc2Uge2NpZH0gbm90IGZvdW5kIikKICAgICAgICBjb3Jwc2UgPSByb3dzW2NpZF0KICAgICAgICBpZiBjb3Jwc2VbImNlcnRpZmljYXRlX3N0YXR1cyJdWyJzdGF0ZSJdICE9ICJGQUxTSUZJRUQiOgogICAgICAgICAgICBmYWlsKGYie3JpZH06IFItMSBjb3Jwc2Uge2NpZH0gaXMgbm90IEZBTFNJRklFRCIpCiAgICAgICAgYTEgPSBuZXh0KChzdHIoaC5nZXQoImFjdG9yIiwgIiIpKSBmb3IgaCBpbiByWyJoaXN0b3J5Il0gaWYgc3RyKGguZ2V0KCJldmVudCIsICIiKSkuc3RhcnRzd2l0aCgicmVnaXN0ZXJlZCIpKSwgIiIpCiAgICAgICAgYTIgPSBuZXh0KChzdHIoaC5nZXQoImFjdG9yIiwgIiIpKSBmb3IgaCBpbiBjb3Jwc2VbImhpc3RvcnkiXSBpZiBzdHIoaC5nZXQoImV2ZW50IiwgIiIpKS5zdGFydHN3aXRoKCJyZWdpc3RlcmVkIikpLCAiIikKICAgICAgICBpZiBhMSAhPSBhMjogZmFpbChmIntyaWR9OiBSLTU6IG9ubHkgdGhlIGNsYWltYW50IG1heSByZXBhaXIgKHRyYWlsZXIgbWlzbWF0Y2gpIikKICAgICAgICBuX3JlZiA9IGxlbihbaCBmb3IgaCBpbiBjb3Jwc2VbImhpc3RvcnkiXSBpZiAicmVmdXRhdGlvbiIgaW4gc3RyKGguZ2V0KCJldmVudCIsICIiKSkubG93ZXIoKV0pCiAgICAgICAgbl9yZXNwID0gbGVuKFtoIGZvciBoIGluIHJbImhpc3RvcnkiXSBpZiBzdHIoaC5nZXQoImV2ZW50IiwgIiIpKS5zdGFydHN3aXRoKCJyZXBhaXItcmVzcG9uc2UiKV0pCiAgICAgICAgaWYgbl9yZXNwICE9IG5fcmVmOiBmYWlsKGYie3JpZH06IFItMiByZXNwb25zZXMge25fcmVzcH0gIT0gY29ycHNlIHJlZnV0YXRpb25zIHtuX3JlZn0iKQogICAgICAgIGlmIHJbInByb3Bvc2l0aW9uX3JlZ2lzdHJhdGlvbiJdLmdldCgicmVmdXRhdGlvbl9zaGFwZSIpID09IGNvcnBzZVsicHJvcG9zaXRpb25fcmVnaXN0cmF0aW9uIl0uZ2V0KCJyZWZ1dGF0aW9uX3NoYXBlIik6CiAgICAgICAgICAgIGZhaWwoZiJ7cmlkfTogUi0zIHJlZnV0YXRpb25fc2hhcGUgdW5jaGFuZ2VkIikKCmRlZiBydWxlYm9va19nYXRlKHRhZ19zcGVjKToKICAgICIiIlJFQUwgZ2F0ZSAoRklYIGEpOiBubyB0YWcgLyBEUkFGVCAvIG1hbGZvcm1lZCAtPiBleGl0IDEuIiIiCiAgICBpZiBub3QgdGFnX3NwZWM6IGZhaWwoIlJVTEVCT09LIEdBVEU6IG5vIC0tcnVsZWJvb2stdGFnOyBEUkFGVCBjYW5ub3QgcGFzcyAocmVhbCBnYXRlKSIpCiAgICBtID0gcmUuZnVsbG1hdGNoKHIiKFteQF0rKUAoWzAtOWEtZl17NDB9KSIsIHRhZ19zcGVjKQogICAgaWYgbm90IG06IGZhaWwoIlJVTEVCT09LIEdBVEU6IHRhZyBtdXN0IGJlIFRBR0A0MC1oZXgtc2hhIikKICAgIHJiID0gb3MucGF0aC5qb2luKG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKSwgIi4uIiwgImRvY3MiLCAiUlVMRUJPT0stdjAuMy5tZCIpCiAgICBpZiBub3Qgb3MucGF0aC5leGlzdHMocmIpOiBmYWlsKCJSVUxFQk9PSyBHQVRFOiB2MC4zIHJ1bGVib29rIGZpbGUgbWlzc2luZyIpCiAgICBmaXJzdCA9IG9wZW4ocmIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWRsaW5lKCkKICAgIGlmICJEUkFGVCIgaW4gZmlyc3QudXBwZXIoKTogZmFpbCgiUlVMRUJPT0sgR0FURTogcnVsZWJvb2sgc3RpbGwgRFJBRlQiKQogICAgaWYgIkZST1pFTiIgbm90IGluIGZpcnN0LnVwcGVyKCk6IGZhaWwoIlJVTEVCT09LIEdBVEU6IG5vIEZST1pFTiBtYXJrZXIiKQogICAgZCA9IGhhc2hsaWIuc2hhMjU2KG9wZW4ocmIsICJyYiIpLnJlYWQoKSkuaGV4ZGlnZXN0KCkKICAgIHByaW50KGYiUlVMRUJPT0sgR0FURTogUEFTUyBmcm96ZW5fYXQ9e20uZ3JvdXAoMSl9QHttLmdyb3VwKDIpWzo4XX0gbG9jYWxfc2hhMjU2PXtkWzoxMl19IikKCmRlZiBzY29yZWJvYXJkKHJvd3MpOgogICAgaWYgbm90IHJvd3M6IGZhaWwoInJvd3MvIGlzIGVtcHR5OiBhbiBlbXB0eSByZWdpc3RlciBjYW5ub3QgcHJvZHVjZSBhIHZhbGlkIHNjb3JlYm9hcmQiKQogICAgaWYgQkVBQ09OX0lEIG5vdCBpbiByb3dzOiBmYWlsKGYiYmVhY29uIHJvdyB7QkVBQ09OX0lEfSBtaXNzaW5nIikKICAgIGRlbWFuZCA9IGNhbGlicmF0aW9uID0gcmVnaXN0cmFyID0gMC4wCiAgICBmb3IgcmlkLCByIGluIHJvd3MuaXRlbXMoKToKICAgICAgICBjcyA9IHJbImNlcnRpZmljYXRlX3N0YXR1cyJdOyB3ID0gMC4wCiAgICAgICAgZm9yIGMgaW4gY3MuZ2V0KCJjZXJ0aWZpY2F0ZXMiLCBbXSk6IHcgPSBtYXgodywgV0VJR0hUUy5nZXQoYy5nZXQoInR5cGUiLCAiIiksIDApKQogICAgICAgIGFjayA9IDAuMAogICAgICAgIGZvciBoIGluIHJbImhpc3RvcnkiXToKICAgICAgICAgICAgaWYgaC5nZXQoImV2ZW50IikgaW4gKCJhbGlnbm1lbnRfY2xvc3VyZSIsICJyZXBhaXItcmVzcG9uc2UiKSBhbmQgaC5nZXQoImFjY2VwdGVkIiwgVHJ1ZSkgaXMgbm90IEZhbHNlOgogICAgICAgICAgICAgICAgdzIgPSBXRUlHSFRTLmdldChoLmdldCgibGF5ZXIiLCAiTDIiKSwgMCkKICAgICAgICAgICAgICAgIGlmIGguZ2V0KCJldmVudCIpID09ICJyZXBhaXItcmVzcG9uc2UiOgogICAgICAgICAgICAgICAgICAgIGFjayA9IG1pbig2LjAsIGFjayArIHcyKQogICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICB3ID0gbWF4KHcsIHcyKQogICAgICAgIHcgKz0gYWNrCiAgICAgICAgZ2VuLCByciA9IDAsIHIKICAgICAgICB3aGlsZSByci5nZXQoInJlcGxhY2VzIikgYW5kIHJyWyJyZXBsYWNlcyJdIGluIHJvd3M6CiAgICAgICAgICAgIGdlbiArPSAxOyByciA9IHJvd3NbcnJbInJlcGxhY2VzIl1dCiAgICAgICAgaWYgZ2VuOiB3ICo9IDAuNSAqKiBnZW4KICAgICAgICBjbG9zdXJlX2FjdG9yID0gbmV4dCgoaC5nZXQoImFjdG9yIikgZm9yIGggaW4gcmV2ZXJzZWQoclsiaGlzdG9yeSJdKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiBoLmdldCgiZXZlbnQiKSBpbiAoInN0YXRlX3RyYW5zaXRpb24iLCAiU2lnbWEgdHJhY2UgY2xvc3VyZSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiY2VydGlmaWNhdGVfY2xvc3VyZSIsICJhbGlnbm1lbnRfY2xvc3VyZSIpKSwgTm9uZSkKICAgICAgICBpZiBjbG9zdXJlX2FjdG9yID09IFJFR0lTVFJBUiBvciB3ID09IDAgYW5kIGNzWyJzdGF0ZSJdICE9ICJWRVJJRklFRCI6CiAgICAgICAgICAgIGxhbmUgPSAicmVnaXN0cmFyIiBpZiBjbG9zdXJlX2FjdG9yID09IFJFR0lTVFJBUiBlbHNlICJjYWxpYnJhdGlvbiIKICAgICAgICBlbGlmIHcgPT0gMDoKICAgICAgICAgICAgbGFuZSA9ICJjYWxpYnJhdGlvbiIKICAgICAgICBlbHNlOgogICAgICAgICAgICBsYW5lID0gImRlbWFuZCIKICAgICAgICBpZiBsYW5lID09ICJyZWdpc3RyYXIiOiByZWdpc3RyYXIgKz0gdwogICAgICAgIGVsaWYgbGFuZSA9PSAiY2FsaWJyYXRpb24iOiBjYWxpYnJhdGlvbiArPSB3CiAgICAgICAgZWxzZTogZGVtYW5kICs9IHcKICAgICAgICBwcmludChmIiAge3JpZDozMnN9IHtsYW5lOjExc30ge3c6NS4xZn0iKQogICAgcHJpbnQoZiIgIEVYVEVSTkFMIERFTUFORCBUT1RBTCA6IHtkZW1hbmQ6NS4xZn0gICh0aHJlc2hvbGQgPj00IGF0IGRheSA5MCkiKQogICAgcHJpbnQoZiIgIENBTElCUkFUSU9OIChMMCswKSAgICA6IHtjYWxpYnJhdGlvbjo1LjFmfSAgKE5PVCBkZW1hbmQgZXZpZGVuY2UpIikKICAgIHByaW50KGYiICBSRUdJU1RSQVItQVVUSE9SRUQgICAgOiB7cmVnaXN0cmFyOjUuMWZ9ICAoZXhjbHVkZWQpIikKICAgIHJldHVybiBkZW1hbmQKCmRlZiBtYWluKCk6CiAgICBhcmdzID0gW2EgZm9yIGEgaW4gc3lzLmFyZ3ZbMTpdIGlmIG5vdCBhLnN0YXJ0c3dpdGgoIi0tIildCiAgICByb3dzX2RpciA9IGFyZ3NbMF0gaWYgYXJncyBlbHNlICJyb3dzIgogICAgdGFnX3NwZWMgPSBOb25lCiAgICBpZiAiLS1ydWxlYm9vay10YWciIGluIHN5cy5hcmd2OgogICAgICAgIGkgPSBzeXMuYXJndi5pbmRleCgiLS1ydWxlYm9vay10YWciKQogICAgICAgIGlmIGkgKyAxIDwgbGVuKHN5cy5hcmd2KTogdGFnX3NwZWMgPSBzeXMuYXJndltpICsgMV0KICAgIHJ1bGVib29rX2dhdGUodGFnX3NwZWMpCiAgICByb3dzID0gbG9hZChyb3dzX2RpcikKICAgIGZvciByaWQsIHIgaW4gcm93cy5pdGVtcygpOiBiYXNlX2NoZWNrKHJpZCwgcikKICAgIGdhdGVfY29uamVjdHVyZShyb3dzKTsgZ2F0ZV9kdWVsKHJvd3MpOyBnYXRlX3JlcGFpcihyb3dzKQogICAgc2NvcmVib2FyZChyb3dzKQogICAgcHJpbnQoIkNIRUNLRVIgdjAuMy1NRVJHRUQgRE9ORS4iKQoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQo=
+#!/usr/bin/env python3
+# check_register_v03.py — MERGED verification entry, authored against the ACTUAL on-chain
+# v0.2 source (2026-11-28). Contains: every on-chain v0.2 gate (F1/F2/F3/F5, history,
+# beacon, Art.4, dual-lane scoreboard) + v0.3 Art.12-14 gates + three real fixes.
+# FIXLOG: (a) RULEBOOK GATE is now a REAL gate (missing/DRAFT/garbage tag -> exit 1;
+#         on-chain v0.2 printed BLOCK but exited 0 — pre-existing fake gate, now closed);
+#     (b) duel lifecycle gains SPENT/VOID (D-3 flip is TRANSACTIONAL: the closing PR must
+#         carry the partner row's duel-elimination entry, else reject);
+#     (c) rows are indexed by row_id FIELD; filename != row_id -> reject.
+# Exit 0 accept / exit 1 reject. Stdlib only.
+import json, sys, os, glob, hashlib, re
+from collections import Counter
+
+WEIGHTS = {"Pi": 10, "U": 8, "Sigma": 4, "L1": 2, "L2": 3, "L3": 0.5, "L0": 0}
+STATES = {"VERIFIED", "FALSIFIED", "SUSPENDED"}
+SIX = ["object_registration", "proposition_registration", "certificate_status",
+       "protocol_slots", "budget", "history"]
+TOPLEVEL_EXTRA = {"replaces", "planted_defect"}   # v0.3 whitelisted top-level fields
+REGISTRAR = "registrar"
+BEACON_ID = "ROW-2026-0006"
+REG_EVENTS = ("registered", "beacon_registered", "registrar_own_claim_demoted")
+
+def fail(msg):
+    print(f"CHECK REJECT: {msg}"); sys.exit(1)
+
+def legal_transition(prev, nxt, marks):
+    if prev is None:
+        return nxt in STATES, "initial state must be legal"
+    if prev == "SUSPENDED":
+        return True, "SUSPENDED may go anywhere"
+    if prev in ("VERIFIED", "FALSIFIED"):
+        if nxt == prev: return True, "absorbing"
+        if nxt == "SUSPENDED":
+            has_dual = any("previously passed" in str(m) and "later undecidable" in str(m) for m in marks)
+            return has_dual, "-> SUSPENDED requires dual marks"
+        return False, "no direct VERIFIED<->FALSIFIED"
+    return False, "unknown previous state"
+
+def load(rows_dir):
+    rows = {}
+    for p in sorted(glob.glob(os.path.join(rows_dir, "*.json"))):
+        r = json.load(open(p, encoding="utf-8"))
+        rid = r.get("row_id")
+        if not rid: fail(f"{p}: row_id missing")
+        if rid != os.path.basename(p)[:-5]:
+            fail(f"{rid}: filename != row_id (index by row_id field; see FIXLOG c)")
+        if rid in rows: fail(f"{rid}: duplicate row_id")
+        rows[rid] = r
+    return rows
+
+def base_check(rid, r):
+    allowed = set(SIX + ["row_id"]) | TOPLEVEL_EXTRA
+    if not set(r.keys()) <= allowed: fail(f"{rid}: illegal top-level fields")
+    if any(k not in r for k in SIX + ["row_id"]): fail(f"{rid}: missing six-field component")
+    cs = r["certificate_status"]
+    if cs.get("state") not in STATES: fail(f"{rid}: illegal state {cs.get('state')!r}")
+    if cs.get("marker_scope") != "certificate-only": fail(f"{rid}: Art.3 marker_scope")
+    for L in ("L0", "L1", "L2", "L3"):
+        if L not in cs.get("alignment", {}): fail(f"{rid}: alignment layer {L} missing")
+    if cs["state"] == "VERIFIED" and not cs.get("certificates"):
+        fail(f"{rid}: VERIFIED without certificate")
+    hist = r["history"]
+    if not hist: fail(f"{rid}: history empty")
+    if not str(hist[0].get("event", "")).startswith(REG_EVENTS):
+        fail(f"{rid}: first history event must be a registration event")
+    prev, marks = "SUSPENDED", []
+    for h in hist:
+        if "timestamp" not in h or "event" not in h: fail(f"{rid}: history entry lacks ts/event")
+        ev = str(h.get("event", ""))
+        if "reverif" in ev.lower() or "re-verif" in ev.lower():
+            marks += [h.get("note", ""), h.get("source", "")]
+        if ev == "state_transition":
+            ok, why = legal_transition(prev, h.get("to"), marks)
+            if not ok: fail(f"{rid}: illegal transition {prev}->{h.get('to')}: {why}")
+            prev = h.get("to")
+    if prev != cs["state"]:
+        fail(f"{rid}: history ends at {prev}, certificate_status says {cs['state']}")
+    for k in ("t", "L", "k", "E"):
+        if k not in r["budget"]: fail(f"{rid}: budget component {k} missing")
+    for c in cs.get("certificates", []):
+        if c.get("class") == "I-" and c.get("type") in WEIGHTS:
+            fail(f"{rid}: Art.4: I- certificate class empty by definition")
+
+# ---------- v0.3 gates ----------
+def gate_conjecture(rows):
+    for rid, r in rows.items():
+        if r["object_registration"].get("lane") == "conjecture":
+            pr = r["proposition_registration"]
+            if pr.get("settlement_certificate_class") not in ("Pi", "U", "Sigma"):
+                fail(f"{rid}: C-1 settlement_certificate_class missing/illegal")
+            if not pr.get("refutation_shape"): fail(f"{rid}: C-2 refutation_shape missing (essay-gate)")
+    cnt = Counter()
+    for rid, r in rows.items():
+        if r["object_registration"].get("lane") == "conjecture" and r["certificate_status"]["state"] == "SUSPENDED":
+            claimant = next((str(h.get("actor", "?")) for h in r["history"]
+                             if str(h.get("event", "")).startswith("registered")), "?")
+            cnt[claimant] += 1
+    for c, n in cnt.items():
+        if n > 3: fail(f"C-4: claimant {c} holds {n} SUSPENDED conjectures (cap 3)")
+
+def duel_refuted_normally(r):
+    return any("refutation" in str(h.get("event", "")).lower() and
+               "duel" not in str(h.get("event", "")).lower() for h in r["history"])
+
+def gate_duel(rows):
+    links = {rid: r for rid, r in rows.items()
+             if r["object_registration"].get("link_type") == "duel"}
+    seen = set()
+    for rid, r in links.items():
+        a = r["object_registration"].get("duel_a"); b = r["object_registration"].get("duel_b")
+        if not a or not b or a == b or a == rid or b == rid: fail(f"{rid}: D-1 reflexive/malformed link")
+        if a not in rows or b not in rows: fail(f"{rid}: D-1 endpoint {a if a not in rows else b} missing")
+        pair = tuple(sorted([a, b]))
+        if pair in seen: fail(f"{rid}: D-1 duplicate link {pair}")
+        seen.add(pair)
+        phase = r["object_registration"].get("link_phase", "ACTIVE" if r["certificate_status"]["state"] == "VERIFIED" else "PENDING")
+        sa = rows[a]["certificate_status"]["state"]; sb = rows[b]["certificate_status"]["state"]
+        if r["certificate_status"]["state"] == "VERIFIED" and phase == "ACTIVE":
+            if sa != "SUSPENDED" or sb != "SUSPENDED":
+                # D-3 transactional flip: exactly one endpoint closed -> partner must carry elimination entry
+                closed, other = (a, b) if sa == "VERIFIED" else (b, a) if sb == "VERIFIED" else (None, None)
+                if closed:
+                    if rows[other]["certificate_status"]["state"] != "FALSIFIED":
+                        fail(f"{rid}: duel elimination pending: {other} must be FALSIFIED in this PR (D-3 transactional)")
+                    if not any("duel elimination" in str(h.get("event", "")) and closed in str(h.get("evidence", ""))
+                               for h in rows[other]["history"]):
+                        fail(f"{rid}: D-3: {other} lacks duel-elimination entry citing {closed}")
+                else:
+                    fail(f"{rid}: D-2: ACTIVE verified link requires both endpoints SUSPENDED")
+        if r["certificate_status"]["state"] in ("VERIFIED", "SUSPENDED"):
+            for e in (a, b):  # D-5 void rule
+                if rows[e]["certificate_status"]["state"] == "FALSIFIED" and duel_refuted_normally(rows[e]):
+                    if r["object_registration"].get("link_phase") != "VOID":
+                        fail(f"{rid}: D-5: endpoint {e} refuted independently; link must be VOID")
+
+def gate_repair(rows):
+    for rid, r in rows.items():
+        cid = r.get("replaces")
+        if not cid: continue
+        if cid not in rows: fail(f"{rid}: R-1 corpse {cid} not found")
+        corpse = rows[cid]
+        if corpse["certificate_status"]["state"] != "FALSIFIED":
+            fail(f"{rid}: R-1 corpse {cid} is not FALSIFIED")
+        a1 = next((str(h.get("actor", "")) for h in r["history"] if str(h.get("event", "")).startswith("registered")), "")
+        a2 = next((str(h.get("actor", "")) for h in corpse["history"] if str(h.get("event", "")).startswith("registered")), "")
+        if a1 != a2: fail(f"{rid}: R-5: only the claimant may repair (trailer mismatch)")
+        n_ref = len([h for h in corpse["history"] if "refutation" in str(h.get("event", "")).lower()])
+        n_resp = len([h for h in r["history"] if str(h.get("event", "")).startswith("repair-response")])
+        if n_resp != n_ref: fail(f"{rid}: R-2 responses {n_resp} != corpse refutations {n_ref}")
+        if r["proposition_registration"].get("refutation_shape") == corpse["proposition_registration"].get("refutation_shape"):
+            fail(f"{rid}: R-3 refutation_shape unchanged")
+
+def rulebook_gate(tag_spec):
+    """REAL gate (FIX a): no tag / DRAFT / malformed -> exit 1."""
+    if not tag_spec: fail("RULEBOOK GATE: no --rulebook-tag; DRAFT cannot pass (real gate)")
+    m = re.fullmatch(r"([^@]+)@([0-9a-f]{40})", tag_spec)
+    if not m: fail("RULEBOOK GATE: tag must be TAG@40-hex-sha")
+    rb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "RULEBOOK-v0.3.md")
+    if not os.path.exists(rb): fail("RULEBOOK GATE: v0.3 rulebook file missing")
+    first = open(rb, encoding="utf-8").readline()
+    if "DRAFT" in first.upper(): fail("RULEBOOK GATE: rulebook still DRAFT")
+    if "FROZEN" not in first.upper(): fail("RULEBOOK GATE: no FROZEN marker")
+    d = hashlib.sha256(open(rb, "rb").read()).hexdigest()
+    print(f"RULEBOOK GATE: PASS frozen_at={m.group(1)}@{m.group(2)[:8]} local_sha256={d[:12]}")
+
+def scoreboard(rows):
+    if not rows: fail("rows/ is empty: an empty register cannot produce a valid scoreboard")
+    if BEACON_ID not in rows: fail(f"beacon row {BEACON_ID} missing")
+    demand = calibration = registrar = 0.0
+    for rid, r in rows.items():
+        cs = r["certificate_status"]; w = 0.0
+        for c in cs.get("certificates", []): w = max(w, WEIGHTS.get(c.get("type", ""), 0))
+        ack = 0.0
+        for h in r["history"]:
+            if h.get("event") in ("alignment_closure", "repair-response") and h.get("accepted", True) is not False:
+                w2 = WEIGHTS.get(h.get("layer", "L2"), 0)
+                if h.get("event") == "repair-response":
+                    ack = min(6.0, ack + w2)
+                else:
+                    w = max(w, w2)
+        w += ack
+        gen, rr = 0, r
+        while rr.get("replaces") and rr["replaces"] in rows:
+            gen += 1; rr = rows[rr["replaces"]]
+        if gen: w *= 0.5 ** gen
+        closure_actor = next((h.get("actor") for h in reversed(r["history"])
+                              if h.get("event") in ("state_transition", "Sigma trace closure",
+                                                    "certificate_closure", "alignment_closure")), None)
+        if closure_actor == REGISTRAR or w == 0 and cs["state"] != "VERIFIED":
+            lane = "registrar" if closure_actor == REGISTRAR else "calibration"
+        elif w == 0:
+            lane = "calibration"
+        else:
+            lane = "demand"
+        if lane == "registrar": registrar += w
+        elif lane == "calibration": calibration += w
+        else: demand += w
+        print(f"  {rid:32s} {lane:11s} {w:5.1f}")
+    print(f"  EXTERNAL DEMAND TOTAL : {demand:5.1f}  (threshold >=4 at day 90)")
+    print(f"  CALIBRATION (L0+0)    : {calibration:5.1f}  (NOT demand evidence)")
+    print(f"  REGISTRAR-AUTHORED    : {registrar:5.1f}  (excluded)")
+    return demand
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    rows_dir = args[0] if args else "rows"
+    tag_spec = None
+    if "--rulebook-tag" in sys.argv:
+        i = sys.argv.index("--rulebook-tag")
+        if i + 1 < len(sys.argv): tag_spec = sys.argv[i + 1]
+    rulebook_gate(tag_spec)
+    rows = load(rows_dir)
+    for rid, r in rows.items(): base_check(rid, r)
+    gate_conjecture(rows); gate_duel(rows); gate_repair(rows)
+    scoreboard(rows)
+    print("CHECKER v0.3-MERGED DONE.")
+
+if __name__ == "__main__":
+    main()

@@ -1,1 +1,76 @@
-IyBSVUxFQk9PSy12MC4zIOKAlCBhbWVuZG1lbnQgKHYwLjIg55qE6K6w6LSm5L+u5q2j5p2h5qy+5LiN5Y+X5b2x5ZON77yb5pys54mI55Sf5pWI5pelID0gdGFnKzflpKnvvIzlkIwgQXJ0LjUg5bu26L+f57qq5b6LKQoKIyMgQXJ0LiAxMiDigJQgQ29uamVjdHVyZSBsYW5lICjnjJzmg7Pms6jlhozpgZMpCgpBbnkgZXh0ZXJuYWwgYWN0b3IgbWF5IHJlZ2lzdGVyIGNvbmplY3R1cmUgcm93cy4gTGFuZSBpcyBkZWNsYXJlZCBpbiBvYmplY3RfcmVnaXN0cmF0aW9uLmxhbmUgPSAiY29uamVjdHVyZSIKKHJlZ2lzdHJhci1zZWVkZWQgcm93cyByZW1haW4gbGFuZSA9ICJyZWdpc3RyeSIpLiBDb25qZWN0dXJlIHJvd3MgYXJlIGhlbGQgdG8gYSBTVFJJQ1RFUiBnYXRlIHRoYW4gcmVnaXN0cnkgcm93czoKCkMtMS4gcHJvcG9zaXRpb25fcmVnaXN0cmF0aW9uIE1VU1QgZGVjbGFyZSBzZXR0bGVtZW50X2NlcnRpZmljYXRlX2NsYXNzIOKIiCB7UGksIFUsIFNpZ21hfTogdGhlIGNsYXNzIG9mCiAgICAgY2VydGlmaWNhdGUgdGhhdCB3b3VsZCBzZXR0bGUgdGhlIGNsYWltLgpDLTIuIHByb3Bvc2l0aW9uX3JlZ2lzdHJhdGlvbiBNVVNUIGRlY2xhcmUgcmVmdXRhdGlvbl9zaGFwZTogYSBkZXNjcmlwdGlvbiBvZiB3aGF0IGEgY291bnRlci1jZXJ0aWZpY2F0ZQogICAgIGxvb2tzIGxpa2UgKOWNlei+ueWPr+WPjemps+aAp+WOn+WIme+8muWFiOWjsOaYjuWPjemps+mAmumBk+eahOW9oueKtu+8jOWGjeWjsOensOWGheWuuSkuCkMtMy4gTm8gY2VydGlmaWNhdGUtc2hhcGVkIGV4aXQgKEMtMSBBTkQgQy0yIG1pc3NpbmcpIOKGkiBQUiByZWplY3RlZC4gRXNzYXktc2hhcGVkIGNvbmplY3R1cmVzIGFyZSByZWZ1c2VkCiAgICAgYXQgdGhlIGdhdGU6IHRoaXMgaXMgdGhlIGFudGktbGVtb24gY2xhdXNlIGZvciB0aGUgYXR0YWNrIGxheWVyLCBhbmQgaXQgaXMgZGVsaWJlcmF0ZWx5IHN0cmljdGVyCiAgICAgdGhhbiB0aGUgbWFpbiByZWdpc3RlcidzIGdhdGUuCkMtNC4gSW52ZW50b3J5IGNhcDogYW4gYWN0b3IgbWF5IGhvbGQgYXQgbW9zdCAzIGNvbmplY3R1cmUtbGFuZSByb3dzIGluIFNVU1BFTkRFRC4gQ2xvc3VyZSAoVkVSSUZJRUQgb3IKICAgICBGQUxTSUZJRUQpIGZyZWVzIHRoZSBzbG90LiBIb2FyZGluZyB3aXRob3V0IGV4cG9zdXJlIGlzIHJlZnVzZWQuCkMtNS4gUmVnaXN0cmFyJ3Mgb3duIGNvbmplY3R1cmVzIGVudGVyIHRocm91Z2ggdGhlIHNhbWUgbGFuZSBhbmQgdGhlIHNhbWUgZ2F0ZSAoQXJ0LiA1IGRpc2NpcGxpbmUpLgoKIyMgQXJ0LiAxMyDigJQgRHVlbCBsaW5rcyAo5Yaz5paX5YWz57O7KQoKQSBkdWVsIGlzIGl0c2VsZiBhIHJvdyDigJQgb2JqZWN0X3JlZ2lzdHJhdGlvbi5saW5rX3R5cGUgPSAiZHVlbCIsIHdpdGggZmllbGRzIGR1ZWxfYSBhbmQgZHVlbF9iIChib3RoIHJvdyBpZHMpLgpJdHMgcHJvcG9zaXRpb246ICJkdWVsX2EgYW5kIGR1ZWxfYiBjYW5ub3QgYm90aCBob2xkICh1bmRlciB0aGVpciBzdGF0ZWQgY29uZGl0aW9ucykuIgpJdHMgc2V0dGxlbWVudCBjZXJ0aWZpY2F0ZSBpcyBhIFBpLWNsYXNzIGRlcml2YXRpb24gb2YgdGhlIGNvbnRyYWRpY3Rpb24uIEl0cyByZWZ1dGF0aW9uOiBhIGRlbW9uc3RyYXRpb24KdGhhdCBkdWVsX2Eg4oinIGR1ZWxfYiBpcyBjb25zaXN0ZW50IChlLmcuLCBieSBleGhpYml0aW5nIGNvbmRpdGlvbnMgdW5kZXIgd2hpY2ggYm90aCBob2xkKS4KCkQtMS4gTGluayB2YWxpZGl0eSBhdCByZWdpc3RyYXRpb246IGJvdGggZW5kcG9pbnRzIGV4aXN0LCBhcmUgZGlzdGluY3QsIGFyZSBTVVNQRU5ERUQsIGFuZCBubyBsaW5rIHJvdyBmb3IKICAgICB0aGUgc2FtZSB1bm9yZGVyZWQgcGFpciBhbHJlYWR5IGV4aXN0cy4gUmVmbGV4aXZlIG9yIGR1cGxpY2F0ZSBsaW5rcyBhcmUgcmVmdXNlZC4KRC0yLiBBIGR1ZWwgbGluayBtYXkgYmUgVkVSSUZJRUQgb25seSB3aGlsZSBCT1RIIGVuZHBvaW50cyBhcmUgU1VTUEVOREVEIChjaGVja2VyLWVuZm9yY2VkIGF0IHRyYW5zaXRpb24pLgpELTMuIER1ZWwgZWxpbWluYXRpb246IG9uY2UgYSBsaW5rIGlzIFZFUklGSUVELCB0aGUgZmlyc3Qgc3Vic2VxdWVudCBjbG9zdXJlIChWRVJJRklFRCkgb2YgZWl0aGVyIGVuZHBvaW50CiAgICAgYXV0by10cmFuc2l0aW9ucyB0aGUgb3RoZXIgdG8gRkFMU0lGSUVELCB3aXRoIGFuIGF1dG8gaGlzdG9yeSBlbnRyeToKICAgICBldmVudDogImR1ZWwgZWxpbWluYXRpb24iLCBhY3RvcjogInN5c3RlbSIsIGV2aWRlbmNlOiBbbGlua19yb3dfaWQsIGNsb3Npbmdfcm93X2lkXS4KICAgICBUaGUgZmxpcCBpcyBleGVjdXRlZCBieSB0aGUgdmVyaWZpY2F0aW9uIGVudHJ5IGF0IG1lcmdlIHRpbWU7IGl0IGlzIGlkZW1wb3RlbnQuCkQtNC4gQ3ljbGVzIChBLUIsIEItQywgQy1BKSBhcmUgcGVybWl0dGVkOyBlbGltaW5hdGlvbiBwcm9wYWdhdGVzIHRyYW5zaXRpdmVseS4KRC01LiBBIFZFUklGSUVEIGxpbmsgd2l0aCBvbmUgZW5kcG9pbnQgYWxyZWFkeSBGQUxTSUZJRUQgaXMgdm9pZCAobGluayBhdXRvLWRpc3NvbHZlcyB0byBTVVNQRU5ERUQgd2l0aCBub3RlKS4KCiMjIEFydC4gMTQg4oCUIFJlcGFpciBzY29yaW5nICjkv67lpI3orqHliIYpCgpSLTEuIEEgRkFMU0lGSUVEIGNvbmplY3R1cmUtbGFuZSByb3cgbWF5IGJlIHJlcGFpcmVkOiB0aGUgYXV0aG9yIHJlZ2lzdGVycyBhIE5FVyByb3cgd2l0aCByZXBsYWNlcyA9IDxjb3Jwc2UgaWQ+LgogICAgIFRoZSBjb3Jwc2UgaXMgbmV2ZXIgZWRpdGVkIG9yIGRlbGV0ZWQ7IGl0IHJlbWFpbnMgYSBwdWJsaWMgZXhoaWJpdCAoZmFpbHVyZS10by1hc3NldCkuClItMi4gQ2hlY2tlci1lbmZvcmNlZCByZXBhaXIgY29udGVudDogdGhlIHJlcGFpciByb3cncyBoaXN0b3J5IE1VU1QgY29udGFpbiBvbmUgcmVzcG9uc2UgZW50cnkgcGVyCiAgICAgcmVmdXRhdGlvbiBjZXJ0aWZpY2F0ZSB0aGF0IGtpbGxlZCB0aGUgY29ycHNlOiBlaXRoZXIgImFjY2VwdGVkIGFzIGRlZmVjdCIgKHdpdGggY29uZGl0aW9uLWRlcHRoIG5vdGUpCiAgICAgb3IgImNvbnRlc3RlZCIgKHdpdGggY291bnRlci1yZWZlcmVuY2UpLiByZXNwb25zZV9jb3VudCA9PSBjb3Jwc2UgcmVmdXRhdGlvbl9jb3VudCwgb3IgdGhlIFBSIGlzIHJlZnVzZWQuClItMy4gVGhlIHJlcGFpciByb3cgTVVTVCBjYXJyeSBhbiB1cGRhdGVkIHJlZnV0YXRpb25fc2hhcGUgKHRoZSBvbGQgYXR0YWNrIHN1cmZhY2UgaXMgcGF0Y2hlZCBieSBkZWZpbml0aW9uKS4KUi00LiBXZWlnaHRzIChBcnQuIDkgYW1lbmRtZW50KTogZmlyc3QtdGltZSBjb25qZWN0dXJlIGNsb3N1cmUgPSBjbGFzcyB3ZWlnaHQgKFBpIDEwIC8gVSA4IC8gU2lnbWEgNCkuCiAgICAgUmVwYWlyIGNsb3N1cmUgPSBjbGFzcyB3ZWlnaHQgw5cgMC41XmdlbmVyYXRpb24gKGdlbmVyYXRpb24gPSBsZW5ndGggb2YgdGhlIHJlcGxhY2VzLWNoYWluKS4KICAgICBSZXBhaXItYWNrbm93bGVkZ21lbnQgd29yayAoUi0yIHJlc3BvbnNlcykgPSBMMiB3ZWlnaHQgZWFjaCwgY2FwcGVkIGF0IDYgcGVyIHJlcGFpciByb3cuClItNS4gT25seSB0aGUgb3JpZ2luYWwgY2xhaW1hbnQgKHRyYWlsZXIgbWF0Y2gpIG1heSByZXBhaXIgdGhlaXIgb3duIGNvcnBzZS4gUmVwYWlyIGNoYWlucyAodjMgcmVwYWlyaW5nIHYyKQogICAgIGFyZSBwZXJtaXR0ZWQ7IGRlY2F5IGFwcGxpZXMgbXVsdGlwbGljYXRpdmVseS4KUi02LiBSZXBhaXIgcm93cyBhcmUgYXR0YWNrYWJsZSB1bmRlciB0aGUgc2FtZSBydWxlcyBhcyBmaXJzdC10aW1lIGNvbmplY3R1cmVzICh0aGUgZ2FtZSBjb250aW51ZXMpLgoKIyMgQXJ0LiA5IGFtZW5kbWVudCAoc2NvcmluZywgdjAuMykKCnwgbGFuZSAvIGFjdCB8IHdlaWdodCB8CnwtLS18LS0tfAp8IHJlZ2lzdHJ5LWxhbmUgKHJlZ2lzdHJhciByb3dzKSB8IGRpc3BsYXkgb25seSDigJQgbmV2ZXIgZGVtYW5kIGV2aWRlbmNlICh1bmNoYW5nZWQpIHwKfCBjb25qZWN0dXJlIGZpcnN0IGNsb3N1cmUgfCBQaSAxMCAvIFUgOCAvIFNpZ21hIDQgfAp8IGR1ZWwtbGluayBjb250cmFkaWN0aW9uIHByb29mIHwgUGkgMTAgfAp8IGR1ZWwgZWxpbWluYXRpb24gKHN5c3RlbSBmbGlwKSB8IG5vIHNlcGFyYXRlIHNjb3JlIOKAlCB0aGUgY2xvc3VyZSBhbHJlYWR5IHNjb3JlZCB8CnwgcmVmdXRhdGlvbiAoYW55IGxhbmUpIHwgcGFyaXR5OiBzYW1lIHdlaWdodCBhcyB0aGUgY2VydGlmaWNhdGUgY2xhc3Mga2lsbGVkICh1bmNoYW5nZWQpIHwKfCByZXBhaXIgY2xvc3VyZSB8IGNsYXNzIHdlaWdodCDDlyAwLjVeZ2VuZXJhdGlvbiB8CnwgcmVwYWlyLWFja25vd2xlZGdtZW50IHJlc3BvbnNlcyB8IEwyID0gMyBlYWNoLCBjYXAgNiBwZXIgcmVwYWlyIHJvdyB8CnwgTDAgYWxpZ25tZW50IHwgMCwgY2FsaWJyYXRpb24gbGFuZSAodW5jaGFuZ2VkKSB8CgoKIyMgQXJ0LiAxMyBhbWVuZG1lbnQgKGR1ZWwgbGlmZWN5Y2xlLCB2MC4zLWZpeCkKCkQtMi9ELTMvRC01IHRpbWluZyBzZW1hbnRpY3MsIGFzIGVuZm9yY2VkIGJ5IHRoZSBtZXJnZWQgY2hlY2tlcjoKLSBsaW5rX3BoYXNlIOKIiCB7UEVORElORywgQUNUSVZFLCBTUEVOVCwgVk9JRH0sIGZpZWxkIG9mIG9iamVjdF9yZWdpc3RyYXRpb24uCi0gQUNUSVZFOiBsaW5rIFZFUklGSUVEIHdoaWxlIGJvdGggZW5kcG9pbnRzIFNVU1BFTkRFRCAoY2hlY2tlZCBhdCBldmVyeSBydW4pLgotIFNQRU5UOiBmaXJzdCBlbmRwb2ludCBjbG9zdXJlLiBUaGUgY2xvc2luZyBQUiBNVVNUIGNhcnJ5IHRoZSBwYXJ0bmVyIHJvdydzCiAgZHVlbC1lbGltaW5hdGlvbiBlbnRyeSAoZXZlbnQ6ICJkdWVsIGVsaW1pbmF0aW9uIiwgYWN0b3I6ICJzeXN0ZW0iLCBldmlkZW5jZTogW2xpbmtfaWQsCiAgY2xvc2luZ19yb3dfaWRdKS4gUmVqZWN0aW9uIG90aGVyd2lzZSDigJQgZmxpcHMgYXJlIHRyYW5zYWN0aW9uYWwsIG5ldmVyIHNpbGVudC4KLSBWT0lEOiBhbiBlbmRwb2ludCByZWZ1dGVkIGJ5IGFuIGluZGVwZW5kZW50IChub24tZHVlbCkgcmVmdXRhdGlvbiBkaXNzb2x2ZXMgdGhlIGxpbms7CiAgdGhlIHN1cnZpdmluZyBlbmRwb2ludCBpcyB1bmFmZmVjdGVkLgotIEN5Y2xlcyBwcm9wYWdhdGUgdHJhbnNpdGl2ZWx5IHRvIGZpeHBvaW50IChjaGVja2VyIGl0ZXJhdGVzKS4KLSBkdWVsX2EgLyBkdWVsX2IgcmVmZXJlbmNlIHJvd19pZCB2YWx1ZXMgKG5vdCBmaWxlbmFtZXMpOyBhIGxpbmsgbWF5IG5vdCByZWZlcmVuY2UgaXRzZWxmLgo=
+# RULEBOOK-v0.3 — amendment (v0.2 的记账修正条款不受影响；本版生效日 = tag+7天，同 Art.5 延迟纪律)
+
+## Art. 12 — Conjecture lane (猜想注册道)
+
+Any external actor may register conjecture rows. Lane is declared in object_registration.lane = "conjecture"
+(registrar-seeded rows remain lane = "registry"). Conjecture rows are held to a STRICTER gate than registry rows:
+
+C-1. proposition_registration MUST declare settlement_certificate_class ∈ {Pi, U, Sigma}: the class of
+     certificate that would settle the claim.
+C-2. proposition_registration MUST declare refutation_shape: a description of what a counter-certificate
+     looks like (单边可反驳性原则：先声明反驳通道的形状，再声称内容).
+C-3. No certificate-shaped exit (C-1 AND C-2 missing) → PR rejected. Essay-shaped conjectures are refused
+     at the gate: this is the anti-lemon clause for the attack layer, and it is deliberately stricter
+     than the main register's gate.
+C-4. Inventory cap: an actor may hold at most 3 conjecture-lane rows in SUSPENDED. Closure (VERIFIED or
+     FALSIFIED) frees the slot. Hoarding without exposure is refused.
+C-5. Registrar's own conjectures enter through the same lane and the same gate (Art. 5 discipline).
+
+## Art. 13 — Duel links (决斗关系)
+
+A duel is itself a row — object_registration.link_type = "duel", with fields duel_a and duel_b (both row ids).
+Its proposition: "duel_a and duel_b cannot both hold (under their stated conditions)."
+Its settlement certificate is a Pi-class derivation of the contradiction. Its refutation: a demonstration
+that duel_a ∧ duel_b is consistent (e.g., by exhibiting conditions under which both hold).
+
+D-1. Link validity at registration: both endpoints exist, are distinct, are SUSPENDED, and no link row for
+     the same unordered pair already exists. Reflexive or duplicate links are refused.
+D-2. A duel link may be VERIFIED only while BOTH endpoints are SUSPENDED (checker-enforced at transition).
+D-3. Duel elimination: once a link is VERIFIED, the first subsequent closure (VERIFIED) of either endpoint
+     auto-transitions the other to FALSIFIED, with an auto history entry:
+     event: "duel elimination", actor: "system", evidence: [link_row_id, closing_row_id].
+     The flip is executed by the verification entry at merge time; it is idempotent.
+D-4. Cycles (A-B, B-C, C-A) are permitted; elimination propagates transitively.
+D-5. A VERIFIED link with one endpoint already FALSIFIED is void (link auto-dissolves to SUSPENDED with note).
+
+## Art. 14 — Repair scoring (修复计分)
+
+R-1. A FALSIFIED conjecture-lane row may be repaired: the author registers a NEW row with replaces = <corpse id>.
+     The corpse is never edited or deleted; it remains a public exhibit (failure-to-asset).
+R-2. Checker-enforced repair content: the repair row's history MUST contain one response entry per
+     refutation certificate that killed the corpse: either "accepted as defect" (with condition-depth note)
+     or "contested" (with counter-reference). response_count == corpse refutation_count, or the PR is refused.
+R-3. The repair row MUST carry an updated refutation_shape (the old attack surface is patched by definition).
+R-4. Weights (Art. 9 amendment): first-time conjecture closure = class weight (Pi 10 / U 8 / Sigma 4).
+     Repair closure = class weight × 0.5^generation (generation = length of the replaces-chain).
+     Repair-acknowledgment work (R-2 responses) = L2 weight each, capped at 6 per repair row.
+R-5. Only the original claimant (trailer match) may repair their own corpse. Repair chains (v3 repairing v2)
+     are permitted; decay applies multiplicatively.
+R-6. Repair rows are attackable under the same rules as first-time conjectures (the game continues).
+
+## Art. 9 amendment (scoring, v0.3)
+
+| lane / act | weight |
+|---|---|
+| registry-lane (registrar rows) | display only — never demand evidence (unchanged) |
+| conjecture first closure | Pi 10 / U 8 / Sigma 4 |
+| duel-link contradiction proof | Pi 10 |
+| duel elimination (system flip) | no separate score — the closure already scored |
+| refutation (any lane) | parity: same weight as the certificate class killed (unchanged) |
+| repair closure | class weight × 0.5^generation |
+| repair-acknowledgment responses | L2 = 3 each, cap 6 per repair row |
+| L0 alignment | 0, calibration lane (unchanged) |
+
+
+## Art. 13 amendment (duel lifecycle, v0.3-fix)
+
+D-2/D-3/D-5 timing semantics, as enforced by the merged checker:
+- link_phase ∈ {PENDING, ACTIVE, SPENT, VOID}, field of object_registration.
+- ACTIVE: link VERIFIED while both endpoints SUSPENDED (checked at every run).
+- SPENT: first endpoint closure. The closing PR MUST carry the partner row's
+  duel-elimination entry (event: "duel elimination", actor: "system", evidence: [link_id,
+  closing_row_id]). Rejection otherwise — flips are transactional, never silent.
+- VOID: an endpoint refuted by an independent (non-duel) refutation dissolves the link;
+  the surviving endpoint is unaffected.
+- Cycles propagate transitively to fixpoint (checker iterates).
+- duel_a / duel_b reference row_id values (not filenames); a link may not reference itself.
