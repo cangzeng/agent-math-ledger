@@ -5,8 +5,19 @@
 The delivered v0.3 checker was NOT a full replacement. Dropped on-chain gates, each restored:
 history append-only + timestamps; F2 transition legality; empty-rows hard FAIL; beacon-row
 requirement; Article 4 (I- class) gate; three-lane scoreboard (demand / calibration /
-registrar, dual legacy reading); --rulebook-tag parameter. Additionally its demand figure
-had regressed to "sum of all VERIFIED rows". All restored verbatim from on-chain source.
+registrar); --rulebook-tag parameter.
+CORRECTION (second-channel flag, accepted): the merged scoreboard prints three lanes only;
+it does NOT carry the on-chain v0.2 hardcoded LEGACY line. The preregister's "both readings
+printed permanently" commitment is satisfied differently: at day-90 the verdict runs BOTH
+pinned checkers (v0.1-rulebook@de9e9e9e5be70a5b504374b85a5b4b9d4a9484a1 for the defective-lane
+reading, v0.3-rulebook@<tag> for the corrected reading) and prints both demand totals.
+No single checker carries both. TAG NAME FIX (second-channel, 2026-11-28): an earlier draft
+said "v0.2@de9e9e9e", which mismatches the remote tag — de9e9e9e is v0.1-rulebook (no
+closure-actor rule, no LEGACY line, reads 0.0); v0.2-rulebook is
+545160707e7acc34c2fdd64da622721a055a739b. The defective-lane instrument is therefore
+v0.1-rulebook@de9e9e9e, as the v0.2 dual-reading commitment itself specifies ("under v0.1's
+defective instrument ... reads as 0.0"). Additionally its demand figure had regressed to
+"sum of all VERIFIED rows". All restored verbatim from on-chain source.
 
 ## 2. Real fixes (beyond restoration)
 
@@ -27,7 +38,10 @@ had regressed to "sum of all VERIFIED rows". All restored verbatim from on-chain
 - Smoke matrix from authoring session (all PASS): valid accept; no-tag reject; illegal
   VERIFIED->FALSIFIED reject; empty rows reject; self-reflexive duel reject; missing endpoint
   reject; valid duel accept; conjecture essay-gate reject.
+- Final second-channel audit: 33/33 PASS with REASON MATCHING (each poison must fail on its
+  own gate, not on a prerequisite error). Audit artefacts: _audit_v03_clean.py, _audit_env/.
 
 ## 4. Schedule (unchanged)
 
 Tag v0.3 no earlier than 2026-12-05; effective tag+7 days (2026-12-12 minimum).
+See CUTOVER-2026-12-05.md for the ordered cutover checklist.
