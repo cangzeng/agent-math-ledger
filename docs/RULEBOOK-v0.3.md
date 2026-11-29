@@ -182,7 +182,8 @@ That is the dividing line, written down so it is never blurred again.
 18.4 Table governance: the table changes only via revision proposals, same channel as
 the rulebook. Silent edits are violations. Entries are claims and carry refutation shapes.
 
-18.5 **Implementation status — stated because the alternative is a lie.** The gate in
+18.5 (cited elsewhere in the register as **Art. 18.5**) **Implementation status — stated
+because the alternative is a lie.** The gate in
 18.3 is specified and NOT implemented. No row declares n_required and no backend is
 registered, so a comparison today would compare (0, absent) and pass everything
 unconditionally: a gate that cannot fail is a producer of false green, not a check.

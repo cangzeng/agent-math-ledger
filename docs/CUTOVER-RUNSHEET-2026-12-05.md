@@ -111,9 +111,11 @@ of the gate, not a bug to patch before the cutover; the binding is done by hand 
       This is the number the day-90 verdict will print for lane 1 — it is now reproducible, and
       that is the whole point of S0.
 
-- [ ] **S0.5** Push `rows/ROW-2026-0023..0030.json` with commit message
+- [x] **S0.5** Push `rows/ROW-2026-0023..0030.json` with commit message
       `normalize registration event vocabulary so frozen instruments can parse rows 0023-0030`.
-      Record the commit sha: `________________` (filled on push).
+      **Observed:** pushed in `543e4e18bf922861b4b248e5b5b6e369f7caeb0a` (batched with the
+      amendment and the run sheet; message covers all three). Remote re-read of
+      `rows/ROW-2026-0023.json` at that commit: `history[0].event == "registered"`, actor `registrar`.
 
 ## S1 — Freeze the rulebook
 
