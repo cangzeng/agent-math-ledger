@@ -1,0 +1,58 @@
+{
+  "row_id": "ROW-2026-0043",
+  "object_registration": {
+    "class": "S",
+    "name": "NI-09: effective-freedom scaling laws in deep networks",
+    "formal_object_status": "mined-open-item",
+    "lane": "registry",
+    "af_cell": "NI-09",
+    "text": "深度网络的等效自由度／分辨率指标标度律目前是条件性框架；此格要在真实训练运行（GPU＋trace）上验标度指数是否落在注册带内。",
+    "statement_en": "The scaling laws for effective degrees of freedom / resolution index in deep nets are given as a conditional framework; this cell verifies on real training runs (GPU plus traces) whether the scaling exponents land in the registered band.",
+    "source_anchor": "negative-information-corpus/QUESTIONS.md@b16cab2ab3dca678830829a162b49fc76c054a4f:\"Q9\"",
+    "volume": "K"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "深度网络的等效自由度／分辨率指标标度律目前是条件性框架；此格要在真实训练运行（GPU＋trace）上验标度指数是否落在注册带内。",
+    "statement_en": "The scaling laws for effective degrees of freedom / resolution index in deep nets are given as a conditional framework; this cell verifies on real training runs (GPU plus traces) whether the scaling exponents land in the registered band.",
+    "settlement_certificate_class": "Sigma",
+    "refutation_shape": "a training run where the measured exponents fall outside the registered band, with traces attached",
+    "failure_branch_pays": "an out-of-band run = refutation with traces; an in-band run = Sigma receipt; a run whose traces cannot be reproduced is not a reading",
+    "source_anchor_zh": "negative-information-corpus/AGENT-FACING.md@b16cab2ab3dca678830829a162b49fc76c054a4f:\"NI-09\""
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: mined from the volume's own open statement, anchored at the corpus",
+      "L1": "partial: receipt shape stated, fixtures not yet produced",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering of the volume's own open statement; the volume's wording is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own problem statement",
+      "receipt shape and failure branch with weight"
+    ],
+    "missing": [
+      "the training runs and their traces"
+    ]
+  },
+  "budget": {
+    "t": "weeks",
+    "L": "1 row",
+    "k": "1",
+    "E": "GPU time plus trace storage; exponents registered before the run"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-29T05:20:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "negative-information series mining, batch 2. Inventory cell (lane=registry), not conjecture inventory: the C-4 cap is untouched and this row is not one of the registrar's own theses. Renumbered from ROW-2026-0033 to ROW-2026-0043 because 0033 holds the staged AER-1 bridge and 0034 holds the backend-faithfulness amendment."
+    }
+  ]
+}

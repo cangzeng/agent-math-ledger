@@ -1,0 +1,58 @@
+{
+  "row_id": "ROW-2026-0037",
+  "object_registration": {
+    "class": "S",
+    "name": "NI-03: tame/wild order parameters (quiver orbit counts)",
+    "formal_object_status": "mined-open-item",
+    "lane": "registry",
+    "af_cell": "NI-03",
+    "text": "对广义 Kronecker 箭图在 F_q 阶梯上验 Kac 多项式轨道计数 alpha(N) ≥ cN² 对 beta(N)=O(log N)；用 GAP 抽取一个零星群的 p-局部融合系统作为拒绝截面。",
+    "statement_en": "Verify the Kac-polynomial orbit counts alpha(N) >= c N^2 against beta(N) = O(log N) for generalized Kronecker quivers over a registered F_q ladder, plus p-local fusion-system extraction for one sporadic group in GAP.",
+    "source_anchor": "negative-information-corpus/QUESTIONS.md@b16cab2ab3dca678830829a162b49fc76c054a4f:\"Q3\"",
+    "volume": "J"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对广义 Kronecker 箭图在 F_q 阶梯上验 Kac 多项式轨道计数 alpha(N) ≥ cN² 对 beta(N)=O(log N)；用 GAP 抽取一个零星群的 p-局部融合系统作为拒绝截面。",
+    "statement_en": "Verify the Kac-polynomial orbit counts alpha(N) >= c N^2 against beta(N) = O(log N) for generalized Kronecker quivers over a registered F_q ladder, plus p-local fusion-system extraction for one sporadic group in GAP.",
+    "settlement_certificate_class": "Sigma",
+    "refutation_shape": "alpha(N) < c N^2 at some rung on the registered ladder, or a fusion-system extraction that fails to close for the chosen sporadic group",
+    "failure_branch_pays": "a rung where the inequality fails = refutation with the orbit table attached; a failed fusion-system closure = refutation of the extraction, not of the group",
+    "source_anchor_zh": "negative-information-corpus/AGENT-FACING.md@b16cab2ab3dca678830829a162b49fc76c054a4f:\"NI-03\""
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: mined from the volume's own open statement, anchored at the corpus",
+      "L1": "partial: receipt shape stated, fixtures not yet produced",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering of the volume's own open statement; the volume's wording is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own problem statement",
+      "receipt shape and failure branch with weight"
+    ],
+    "missing": [
+      "orbit-count tables over the full q ladder, the GAP fusion-system extraction"
+    ]
+  },
+  "budget": {
+    "t": "weeks",
+    "L": "1 row",
+    "k": "2",
+    "E": "GAP/Magma orbit counting; q ladder fixed before the run"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-29T05:20:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "negative-information series mining, batch 2. Inventory cell (lane=registry), not conjecture inventory: the C-4 cap is untouched and this row is not one of the registrar's own theses. Renumbered from ROW-2026-0033 to ROW-2026-0037 because 0033 holds the staged AER-1 bridge and 0034 holds the backend-faithfulness amendment."
+    }
+  ]
+}
