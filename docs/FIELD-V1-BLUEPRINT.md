@@ -49,6 +49,12 @@ Potential landscape, gradient map, repair-wave tracker, degree distribution.
 Derived-from-public-data only; editorial ranking forbidden (an editorial field instrument
 would be a central agent wearing a dashboard costume).
 
+**First derived view (pre-registered, NOT built): collusion graph.** Closure-edge
+reciprocity density plus temporal clustering of closures between the same actor set.
+Derived-only, no editorial ranking, no new mechanism. It activates only with the Layer 3
+trigger (first repair chain / v2 row registered); building it earlier would be treatment
+before the discriminator fires.
+
 ## 4. Layer 4 — variation engine (tension mining, permanent bounty class)
 
 Standing bounty: mine quote-anchored tension pairs from the corpus; each pair enters the

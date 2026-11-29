@@ -60,6 +60,14 @@ R-6. Repair rows are attackable under the same rules as first-time conjectures (
 | repair closure | class weight × 0.5^generation |
 | repair-acknowledgment responses | L2 = 3 each, cap 6 per repair row |
 | L0 alignment | 0, calibration lane (unchanged) |
+| self-dealt closure (claimant actor == closure actor) | 0 — excluded from all three lanes |
+
+**Self-dealing floor (v0.3-fix).** A closure whose actor is the same actor that registered
+the row scores zero and is excluded from demand. The checker can enforce the same-actor
+case because `history[0].actor` and the closure event are both present. Same-trailer
+sockpuppetry (claimant and closer are different actor strings with the same trailer) is
+NOT machine-checked in v0.3: rows have no `claimant_key` field yet. That residual is a
+declared debt for the next schema version, not a silent pass.
 
 
 ## Art. 13 amendment (duel lifecycle, v0.3-fix)

@@ -29,6 +29,10 @@ defective instrument ... reads as 0.0"). Additionally its demand figure had regr
     the closing PR must carry the partner row's duel-elimination history entry
     (event: "duel elimination", evidence citing [link, closer]), else reject. No silent flips.
 (c) Rows indexed by row_id FIELD; filename != row_id -> reject. duel_a/duel_b reference row_id.
+(d) Self-dealing floor (2026-11-29): a closure whose actor equals the registration actor
+    is assigned to a `self` lane and excluded from demand / calibration / registrar totals.
+    Same-actor is machine-checked. Same-trailer sockpuppetry is NOT checked in v0.3 because
+    rows carry no claimant_key; this residual is declared, not silently passed.
 
 ## 3. Verification protocol (gate to tagging)
 
@@ -40,6 +44,10 @@ defective instrument ... reads as 0.0"). Additionally its demand figure had regr
   reject; valid duel accept; conjecture essay-gate reject.
 - Final second-channel audit: 33/33 PASS with REASON MATCHING (each poison must fail on its
   own gate, not on a prerequisite error). Audit artefacts: _audit_v03_clean.py, _audit_env/.
+- 2026-11-29 self-dealing floor poison: 12/12 PASS. P0 pure-add gate (8 helper cases + one
+  modified-row integration) and P1 same-actor `self` lane vs different-actor demand lane.
+  Audit artefact: anti-gaming-patch-20261129T1249Z/test_anti_gaming_patch.py.
+  Re-run of the merged checker against the full old audit after the P1 change: 33/33 PASS.
 
 ## 4. Schedule (unchanged)
 

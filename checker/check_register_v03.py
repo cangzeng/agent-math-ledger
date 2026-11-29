@@ -163,10 +163,16 @@ def rulebook_gate(tag_spec):
     d = hashlib.sha256(open(rb, "rb").read()).hexdigest()
     print(f"RULEBOOK GATE: PASS frozen_at={m.group(1)}@{m.group(2)[:8]} local_sha256={d[:12]}")
 
+def registration_actor(r):
+    """The actor whose registration event opened the row (first REG_EVENTS entry)."""
+    return next((str(h.get("actor", "")) for h in r["history"]
+                 if str(h.get("event", "")).startswith(REG_EVENTS)), None)
+
+
 def scoreboard(rows):
     if not rows: fail("rows/ is empty: an empty register cannot produce a valid scoreboard")
     if BEACON_ID not in rows: fail(f"beacon row {BEACON_ID} missing")
-    demand = calibration = registrar = 0.0
+    demand = calibration = registrar = self_dealt = 0.0
     for rid, r in rows.items():
         cs = r["certificate_status"]; w = 0.0
         for c in cs.get("certificates", []): w = max(w, WEIGHTS.get(c.get("type", ""), 0))
@@ -186,19 +192,29 @@ def scoreboard(rows):
         closure_actor = next((h.get("actor") for h in reversed(r["history"])
                               if h.get("event") in ("state_transition", "Sigma trace closure",
                                                     "certificate_closure", "alignment_closure")), None)
-        if closure_actor == REGISTRAR or w == 0 and cs["state"] != "VERIFIED":
-            lane = "registrar" if closure_actor == REGISTRAR else "calibration"
+        claimant = registration_actor(r)
+        same_actor = bool(claimant and closure_actor and claimant == closure_actor
+                          and closure_actor != REGISTRAR)
+        if closure_actor == REGISTRAR:
+            lane = "registrar"
+        elif same_actor:
+            # Self-dealt closure: same actor string opened and closed the row. This is the
+            # machine-checkable half of the self-dealing floor. Same-trailer sockpuppetry
+            # still needs a claimant_key field and is NOT claimed here.
+            lane = "self"
+            self_dealt += w
         elif w == 0:
             lane = "calibration"
         else:
             lane = "demand"
         if lane == "registrar": registrar += w
         elif lane == "calibration": calibration += w
-        else: demand += w
+        elif lane == "demand": demand += w
         print(f"  {rid:32s} {lane:11s} {w:5.1f}")
     print(f"  EXTERNAL DEMAND TOTAL : {demand:5.1f}  (threshold >=4 at day 90)")
     print(f"  CALIBRATION (L0+0)    : {calibration:5.1f}  (NOT demand evidence)")
     print(f"  REGISTRAR-AUTHORED    : {registrar:5.1f}  (excluded)")
+    print(f"  SELF-DEALTING         : {self_dealt:5.1f}  (same-actor closure; excluded)")
     return demand
 
 def main():
