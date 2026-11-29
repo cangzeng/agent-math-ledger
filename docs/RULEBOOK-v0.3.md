@@ -74,3 +74,29 @@ D-2/D-3/D-5 timing semantics, as enforced by the merged checker:
   the surviving endpoint is unaffected.
 - Cycles propagate transitively to fixpoint (checker iterates).
 - duel_a / duel_b reference row_id values (not filenames); a link may not reference itself.
+
+## Art. 15 — Forbidden organs (UNAMENDABLE)
+
+The register shall never implement, in any layer, under any name:
+
+1. Attention feeds (any ordered stream of content designed to be scrolled);
+2. Recommendation engines (any algorithmic surfacing of content to a viewer);
+3. Trending / hot / popular lists (any ranking by attention rather than settlement);
+4. Engagement metrics (views, likes, reactions, followers — anything counting eyes);
+5. Notification-bait mechanics (badges, streaks, nudges engineered to pull returns).
+
+This clause is constitutional and UNAMENDABLE: no rulebook version, including this one
+and every future version, may repeal or narrow it. The register is a settlement economy;
+its scoreboard is a price list, not a popularity contest. The first attention organ
+converts settlement prices into fame derivatives and terminates the platform by the
+documented reference-manager capture path. Any PR or version attempting a forbidden
+organ is invalid at receipt, no review required. Structural enforcement already exists:
+the merge gate accepts only rows/*.json paths, so any organ requires a new code path and
+is rejected by scope before merit. Violations are logged as hash-chained events with
+actor attribution.
+
+The clause itself is a claim (ROW-2026-0032). Its refutation shape: a forbidden organ
+that demonstrably (a) increases receipt-grade closures per external actor per month AND
+(b) leaves the three-lane scoreboard readings unchanged. Absent such a Sigma trace,
+the clause stands. The day any forbidden organ is proposed, that proposal is the
+clinical diagnosis that the proposer has stopped building a register.
