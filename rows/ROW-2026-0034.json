@@ -1,0 +1,56 @@
+{
+  "row_id": "ROW-2026-0034",
+  "object_registration": {
+    "class": "S",
+    "lane": "constitutional",
+    "status": "registered",
+    "text": "后端忠实修正案（Art. 0 + Art. 16-20）：出界不等于错；每次闭合须携 auto_verifiable_tier；Pi 需求积分须两个独立逻辑基础；n_required ≤ n_supplied 的资格闸（规格未实现）；两条禁止推理与跨逻辑双通道不可修正。",
+    "statement_en": "Backend-faithfulness amendment (Art. 0 + Art. 16-20): out of scope is not false; every closure carries an auto_verifiable_tier; Pi demand credit needs two independent logical bases; n_required <= n_supplied is a qualification gate (specified, not implemented); two forbidden inferences and cross-logic dual-channel are unamendable.",
+    "source_anchor": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md (staged for the 2026-12-05 cutover, same tag discipline as Art. 15); docs/RULEBOOK-v0.3.md Art. 0, 16-20 and the enforcement-status table"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "登记处能审计工具的适用范围而不审计内容真值：资格（两个已登记整数的比较）可机检，真值仍归对抗经济定价。若此划分成立，工具越界就是可登记、可路由、可悬赏的债务，而不是只能被哲学地抱怨的污染。",
+    "statement_en": "The register can audit a tool's applicability range without auditing content truth: qualification (a comparison of two registered integers) is machine-checkable while truth stays priced by the adversarial economy. If the division holds, a tool's scope violation becomes a registrable, routable, bounty-bearing debt rather than a philosophical complaint.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a backend whose registered n_supplied understates its actual auto-verifiable order on some content class (the table entry falls), OR a d_deficit rejection of a closure whose n_required was itself mis-declared low in a way merge time could have caught (the gate gains a checkable input); either trace voids the division as stated"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: amendment document and RULEBOOK-v0.3 Art. 0/16-20 staged locally",
+      "L1": "partial: five articles plus an enforcement-status table that names which of them are unbuilt",
+      "L2": "open: no backend registered, no row declares n_required, no refutation trace exists",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "backend scope table v0.1 with six entries, all SUSPENDED",
+      "per-entry refutation shape for the table",
+      "explicit statement of what is not implemented (Art. 18.5)",
+      "legacy closure named rather than silently exempted (ROW-2026-0006)"
+    ],
+    "missing": [
+      "any registered backend (no Lean/Coq/Agda/Rzk/Arend closure exists)",
+      "any row declaring n_required >= 1, which is the implementation trigger for the d_deficit gate",
+      "any fired discriminator / violation event"
+    ]
+  },
+  "budget": {
+    "t": "unbounded",
+    "L": "1 row",
+    "k": "3",
+    "E": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md; docs/RULEBOOK-v0.3.md enforcement-status table; three-lane scoreboard"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-29T05:10:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "Backend-faithfulness amendment staged locally as part of the 12-05 cutover batch. Not effective before 2026-12-12. Lane is constitutional: this row is an instrument clause, not conjecture inventory, so the C-4 inventory cap (3) was NOT raised and is not dodged — the register holds 3 conjecture-lane rows plus this constitutional Pi claim, and converting this row to an ordinary conjecture would count it against the cap. Art. 18.5 explicitly records that the d_deficit gate is specified and not implemented, so that no reader mistakes a written article for a passing check."
+    }
+  ]
+}

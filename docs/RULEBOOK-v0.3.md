@@ -108,3 +108,122 @@ that demonstrably (a) increases receipt-grade closures per external actor per mo
 (b) leaves the three-lane scoreboard readings unchanged. Absent such a Sigma trace,
 the clause stands. The day any forbidden organ is proposed, that proposal is the
 clinical diagnosis that the proposer has stopped building a register.
+
+## Art. 0 — First principle of the backend-faithfulness amendment
+
+**Out of scope is not false.** A backend used outside its registered applicability range
+does not produce an approximate result; it produces an unregistered-premise naked claim.
+The offense is the scope violation, not the tool. A pass from a 0-path kernel certifies
+the discrete shell is legal; it certifies nothing about pi_2 and above. Per Vol G, the
+fidelity spectrum cap: any translation into a 0-path kernel reaches at most first-order
+fidelity, and auto-verifiable fidelity is strictly zeroth-order.
+
+## Art. 16 — Fidelity tiers (auto-verifiable order of every closure)
+
+16.1 Every Pi/U/Sigma closure registered on or after 2026-12-12 MUST carry
+`auto_verifiable_tier` in its certificate object: 0 = discrete-equality content
+(0-path definitional equality); 1 = groupoid-level content (1-path,
+univalence-assisted); 2 = higher-coherent content (pi_2 and above).
+
+16.2 A closure whose backend's registered n_supplied is 0 (Art. 18) while the row's
+n_required is >= 2 receives tier 0 REGARDLESS of the backend's own report, and the row
+MUST NOT print VERIFIED from that certificate alone: it stays SUSPENDED with the slot
+marked backend-limited. This is Art. 3 (per-layer issuance) applied one layer down —
+the checker verifies shape, the backend verifies the shell, neither verifies homotopy.
+
+16.3 Legacy closure, declared not exempted: ROW-2026-0006 carries the register's only
+pre-existing certificate (Sigma, Lucas-Lehmer trace, residue 0, VERIFIED) and no tier.
+It predates this article. It is named here rather than silently grandfathered, it is not
+edited in place because VERIFIED rows are appended to and never rewritten, and no later
+closure may cite it as precedent for a missing tier.
+
+## Art. 17 — Multi-backend demand rule (ecosystem, not selection)
+
+17.1 Demand-lane credit for a Pi closure requires closures under TWO backends of
+independent logical bases (verification-type / construction-type / synthetic-type; any
+two distinct niches). A single-backend closure is displayed in the calibration lane with
+its tier visible and earns no demand weight. Cross-backend consistency:
+C_cross = P(T_i AND T_j) / (P(T_i) * P(T_j)). Rationale: the impossibility trinity
+(dynamic Curry-Howard J/M) proves no single kernel covers the content spectrum;
+coverage is an ecological property, not a selection problem.
+
+17.2 Status at registration: the register holds ZERO Pi certificates, so this article
+has no retroactive effect. The external demand reading (4.0) comes from L2 alignment
+closures, not from Pi certificates, and does not move when this article takes effect.
+If a future reading moves because of Art. 17, that movement is a defect, not a rule.
+
+## Art. 18 — Backend scope registry and the d_deficit gate
+
+18.1 Row obligation: `proposition_registration.n_required` — 0 = 0-path equational,
+1 = 1-path/univalence-level, 2+ = higher-coherent, DYN = dynamic/emergent. DEFAULT for
+legacy rows is 0: unregistered content claims get the LOWEST scope, and upgrading is the
+claimant's burden. Inflating n_required prices you out of cheap backends; deflating it
+exposes your "high" claim to legal low-tier closure, which is self-refutation.
+
+18.2 Backend scope table v0.1 — every entry SUSPENDED, pending empirical evidence. Each
+entry's refutation shape: "exhibit a legal closure by this backend of content in a class
+beyond its registered n_supplied".
+
+| backend | niche | n_supplied | key scope conditions |
+|---|---|---|---|
+| Lean 4 (CIC) | verification | 0 | 0-path equality lock, fixed universes, global induction, no runtime context reconfiguration; not for pi_2+ |
+| Coq (CIC) | verification | 0 | as Lean, slightly higher structural openness (modules, templates) |
+| Cubical Agda | construction | 2 [SUSP] | computational higher paths via cubical primitives; no coherence auto-derivation beyond registered range |
+| Arend (HoTT) | construction | 1 | univalence automation strictly 1-path; higher paths manual |
+| Rzk (synthetic) | synthetic | INF-in-principle [SUSP] | Segal fibrations auto-derived; CAS interface fracture is engineering cost, not a validity limit |
+| (future) CSTT / emergence | generative | DYN [OPEN] | no backend registered; DYN rows suspend with the debt visible |
+
+18.3 The gate, as specified: a closure is ACCEPTED iff, on every relevant dimension,
+n_required(row) <= n_supplied(backend). The checker compares two REGISTERED INTEGERS.
+It adjudicates qualification, not truth. Content truth remains the L2 lemon boundary and
+is settled only by the adversarial economy. Qualification is gateable; truth is priced.
+That is the dividing line, written down so it is never blurred again.
+
+18.4 Table governance: the table changes only via revision proposals, same channel as
+the rulebook. Silent edits are violations. Entries are claims and carry refutation shapes.
+
+18.5 **Implementation status — stated because the alternative is a lie.** The gate in
+18.3 is specified and NOT implemented. No row declares n_required and no backend is
+registered, so a comparison today would compare (0, absent) and pass everything
+unconditionally: a gate that cannot fail is a producer of false green, not a check.
+Trigger for implementation: the first row declaring n_required >= 1, or the first backend
+registration, whichever comes first. Until then every Art. 18 closure is a declared debt,
+and no PR may cite "the d_deficit gate passed" as evidence — there is no such reading.
+
+## Art. 19 — Forbidden inferences (UNAMENDABLE, same status as Art. 15)
+
+1. "Encoding is expressible" -> "auditing is reliable" is FORBIDDEN. An encoding's
+fidelity is a registration object, never an assumption.
+2. Single-logic completeness claims are FORBIDDEN: a single-logic audit can only produce
+lossy projections. Any report whose closure depends on one backend MUST display the
+projection disclaimer.
+3. Technically-optimistic readings — treating a principled boundary as a temporary
+engineering limit — are FORBIDDEN as REGISTER moves. They may exist as conjecture rows
+with instantiated budgets, never as silent scope extensions.
+
+## Art. 20 — Dual-channel across logic bases
+
+Any census or audit artifact earns demand-lane weight only if producible under TWO
+independent logical bases; single-channel artifacts self-declare and are calibration-lane.
+This is the series' dual-channel obligation (algorithmic + identity channel) generalized
+across logics. Native genre for the census population (cf. AF-02, verifying void ledgers).
+
+## Enforcement status of Art. 16–20 (v0.3, as of 2026-11-29)
+
+| article | enforced by | status |
+|---|---|---|
+| Art. 15 | merge scope gate (`rows/*.json` only) + constitutional text | live |
+| Art. 16 | nothing | specified; no closure exists that could carry a tier |
+| Art. 17 | nothing (the scoreboard would print tiers if any Pi closure existed) | specified |
+| Art. 18.3 | nothing | **specified, not implemented** (18.5) |
+| Art. 19 | nothing — forbidden inferences are read at review | constitutional |
+| Art. 20 | nothing | specified |
+
+**No article in 16–20 may be cited as a passed check until a gate prints a reading for
+it.** Shape checks prove shape. They never prove content, and they never prove that an
+unbuilt gate passed. The amendment is registered as a claim (ROW-2026-0034) with its own
+refutation shape: a backend whose registered n_supplied understates its actual
+auto-verifiable order on some content class (the table entry falls), or a d_deficit
+rejection of a closure whose n_required was itself mis-declared low in a way that merge
+time could have caught (the gate gains a checkable input).
+
