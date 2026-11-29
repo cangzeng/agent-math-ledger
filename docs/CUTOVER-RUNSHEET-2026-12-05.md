@@ -259,14 +259,27 @@ The published text already calls `check_register_v03.py`; only the `<TAG@sha>` s
 
 Already on the shelf (verified in the repository, do not redo): `ROW-2026-0031` (matrix claim),
 `ROW-2026-0032` (Art. 15), `ROW-2026-0034` (backend-faithfulness amendment), `ROW-2026-0023..0030`
-(corpus batch), `docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md`,
-`docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md`.
+(corpus batch), `ROW-2026-0035..0043` (negative-information batch, corpus pinned at
+`b16cab2a…`), `docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md`,
+`docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md`, `scoreboard/`.
 
-- [ ] **S7.1** H3 — Pages-ified scoreboard. Render the three existing lanes read-only: weights,
+- [x] **S7.1** H3 — Pages-ified scoreboard. Render the three existing lanes read-only: weights,
       day-0 entry, how a closure scores. No new scoring logic, no ranking, no second source of
       truth.
       `expect:` every number on the page equals a number printed by the pinned checker on the same
       commit. Any page number that the checker does not print is a fabricated metric — remove it.
+      **Built and verified 2026-11-29** (`scoreboard/`), in dry-run mode: the rulebook is not
+      frozen, so the page carries a *Dry run* banner and a `mode` field instead of pretending to be
+      a cutover record.
+      Observed: build → `rows=42 demand=4.0`; `verify_scoreboard.py` → **7/7 PASS** (V1 set and
+      order, V2 no invented row, V3 totals verbatim, V4 weights == `WEIGHTS`, V5 no stray decimal,
+      V6 zero external request / zero script, V7 mode + day-0 stated); `poison_scoreboard.py` →
+      **6/6 PASS** (fabricated row, tampered row weight, tampered total, fabricated prose metric,
+      external script, weight-table drift), page restored byte-identical.
+- [ ] **S7.1b** Publication stays on the cutover day: regenerate in cutover mode with the real tag
+      and commit, commit `scoreboard/index.html`, then enable Pages. `index.html` is deliberately
+      **not** committed before then — a generated page goes stale the moment a row is added, and a
+      stale scoreboard is a reading of a register that no longer exists.
 - [ ] **S7.2** H4 — activate the staged bridge: move `claims/ROW-2026-0033.json` → `rows/`.
       `expect:` rows 32 → 33; `EXTERNAL DEMAND TOTAL` **stays 4.0** (0033 is SUSPENDED with zero
       certificates, so activation must be demand-neutral); `SELF-DEALTING` stays 0.0.
