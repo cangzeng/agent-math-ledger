@@ -1,0 +1,55 @@
+{
+  "row_id": "ROW-2026-0033",
+  "object_registration": {
+    "class": "U",
+    "lane": "audit",
+    "status": "staged",
+    "text": "AER-1 与登记册证书类别的语义映射：把公开的 AER-1 一致性检查逐条映射到 Pi/U/Sigma/L* 与三车道记分牌，并标出无法映射的残差。",
+    "statement_en": "Produce an explicit semantic mapping from the public AER-1 conformance checks to the register's Pi/U/Sigma/L* certificate classes and the three-lane scoreboard, including residual checks that cannot be mapped.",
+    "source_anchor": "docs/PREMORTEM.md H4 (frozen 2026-11-29); AER-1 public artefact pin pending before activation"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "AER-1 的口味与登记册的证书/车道语义存在可公开复核的 bridges 与 residual。",
+    "statement_en": "AER-1's conformance vocabulary has a publicly checkable bridge to the register's certificate and lane semantics, with named residuals.",
+    "settlement_certificate_class": "U",
+    "refutation_shape": "an AER-1 check or register class for which no defensible mapping exists, demonstrated by a side-by-side trace over public artefacts"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "pending: AER-1 artefact must be commit-pinned before this row leaves claims/",
+      "L1": "partial: target mapping shape specified",
+      "L2": "open: independent mapping absent",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "known-audience inventory target",
+      "explicit residual requirement",
+      "refutation_shape"
+    ],
+    "missing": [
+      "public AER-1 artefact pin",
+      "completed mapping table",
+      "independent review"
+    ]
+  },
+  "budget": {
+    "t": 3600,
+    "L": 1,
+    "k": 1,
+    "E": "public AER-1 artefacts; ledger rulebook and checker at pinned tags"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-29T03:41:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "Staged only in claims/. Move to rows/ at the 12-05 batch after pinning the public AER-1 artefact. This is inventory aimed at a known taste, not outreach, and does not fire H4 before its discriminator. Renumbered from ROW-2026-0024 to free 0023-0030 for the constraint-failure corpus batch."
+    }
+  ]
+}

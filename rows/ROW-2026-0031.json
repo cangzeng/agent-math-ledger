@@ -1,0 +1,54 @@
+{
+  "row_id": "ROW-2026-0031",
+  "object_registration": {
+    "class": "P",
+    "lane": "conjecture",
+    "status": "registered",
+    "text": "零流量归因矩阵是一条可证伪主张：若真到零流量那天，此矩阵无法把死因归因到五个假设之一，则矩阵自身应进账本并被反驳。",
+    "statement_en": "The zero-traffic attribution matrix is itself a falsifiable claim: if a zero-traffic outcome occurs and this matrix cannot attribute it to one of the five hypotheses, the matrix fails.",
+    "source_anchor": "docs/PREMORTEM.md (frozen 2026-11-29); commit pin to be filled at the 12-05 batch push"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "诊断-治疗矩阵在零流量日具备机械归因能力，归档可自带死因注释，无需临时叙事诊断。",
+    "statement_en": "The diagnosis-remedy matrix mechanically attributes a zero-traffic outcome, so the archive is born annotated and needs no ad-hoc narrative diagnosis.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a zero-traffic outcome that this matrix fails to attribute to one of H1-H5; in that case the matrix itself enters the archive as FALSIFIED"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: docs/PREMORTEM.md frozen 2026-11-29",
+      "L1": "partial: four-column matrix and meta-rules mapped to five discriminators",
+      "L2": "open: no zero-traffic outcome has fired, so attribution power is untested",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "five hypotheses with discriminators",
+      "pre-registered remedies and triggers",
+      "explicit refutation_shape"
+    ],
+    "missing": [
+      "a fired discriminator and its attribution receipt",
+      "commit-pinned PREMORTEM.md anchor"
+    ]
+  },
+  "budget": {
+    "t": "unbounded",
+    "L": "1 row",
+    "k": "2",
+    "E": "docs/PREMORTEM.md plus the day-45/day-90 observation logs"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-29T03:41:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "Matrix claim registered locally as SUSPENDED. Not promoted, not pushed with this local staging step; commit pin and any verdict belong to the 12-05/day-90 calendar. Renumbered from ROW-2026-0023 to free 0023-0030 for the constraint-failure corpus batch."
+    }
+  ]
+}
