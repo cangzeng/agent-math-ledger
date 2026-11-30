@@ -59,6 +59,14 @@ prints `local_sha256`. It never compares that hash with the tag it was given, an
 GitHub whether the tag exists. So a wrong-but-well-formed sha passes. This is a declared limitation
 of the gate, not a bug to patch before the cutover; the binding is done by hand in S3 and recorded.
 
+### H-1 — CLOSED 2026-11-30. A closed row was still advertising an open slot.
+
+`ROW-2026-0006` has been `VERIFIED` since 2026-11-28T01:02:15Z (external actor
+`zambodotdev`, Sigma trace, residue 0), but `protocol_slots[0].status` still read `"open"`.
+The README tells visitors to scan for `status == "open"`, so the scanner re-offered a cell that
+had already been closed. This is display hygiene, not evidence: demand is read from certificates,
+never from slots. Fixed in S0.6 as a single-row commit, before the freeze.
+
 ---
 
 ## S0 — Normalize the row vocabulary (before the freeze) — **DONE 2026-11-29**
@@ -116,6 +124,36 @@ of the gate, not a bug to patch before the cutover; the binding is done by hand 
       **Observed:** pushed in `543e4e18bf922861b4b248e5b5b6e369f7caeb0a` (batched with the
       amendment and the run sheet; message covers all three). Remote re-read of
       `rows/ROW-2026-0023.json` at that commit: `history[0].event == "registered"`, actor `registrar`.
+
+## S0.6 — Stop re-advertising the closed beacon slot (T-5 hygiene) — **DONE 2026-11-30**
+
+- [x] **S0.6.1** Flip `rows/ROW-2026-0006.json` `protocol_slots[0].status`: `"open"` → `"closed"`.
+      No certificate field, state, trace sha, task text or budget was touched. A history entry
+      `slot_status_sync` (actor `registrar`, timestamp `2026-11-30T01:39:27Z`) records the reason.
+      The entry is deliberately **not** a closure event: `closure_actor` is still `zambodotdev`,
+      so the 4.0 stays in the demand lane instead of silently moving to registrar.
+      ```
+      python -c "import json;d=json.load(open('rows/ROW-2026-0006.json',encoding='utf-8'));print(d['protocol_slots'][0]['status'],d['certificate_status']['state'],d['history'][-1]['event'])"
+      ```
+      `expect:` `closed VERIFIED slot_status_sync` — **observed:** `closed VERIFIED slot_status_sync`.
+
+- [x] **S0.6.2** v0.1 frozen instrument still parses the full register after the edit.
+      ```
+      python /d/AGI/v01_check_register.py rows --rulebook-tag v0.1-rulebook@de9e9e9e5be70a5b504374b85a5b4b9d4a9484a1
+      ```
+      `expect:` exit 0, `53` PASS lines, `EXTERNAL DEMAND TOTAL :   0.0`.
+      **Observed:** exit 0, 53 PASS, `0.0`, `REGISTRAR-AUTHORED 4.0` (the 4.0 did not move lanes).
+
+- [x] **S0.6.3** v0.3 merged instrument (probe FROZEN copy, since the real rulebook is not yet
+      frozen) reads the same rows as `EXTERNAL DEMAND TOTAL : 4.0`, `SELF-DEALTING : 0.0`,
+      `CHECKER v0.3-MERGED DONE.`, exit 0. **Observed:** all four lines verbatim.
+
+- [x] **S0.6.4** Anti-gaming poison suite re-run against the live rows: **12/12 PASS**, including
+      `P1 live rows still pass :: rows=53 on_disk=53 demand=4.0`.
+
+- [x] **S0.6.5** Push `rows/ROW-2026-0006.json` alone, with commit message
+      `close the already-satisfied Sigma slot on ROW-2026-0006 (display hygiene, no certificate edit)`.
+      Record commit sha: `________________`
 
 ## S1 — Freeze the rulebook
 
