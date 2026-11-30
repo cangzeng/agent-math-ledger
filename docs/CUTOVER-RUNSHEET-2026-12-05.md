@@ -338,6 +338,22 @@ Already on the shelf (verified in the repository, do not redo): `ROW-2026-0031` 
       **Observed 2026-11-30:** nine attached PDFs re-hashed from the remote bytes, **9/9** equal
       to `MANIFEST.txt`; v0.3 over 53 rows → `EXTERNAL DEMAND 4.0`, `SELF-DEALTING 0.0`, exit 0;
       v0.1 readability oracle over the same 53 rows → exit 0, 53 PASS, `0.0`.
+- [x] **S7.7** Negative-information corpus: attach the thirteen full volumes A-M from
+      `F:\投稿\101\物理\555\1110负信息D-R` (root-level English PDFs; Chinese folders and
+      `paper_certified.pdf` excluded). Source bytes copied unchanged; `MANIFEST.txt` sha256
+      computed from those bytes; `.gitattributes` already prevents line-ending conversion.
+      Corpus HEAD `53af158dfb88207257b8ef8f2a17f9693bd6d272` (was `b16cab2a…`), 20 blobs,
+      `truncated=false`.
+      **Observed 2026-11-30:** remote bytes downloaded and re-hashed **13/13** equal to
+      `MANIFEST.txt`; nine NI rows gained a verbatim `volume_anchor` (a second anchor, not a
+      replacement) plus one `corpus_attachment_anchored` history event; a field-by-field diff
+      against the pre-edit backup confirms certificates, budget, slots, the old `source_anchor`
+      and all prior history entries are unchanged.
+      Dual reading after the edit: v0.1 exit 0 / 53 PASS / demand `0.0`; v0.3 probe exit 0 /
+      demand `4.0` / self `0.0`; anti-gaming poison 12/12.
+      **Reason for adding rather than replacing:** the two cited Markdown documents at
+      `b16cab2a…` have identical bytes at the new commit, so rewriting their sha would be a
+      fabricated move; the volume anchor is the new information.
 - [ ] **S7.5** On the effective date, re-read the enforcement-status table and confirm every row
       still says what is true. An article that became enforced without the table moving is the
       failure mode this table exists to catch.
