@@ -153,7 +153,10 @@ never from slots. Fixed in S0.6 as a single-row commit, before the freeze.
 
 - [x] **S0.6.5** Push `rows/ROW-2026-0006.json` alone, with commit message
       `close the already-satisfied Sigma slot on ROW-2026-0006 (display hygiene, no certificate edit)`.
-      Record commit sha: `________________`
+      **Observed:** row-only commit `02ee0f4689efcf4d65b62a26a85a1856315ea359`; remote bytes
+      re-read and compared equal to local. Evidence docs followed in two separate commits:
+      `5854c84fa8145e7f69b4cfc1af0b08827ee925e5` (FIXLOG) and
+      `d409978548c34d9024cd5211b99c2be23c8b1b27` (this run sheet).
 
 ## S1 — Freeze the rulebook
 
