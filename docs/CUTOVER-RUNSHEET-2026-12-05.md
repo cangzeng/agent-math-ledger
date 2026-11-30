@@ -354,6 +354,21 @@ Already on the shelf (verified in the repository, do not redo): `ROW-2026-0031` 
       **Reason for adding rather than replacing:** the two cited Markdown documents at
       `b16cab2a…` have identical bytes at the new commit, so rewriting their sha would be a
       fabricated move; the volume anchor is the new information.
+- [x] **S7.8** Gravity series A–N: replace the six-paper set in
+      `cangzeng/Gravity-is-Not-a-Fundamental-Force` with the full fourteen (`A`–`N`) taken from
+      `F:\投稿\101\物理\555\0w引力非基本力RGO-D    RESEARGATE 已经8个了        H结束了`, and register
+      five of the series' own open items as `ROW-2026-0056..0060`.
+      **Observed 2026-11-30:** repository HEAD `6edd5e66c824759b9f66bd3137812d7c9fb9507a`,
+      16 blobs (14 PDFs + `README.md` + `.gitattributes`), `truncated=false`; all 16 remote blobs
+      compared equal to the local source bytes by `git hash-object`; the superseded misspelt
+      `B; Discusstion…` file removed in a second commit. The five rows are `lane=registry` /
+      `formal_object_status=mined-open-item`, SUSPENDED with zero certificates, so the dual
+      reading moves only in the row count: v0.1 exit 0 / **58** PASS / demand `0.0`; v0.3 probe
+      exit 0 / demand `4.0` / self `0.0`. Every `source_anchor` quote was re-checked as a literal
+      substring of the extracted PDF text before the row was written; two of the ten were
+      shortened after the first check failed on a line break.
+      **Note on the count:** the "53" figures above are records of the state before this batch.
+      Recount at cutover (`ls rows/*.json | wc -l`); do not carry a hardcoded number forward.
 - [ ] **S7.5** On the effective date, re-read the enforcement-status table and confirm every row
       still says what is true. An article that became enforced without the table moving is the
       failure mode this table exists to catch.
