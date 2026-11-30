@@ -1,0 +1,59 @@
+{
+ "row_id": "ROW-2026-0055",
+ "object_registration": {
+  "class": "S",
+  "lane": "constitutional",
+  "status": "staged",
+  "text": "v0.4 候选：在不引入对话通道的前提下，用信息素（sniff_log：read/claimed/passed，空缺显形为招募信号）与证书链（depends_on，组合规则预注册、链断即回落 SUSPENDED）实现工件层的自组织，方向层仍由人类预注册；涌现读数不进 demand 4.0、不碰 day-45/day-90。",
+  "statement_en": "v0.4 candidate: self-organisation at the artefact layer without a dialogue channel, via a pheromone (sniff_log: read/claimed/passed, turning a gap into a recruitment signal) and certificate chains (depends_on, pre-registered composition rules, refuted link falls the downstream back to SUSPENDED); the direction layer stays human pre-registered, and emergence readings do not enter demand 4.0 or the day-45/day-90 criteria.",
+  "source_anchor": "claims/PROPOSAL-v0.4-PHEROMONE-CERT-CHAIN.md (staged 2026-11-30; review 2026-12-12; referenced source .md was absent, registrar transcription of the 2026-11-30 message)"
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "长链协作的协调缺口可以用可审计的工件填补：空缺显形（嗅探记录）与证书组合（依赖链）足以产生自组织分工，而不需要 agent 之间的对话通道；且该机制可以在不改变任何既有判据读数的情况下并列存在。",
+  "statement_en": "The coordination gap of long-chain collaboration can be filled by auditable artefacts: gap visibility (sniff records) plus certificate composition (dependency chains) is sufficient for self-organising division of labour without a dialogue channel, and the mechanism can exist as a parallel reading without changing any existing verdict reading.",
+  "settlement_certificate_class": "Pi",
+  "refutation_shape": "a case where the pheromone or chain mechanism changes a demand / day-45 / day-90 reading, OR a coordination decision that cannot be reconstructed from artefacts alone (an unauditable channel was in fact required), OR a chain whose link refutation fails to fall the downstream back to SUSPENDED; any one of the three voids the claim as stated"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "located: proposal staged in claims/ as a transcription; no implementation",
+   "L1": "partial: three mechanisms (sniff_log, depends_on chain, direction lock) specified, none built",
+   "L2": "open: no sniff_log schema, no composition_rule set, no checker gate, no trace",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": {
+  "present": [
+   "direction layer stays human pre-registered, stated as a red line",
+   "sniff records excluded from every weight (anti-farming)",
+   "chain refutation falls downstream back to SUSPENDED, inheriting the V5 discipline",
+   "emergence reading explicitly excluded from demand and from day-45/day-90",
+   "four red lines named: private channel, self-selected direction, fixed partnership, conversational understanding"
+  ],
+  "missing": [
+   "sniff_log schema and writer",
+   "depends_on field and the pre-registered composition_rule set (deliberately blank until v0.4)",
+   "checker gates for chain settlement and fallback",
+   "any implementation, fixture or trace",
+   "the referenced source .md (absent at staging time; transcription used instead)"
+  ]
+ },
+ "budget": {
+  "t": "unbounded",
+  "L": "1 row",
+  "k": "3",
+  "E": "docs/RULEBOOK-v0.3.md; claims/PROPOSAL-v0.4-PHEROMONE-CERT-CHAIN.md; review window 2026-12-12"
+ },
+ "history": [
+  {
+   "timestamp": "2026-11-30T06:49:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Staged only in claims/. Not active, not cited as passing, and not part of the 2026-12-05 batch. Review is 2026-12-12 in the same window as the null_reference_guard CI decision. Lane is constitutional, so activating it would not consume the C-4 conjecture inventory cap. The proposal's weight parameters and initial composition_rule set are deliberately blank; filling them now would turn a candidate into a commitment before pre-registration."
+  }
+ ]
+}
