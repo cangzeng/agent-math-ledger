@@ -1,0 +1,59 @@
+{
+  "row_id": "ROW-2026-0054",
+  "object_registration": {
+    "class": "S",
+    "name": "AD-R: AD-R mined cell",
+    "formal_object_status": "cross-volume-repair-event",
+    "lane": "registry",
+    "ad_cell": "AD-R",
+    "text": "第三个跨卷修复事件，一卷三关：V9 Thm 5.3 关闭 V7 §8.4 链情形存在性（更弱条件下的肯定＋多项式构造）；Thm 8.2 + 消去核精确判据修正 V6 Thm 3.2 的逆向；K₃ 反驳 V7 §8.5 第三条。",
+    "statement_en": "V9 closes three registered gaps from earlier volumes in one volume: V7 Sec 8.4 chain-case existence (Thm 5.3, affirmative under weaker acyclicity plus polynomial construction); V6 Thm 3.2 converse (Thm 8.2 counterexample plus elimination-core criterion); V7 Sec 8.5 item 3 (K3 refutes 'candidate cycles never cause infeasibility').",
+    "source_anchor": "axiom-dynamics-corpus/QUESTIONS.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"V9 repair\"",
+    "attachment_anchor": "axiom-dynamics-corpus/attachments/Axiom Dynamics 9; The Exact Boundary of Sequential Feasibility.pdf@45de57887a86ee69db9e400dea4c83b88d51dfea",
+    "volume": "V9"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "第三个跨卷修复事件，一卷三关：V9 Thm 5.3 关闭 V7 §8.4 链情形存在性（更弱条件下的肯定＋多项式构造）；Thm 8.2 + 消去核精确判据修正 V6 Thm 3.2 的逆向；K₃ 反驳 V7 §8.5 第三条。",
+    "statement_en": "V9 closes three registered gaps from earlier volumes in one volume: V7 Sec 8.4 chain-case existence (Thm 5.3, affirmative under weaker acyclicity plus polynomial construction); V6 Thm 3.2 converse (Thm 8.2 counterexample plus elimination-core criterion); V7 Sec 8.5 item 3 (K3 refutes 'candidate cycles never cause infeasibility').",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "demonstrate that V9's theorems leave some stated reading of the original registrations undecided",
+    "failure_branch_pays": "if any of the three original readings survives unaddressed, that gap is still open and the repair is partial, not closed",
+    "source_anchor_zh": "axiom-dynamics-corpus/AGENT-FACING.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"AD-R\""
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: mined from the volume's own open registry, anchored at the attached PDF",
+      "L1": "partial: receipt shape stated, fixtures not yet produced",
+      "L2": "partial: three closures claimed, per-event pointers still to be filed",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering of the volume's own registry; the attached volume is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open registry",
+      "receipt shape and failure branch with weight"
+    ],
+    "missing": [
+      "the repair-chain entry with per-event pointers; no ledger-side corpse rows exist for the three volume gaps, so no `replaces` field is set (the checker would reject a pointer to a non-FALSIFIED row)"
+    ]
+  },
+  "budget": {
+    "t": "days",
+    "L": "1 row",
+    "k": "1",
+    "E": "V6/V7/V9 volumes; cell id AD-R, NOT AD-09 — the delivered exemplar's label collided with AD-09 (re-deliberation), the series' largest open item"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-30T01:20:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "axiom-dynamics series mining, batch 3. Renumbered from the package's 0042..0051 to 0044..0054: 0042/0043 are NI-08/NI-09. Cell AD-R is the cross-volume repair event; the delivered exemplar labelled it AD-09, colliding with AD-09 (re-deliberation), the series' largest open item. Inventory cell (lane=registry), not conjecture inventory: C-4 is untouched."
+    }
+  ]
+}

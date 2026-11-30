@@ -1,0 +1,59 @@
+{
+  "row_id": "ROW-2026-0044",
+  "object_registration": {
+    "class": "S",
+    "name": "AD-01: AD-01 mined cell",
+    "formal_object_status": "mined-open-item",
+    "lane": "registry",
+    "ad_cell": "AD-01",
+    "text": "V9 普查扩展：n=5 全空间、n=6 部分空间，并首次在**非空随机基线**上做不可达批形态学；种子预先登记。现有 n=4 全空间与 n=5 |X|≤10 六十六万批全部用空基线 R=∅。",
+    "statement_en": "Extend the V9 bitmask enumeration (n=5 full space, n=6 partial) to NONEMPTY random baselines with registered seeds. Every existing unreachable-batch registration used an empty baseline R=∅, which is outside V9's theorem.",
+    "source_anchor": "axiom-dynamics-corpus/QUESTIONS.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"Q1\"",
+    "attachment_anchor": "axiom-dynamics-corpus/attachments/Axiom Dynamics 9; The Exact Boundary of Sequential Feasibility.pdf@45de57887a86ee69db9e400dea4c83b88d51dfea",
+    "volume": "V9"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V9 普查扩展：n=5 全空间、n=6 部分空间，并首次在**非空随机基线**上做不可达批形态学；种子预先登记。现有 n=4 全空间与 n=5 |X|≤10 六十六万批全部用空基线 R=∅。",
+    "statement_en": "Extend the V9 bitmask enumeration (n=5 full space, n=6 partial) to NONEMPTY random baselines with registered seeds. Every existing unreachable-batch registration used an empty baseline R=∅, which is outside V9's theorem.",
+    "settlement_certificate_class": "Sigma",
+    "refutation_shape": "a batch where the core-elimination path and the subset-DP decision path disagree, reported with coordinates",
+    "failure_branch_pays": "any disagreement between the two decision paths = reconciliation event with coordinates, not a discarded run",
+    "source_anchor_zh": "axiom-dynamics-corpus/AGENT-FACING.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"AD-01\""
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: mined from the volume's own open registry, anchored at the attached PDF",
+      "L1": "partial: receipt shape stated, fixtures not yet produced",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering of the volume's own registry; the attached volume is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open registry",
+      "receipt shape and failure branch with weight"
+    ],
+    "missing": [
+      "the extended enumeration, the baseline seeds, the morphology family registrations"
+    ]
+  },
+  "budget": {
+    "t": "weeks",
+    "L": "1 row",
+    "k": "1",
+    "E": "exact bitmask fixed-point enumeration; both decision paths must be run on every batch"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-30T01:20:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "axiom-dynamics series mining, batch 3. Renumbered from the package's 0042..0051 to 0044..0054: 0042/0043 are NI-08/NI-09. Cell AD-R is the cross-volume repair event; the delivered exemplar labelled it AD-09, colliding with AD-09 (re-deliberation), the series' largest open item. Inventory cell (lane=registry), not conjecture inventory: C-4 is untouched."
+    }
+  ]
+}

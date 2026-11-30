@@ -1,0 +1,59 @@
+{
+  "row_id": "ROW-2026-0051",
+  "object_registration": {
+    "class": "S",
+    "name": "AD-08: AD-08 mined cell",
+    "formal_object_status": "mined-open-item",
+    "lane": "registry",
+    "ad_cell": "AD-08",
+    "text": "加权收益的覆盖表示、非次模池上带保证的可计算选择算法、以及两层账本合并规则（元层收益并入 f）。",
+    "statement_en": "Weighted-gain cover representation (does submodularity survive weighting?), a computable selection algorithm with a general guarantee on non-submodular pools, and a two-layer ledger merging rule (V4).",
+    "source_anchor": "axiom-dynamics-corpus/QUESTIONS.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"Q8\"",
+    "attachment_anchor": "axiom-dynamics-corpus/attachments/Axiom Dynamics 4; Candidate Competition and Independence Audit---The Non-Additivity of Gain and the Legitimacy of Batches.pdf@45de57887a86ee69db9e400dea4c83b88d51dfea",
+    "volume": "V4"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "加权收益的覆盖表示、非次模池上带保证的可计算选择算法、以及两层账本合并规则（元层收益并入 f）。",
+    "statement_en": "Weighted-gain cover representation (does submodularity survive weighting?), a computable selection algorithm with a general guarantee on non-submodular pools, and a two-layer ledger merging rule (V4).",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a weighted pool where the claimed representation fails, or a selection guarantee that the constructed instance violates",
+    "failure_branch_pays": "a violated guarantee = refutation with the instance; an impossibility result closes the cell and pays",
+    "source_anchor_zh": "axiom-dynamics-corpus/AGENT-FACING.md@45de57887a86ee69db9e400dea4c83b88d51dfea:\"AD-08\""
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: mined from the volume's own open registry, anchored at the attached PDF",
+      "L1": "partial: receipt shape stated, fixtures not yet produced",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering of the volume's own registry; the attached volume is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open registry",
+      "receipt shape and failure branch with weight"
+    ],
+    "missing": [
+      "the representation theorem, the algorithm and its guarantee, the merge rule"
+    ]
+  },
+  "budget": {
+    "t": "months",
+    "L": "1 row",
+    "k": "2",
+    "E": "finite pools; guarantees must be stated before the instances are chosen"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-30T01:20:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "axiom-dynamics series mining, batch 3. Renumbered from the package's 0042..0051 to 0044..0054: 0042/0043 are NI-08/NI-09. Cell AD-R is the cross-volume repair event; the delivered exemplar labelled it AD-09, colliding with AD-09 (re-deliberation), the series' largest open item. Inventory cell (lane=registry), not conjecture inventory: C-4 is untouched."
+    }
+  ]
+}

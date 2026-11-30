@@ -259,8 +259,8 @@ The published text already calls `check_register_v03.py`; only the `<TAG@sha>` s
 
 Already on the shelf (verified in the repository, do not redo): `ROW-2026-0031` (matrix claim),
 `ROW-2026-0032` (Art. 15), `ROW-2026-0034` (backend-faithfulness amendment), `ROW-2026-0023..0030`
-(corpus batch), `ROW-2026-0035..0043` (negative-information batch, corpus pinned at
-`b16cab2a…`), `docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md`,
+(corpus batch), `ROW-2026-0035..0043` (negative-information batch, corpus pinned at `b16cab2a…`),
+`ROW-2026-0044..0054` (axiom-dynamics batch, corpus pinned at `45de5788…`, nine PDFs attached), `docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md`,
 `docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md`, `scoreboard/`.
 
 - [x] **S7.1** H3 — Pages-ified scoreboard. Render the three existing lanes read-only: weights,
@@ -292,6 +292,11 @@ Already on the shelf (verified in the repository, do not redo): `ROW-2026-0031` 
       than letting a written article read as a passing check. Art. 18.5 names the
       `d_deficit` gate as **specified, not implemented**, with its trigger:
       the first row declaring `n_required >= 1`, or the first backend registration.
+- [x] **S7.6** Axiom-dynamics batch: eleven rows landed at 0044..0054, AD-09 and AD-R kept
+      separate, corpus commit `45de57887a86ee69db9e400dea4c83b88d51dfea`.
+      **Observed 2026-11-30:** nine attached PDFs re-hashed from the remote bytes, **9/9** equal
+      to `MANIFEST.txt`; v0.3 over 53 rows → `EXTERNAL DEMAND 4.0`, `SELF-DEALTING 0.0`, exit 0;
+      v0.1 readability oracle over the same 53 rows → exit 0, 53 PASS, `0.0`.
 - [ ] **S7.5** On the effective date, re-read the enforcement-status table and confirm every row
       still says what is true. An article that became enforced without the table moving is the
       failure mode this table exists to catch.
