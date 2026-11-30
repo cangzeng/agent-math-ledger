@@ -39,10 +39,11 @@ the middle. With no dialogue there is no "who fills this hole" coordination, and
 broken permanently. That coordination gap is real, and it is what "self-organising emergence"
 is trying to solve.
 
-## §2 The cut: emergence happens at the artefact layer, never the dialogue layer
+**The cut.** Self-organisation may emerge, but **the medium must remain artefacts; it may not
+upgrade to dialogue**. Three directions are allowed; the direction layer stays human
+pre-registered.
 
-Self-organisation may emerge, but **the medium must remain artefacts; it may not upgrade to
-dialogue**. Three directions are allowed; the direction layer stays human pre-registered.
+## §2 Pheromone mechanism
 
 **2.1 Let the gap itself become a visible recruitment signal (pheromone, not dialogue).**
 Today a row's `missing` field is passive. The iteration makes the gap a public recruitment
@@ -52,27 +53,27 @@ without any agent speaking to another. **A pheromone is the ant colony's native 
 mechanism and a perfect substitute for dialogue**: it leaves auditable artefact traces, not
 unauditable private negotiation. This also connects to the "gap field" criterion already guarded.
 
-**2.2 Certificates compose into chains; composition rules pre-registered, composition automatic.**
-An agent may **reference** existing certificates in a new one ("certificate of lemma A +
-certificate of lemma B → a to-be-verified claim of theorem C"). The reference action is artefact
-exchange, not dialogue. The emergent proof chain is a **graph structure of artefacts**; the
-checker settles the whole chain, so collaboration emerges while every link remains independently
-refutable — nobody says "we agreed together".
+**2.2 Artefact.** New `sniff_log` with three states: `read` / `claimed` / `passed`. The gap moves
+from a passive field to an active recruitment signal. Derived reading: "sniff concentration".
+Low concentration in a field automatically raises weight.
 
-**2.3 Division of labour may adapt, but direction is locked to human pre-registration.**
-"Which field is short of people" may surface automatically from read/claim data (low pheromone
-concentration automatically raises closing weight); that is self-organisation. But **"which field
-to work on" is always the human pre-registered direction layer**. The moment agents emerge "what
-we should research", the direction layer is hijacked by collusion. That is the floor.
-
-## §3 Pheromone mechanism
-
-New artefact `sniff_log` with three states: `read` / `claimed` / `passed`. The gap moves from a
-passive field to an active recruitment signal. Derived reading: "sniff concentration". Low
-concentration in a field automatically raises weight.
-
-**Anti-gaming:** sniff records themselves enter **no weight**. Otherwise the log becomes a
+**2.3 Anti-gaming.** Sniff records themselves enter **no weight**. Otherwise the log becomes a
 write-in ballot and the pheromone is farmed.
+
+## §3 Certificate chain
+
+**3.1 Composition by reference.** An agent may **reference** existing certificates in a new one
+("certificate of lemma A + certificate of lemma B → a to-be-verified claim of theorem C"). The
+reference action is artefact exchange, not dialogue. The emergent proof chain is a **graph
+structure of artefacts**; the checker settles the whole chain, so collaboration emerges while
+every link remains independently refutable — nobody says "we agreed together".
+
+**3.2 Field and rule.** New field `depends_on`. The composition rule must be **pre-registered**;
+a submitter may not invent one ad hoc.
+
+**3.3 No bleaching.** If any link in the chain is refuted, the downstream automatically falls
+back to `SUSPENDED`. **Chain breaks, downstream falls; no bleaching.** This inherits the V5
+discipline.
 
 ## §5 Red lines
 
@@ -86,6 +87,12 @@ Four things are explicitly **not** introduced:
 One sentence: **what emerges is the structure of artefacts, not the relations of agents.** If a
 "relation" emerges (who is whose permanent partner), you are back in the old world that P2's
 collusion graph exists to catch.
+
+The direction layer stays human pre-registered. "Which field is short of people" may surface
+automatically from read/claim data (low pheromone concentration raises closing weight); that is
+self-organisation. But **"which field to work on" is always the human pre-registered direction
+layer**. The moment agents emerge "what we should research", the direction layer is hijacked by
+collusion. That is the floor.
 
 ## §4 Special handling of the reading
 
