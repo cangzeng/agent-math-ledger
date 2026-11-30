@@ -33,6 +33,11 @@ defective instrument ... reads as 0.0"). Additionally its demand figure had regr
     is assigned to a `self` lane and excluded from demand / calibration / registrar totals.
     Same-actor is machine-checked. Same-trailer sockpuppetry is NOT checked in v0.3 because
     rows carry no claimant_key; this residual is declared, not silently passed.
+(e) Beacon slot hygiene (2026-11-30): ROW-2026-0006's Sigma-trace slot was flipped from `open`
+    to `closed` after the external 11-28 closure. Certificate, state and trace sha were not
+    edited; the appended `slot_status_sync` event is not a closure event, so the 4.0 remains
+    in the external demand lane. Verified with both instruments: v0.1 reads 53 PASS / 0.0,
+    v0.3 reads 4.0 / self 0.0. No gate was changed.
 
 ## 3. Verification protocol (gate to tagging)
 
