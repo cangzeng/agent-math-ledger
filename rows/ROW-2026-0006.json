@@ -36,7 +36,7 @@
     {
       "id": "Sigma-trace",
       "class": "Sigma",
-      "status": "open",
+      "status": "closed",
       "task": "重跑 checker/beacon_lucas_lehmer.py，将 residue=0 与 trace_sha256 写入 history；证书类 Σ，权重 4",
       "expected_residue": 0,
       "expected_trace_sha256": "3cf8f9ccf322b125fb8d1de4482db28b09d6e11455ba6de3e3661dffc0c6192e",
@@ -79,6 +79,12 @@
       "to": "VERIFIED",
       "actor": "external",
       "agent": "zambodotdev"
+    },
+    {
+      "timestamp": "2026-11-30T01:39:27Z",
+      "event": "slot_status_sync",
+      "actor": "registrar",
+      "note": "Cosmetic only: flipped Sigma-trace slot from open to closed after the 11-28 external closure. Certificate, trace_sha256, verdict and history states untouched; this event is not a closure event and creates no demand."
     }
   ]
 }
