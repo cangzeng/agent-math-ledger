@@ -1,0 +1,62 @@
+{
+ "row_id": "ROW-2026-0073",
+ "object_registration": {
+  "class": "S",
+  "name": "GR-J-mc: all seven pre-registered machine checks N1-N7 stand at not_run",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Gravity is Not a Fundamental Force",
+  "paper": "J",
+  "item": "Chapter 2, master table of machine-check records",
+  "text": "J 篇的主表登记了七项机检（N1–N7：零模密度扫描、成功事件概率的有限尺度标定、结构熵比增长曲线、自治函数衰减拟合、CMB 非高斯模板、引力波背景谱模板、大尺度结构截断检测），状态全部是 not_run。开放项是：这七项在冻结规则下可执行并给出数值。",
+  "statement_en": "Paper J's master table registers seven machine checks (N1-N7: zero-mode density scan, finite-size scaling of the success-event probability, growth curve of the structural entropy ratio, decay fit of the autonomy function, CMB non-Gaussianity template, gravitational-wave background template, truncation detection in large-scale structure), all at status not_run. The open item is that these seven are executable under the frozen rule and return numbers.",
+  "source_anchor": "Gravity is Not a Fundamental Force/Gravity is Not a Fundamental Force J; No Gravity, No Space, No Time, No Mathematics, and the Vast Majority of Cosmic Distributions.pdf@6edd5e66c824759b9f66bd3137812d7c9fb9507a:\"Finite-size scaling of the success-event probability\"",
+  "anchor_note": "quoted from the N2 row of the master table; the other six rows have the same status field."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "七项机检在冻结规则 R v1.0 下全部可运行，并各自返回一个数值与一个不确定度。",
+  "statement_en": "All seven machine checks run under the frozen rule R v1.0 and each returns a number with an uncertainty.",
+  "settlement_certificate_class": "Sigma",
+  "refutation_shape": "any of the seven that cannot be run under the frozen rule (missing data window, undefined estimator), OR seven runs with outputs and uncertainties attached (receipt)",
+  "failure_branch_pays": "a check marked run without an output artifact pays nothing; an unrunnable check with the blocking condition named = refutation of executability; seven runs with artifacts = receipt",
+  "source_anchor_zh": "Gravity is Not a Fundamental Force/Gravity is Not a Fundamental Force J; No Gravity, No Space, No Time, No Mathematics, and the Vast Majority of Cosmic Distributions.pdf@6edd5e66c824759b9f66bd3137812d7c9fb9507a:\"Finite-size scaling of the success-event probability\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the table exists with an explicit status column",
+   "L1": "partial: each check has a protocol location (Appendices A.1-A.7)",
+   "L2": "open: zero runs",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the paper's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the checks are numbered, located and pre-registered",
+   "the status column is honest (all not_run)"
+  ],
+  "missing": [
+   "any run",
+   "outputs",
+   "uncertainties"
+  ]
+ },
+ "budget": {
+  "t": "months",
+  "L": "1 row",
+  "k": "7",
+  "E": "a run counts only with its output artifact and the rule version it ran under"
+ },
+ "history": [
+  {
+   "timestamp": "2026-11-30T15:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Batch 2. Registered as one row covering seven checks because they share one status field and one rule version; splitting them would inflate the row count without adding information."
+  }
+ ]
+}
