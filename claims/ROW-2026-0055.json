@@ -6,7 +6,7 @@
   "status": "staged",
   "text": "v0.4 候选：在不引入对话通道的前提下，用信息素（sniff_log：read/claimed/passed，空缺显形为招募信号）与证书链（depends_on，组合规则预注册、链断即回落 SUSPENDED）实现工件层的自组织，方向层仍由人类预注册；涌现读数不进 demand 4.0、不碰 day-45/day-90。",
   "statement_en": "v0.4 candidate: self-organisation at the artefact layer without a dialogue channel, via a pheromone (sniff_log: read/claimed/passed, turning a gap into a recruitment signal) and certificate chains (depends_on, pre-registered composition rules, refuted link falls the downstream back to SUSPENDED); the direction layer stays human pre-registered, and emergence readings do not enter demand 4.0 or the day-45/day-90 criteria.",
-  "source_anchor": "claims/PROPOSAL-v0.4-PHEROMONE-CERT-CHAIN.md (staged 2026-11-30; review 2026-12-12; referenced source .md was absent, registrar transcription of the 2026-11-30 message)"
+  "source_anchor": "claims/PROPOSAL-v0.4-PHEROMONE-CERT-CHAIN.md (original bytes recovered from Kimi_Agent_议题探查.zip, sha256 5eadec494171ad238ef76cb1924d486934f8e8ee26f21c336ff2f4e91f44aef3; registrar §A addendum appended; review 2026-12-12)"
  },
  "proposition_registration": {
   "status": "unestablished",
@@ -39,7 +39,8 @@
    "depends_on field and the pre-registered composition_rule set (deliberately blank until v0.4)",
    "checker gates for chain settlement and fallback",
    "any implementation, fixture or trace",
-   "the referenced source .md (absent at staging time; transcription used instead)"
+   "the pre-registered weight parameters and initial composition_rule set (deliberately blank)",
+   "the sniff_log writer and any depends_on cycle check (the two mechanisms are specified only)"
   ]
  },
  "budget": {
@@ -53,7 +54,7 @@
    "timestamp": "2026-11-30T06:49:00Z",
    "event": "registered",
    "actor": "registrar",
-   "note": "Staged only in claims/. Not active, not cited as passing, and not part of the 2026-12-05 batch. Review is 2026-12-12 in the same window as the null_reference_guard CI decision. Lane is constitutional, so activating it would not consume the C-4 conjecture inventory cap. The proposal's weight parameters and initial composition_rule set are deliberately blank; filling them now would turn a candidate into a commitment before pre-registration."
+   "note": "Staged only in claims/. Not active, not cited as passing, and not part of the 2026-12-05 batch. Review is 2026-12-12 in the same window as the null_reference_guard CI decision. Lane is constitutional, so activating it would not consume the C-4 conjecture inventory cap. The proposal's weight parameters and initial composition_rule set are deliberately blank; filling them now would turn a candidate into a commitment before pre-registration. Source history: the .md was absent at first staging and a transcription was used; it was later recovered from Kimi_Agent_议题探查.zip (sha256 5eadec49...), and the staged document now uses the original bytes with the §A addendum appended."
   }
  ]
 }

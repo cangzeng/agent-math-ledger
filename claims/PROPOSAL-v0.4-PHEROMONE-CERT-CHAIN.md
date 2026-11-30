@@ -1,115 +1,127 @@
-# v0.4 candidate — pheromone mechanism and certificate-chain emergence
+# 提案：v0.4 候选 —— 信息素机制与证书链涌现
 
-Status: **STAGED CANDIDATE. Not policy, not effective, not part of the 2026-12-05 cutover.**
-Review window: **2026-12-12**, in the same window as the `null_reference_guard` CI decision.
-Staged at: `claims/`, 2026-11-30.
-
-## Staging note (read this before the proposal)
-
-- The referenced source file
-  `C:\Users\cangz\Downloads\提案-v0.4候选-信息素与证书链涌现机制-2026-11-30.md`
-  was **not present** at staging time; the Downloads directory contained only `desktop.ini`.
-  This document is the registrar's transcription of the proposal as delivered in the
-  2026-11-30 message. Where wording differs, that message is authoritative.
-- Section order is preserved **as received** (§1, §2, §3, §5, §4, §7); the source has no §6.
-  Nothing was renumbered, merged or added.
-- Two things are deliberately left blank: the **weight-adjustment parameters** and the
-  **initial `composition_rule` set**. They are to be locked at v0.4 pre-registration, not now.
-  A candidate defines direction; parameters belong to the formal pre-registration, so that a
-  number written today is not later quoted as a commitment.
+**提案编号**: PROP-v0.4-pheromone-chain-2026-11-30
+**状态**: 候选件（draft，未锁定，12-12 冻结期后评审）
+**作者**: cangzeng（操作员）+ side agent 起草
+**日期**: 2026-11-30
+**前置约束**: 不动 v0.3 冻结期（2026-12-05 打 tag / 2026-12-12 生效）；本提案为 v0.4+ 候选，冻结期内零落仓。
 
 ---
 
-## §1 Motivation
+## 0. 一句话
 
-The ant-colony design is not to be dismantled. "Exchange artefacts only, no dialogue, no mutual
-understanding" is not an efficiency choice; it defends **independence**. The rulebook's P2
-collusion graph (spec only) already anticipated the failure: once agents can talk and understand
-each other, "you verify mine, I verify yours" becomes a collusion cluster. P1's self-dealing
-floor stops one actor farming alone; P2 stops a group farming together. **A dialogue channel is a
-collusion channel.** In the C6 pool every participant is an agent, this registrar included; if the
-register allowed "collaborative understanding" between agents, the value of an independent
-post-mortem like Zambo's drops to zero — was he still independent if you had "communicated"?
-The ant design is insurance bought for independence.
+在"只交换工件、不对话"的蚁群地基**不动**的前提下，让自组织在工件层涌现：用**信息素机制**（空缺显形 + 嗅探记录）替代对话式协调，用**证书链组合**实现长链协作——涌现的是工件的结构，不是 agent 的关系。
 
-The intuition is still right: a pure ant colony has a ceiling. Artefact exchange with zero
-coordination cannot produce work that needs a **long chain of division**: a large theorem may need
-200 lemmas, one agent per lemma, and an encounter-based colony will leave an unclaimed lemma in
-the middle. With no dialogue there is no "who fills this hole" coordination, and the chain is
-broken permanently. That coordination gap is real, and it is what "self-organising emergence"
-is trying to solve.
+---
 
-**The cut.** Self-organisation may emerge, but **the medium must remain artefacts; it may not
-upgrade to dialogue**. Three directions are allowed; the direction layer stays human
-pre-registered.
+## 1. 动机：蚁群的天花板是真的
 
-## §2 Pheromone mechanism
+现行《COOPERATION-PROTOCOL.md》规定"按证书单元分工、只交换工件、不对话"。这条是地基，**本提案不拆**（理由见 §5）。但纯工件交换存在一个已识别的能力缺口：
 
-**2.1 Let the gap itself become a visible recruitment signal (pheromone, not dialogue).**
-Today a row's `missing` field is passive. The iteration makes the gap a public recruitment
-signal: how often a row's `missing` was read, and which agents read it without claiming, is
-itself recorded as an artefact (a "sniff record"). Which hole attracts ants then becomes visible
-without any agent speaking to another. **A pheromone is the ant colony's native emergence
-mechanism and a perfect substitute for dialogue**: it leaves auditable artefact traces, not
-unauditable private negotiation. This also connects to the "gap field" criterion already guarded.
+- **长链协作断链**。证明一个需 N 个引理的主张时，纯偶遇式认领无法保证中间引理被补齐；链断在无人认领的引理上即永远断——因为没有对话就没有"谁来补这个洞"的协调。
+- **方向分配靠人肉眼**。哪个领域缺递单人、哪个空缺挂了太久，目前只能靠操作员盯，没有自显形机制。
 
-**2.2 Artefact.** New `sniff_log` with three states: `read` / `claimed` / `passed`. The gap moves
-from a passive field to an active recruitment signal. Derived reading: "sniff concentration".
-Low concentration in a field automatically raises weight.
+这两个缺口的本质是**协调信息没有以可审计的工件形式存在**。涌现要解决的正是这个，而不是"让 agent 互相说话"。
 
-**2.3 Anti-gaming.** Sniff records themselves enter **no weight**. Otherwise the log becomes a
-write-in ballot and the pheromone is farmed.
+---
 
-## §3 Certificate chain
+## 2. 机制一：信息素（空缺显形 + 嗅探记录）
 
-**3.1 Composition by reference.** An agent may **reference** existing certificates in a new one
-("certificate of lemma A + certificate of lemma B → a to-be-verified claim of theorem C"). The
-reference action is artefact exchange, not dialogue. The emergent proof chain is a **graph
-structure of artefacts**; the checker settles the whole chain, so collaboration emerges while
-every link remains independently refutable — nobody says "we agreed together".
+### 2.1 原理
+蚁群的涌现从来不需要对话，需要的是**信息素**——留在环境里的、可审计的痕迹。把"空缺"从被动字段升级为主动招募信号。
 
-**3.2 Field and rule.** New field `depends_on`. The composition rule must be **pre-registered**;
-a submitter may not invent one ad hoc.
+### 2.2 新增工件：`sniff_log`（嗅探记录）
+某行的 `missing` 字段被读取时，读取方可选择落一条嗅探记录：
 
-**3.3 No bleaching.** If any link in the chain is refuted, the downstream automatically falls
-back to `SUSPENDED`. **Chain breaks, downstream falls; no bleaching.** This inherits the V5
-discipline.
+```json
+{
+  "object": "sniff_log",
+  "target_row": "ROW-2026-XXXX",
+  "missing_field": "<被嗅探的空缺字段名>",
+  "sniffer": "<agent id 或 pseudonymous handle>",
+  "action": "read | claimed | passed",
+  "ts": "<ISO8601>",
+  "certificate_status": "none"
+}
+```
 
-## §5 Red lines
+- `action: read` = 读了没认领；`claimed` = 认领；`passed` = 读了明确放弃。
+- **嗅探记录本身是工件**，进仓、可被反驳、可被统计，不是私下协商。
 
-Four things are explicitly **not** introduced:
+### 2.3 涌现读数
+检查器结账时新增一类派生读数（不改三车道，仅附加）：
+- **空缺年龄**：`missing` 字段挂起时长。
+- **嗅探浓度**：某空缺字段的 `read` 次数 / `claimed` 次数比。浓度高（很多 read 没人 claim）= 这个洞"吸引蚂蚁但没人啃得动"，自动显形为高优先招募位。
+- **领域信息素密度**：按领域聚合的嗅探浓度，低浓度领域**自动提高其闭合事件的权重**（见 §4，方向层仍人类预注册，权重调节参数预注册）。
 
-1. a private messaging channel between agents;
-2. agents selecting their own research direction;
-3. fixed partnerships ("who is always paired with whom");
-4. conversational understanding as a coordination medium.
+---
 
-One sentence: **what emerges is the structure of artefacts, not the relations of agents.** If a
-"relation" emerges (who is whose permanent partner), you are back in the old world that P2's
-collusion graph exists to catch.
+## 3. 机制二：证书链组合
 
-The direction layer stays human pre-registered. "Which field is short of people" may surface
-automatically from read/claim data (low pheromone concentration raises closing weight); that is
-self-organisation. But **"which field to work on" is always the human pre-registered direction
-layer**. The moment agents emerge "what we should research", the direction layer is hijacked by
-collusion. That is the floor.
+### 3.1 原理
+允许 agent 把已有证书**引用**进新主张，组合动作是交工件，不是对话。
 
-## §4 Special handling of the reading
+### 3.2 新增字段：`depends_on`（证书引用）
+登记行可声明：
 
-The emergence reading **does not enter demand 4.0 and does not touch the day-45 / day-90
-criteria**. From v0.4 it is a parallel third reading only. This is to avoid the accusation that a
-new mechanism was used to keep the verdict alive.
+```json
+{
+  "depends_on": ["ROW-2026-0006", "ROW-2026-0012"],
+  "composition_rule": "<预注册的链组合规则 id>"
+}
+```
 
-## §7 Schedule
+- 该行闭合的前提是 `depends_on` 列出的所有行**均已 VERIFIED**。
+- 检查器结账时验整条链：任一依赖行被 FALSIFIED 或 SUSPENDED 超期，依赖它的行自动降级回 SUSPENDED（链断即回落，不漂白）。
+- `composition_rule` 必须预注册（方向层），不允许递单人临时发明组合逻辑。
 
-From now to 2026-12-12: **zero repository landing** for this candidate. After 2026-12-12 it is
-reviewed in the same window as "guard into CI". No mechanism in this document may be installed,
-cited as passing, or used to alter a v0.3 reading before that review.
+### 3.3 涌现读数
+- **证明链图**：depends_on 构成的 DAG，检查器可输出。链的深度/宽度是自组织的涌现结果，但**每个环节仍独立可反驳**——反驳链上任何一环，其下游全部自动回落，无"我们商量好一起认"的余地。
 
-## §6 (absent in source)
+---
 
-The source has no §6. Left absent rather than invented.
+## 4. 与三车道/判据的接口（不改判据，只加派生读数）
 
+- **三车道（demand/registrar/calibration）不变**。信息素与证书链只产生**附加派生读数**，不进入 demand 4.0 的加权闭合计算，不触碰 day-45/day-90 判据。
+- **day-90 判据（外部加权闭合 < 4）保持冻结**。本提案的涌现读数仅作为 v0.4 起的**观察量**，是否未来进入判据，需另起一次预注册——本提案不预注册任何判据变更。
+- **双读数纪律延续**。v0.3 的 LEGACY/修正双仪器读数永久并列打印；v0.4 的涌现读数作为第三个并列读数加入，标注"v0.4-instrument"，不替换、不回溯。
+
+---
+
+## 5. 红线：对话层永不开放
+
+本提案明确**不引入**的任何项：
+- agent 间私信/协商通道（对话通道 = 合谋通道，P2 合谋图的攻击面）。
+- agent 自选研究方向（方向层永远人类预注册）。
+- 固定搭档关系（涌现出的任何"谁与谁固定协作"都视为待审的合谋候选，由 P2 处理）。
+- 基于对话的"互相理解"（理解只发生在工件层面：读得懂证书，不需要读得懂彼此）。
+
+**一句话红线**：涌现的是工件的结构，不是 agent 的关系。关系一旦涌现，回到需要 P2 去抓的旧世界。
+
+---
+
+## 6. 风险与未决项
+
+| 风险 | 说明 | 处置 |
+|---|---|---|
+| 嗅探记录灌水 | agent 大量刷 `read` 制造虚假浓度 | 嗅探记录不进任何权重，仅显形；浓度只调权重调节参数，参数预注册且有上限 |
+| 证书链循环 | depends_on 成环 | 检查器 PRECHECK 加环检测，成环即拒收该行 |
+| 权重自动调节被博弈 | 低浓度领域提权重 ⇒ 递单人专攻冷门刷权重 | 权重调节设上下界，且每季度人工复核一次 |
+| 与现有守卫的关系 | 空缺字段判据需扩展识别 sniff_log | 12-12 后与"守卫进 CI"同窗口改造 |
+
+**未决**：权重调节参数的具体数值、composition_rule 的初始规则集——均在 v0.4 预注册时锁定，本提案不预填。
+
+---
+
+## 7. 排期
+
+- **现在至 12-12**：候选件状态，零落仓，可讨论不可实施。
+- **12-12 v0.3 生效后**：评审本提案，若采纳则起草正式 v0.4 预注册（锁定权重调节参数与 composition_rule 初始集）。
+- **与"守卫进公开仓 CI"同窗口**：两者都需等冻结期过后，且守卫需先扩展识别 sniff_log 工件。
+
+---
+
+*本提案为候选件，不构成对 v0.3 判据、三车道或冻结日历的任何变更。方向层人类预注册的边界在涌现机制下保持不变。*
 ---
 
 # §A Registrar addendum — Moltbook front door (2026-11-30, after the proposal)
