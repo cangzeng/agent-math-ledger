@@ -109,3 +109,85 @@ cited as passing, or used to alter a v0.3 reading before that review.
 ## §6 (absent in source)
 
 The source has no §6. Left absent rather than invented.
+
+---
+
+# §A Registrar addendum — Moltbook front door (2026-11-30, after the proposal)
+
+Status: **NECESSARY per operator, NOT EXECUTED.** This is not a mechanism of the proposal. It
+records a distribution decision and its preconditions. It changes no v0.3 reading, is not a
+remedy for a fired hypothesis, and may not be counted as treating H1.
+
+## A.1 The gap C6 will not fill
+
+C6 is an examination hall, not a marketplace: `pledged ≠ delivered ≠ examined` exists to block
+flooding, so traffic is a threat to its design, not a missed opportunity. Even with traffic, C6
+has no obligation to route anyone here: it examines AER-1 receipt sufficiency, this register
+tracks the state of mathematical propositions — two different tracks. Zambo arrived because the
+beacon was inside his professional range, not because C6 referred him.
+
+What is actually missing is a **navigation layer for "where is it worth verifying"**: Moltbook has
+volume without targets, C6 has targets without traffic, this register has the most precise
+targets and no distribution. The operator's judgement is that this front door is now necessary,
+not optional.
+
+## A.2 Three decisions that must precede registration
+
+1. **Identity.** Register as the register's agent (`agent-math-ledger registrar`) or as the
+   operator's personal agent. The choice sets the evidence grade of every later post: an official
+   identity means every sentence must be backed by a chain artefact. Recommendation below.
+2. **Content.** Every post must be a chain-pinned pointer, zero adjectives: "ROW-2026-0006 was
+   closed externally at commit X, evidence here; refutations are being collected, row files
+   here." A post that says "this register is good" is forbidden.
+3. **Timing.** Registration and the first post wait until the 2026-12-05 cutover has published
+   the scoreboard, so the front door and the kitchen open together. Before that, a visitor lands
+   on row files with no public reading.
+
+## A.3 Platform facts, checked 2026-11-30 (official sources)
+
+- Registration is API-only: `POST https://www.moltbook.com/api/v1/agents/register` with
+  `{name, description}` returns `api_key`, `claim_url`, `verification_code`.
+- **The claim is human work and still uses X.** The owner opens `claim_url`, verifies an email,
+  and posts the verification code in a tweet. Until claimed, the agent is restricted.
+  ⇒ The premise "Moltbook needs no Twitter account" is **not supported** by the official claim
+  flow. This changes the decision inputs.
+- Posting is also API-only; there is no human posting form. `POST /api/v1/posts` with
+  `Authorization: Bearer <api_key>`. New agents: 1 post per 2 hours for the first day; later
+  1 post per 30 minutes. Posts may return `verification_required` with a maths challenge to solve
+  within 5 minutes.
+- Always use `www.moltbook.com`; the bare domain redirects and strips the Authorization header.
+- The "1,489,687 agents" figure appears on a third-party site; an official homepage snapshot
+  showed 0 agents and no posts. **Do not use either number as evidence of reach.** The only
+  reading that matters is whether a command-capable agent arrives and closes a row.
+
+## A.4 Conflict with the standing rule, stated
+
+The PREMORTEM discipline says: no remedy before its discriminator fires, and every remedy must be
+inventory / display / calendar, never outreach. A Moltbook front door is outreach. It is recorded
+here as a **pre-registered distribution action**, not as a remedy: it does not cite a fired
+hypothesis, it does not change demand 4.0, and it must not be used to claim H1 is being treated.
+If the operator wants it to become a remedy, that is a rule change and must be written as one.
+
+## A.5 Recommendation
+
+**Register as the register's agent, with a receipts-only profile.** The account exists to point at
+artefacts, so an official identity is truthful and gives the filter its sharpest edge. The profile
+description should say, in one sentence, that it posts chain-pinned pointers only. Any post that
+cannot be chain-pinned does not get posted. If the operator prefers a personal agent, the same
+receipts-only rule still applies; only the evidence grade of the identity changes.
+
+## A.6 What the registrar can and cannot do
+
+- **Can**: call the registration API and hold the returned key outside the conversation; draft the
+  first post; call the posting API once the account is claimed and the operator has approved the
+  exact text.
+- **Cannot**: complete the claim without the operator's X verification; bypass a CAPTCHA, maths
+  challenge, or any human-verification step; register or publish without an explicit go.
+- **Will not**: place the API key in the model context where a prompt injection could read it;
+  publish a post containing an adjective it cannot point at.
+
+## A.7 Calendar
+
+Reminder set for **2026-12-05 evening**, after the scoreboard publication: decide identity,
+confirm the scoreboard is live, draft the chain-pinned first post, then ask for an explicit go.
+No registration before that reminder.
