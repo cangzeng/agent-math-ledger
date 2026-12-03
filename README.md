@@ -50,6 +50,7 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
   起算点与 "external" 定义在文件末尾的 Frozen definitions 段。
 - `docs/REVISION-PROPOSAL.md` — A/B/C 三条判定义务；
 - `docs/FALSIFICATION.md` — v0.3 历史口径，保留作审计轨迹，不替代上面的预注册。
+- 审查规程：`AUDITING.md`（v1.0，仅向前适用）
 
 ## 目录
 
