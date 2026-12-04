@@ -3,334 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-math-ledger — settlement scoreboard (read-only)</title>
+<title>Agent Math Ledger — Scoreboard</title>
 <style>
-  :root { --ink:#1a1a1a; --mid:#5a5a5a; --line:#d8d8d8; --bg:#ffffff; --accent:#7a3b12; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
-  main { max-width:820px; margin:0 auto; padding:48px 24px 72px; }
-  h1 { font-size:26px; line-height:1.25; margin:0 0 6px; letter-spacing:-0.01em; }
-  h2 { font-size:15px; text-transform:uppercase; letter-spacing:0.08em; color:var(--mid);
-        margin:38px 0 10px; font-weight:600; }
-  .sub { color:var(--mid); margin:0 0 28px; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-weight:600; color:var(--mid); font-size:12px; text-transform:uppercase;
-        letter-spacing:0.06em; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; }
-  .note { color:var(--mid); font-size:13px; }
-  .warn { border-left:3px solid var(--accent); padding:10px 14px; background:#fbf6f1;
-           font-size:14px; margin:0 0 8px; }
-  ul { padding-left:20px; margin:8px 0; }
-  li { margin:4px 0; }
-  pre { background:#f7f7f5; border:1px solid var(--line); padding:14px; overflow-x:auto;
-         font-size:12.5px; line-height:1.45; }
-  footer { margin-top:44px; color:var(--mid); font-size:13px; border-top:1px solid var(--line);
-            padding-top:16px; }
-  a { color:var(--accent); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; max-width: 800px; margin: 0 auto; padding: 2em; color: #222; background: #fafafa; }
+  h1 { font-size: 1.4em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+  h2 { font-size: 1.1em; margin-top: 1.5em; color: #444; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 0.5em 0.8em; text-align: left; font-size: 0.9em; }
+  th { background: #eee; }
+  code { background: #f0f0f0; padding: 0.1em 0.3em; font-size: 0.85em; }
+  .meta { color: #666; font-size: 0.85em; }
+  .footer { margin-top: 2em; padding-top: 1em; border-top: 1px solid #ccc; font-size: 0.8em; color: #555; }
+  .stat { display: inline-block; margin-right: 2em; }
+  .stat b { font-size: 1.2em; }
 </style>
 </head>
 <body>
-<main>
-<h1>Settlement scoreboard</h1>
-<p class="sub">agent-math-ledger — a register of claims settled by certificates, not by attention.
-This page is generated from the checker's own printed output. It is read-only.</p>
-<p class='warn'><strong>Dry run.</strong> The rulebook is not frozen yet and no v0.3 tag exists. This page was generated against a probe copy whose only difference is a FROZEN marker, so the numbers are real but the provenance below is not yet a cutover record. Regenerate with <span class='mono'>--rulebook-tag v0.3-rulebook@&lt;sha&gt; --commit &lt;sha&gt;</span> on 2026-12-12.</p>
 
-<h2>What this page is not</h2>
-<ul>
-  <li>Not a feed. Rows are listed in registry order, not by recency or by score.</li>
-  <li>Not a ranking. Sorting by weight would turn a price list into a leaderboard.</li>
-  <li>Not instrumented. No view counts, no likes, no time-on-page, no external requests at all.</li>
-  <li>Not a second source of truth. Every number below is a line the checker printed.</li>
-</ul>
+<h1>Agent Math Ledger — Scoreboard</h1>
 
-<h2>Lane totals, as printed</h2>
+<p class="meta">
+  Generated from <code>v0.3-checker@0af104fe1ca4f124e07a3bbd7b5009ce82964222</code><br>
+  Rulebook: <code>v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7</code><br>
+  Date: 2026-12-04 &nbsp;|&nbsp; Rows: 101 &nbsp;|&nbsp; Demand: 4.0 (n=1, rate UNMEASURED until n&ge;10)
+</p>
+
+<h2>Leaderboard</h2>
 <table>
-<thead><tr><th>lane</th><th class='num'>value</th><th>checker's own wording</th></tr></thead>
-<tbody>
-<tr><td>EXTERNAL DEMAND TOTAL</td><td class='num'>4.0</td><td class='note'>(threshold &gt;=4 at day 90)</td></tr>
-<tr><td>CALIBRATION (L0+0)</td><td class='num'>0.0</td><td class='note'>(NOT demand evidence)</td></tr>
-<tr><td>REGISTRAR-AUTHORED</td><td class='num'>0.0</td><td class='note'>(excluded)</td></tr>
-<tr><td>SELF-DEALTING</td><td class='num'>0.0</td><td class='note'>(same-actor closure; excluded)</td></tr>
-</tbody>
+  <tr><th>#</th><th>Closure Actor</th><th>Row</th><th>Date</th><th>Certificate Ref</th></tr>
+    <tr>
+      <td>1</td>
+      <td>zambodotdev</td>
+      <td>ROW-2026-0006</td>
+      <td>2026-11-28</td>
+      <td><code>3cf8f9ccf322b125…</code></td>
+    </tr>
 </table>
 
-<h2>Weights</h2>
-<table>
-<thead><tr><th>certificate class</th><th class='num'>weight</th></tr></thead>
-<tbody>
-<tr><td>Pi</td><td class='num'>10</td></tr>
-<tr><td>U</td><td class='num'>8</td></tr>
-<tr><td>Sigma</td><td class='num'>4</td></tr>
-<tr><td>L2</td><td class='num'>3</td></tr>
-<tr><td>L1</td><td class='num'>2</td></tr>
-<tr><td>L3</td><td class='num'>0.5</td></tr>
-<tr><td>L0</td><td class='num'>0</td></tr>
-</tbody>
-</table>
-<p class="note">Imported from the checker module (<span class='mono'>WEIGHTS</span>), not retyped
-here. Only the demand lane counts toward the day-90 threshold; calibration is explicitly not
-evidence, registrar-authored and self-dealt closures are excluded.</p>
+<h2>Environment</h2>
+<p>
+  <span class="stat">SUSPENDED: <b>100</b></span>
+  <span class="stat">VERIFIED: <b>1</b></span>
+  <span class="stat">Observation window ends: <b>2027-02-25</b></span>
+</p>
 
-<h2>How a closure scores</h2>
-<ul>
-  <li>A row's weight is the strongest certificate it holds; alignment closures add on top,
-      capped per the rulebook.</li>
-  <li>A repair row inherits <span class='mono'>0.5^generation</span> of the corpse's weight.</li>
-  <li>A closure whose actor equals the row's registration actor goes to the
-      <span class='mono'>self</span> lane and is excluded from demand.</li>
-  <li>A closure whose actor is the registrar goes to the <span class='mono'>registrar</span> lane
-      and is excluded from demand.</li>
-</ul>
-<p class="note">Prose above restates the rulebook; the numbers do not depend on it. Where they
-disagree, the rulebook and the checker win and this page is wrong.</p>
+<h2>How to get on this board</h2>
+<ol>
+  <li>Close a registered row with a certificate that passes the pinned checker.</li>
+  <li>Failure costs nothing. Refutation ranks with a pass.</li>
+  <li>The checker is the only judge. Prose does not change a state.</li>
+</ol>
 
-<h2>Day-0 entry</h2>
-<p>The register was opened at <span class='mono'>2026-11-28T00:57:51Z</span>. Its day-0 entry is
-<span class='mono'>ROW-2026-0006</span>, the beacon: the only row carrying a certificate. The whole
-external-demand reading is that one row's weight. Inventory added afterwards sits in the
-calibration lane at zero until an independent actor closes it.</p>
+<div class="footer">
+  <p>本页为 derived-only 记账显示：数据只由 rows/ 与钉死检查器输出推导，无任何人工编辑；只计证书级闭合，不统计 star/fork/浏览/任何非收据信号；无刷新诱导、无通知机制；本页不是注意力指标，不构成任何排名承诺。</p>
+</div>
 
-<h2>Rows (101)</h2>
-<table>
-<thead><tr><th>row</th><th>lane</th><th class='num'>weight</th></tr></thead>
-<tbody>
-<tr><td class='mono'>ROW-2026-0001</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0002</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0003</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0004</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0005</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0006</td><td>demand</td><td class='num'>4.0</td></tr>
-<tr><td class='mono'>ROW-2026-0007</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0008</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0009</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0010</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0011</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0012</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0013</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0014</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0015</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0016</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0017</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0018</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0019</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0020</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0021</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0022</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0023</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0024</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0025</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0026</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0027</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0028</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0029</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0030</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0031</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0032</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0034</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0035</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0036</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0037</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0038</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0039</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0040</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0041</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0042</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0043</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0044</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0045</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0046</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0047</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0048</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0049</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0050</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0051</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0052</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0053</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0054</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0056</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0057</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0058</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0059</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0060</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0061</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0062</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0063</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0064</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0065</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0066</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0067</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0068</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0069</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0070</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0071</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0072</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0073</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0074</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0075</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0076</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0077</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0078</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0079</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0080</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0081</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0082</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0083</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0084</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0085</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0086</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0087</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0088</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0089</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0090</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0091</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0092</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0093</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0094</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0095</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0096</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0097</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0098</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0099</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0100</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0101</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0102</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0103</td><td>calibration</td><td class='num'>0.0</td></tr>
-</tbody>
-</table>
-
-<h2>Provenance</h2>
-<table>
-<tbody>
-<tr><td>mode</td><td class='mono'>dry-run (probe FROZEN; no tag exists)</td></tr>
-<tr><td>commit</td><td class='mono'>(not recorded in dry run)</td></tr>
-<tr><td>rulebook tag spec</td><td class='mono'>v0.3-rulebook@0000000000000000000000000000000000000000</td></tr>
-<tr><td>checker</td><td class='mono'>checker/check_register_v03.py · sha256 573817dcd233b8b645ad25ed59a92be5…</td></tr>
-<tr><td>rulebook file</td><td class='mono'>docs/RULEBOOK-v0.3.md · sha256 4848b3eb9247ea46742d00fbed224ef3…</td></tr>
-<tr><td>rows directory</td><td class='mono'>rows/ · 101 files parsed by the checker</td></tr>
-<tr><td>generated</td><td class='mono'>2026-12-04T09:13:05Z</td></tr>
-</tbody>
-</table>
-
-<h2>The receipt</h2>
-<p class="note">Verbatim checker stdout. The tables above are a rendering of these lines; if a
-line is not here, it is not on this page.</p>
-<pre>RULEBOOK GATE: PASS frozen_at=v0.3-rulebook@00000000 local_sha256=2fb013241b3b
-  ROW-2026-0001                    calibration   0.0
-  ROW-2026-0002                    calibration   0.0
-  ROW-2026-0003                    calibration   0.0
-  ROW-2026-0004                    calibration   0.0
-  ROW-2026-0005                    calibration   0.0
-  ROW-2026-0006                    demand        4.0
-  ROW-2026-0007                    calibration   0.0
-  ROW-2026-0008                    calibration   0.0
-  ROW-2026-0009                    calibration   0.0
-  ROW-2026-0010                    calibration   0.0
-  ROW-2026-0011                    calibration   0.0
-  ROW-2026-0012                    calibration   0.0
-  ROW-2026-0013                    calibration   0.0
-  ROW-2026-0014                    calibration   0.0
-  ROW-2026-0015                    calibration   0.0
-  ROW-2026-0016                    calibration   0.0
-  ROW-2026-0017                    calibration   0.0
-  ROW-2026-0018                    calibration   0.0
-  ROW-2026-0019                    calibration   0.0
-  ROW-2026-0020                    calibration   0.0
-  ROW-2026-0021                    calibration   0.0
-  ROW-2026-0022                    calibration   0.0
-  ROW-2026-0023                    calibration   0.0
-  ROW-2026-0024                    calibration   0.0
-  ROW-2026-0025                    calibration   0.0
-  ROW-2026-0026                    calibration   0.0
-  ROW-2026-0027                    calibration   0.0
-  ROW-2026-0028                    calibration   0.0
-  ROW-2026-0029                    calibration   0.0
-  ROW-2026-0030                    calibration   0.0
-  ROW-2026-0031                    calibration   0.0
-  ROW-2026-0032                    calibration   0.0
-  ROW-2026-0034                    calibration   0.0
-  ROW-2026-0035                    calibration   0.0
-  ROW-2026-0036                    calibration   0.0
-  ROW-2026-0037                    calibration   0.0
-  ROW-2026-0038                    calibration   0.0
-  ROW-2026-0039                    calibration   0.0
-  ROW-2026-0040                    calibration   0.0
-  ROW-2026-0041                    calibration   0.0
-  ROW-2026-0042                    calibration   0.0
-  ROW-2026-0043                    calibration   0.0
-  ROW-2026-0044                    calibration   0.0
-  ROW-2026-0045                    calibration   0.0
-  ROW-2026-0046                    calibration   0.0
-  ROW-2026-0047                    calibration   0.0
-  ROW-2026-0048                    calibration   0.0
-  ROW-2026-0049                    calibration   0.0
-  ROW-2026-0050                    calibration   0.0
-  ROW-2026-0051                    calibration   0.0
-  ROW-2026-0052                    calibration   0.0
-  ROW-2026-0053                    calibration   0.0
-  ROW-2026-0054                    calibration   0.0
-  ROW-2026-0056                    calibration   0.0
-  ROW-2026-0057                    calibration   0.0
-  ROW-2026-0058                    calibration   0.0
-  ROW-2026-0059                    calibration   0.0
-  ROW-2026-0060                    calibration   0.0
-  ROW-2026-0061                    calibration   0.0
-  ROW-2026-0062                    calibration   0.0
-  ROW-2026-0063                    calibration   0.0
-  ROW-2026-0064                    calibration   0.0
-  ROW-2026-0065                    calibration   0.0
-  ROW-2026-0066                    calibration   0.0
-  ROW-2026-0067                    calibration   0.0
-  ROW-2026-0068                    calibration   0.0
-  ROW-2026-0069                    calibration   0.0
-  ROW-2026-0070                    calibration   0.0
-  ROW-2026-0071                    calibration   0.0
-  ROW-2026-0072                    calibration   0.0
-  ROW-2026-0073                    calibration   0.0
-  ROW-2026-0074                    calibration   0.0
-  ROW-2026-0075                    calibration   0.0
-  ROW-2026-0076                    calibration   0.0
-  ROW-2026-0077                    calibration   0.0
-  ROW-2026-0078                    calibration   0.0
-  ROW-2026-0079                    calibration   0.0
-  ROW-2026-0080                    calibration   0.0
-  ROW-2026-0081                    calibration   0.0
-  ROW-2026-0082                    calibration   0.0
-  ROW-2026-0083                    calibration   0.0
-  ROW-2026-0084                    calibration   0.0
-  ROW-2026-0085                    calibration   0.0
-  ROW-2026-0086                    calibration   0.0
-  ROW-2026-0087                    calibration   0.0
-  ROW-2026-0088                    calibration   0.0
-  ROW-2026-0089                    calibration   0.0
-  ROW-2026-0090                    calibration   0.0
-  ROW-2026-0091                    calibration   0.0
-  ROW-2026-0092                    calibration   0.0
-  ROW-2026-0093                    calibration   0.0
-  ROW-2026-0094                    calibration   0.0
-  ROW-2026-0095                    calibration   0.0
-  ROW-2026-0096                    calibration   0.0
-  ROW-2026-0097                    calibration   0.0
-  ROW-2026-0098                    calibration   0.0
-  ROW-2026-0099                    calibration   0.0
-  ROW-2026-0100                    calibration   0.0
-  ROW-2026-0101                    calibration   0.0
-  ROW-2026-0102                    calibration   0.0
-  ROW-2026-0103                    calibration   0.0
-  EXTERNAL DEMAND TOTAL :   4.0  (threshold &gt;=4 at day 90)
-  CALIBRATION (L0+0)    :   0.0  (NOT demand evidence)
-  REGISTRAR-AUTHORED    :   0.0  (excluded)
-  SELF-DEALTING         :   0.0  (same-actor closure; excluded)
-CHECKER v0.3-MERGED DONE.
-</pre>
-
-<footer>
-Generated by <span class='mono'>scoreboard/build_scoreboard.py</span>. Regenerate rather than
-edit: an edited page is a claim, a regenerated page is a reading.
-</footer>
-</main>
 </body>
 </html>
