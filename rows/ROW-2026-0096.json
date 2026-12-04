@@ -1,0 +1,62 @@
+{
+ "row_id": "ROW-2026-0096",
+ "object_registration": {
+  "class": "S",
+  "name": "TC-07: decidability of large-scale second-tier models (V3 P3-2)",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Theoretical Cartography",
+  "paper": "V3",
+  "item": "Chapter 8, open problem P3-2",
+  "text": "第二档判据只在小模型上做机检（6 个生成元、64 个单项式）；更大模型的障碍计算需要专门的上同调算法优化，其可判定性是 P3-2。GF(2) 模型只捕捉 mod-2 障碍，通过第二档不排除其他系数域的障碍。",
+  "statement_en": "The second-tier criterion performs machine checks only on small models (six generators, 64 monomials); obstruction computation for larger models requires specialized cohomology-algorithm optimization, and its decidability is P3-2. The GF(2) model captures only mod-2 obstructions; passing tier two does not exclude obstructions over other coefficient fields.",
+  "source_anchor": "theoretical-cartography-corpus/attachments/Theoretical Cartography 3; Criteria for Illegal Bridges---Invariant Spectra, Massey Obstructions, and Kan Duality.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"its decidability is open problem P3-2 in Chapter 8\"",
+  "question_anchor": "theoretical-cartography-corpus/QUESTIONS.md@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Q7 (V3 P3-2) Decidability of large-scale second-tier models\"",
+  "anchor_note": "PDF quote asserted as a literal substring of the extracted text before registration; question anchor points at the mined QUESTIONS.md."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "大规模第二档模型的可判定性边界被刻画，或优化实现把已登记规模前沿（6 生成元/64 单项式）显著推进并附夹具。",
+  "statement_en": "The decidability boundary of large-scale second-tier models is characterized, or an optimized implementation pushes the registered scale frontier (6 generators / 64 monomials) significantly, with fixtures.",
+  "settlement_certificate_class": "Pi",
+  "refutation_shape": "a claimed optimization that blows up before the claimed scale (refutation with the run log); OR the boundary theorem or the pushed frontier with fixtures (receipt)",
+  "failure_branch_pays": "a frontier claim without run logs pays nothing; a blow-up before the claimed scale = refutation; boundary theorem or pushed frontier with fixtures = receipt",
+  "source_anchor_zh": "theoretical-cartography-corpus/attachments/Theoretical Cartography 3; Criteria for Illegal Bridges---Invariant Spectra, Massey Obstructions, and Kan Duality.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"its decidability is open problem P3-2 in Chapter 8\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its closing condition",
+   "L1": "partial: the volume's own closing condition is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the current frontier is registered exactly (6 generators, 64 monomials)",
+   "the coefficient-field limitation is disclosed by the volume"
+  ],
+  "missing": [
+   "the boundary theorem or the pushed frontier",
+   "fixtures"
+  ]
+ },
+ "budget": {
+  "t": "months",
+  "L": "1 row",
+  "k": "1",
+  "E": "a frontier counts only with the run logs and the monomial counts at each step"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "TC batch, cell TC-07. TIER-2: theorem-shaped; the implementation half books Sigma."
+  }
+ ]
+}

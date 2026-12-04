@@ -1,0 +1,62 @@
+{
+ "row_id": "ROW-2026-0090",
+ "object_registration": {
+  "class": "S",
+  "name": "TC-01: scale stress testing of the nine machine checks (V1 OP4)",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Theoretical Cartography",
+  "paper": "V1",
+  "item": "Chapter 8, Open Problem 4",
+  "text": "V1 的运行示例只有 12 个节点，全部机检在该规模可复现；论文自己登记：这不替代大规模理论空间上的可计算性验证（闭包迭代实际收敛步数、同调计算规模上界、逐边测试累积成本）。开放项：在至少大一个数量级的实例上跑完附录 A 同一协议的九项机检并报告读数。",
+  "statement_en": "V1's running example has 12 nodes and all machine checks are reproducible at that scale; the volume itself registers that this does not replace computability verification on large-scale theoretical spaces. The open item: run the same nine machine checks of Appendix A on an instance at least one order of magnitude larger and report the readings.",
+  "source_anchor": "theoretical-cartography-corpus/attachments/Theoretical Cartography 1; Weighted Hypergraph Formalization of Theoretical Space---Conservation Flow, Cohesive Closure, and Proof Relevance.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"complete the nine machine checks of the\"",
+  "question_anchor": "theoretical-cartography-corpus/QUESTIONS.md@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Q1 (V1 Open Problem 4) Scale stress testing\"",
+  "anchor_note": "PDF quote asserted as a literal substring of the extracted text before registration; question anchor points at the mined QUESTIONS.md."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "同一协议九项机检可在至少大一个数量级的实例上完成并报告读数。",
+  "statement_en": "The same nine machine checks of the Appendix-A protocol can be completed on an instance at least one order of magnitude larger, with readings reported.",
+  "settlement_certificate_class": "Sigma",
+  "refutation_shape": "any of the nine checks failing to terminate or diverging at the larger scale (refutation of scale reproducibility, instance attached); OR all nine completing with readings (receipt)",
+  "failure_branch_pays": "a check marked passed without the instance and readings attached pays nothing; a divergent check with the instance attached = refutation; nine completions with readings = receipt",
+  "source_anchor_zh": "theoretical-cartography-corpus/attachments/Theoretical Cartography 1; Weighted Hypergraph Formalization of Theoretical Space---Conservation Flow, Cohesive Closure, and Proof Relevance.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"complete the nine machine checks of the\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its closing condition",
+   "L1": "partial: the volume's own closing condition is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the nine checks are an explicit frozen protocol (Appendix A)",
+   "the closing condition is the volume's own, quoted verbatim"
+  ],
+  "missing": [
+   "any instance larger than the 12-node example",
+   "readings at the larger scale"
+  ]
+ },
+ "budget": {
+  "t": "days",
+  "L": "1 row",
+  "k": "1",
+  "E": "a reading counts only with the instance, the protocol version, and the raw outputs attached"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "TC batch, cell TC-01. TIER-1: designed to be closed by an external actor with desktop compute."
+  }
+ ]
+}

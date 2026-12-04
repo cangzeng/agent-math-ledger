@@ -1,0 +1,61 @@
+{
+ "row_id": "ROW-2026-0100",
+ "object_registration": {
+  "class": "S",
+  "name": "CF-E-Opening-1: effective Faltings (highest debt of the series)",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Constraint Failure Boundary",
+  "item": "E:Opening-1 (QUESTIONS Q9)",
+  "text": "约束失败系列 E 卷 Opening-1：genus≥2 曲线的显式 B(X)。论文原话「全系列最高债」。此前仅以 AF-08 捆绑子格存在（ROW-2026-0030），现按拱顶石批审计拆出独立登记。",
+  "statement_en": "Constraint-failure volume E, Opening-1: an explicit B(X) for curves of genus >= 2 — in the paper's own words, the highest debt in the whole series. Previously present only as a bundled sub-cell of AF-08 (ROW-2026-0030); registered here as an independent row per the keystone audit.",
+  "source_anchor": "constraint-failure-corpus/QUESTIONS.md@4e30159638773a846c2011f5500e7aad4594d839:\"Q9 (E:Opening-1) Effective Faltings\"",
+  "anchor_note": "registered from the 2026-12-04 keystone audit (docx); the anchor points at the source corpus' own question registry."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "存在 genus≥2 曲线的显式有效 B(X) 及其验证程序与依赖表。",
+  "statement_en": "There exists an explicit effective B(X) for curves of genus >= 2, with its verification program and dependency table.",
+  "settlement_certificate_class": "Pi",
+  "refutation_shape": "closure requires the external anchor itself (effectivization geometry); a claimed bound that fails on a registered curve = refutation",
+  "failure_branch_pays": "a bound without the verification program pays nothing; a failing curve = refutation; the explicit bound with program and dependency table = receipt",
+  "source_anchor_zh": "constraint-failure-corpus/QUESTIONS.md@4e30159638773a846c2011f5500e7aad4594d839:\"Q9 (E:Opening-1) Effective Faltings\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its source anchor",
+   "L1": "partial: the source volume's own statement is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the source volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the debt is the series' own words, quoted in QUESTIONS.md",
+   "the AF-08 bundle row remains as the umbrella (this row does not replace it)"
+  ],
+  "missing": [
+   "the explicit B(X)",
+   "verification program",
+   "dependency table"
+  ]
+ },
+ "budget": {
+  "t": "long-horizon",
+  "L": "1 row",
+  "k": "1",
+  "E": "a bound counts only with its verification program and the curves it was checked on"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "docx keystone batch #5. Split out of the AF-08 bundle (ROW-2026-0030 stays untouched; only-add discipline)."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "row_id": "ROW-2026-0092",
+ "object_registration": {
+  "class": "S",
+  "name": "TC-03: encoding-independent weight invariant (V1 OP1)",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Theoretical Cartography",
+  "paper": "V1",
+  "item": "Chapter 8, Open Problem 1",
+  "text": "w(v) = ln Nv 的可区分状态数依赖编码选择；论文全部权重读数都以「编码选定之后」为条件。开放项（论文自带的关闭条件）：给出编码无关的权重不变量，或证明守恒容许判定在编码变化下的鲁棒性判据。",
+  "statement_en": "The number of distinguishable states in w(v) = ln Nv depends on the choice of encoding; all weight readings in the paper are conditional on the encoding being selected. The open item (the volume's own closing condition): give an encoding-independent weight invariant, or prove a robustness criterion for conservation-admissibility determination under encoding changes.",
+  "source_anchor": "theoretical-cartography-corpus/attachments/Theoretical Cartography 1; Weighted Hypergraph Formalization of Theoretical Space---Conservation Flow, Cohesive Closure, and Proof Relevance.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Closing condition: give an encoding-independent weight invariant\"",
+  "question_anchor": "theoretical-cartography-corpus/QUESTIONS.md@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Q3 (V1 Open Problem 1) Encoding dependence of weights\"",
+  "anchor_note": "PDF quote asserted as a literal substring of the extracted text before registration; question anchor points at the mined QUESTIONS.md."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "存在编码无关的权重不变量，或守恒容许判定在编码变化下的鲁棒性判据。",
+  "statement_en": "There exists an encoding-independent weight invariant, or a robustness criterion for conservation-admissibility determination under encoding changes.",
+  "settlement_certificate_class": "Pi",
+  "refutation_shape": "two encodings of the same node giving different conservation-admissibility verdicts with no robustness criterion covering them (refutation); OR the invariant/criterion with proofs (receipt)",
+  "failure_branch_pays": "an invariant stated without the robustness proof pays nothing; a counterexample pair of encodings = refutation; the proved invariant or criterion = receipt",
+  "source_anchor_zh": "theoretical-cartography-corpus/attachments/Theoretical Cartography 1; Weighted Hypergraph Formalization of Theoretical Space---Conservation Flow, Cohesive Closure, and Proof Relevance.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Closing condition: give an encoding-independent weight invariant\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its closing condition",
+   "L1": "partial: the volume's own closing condition is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the dependence is registered with its exact locus (Definition 4.2 discriminative condition)",
+   "the closing condition is the volume's own"
+  ],
+  "missing": [
+   "the invariant or the robustness criterion",
+   "proofs"
+  ]
+ },
+ "budget": {
+  "t": "months",
+  "L": "1 row",
+  "k": "1",
+  "E": "a criterion counts only with its proof and the encoding-change class it covers"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "TC batch, cell TC-03. TIER-2: theorem-shaped."
+  }
+ ]
+}

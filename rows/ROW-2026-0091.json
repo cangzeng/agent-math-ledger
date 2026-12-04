@@ -1,0 +1,62 @@
+{
+ "row_id": "ROW-2026-0091",
+ "object_registration": {
+  "class": "S",
+  "name": "TC-02: automated residue detection for excision surgery (V5 P5-2)",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Theoretical Cartography",
+  "paper": "V5",
+  "item": "Chapter 7, Boundary Two, Open problem P5-2",
+  "text": "V5 的三类残留（直接引用、派生标注、档案痕迹）目前靠人工四步流程检测；干净手术是全部回放判决的有效性前提。开放项：在平行图上扫描所有指向被切除桥的超边、节点绑定、签名与派生标注，给出机器可检的残留清单；建成后人工流程退居复核位。",
+  "statement_en": "V5's three residue types are currently detected by a manual four-step procedure, and clean surgery is the validity precondition of every replay adjudication. The open item: scan the parallel map for all hyperedges, node bindings, signatures, and derivative annotations referring to the excised bridge, producing a machine-checkable residue list; once built, the manual procedure retreats to review.",
+  "source_anchor": "theoretical-cartography-corpus/attachments/Theoretical Cartography 5; Leave-One-Out Validation---Preregistered Replay Adjudication.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Open problem P5-2: automated residue detection\"",
+  "question_anchor": "theoretical-cartography-corpus/QUESTIONS.md@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Q2 (V5 P5-2) Automated residue detection\"",
+  "anchor_note": "PDF quote asserted as a literal substring of the extracted text before registration; question anchor points at the mined QUESTIONS.md."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "存在覆盖三类残留的自动检测器，其输出与人工四步流程在登记夹具上逐桥一致。",
+  "statement_en": "There exists an automated detector covering the three residue types whose output agrees bridge by bridge with the manual four-step procedure on registered fixtures.",
+  "settlement_certificate_class": "Sigma",
+  "refutation_shape": "a residue class the manual procedure detects but the scanner misses, or vice versa (refutation with the bridge attached); OR bridge-by-bridge agreement on the fixture set (receipt)",
+  "failure_branch_pays": "a scanner shipped without fixture agreement pays nothing; a missed residue with the bridge attached = refutation; agreement on the registered fixtures = receipt",
+  "source_anchor_zh": "theoretical-cartography-corpus/attachments/Theoretical Cartography 5; Leave-One-Out Validation---Preregistered Replay Adjudication.pdf@b4d13af3c3cedb6850f762b399c24f9ebd82c09d:\"Open problem P5-2: automated residue detection\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its closing condition",
+   "L1": "partial: the volume's own closing condition is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the three residue types are explicitly enumerated by the volume",
+   "the manual procedure is the registered baseline"
+  ],
+  "missing": [
+   "any automated detector",
+   "fixture set with bridge-by-bridge agreement"
+  ]
+ },
+ "budget": {
+  "t": "days",
+  "L": "1 row",
+  "k": "1",
+  "E": "agreement counts only on fixtures both procedures ran on, with outputs archived"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "TC batch, cell TC-02. TIER-1: receipt-shaped; the manual baseline is registered."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "row_id": "ROW-2026-0101",
+ "object_registration": {
+  "class": "S",
+  "name": "CF-A:Open-Five/C:Open-Seven: completeness of the decision protocols",
+  "formal_object_status": "mined-open-item",
+  "lane": "registry",
+  "series": "Constraint Failure Boundary",
+  "item": "A:Open-Five / C:Open-Seven (QUESTIONS Q11)",
+  "text": "注册条件之外是否存在未登记失败路径：A 卷五条主条件加四条接口条件之外、C 卷三类证书之外的完备性问题。元层级；收据是完备性证明或显式反例构造。与登记册自身 FALSIFICATION.md 的完备性直接同构。",
+  "statement_en": "Whether unregistered failure paths exist beyond the five main conditions plus four interface conditions (A), beyond the three certificate types (C). Meta-level; the receipt is a completeness proof or an explicit counterexample construction. Directly isomorphic to the register's own FALSIFICATION.md completeness.",
+  "source_anchor": "constraint-failure-corpus/QUESTIONS.md@4e30159638773a846c2011f5500e7aad4594d839:\"Q11 (A:Open-Five / C:Open-Seven) Completeness of the decision protocols themselves\"",
+  "anchor_note": "registered from the 2026-12-04 keystone audit (docx); the anchor points at the source corpus' own question registry."
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "决策协议自身完备：注册条件之外不存在未登记失败路径，或给出显式反例。",
+  "statement_en": "The decision protocols are complete: no unregistered failure path exists beyond the registered conditions, or an explicit counterexample is constructed.",
+  "settlement_certificate_class": "Pi",
+  "refutation_shape": "an explicit failure path outside the five main + four interface conditions (A), or outside the three certificate types (C) = refutation; OR the completeness proof (receipt)",
+  "failure_branch_pays": "a claimed proof without the interface-condition case analysis pays nothing; an exhibited unregistered path = refutation; the completeness proof = receipt",
+  "source_anchor_zh": "constraint-failure-corpus/QUESTIONS.md@4e30159638773a846c2011f5500e7aad4594d839:\"Q11 (A:Open-Five / C:Open-Seven) Completeness of the decision protocols themselves\""
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: the open item is registered with its source anchor",
+   "L1": "partial: the source volume's own statement is quoted",
+   "L2": "open: zero executions, zero verdicts",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is the registrar's rendering; the symbols are the source volume's own"
+ },
+ "protocol_slots": {
+  "present": [
+   "the conditions are enumerated in the source volumes",
+   "the meta-level isomorphism to the register's own completeness is registered"
+  ],
+  "missing": [
+   "the completeness proof or the counterexample"
+  ]
+ },
+ "budget": {
+  "t": "long-horizon",
+  "L": "1 row",
+  "k": "1",
+  "E": "a proof counts only with the full condition enumeration it covers"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-04T09:20:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "docx keystone batch #6. Previously only a bundled sub-cell of AF-08 (ROW-2026-0030)."
+  }
+ ]
+}
