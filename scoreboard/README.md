@@ -71,6 +71,7 @@ verifier without a poison suite is a verifier that has never been shown to fail.
   that actually carry a score.
 - V1–V4 depend on the checker's print format. If the checker's output format changes, the verifier
   fails loudly rather than silently agreeing — that is the intended direction of breakage.
-- `index.html` is **not committed** before the cutover. A generated page committed early goes stale
-  the moment a row is added, and a stale scoreboard is worse than no scoreboard: it is a reading of
-  a register that no longer exists.
+- `index.html` **is committed** as a dry-run snapshot (carries a visible *Dry run* banner and a
+  `mode` field). It is not a cutover record; the real build runs from 2026-12-05 with the frozen
+  rulebook tag. The committed copy will be regenerated at cutover; until then it serves as a
+  format preview, not a reading.
