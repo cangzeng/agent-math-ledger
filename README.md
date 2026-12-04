@@ -52,6 +52,11 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
 - `docs/FALSIFICATION.md` — v0.3 历史口径，保留作审计轨迹，不替代上面的预注册。
 - 审查规程：`AUDITING.md`（v1.0，仅向前适用）
 
+### demand 4.0 注脚（2026-12-05）
+
+当前 demand 读数 4.0 来自 Zambo 单人单次闭合 0006 行（Σ=4），恰压判据线零余量。
+n=1 原始计数，率类指标 UNMEASURED 至 n≥10。此注脚随 v0.3-rulebook tag 生效。
+
 ## 目录
 
 - `rows/` — 8 条种子行（新 schema）；`registry/` — 昨天从 2000 篇原文抽的 7 条（旧 schema，保留）
