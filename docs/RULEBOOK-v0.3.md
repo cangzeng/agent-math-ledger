@@ -1,4 +1,4 @@
-# RULEBOOK-v0.3 — amendment (v0.2 的记账修正条款不受影响；本版生效日 = tag+7天，同 Art.5 延迟纪律)
+# RULEBOOK-v0.3 — FROZEN (v0.2 的记账修正条款不受影响；本版生效日 = tag+7天，同 Art.5 延迟纪律)
 
 ## Art. 12 — Conjecture lane (猜想注册道)
 
@@ -227,4 +227,31 @@ refutation shape: a backend whose registered n_supplied understates its actual
 auto-verifiable order on some content class (the table entry falls), or a d_deficit
 rejection of a closure whose n_required was itself mis-declared low in a way that merge
 time could have caught (the gate gains a checkable input).
+
+---
+
+## §X Mode-Transition Amendment (模式转换修正案) — 2026-12-05
+
+### X.1 Declaration
+
+The probe mission was completed on day-0: hypothesis H confirmed, row 0006 VERIFIED.
+Effective from this tag, this rulebook transitions to **infrastructure mode**.
+
+### X.2 Reasons (exhaustive — no others)
+
+1. Day-0 produced its result; the probe's purpose is fulfilled.
+2. The outreach channel queue has not started (Pages / row_gate / platform-grade locks
+   all ungreen).
+3. The ecosystem is only weeks old; a 45-day window is insufficient to judge channels.
+
+### X.3 Frozen artifacts
+
+v0.1 and v0.2 originals are untouched. Dual instruments remain side by side; the v0.1
+instrument continues to read defect-lane counts unchanged.
+
+### X.4 Consequences
+
+The life-or-death gate (FALSIFICATION observation window) executes literally per the
+errata-corrected date 2027-02-25. The verdict at expiry is changed to a **survival
+review** (存续审查), not a full stop.
 
