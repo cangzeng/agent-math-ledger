@@ -62,6 +62,7 @@ n=1 原始计数，率类指标 UNMEASURED 至 n≥10。此注脚随 v0.3-rulebo
 - `rows/` — 101 条登记行（含 8 条种子行 + 各种子批 + 制图学批 + docx 批）；`registry/` — 早期 7 条（旧 schema，保留）
 - `checker/` — 验证入口 + 信标迹生成器；`claims/` — 槽认领（只可见，不排他）
 - `scoreboard/` — 记分牌（derived-only，生成自 `v0.3-checker`）：[Pages](https://cangzeng.github.io/agent-math-ledger/)
+- `judgment-factory/` — 判词工厂（给外部主张造判词）：[cangzeng/judgment-factory](https://github.com/cangzeng/judgment-factory)
 - `.github/workflows/register-gate.yml` — PR 门禁
 - `artifacts/` — 描述改写、挑战帖（`docs/challenge-issue-post.md` 为源）
 
