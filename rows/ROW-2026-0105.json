@@ -1,0 +1,61 @@
+{
+  "row_id": "ROW-2026-0105",
+  "object_registration": {
+    "class": "S",
+    "name": "SRG-KEM Spectral Reconstruction Hardness",
+    "formal_object_status": "mined-open-item",
+    "lane": "external",
+    "series": "rigid-crypto-solutions",
+    "item": "SRG-KEM claim 0105",
+    "text": "从公钥 C = α₀E₀ + α₁E₁ + α₂E₂ 恢复秘密系数 (α₀, α₁, α₂) 在不知道图结构的情况下是计算困难的。",
+    "statement_en": "Recovering the secret coefficients (α₀, α₁, α₂) from the public key C = α₀E₀ + α₁E₁ + α₂E₂ is computationally hard without knowledge of the graph structure.",
+    "source_anchor": "rigid-crypto-solutions/research-grade/srg-kem/README.md@de667fe1e085903a192998069c7aef067a8fa6a3:\"Security Assumption\"",
+    "anchor_note": "registered from rigid-crypto-solutions Phase 3; the anchor points at the security assumption section."
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "存在多项式时间算法从 C 和图结构恢复 (α₀, α₁, α₂) 将证伪此声称。",
+    "statement_en": "A polynomial-time algorithm that recovers (α₀, α₁, α₂) from C and the graph structure would refute this claim.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a polynomial-time recovery algorithm from C and the graph structure = refutation; OR the registered hardness assumption with the security model (receipt)",
+    "failure_branch_pays": "a recovery algorithm without the security model pays nothing; a working recovery algorithm = refutation; the registered hardness assumption with explicit security model = receipt",
+    "source_anchor_zh": "rigid-crypto-solutions/research-grade/srg-kem/README.md@de667fe1e085903a192998069c7aef067a8fa6a3"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: the open item is registered with its source anchor",
+      "L1": "partial: the source volume's own statement is quoted",
+      "L2": "open: zero executions, zero verdicts",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering; the symbols are the source volume's own"
+  },
+  "protocol_slots": {
+    "present": [
+      "the security assumption is explicitly stated in the README",
+      "the trace formula provides efficient recovery when the graph is known"
+    ],
+    "missing": [
+      "formal reduction to a standard hardness assumption",
+      "explicit security model (what the attacker knows)",
+      "PDF anchor (pending)"
+    ]
+  },
+  "budget": {
+    "t": "long-horizon",
+    "L": "1 row",
+    "k": "1",
+    "E": "a recovery algorithm counts only with the security model it assumes; before the model is explicit, any recovery means nothing and must not be quoted"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T09:00:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-crypto-solutions Phase 3 batch. H-level claim, SUSPENDED. The assumption is not well-founded: Clebsch graph is unique for SRG(16,5,0,2), no cospectral mate exists; trace formula allows efficient recovery when graph is known. PDF anchor pending."
+    }
+  ]
+}
