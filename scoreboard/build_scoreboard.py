@@ -4,6 +4,8 @@
 Nothing on the page is computed here. Weights are imported from the checker module; lane
 totals and per-row weights are parsed out of the checker's printed output; the raw stdout is
 embedded verbatim as the receipt. If the checker cannot be run, no page is written.
+The only extra reading is a derived inventory count by `object_registration.series`; it is
+labelled derived, carries no weight, and is not a score or a second source of truth.
 
 Usage (dry run, before the freeze):
     python scoreboard/build_scoreboard.py --probe
@@ -18,6 +20,7 @@ import argparse
 import datetime
 import hashlib
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -76,7 +79,20 @@ def esc(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
-def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc):
+def series_inventory(rows_dir):
+    """Derived, weight-free inventory count. Not a checker reading, not a score."""
+    from collections import Counter
+    c = Counter()
+    for name in sorted(os.listdir(rows_dir)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(rows_dir, name), encoding="utf-8") as f:
+            d = json.load(f)
+        c[str(d.get("object_registration", {}).get("series", "<none>"))] += 1
+    return c
+
+
+def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc, series):
     tot_rows = "\n".join(
         f"<tr><td>{esc(k)}</td><td class='num'>{esc(v[0])}</td>"
         f"<td class='note'>{esc(re.sub(r'^[\d.]+\s*', '', v[1].split(':', 1)[1].strip()))}</td></tr>"
@@ -85,6 +101,10 @@ def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc):
     w_rows = "\n".join(
         f"<tr><td>{esc(k)}</td><td class='num'>{v:g}</td></tr>"
         for k, v in sorted(weights.items(), key=lambda kv: -kv[1]))
+
+    series_rows = "\n".join(
+        f"<tr><td>{esc(k)}</td><td class='num'>{v}</td></tr>"
+        for k, v in sorted(series.items(), key=lambda kv: (-kv[1], kv[0])))
 
     row_rows = "\n".join(
         f"<tr><td class='mono'>{esc(rid)}</td><td>{esc(lane)}</td>"
@@ -155,6 +175,17 @@ This page is generated from the checker's own printed output. It is read-only.</
 {tot_rows}
 </tbody>
 </table>
+
+<h2>Series inventory (derived, weight-free)</h2>
+<table>
+<thead><tr><th>series</th><th class='num'>rows</th></tr></thead>
+<tbody>
+{series_rows}
+</tbody>
+</table>
+<p class="note">Counted from <span class='mono'>object_registration.series</span> in the same
+rows the checker parsed. Derived inventory, not printed by the checker, not a lane, not a
+score. The <span class='mono'>external-refutations</span> line is the new AI-refutation series.</p>
 
 <h2>Weights</h2>
 <table>
@@ -263,7 +294,8 @@ def main():
     weights = dict(mod.WEIGHTS)
 
     gen_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    html = render(rows, totals, weights, out, mode, a.commit, tag_spec, gen_utc)
+    html = render(rows, totals, weights, out, mode, a.commit, tag_spec, gen_utc,
+                  series_inventory(ROWS))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print(f"WROTE {OUT}")

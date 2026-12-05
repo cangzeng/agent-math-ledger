@@ -69,3 +69,22 @@ its own code pinned to the base branch.
 Trigger: **2026-12-12**, same window as watchdog 1 and the v0.4 candidate. Until then: no repo
 landing, no CI activation, no outreach. The two watchdogs do not overlap: one guards the house,
 one guards the door.
+
+## B-4 — v0.4 第一件: `Python exhaustive` backend registration (finite graphs only)
+
+Staged at `claims/PROPOSAL-v0.4-PYTHON-EXHAUSTIVE-BACKEND.md` on 2026-12-05, by cangzeng's
+final-audit decision: **v0.4 窗口第一件，12-12 随修正案走**. It asks Art.18.2 to register a
+narrow `computation/finite-enumeration` niche, with evidence pinned to commit
+`96213455cd174251ee495e023d687b397b662ecd` (dual-state fuzz, two independent implementations,
+16/16 byte anchors, remote gate 28/28). Scope is explicitly finite explicit-graph enumeration;
+no general Python proof backend, no extrapolation to I-/U- classes.
+
+Not produced now, and especially **not** a backdoor around the Art.18 gate: before the 12-12
+vote, Art.18.2 stays untouched, `n_supplied=0` for the two rows, and 0130/0131 remain
+`SUSPENDED`. The point of the proposal is to make the later state transition mechanical after
+a rule vote — not to declare it already passed. Refutation shape is pre-registered in §3 of
+the proposal.
+
+Status on 2026-12-05: **staged locally, not yet pushed** (the batch PAT was revoked at batch end
+and 401-verified; pushing requires a fresh token or the 12-12 window's own channel). Do not cite
+this item as "in the repository" until a commit SHA is written here.
