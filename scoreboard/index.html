@@ -30,6 +30,13 @@
   footer { margin-top:44px; color:var(--mid); font-size:13px; border-top:1px solid var(--line);
             padding-top:16px; }
   a { color:var(--accent); }
+  .badge { display:inline-block; margin:0 4px 2px 0; padding:1px 6px; border:1px solid var(--line);
+            border-radius:3px; font-size:11px; line-height:150%; white-space:nowrap;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .badge.closer { color:#5a3a12; background:#fbf6f1; }
+  .badge.evidence { color:#2a4a5a; background:#f1f6f8; }
+  .badge.backend { color:#6a2a2a; background:#f8f1f1; }
+  .derived { color:var(--mid); font-size:13px; }
 </style>
 </head>
 <body>
@@ -107,6 +114,59 @@ evidence, registrar-authored and self-dealt closures are excluded.</p>
 <p class="note">Prose above restates the rulebook; the numbers do not depend on it. Where they
 disagree, the rulebook and the checker win and this page is wrong.</p>
 
+<h2>Reading the row badges</h2>
+<p class="derived">Three badges are derived from fields already inside each row. A field that is
+absent renders <em>no badge at all</em> — absence is a data condition, not a caption. None of
+these badges is a checker reading, a certificate, or a score; hover for the source note.</p>
+<ul>
+  <li><span class='badge closer' title='Derived from certificate_status.closure_actor or the history state_transition event'>自评 / 第三方 / 侧机复算</span>
+      — who closed the row. Self-assessment is read from
+      <span class='mono'>closure_actor</span>; third-party closure from the
+      <span class='mono'>state_transition</span> actor and agent. A recomputation event that never
+      reached VERIFIED is <em>not</em> a closure and earns no badge.</li>
+  <li><span class='badge evidence' title='Highest alignment layer whose note is not none or advisory'>L2 · closed</span>
+      — highest substantive evidence layer, with the layer's own note on hover.
+      <span class='mono'>none</span> and <span class='mono'>advisory</span> are not substantive.
+      A layer label is a location, not a verdict.</li>
+  <li><span class='badge backend' title='Derived from proposition_registration.backend_declaration.d_deficit being greater than zero'>后端配给中</span>
+      — a backend deficit is declared. It does not say the claim is true or false; it says the
+      required instrument is not supplied.</li>
+</ul>
+
+<h2>Death-certificate board · 死亡证明公示栏</h2>
+<p class="derived">The six <span class='mono'>external-refutations</span> cells. Every column is
+read from the row file. Verification status is derived, never invented: a missing slot mentioning
+independent recomputation yields <span class='mono'>待复算</span>; a machine-recomputation event
+together with a computational-receipt reference yields
+<span class='mono'>机算已过·待后端登记</span>. If neither condition holds the cell is empty.</p>
+<table>
+<thead><tr><th>row</th><th>event</th><th>date</th><th>source tier</th><th>verification status</th></tr></thead>
+<tbody>
+<tr><td class='mono'>ROW-2026-0127</td><td>KAC-REFUT-01: three counterexamples to Kac's 1983 conjectures 6/7/8</td><td>2026-12-05</td><td>unvetted preprint host</td><td>待复算</td></tr>
+<tr><td class='mono'>ROW-2026-0128</td><td>ERDOS-UNIT-01: Erdos 1946 unit-distance conjecture disproved (n^{1+delta} construction)</td><td>2026-12-05</td><td>frontier-lab announcement + external mathematician review</td><td>待复算</td></tr>
+<tr><td class='mono'>ROW-2026-0129</td><td>KAPLANSKY-ZD-01: Kaplansky zero-divisor conjecture disproved in characteristic 2</td><td>2026-12-05</td><td>preprint + machine-checked Lean, self-assessed then independently kernel-checked</td><td>待复算</td></tr>
+<tr><td class='mono'>ROW-2026-0130</td><td>LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)</td><td>2026-12-05</td><td>arXiv preprint (v2) + explicit construction in text</td><td>机算已过·待后端登记</td></tr>
+<tr><td class='mono'>ROW-2026-0131</td><td>PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)</td><td>2026-12-05</td><td>arXiv preprint (v1) + explicit construction in text</td><td>机算已过·待后端登记</td></tr>
+<tr><td class='mono'>ROW-2026-0132</td><td>JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)</td><td>2026-12-05</td><td>social media announcement (lowest tier)</td><td>待复算</td></tr>
+</tbody>
+</table>
+
+<h2>How to refute a row · 如何反驳一行</h2>
+<p><strong>反驳与通过与同价。</strong> Refutation ranks with a pass.</p>
+<ol>
+  <li><b>指认 / Identify.</b> Name the row and the exact field or command you are attacking.
+      Vague objections are not receipts.</li>
+  <li><b>钉死命令 / Pin the command.</b> Give the reproducible command, pinned environment and
+      the input bytes. Without a pinned environment there is no shared object to disagree about.</li>
+  <li><b>未剪辑输出 / Unedited output.</b> Attach the full stdout and stderr, including the exit
+      code. An excerpt is a claim; the whole run is a receipt.</li>
+  <li><b>同价受理 / Same-price intake.</b> A successful refutation and a successful pass enter the
+      same event log at the same weight. Neither is discounted for direction.</li>
+</ol>
+<p class="note">This block restates <span class='mono'>docs/AUDITING.md</span> for the public
+page. Posting a refutation here is not possible — this page is read-only. File it as a PR against
+the row; the checker, not this prose, decides.</p>
+
 <h2>Day-0 entry</h2>
 <p>The register was opened at <span class='mono'>2026-11-28T00:57:51Z</span>. Its day-0 entry is
 <span class='mono'>ROW-2026-0006</span>, the beacon: the only row carrying a certificate. The whole
@@ -115,138 +175,138 @@ calibration lane at zero until an independent actor closes it.</p>
 
 <h2>Rows (130)</h2>
 <table>
-<thead><tr><th>row</th><th>lane</th><th class='num'>weight</th></tr></thead>
+<thead><tr><th>row</th><th>lane</th><th class='num'>weight</th><th>derived badges</th></tr></thead>
 <tbody>
-<tr><td class='mono'>ROW-2026-0001</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0002</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0003</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0004</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0005</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0006</td><td>demand</td><td class='num'>4.0</td></tr>
-<tr><td class='mono'>ROW-2026-0007</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0008</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0009</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0010</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0011</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0012</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0013</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0014</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0015</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0016</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0017</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0018</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0019</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0020</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0021</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0022</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0023</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0024</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0025</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0026</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0027</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0028</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0029</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0030</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0031</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0032</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0034</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0035</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0036</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0037</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0038</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0039</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0040</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0041</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0042</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0043</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0044</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0045</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0046</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0047</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0048</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0049</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0050</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0051</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0052</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0053</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0054</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0056</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0057</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0058</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0059</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0060</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0061</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0062</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0063</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0064</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0065</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0066</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0067</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0068</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0069</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0070</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0071</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0072</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0073</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0074</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0075</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0076</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0077</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0078</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0079</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0080</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0081</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0082</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0083</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0084</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0085</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0086</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0087</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0088</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0089</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0090</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0091</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0092</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0093</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0094</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0095</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0096</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0097</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0098</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0099</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0100</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0101</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0102</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0103</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0104</td><td>demand</td><td class='num'>4.0</td></tr>
-<tr><td class='mono'>ROW-2026-0105</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0106</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0107</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0108</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0109</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0110</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0111</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0112</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0113</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0114</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0115</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0116</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0117</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0118</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0119</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0120</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0121</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0122</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0123</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0124</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0125</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0126</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0127</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0128</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0129</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0130</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0131</td><td>calibration</td><td class='num'>0.0</td></tr>
-<tr><td class='mono'>ROW-2026-0132</td><td>calibration</td><td class='num'>0.0</td></tr>
+<tr><td class='mono'>ROW-2026-0001</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 相邻变体（临界线内零点 vs 全域零点）排除未完成'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0002</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 判决性证明协议缺失；归约方向变体未排除'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0003</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 相邻理论变体未排除'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0004</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 相邻变体（整系数/有理系数）未排除'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0005</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 相邻变体（不同编码下的完备性表述）未排除'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0006</td><td>demand</td><td class='num'>4.0</td><td><span class='badge closer' title='state_transition actor=external agent=zambodotdev'>第三方</span><span class='badge evidence' title='closed: 判据适用条件（Mersenne 数、指数为素数 61）已核；相邻变体排除'>L2 · closed</span></td></tr>
+<tr><td class='mono'>ROW-2026-0007</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 相邻变体未排除；同实验 0.71 s vs 0.71 ms 的数值不一致记为债务'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0008</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: 与既有量子引力纲领的相邻变体未排除'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0009</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: independent re-run absent'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0010</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: variants not excluded'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0011</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: competing readings not excluded'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0012</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: interior defect not located'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0013</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: missing field not identified'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0014</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: not verified'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0015</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: variants not excluded'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0016</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: competing readings not excluded'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0017</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: forgery not identified'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0018</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: independent recomputation absent'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0019</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: whether the disclaimer binds only paper B or the whole D-R programme is not independently settled'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0020</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: whether &#39;complete proof under a condition&#39; counts as &#39;proving RH&#39; in the programme&#39;s own publication claims is unresolved'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0021</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: scope adjudication of &#39;the same programme&#39; is the contested point'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0022</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0023</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0024</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0025</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0026</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0027</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0028</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0029</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0030</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0031</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no zero-traffic outcome has fired, so attribution power is untested'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0032</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no refutation trace exists; clause has not been tested'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0034</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no backend registered, no row declares n_required, no refutation trace exists'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0035</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0036</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0037</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0038</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0039</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0040</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0041</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0042</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0043</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0044</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0045</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0046</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0047</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0048</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0049</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0050</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0051</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0052</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0053</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='incomplete: no independent actor has run the cell'>L2 · incomplete</span></td></tr>
+<tr><td class='mono'>ROW-2026-0054</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='partial: three closures claimed, per-event pointers still to be filed'>L2 · partial</span></td></tr>
+<tr><td class='mono'>ROW-2026-0056</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no scan trace, no explicit family, no D3 tier-switch record'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0057</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no closed form, no substitution back into the theorem'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0058</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no pinned s, no kappa readout, no observable list fixed'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0059</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no worked family, no scan of the gate'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0060</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no closed form, no run beyond N=22, no independent recomputation'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0061</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no microscopic model, no eta readout, no selection principle'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0062</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no model, no independent count'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0063</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no theory in which (iii) is decided, in either direction'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0064</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no carrier, no no-go'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0065</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no channel, in either direction'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0066</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no threshold, no executed test'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0067</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no ensemble average, no q'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0068</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no computation, no spread estimate'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0069</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no concrete model worked through'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0070</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no sensitivity computation'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0071</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no walk over the table, no count of open ends'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0072</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no proof, no counterexample family, no run'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0073</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero runs'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0074</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no proof, no counterexample'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0075</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no sequence, no no-go'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0076</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero settlements'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0077</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no recomputation'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0078</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no frozen definition, no recomputation'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0079</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independence check'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0080</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0081</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no decision, no propagation'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0082</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no action, no off-shell variational principle'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0083</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no unit/counit, no counterexample'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0084</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no characterization, no decision'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0085</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no proof of W1 or W2'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0086</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no bounds, no counterexample'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0087</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no complete type check'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0088</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: neither path formulated'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0089</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no d-dimensional proof, no counterexample family'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0090</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0091</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0092</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0093</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0094</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0095</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0096</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0097</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0098</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0099</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0100</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0101</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0102</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0103</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0104</td><td>demand</td><td class='num'>4.0</td><td><span class='badge closer' title='closure_actor=self; Self-assessed VERIFIED based on machine-checked self-tests. External verification pending.'>自评</span><span class='badge evidence' title='closed: roundtrip and coefficient recovery tests passed'>L2 · closed</span></td></tr>
+<tr><td class='mono'>ROW-2026-0105</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0106</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: zero executions, zero verdicts'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0107</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0108</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0109</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0110</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0111</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0112</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0113</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0114</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0115</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0116</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: certificates=[]; missing external_verification, peer_review'>L2 · open</span></td></tr>
+<tr><td class='mono'>ROW-2026-0117</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0118</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0119</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0120</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0121</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0122</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0123</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0124</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0125</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0126</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending lean backend provisioning'>L2 · open</span><span class='badge backend' title='backend=Lean 4 (CIC) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0127</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation; d_deficit=1 pending GAP backend provisioning and independent actor'>L2 · open</span><span class='badge backend' title='backend=GAP 4 (group/orbit computation) n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0128</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation on this register; d_deficit=1 pending GAP backend'>L2 · open</span><span class='badge backend' title='backend=GAP 4 n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0129</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation on this register; d_deficit=1 pending GAP backend'>L2 · open</span><span class='badge backend' title='backend=GAP 4 n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0130</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='partial: Python 3.13.14 exhaustive recomputation on the source&#39;s explicit graph PASS (see docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md §2-3); GAP backend not installed and Art.18 n_supplied=0, so no closure certificate is issued and state stays SUSPENDED'>L2 · partial</span><span class='badge backend' title='backend=GAP 4 n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0131</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='partial: Python 3.13.14 exhaustive recomputation on the source&#39;s explicit graph PASS (see docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md §2-3); GAP backend not installed and Art.18 n_supplied=0, so no closure certificate is issued and state stays SUSPENDED'>L2 · partial</span><span class='badge backend' title='backend=GAP 4 n_supplied=0 n_required=1'>后端配给中</span></td></tr>
+<tr><td class='mono'>ROW-2026-0132</td><td>calibration</td><td class='num'>0.0</td><td><span class='badge evidence' title='open: no independent recomputation on this register; d_deficit=1 pending GAP backend'>L2 · open</span><span class='badge backend' title='backend=GAP 4 n_supplied=0 n_required=1'>后端配给中</span></td></tr>
 </tbody>
 </table>
 
@@ -254,12 +314,12 @@ calibration lane at zero until an independent actor closes it.</p>
 <table>
 <tbody>
 <tr><td>mode</td><td class='mono'>cutover</td></tr>
-<tr><td>commit</td><td class='mono'>69419d6a81ccc6adfa2f9a588a726a4e606a0ab0</td></tr>
+<tr><td>commit</td><td class='mono'>c261637bd7756b393895ed21275ef6bc080b6e5b</td></tr>
 <tr><td>rulebook tag spec</td><td class='mono'>v0.3-rulebook@69419d6a81ccc6adfa2f9a588a726a4e606a0ab0</td></tr>
 <tr><td>checker</td><td class='mono'>checker/check_register_v03.py · sha256 573817dcd233b8b645ad25ed59a92be5…</td></tr>
 <tr><td>rulebook file</td><td class='mono'>docs/RULEBOOK-v0.3.md · sha256 3d4d2fc6187fd0ee44aca1843cf2f360…</td></tr>
 <tr><td>rows directory</td><td class='mono'>rows/ · 130 files parsed by the checker</td></tr>
-<tr><td>generated</td><td class='mono'>2026-12-05T09:34:58Z</td></tr>
+<tr><td>generated</td><td class='mono'>2026-12-05T10:11:10Z</td></tr>
 </tbody>
 </table>
 

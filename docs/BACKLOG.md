@@ -85,6 +85,37 @@ vote, Art.18.2 stays untouched, `n_supplied=0` for the two rows, and 0130/0131 r
 a rule vote — not to declare it already passed. Refutation shape is pre-registered in §3 of
 the proposal.
 
-Status on 2026-12-05: **staged locally, not yet pushed** (the batch PAT was revoked at batch end
-and 401-verified; pushing requires a fresh token or the 12-12 window's own channel). Do not cite
-this item as "in the repository" until a commit SHA is written here.
+Status on 2026-12-05: **pushed on chain** in commit
+`c261637bd7756b393895ed21275ef6bc080b6e5b` (blob `58fdada1f434787b949cbf500d0f9b5a360ef7a6`).
+The earlier "staged locally" note is superseded by that commit; the proposal itself is at
+`claims/PROPOSAL-v0.4-PYTHON-EXHAUSTIVE-BACKEND.md`, blob
+`f4d7cdde7c717c993cf5785fec837c638bc91b64`.
+
+## B-5 — register-gate workflow: v0.1 → checker v0.3 + frozen tag
+
+Design source: `docs/UNATTENDED-PIPELINE-DESIGN.md` §3 (2026-12-05). Current
+`.github/workflows/register-gate.yml` runs `check_register.py` and gates on
+`RULEBOOK-v0.1.md`. The terminal shape runs `check_register_v03.py rows --rulebook-tag
+v0.3-rulebook@<40hex>` with a real 40-hex tag (DRAFT and probe FROZEN must fail), keeping the
+beacon self-check. PR gate and push gate stay disjoint.
+
+Status: **OPEN, not wired. Trigger 2026-12-12** with B-3. Not a v0.3 reading, not a claim of
+unattended CI.
+
+## B-6 — push → scoreboard rebuild + verify/poison gates
+
+Design source: `docs/UNATTENDED-PIPELINE-DESIGN.md` §4. On a successful main push, rebuild with
+`--rulebook-tag v0.3-rulebook@<40hex> --commit <head>`, then run `verify_scoreboard.py` (7 checks)
+and `poison_scoreboard.py` (6 checks). No page is written on any FAIL. The derived badge layer and
+refutation board are already implemented as display-only; this item wires the rebuild.
+
+Status: **OPEN, not wired. Trigger 2026-12-12.**
+
+## B-7 — polling watchdog emits an event queue, never writes rows
+
+Design source: `docs/UNATTENDED-PIPELINE-DESIGN.md` §1–2. A polling automation (first real case:
+12-09 LeftToSolve four probes) produces event candidates into a queue. It never opens a mine,
+never posts externally, and never writes a row directly; contradiction readings are recorded as
+C6 zero-action observations.
+
+Status: **OPEN, not wired. Trigger 2026-12-12.**

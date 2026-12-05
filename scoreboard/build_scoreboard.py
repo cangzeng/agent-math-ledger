@@ -92,7 +92,135 @@ def series_inventory(rows_dir):
     return c
 
 
-def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc, series):
+def load_rows_full(rows_dir):
+    """Full row objects for display-only badges. Never feeds a score or a state."""
+    out = {}
+    for name in sorted(os.listdir(rows_dir)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(rows_dir, name), encoding="utf-8") as f:
+            d = json.load(f)
+        out[str(d.get("row_id", name[:-5]))] = d
+    return out
+
+
+def attr(s):
+    """HTML attribute escaping; a badge note must not break out of title='...'."""
+    return esc(s).replace("'", "&#39;")
+
+
+def no_url(s):
+    """Fail closed: Art.15 forbids external references, including inside a tooltip."""
+    if re.search(r"https?://", str(s)):
+        raise SystemExit("REFUSED: badge note carries an external URL (Art.15 V6)")
+    return str(s)
+
+
+def closer_badge(d):
+    """Who closed the row. Only fields that actually exist are consulted.
+
+    Source-of-truth split discovered 2026-12-05: self-assessment lives in
+    certificate_status.closure_actor; third-party closure lives in the history
+    state_transition event's actor/agent. A row with neither renders NO badge —
+    a missing field is a data problem, not a rendering problem.
+    """
+    cs = d.get("certificate_status", {})
+    ca = cs.get("closure_actor")
+    if ca == "self":
+        return ("自评", no_url("closure_actor=self; " + str(cs.get("closure_actor_note", ""))))
+    if ca:
+        return (str(ca), no_url("closure_actor=" + str(ca)))
+    for h in d.get("history", []):
+        if h.get("event") == "state_transition" and h.get("to") == "VERIFIED":
+            a = str(h.get("actor", ""))
+            if a == "external":
+                return ("第三方", no_url("state_transition actor=external agent=" + str(h.get("agent", ""))))
+            if "machine" in a or "side" in a:
+                return ("侧机复算", no_url("state_transition actor=" + a))
+    return None
+
+
+NON_SUBSTANTIVE = ("none", "advisory")
+
+
+def evidence_badge(d):
+    """Highest substantive alignment layer L0..L3, with the verbatim note as title.
+
+    'Substantive' means the note's leading token is not none/advisory. open,
+    partial, incomplete, filed, located, declared and closed are all substantive
+    notes about that layer; none of them is a closure claim.
+    """
+    al = d.get("certificate_status", {}).get("alignment", {})
+    for layer in ("L3", "L2", "L1", "L0"):
+        v = al.get(layer)
+        if not isinstance(v, str) or not v.strip():
+            continue
+        head = v.split(":", 1)[0].strip().lower()
+        if head in NON_SUBSTANTIVE:
+            continue
+        return (layer + " · " + head, no_url(v))
+    return None
+
+
+def backend_badge(d):
+    """d_deficit > 0 renders '后端配给中'; no d_deficit renders nothing."""
+    b = d.get("proposition_registration", {}).get("backend_declaration", {})
+    if not isinstance(b, dict) or "d_deficit" not in b:
+        return None
+    try:
+        deficit = float(b["d_deficit"])
+    except (TypeError, ValueError):
+        return None
+    if deficit <= 0:
+        return None
+    title = "backend=" + str(b.get("backend", "")) + " n_supplied=" + str(
+        b.get("n_supplied", "")) + " n_required=" + str(b.get("n_required", ""))
+    return ("后端配给中", no_url(title))
+
+
+def badges_cell(d):
+    """Three derived-only badges. Missing field => empty cell, no fallback text."""
+    parts = []
+    for css, fn in (("closer", closer_badge), ("evidence", evidence_badge),
+                    ("backend", backend_badge)):
+        got = fn(d)
+        if got is None:
+            continue
+        label, title = got
+        parts.append("<span class='badge " + css + "' title='" + attr(title) + "'>" +
+                     esc(label) + "</span>")
+    return "".join(parts)
+
+
+def refutation_table(full):
+    """Six external-refutation cells. Every column is derived from an existing field."""
+    out = []
+    for rid in sorted(full):
+        d = full[rid]
+        o = d.get("object_registration", {})
+        if o.get("series") != "external-refutations":
+            continue
+        name = str(o.get("name", ""))
+        hist = d.get("history", [])
+        registered = str(hist[0].get("timestamp", ""))[:10] if hist else ""
+        tier = str(o.get("source_tier", ""))
+        ps = d.get("protocol_slots", {})
+        missing = ps.get("missing", []) if isinstance(ps, dict) else []
+        mtext = " ".join(str(x) for x in missing)
+        al = d.get("certificate_status", {}).get("alignment", {})
+        receipt = any("COMPUTATIONAL-RECEIPT" in str(v) for v in al.values())
+        machine = any(h.get("event") == "machine_recomputation" for h in hist)
+        if receipt and machine:
+            status = "机算已过·待后端登记"
+        elif "复算" in mtext:
+            status = "待复算"
+        else:
+            status = ""
+        out.append((rid, no_url(name), registered, no_url(tier), status))
+    return out
+
+
+def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc, series, full):
     tot_rows = "\n".join(
         f"<tr><td>{esc(k)}</td><td class='num'>{esc(v[0])}</td>"
         f"<td class='note'>{esc(re.sub(r'^[\d.]+\s*', '', v[1].split(':', 1)[1].strip()))}</td></tr>"
@@ -108,7 +236,14 @@ def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc, ser
 
     row_rows = "\n".join(
         f"<tr><td class='mono'>{esc(rid)}</td><td>{esc(lane)}</td>"
-        f"<td class='num'>{esc(w)}</td></tr>" for rid, lane, w in rows)
+        f"<td class='num'>{esc(w)}</td><td>{badges_cell(full.get(rid, {}))}</td></tr>"
+        for rid, lane, w in rows)
+
+    refutations = refutation_table(full)
+    ref_rows = "\n".join(
+        f"<tr><td class='mono'>{esc(rid)}</td><td>{esc(name)}</td><td>{esc(date)}</td>"
+        f"<td>{esc(tier)}</td><td>{esc(status)}</td></tr>"
+        for rid, name, date, tier, status in refutations)
 
     banner = ""
     if mode != "cutover":
@@ -151,6 +286,13 @@ def render(rows, totals, weights, out_text, mode, commit, tag_spec, gen_utc, ser
   footer {{ margin-top:44px; color:var(--mid); font-size:13px; border-top:1px solid var(--line);
             padding-top:16px; }}
   a {{ color:var(--accent); }}
+  .badge {{ display:inline-block; margin:0 4px 2px 0; padding:1px 6px; border:1px solid var(--line);
+            border-radius:3px; font-size:11px; line-height:150%; white-space:nowrap;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }}
+  .badge.closer {{ color:#5a3a12; background:#fbf6f1; }}
+  .badge.evidence {{ color:#2a4a5a; background:#f1f6f8; }}
+  .badge.backend {{ color:#6a2a2a; background:#f8f1f1; }}
+  .derived {{ color:var(--mid); font-size:13px; }}
 </style>
 </head>
 <body>
@@ -211,6 +353,54 @@ evidence, registrar-authored and self-dealt closures are excluded.</p>
 <p class="note">Prose above restates the rulebook; the numbers do not depend on it. Where they
 disagree, the rulebook and the checker win and this page is wrong.</p>
 
+<h2>Reading the row badges</h2>
+<p class="derived">Three badges are derived from fields already inside each row. A field that is
+absent renders <em>no badge at all</em> — absence is a data condition, not a caption. None of
+these badges is a checker reading, a certificate, or a score; hover for the source note.</p>
+<ul>
+  <li><span class='badge closer' title='Derived from certificate_status.closure_actor or the history state_transition event'>自评 / 第三方 / 侧机复算</span>
+      — who closed the row. Self-assessment is read from
+      <span class='mono'>closure_actor</span>; third-party closure from the
+      <span class='mono'>state_transition</span> actor and agent. A recomputation event that never
+      reached VERIFIED is <em>not</em> a closure and earns no badge.</li>
+  <li><span class='badge evidence' title='Highest alignment layer whose note is not none or advisory'>L2 · closed</span>
+      — highest substantive evidence layer, with the layer's own note on hover.
+      <span class='mono'>none</span> and <span class='mono'>advisory</span> are not substantive.
+      A layer label is a location, not a verdict.</li>
+  <li><span class='badge backend' title='Derived from proposition_registration.backend_declaration.d_deficit being greater than zero'>后端配给中</span>
+      — a backend deficit is declared. It does not say the claim is true or false; it says the
+      required instrument is not supplied.</li>
+</ul>
+
+<h2>Death-certificate board · 死亡证明公示栏</h2>
+<p class="derived">The six <span class='mono'>external-refutations</span> cells. Every column is
+read from the row file. Verification status is derived, never invented: a missing slot mentioning
+independent recomputation yields <span class='mono'>待复算</span>; a machine-recomputation event
+together with a computational-receipt reference yields
+<span class='mono'>机算已过·待后端登记</span>. If neither condition holds the cell is empty.</p>
+<table>
+<thead><tr><th>row</th><th>event</th><th>date</th><th>source tier</th><th>verification status</th></tr></thead>
+<tbody>
+{ref_rows}
+</tbody>
+</table>
+
+<h2>How to refute a row · 如何反驳一行</h2>
+<p><strong>反驳与通过与同价。</strong> Refutation ranks with a pass.</p>
+<ol>
+  <li><b>指认 / Identify.</b> Name the row and the exact field or command you are attacking.
+      Vague objections are not receipts.</li>
+  <li><b>钉死命令 / Pin the command.</b> Give the reproducible command, pinned environment and
+      the input bytes. Without a pinned environment there is no shared object to disagree about.</li>
+  <li><b>未剪辑输出 / Unedited output.</b> Attach the full stdout and stderr, including the exit
+      code. An excerpt is a claim; the whole run is a receipt.</li>
+  <li><b>同价受理 / Same-price intake.</b> A successful refutation and a successful pass enter the
+      same event log at the same weight. Neither is discounted for direction.</li>
+</ol>
+<p class="note">This block restates <span class='mono'>docs/AUDITING.md</span> for the public
+page. Posting a refutation here is not possible — this page is read-only. File it as a PR against
+the row; the checker, not this prose, decides.</p>
+
 <h2>Day-0 entry</h2>
 <p>The register was opened at <span class='mono'>2026-11-28T00:57:51Z</span>. Its day-0 entry is
 <span class='mono'>ROW-2026-0006</span>, the beacon: the only row carrying a certificate. The whole
@@ -219,7 +409,7 @@ calibration lane at zero until an independent actor closes it.</p>
 
 <h2>Rows ({len(rows)})</h2>
 <table>
-<thead><tr><th>row</th><th>lane</th><th class='num'>weight</th></tr></thead>
+<thead><tr><th>row</th><th>lane</th><th class='num'>weight</th><th>derived badges</th></tr></thead>
 <tbody>
 {row_rows}
 </tbody>
@@ -292,10 +482,25 @@ def main():
     rows, totals = parse_stdout(out)
     mod = load_checker_module(CHECKER)
     weights = dict(mod.WEIGHTS)
+    full = load_rows_full(ROWS)
+
+    # Derived-only self-check: sample rows must read from their real fields.
+    b0006 = closer_badge(full.get("ROW-2026-0006", {}))
+    b0104 = closer_badge(full.get("ROW-2026-0104", {}))
+    b0130 = backend_badge(full.get("ROW-2026-0130", {}))
+    if not (b0006 and b0006[0] == "第三方" and b0104 and b0104[0] == "自评"
+            and b0130 and b0130[0] == "后端配给中"):
+        raise SystemExit("REFUSED: badge self-check failed; no page written. "
+                         f"0006={b0006} 0104={b0104} 0130={b0130}")
+    # A row with no closure field must not invent a closure badge.
+    if closer_badge(full.get("ROW-2026-0130", {})) is not None:
+        raise SystemExit("REFUSED: recomputation event was rendered as a closure")
+    if len(refutation_table(full)) != 6:
+        raise SystemExit("REFUSED: external-refutations board is not exactly six cells")
 
     gen_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     html = render(rows, totals, weights, out, mode, a.commit, tag_spec, gen_utc,
-                  series_inventory(ROWS))
+                  series_inventory(ROWS), full)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print(f"WROTE {OUT}")

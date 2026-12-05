@@ -10,6 +10,7 @@ Run: python scoreboard/poison_scoreboard.py
 """
 import hashlib
 import os
+import re
 import subprocess
 import sys
 
@@ -29,9 +30,11 @@ CASES = [
     ("P2 tampered row weight (beacon 4.0 -> 8.0)", "V1",
      lambda h: h.replace("ROW-2026-0006</td><td>demand</td><td class='num'>4.0</td>",
                          "ROW-2026-0006</td><td>demand</td><td class='num'>8.0</td>", 1)),
+    # P3 reads the live total instead of hard-coding 4.0: the 0104 repair raised
+    # demand to 8.0, and a poison suite must not depend on the reading it guards.
     ("P3 tampered lane total", "V3",
-     lambda h: h.replace("<td>EXTERNAL DEMAND TOTAL</td><td class='num'>4.0</td>",
-                         "<td>EXTERNAL DEMAND TOTAL</td><td class='num'>12.0</td>", 1)),
+     lambda h: re.sub(r"(<td>EXTERNAL DEMAND TOTAL</td><td class='num'>)([\d.]+)(</td>)",
+                      lambda m: m.group(1) + "12.0" + m.group(3), h, count=1)),
     ("P4 fabricated prose metric", "V5",
      lambda h: h.replace("</h1>", "</h1>\n<p>Conversion rate: 37.5%</p>", 1)),
     ("P5 external resource", "V6",
