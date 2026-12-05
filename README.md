@@ -109,8 +109,9 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
 ### demand 4.0 注脚（2026-12-05 修正）
 
 当前 demand 读数 4.0，来自 Zambo 第三方闭合 0006（Σ=4），恰压判据线零余量。
-0104 的 `closure_actor` 为 `self`、`history[0].actor` 为 `registrar`，按 Art.9 v0.3-fix
-自成交车道排除，不计入 demand。外部 n=1、自评 n=1 是不同车道，不是两条外部证据；
+0104 的 `closure_actor` 为 `self`、`history[0].actor` 为 `registrar`，其闭合事件的 actor
+已补登为 registrar，按 Art.9 v0.3-fix 的 claimant==closure actor 排除（checker 落
+registrar 车道），不计入 demand。外部 n=1、自评 n=1 是不同车道，不是两条外部证据；
 率类指标 UNMEASURED 至 n≥10。此注脚随 v0.3-rulebook tag 生效。
 前版 8.0 注脚为手算错误，与 `scoreboard/checker_output.json` 的 `demand_total 4.0`、
 `self_dealting_total 0.0` 及冻结条文不一致，已撤销。

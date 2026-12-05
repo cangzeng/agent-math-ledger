@@ -79,7 +79,14 @@
       "to": "VERIFIED",
       "closure_actor": "self",
       "note": "SUSPENDED -> VERIFIED; certificate reference: Sigma@self-test assertions in srg_kem.py@9768946265960172e1cfefbedffc42be2bd1dd36",
-      "source": "docs/ADJUDICATION-EXTERNAL-CERT-ISSUER.md + ERR-ADJ-2026-001"
+      "source": "docs/ADJUDICATION-EXTERNAL-CERT-ISSUER.md + ERR-ADJ-2026-001",
+      "actor": "registrar"
+    },
+    {
+      "timestamp": "2026-12-05T21:58:00+08:00",
+      "event": "governance_annotation",
+      "actor": "registrar",
+      "note": "Corrected missing actor on the 2026-12-05T09:50 state_transition. The closure was self-assessed by registrar (certificate_status.closure_actor='self'); closure actor is now recorded as registrar so Art.9 same-actor exclusion is machine-visible. State, certificate and weight unchanged; excluded from demand."
     }
   ]
 }
