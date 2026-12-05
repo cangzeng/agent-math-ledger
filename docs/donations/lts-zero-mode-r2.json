@@ -1,0 +1,17 @@
+{
+  "_status": "HELD — not submitted. See docs/H7-EXECUTION-2026-12-05.md §2 候选 C.",
+  "_held_reason": "Statement depends on objects defined only in an unpublished in-series text (ternary hypergraph / constraint Jacobian / minimum zero-mode count). Violates LeftToSolve's 'define every object' and 'cite the most recent source' requirements. Becomes submittable once the source volume (Gravity-is-Not-a-Fundamental-Force, Paper N, App. H.4) acquires a citable public anchor (DOI/arXiv), or once the statement is rewritten self-containedly without changing its meaning.",
+  "_source_row": "agent-math-ledger/rows/ROW-2026-0060.json",
+  "id": "zero-mode-count-r2-closed-form",
+  "title": "Closed form for the r=2 residue class in zero-mode counting",
+  "statement": "Let $d_N$ denote the minimum zero-mode count of the constraint Jacobian for the ternary hypergraph on $N$ vertices, and let $X_N$ be the witness string achieving this minimum. For residue classes $r = N \\bmod 3$, the fibre count of the minimum exhibits a low-degree polynomial readout over the observation window $N \\leq 22$ for $r = 1$ and $r = 3$. Determine whether a closed form exists for the $r = 2$ residue class, and if so, provide it.",
+  "why_open": "This problem arises from the exact accounting of constraint realizability in the 'Gravity is Not a Fundamental Force' series (Paper N, Appendix H.4). The pattern for $r=1$ and $r=3$ was identified as a [Programmatic] numerical pattern over $N \\leq 22$, but the $r=2$ case was explicitly noted as having no identified closed form. The paper lists the general proof as an open problem and prohibits downstream citation as established. The observation window is explicit ($N \\leq 22$), so the claim cannot be read as covering all $N$.",
+  "references": [
+    "https://github.com/cangzeng/agent-math-ledger/blob/main/rows/ROW-2026-0060.json",
+    "https://github.com/cangzeng/Gravity-is-Not-a-Fundamental-Force"
+  ],
+  "fields": ["Combinatorics", "Graph Theory"],
+  "authors": ["cangzeng"],
+  "year": 2026,
+  "proposer": "cangzeng"
+}
