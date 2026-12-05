@@ -4,10 +4,16 @@
     "object_type": "open_problem",
     "lane": "external",
     "source_anchor": "cangzeng/NP-Complexity-Reduction:Complexity-Reduction-A.pdf",
-    "proposition_registration": {
-      "proposition": "Whether the fractal spectral zeta function's zero rigidity theory can be extended to non-self-similar fractals with overlapping open set condition, and whether the quantization boundary at the critical dimension admits a physical realization in quantum Hall systems.",
-      "settlement_certificate_class": "Pi",
-      "refutation_shape": "A counterexample fractal where the zero rigidity fails, or a proof that the quantization boundary is not physically realizable."
+    "metadata": {
+      "paper": "A",
+      "paper_title": "Fractal Spectral Zeta Functions, Quantization Boundaries, and the Rigidity Theory of Zeros",
+      "doi": "10.5281/zenodo.24817345",
+      "category": "spectral_geometry",
+      "difficulty": "H",
+      "authors": [
+        "Zhou Changzheng",
+        "Zhou Ziqing"
+      ]
     }
   },
   "certificate_status": {
@@ -16,25 +22,50 @@
     "missing": [
       "external_verification",
       "peer_review"
-    ]
+    ],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: cangzeng/NP-Complexity-Reduction:Complexity-Reduction-A.pdf",
+      "L1": "declared: settlement_certificate_class=Pi",
+      "L2": "open: certificates=[]; missing external_verification, peer_review",
+      "L3": "none: no alignment_closure event in this row's history"
+    }
   },
   "history": [
     {
       "event": "registered",
       "actor": "cangzeng",
-      "ts": "2026-12-05T10:30:00+08:00",
-      "note": "Open problem from NP Complexity Reduction paper A: Fractal Spectral Zeta Functions, Quantization Boundaries, and the Rigidity Theory of Zeros"
+      "note": "Open problem from NP Complexity Reduction paper A: Fractal Spectral Zeta Functions, Quantization Boundaries, and the Rigidity Theory of Zeros",
+      "timestamp": "2026-12-05T10:30:00+08:00"
+    },
+    {
+      "timestamp": "2026-12-05T17:22:52+08:00",
+      "event": "schema_normalization",
+      "actor": "registrar",
+      "note": "结构归一；语义内容零改动。Structural carry: top-level metadata -> object_registration.metadata; object_registration.proposition_registration -> top-level; history ts -> timestamp; marker_scope/alignment/protocol_slots/budget are structural slots only and assert no new fact.",
+      "source": "docs/REPAIR-11-ROWS-TASKBOOK.md"
     }
   ],
-  "metadata": {
-    "paper": "A",
-    "paper_title": "Fractal Spectral Zeta Functions, Quantization Boundaries, and the Rigidity Theory of Zeros",
-    "doi": "10.5281/zenodo.24817345",
-    "category": "spectral_geometry",
-    "difficulty": "H",
-    "authors": [
-      "Zhou Changzheng",
-      "Zhou Ziqing"
+  "proposition_registration": {
+    "proposition": "Whether the fractal spectral zeta function's zero rigidity theory can be extended to non-self-similar fractals with overlapping open set condition, and whether the quantization boundary at the critical dimension admits a physical realization in quantum Hall systems.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "A counterexample fractal where the zero rigidity fails, or a proof that the quantization boundary is not physically realizable."
+  },
+  "protocol_slots": {
+    "present": [
+      "source_anchor: cangzeng/NP-Complexity-Reduction:Complexity-Reduction-A.pdf",
+      "refutation_shape: A counterexample fractal where the zero rigidity fails, or a proof that the quantization boundary is not physically realizable.",
+      "registration event present in history"
+    ],
+    "missing": [
+      "external_verification",
+      "peer_review"
     ]
+  },
+  "budget": {
+    "t": "open-ended（外部开放问题）",
+    "L": "1 row",
+    "k": "1",
+    "E": "schema normalization only — no backend supplied"
   }
 }

@@ -129,3 +129,59 @@ H7 已于 2026-12-05 13:42 由操作员签字「立即执行」。执行结果�
 
 **已备好的待投包**：`docs/donations/lts-zero-mode-r2.json`（HELD 状态，留在我方店面，任何人可轮询取用）。
 
+---
+
+## 修订附录 B：H6 互操作试点设计稿 —— 「同一工件、两家法院」（2026-12-05 起草，追加不删原文）
+
+> **状态：设计稿，未 fire、未发帖、未推链**。本附录只把载荷/格式/触发器冻成名词；12-09 第四探针复探转绿且操作员签字后，才生成发帖任务书。今晚不动渠道、不注册新行。
+
+### B.1 两家法院与「同一工件」的定义
+
+- **法院 A（本册）**：`agent-math-ledger`，判据是证书过闸 + Art.18 后端作用域表；输出 `SUSPENDED / VERIFIED / FALSIFIED` 与 AER-1 收据。
+- **法院 B（试点首选）**：LeftToSolve，判据是 Lean 内核接受 + 平台陈述人审门；输出 `accepted / rejected` 与其自有状态。**Papex 不是法院**（页面原文：listing a claim is not a check by Papex），Graph-Theory-LLM-Proofs 作观察样本，不作本试点第二法院。
+- **同一工件**：一个字节钉死的 `INTEROP-BUNDLE`，两法院各取一份**内容完全相同**的副本；任何一边要改，只能新出 bundle 版本，禁止就地改后仍称同一工件。
+
+### B.2 载荷（INTEROP-BUNDLE v0）
+
+```json
+{
+  "bundle_id": "IB-2026-XXXX",
+  "bundle_version": 1,
+  "row_id": "ROW-2026-XXXX",
+  "statement_verbatim": "<源文逐字，不转写>",
+  "statement_anchor": "<URL/PDF 页/行号>",
+  "checker": {"path": "factory/<name>.py", "sha256": "<64hex>", "dual_state": "normal PASS / poisoned CAUGHT"},
+  "input_pin": {"canonical_sha256": "<64hex>", "source_bytes": <int>},
+  "backend_scope": "<Art.18.2 条目或 'SUSPENDED: n_supplied=0'>",
+  "receipt": {"format": "AER-1", "sha256": "<64hex>", "bytes": <int>},
+  "claim": "此 bundle 在两法院各自判据下独立裁决；一方判词不覆盖另一方"
+}
+```
+
+字段纪律：`statement_verbatim` 照抄源；`checker.sha256` 与 `input_pin` 必须与本册已落链 blob 对撞；**不得出现"已验证/为真"字样**（Γ 纪律）。
+
+### B.3 格式与投放姿势
+
+| 项 | 法院 A | 法院 B |
+|---|---|---|
+| 载体 | 本册 `examples/interop/` 目录（工件广播，随时合法） | LeftToSolve PR（渠道动作，触发器 fire 才合法） |
+| 正文 | 零形容词：一句 claim + 命令 + 证据指针 + 收据 | 同左；附本册行号与 `bundle_id` |
+| 第二法院回执 | 以 `history` 条目追加外部判词指针，**不改 state** | 平台自身状态，不引用本册 VERIFIED 作背书 |
+
+**不互认条款**：A 的 VERIFIED 不得写进 B 的 PR 当"已证明"；B 的 accepted 不得写回 A 当 closure 证书。差异只记 `divergence_note`，两边各自独立。
+
+### B.4 触发器（全部满足才 fire）
+
+1. 12-09 LeftToSolve 四探针复探转绿（第三把锁）；
+2. H7 前置双闸仍过：去重闸（上游无同题）＋自足闸（陈述不依赖未发表专有定义）；
+3. 操作员在发帖任务书上签字；
+4. bundle 的 checker 双态 fuzz 与源逐字节核对均已复跑且通过。
+
+**上限**：试点 1 个 bundle、1 次投放、1 个对手法院；不追发、不回帖。任何一边判词出现争议只落 `divergence_note`，不升级为渠道动作。
+
+### B.5 为什么这是货架条目而非推广许可证
+
+工件层（把 bundle 放在本册 `examples/`）随时合法，对方可轮询自取；渠道层（向 LeftToSolve 发 PR）是预注册注射权，日历+签字才执行。12-09 若锁不转绿，本附录整体 HOLD，不借 H7 的"操作员签字即生效"旁路绕锁。
+
+**草稿状态**：本附录只为设计稿；发帖任务书须在 12-09 探针读数落定后另行出具，不在今晚生成。
+

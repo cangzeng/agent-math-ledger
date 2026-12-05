@@ -72,6 +72,14 @@
       "event": "governance_annotation",
       "actor": "registrar",
       "note": "Added closure_actor: self per governance review. The VERIFIED state is self-assessed via machine-checked assertions; external independent verification remains open (see protocol_slots.missing). This annotation makes the self-assessment explicit without changing the state label."
+    },
+    {
+      "timestamp": "2026-12-05T09:50:00+08:00",
+      "event": "state_transition",
+      "to": "VERIFIED",
+      "closure_actor": "self",
+      "note": "SUSPENDED -> VERIFIED; certificate reference: Sigma@self-test assertions in srg_kem.py@9768946265960172e1cfefbedffc42be2bd1dd36",
+      "source": "docs/ADJUDICATION-EXTERNAL-CERT-ISSUER.md + ERR-ADJ-2026-001"
     }
   ]
 }

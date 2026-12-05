@@ -4,10 +4,16 @@
     "object_type": "open_problem",
     "lane": "external",
     "source_anchor": "cangzeng/NP-Complexity-Reduction:Complexity-Reduction-B.pdf",
-    "proposition_registration": {
-      "proposition": "Whether the curvature-driven quantum solving framework can achieve polynomial-time solving for 3-SAT instances beyond the current capacity boundary, and whether the auditable verification protocol can be made fully machine-checkable without human intervention.",
-      "settlement_certificate_class": "Pi",
-      "refutation_shape": "A proof that the capacity boundary is fundamental (not technical), or a demonstration that the verification protocol requires exponential resources."
+    "metadata": {
+      "paper": "B",
+      "paper_title": "Curvature-Driven Quantum Solving of Discrete Logic Problems",
+      "doi": "10.5281/zenodo.24818020",
+      "category": "quantum_computing",
+      "difficulty": "H",
+      "authors": [
+        "Zhou Changzheng",
+        "Zhou Ziqing"
+      ]
     }
   },
   "certificate_status": {
@@ -16,25 +22,50 @@
     "missing": [
       "external_verification",
       "peer_review"
-    ]
+    ],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: cangzeng/NP-Complexity-Reduction:Complexity-Reduction-B.pdf",
+      "L1": "declared: settlement_certificate_class=Pi",
+      "L2": "open: certificates=[]; missing external_verification, peer_review",
+      "L3": "none: no alignment_closure event in this row's history"
+    }
   },
   "history": [
     {
       "event": "registered",
       "actor": "cangzeng",
-      "ts": "2026-12-05T10:30:00+08:00",
-      "note": "Open problem from NP Complexity Reduction paper B: Curvature-Driven Quantum Solving of Discrete Logic Problems"
+      "note": "Open problem from NP Complexity Reduction paper B: Curvature-Driven Quantum Solving of Discrete Logic Problems",
+      "timestamp": "2026-12-05T10:30:00+08:00"
+    },
+    {
+      "timestamp": "2026-12-05T17:22:52+08:00",
+      "event": "schema_normalization",
+      "actor": "registrar",
+      "note": "结构归一；语义内容零改动。Structural carry: top-level metadata -> object_registration.metadata; object_registration.proposition_registration -> top-level; history ts -> timestamp; marker_scope/alignment/protocol_slots/budget are structural slots only and assert no new fact.",
+      "source": "docs/REPAIR-11-ROWS-TASKBOOK.md"
     }
   ],
-  "metadata": {
-    "paper": "B",
-    "paper_title": "Curvature-Driven Quantum Solving of Discrete Logic Problems",
-    "doi": "10.5281/zenodo.24818020",
-    "category": "quantum_computing",
-    "difficulty": "H",
-    "authors": [
-      "Zhou Changzheng",
-      "Zhou Ziqing"
+  "proposition_registration": {
+    "proposition": "Whether the curvature-driven quantum solving framework can achieve polynomial-time solving for 3-SAT instances beyond the current capacity boundary, and whether the auditable verification protocol can be made fully machine-checkable without human intervention.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "A proof that the capacity boundary is fundamental (not technical), or a demonstration that the verification protocol requires exponential resources."
+  },
+  "protocol_slots": {
+    "present": [
+      "source_anchor: cangzeng/NP-Complexity-Reduction:Complexity-Reduction-B.pdf",
+      "refutation_shape: A proof that the capacity boundary is fundamental (not technical), or a demonstration that the verification protocol requires exponential resources.",
+      "registration event present in history"
+    ],
+    "missing": [
+      "external_verification",
+      "peer_review"
     ]
+  },
+  "budget": {
+    "t": "open-ended（外部开放问题）",
+    "L": "1 row",
+    "k": "1",
+    "E": "schema normalization only — no backend supplied"
   }
 }
