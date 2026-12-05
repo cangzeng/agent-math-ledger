@@ -1,0 +1,69 @@
+{
+  "row_id": "ROW-2026-0104",
+  "object_registration": {
+    "class": "S",
+    "name": "SRG-KEM Trace Recovery Correctness",
+    "formal_object_status": "constructed",
+    "lane": "external",
+    "series": "rigid-crypto-solutions",
+    "item": "SRG-KEM claim 0104",
+    "text": "SRG-KEM 迹恢复公式 αᵢ = Tr(PᵢC) / rank(Pᵢ) 正确恢复公钥中的秘密系数。",
+    "statement_en": "The SRG-KEM trace recovery formula αᵢ = Tr(PᵢC) / rank(Pᵢ) correctly recovers the secret coefficients from the public key.",
+    "source_anchor": "rigid-crypto-solutions/research-grade/srg-kem/srg_kem.py@9768946265960172e1cfefbedffc42be2bd1dd36:\"def _recover_coefficients\"",
+    "anchor_note": "registered from rigid-crypto-solutions Phase 3; the anchor points at the reference implementation's coefficient recovery method."
+  },
+  "proposition_registration": {
+    "status": "established",
+    "text": "迹恢复公式对 Clebsch 图 SRG(16,5,0,2) 构造正确：10/10 roundtrip 测试通过，10/10 系数恢复测试通过，谱性质验证通过（特征值 5,1,-3，重数 1,10,5）。",
+    "statement_en": "The trace recovery formula is correct for the Clebsch graph SRG(16,5,0,2) construction: 10/10 roundtrip tests passed, 10/10 coefficient recovery tests passed, spectral properties verified (eigenvalues 5,1,-3 with multiplicities 1,10,5).",
+    "settlement_certificate_class": "Sigma",
+    "refutation_shape": "N/A (F-level claim)",
+    "failure_branch_pays": "N/A (F-level claim)",
+    "source_anchor_zh": "rigid-crypto-solutions/research-grade/srg-kem/srg_kem.py@9768946265960172e1cfefbedffc42be2bd1dd36"
+  },
+  "certificate_status": {
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Sigma",
+        "trace_sha256": "pending",
+        "residue": 0,
+        "iterations": "10 roundtrips + 10 coefficient recoveries",
+        "source": "self-test assertions in srg_kem.py@9768946265960172e1cfefbedffc42be2bd1dd36"
+      }
+    ],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: rigid-crypto-solutions/research-grade/srg-kem/srg_kem.py",
+      "L1": "closed: trace formula Tr(EᵢC) = αᵢ · rank(Eᵢ) verified for spectral projectors",
+      "L2": "closed: roundtrip and coefficient recovery tests passed",
+      "L3": "advisory: no external verification yet"
+    },
+    "translation_debt": "statement_en is the registrar's rendering; the symbols are the implementation's own"
+  },
+  "protocol_slots": {
+    "present": [
+      "the trace formula is derived from spectral projector orthogonality",
+      "the implementation includes self-test assertions",
+      "test vectors are provided for reproducibility"
+    ],
+    "missing": [
+      "external verification by independent party",
+      "PDF anchor (pending)"
+    ]
+  },
+  "budget": {
+    "t": "short-horizon",
+    "L": "1 row",
+    "k": "1",
+    "E": "python3 >= 3.8, numpy"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T09:00:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-crypto-solutions Phase 3 batch. F-level claim with machine-checked evidence. PDF anchor pending."
+    }
+  ]
+}
