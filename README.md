@@ -106,15 +106,18 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
 - `docs/REVISION-PROPOSAL.md` — A/B/C 三条判定义务。
 - 审查规程：`AUDITING.md`（v1.0，仅向前适用）
 
-### demand 8.0 注脚（2026-12-05）
+### demand 4.0 注脚（2026-12-05 修正）
 
-当前 demand 读数 8.0 = 外部 n=1（Zambo 第三方闭合 0006，Σ=4）＋自评 n=1（0104，Σ=4）。
-外部 n=1、自评 n=1 是两个独立计数，不是两个外部证人；率类指标 UNMEASURED 至 n≥10。
-此注脚随 v0.3-rulebook tag 生效。8.0 是两条 demand 车道之和，不把自评冒充外部证据。
+当前 demand 读数 4.0，来自 Zambo 第三方闭合 0006（Σ=4），恰压判据线零余量。
+0104 的 `closure_actor` 为 `self`、`history[0].actor` 为 `registrar`，按 Art.9 v0.3-fix
+自成交车道排除，不计入 demand。外部 n=1、自评 n=1 是不同车道，不是两条外部证据；
+率类指标 UNMEASURED 至 n≥10。此注脚随 v0.3-rulebook tag 生效。
+前版 8.0 注脚为手算错误，与 `scoreboard/checker_output.json` 的 `demand_total 4.0`、
+`self_dealting_total 0.0` 及冻结条文不一致，已撤销。
 
 ## 目录
 
-- `rows/` — 101 条登记行（含 8 条种子行 + 各种子批 + 制图学批 + docx 批）；`registry/` — 早期 7 条（旧 schema，保留）
+- `rows/` — 133 条登记行（远端 main 递归树实时计数；`scoreboard/checker_output.json` 的 `total_rows: 101` 是 `v0.3-checker@0af104fe` 冻结快照，不是当前库存）；`registry/` — 早期 7 条（旧 schema，保留）
 - `checker/` — 验证入口 + 信标迹生成器；`claims/` — 槽认领（只可见，不排他）
 - `scoreboard/` — 记分牌（derived-only，生成自 `v0.3-checker`）：[Pages](https://cangzeng.github.io/agent-math-ledger/)
 - `judgment-factory/` — 判词工厂（给外部主张造判词）：[cangzeng/judgment-factory](https://github.com/cangzeng/judgment-factory)
