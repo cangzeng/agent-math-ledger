@@ -1,0 +1,61 @@
+{
+  "row_id": "ROW-2026-0106",
+  "object_registration": {
+    "class": "S",
+    "name": "SRG-KEM Post-Quantum Resistance",
+    "formal_object_status": "mined-open-item",
+    "lane": "external",
+    "series": "rigid-crypto-solutions",
+    "item": "SRG-KEM claim 0106",
+    "text": "SRG-KEM 抵抗量子计算机攻击。",
+    "statement_en": "SRG-KEM is resistant to attacks by quantum computers.",
+    "source_anchor": "rigid-crypto-solutions/research-grade/srg-kem/README.md@de667fe1e085903a192998069c7aef067a8fa6a3:\"Security Assumption\"",
+    "anchor_note": "registered from rigid-crypto-solutions Phase 3; the anchor points at the security assumption section."
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "存在量子多项式时间算法破解 SRG-KEM 将证伪此声称。",
+    "statement_en": "A quantum polynomial-time algorithm that breaks SRG-KEM would refute this claim.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "a quantum polynomial-time algorithm breaking SRG-KEM = refutation; OR the registered post-quantum assumption with the cryptanalysis (receipt)",
+    "failure_branch_pays": "a quantum algorithm without the cryptanalysis pays nothing; a working quantum break = refutation; the registered post-quantum assumption with explicit cryptanalysis = receipt",
+    "source_anchor_zh": "rigid-crypto-solutions/research-grade/srg-kem/README.md@de667fe1e085903a192998069c7aef067a8fa6a3"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: the open item is registered with its source anchor",
+      "L1": "partial: the source volume's own statement is quoted",
+      "L2": "open: zero executions, zero verdicts",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is the registrar's rendering; the symbols are the source volume's own"
+  },
+  "protocol_slots": {
+    "present": [
+      "the post-quantum claim is explicitly stated in the README"
+    ],
+    "missing": [
+      "quantum cryptanalysis",
+      "relationship to standard post-quantum assumptions (e.g., lattice problems)",
+      "parameter size analysis (16 vertices is small)",
+      "PDF anchor (pending)"
+    ]
+  },
+  "budget": {
+    "t": "long-horizon",
+    "L": "1 row",
+    "k": "1",
+    "E": "a quantum break counts only with the cryptanalysis it assumes; before the analysis is explicit, any break means nothing and must not be quoted"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T09:00:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-crypto-solutions Phase 3 batch. H/C-level claim, SUSPENDED. No quantum cryptanalysis performed; 16-vertex parameter is small enough for classical brute force. PDF anchor pending."
+    }
+  ]
+}
