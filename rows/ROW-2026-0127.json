@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0127",
+  "object_registration": {
+    "class": "Π",
+    "name": "KAC-REFUT-01: three counterexamples to Kac's 1983 conjectures 6/7/8",
+    "formal_object_status": "external-refutation-event",
+    "lane": "external",
+    "series": "external-refutations",
+    "text": "外部事件：一篇预印本声称否证 Kac 1983 年讲义中的猜想 6/7/8。本行登记该否证事件本身，不认领猜想、不背书结论；反例构造须经本登记册独立复算（GAP）才闭合。",
+    "statement_en": "External event: a preprint claims to disprove Kac's 1983 conjectures 6, 7 and 8. This row registers the refutation event, not ownership of the conjectures and not endorsement of the conclusion; independent recomputation of the counterexample constructions (GAP) is required before closure.",
+    "source_anchor": "hexagonmath.org/abs/2611.01446v1:Counterexamples to three conjectures of Kac@7a41db3d-N-A (no git snapshot; version pinned v1, 30 Nov 2026)",
+    "source_tier": "unvetted preprint host",
+    "source_anchor_note": "Anchor is hexagonmath.org/abs/2611.01446v1, NOT arXiv: arXiv 2611.01446 is an unrelated AI-agent paper (I-PTC). Fetched and read verbatim 2026-12-05 15:35 CST. See docs/KAC-DISAMBIGUATION.md.",
+    "authorship_note": "Verbatim from abs page: 'Primarily AI-generated text'; 'Human understanding: no parts'; 'Contributed by Qiyue Tang' (ORCID 0009-0009-1480-7124), 'Version 1 / Nov 30, 2026'. Provenance statement verbatim: 'GPT-6 Pro spent approximately 2.9 hours attacking the counterexamples to Kac's Conjectures 6 and 8 and the generalized form of Conjecture 7. The resulting work was subsequently used to organize, write, and polish the manuscripts.' Author comments verbatim: 'I do not seek to assert ownership of the results or claim priority.' NOTE: the task-book v2 phrase 'authorship no-human-author-claimed; human understanding none; tools none named' does NOT appear on the page and is NOT used here (red line 1: read source before writing fields).",
+    "license_note": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) — verbatim from abs page JSON-LD license field and displayed 'CC BY 4.0'. Task-book v2 'See original source' does NOT appear on the page and is NOT used here.",
+    "quoted_findings": {
+      "q6": "Corollary 1.2. The assertion about rational orbits in Kac's Conjecture 6 is false. For every prime p >= 5, the above representation over F_p satisfies dim V = p - 1 < p, #(V^0(F_p)/A_p) = 2, #((V*)^0(F_p)/A_p) = p + 1.",
+      "q7": "Taking S = 1, equation (6) disproves the orbit-number assertion of Kac's seventh conjecture for Levi factors of stabilizer identity components. The full-stabilizer convention gives the same conclusion by (7).",
+      "c8_stmt": "Conjecture 8 in Kac's 1983 lecture notes [3, 1.16] asserts that these two actions are equivalent.",
+      "q8": "Since dim V = 9, this gives a nine-dimensional counterexample to Kac's Conjecture 8.",
+      "q7_counts": "#(G\\V) = 5, #(G\\V*) = 6; #(G\\V_1) = 1, #(G\\(V*)_1) = 2; #(G\\V_u) = 0, #(G\\(V*)_u) = 1.",
+      "q6_context": "G = A_p acting on V = {x in F_q^p : sum x_i = 0}, dim V = p-1; p >= 5; characteristic condition holds because dim V = p-1 and 2 != p+1.",
+      "q8_context": "G connected, representation faithful, Ru(G) = U x {I}; induced actions of G/Ru(G) ~= R on V/Ru(G) and V*/Ru(G) are inequivalent up to every abstract automorphism of R."
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "外部主张：Kac 1983 猜想 6/7/8 各被一个构造性反例否证。本行不认领该结论，登记为待独立复算的否证事件。",
+    "statement_en": "External claim: Kac's 1983 conjectures 6/7/8 are each disproved by a constructive counterexample. This row does not adopt that conclusion; it registers a refutation event pending independent recomputation.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "双分支：GAP 复算反例构造成功（逐字重跑 q6/q7/q8 的轨道计数与等价性判定）→ 本行闭合（EXT-REFUTATION VERIFIED）；反例构造被证伪（复算失败或计数不符）→ 反驳本行（FALSIFIED），Kac 原猜想地位不变。",
+    "failure_branch_pays": "复算失败不扣分：登记的是事件，不是主张；失败分支产生一条负信息收据（GAP 失败截面），同样有价。",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "GAP 4 (group/orbit computation)",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; with n_supplied=0 every GAP recomputation closure is rejected at merge time until the scope-table entry rises.",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED pending empirical evidence"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: hexagonmath.org/abs/2611.01446v1, v1, 30 Nov 2026; PDF read verbatim (35 pp), four theorem statements extracted verbatim into object_registration.quoted_findings",
+      "L1": "partial: theorem statements quoted verbatim; informal fidelity reviewed by the source's own author claim only, no human understanding per source page ('Human understanding: no parts')",
+      "L2": "open: no independent recomputation; d_deficit=1 pending GAP backend provisioning and independent actor",
+      "L3": "none"
+    },
+    "translation_debt": "quoted_findings are verbatim English from the source PDF; Chinese text is registrar's rendering and the verbatim quotes are authoritative where they disagree."
+  },
+  "protocol_slots": {
+    "present": [
+      "原文逐字读取：PDF 35 页 + hexagonmath abs 页面元数据，四定理陈述与计数逐字入 quoted_findings",
+      "source_tier 未定级预印本宿主登记，不冒充 arXiv",
+      "作者/许可声明照抄页面原文；任务书 v2 的三处转写错误已当场纠正并留痕",
+      "反驳形双分支明确：复算成功闭合／构造被证伪则反驳本行"
+    ],
+    "missing": [
+      "priority: 反例构造的独立复算（有署名但 provenance 为 AI 生成且无人类理解背书，权重相应下调）",
+      "GAP/Magma backend provisioning（n_supplied=0, d_deficit=1）",
+      "独立第三方复核者（非本文作者、非本登记处）",
+      "PDF 等价锚（外部源以 hexagonmath URL + 版本 v1 锚为准，无 git snapshot）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（外部事件，无本册时间预算）",
+    "L": "1 row",
+    "k": "1",
+    "E": "GAP 4（orbit counting / group actions）; 复算脚本由独立 actor 提供，closure_actor 记录实际执行者"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T15:40:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "First cell of external-refutations series. Statement not authored here: verbatim from hexagonmath.org/abs/2611.01446v1 v1 (30 Nov 2026). Red line 1 executed: PDF read before any field written; task-book v2's authorship/license phrases found absent from source and corrected. Status SUSPENDED, d_deficit=1 per Art.18. Two Kac objects disambiguated: this row is the 1983 refuted conjectures, NOT the 1982 Kac polynomials (ROW-2026-0037)."
+    },
+    {
+      "timestamp": "2026-12-05T15:40:00+08:00",
+      "event": "source_transcription_corrected",
+      "actor": "registrar",
+      "note": "Task-book v2 field values rejected against source: 'authorship no-human-author-claimed; human understanding none; tools none named' absent; 'See original source' absent; arXiv 2611.01446 is an unrelated AI paper. Source truth: 'Primarily AI-generated text' / 'Human understanding: no parts' / 'Contributed by Qiyue Tang' / CC BY 4.0 / provenance names GPT-6 Pro. Appended so the correction is auditable; no field silently adopted from task book."
+    }
+  ]
+}
