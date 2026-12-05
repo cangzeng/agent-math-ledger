@@ -106,10 +106,11 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
 - `docs/REVISION-PROPOSAL.md` — A/B/C 三条判定义务。
 - 审查规程：`AUDITING.md`（v1.0，仅向前适用）
 
-### demand 4.0 注脚（2026-12-05）
+### demand 8.0 注脚（2026-12-05）
 
-当前 demand 读数 4.0 来自 Zambo 单人单次闭合 0006 行（Σ=4），恰压判据线零余量。
-n=1 原始计数，率类指标 UNMEASURED 至 n≥10。此注脚随 v0.3-rulebook tag 生效。
+当前 demand 读数 8.0 = 外部 n=1（Zambo 第三方闭合 0006，Σ=4）＋自评 n=1（0104，Σ=4）。
+外部 n=1、自评 n=1 是两个独立计数，不是两个外部证人；率类指标 UNMEASURED 至 n≥10。
+此注脚随 v0.3-rulebook tag 生效。8.0 是两条 demand 车道之和，不把自评冒充外部证据。
 
 ## 目录
 
