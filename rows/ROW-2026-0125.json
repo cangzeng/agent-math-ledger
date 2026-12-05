@@ -1,0 +1,74 @@
+{
+ "row_id": "ROW-2026-0125",
+ "object_registration": {
+  "class": "Π",
+  "name": "FC-0125: Green's open problem 14 — lower bound W(3,39) > 1418",
+  "formal_object_status": "mined-open-item",
+  "lane": "external",
+  "series": "formal-conjectures-pilot",
+  "item": "FormalConjectures/GreensOpenProblems/14.lean",
+  "text": "格林开放问题 14 的一个下界读数：van der Waerden 数 W(3,39) 是否大于 1418？",
+  "statement_en": "theorem W_3_39_lower : answer(sorry) ↔ W 3 39 > 1418",
+  "source_anchor": "github.com/google-deepmind/formal-conjectures@7a41db3d761324599812d6ca6cb6a9f311046dc7:FormalConjectures/GreensOpenProblems/14.lean#L294-L295",
+  "anchor_note": "pinned at release tag bench-v1-lean4.27.0 -> commit 7a41db3d761324599812d6ca6cb6a9f311046dc7; decl Green14.W_3_39_lower carries @[category research open, AMS 5 11]; literal substring taken verbatim from the anchored line range",
+  "category_attr": "@[category research open, AMS 5 11]",
+  "category_path": "GreensOpenProblems",
+  "provenance": "Problem statements sourced from google-deepmind/formal-conjectures@7a41db3d761324599812d6ca6cb6a9f311046dc7, Apache-2.0"
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "格林开放问题 14 的一个下界读数：van der Waerden 数 W(3,39) 是否大于 1418？",
+  "statement_en": "theorem W_3_39_lower : answer(sorry) ↔ W 3 39 > 1418",
+  "settlement_certificate_class": "Sigma",
+  "certificate_class_note": "Σ = Sigma (checker v0.3 legal set is Pi/U/Sigma; task book notation Σ maps to Sigma)",
+  "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+  "failure_branch_pays": "失败分支零定价，编译失败不扣分",
+  "backend_declaration": {
+   "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+   "backend": "Lean 4 (CIC)",
+   "n_required": 1,
+   "n_supplied": 0,
+   "d_deficit": 1,
+   "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; with n_supplied=0 every Lean closure is rejected at merge time until the scope-table entry rises",
+   "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — 'Lean 4 (CIC) | verification | 0', entry SUSPENDED pending empirical evidence"
+  }
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "located: FormalConjectures/GreensOpenProblems/14.lean#L294-L295 at pinned snapshot 7a41db3d",
+   "L1": "partial: the formal statement is quoted verbatim; its informal fidelity is reviewed by a human at the source repo, not re-derived here",
+   "L2": "open: no independent recomputation; d_deficit=1 pending lean backend provisioning",
+   "L3": "none"
+  },
+  "translation_debt": "statement_en is a literal substring of the source declaration; the Chinese text is the registrar's rendering and the literal substring is authoritative where they disagree"
+ },
+ "protocol_slots": {
+  "present": [
+   "源仓以 release tag + commit 钉死",
+   "字面陈述取自 @[category research open] 声明本体",
+   "license 归因逐行携带"
+  ],
+  "missing": [
+   "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+   "external verification",
+   "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+  ]
+ },
+ "budget": {
+  "t": "open-ended（源仓标记为 research open）",
+  "L": "1 row",
+  "k": "1",
+  "E": "leanprover/lean4:v4.27.0 + mathlib pinned by snapshot lake-manifest.json (blob 13a1771e215c0200be3db3d1d6881017a1f5d179)"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-05T15:10:00+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "FC-PILOT batch, third-party inventory intake. Statement not authored here: anchored at google-deepmind/formal-conjectures@7a41db3d FormalConjectures/GreensOpenProblems/14.lean#L294-L295. Sigma class, d_deficit=1 declared per Art.18 (Lean n_supplied=0). No PDF anchor by design: external source uses repo anchor only."
+  }
+ ]
+}
