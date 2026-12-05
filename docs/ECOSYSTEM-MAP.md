@@ -42,6 +42,30 @@
 
 ---
 
+## D2 — Papex `papex.org/ai-claims`
+
+| 项 | 值 |
+|---|---|
+| 库存方 | `papex.org/ai-claims`（AI 辅助主张追踪器） |
+| 库存规模 | 页面读数 1,118 claims / 859 problems；Formal proof 141；With checks 67（2026-12-05 读） |
+| 凭证文件 | `docs/TRACKER-PROVENANCE.md`（直读原文与读数） |
+| 迁移姿势 | **只锚定，不复制**：不镜像其 claim 库，不向其提 PR |
+| 取货 | 只取「字段名与免责句」作谱系对照：状态、AI involvement、模型名、Source last read；页面自述「Listing a claim is not a check by Papex; the status stays the source's.」 |
+| 债务 | 无复制债；谱系债：它没有证书门/反驳形/闭合经济，不能当法院引用 |
+
+## D3 — `graph-theory-AI/Graph-Theory-LLM-Proofs`
+
+| 项 | 值 |
+|---|---|
+| 库存方 | GitHub `graph-theory-AI/Graph-Theory-LLM-Proofs`（LLM 图论证明/反例语料，Zenodo DOI 在册） |
+| 库存规模 | 两轮：Sol 633 attacks / 77 claimed；Astra 563 / 45 claimed / 31 flagged；分 Reviewed 与 Awaiting review |
+| 凭证文件 | `docs/TRACKER-PROVENANCE.md`（README 直读原文与两轮读数） |
+| 迁移姿势 | **只锚定，不复制**：不镜像 `attacks/` 原始输出（其自述 unrefereed），不向其提 PR |
+| 取货 | 取「对抗式裁判协议」与「已发表排除规则」作谱系对照；自述「formalization certifies the formal proposition, not its faithfulness to the paper's question」 |
+| 债务 | 任务书「三档判词」转写与 README 实况不符，已在凭证文件登记；本册无同构三值裁决机，不得冒认 |
+
+---
+
 ## 地图维护约定
 
 - 每条 D 条目必须指向一个 `docs/*-PROVENANCE.md` 类凭证文件；无凭证的条目视为空条目。
@@ -50,5 +74,5 @@
 
 ---
 
-*建档日期：2026-12-05（FC-PILOT 批）*
-*条目数：1*
+*建档日期：2026-12-05（FC-PILOT 批）；D2/D3 追加：2026-12-05（反驳浪潮批第 3 件）*
+*条目数：3*

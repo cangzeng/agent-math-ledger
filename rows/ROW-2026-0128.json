@@ -1,0 +1,78 @@
+{
+  "row_id": "ROW-2026-0128",
+  "object_registration": {
+    "class": "Π",
+    "name": "ERDOS-UNIT-01: Erdos 1946 unit-distance conjecture disproved (n^{1+delta} construction)",
+    "formal_object_status": "external-refutation-event",
+    "lane": "external",
+    "series": "external-refutations",
+    "text": "厄尔多斯 1946 单位距离猜想被否证：OpenAI 内部通用推理模型给出无穷点集族，单位距离对数 ≥ n^{1+δ}（Sawin 精化 δ=0.014），推翻 u(n)=n^{1+o(1)} 上限猜想。",
+    "statement_en": "For infinitely many n, there exist n-point configurations with at least n^(1+delta) unit-distance pairs for a fixed delta>0 (Sawin refinement: delta=0.014), disproving the Erdos conjecture u(n)=n^(1+o(1)).",
+    "source_anchor": "openai.com/index/model-disproves-discrete-geometry-conjecture/ (verified 2026-12-05; date 2026-05-20 from secondary sources, see source verification table)",
+    "source_tier": "frontier-lab announcement + external mathematician review",
+    "source_verification": "docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md (2026-12-05 16:10-16:20 CST)",
+    "ai_participation_verbatim": "The proof has been checked by a group of external mathematicians. They also wrote an accompanying paper explaining the argument. (OpenAI page, verbatim English: 'The proof was checked by a group of external mathematicians.')",
+    "license_note": "OpenAI announcement page; accompanying paper linked there; no repo-license statement copied into this row",
+    "verification_tier": "high: external mathematician review (Gowers/Tsimerman/Alon/Shankar among validators per secondary sources) + Sawin explicit exponent; Lean formalization NOT independently verified this batch -> L1 partial",
+    "quoted_findings": {
+      "conjecture": "u(n) = n^{1+o(1)} (square-grid construction essentially optimal)",
+      "result": "infinite family with >= n^{1+delta} unit distances, delta=0.014 (Sawin)",
+      "method": "algebraic number theory: infinite class field towers + Golod-Shafarevich theory (per secondary source; not re-derived here)",
+      "quote": "This marks the first time AI has autonomously solved a central, well-known open problem in a subfield of mathematics."
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "厄尔多斯 1946 单位距离猜想被否证：OpenAI 内部通用推理模型给出无穷点集族，单位距离对数 ≥ n^{1+δ}（Sawin 精化 δ=0.014），推翻 u(n)=n^{1+o(1)} 上限猜想。",
+    "statement_en": "For infinitely many n, there exist n-point configurations with at least n^(1+delta) unit-distance pairs for a fixed delta>0 (Sawin refinement: delta=0.014), disproving the Erdos conjecture u(n)=n^(1+o(1)).",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "GAP/Magma recomputation of the finite witness configurations where source publishes coordinates = closure; if source withholds coordinates, L2 stays open and no closure event is permitted.",
+    "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "GAP 4",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
+      "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
+      "L2": "open: no independent recomputation on this register; d_deficit=1 pending GAP backend",
+      "L3": "none"
+    },
+    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
+  },
+  "protocol_slots": {
+    "present": [
+      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
+      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
+      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行"
+    ],
+    "missing": [
+      "priority: 反例构造的独立复算（GAP backend n_supplied=0，d_deficit=1）",
+      "独立第三方复核者（非源作者、非本登记处）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（外部事件）",
+    "L": "1 row",
+    "k": "1",
+    "E": "gap 4 + published coordinate sets (if any); Lean mathlib if source proof artifact located"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T16:20:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "2026 refutation-wave batch. Source read before fields written (red line 1); task-book transcriptions corrected in docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md. Status SUSPENDED, d_deficit=1 per Art.18."
+    }
+  ]
+}

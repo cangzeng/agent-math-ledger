@@ -1,0 +1,79 @@
+{
+  "row_id": "ROW-2026-0132",
+  "object_registration": {
+    "class": "Π",
+    "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+    "formal_object_status": "external-refutation-event",
+    "lane": "external",
+    "series": "external-refutations",
+    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
+    "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
+    "source_anchor": "x.com/@__alpoge post 2026-07-20 (verbatim reproduction at technews.tw/2026/07/21/jacobian-conjecture-claude-math-problem/); baike.baidu.com/item/雅可比猜想 (status: social media only, no arXiv, no peer review)",
+    "source_tier": "social media announcement (lowest tier)",
+    "source_verification": "docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md (2026-12-05 16:10-16:20 CST)",
+    "ai_participation_verbatim": "hello there the jacobian conjecture is false thanx to my close friend akhil for asking about it and my other close friend fable for working during the world cup final (Alpoge X post, verbatim as reproduced by technews.tw)",
+    "license_note": "no license statement at source; social-media post — no content copied beyond the verbatim announcement",
+    "verification_tier": "lowest: social media + public symbolic checks (Jac determinant -2 and three points mapping to same image); no preprint, no peer review — explicitly educational tier",
+    "quoted_findings": {
+      "map": "((1+xy)^3 z + y^2(1+xy)(4+3xy), y + 3x(1+xy)^2 z + 3xy^2(4+3xy), 2x - 3x^2 y - x^3 z): C^3 -> C^3",
+      "status": "no arXiv preprint; no peer review; 2D case remains open",
+      "public_checks": "Jac determinant constant -2; three distinct points to one image (per public computation reported by multiple outlets)"
+    },
+    "educational_note": "教育价值高于闭合价值：本行示范『弱主张如何诚实入户』——social-media-tier 明写进 statement_en 与 verification_tier，alignment 锁 L0-L1，不因引用者众多而升格；与 0128（最高级）形成同一系列的验证层级谱系两端。"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
+    "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "Symbolic recomputation of Jacobian determinant and fibre collision = closure of the ANNOUNCEMENT event only (not endorsement of the conjecture status); failure -> refute this row. State stays SUSPENDED regardless until independent peer-reviewed source appears.",
+    "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "GAP 4",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
+      "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
+      "L2": "open: no independent recomputation on this register; d_deficit=1 pending GAP backend",
+      "L3": "none"
+    },
+    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
+  },
+  "protocol_slots": {
+    "present": [
+      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
+      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
+      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行",
+      "educational_note: 弱主张诚实入户示范（见 object_registration.educational_note）"
+    ],
+    "missing": [
+      "priority: 反例构造的独立复算（GAP backend n_supplied=0，d_deficit=1）",
+      "独立第三方复核者（非源作者、非本登记处）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（外部事件）",
+    "L": "1 row",
+    "k": "1",
+    "E": "sympy (determinant) + exact rational arithmetic; GAP not primary checker"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T16:20:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "2026 refutation-wave batch. Source read before fields written (red line 1); task-book transcriptions corrected in docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md. Status SUSPENDED, d_deficit=1 per Art.18."
+    }
+  ]
+}

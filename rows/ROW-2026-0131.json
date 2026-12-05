@@ -1,0 +1,83 @@
+{
+  "row_id": "ROW-2026-0131",
+  "object_registration": {
+    "class": "Π",
+    "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+    "formal_object_status": "external-refutation-event",
+    "lane": "external",
+    "series": "external-refutations",
+    "text": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
+    "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
+    "source_anchor": "arxiv.org/abs/2609.23291 (Noel, 2026-09-20); explicit construction in PDF section 2",
+    "source_tier": "arXiv preprint (v1) + explicit construction in text",
+    "source_verification": "docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md (2026-12-05 16:10-16:20 CST)",
+    "ai_participation_verbatim": "This counterexample was discovered and fully verified by ChatGPT 6 Astra Ultra after some persistent prompting, but almost no mathematical input, from the author. (arXiv 2609.23291 abstract, verbatim)",
+    "license_note": "arXiv abstract page: 'TeX Source view license' — license not copied into row; full source read via PDF",
+    "verification_tier": "medium: author-verified preprint + explicit textual construction; human-checkable proof per MathWorld",
+    "quoted_findings": {
+      "construction": "T1..T4 pairwise disjoint triangles, each with private vertex p_i; terminals s1,s2 non-adjacent, adjacent to all non-private vertices of every T_i",
+      "lists": "L(s1)={1,2}, L(s2)={3,4}, T1={1,3}, T2={1,4}, T3={2,3}, T4={2,4}",
+      "counts": "14 vertices, chi_ell(G)=3, at most 9 vertices properly L-colourable (9 < 28/3)"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
+    "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "GAP exhaustive check: enumerate all proper partial L-colourings, confirm max coloured = 9, and confirm chi_ell(G)=3; both must reproduce -> closure; any mismatch -> refute this row.",
+    "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "GAP 4",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
+      "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
+      "L2": "partial: Python 3.13.14 exhaustive recomputation on the source's explicit graph PASS (see docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md §2-3); GAP backend not installed and Art.18 n_supplied=0, so no closure certificate is issued and state stays SUSPENDED",
+      "L3": "none"
+    },
+    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
+  },
+  "protocol_slots": {
+    "present": [
+      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
+      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
+      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行"
+    ],
+    "missing": [
+      "priority: GAP backend供给仍缺（winget无包；Art.18.2 表无 GAP 条目，n_supplied=0）；Python exhaustive 已 PASS，不能代替后端供给",
+      "独立第三方复核者（非源作者、非本登记处）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（外部事件）",
+    "L": "1 row",
+    "k": "1",
+    "E": "GAP 4 with explicit 14-vertex graph + 2-list assignment reconstructed from source section 2"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T16:20:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "2026 refutation-wave batch. Source read before fields written (red line 1); task-book transcriptions corrected in docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md. Status SUSPENDED, d_deficit=1 per Art.18."
+    },
+    {
+      "timestamp": "2026-12-05T16:40:00+08:00",
+      "event": "machine_recomputation",
+      "actor": "cangzeng-side-machine",
+      "note": "Partial List: source-exact graph rebuilt and checked byte-wise (16 anchors, BYTE_CHECK PASS); normal-state exhaustive verifier ALL_OK exit=0, poisoned list CAUGHT exit=1; two independent implementations agree. No state transition: GAP not installed, Art.18 n_required=1 > n_supplied=0, scope table change requires revision proposal. Receipt: docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md"
+    }
+  ]
+}

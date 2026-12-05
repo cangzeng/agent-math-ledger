@@ -1,0 +1,78 @@
+{
+  "row_id": "ROW-2026-0129",
+  "object_registration": {
+    "class": "Π",
+    "name": "KAPLANSKY-ZD-01: Kaplansky zero-divisor conjecture disproved in characteristic 2",
+    "formal_object_status": "external-refutation-event",
+    "lane": "external",
+    "series": "external-refutations",
+    "text": "Kaplansky 零因子猜想（特征 2）被否证：OpenAI 构造有限表示无挠群 G，F₂[G] 含非零零因子；Toledo 用 Lean kernel + nanoda 独立复核。",
+    "statement_en": "OpenAI constructed a finitely presented torsion-free group G with a finite two-dimensional classifying space and nonzero zero divisors in F_2[G]; Toledo independently checked the Lean proof with Lean's kernel and nanoda.",
+    "source_anchor": "github.com/openai/math@fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb:preprints/A-Torsion-Free-Group-Algebra-with-Zero-Divisors-September-23-2026/paper.pdf; openai math formalization.yaml Family 196; carlostoledo1891/cert-machine@9814e4c...:certs/openai-math-kernel.json",
+    "source_tier": "preprint + machine-checked Lean, self-assessed then independently kernel-checked",
+    "source_verification": "docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md (2026-12-05 16:10-16:20 CST)",
+    "ai_participation_verbatim": "Reported in OpenAI's math repository with a machine-checked Lean formalization of the main theorem. The repository's formal artifacts are self-assessed and have not been independently audited or rebuilt for this catalogue. (awesome-ai-proofs, verbatim); MathWorld: 'Toledo (2026) independently checked the Lean proof with both Lean's kernel and nanoda.'",
+    "license_note": "OpenAI math repository (source-linked); no license text copied into this row — see source verification table",
+    "verification_tier": "high: Lean kernel + nanoda independent check (Toledo 2026-10-10); note catalogue's own caveat that it did not rebuild locally",
+    "quoted_findings": {
+      "claim": "F_2[G] has nonzero zero divisors for finitely presented torsion-free G with finite 2-dimensional classifying space",
+      "dates": "preprint 2026-09-23; kernel verification 2026-10-10",
+      "verifier": "Carlos Toledo, cert-machine/openai-math-kernel.json",
+      "scope": "characteristic 2; odd characteristic extension by Ivanov 2026 (separate result, not this row)"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "Kaplansky 零因子猜想（特征 2）被否证：OpenAI 构造有限表示无挠群 G，F₂[G] 含非零零因子；Toledo 用 Lean kernel + nanoda 独立复核。",
+    "statement_en": "OpenAI constructed a finitely presented torsion-free group G with a finite two-dimensional classifying space and nonzero zero divisors in F_2[G]; Toledo independently checked the Lean proof with Lean's kernel and nanoda.",
+    "settlement_certificate_class": "Pi",
+    "refutation_shape": "Lean kernel re-verification of the certificate artifact (Toledo JSON) = closure; failure to rebuild = negative receipt, row stays SUSPENDED.",
+    "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "GAP 4",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
+      "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
+      "L2": "open: no independent recomputation on this register; d_deficit=1 pending GAP backend",
+      "L3": "none"
+    },
+    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
+  },
+  "protocol_slots": {
+    "present": [
+      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
+      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
+      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行"
+    ],
+    "missing": [
+      "priority: 反例构造的独立复算（GAP backend n_supplied=0，d_deficit=1）",
+      "独立第三方复核者（非源作者、非本登记处）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（外部事件）",
+    "L": "1 row",
+    "k": "1",
+    "E": "lean 4 kernel + nanoda; GAP not the primary checker for this row"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-05T16:20:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "2026 refutation-wave batch. Source read before fields written (red line 1); task-book transcriptions corrected in docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md. Status SUSPENDED, d_deficit=1 per Art.18."
+    }
+  ]
+}
