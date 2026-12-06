@@ -18,6 +18,10 @@
 - **B**：LeftToSolve 单点悬赏/Clay 型硬题。prestige 高、繁殖率低；只进 benchmark。
 - **C**：CANGZENG 未切口的原样纲领。只作旗帜；`quarantined_flag`，永不自动升级。
 
+## 状态分区
+
+`candidates.json` 是**总池**；每条恰有一个 status；`admitted + screening + candidate + quarantined_flag + rejected + retired + withdrawn + ... = 总池`。`candidate` 是总池里的未决状态，不是总池本身。
+
 ## 判定顺序
 
 1. 先查重；命中既有内容行 → `rejected`（duplicate）。
