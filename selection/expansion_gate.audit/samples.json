@@ -1,0 +1,190 @@
+[
+  {
+    "object_id": "SAMPLE-S",
+    "source_vein": "cangzeng",
+    "title": "CD2 D-1 well-founded metric m",
+    "domain_slot": "math",
+    "primary_domain": "math",
+    "minimal_decidable_avatar": "ROW-2026-0160#D-1",
+    "decidability_gate": {
+      "pass": true,
+      "evidence": "finite witness chain w1..w5; explicit metric computation"
+    },
+    "reproduction_gate": {
+      "pass": true,
+      "evidence": "metric change spawns no-go, alternative metric, witness-chain variant",
+      "child_count": 3
+    },
+    "migration_gate": {
+      "pass": true,
+      "evidence": "same metric pattern on centralizer/ideal/carrier bases",
+      "base_count": 3
+    },
+    "falsifiability_gate": {
+      "pass": true,
+      "evidence": "non-decreasing step closes as no-go"
+    },
+    "tier": "S",
+    "parent_family": "CD ladder debts",
+    "negative_result_entry": "ROW-2026-0160",
+    "status": "admitted",
+    "review": {
+      "date": "2026-12-06",
+      "verdict": "S admitted",
+      "blocking_items": []
+    },
+    "history": []
+  },
+  {
+    "object_id": "SAMPLE-A",
+    "source_vein": "lefttosolve",
+    "title": "Erdős 23 parameterized bipartising family",
+    "domain_slot": "math",
+    "primary_domain": "math",
+    "minimal_decidable_avatar": "ROW-2026-0117#decl",
+    "decidability_gate": {
+      "pass": true,
+      "evidence": "finite graph family; Lean declaration is decidable per instance"
+    },
+    "reproduction_gate": {
+      "pass": true,
+      "evidence": "n, edge budget, triangle-free variants generate >=3 children",
+      "child_count": 3
+    },
+    "migration_gate": {
+      "pass": true,
+      "evidence": "graph, hypergraph, matroid bases",
+      "base_count": 3
+    },
+    "falsifiability_gate": {
+      "pass": true,
+      "evidence": "counterexample graph closes; formalization error closes"
+    },
+    "tier": "A",
+    "parent_family": "formal-conjectures-pilot",
+    "negative_result_entry": "ROW-2026-0117",
+    "status": "admitted",
+    "review": {
+      "date": "2026-12-06",
+      "verdict": "A admitted",
+      "blocking_items": []
+    },
+    "history": []
+  },
+  {
+    "object_id": "SAMPLE-B",
+    "source_vein": "lefttosolve",
+    "title": "Riemann Hypothesis (single-point prize)",
+    "domain_slot": "math",
+    "primary_domain": null,
+    "minimal_decidable_avatar": "",
+    "decidability_gate": {
+      "pass": false,
+      "evidence": "no finite avatar for the universal statement"
+    },
+    "reproduction_gate": {
+      "pass": false,
+      "evidence": "single-point; no legal child family",
+      "child_count": 0
+    },
+    "migration_gate": {
+      "pass": false,
+      "evidence": "single base",
+      "base_count": 1
+    },
+    "falsifiability_gate": {
+      "pass": true,
+      "evidence": "one off-line zero closes"
+    },
+    "tier": "B",
+    "parent_family": "Clay/prize benchmark",
+    "negative_result_entry": null,
+    "status": "candidate",
+    "review": {
+      "date": "2026-12-06",
+      "verdict": "B benchmark only",
+      "blocking_items": [
+        "no minimal_decidable_avatar",
+        "no child family"
+      ]
+    },
+    "history": []
+  },
+  {
+    "object_id": "SAMPLE-C",
+    "source_vein": "cangzeng",
+    "title": "Raw emergent-gravity programme (uncut)",
+    "domain_slot": "none",
+    "primary_domain": null,
+    "minimal_decidable_avatar": "",
+    "decidability_gate": {
+      "pass": false,
+      "evidence": "programme-level; no finite/recursive/semi-decidable object"
+    },
+    "reproduction_gate": {
+      "pass": false,
+      "evidence": "no solution object; no child generation rule",
+      "child_count": 0
+    },
+    "migration_gate": {
+      "pass": false,
+      "evidence": "no base object",
+      "base_count": 0
+    },
+    "falsifiability_gate": {
+      "pass": false,
+      "evidence": "overclaim cannot be closed without a cut"
+    },
+    "tier": "C",
+    "parent_family": "CANGZENG flags",
+    "negative_result_entry": null,
+    "status": "quarantined_flag",
+    "review": {
+      "date": "2026-12-06",
+      "verdict": "C quarantined",
+      "blocking_items": [
+        "no minimal_decidable_avatar",
+        "no negative_result_entry"
+      ]
+    },
+    "history": []
+  },
+  {
+    "object_id": "SAMPLE-DUP",
+    "source_vein": "cangzeng",
+    "title": "TC1 OP1 encoding dependence",
+    "domain_slot": "math",
+    "primary_domain": "math",
+    "minimal_decidable_avatar": "ROW-2026-0092",
+    "decidability_gate": {
+      "pass": true,
+      "evidence": "finite encodings"
+    },
+    "reproduction_gate": {
+      "pass": true,
+      "evidence": "encoding variants >=3",
+      "child_count": 3
+    },
+    "migration_gate": {
+      "pass": true,
+      "evidence": "graph/logic bases",
+      "base_count": 2
+    },
+    "falsifiability_gate": {
+      "pass": true,
+      "evidence": "two encodings same verdict closes"
+    },
+    "tier": "A",
+    "parent_family": "theoretical-cartography",
+    "negative_result_entry": "ROW-2026-0092",
+    "status": "rejected",
+    "review": {
+      "date": "2026-12-06",
+      "verdict": "rejected: duplicate",
+      "blocking_items": [
+        "already registered as ROW-2026-0092"
+      ]
+    },
+    "history": []
+  }
+]
