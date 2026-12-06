@@ -84,7 +84,13 @@ def check_file(path, msgs):
             fail(msgs, f"duplicate object_id {oid}")
         ids.add(oid)
         check_one(c, msgs)
-    print(f"{os.path.basename(path)}: {len(data)} records, {len(msgs)} findings")
+    # status partition: candidates.json is the TOTAL POOL, not the unresolved pool.
+    # Every record carries exactly one status; the sum must equal the pool size.
+    counts = {s: sum(1 for c in data if c.get("status") == s) for s in STATUS}
+    part = sum(counts.values())
+    if part != len(data):
+        fail(msgs, f"{os.path.basename(path)}: status partition {part} != pool {len(data)}")
+    print(f"{os.path.basename(path)}: {len(data)} records, status={ {k:v for k,v in counts.items() if v} }, {len(msgs)} findings")
 
 
 def main(base):

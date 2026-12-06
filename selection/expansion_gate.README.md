@@ -13,11 +13,13 @@
 |---|---|
 | `expansion_gate.schema.yml` | 最小 schema |
 | `expansion_gate.rubric.md` | 四闸与分级口径 |
-| `expansion_gate.queue/candidates.json` | 正式候选队列（10–20 条） |
+| `expansion_gate.queue/candidates.json` | 正式候选队列（总池，10–20 条） |
+| `expansion_gate.queue/candidates.redacted.json` | 脱敏队列（id/tier/status/blocking/avatar_hash/negative_hash） |
 | `expansion_gate.audit/GAP-LIST.md` | Phase 0 缺口核验 |
 | `expansion_gate.audit/samples.json` | Phase 2 五条隔离样板 |
 | `expansion_gate.audit/shadow_report.md` | Phase 3 影子打分 |
 | `expansion_gate.audit/audit_round1.md` | Phase 5 反向审计 |
+| `expansion_gate.audit/schema_probe.md` | S admitted vs C quarantined 两行探针 |
 | `expansion_gate.routing.yml` | Phase 6 admitted→三仓指针 |
 | `expansion_gate.audit/weekly-2026-12-06.md` | Phase 7 周度活页 |
 | `xgate_check.py` | 机器闸（stdlib only） |
