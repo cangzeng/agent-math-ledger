@@ -118,7 +118,7 @@ registrar 车道），不计入 demand。外部 n=1、自评 n=1 是不同车道
 
 ## 目录
 
-- `rows/` — 133 条登记行（远端 main 递归树实时计数；`scoreboard/checker_output.json` 的 `total_rows: 101` 是 `v0.3-checker@0af104fe` 冻结快照，不是当前库存）；`registry/` — 早期 7 条（旧 schema，保留）
+- `rows/` — 147 条登记行（远端 main 递归树实时计数）；`scoreboard/checker_output.json` 是当前 checker 运行快照（`generated_at`、`data_commit`、`checker_sha256` 明挂；历史 101 行快照保留在 git history 与 `legacy_pinned_tag` 字段中，不是当前库存）；`registry/` — 早期 7 条（旧 schema，保留）
 - `checker/` — 验证入口 + 信标迹生成器；`claims/` — 槽认领（只可见，不排他）
 - `scoreboard/` — 记分牌（derived-only，生成自 `v0.3-checker`）：[Pages](https://cangzeng.github.io/agent-math-ledger/)
 - `judgment-factory/` — 判词工厂（给外部主张造判词）：[cangzeng/judgment-factory](https://github.com/cangzeng/judgment-factory)
