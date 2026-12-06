@@ -1,0 +1,49 @@
+# expansion_gate.routing.yml — Phase 6 admitted→content-row pointers
+# X-LEDGER keeps pointers only; no proof burden is copied.
+# A row can be routed only when status=admitted and domain_slot != none.
+
+routes:
+  - object_id: XG-0001
+    primary_domain: math
+    content_row: ROW-2026-0158
+    pointer: "cayley-dickson-ladder-corpus/QUESTIONS.md:MQ-1"
+  - object_id: XG-0002
+    primary_domain: math
+    content_row: ROW-2026-0159
+    pointer: "cayley-dickson-ladder-corpus/QUESTIONS.md:MQ-2"
+  - object_id: XG-0003
+    primary_domain: math
+    content_row: ROW-2026-0160
+    pointer: "cayley-dickson-ladder-corpus/QUESTIONS.md:MQ-3"
+  - object_id: XG-0004
+    primary_domain: math
+    content_row: ROW-2026-0164
+    pointer: "cayley-dickson-ladder-corpus/QUESTIONS.md:MQ-7"
+  - object_id: XG-0005
+    primary_domain: math
+    content_row: ROW-2026-0150
+    pointer: "theoretical-cartography-corpus/QUESTIONS.md:TC1-OP2"
+  - object_id: XG-0006
+    primary_domain: math
+    content_row: ROW-2026-0153
+    pointer: "theoretical-cartography-corpus/QUESTIONS.md:TC2-OP4"
+  - object_id: XG-0007
+    primary_domain: physics
+    content_row: PHY-0044
+    pointer: "theoretical-cartography-corpus/QUESTIONS.md:TC4-B6"
+  - object_id: XG-0009
+    primary_domain: math
+    content_row: ROW-2026-0117
+    pointer: "formal-conjectures-pilot/ErdosProblems/23.lean"
+
+# Not routed
+not_routed:
+  - {object_id: XG-0008, status: screening, reason: "self-assessed only; external verification missing"}
+  - {object_id: XG-0010, status: candidate, reason: "B benchmark only"}
+  - {object_id: XG-0011, status: candidate, reason: "B benchmark only"}
+  - {object_id: XG-0012, status: quarantined_flag, reason: "C raw programme"}
+  - {object_id: XG-0013, status: quarantined_flag, reason: "C raw programme"}
+  - {object_id: XG-0014, status: rejected, reason: "duplicate of ROW-2026-0092"}
+
+# Honest boundary: routing is a pointer, not a claim that the content row is closed.
+# Content court status remains the only status; X-Gate status is about generativity.
