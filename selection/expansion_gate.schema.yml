@@ -1,0 +1,44 @@
+# expansion_gate.schema.yml — GENERATIVITY-GATE / X-LEDGER minimal schema
+# Frozen 2026-12-06. This is a SELECTION-level gate, not a fourth content ledger.
+# 域轴 = domain_slot；增殖轴 = tier + four gates. Two axes orthogonal.
+
+object_id: ""                    # stable XG-#### id
+source_vein: "cangzeng|lefttosolve|manual"
+title: ""
+domain_slot: "math|physics|falsification|none"
+primary_domain: "math|physics|falsification|null"
+minimal_decidable_avatar: ""     # link/hash required for S/A; empty for B/C
+decidability_gate:
+  pass: false
+  evidence: ""
+reproduction_gate:
+  pass: false
+  evidence: ""
+  child_count: 0
+migration_gate:
+  pass: false
+  evidence: ""
+  base_count: 0
+falsifiability_gate:
+  pass: false
+  evidence: ""
+tier: "S|A|B|C"
+parent_family: ""
+negative_result_entry: ""        # link/hash; required for S/A admission
+status: "candidate|screening|quarantined_flag|admitted|domain_routed|active|closed|rejected|retired|withdrawn"
+review:
+  date: ""
+  verdict: ""
+  blocking_items: []
+history: []
+
+# --- gate semantics ---
+# decidability: finite / recursive / semi-decidable at least one; S/A need avatar.
+# reproduction: one solution legally generates >=3 non-synonym child problems; else B.
+# migration: survives >=2 base objects; one base only -> single_base, gate fails.
+# falsifiability: wrong solution / wrong formalization / overclaim / condition drift each
+#   has an entry and can close; absent entry -> cannot admit.
+# C-level raw programme: status quarantined_flag; never enters math/physics/FAL rows.
+# B-level single-point prize: benchmark/observation only; not main battlefield.
+# admitted + domain_slot != none may route to one content row; X-LEDGER keeps a pointer,
+#   not a copy of the proof burden.
