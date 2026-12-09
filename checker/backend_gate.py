@@ -90,6 +90,10 @@ def main():
     ap.add_argument('--scope', default='registry/backend-scope.json')
     ap.add_argument('--what-if', action='store_true')
     ap.add_argument('--poison', action='store_true')
+    ap.add_argument('--expect', default=None,
+                    help='snapshot JSON {"accept":N,"reject":N,"evaluated":N}; exit 1 on drift')
+    ap.add_argument('--write-expect', default=None,
+                    help='write the current distribution to this snapshot path and exit 0')
     a = ap.parse_args()
 
     scope = load_scope(a.scope)
@@ -123,6 +127,20 @@ def main():
             accepted += 1
     print('\nMODE=%s EVALUATED=%d ACCEPT=%d REJECT=%d NO_CLAIM=%d' % (
         'what-if' if a.what_if else 'baseline', accepted + rejected, accepted, rejected, noclaim))
+
+    dist = {'accept': accepted, 'reject': rejected, 'evaluated': accepted + rejected}
+    if a.write_expect:
+        os.makedirs(os.path.dirname(a.write_expect) or '.', exist_ok=True)
+        json.dump(dist, open(a.write_expect, 'w', encoding='utf-8'), indent=2)
+        print('WROTE SNAPSHOT', a.write_expect, dist)
+        return 0
+    if a.expect:
+        exp = json.load(open(a.expect, encoding='utf-8'))
+        if dist != exp:
+            print('DRIFT: expected %s got %s -- a row changed admissibility silently' % (exp, dist))
+            return 1
+        print('SNAPSHOT MATCH: %s' % dist)
+        return 0
     return 0 if rejected == 0 else 1
 
 
