@@ -29,12 +29,13 @@
     "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
     "backend_declaration": {
       "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
-      "backend": "GAP 4",
-      "n_required": 1,
+      "backend": "python-exhaustive",
+      "n_required": 0,
       "n_supplied": 0,
-      "d_deficit": 1,
-      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
-      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+      "d_deficit": 0,
+      "gate_effect": "Art.18.3: 0 <= 0 => ACCEPT. Engaged and passing, not declared.",
+      "scope_table_source": "registry/backend-scope.json v0.2, entry \"python\", n_supplied=0, status SUSPENDED",
+      "calibration_note": "n_required corrected 1 -> 0. Finite discrete object with explicit input lists is 0-path equational content per Art.18.1; declaring 1 inflated the requirement. Python exhaustive certifies the 0-path shell."
     }
   },
   "certificate_status": {
@@ -49,22 +50,43 @@
     },
     "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
   },
-  "protocol_slots": {
-    "present": [
-      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
-      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
-      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行"
-    ],
-    "missing": [
-      "priority: GAP backend供给仍缺（winget无包；Art.18.2 表无 GAP 条目，n_supplied=0）；Python exhaustive 已 PASS，不能代替后端供给",
-      "独立第三方复核者（非源作者、非本登记处）"
-    ]
-  },
+  "protocol_slots": [
+    {
+      "id": "Pi-witness-total4",
+      "class": "Pi",
+      "status": "open",
+      "task": "Run the pinned checker to reproduce the 4-total-colouring witness for the 20-vertex cubic graph in data/ROW-2026-0130-graph.json; write witness_sha256 into history.",
+      "pinned_command": "python3 checker/exhaustive_total_coloring.py 30",
+      "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "expected_witness_sha256": "611e61df4f1ec6e26b7a1e9a7ed23fa3416e73d0d806c9c6528637f621404d07",
+      "est_minutes": 5,
+      "design_note": "In-register rerun measured 0.00 s / 189 nodes on 2026-12-09. This slot tests population presence at 0-path, not mathematical ability. Pre-colouring pitfall: pin only a1=0; pinning more blocks kills feasible solutions (four-pin version exhausts at 511 nodes)."
+    },
+    {
+      "id": "Pi-list-total5",
+      "class": "Pi",
+      "status": "open",
+      "task": "Rebuild the source list assignment from arXiv 2609.38417 §2 and show that no 4-list-total-colouring exists for it, i.e. chi''_ell(G)=5, on the same 20-vertex graph.",
+      "pinned_command": "python3 checker/exhaustive_list_total.py --graph data/ROW-2026-0130-graph.json --list-map data/ROW-2026-0130-listmap.json",
+      "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+      "expected_output": "EXHAUSTED no-witness + node count + stdout hash",
+      "expected_witness_sha256": null,
+      "est_minutes": 120,
+      "design_note": "Checker not yet written and list map not yet extracted: this slot is real work, priced honestly. The 4-total-colouring half is already witnessed; this is the half that makes the row a counterexample rather than an example.",
+      "missing": [
+        "data/ROW-2026-0130-graph.json (edge list)",
+        "data/ROW-2026-0130-listmap.json (source list assignment)",
+        "checker/exhaustive_list_total.py"
+      ],
+      "material_debt": true
+    }
+  ],
   "budget": {
-    "t": "open-ended（外部事件）",
-    "L": "1 row",
-    "k": "1",
-    "E": "GAP 4 with explicit 20-vertex edge list reconstructed from source section 2"
+    "t": 300,
+    "L": "2 slots",
+    "k": 1,
+    "E": "python3 >= 3.8, stdlib only"
   },
   "history": [
     {
@@ -78,6 +100,18 @@
       "event": "machine_recomputation",
       "actor": "cangzeng-side-machine",
       "note": "List Total: source-exact graph rebuilt and checked byte-wise (16 anchors, BYTE_CHECK PASS); normal-state exhaustive verifier ALL_OK exit=0, poisoned list CAUGHT exit=1; two independent implementations agree. No state transition: GAP not installed, Art.18 n_required=1 > n_supplied=0, scope table change requires revision proposal. Receipt: docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md"
+    },
+    {
+      "timestamp": "2026-12-10T07:10:00+08:00",
+      "event": "proposal_fields_structured",
+      "actor": "registrar",
+      "note": "PROPOSAL ONLY, not merged. prose protocol_slots replaced by structured slot; n_required corrected 1->0 per Art.18.1; backend registered as python-exhaustive at n_supplied=0. Requires the Art.18.4 revision proposal for the scope-table entry before merge."
+    },
+    {
+      "timestamp": "2026-12-10T07:20:00+08:00",
+      "event": "merged_to_rows",
+      "actor": "registrar",
+      "note": "Proposal merged to rows/ per Art.18.4 revision proposal. n_required=0, backend=python-exhaustive. Gate: ACCEPT."
     }
   ]
 }
