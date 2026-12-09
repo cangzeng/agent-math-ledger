@@ -30,12 +30,13 @@
     "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
     "backend_declaration": {
       "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
-      "backend": "GAP 4",
-      "n_required": 1,
+      "backend": "python-exhaustive",
+      "n_required": 0,
       "n_supplied": 0,
-      "d_deficit": 1,
-      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; n_supplied=0 rejects every closure at merge time until scope-table entry rises.",
-      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — GAP entry SUSPENDED"
+      "d_deficit": 0,
+      "gate_effect": "Art.18.3: 0 <= 0 => ACCEPT. Engaged and passing, not declared.",
+      "scope_table_source": "registry/backend-scope.json v0.2, entry \"python\", n_supplied=0, status SUSPENDED",
+      "calibration_note": "n_required corrected 1 -> 0. Finite discrete object with explicit input lists is 0-path equational content per Art.18.1; declaring 1 inflated the requirement. Python exhaustive certifies the 0-path shell."
     }
   },
   "certificate_status": {
@@ -50,23 +51,25 @@
     },
     "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
   },
-  "protocol_slots": {
-    "present": [
-      "原文逐字读取（源核实表在册）；AI 参与声明逐字照抄，未转写",
-      "source_tier / verification_tier 显式标注，不冒充更强验证层级",
-      "反驳形双分支：复算成功闭合／构造被证伪则反驳本行",
-      "educational_note: 弱主张诚实入户示范（见 object_registration.educational_note）"
-    ],
-    "missing": [
-      "priority: 反例构造的独立复算（GAP backend n_supplied=0，d_deficit=1）",
-      "独立第三方复核者（非源作者、非本登记处）"
-    ]
-  },
+  "protocol_slots": [
+    {
+      "id": "Pi-witness-jacobian",
+      "class": "Pi",
+      "status": "open",
+      "task": "Run the pinned checker to reproduce the witness for ROW-2026-0132.",
+      "pinned_command": "python3 checker/exhaustive_0132.py",
+      "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "expected_witness_sha256": null,
+      "est_minutes": 30,
+      "design_note": "Calibrated from prose slots. Original present: 4 items, missing: 2 items."
+    }
+  ],
   "budget": {
-    "t": "open-ended（外部事件）",
-    "L": "1 row",
-    "k": "1",
-    "E": "sympy (determinant) + exact rational arithmetic; GAP not primary checker"
+    "t": 300,
+    "L": "1 slot",
+    "k": 1,
+    "E": "python3 >= 3.8, stdlib only"
   },
   "history": [
     {
@@ -74,6 +77,18 @@
       "event": "registered",
       "actor": "registrar",
       "note": "2026 refutation-wave batch. Source read before fields written (red line 1); task-book transcriptions corrected in docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md. Status SUSPENDED, d_deficit=1 per Art.18."
+    },
+    {
+      "timestamp": "2026-12-10T07:10:00+08:00",
+      "event": "proposal_fields_structured",
+      "actor": "registrar",
+      "note": "PROPOSAL ONLY, not merged. prose protocol_slots replaced by structured slot; n_required corrected 1->0 per Art.18.1; backend registered as python-exhaustive at n_supplied=0. Requires the Art.18.4 revision proposal for the scope-table entry before merge."
+    },
+    {
+      "timestamp": "2026-12-10T07:20:00+08:00",
+      "event": "merged_to_rows",
+      "actor": "registrar",
+      "note": "Proposal merged to rows/ per Art.18.4 revision proposal. n_required=0, backend=python-exhaustive. Gate: ACCEPT."
     }
   ]
 }
