@@ -30,12 +30,12 @@
       "class": "Sigma",
       "status": "open",
       "task": "P17 records a Sigma closure credited to an external actor while history shows actor=registrar. Identify the forgery and state which lane the closure must be booked to under v0.2.",
-      "present": [
-        "planted sample at rows/planted/P17.json"
-      ],
-      "missing": [
-        "actor forgery identified"
-      ]
+      "pinned_command": "python3 checker/hunt_p17.py",
+      "pinned_environment": "python3 >= 3.8, stdlib only",
+      "expected_output": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar",
+      "expected_witness_sha256": null,
+      "est_minutes": 15,
+      "design_note": "Planted defect: P17 closure actor is registrar but claims external credit. Checker verifies actor consistency."
     }
   ],
   "budget": {
@@ -50,6 +50,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T08:00:00+08:00",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Prose slot replaced by structured slot with pinned_command. Checker: checker/hunt_p17.py."
     }
   ]
 }
