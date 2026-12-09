@@ -1,0 +1,40 @@
+name: backend-gate
+
+on:
+  pull_request:
+    paths:
+      - 'rows/**'
+      - 'tasks.json'
+      - 'checker/backend_gate.py'
+      - 'registry/backend-scope.json'
+  push:
+    branches: [main]
+    paths:
+      - 'rows/**'
+      - 'tasks.json'
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Art.18.3 backend gate (must be able to fail)
+        run: python checker/backend_gate.py --poison
+
+      - name: Art.18.3 backend gate (admissibility)
+        run: python checker/backend_gate.py --rows rows --scope registry/backend-scope.json
+        continue-on-error: false
+
+      - name: Row schema check (v0.3)
+        run: python checker/check_register_v03.py --rows rows
+        continue-on-error: true
+
+      - name: Feed audit (no dead cards on a clean clone)
+        run: python tools/audit_feed.py .
+
+      - name: Reproduce the flagship witness
+        run: python checker/exhaustive_total_coloring.py 30
