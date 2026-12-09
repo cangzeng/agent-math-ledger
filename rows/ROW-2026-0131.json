@@ -61,7 +61,11 @@
       "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
       "expected_witness_sha256": null,
       "est_minutes": 30,
-      "design_note": "Calibrated from prose slots. Original present: 3 items, missing: 2 items."
+      "design_note": "Calibrated from prose slots. Original present: 3 items, missing: 2 items. Downgraded to MATERIAL_DEBT: checker not yet written.",
+      "material_debt": true,
+      "missing": [
+        "checker/exhaustive_0131.py"
+      ]
     }
   ],
   "budget": {
@@ -94,6 +98,12 @@
       "event": "merged_to_rows",
       "actor": "registrar",
       "note": "Proposal merged to rows/ per Art.18.4 revision proposal. n_required=0, backend=python-exhaustive. Gate: ACCEPT."
+    },
+    {
+      "timestamp": "2026-12-10T07:35:00+08:00",
+      "event": "downgraded_to_material_debt",
+      "actor": "registrar",
+      "note": "Checker exhaustive_0131.py not yet written. Slot marked MATERIAL_DEBT to avoid false ADMISSIBLE."
     }
   ]
 }
