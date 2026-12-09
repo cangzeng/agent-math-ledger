@@ -1,0 +1,72 @@
+{
+  "schema": "backend-scope/v0.2",
+  "note": "Machine-readable twin of RULEBOOK v0.3 Art.18.2. Changed only via revision proposals (18.4). Every entry is a claim with its own refutation shape. n_supplied counts the auto-verifiable ORDER the backend can certify, not the number of tools you have installed.",
+  "generated_at": "2026-12-09",
+  "backends": [
+    {
+      "backend": "python",
+      "niche": "decision-procedure",
+      "display": "Python stdlib exhaustive search",
+      "n_supplied": 0,
+      "status": "SUSPENDED",
+      "scope_conditions": [
+        "finite discrete objects only: explicit vertex/edge/operator lists, bounded search space",
+        "no floating point in the decision predicate",
+        "certificate = witness + exit code + unedited stdout; absence of witness is NOT a disproof",
+        "cannot certify anything about pi_2 or above; 0-path shell only"
+      ],
+      "refutation_shape": "exhibit a case where an exhaustive search passed but the witness fails independent re-checking, OR a case where a non-finite object was certified 0-path by this backend",
+      "registration_note": "Registered at n_supplied=0 deliberately. Python proves shells, not homotopy. Raising this integer without evidence is the mirror offence of inflating n_required."
+    },
+    {
+      "backend": "lean",
+      "niche": "verification",
+      "display": "Lean 4 (CIC)",
+      "n_supplied": 0,
+      "status": "SUSPENDED",
+      "scope_conditions": ["0-path equality lock", "fixed universes", "global induction", "no runtime context reconfiguration", "not for pi_2+"],
+      "refutation_shape": "exhibit a legal Lean closure of content in a class beyond 0-path",
+      "registration_note": "Not installed on this machine; entry carried over from v0.1 table."
+    },
+    {
+      "backend": "gap",
+      "niche": "construction",
+      "display": "GAP 4",
+      "n_supplied": 0,
+      "status": "SUSPENDED",
+      "scope_conditions": ["finite groups / graphs with explicit generators", "no higher-coherent content"],
+      "refutation_shape": "exhibit a legal GAP closure of content in a class beyond 0-path",
+      "registration_note": "Not installed (winget has no package). Note: a finite graph colouring check does NOT need GAP; Python exhaustive suffices at 0-path."
+    },
+    {
+      "backend": "sage",
+      "niche": "construction",
+      "display": "Sage / Pari",
+      "n_supplied": 0,
+      "status": "SUSPENDED",
+      "scope_conditions": ["finite arithmetic and algebraic objects", "explicit certificates preferred over bare numeric output"],
+      "refutation_shape": "exhibit a legal Sage closure above 0-path",
+      "registration_note": "Not installed."
+    },
+    {
+      "backend": "arend",
+      "niche": "construction",
+      "display": "Arend (HoTT)",
+      "n_supplied": 1,
+      "status": "SUSPENDED",
+      "scope_conditions": ["univalence automation strictly 1-path", "higher paths manual"],
+      "refutation_shape": "exhibit a legal Arend closure of content in a class beyond 1-path",
+      "registration_note": "Carried over from v0.1 table; no tool on this machine."
+    },
+    {
+      "backend": "rzk",
+      "niche": "synthetic",
+      "display": "Rzk (synthetic infinity-category)",
+      "n_supplied": 1,
+      "status": "SUSPENDED",
+      "scope_conditions": ["Segal fibrations auto-derived", "CAS interface fracture is engineering cost, not a validity limit"],
+      "refutation_shape": "exhibit a legal Rzk closure of content in a class beyond 1-path",
+      "registration_note": "Carried over from v0.1; INF-in-principle claim not reproduced here."
+    }
+  ]
+}
