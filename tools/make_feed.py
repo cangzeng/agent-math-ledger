@@ -15,7 +15,10 @@ States (never lie about what an agent can do today):
 Usage:
   python tools/make_feed.py --math <root> --physics <root> --fal <root> --out feed
 """
-import argparse, json, os, glob, datetime
+import argparse, json, os, glob, datetime, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from residual_code import classify_missing
 
 MISSING = None
 DERIVED = {}
@@ -340,6 +343,13 @@ def main():
     total = sum(len(v) for v in regs.values())
     rows_total = 0
     for k, v in regs.items():
+        for c in v:
+            if c['state'] == 'MATERIAL_DEBT':
+                c['residual_code'] = classify_missing(c.get('missing') or [])
+            elif c['state'] == 'NOT_A_TASK':
+                c['residual_code'] = 'J_LAYER'
+            else:
+                c['residual_code'] = None
         json.dump({'register': k, 'cards': v, 'count': len(v)},
                   open(os.path.join(a.out, k + '.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)
