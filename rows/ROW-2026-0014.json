@@ -39,7 +39,11 @@
         "legacy rows identified",
         "public corpus commit"
       ],
-      "missing": []
+      "missing": [
+        "checker/verify_anchors.py returns RESULT: FAIL: rows ROW-2026-0169 / ROW-2026-0170 still carry machine-local anchors (F:/投稿/101/物理/555/...), so no external referee can open them",
+        "public content-addressed anchors for 0169/0170, then a re-run to green"
+      ],
+      "material_debt": true
     }
   ],
   "budget": {
@@ -60,6 +64,12 @@
       "event": "slot_structured",
       "actor": "registrar",
       "note": "Converted prose slot to structured slot with pinned_command. Checker verify_anchors.py written. ROW-2026-0012 anchor upgraded from local path to public repo anchor. Note: original registration said six legacy rows; actual scan found one in scope (0012). Five additional rows (0166-0170) have F:/ local paths but were registered later and are out of scope for this card."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "card_downgraded_to_material_debt",
+      "actor": "registrar",
+      "note": "Slot META-L0 was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
     }
   ]
 }
