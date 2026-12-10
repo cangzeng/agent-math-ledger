@@ -1,6 +1,7 @@
 {
  "entries": {
   "ROW-2026-0009/T2-dual": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/dual_lane_scoreboard.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/dual_lane_scoreboard.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -16,15 +17,16 @@
     "matched_expected_phrase": null
    },
    "row_id": "ROW-2026-0009",
-   "seconds": 85.2,
+   "seconds": 85.3,
    "slot_id": "T2-dual",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "ROW-2026-0009/T2-dual"
   },
   "ROW-2026-0011/ALIGN-0005": {
+   "chain_note": "declared as an && chain; win32 cmd.exe has no &&, so the steps ran in order and stopped at the first non-zero exit",
    "command_as_declared": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
-   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && \"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/align_0005.py",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && python3 checker/align_0005.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
    "exit_code": 0,
@@ -38,13 +40,14 @@
     "matched_expected_phrase": "RESULT: ALL CHECKS PASS"
    },
    "row_id": "ROW-2026-0011",
-   "seconds": 0.7,
+   "seconds": 0.8,
    "slot_id": "ALIGN-0005",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
    "task_id": "ROW-2026-0011/ALIGN-0005"
   },
   "ROW-2026-0012/T3-hunt-P12": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/hunt_p12.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/hunt_p12.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -67,6 +70,7 @@
    "task_id": "ROW-2026-0012/T3-hunt-P12"
   },
   "ROW-2026-0013/T3-hunt-P13": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/hunt_p13.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/hunt_p13.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -89,6 +93,7 @@
    "task_id": "ROW-2026-0013/T3-hunt-P13"
   },
   "ROW-2026-0014/META-L0": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/verify_anchors.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/verify_anchors.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -111,8 +116,9 @@
    "task_id": "ROW-2026-0014/META-L0"
   },
   "ROW-2026-0016/ALIGN-0001": {
+   "chain_note": "declared as an && chain; win32 cmd.exe has no &&, so the steps ran in order and stopped at the first non-zero exit",
    "command_as_declared": "python3 tools/fetch_corpus.py && python3 checker/align_0001.py",
-   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && \"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/align_0001.py",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && python3 checker/align_0001.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
    "exit_code": 0,
@@ -126,13 +132,14 @@
     "matched_expected_phrase": "RESULT: ALL CHECKS PASS"
    },
    "row_id": "ROW-2026-0016",
-   "seconds": 0.7,
+   "seconds": 0.9,
    "slot_id": "ALIGN-0001",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
    "task_id": "ROW-2026-0016/ALIGN-0001"
   },
   "ROW-2026-0017/T3-hunt-P17": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/hunt_p17.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/hunt_p17.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -155,8 +162,9 @@
    "task_id": "ROW-2026-0017/T3-hunt-P17"
   },
   "ROW-2026-0018/T2-manifest": {
+   "chain_note": "declared as an && chain; win32 cmd.exe has no &&, so the steps ran in order and stopped at the first non-zero exit",
    "command_as_declared": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
-   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && \"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/verify_manifest.py",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/fetch_corpus.py && python3 checker/verify_manifest.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
    "exit_code": 0,
@@ -170,13 +178,37 @@
     "matched_expected_phrase": "RESULT: ALL 24 DIGESTS MATCH"
    },
    "row_id": "ROW-2026-0018",
-   "seconds": 1.0,
+   "seconds": 1.9,
    "slot_id": "T2-manifest",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
    "task_id": "ROW-2026-0018/T2-manifest"
   },
+  "ROW-2026-0024/DERIVED-01": {
+   "chain_note": null,
+   "command_as_declared": "python tools/refute.py ROW-2026-0024",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/refute.py ROW-2026-0024",
+   "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "detail: rank=211 dim=14 binary_rank2=7 ternary_vanish=[1, 2, 4] at N=15",
+   "matched_expected_phrase": "RECEIPT_OK",
+   "output_sha256": "98f4f14bf4c820be378fceeff2e4890cebe3362645dca8471d2b089d968a50c0",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "RECEIPT_OK"
+   },
+   "row_id": "ROW-2026-0024",
+   "seconds": 0.3,
+   "slot_id": "DERIVED-01",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "ROW-2026-0024/DERIVED-01"
+  },
   "ROW-2026-0091/DERIVED-01": {
+   "chain_note": null,
    "command_as_declared": "python3 tools/refute.py ROW-2026-0091",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/refute.py ROW-2026-0091",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -199,6 +231,7 @@
    "task_id": "ROW-2026-0091/DERIVED-01"
   },
   "ROW-2026-0128/DERIVED-01": {
+   "chain_note": null,
    "command_as_declared": "python3 tools/refute.py ROW-2026-0128",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/refute.py ROW-2026-0128",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -221,6 +254,7 @@
    "task_id": "ROW-2026-0128/DERIVED-01"
   },
   "ROW-2026-0130/Pi-list-total5": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/exhaustive_list_total.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/exhaustive_list_total.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -236,13 +270,14 @@
     "matched_expected_phrase": null
    },
    "row_id": "ROW-2026-0130",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "slot_id": "Pi-list-total5",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "ROW-2026-0130/Pi-list-total5"
   },
   "ROW-2026-0130/Pi-witness-total4": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/exhaustive_total_coloring.py 30",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/exhaustive_total_coloring.py 30",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -265,6 +300,7 @@
    "task_id": "ROW-2026-0130/Pi-witness-total4"
   },
   "ROW-2026-0131/Pi-witness-partial9": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/exhaustive_0131.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/exhaustive_0131.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -280,13 +316,14 @@
     "matched_expected_phrase": "STRUCT PASS"
    },
    "row_id": "ROW-2026-0131",
-   "seconds": 6.0,
+   "seconds": 5.9,
    "slot_id": "Pi-witness-partial9",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "ROW-2026-0131/Pi-witness-partial9"
   },
   "ROW-2026-0132/Pi-witness-jacobian": {
+   "chain_note": null,
    "command_as_declared": "python3 checker/exhaustive_0132.py",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/exhaustive_0132.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -309,6 +346,7 @@
    "task_id": "ROW-2026-0132/Pi-witness-jacobian"
   },
   "ROW-2026-0134/DERIVED-01": {
+   "chain_note": null,
    "command_as_declared": "python3 tools/refute.py ROW-2026-0134",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/refute.py ROW-2026-0134",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
@@ -331,6 +369,7 @@
    "task_id": "ROW-2026-0134/DERIVED-01"
   },
   "ROW-2026-0148/DERIVED-01": {
+   "chain_note": null,
    "command_as_declared": "python3 tools/refute.py ROW-2026-0148",
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" tools/refute.py ROW-2026-0148",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
