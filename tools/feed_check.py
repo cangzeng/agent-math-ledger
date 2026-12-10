@@ -35,7 +35,18 @@ for reg, root in reg_root.items():
             continue
         rows.append(r.get('row_id') or r.get('prophecy_id'))
 
-    cards = json.load(open(os.path.join(FEED, reg + '.json'), encoding='utf-8'))['cards']
+    names = [reg + '.json']
+    if reg == 'math':
+        names.append('agent-math.json')  # published filename in this repo
+    src = next((os.path.join(FEED, n) for n in names if os.path.isfile(os.path.join(FEED, n))), None)
+    if src is None:
+        # physics / falsification feeds live in their own repos: absent here is not a defect
+        if reg == 'math':
+            problems.append('%s: no feed file found (tried %s)' % (reg, ', '.join(names)))
+        summary[reg] = {'rows': len(rows), 'rows_on_table': 0, 'cards': 0,
+                        'feed': 'in another repo'}
+        continue
+    cards = json.load(open(src, encoding='utf-8'))['cards']
     covered = {c.get('row_id') for c in cards}
 
     missing_rows = [x for x in rows if x not in covered]
@@ -64,11 +75,10 @@ for reg, root in reg_root.items():
         if c.get('state') == 'ADMISSIBLE' and not c.get('command'):
             problems.append('ADMISSIBLE without command: %s' % cid)
 
+    order = ('ADMISSIBLE', 'BACKEND_LIMITED', 'MATERIAL_DEBT', 'CLOSED', 'AWAITING_DATA')
     for rid in rows:
         cs = [c for c in cards if c.get('row_id') == rid]
-        best = 'ADMISSIBLE' if any(c['state'] == 'ADMISSIBLE' for c in cs) else \
-               ('BACKEND_LIMITED' if any(c['state'] == 'BACKEND_LIMITED' for c in cs) else
-                ('MATERIAL_DEBT' if any(c['state'] == 'MATERIAL_DEBT' for c in cs) else 'AWAITING_DATA', 'CLOSED'))
+        best = next((s for s in order if any(c['state'] == s for c in cs)), 'NO_CARD') if cs else 'NO_CARD'
         csv_rows.append({
             'register': reg, 'row_id': rid, 'cards': len(cs), 'best_state': best,
             'card_ids': ' '.join(c['card_id'] for c in cs),
@@ -76,7 +86,14 @@ for reg, root in reg_root.items():
             'read': cs[0].get('read') if cs else '',
         })
 
-ids = [c['card_id'] for reg in reg_root for c in json.load(open(os.path.join(FEED, reg + '.json'), encoding='utf-8'))['cards']]
+def _ff(reg):
+    names = [reg + '.json'] + (['agent-math.json'] if reg == 'math' else [])
+    found = [os.path.join(FEED, x) for x in names if os.path.isfile(os.path.join(FEED, x))]
+    return found[0] if found else None
+
+
+ids = [c['card_id'] for reg in reg_root if _ff(reg)
+       for c in json.load(open(_ff(reg), encoding='utf-8'))['cards']]
 dups = sorted({i for i in ids if ids.count(i) > 1})
 if dups:
     problems.append('duplicate card_id across registers: %s' % dups[:5])
@@ -87,8 +104,14 @@ for p in problems[:12]:
     print(' -', p)
 
 out = os.path.join(FEED, 'on-the-table.csv')
-with open(out, 'w', encoding='utf-8-sig', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=['register', 'row_id', 'cards', 'best_state', 'card_ids', 'missing', 'read'])
-    w.writeheader()
-    w.writerows(csv_rows)
-print('WROTE', out, len(csv_rows), 'rows')
+if len([r for r in reg_root if _ff(r)]) < 3:
+    # partial feed here (physics/falsification live in their own repos): do not overwrite
+    # the published three-register table with a narrower one
+    print('SKIP csv rewrite: only %d of 3 feeds present in this checkout'
+          % len([r for r in reg_root if _ff(r)]))
+else:
+    with open(out, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['register', 'row_id', 'cards', 'best_state', 'card_ids', 'missing', 'read'])
+        w.writeheader()
+        w.writerows(csv_rows)
+    print('WROTE', out, len(csv_rows), 'rows')
