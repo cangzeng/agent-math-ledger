@@ -29,10 +29,18 @@ import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
-CORPUS_DIR = os.path.join(
-    REPO_ROOT, "..", "sgc_extracted",
-    "cangzeng-semantic-grounding-corpus-ba7b403",
-)
+def _resolve_corpus():
+    """corpus/ if fetched, else $SGC_CORPUS_DIR, else the historical sibling checkout."""
+    env = os.environ.get("SGC_CORPUS_DIR")
+    if env and os.path.isdir(env):
+        return env
+    local = os.path.join(REPO_ROOT, "corpus")
+    if os.path.isdir(os.path.join(local, "attachments", "text")):
+        return local
+    return os.path.join(REPO_ROOT, "..", "sgc_extracted",
+                        "cangzeng-semantic-grounding-corpus-ba7b403")
+
+CORPUS_DIR = _resolve_corpus()
 ATT01 = os.path.join(CORPUS_DIR, "attachments", "text", "ATT-01.md")
 ROW_0001 = os.path.join(REPO_ROOT, "rows", "ROW-2026-0001.json")
 
