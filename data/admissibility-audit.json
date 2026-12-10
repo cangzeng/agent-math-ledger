@@ -17,9 +17,9 @@
  },
  "by_fix_kind": {
   "none": 133,
-  "data": 6,
+  "code": 4,
+  "data": 5,
   "definition": 41,
-  "code": 3,
   "external": 8
  },
  "task_surface": {
@@ -172,8 +172,8 @@
    "row_id": "ROW-2026-0130",
    "card_id": "ROW-2026-0130/Pi-list-total5",
    "tier": "T1",
-   "fix_kind": "data",
-   "blocking": "the list assignment in data/ROW-2026-0130-listmap.json is not in the repo; the dependency is only the second blocker",
+   "fix_kind": "code",
+   "blocking": "the checker imports a third-party CSP package that is declared in pinned_environment but not vendored, so a clean clone exits 1 at the import; the input data is in the repository",
    "surface": "task"
   },
   {
