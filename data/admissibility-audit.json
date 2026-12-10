@@ -11,7 +11,7 @@
   "T0": 17,
   "T1": 2,
   "T2": 13,
-  "T3": 85,
+  "T3": 105,
   "CLOSED": 1,
   "J": 76
  },
@@ -19,21 +19,21 @@
   "none": 134,
   "code": 3,
   "data": 5,
-  "definition": 41,
+  "definition": 61,
   "external": 11
  },
  "by_residual_code": {
   "TRANSPORT": 1,
   "NO_HARNESS": 2,
-  "NO_DEFINITION": 41,
-  "DERIVED_DRAFT": 0,
-  "J_LAYER": 76,
+  "NO_DEFINITION": 33,
+  "DERIVED_DRAFT": 28,
+  "J_LAYER": 116,
   "NO_DATA": 16
  },
  "task_surface": {
-  "cards": 117,
+  "cards": 137,
   "solvable": 17,
-  "share": 14.5,
+  "share": 12.4,
   "excluded": {
    "judgement": 76,
    "closed": 1
@@ -46,6 +46,7 @@
    "card_id": "ROW-2026-0130/Pi-witness-total4",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -56,6 +57,7 @@
    "card_id": "ROW-2026-0131/Pi-witness-partial9",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -66,6 +68,7 @@
    "card_id": "ROW-2026-0132/Pi-witness-jacobian",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -76,6 +79,7 @@
    "card_id": "ROW-2026-0013/T3-hunt-P13",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -86,6 +90,7 @@
    "card_id": "ROW-2026-0017/T3-hunt-P17",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -96,6 +101,7 @@
    "card_id": "ROW-2026-0024/DERIVED-01",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -106,6 +112,7 @@
    "card_id": "ROW-2026-0091/DERIVED-01",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -116,6 +123,7 @@
    "card_id": "ROW-2026-0128/DERIVED-01",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -126,6 +134,7 @@
    "card_id": "ROW-2026-0134/DERIVED-01",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -136,6 +145,7 @@
    "card_id": "ROW-2026-0148/DERIVED-01",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -146,6 +156,7 @@
    "card_id": "ROW-2026-0012/T3-hunt-P12",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -156,6 +167,7 @@
    "card_id": "ROW-2026-0018/T2-manifest",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -166,6 +178,7 @@
    "card_id": "ROW-2026-0011/ALIGN-0005",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -176,6 +189,7 @@
    "card_id": "ROW-2026-0014/META-L0",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -186,6 +200,7 @@
    "card_id": "ROW-2026-0016/ALIGN-0001",
    "tier": "T0",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
@@ -196,6 +211,7 @@
    "card_id": "ROW-2026-0130/Pi-list-total5",
    "tier": "T1",
    "fix_kind": "code",
+   "reason": "MATERIAL_DEBT: missing runtime dependency python-constraint (third-party, not in the stdlib and not vendored); on this host it was installed on 2026-12-10 and the checker then exits 0, but a clean clone still exits 1 at the import, the source list assignment: CORRECTION 2026-12-10 — data/ROW-2026-0130-listmap.json IS in the repository and is byte-identical to HEAD (2877 bytes, verified through raw at d348c13), so the earlier claim that the list was missing was wrong",
    "blocking": "the checker imports a third-party CSP package that is declared in pinned_environment but not vendored, so a clean clone exits 1 at the import; the input data is in the repository",
    "surface": "task",
    "residual_code": "TRANSPORT"
@@ -206,6 +222,7 @@
    "card_id": "ROW-2026-0019/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -216,6 +233,7 @@
    "card_id": "ROW-2026-0020/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -226,6 +244,7 @@
    "card_id": "ROW-2026-0021/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -236,6 +255,7 @@
    "card_id": "ROW-2026-0022/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -246,6 +266,7 @@
    "card_id": "ROW-2026-0023/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -256,6 +277,7 @@
    "card_id": "ROW-2026-0025/DERIVED-01",
    "tier": "T3",
    "fix_kind": "data",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot that names a candidate space (the five disposal bases (D Ch.2 and App.A/E): rho column n=3..12; golden-matrix frames; ve...) but the construction/recomputation rule is not in the repository, so no verifier can recompute a submitted candidate",
    "surface": "task",
    "residual_code": "NO_DATA"
@@ -266,9 +288,10 @@
    "card_id": "ROW-2026-0026/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -276,6 +299,7 @@
    "card_id": "ROW-2026-0027/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -286,6 +310,7 @@
    "card_id": "ROW-2026-0028/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -296,6 +321,7 @@
    "card_id": "ROW-2026-0029/DERIVED-01",
    "tier": "T3",
    "fix_kind": "data",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot that names a candidate space (groups 2..9 as disclosed in the source, or any registered cospectral pair: matching polyno...) but the construction/recomputation rule is not in the repository, so no verifier can recompute a submitted candidate",
    "surface": "task",
    "residual_code": "NO_DATA"
@@ -306,6 +332,7 @@
    "card_id": "ROW-2026-0030/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -316,9 +343,10 @@
    "card_id": "ROW-2026-0031/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -326,6 +354,7 @@
    "card_id": "ROW-2026-0032/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -336,6 +365,7 @@
    "card_id": "ROW-2026-0034/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -346,6 +376,7 @@
    "card_id": "ROW-2026-0035/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -356,6 +387,7 @@
    "card_id": "ROW-2026-0036/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -366,9 +398,10 @@
    "card_id": "ROW-2026-0037/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -376,6 +409,7 @@
    "card_id": "ROW-2026-0038/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -386,6 +420,7 @@
    "card_id": "ROW-2026-0039/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -396,6 +431,7 @@
    "card_id": "ROW-2026-0040/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -406,6 +442,7 @@
    "card_id": "ROW-2026-0041/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -416,9 +453,10 @@
    "card_id": "ROW-2026-0043/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -426,6 +464,7 @@
    "card_id": "ROW-2026-0044/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -436,9 +475,10 @@
    "card_id": "ROW-2026-0045/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -446,6 +486,7 @@
    "card_id": "ROW-2026-0046/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -456,6 +497,7 @@
    "card_id": "ROW-2026-0047/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -466,6 +508,7 @@
    "card_id": "ROW-2026-0048/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -476,9 +519,10 @@
    "card_id": "ROW-2026-0049/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -486,6 +530,7 @@
    "card_id": "ROW-2026-0050/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -496,6 +541,7 @@
    "card_id": "ROW-2026-0051/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -506,6 +552,7 @@
    "card_id": "ROW-2026-0052/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -516,9 +563,10 @@
    "card_id": "ROW-2026-0053/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -526,6 +574,7 @@
    "card_id": "ROW-2026-0054/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -536,9 +585,10 @@
    "card_id": "ROW-2026-0090/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -546,9 +596,10 @@
    "card_id": "ROW-2026-0092/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -556,9 +607,10 @@
    "card_id": "ROW-2026-0093/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -566,9 +618,10 @@
    "card_id": "ROW-2026-0094/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -576,9 +629,10 @@
    "card_id": "ROW-2026-0095/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -586,9 +640,10 @@
    "card_id": "ROW-2026-0096/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -596,9 +651,10 @@
    "card_id": "ROW-2026-0097/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -606,9 +662,10 @@
    "card_id": "ROW-2026-0098/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -616,9 +673,10 @@
    "card_id": "ROW-2026-0099/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -626,9 +684,10 @@
    "card_id": "ROW-2026-0100/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -636,9 +695,10 @@
    "card_id": "ROW-2026-0101/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -646,9 +706,10 @@
    "card_id": "ROW-2026-0102/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -656,9 +717,10 @@
    "card_id": "ROW-2026-0103/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -666,6 +728,7 @@
    "card_id": "ROW-2026-0104/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -676,9 +739,10 @@
    "card_id": "ROW-2026-0105/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -686,9 +750,10 @@
    "card_id": "ROW-2026-0106/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -696,9 +761,10 @@
    "card_id": "ROW-2026-0107/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -706,6 +772,7 @@
    "card_id": "ROW-2026-0108/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -716,6 +783,7 @@
    "card_id": "ROW-2026-0109/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -726,9 +794,10 @@
    "card_id": "ROW-2026-0110/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -736,6 +805,7 @@
    "card_id": "ROW-2026-0111/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -746,6 +816,7 @@
    "card_id": "ROW-2026-0112/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -756,6 +827,7 @@
    "card_id": "ROW-2026-0113/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -766,6 +838,7 @@
    "card_id": "ROW-2026-0114/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -776,6 +849,7 @@
    "card_id": "ROW-2026-0115/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -786,9 +860,10 @@
    "card_id": "ROW-2026-0116/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -796,6 +871,7 @@
    "card_id": "ROW-2026-0117/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -806,6 +882,7 @@
    "card_id": "ROW-2026-0118/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -816,6 +893,7 @@
    "card_id": "ROW-2026-0119/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -826,6 +904,7 @@
    "card_id": "ROW-2026-0120/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -836,6 +915,7 @@
    "card_id": "ROW-2026-0121/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -846,6 +926,7 @@
    "card_id": "ROW-2026-0122/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -856,6 +937,7 @@
    "card_id": "ROW-2026-0123/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -866,6 +948,7 @@
    "card_id": "ROW-2026-0124/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -876,6 +959,7 @@
    "card_id": "ROW-2026-0125/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -886,6 +970,7 @@
    "card_id": "ROW-2026-0126/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -896,9 +981,10 @@
    "card_id": "ROW-2026-0127/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -906,6 +992,7 @@
    "card_id": "ROW-2026-0129/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -916,6 +1003,7 @@
    "card_id": "ROW-2026-0133/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -926,6 +1014,7 @@
    "card_id": "ROW-2026-0135/DERIVED-01",
    "tier": "T3",
    "fix_kind": "data",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot that names a candidate space (C Proposition 8.1/8.2 examples: algebraic-number direction sets, the lattice family satura...) but the construction/recomputation rule is not in the repository, so no verifier can recompute a submitted candidate",
    "surface": "task",
    "residual_code": "NO_DATA"
@@ -936,6 +1025,7 @@
    "card_id": "ROW-2026-0136/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -946,6 +1036,7 @@
    "card_id": "ROW-2026-0137/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -956,6 +1047,7 @@
    "card_id": "ROW-2026-0138/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -966,6 +1058,7 @@
    "card_id": "ROW-2026-0139/DERIVED-01",
    "tier": "T3",
    "fix_kind": "data",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot that names a candidate space (refinement families of the direction set: energy exponent against the recomputed stiffness...) but the construction/recomputation rule is not in the repository, so no verifier can recompute a submitted candidate",
    "surface": "task",
    "residual_code": "NO_DATA"
@@ -976,6 +1069,7 @@
    "card_id": "ROW-2026-0140/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -986,6 +1080,7 @@
    "card_id": "ROW-2026-0141/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -996,6 +1091,7 @@
    "card_id": "ROW-2026-0142/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1006,6 +1102,7 @@
    "card_id": "ROW-2026-0143/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1016,6 +1113,7 @@
    "card_id": "ROW-2026-0144/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1026,6 +1124,7 @@
    "card_id": "ROW-2026-0145/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1036,6 +1135,7 @@
    "card_id": "ROW-2026-0146/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1046,6 +1146,7 @@
    "card_id": "ROW-2026-0147/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1056,6 +1157,7 @@
    "card_id": "ROW-2026-0149/DERIVED-01",
    "tier": "T3",
    "fix_kind": "data",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot that names a candidate space (decidable chains in the E vol 6 class: run the proposed d_k algorithm against a manifest r...) but the construction/recomputation rule is not in the repository, so no verifier can recompute a submitted candidate",
    "surface": "task",
    "residual_code": "NO_DATA"
@@ -1066,6 +1168,7 @@
    "card_id": "ROW-2026-0150/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1076,6 +1179,7 @@
    "card_id": "ROW-2026-0151/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1086,6 +1190,7 @@
    "card_id": "ROW-2026-0152/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1096,6 +1201,7 @@
    "card_id": "ROW-2026-0153/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1106,6 +1212,7 @@
    "card_id": "ROW-2026-0154/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1116,6 +1223,7 @@
    "card_id": "ROW-2026-0155/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1126,6 +1234,7 @@
    "card_id": "ROW-2026-0156/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1136,6 +1245,7 @@
    "card_id": "ROW-2026-0157/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1146,6 +1256,7 @@
    "card_id": "ROW-2026-0158/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1156,6 +1267,7 @@
    "card_id": "ROW-2026-0159/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1166,6 +1278,7 @@
    "card_id": "ROW-2026-0160/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1176,9 +1289,10 @@
    "card_id": "ROW-2026-0161/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -1186,6 +1300,7 @@
    "card_id": "ROW-2026-0162/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1196,6 +1311,7 @@
    "card_id": "ROW-2026-0163/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1206,6 +1322,7 @@
    "card_id": "ROW-2026-0164/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1216,6 +1333,7 @@
    "card_id": "ROW-2026-0165/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1226,6 +1344,7 @@
    "card_id": "ROW-2026-0166/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1236,6 +1355,7 @@
    "card_id": "ROW-2026-0167/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1246,6 +1366,7 @@
    "card_id": "ROW-2026-0168/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1256,6 +1377,7 @@
    "card_id": "ROW-2026-0169/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1266,6 +1388,7 @@
    "card_id": "ROW-2026-0170/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1276,6 +1399,7 @@
    "card_id": "ROW-2026-0171/DERIVED-01",
    "tier": "J",
    "fix_kind": "none",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it, so it is not a task; it stays visible in the feed but leaves the task surface",
    "surface": "judgement",
    "residual_code": "J_LAYER"
@@ -1286,9 +1410,10 @@
    "card_id": "ROW-2026-0172/DERIVED-01",
    "tier": "T3",
    "fix_kind": "definition",
+   "reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
    "blocking": "a refutation slot with no candidate space at all: the acceptance is one prose sentence (registrar ratification of the transcribed slot, pinned_command, expected_output), so there is nothing a verifier could recompute; the row must be written before a harness can exist",
    "surface": "task",
-   "residual_code": "NO_DEFINITION"
+   "residual_code": "DERIVED_DRAFT"
   },
   {
    "register": "math",
@@ -1296,6 +1421,7 @@
    "card_id": "ROW-2026-0001/O1",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出制品地址可解析且时间戳与声明一致的独立核验); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1306,6 +1432,7 @@
    "card_id": "ROW-2026-0001/O5",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (声明中的形式化定理陈述哈希与本行目标命题表述哈希一致); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1316,6 +1443,7 @@
    "card_id": "ROW-2026-0001/O6",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (干净环境可复现检查器结果，或 k 个独立核验路径一致); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1326,6 +1454,7 @@
    "card_id": "ROW-2026-0009/T2-dual",
    "tier": "T1",
    "fix_kind": "code",
+   "reason": "no recorded clean-clone run showing this command emits the declared output (data/run-proof.json); command-string presence is not evidence: exit 1: FAIL: could not resolve v0.1-rulebook tag",
    "blocking": "the checker resolves a git tag over the network; offline it must read the tag from the clone, otherwise the verdict rides on transport",
    "surface": "task",
    "residual_code": "NO_HARNESS"
@@ -1336,6 +1465,7 @@
    "card_id": "ROW-2026-0002/D1",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出 P=NP 或 P≠NP 的判决性证明证书（含协议）); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1346,6 +1476,7 @@
    "card_id": "ROW-2026-0002/D2",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出可复现的核验程序与环境哈希); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1356,6 +1487,7 @@
    "card_id": "ROW-2026-0004/F",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (固定统一编码 F); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1366,6 +1498,7 @@
    "card_id": "ROW-2026-0005/Pi1",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出 TOT Π₂ 完全的推导证书；必须先固定编码方案); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1376,6 +1509,7 @@
    "card_id": "ROW-2026-0005/U1",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出可由第三方重跑的形式化核验程序与环境哈希); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1386,6 +1520,7 @@
    "card_id": "ROW-2026-0007/Pi-decisive",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (给出判决性归约协议（含可复核证书）；本槽闭合前不解除 SUSPENDED); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1396,6 +1531,7 @@
    "card_id": "ROW-2026-0007/Consistency",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (解决 0.71 s / 0.71 ms 的量纲未对齐：取得原始实验日志、统一单位后重报；在此之前不得把两数称为同一实验的对照); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1406,6 +1542,7 @@
    "card_id": "ROW-2026-0015/L2-excl-rigidity",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (Weaken each premise (primitive recursive coding; coverage of counterexample positions; reliable Sigma-1 system) and show where rigidity fails.); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1416,6 +1553,7 @@
    "card_id": "ROW-2026-0010/L2-excl-unbounded",
    "tier": "T2",
    "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
    "blocking": "no artifact stands behind the obligation (For each weakened variant demonstrate failure or collapse; register the exclusion in L2 with the exact dropped premise.); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
@@ -1457,8 +1595,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1467,8 +1605,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1477,8 +1615,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1487,8 +1625,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1497,8 +1635,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1507,8 +1645,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1517,8 +1655,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1527,8 +1665,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1537,8 +1675,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1547,8 +1685,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1557,8 +1695,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1567,8 +1705,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1577,8 +1715,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1587,8 +1725,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1597,8 +1735,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1607,8 +1745,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1617,8 +1755,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1627,8 +1765,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1637,8 +1775,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1647,8 +1785,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1657,8 +1795,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1667,8 +1805,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1677,8 +1815,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1687,8 +1825,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1697,8 +1835,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1707,8 +1845,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1717,8 +1855,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1727,8 +1865,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1737,8 +1875,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1747,8 +1885,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1757,8 +1895,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1767,8 +1905,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1777,8 +1915,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1787,8 +1925,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1797,8 +1935,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1807,8 +1945,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1817,8 +1955,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1827,8 +1965,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1837,8 +1975,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1847,8 +1985,8 @@
    "tier": "T3",
    "fix_kind": "none",
    "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task",
-   "surface": "task",
-   "residual_code": null
+   "surface": "judgement",
+   "residual_code": "J_LAYER"
   },
   {
    "register": "physics",
@@ -1976,9 +2114,291 @@
    "card_id": "ROW-2026-0006/closed",
    "tier": "CLOSED",
    "fix_kind": "none",
+   "reason": null,
    "blocking": "closed; not part of the solvable denominator",
    "surface": "closed",
    "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0173",
+   "card_id": "ROW-2026-0173/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0174",
+   "card_id": "ROW-2026-0174/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "an explicit numeric estimate of eps* from volume D",
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0175",
+   "card_id": "ROW-2026-0175/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0176",
+   "card_id": "ROW-2026-0176/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0177",
+   "card_id": "ROW-2026-0177/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0178",
+   "card_id": "ROW-2026-0178/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0179",
+   "card_id": "ROW-2026-0179/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0180",
+   "card_id": "ROW-2026-0180/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0181",
+   "card_id": "ROW-2026-0181/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0182",
+   "card_id": "ROW-2026-0182/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0183",
+   "card_id": "ROW-2026-0183/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0184",
+   "card_id": "ROW-2026-0184/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0185",
+   "card_id": "ROW-2026-0185/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0186",
+   "card_id": "ROW-2026-0186/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0187",
+   "card_id": "ROW-2026-0187/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0188",
+   "card_id": "ROW-2026-0188/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0189",
+   "card_id": "ROW-2026-0189/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0190",
+   "card_id": "ROW-2026-0190/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0191",
+   "card_id": "ROW-2026-0191/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0192",
+   "card_id": "ROW-2026-0192/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
   }
  ]
 }
