@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T00:09:59.595897+00:00",
+  "generated_at": "2026-12-10T00:11:43.235911+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -11,8 +11,8 @@
   },
   "counts": {
     "cards": 24,
-    "admissible": 4,
-    "material_debt": 20
+    "admissible": 5,
+    "material_debt": 19
   },
   "cards": [
     {
@@ -134,6 +134,40 @@
       "environment": "python3 >=3.8 sha256; pinned corpus commit",
       "refutation_shape": null,
       "read": "rows/ROW-2026-0018.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0011/ALIGN-0005",
+      "row_id": "ROW-2026-0011",
+      "slot_id": "ALIGN-0005",
+      "class": "L1",
+      "state": "SUSPENDED",
+      "t_seconds": 3600,
+      "statement_zh": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "statement_en": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
+      "pinned_command": "python3 checker/align_0005.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "environment": "bilingual reader; pinned corpus commit",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0011.json#protocol_slots",
       "closure_admissible": true,
       "status": "ADMISSIBLE",
       "blocked_reason": null,
@@ -545,7 +579,7 @@
       "state": "SUSPENDED",
       "t_seconds": 3600,
       "statement_zh": "TOT 为 Π₂ 完全且不可判定（作者原文标记【已证】）",
-      "statement_en": "TOT is Π2-complete and undecidable (author-marked as proved).",
+      "statement_en": "Separation of truncated verification from global decidability. Formal objects: T(e,x,y), S(e,m), Tot(e), TOT.",
       "task": "给出 TOT Π₂ 完全的推导证书；必须先固定编码方案",
       "pinned_command": null,
       "expected_residue": null,
@@ -579,7 +613,7 @@
       "state": "SUSPENDED",
       "t_seconds": 3600,
       "statement_zh": "TOT 为 Π₂ 完全且不可判定（作者原文标记【已证】）",
-      "statement_en": "TOT is Π2-complete and undecidable (author-marked as proved).",
+      "statement_en": "Separation of truncated verification from global decidability. Formal objects: T(e,x,y), S(e,m), Tot(e), TOT.",
       "task": "给出可由第三方重跑的形式化核验程序与环境哈希",
       "pinned_command": null,
       "expected_residue": null,
@@ -660,43 +694,6 @@
       "status": "MATERIAL_DEBT",
       "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
       "missing": [],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0011/ALIGN-0005",
-      "row_id": "ROW-2026-0011",
-      "slot_id": "ALIGN-0005",
-      "class": "L1",
-      "state": "SUSPENDED",
-      "t_seconds": 3600,
-      "statement_zh": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "statement_en": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "environment": "bilingual reader; pinned corpus commit",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0011.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
-      "missing": [
-        "L1 mapping",
-        "two mistranslation exclusions"
-      ],
       "submit": {
         "method": "pull_request",
         "base": "main",
