@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T00:34:50.352384+00:00",
+  "generated_at": "2026-12-10T00:47:31.122007+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -11,8 +11,8 @@
   },
   "counts": {
     "cards": 24,
-    "admissible": 12,
-    "material_debt": 12
+    "admissible": 7,
+    "material_debt": 17
   },
   "cards": [
     {
@@ -29,40 +29,6 @@
       "expected_residue": null,
       "expected_trace_sha256": null,
       "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "environment": "python3 >= 3.8, stdlib only",
-      "refutation_shape": "GAP exhaustive check: verify chi''(G)=4 (4-colouring exists) and no 4-list-total-colouring for the source's list assignment; both must reproduce -> closure; any mismatch -> refute this row.",
-      "read": "rows/ROW-2026-0130.json#protocol_slots",
-      "closure_admissible": true,
-      "status": "ADMISSIBLE",
-      "blocked_reason": null,
-      "missing": [],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0130/Pi-list-total5",
-      "row_id": "ROW-2026-0130",
-      "slot_id": "Pi-list-total5",
-      "class": "Pi",
-      "state": "SUSPENDED",
-      "t_seconds": 300,
-      "statement_zh": "List Total 染色猜想被否证：Noel 构造 20 顶点三次图，全色数 4、列表全色数 5；ChatGPT 6 Astra Ultra 发现反例。",
-      "statement_en": "There exists a simple cubic graph G on 20 vertices with total chromatic number 4 and list total chromatic number 5, disproving the List Total Colouring Conjecture (ChatGPT 6 Astra Ultra discovered the counterexample with little input from the author).",
-      "task": "Rebuild the source list assignment from arXiv 2609.38417 §2 and show that no 4-list-total-colouring exists for it, i.e. chi''_ell(G)=5, on the same 20-vertex graph.",
-      "pinned_command": "python3 checker/exhaustive_list_total.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "EXHAUSTED no-witness + trace_sha256",
       "environment": "python3 >= 3.8, stdlib only",
       "refutation_shape": "GAP exhaustive check: verify chi''(G)=4 (4-colouring exists) and no 4-list-total-colouring for the source's list assignment; both must reproduce -> closure; any mismatch -> refute this row.",
       "read": "rows/ROW-2026-0130.json#protocol_slots",
@@ -288,128 +254,29 @@
       }
     },
     {
-      "task_id": "ROW-2026-0018/T2-manifest",
-      "row_id": "ROW-2026-0018",
-      "slot_id": "T2-manifest",
-      "class": "U",
+      "task_id": "ROW-2026-0130/Pi-list-total5",
+      "row_id": "ROW-2026-0130",
+      "slot_id": "Pi-list-total5",
+      "class": "Pi",
       "state": "SUSPENDED",
-      "t_seconds": 1800,
-      "statement_zh": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
-      "statement_en": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
-      "task": "Fetch ATT-01..ATT-12 at pinned commit, compute sha256 byte-for-byte, compare to MANIFEST.txt. Baseline is THIS repository's MANIFEST, not the undelivered sandbox manifest.",
-      "pinned_command": "python3 checker/verify_manifest.py --corpus-dir ../sgc_extracted/cangzeng-semantic-grounding-corpus-ba7b403",
+      "t_seconds": 300,
+      "statement_zh": "List Total 染色猜想被否证：Noel 构造 20 顶点三次图，全色数 4、列表全色数 5；ChatGPT 6 Astra Ultra 发现反例。",
+      "statement_en": "There exists a simple cubic graph G on 20 vertices with total chromatic number 4 and list total chromatic number 5, disproving the List Total Colouring Conjecture (ChatGPT 6 Astra Ultra discovered the counterexample with little input from the author).",
+      "task": "Rebuild the source list assignment from arXiv 2609.38417 §2 and show that no 4-list-total-colouring exists for it, i.e. chi''_ell(G)=5, on the same 20-vertex graph.",
+      "pinned_command": "python3 checker/exhaustive_list_total.py",
       "expected_residue": null,
       "expected_trace_sha256": null,
-      "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
-      "environment": "python3 >=3.8 sha256; pinned corpus commit",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0018.json#protocol_slots",
-      "closure_admissible": true,
-      "status": "ADMISSIBLE",
-      "blocked_reason": null,
-      "missing": [],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0011/ALIGN-0005",
-      "row_id": "ROW-2026-0011",
-      "slot_id": "ALIGN-0005",
-      "class": "L1",
-      "state": "SUSPENDED",
-      "t_seconds": 3600,
-      "statement_zh": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "statement_en": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
-      "pinned_command": "python3 checker/align_0005.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "RESULT: ALL CHECKS PASS",
-      "environment": "bilingual reader; pinned corpus commit",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0011.json#protocol_slots",
-      "closure_admissible": true,
-      "status": "ADMISSIBLE",
-      "blocked_reason": null,
-      "missing": [],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0014/META-L0",
-      "row_id": "ROW-2026-0014",
-      "slot_id": "META-L0",
-      "class": "L0",
-      "state": "SUSPENDED",
-      "t_seconds": 3600,
-      "statement_zh": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
-      "statement_en": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
-      "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with a public commit-pinned anchor; verify prefix and sha256. L0 closure only; no state promotion.",
-      "pinned_command": "python3 checker/verify_anchors.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "RESULT: ALL ANCHORS PUBLIC",
-      "environment": "git; corpus commit pinned",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0014.json#protocol_slots",
-      "closure_admissible": true,
-      "status": "ADMISSIBLE",
-      "blocked_reason": null,
-      "missing": [],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0016/ALIGN-0001",
-      "row_id": "ROW-2026-0016",
-      "slot_id": "ALIGN-0001",
-      "class": "L1",
-      "state": "SUSPENDED",
-      "t_seconds": 3600,
-      "statement_zh": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "statement_en": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
-      "pinned_command": "python3 checker/align_0001.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "RESULT: ALL CHECKS PASS",
-      "environment": "bilingual reader; pinned corpus commit",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0016.json#protocol_slots",
-      "closure_admissible": true,
-      "status": "ADMISSIBLE",
-      "blocked_reason": null,
-      "missing": [],
+      "expected_output": "EXHAUSTED no-witness + trace_sha256",
+      "environment": "python3 >= 3.8, stdlib only",
+      "refutation_shape": "GAP exhaustive check: verify chi''(G)=4 (4-colouring exists) and no 4-list-total-colouring for the source's list assignment; both must reproduce -> closure; any mismatch -> refute this row.",
+      "read": "rows/ROW-2026-0130.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "MATERIAL_DEBT: missing data/ROW-2026-0130-listmap.json (source list assignment from arXiv 2609.38417 sec.2), checker/exhaustive_list_total.py: exists but exits 1 without the list map",
+      "missing": [
+        "data/ROW-2026-0130-listmap.json (source list assignment from arXiv 2609.38417 sec.2)",
+        "checker/exhaustive_list_total.py: exists but exits 1 without the list map"
+      ],
       "submit": {
         "method": "pull_request",
         "base": "main",
@@ -512,6 +379,43 @@
       "status": "MATERIAL_DEBT",
       "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
       "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0018/T2-manifest",
+      "row_id": "ROW-2026-0018",
+      "slot_id": "T2-manifest",
+      "class": "U",
+      "state": "SUSPENDED",
+      "t_seconds": 1800,
+      "statement_zh": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+      "statement_en": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+      "task": "Fetch ATT-01..ATT-12 at pinned commit, compute sha256 byte-for-byte, compare to MANIFEST.txt. Baseline is THIS repository's MANIFEST, not the undelivered sandbox manifest.",
+      "pinned_command": "python3 checker/verify_manifest.py --corpus-dir ../sgc_extracted/cangzeng-semantic-grounding-corpus-ba7b403",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
+      "environment": "python3 >=3.8 sha256; pinned corpus commit",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0018.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "MATERIAL_DEBT: missing public corpus: checker/verify_manifest.py needs --corpus-dir ../sgc_extracted/... which is a machine-local path, absent on a clean clone, vendored 12-attachment corpus or a pinned downloader with a sha256 manifest",
+      "missing": [
+        "public corpus: checker/verify_manifest.py needs --corpus-dir ../sgc_extracted/... which is a machine-local path, absent on a clean clone",
+        "vendored 12-attachment corpus or a pinned downloader with a sha256 manifest"
+      ],
       "submit": {
         "method": "pull_request",
         "base": "main",
@@ -750,6 +654,117 @@
       "status": "MATERIAL_DEBT",
       "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
       "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0011/ALIGN-0005",
+      "row_id": "ROW-2026-0011",
+      "slot_id": "ALIGN-0005",
+      "class": "L1",
+      "state": "SUSPENDED",
+      "t_seconds": 3600,
+      "statement_zh": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "statement_en": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
+      "pinned_command": "python3 checker/align_0005.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "environment": "bilingual reader; pinned corpus commit",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0011.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "MATERIAL_DEBT: missing public corpus: checker/align_0005.py reads ../sgc_extracted/.../attachments/text/ATT-01.md, ATT-01.md vendored into this repo or pinned by content hash",
+      "missing": [
+        "public corpus: checker/align_0005.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
+        "ATT-01.md vendored into this repo or pinned by content hash"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0014/META-L0",
+      "row_id": "ROW-2026-0014",
+      "slot_id": "META-L0",
+      "class": "L0",
+      "state": "SUSPENDED",
+      "t_seconds": 3600,
+      "statement_zh": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+      "statement_en": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+      "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with a public commit-pinned anchor; verify prefix and sha256. L0 closure only; no state promotion.",
+      "pinned_command": "python3 checker/verify_anchors.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL ANCHORS PUBLIC",
+      "environment": "git; corpus commit pinned",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0014.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "MATERIAL_DEBT: missing checker/verify_anchors.py returns RESULT: FAIL: rows ROW-2026-0169 / ROW-2026-0170 still carry machine-local anchors (F:/投稿/101/物理/555/...), so no external referee can open them, public content-addressed anchors for 0169/0170, then a re-run to green",
+      "missing": [
+        "checker/verify_anchors.py returns RESULT: FAIL: rows ROW-2026-0169 / ROW-2026-0170 still carry machine-local anchors (F:/投稿/101/物理/555/...), so no external referee can open them",
+        "public content-addressed anchors for 0169/0170, then a re-run to green"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0016/ALIGN-0001",
+      "row_id": "ROW-2026-0016",
+      "slot_id": "ALIGN-0001",
+      "class": "L1",
+      "state": "SUSPENDED",
+      "t_seconds": 3600,
+      "statement_zh": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "statement_en": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
+      "pinned_command": "python3 checker/align_0001.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "environment": "bilingual reader; pinned corpus commit",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0016.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "MATERIAL_DEBT: missing public corpus: checker/align_0001.py reads ../sgc_extracted/.../attachments/text/ATT-01.md, ATT-01.md vendored into this repo or pinned by content hash",
+      "missing": [
+        "public corpus: checker/align_0001.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
+        "ATT-01.md vendored into this repo or pinned by content hash"
+      ],
       "submit": {
         "method": "pull_request",
         "base": "main",
