@@ -19,6 +19,10 @@ A card is not an invitation unless it says `closure_admissible: true`.
 `pinned_command: null`, `expected_output: null`). A closure filed against a draft slot
 does not count until a registrar promotes it to `open` and pins a command.
 
+Each draft slot carries `effort_minutes: {min: 20, max: 30}` — a rule-of-thumb estimate
+for reading the row and writing one certificate, **not measured**. Every derived card
+also carries `t_seconds: 1500` with `t_seconds_estimated: true`.
+
 ## Physics — 44 rows, 44 cards
 
 `ADMISSIBLE 0 / MATERIAL_DEBT 44`. All 44 declare a backend, none has a pinned command.
