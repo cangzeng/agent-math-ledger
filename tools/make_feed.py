@@ -1,0 +1,266 @@
+"""Multi-register card feed generator: math / physics / falsification.
+
+One schema, four honest states, three card kinds.
+
+  kind=certificate  math rows: run a checker, get a certificate
+  kind=measurement  physics rows: run a measurement over a frozen window
+  kind=verdict      falsification rows: wait for data, then compare to a frozen threshold
+
+States (never lie about what an agent can do today):
+  ADMISSIBLE      command + expected output present; runs on a clean clone
+  MATERIAL_DEBT   direction right, inputs/checker missing; missing[] names them
+  BACKEND_LIMITED gate would reject the closure; do not work it
+  AWAITING_DATA   falsification only: the observation does not exist yet
+
+Usage:
+  python tools/make_feed.py --math <root> --physics <root> --fal <root> --out feed
+"""
+import argparse, json, os, glob, datetime
+
+MISSING = None
+DERIVED = {}
+PROOFS = {}
+
+
+def load_proofs(root):
+    """The recorded clean-clone runs. A card is only ADMISSIBLE if its command actually
+    exited 0 printing a phrase from the declared output when somebody ran it."""
+    global PROOFS
+    p = os.path.join(root, 'data', 'run-proof.json')
+    if os.path.isfile(p):
+        try:
+            PROOFS = (json.load(open(p, encoding='utf-8')) or {}).get('entries', {})
+        except Exception:
+            PROOFS = {}
+    return PROOFS
+
+
+def proof_ok(card_id):
+    pr = PROOFS.get(card_id) or {}
+    return bool(pr) and pr.get('exit_code') == 0 and bool(pr.get('matched_expected_phrase'))
+
+
+def load(dirpath, pattern):
+    out = []
+    for p in sorted(glob.glob(os.path.join(dirpath, pattern))):
+        try:
+            out.append(json.load(open(p, encoding='utf-8')))
+        except Exception:
+            continue
+    return out
+
+
+def norm_class(c):
+    return {'Π': 'Pi', 'Σ': 'Sigma', 'π': 'Pi', 'σ': 'Sigma'}.get(c, c)
+
+
+def math_card(r):
+    rid = r.get('row_id')
+    prop = r.get('proposition_registration') or {}
+    obj = r.get('object_registration') or {}
+    bd = prop.get('backend_declaration') or {}
+    nreq = bd.get('n_required')
+    nsup = bd.get('n_supplied')
+    gate_reject = isinstance(nreq, int) and isinstance(nsup, int) and nreq > nsup
+
+    slots = r.get('protocol_slots')
+    cards = []
+    if isinstance(slots, list):
+        opens = [s for s in slots if isinstance(s, dict) and s.get('status') == 'open']
+    else:
+        opens = []
+
+    if not opens:
+        d = DERIVED.get(rid)
+        closed_state = ((r.get('certificate_status') or {}).get('state') or '')
+        if closed_state in ('VERIFIED', 'REFUTED') and d is None:
+            # A closed row is on the table as a receipt, never as work.
+            return [{
+                'card_id': rid + '/closed',
+                'register': 'math', 'kind': 'certificate', 'row_id': rid,
+                'title': (obj.get('name') or prop.get('text') or '')[:140],
+                'state': 'CLOSED',
+                'row_state': closed_state,
+                'command': None,
+                'missing': [],
+                'note': 'closed row: receipt only, do not work it',
+                'read': 'rows/%s.json' % rid,
+            }]
+        if d:
+            live = bool(d.get('pinned_command') and d.get('expected_output')
+                        and d.get('harness_status') == 'implemented'
+                        and proof_ok(d['slot_id']))
+            return [{
+                'card_id': d['slot_id'],
+                'register': 'math', 'kind': 'certificate', 'row_id': rid,
+                'slot_type': d.get('slot_type', 'certificate'),
+                'slot_status': d.get('status') or 'draft',
+                'derived': True,
+                'title': (obj.get('name') or prop.get('text') or '')[:140],
+                'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+                'artifact_type': d.get('artifact_type'),
+                'acceptance': d.get('acceptance'),
+                'command': d.get('pinned_command') if live else None,
+                'expected_output': d.get('expected_output') if live else None,
+                'search_domain': d.get('search_domain'),
+                'closure_token': d.get('closure_token'),
+                'state': 'ADMISSIBLE' if live else 'MATERIAL_DEBT',
+                'missing': [] if live else (d.get('missing') or ['registrar ratification']),
+                'read': 'rows/%s.json' % rid,
+            }]
+        # prose slot row: still gets a card, honestly labelled
+        return [{
+            'card_id': rid + '/prose',
+            'register': 'math', 'kind': 'certificate', 'row_id': rid,
+            'title': (obj.get('name') or prop.get('text') or '')[:140],
+            'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+            'state': 'MATERIAL_DEBT',
+            'missing': ['structured protocol slot: present/missing is prose, no status field',
+                        'pinned_command', 'expected_output'],
+            'refutation_shape': prop.get('refutation_shape'),
+            'read': 'rows/%s.json' % rid,
+        }]
+
+    for s in opens:
+        cmd = s.get('pinned_command') or ''
+        exp = (s.get('expected_output') or s.get('expected_trace_sha256')
+               or s.get('expected_residue') is not None)
+        gaps = []
+        if not cmd:
+            gaps.append('pinned_command')
+        if not exp:
+            gaps.append('expected_output')
+        if gate_reject:
+            gaps.append('Art.18: n_required=%s > n_supplied=%s' % (nreq, nsup))
+        if s.get('material_debt'):
+            gaps += (s.get('missing') or ['material debt'])
+        cid = '%s/%s' % (rid, s.get('id'))
+        if cmd and exp and not proof_ok(cid):
+            why = (PROOFS.get(cid) or {}).get('failure_reason')
+            gaps.append('no recorded clean-clone run in data/run-proof.json' + (': ' + why if why else ''))
+        state = 'ADMISSIBLE' if not gaps else ('BACKEND_LIMITED' if gate_reject else 'MATERIAL_DEBT')
+        cards.append({
+            'card_id': '%s/%s' % (rid, s.get('id')),
+            'register': 'math', 'kind': 'certificate', 'row_id': rid,
+            'title': (prop.get('text') or obj.get('text') or '')[:140],
+            'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+            'class': norm_class(obj.get('class') or ''),
+            't_seconds': (r.get('budget') or {}).get('t') if isinstance((r.get('budget') or {}).get('t'), (int, float)) else None,
+            'command': cmd or None,
+            'expected_output': s.get('expected_output'),
+            'expected_sha256': s.get('expected_trace_sha256') or s.get('expected_witness_sha256'),
+            'state': state, 'missing': gaps or None,
+            'read': 'rows/%s.json' % rid,
+        })
+    return cards
+
+
+def physics_card(r):
+    rid = r.get('row_id')
+    obj = r.get('object_registration') or {}
+    prop = r.get('proposition_registration') or {}
+    bd = prop.get('backend_declaration') or {}
+    ps = r.get('protocol_slots') or {}
+    win = (ps.get('frozen_window') or {}).get('interval')
+    band = (ps.get('tolerance_band') or {}).get('value')
+    direc = ps.get('direction_stipulations') or {}
+    cut = ps.get('cut_registration') or {}
+    cmd = None
+    for s in (ps.get('present') or []) if isinstance(ps.get('present'), list) else []:
+        pass
+    # physics rows declare their own command once the protocol slot carries it;
+    # a row that declares both still lacks the recorded clean-clone run, so it is
+    # debt with that one gap, not with two phantom ones
+    gaps = [k for k in ('pinned_command', 'expected_output') if not ps.get(k)]
+    if not gaps:
+        gaps = ['no recorded clean-clone run in data/run-proof.json']
+    return [{
+        'card_id': rid + '/measure',
+        'register': 'physics', 'kind': 'measurement', 'row_id': rid,
+        'title': (obj.get('object_name') or prop.get('text') or '')[:140],
+        'statement_en': obj.get('statement_en') or prop.get('statement_en'),
+        'frozen_window': win, 'tolerance_band': band,
+        'direction_rule': direc.get('rule'),
+        'cut_grid': cut.get('grid'),
+        'backend': bd.get('backend'), 'n_supplied': bd.get('n_supplied'),
+        'state': 'MATERIAL_DEBT', 'missing': gaps,
+        'refutation_shape': prop.get('refutation_shape'),
+        'read': 'rows/%s.json' % rid,
+    }]
+
+
+def fal_card(r):
+    pid = r.get('prophecy_id')
+    th = r.get('threshold') or {}
+    probe = r.get('probe') or {}
+    win = (r.get('frozen_window') or {})
+    return [{
+        'card_id': pid + '/verdict',
+        'register': 'falsification', 'kind': 'verdict', 'row_id': pid,
+        'title': (r.get('prophecy_statement') or '')[:140],
+        'threshold_sigma': th.get('sigma_threshold'),
+        'threshold_definition': th.get('definition'),
+        'recompute_script': th.get('recompute_script'),
+        'channel': probe.get('channel'), 'missions': probe.get('mission'),
+        'observation_window': win.get('observation_window'),
+        'data_release_status': win.get('data_release_status'),
+        'verdict_state': r.get('verdict_state'),
+        'state': 'AWAITING_DATA' if r.get('verdict_state') == 'AWAITING_DATA' else 'MATERIAL_DEBT',
+        'missing': ['observation data not released'] if r.get('verdict_state') == 'AWAITING_DATA' else ['verdict inputs'],
+        'refutation_shape': r.get('refutation_shape'),
+        'read': 'rows/%s.json' % pid,
+    }]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--math', default=None)
+    ap.add_argument('--physics', default=None)
+    ap.add_argument('--fal', default=None)
+    ap.add_argument('--out', default='feed')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+
+    regs = {}
+    if a.math:
+        load_proofs(a.math)
+        dp = os.path.join(a.math, 'data', 'derived-slots.json')
+        if os.path.isfile(dp):
+            try:
+                for s in (json.load(open(dp, encoding='utf-8')) or {}).get('slots', []):
+                    DERIVED[s['row_id']] = s
+            except Exception:
+                pass
+        regs['math'] = sum((math_card(r) for r in load(os.path.join(a.math, 'rows'), '*.json')), [])
+    if a.physics:
+        regs['physics'] = sum((physics_card(r) for r in load(os.path.join(a.physics, 'rows'), '*.json')), [])
+    if a.fal:
+        regs['falsification'] = sum((fal_card(r) for r in load(os.path.join(a.fal, 'rows'), '*.json')), [])
+
+    total = sum(len(v) for v in regs.values())
+    rows_total = 0
+    for k, v in regs.items():
+        json.dump({'register': k, 'cards': v, 'count': len(v)},
+                  open(os.path.join(a.out, k + '.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=2)
+        rows_total += len(v)
+    index = {
+        'schema': 'ledger-feed/v2',
+        'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'registers': {k: {'cards': len(v),
+                          'states': {s: sum(1 for c in v if c['state'] == s)
+                                     for s in ('ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'CLOSED')}}
+                      for k, v in regs.items()},
+        'total_cards': total,
+        'definition': {
+            'on_the_table': 'a row has a card naming what would settle it',
+            'runnable': 'ADMISSIBLE and the command passes on a clean clone',
+        },
+    }
+    json.dump(index, open(os.path.join(a.out, 'index.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=2)
+    print(json.dumps(index, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
