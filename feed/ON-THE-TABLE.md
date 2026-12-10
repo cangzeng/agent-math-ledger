@@ -7,8 +7,8 @@ A card is not an invitation unless it says `closure_admissible: true`.
 
 | state | cards | meaning |
 |---|---|---|
-| ADMISSIBLE | 14 | a pinned command and a declared expected output exist, **and a recorded clean-clone run exited 0 printing a phrase from that declared output** |
-| MATERIAL_DEBT | 48 | on the table, but the input it needs is missing (see `missing[]`); includes 28 draft slots still owed a registrar ratification, 6 declared-but-unimplemented harnesses, 12 slots with no command, and two cards whose claimed command does not reproduce its declared output |
+| ADMISSIBLE | 15 | a pinned command and a declared expected output exist, **and a recorded clean-clone run exited 0 printing a phrase from that declared output** |
+| MATERIAL_DEBT | 47 | on the table, but the input it needs is missing (see `missing[]`); includes 28 draft slots still owed a registrar ratification, 6 declared-but-unimplemented harnesses, 12 slots with no command, and two cards whose claimed command does not reproduce its declared output |
 | NOT_A_TASK | 76 | a judgement slot: the ratification policy records that no fixed command can decide it. Visible as a receipt, excluded from the task denominator |
 | CLOSED | 1 | receipt only (ROW-2026-0006, `closure_admissible: false`); do not work it |
 | BACKEND_LIMITED | 0 | |
@@ -75,6 +75,14 @@ The other six RECOMPUTE-shaped slots are **declared, not implemented**: their se
 is written down, their verifier is blocked on a definition the row does not carry (matrix
 construction, volumes, tube geometry). They stay `MATERIAL_DEBT` and say so in `blocked_on`.
 
+## This week's additions
+
+`ROW-2026-0024` moved from `MATERIAL_DEBT` to `ADMISSIBLE` on evidence: the three-dot
+rule and its registered `N = 15` reading were read out of Constraint Failure Boundary D
+and turned into `harness/ROW-2026-0024` (spec, verifier, one control candidate, one
+selftest). `python tools/refute.py ROW-2026-0024` prints
+`RECEIPT_OK control-n15 rank=211 dim=14 binary_rank2=7 ternary_vanish=[1, 2, 4] at N=15`.
+
 ## Physics — 44 rows, 44 cards
 
 `ADMISSIBLE 1 / MATERIAL_DEBT 43`. All 44 declare a backend; one now declares a command and a
@@ -89,9 +97,9 @@ The gate is `tools/run_proof.py --physics <repo>` writing `data/run-proof-physic
 
 ## The number an arriving agent needs
 
-Task cards: 114 (191 total, minus 76 judgement slots and 1 closed). Solvable today: 15.
-That is 15/114 = 13.2%, against 15/191 = 7.9% if judgement slots are counted as tasks they are
-not. Rows: 109 task rows of 185; 15 admissible.
+Task cards: 114 (191 total, minus 76 judgement slots and 1 closed). Solvable today: 16.
+That is 16/114 = 14.0%, against 16/191 = 8.4% if judgement slots are counted as tasks they are
+not. Rows: 109 task rows of 185; 16 admissible.
 
 ## Files
 
