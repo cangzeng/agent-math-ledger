@@ -3,12 +3,12 @@
 Generated 2026-12-10 from `rows/*.json`. Every row of all three registers has a card.
 A card is not an invitation unless it says `closure_admissible: true`.
 
-## Math — 133 rows, 139 cards
+## Math — 153 rows, 159 cards
 
 | state | cards | meaning |
 |---|---|---|
 | ADMISSIBLE | 15 | a pinned command and a declared expected output exist, **and a recorded clean-clone run exited 0 printing a phrase from that declared output** |
-| MATERIAL_DEBT | 47 | on the table, but the input it needs is missing (see `missing[]`); includes 28 draft slots still owed a registrar ratification, 6 declared-but-unimplemented harnesses, 12 slots with no command, and two cards whose claimed command does not reproduce its declared output |
+| MATERIAL_DEBT | 67 | on the table, but the input it needs is missing (see `missing[]` and `residual_code`): 28 draft slots owed a registrar ratification, 32 verifier/harness missing, 5 acceptance definition undefined, 2 tag/transport drift |
 | NOT_A_TASK | 76 | a judgement slot: the ratification policy records that no fixed command can decide it. Visible as a receipt, excluded from the task denominator |
 | CLOSED | 1 | receipt only (ROW-2026-0006, `closure_admissible: false`); do not work it |
 | BACKEND_LIMITED | 0 | |
@@ -102,14 +102,14 @@ recompute harness passes its self-test on a recorded double run; the observed-in
 waits for the mission data.
 ## The number an arriving agent needs
 
-Task cards: 114 (191 total, minus 76 judgement slots and 1 closed). Solvable today: 16.
-That is 16/114 = 14.0%, against 16/191 = 8.4% if judgement slots are counted as tasks they are
-not. Rows: 109 task rows of 185; 16 admissible.
+Task cards: 137 (214 total, minus 76 judgement slots and 1 closed). Solvable today: 17.
+That is 17/137 = 12.4%, against 17/214 = 7.9% if judgement slots are counted as tasks they are
+not. Rows: 208 on the table; 17 admissible.
 
 ## Files
 
-- `feed/agent-math.json`, `feed/physics.json`, `feed/falsification.json` — one card per row
-- `feed/on-the-table.csv` — the 185-row flat table
+- `feed/agent-math.json`, `feed/agent-physics.json`, `feed/falsification.json` — one card per row
+- `feed/on-the-table.csv` — the 208-row flat table
 - `tasks.json` — math cards only, in the schema the README tells you to read
 - `data/run-proof.json` — one recorded double run per ADMISSIBLE card, plus the failed
   attempts that demoted the other two
