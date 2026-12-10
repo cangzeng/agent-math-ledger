@@ -1,0 +1,11 @@
+{
+  "row_id": "ROW-2026-0128",
+  "slot_type": "refutation_harness",
+  "claim": "For infinitely many n there are n-point configurations with at least n^(1+delta) unit-distance pairs (delta = 0.014), which would disprove u(n) = n^(1+o(1)).",
+  "search_domain": "submitted finite witness configurations that publish integer or rational coordinates together with their declared unit-distance count; the repository ships one control configuration and no published witness, because the source has not released coordinates",
+  "verifier": "harness/ROW-2026-0128/verify.py",
+  "closure_token": "RECEIPT_OK",
+  "verifier_needs": "a candidate with points[] and declared_unit_pairs; recomputation is exact rational arithmetic, no floating point",
+  "what_a_refutation_would_be": "a published witness whose recomputed unit-distance count differs from its declared count, or whose asymptotic exponent exceeds 1 + 0.014 over a declared scale sequence",
+  "limits": "a single n cannot decide an asymptotic claim; this harness therefore only certifies or rejects the arithmetic of a published finite witness, and reports NO_REFUTATION_GIVEN when no witness is on file"
+}
