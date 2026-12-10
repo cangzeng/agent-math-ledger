@@ -62,22 +62,36 @@ def _text(card):
 
 
 def classify_card(card, tier=None, fix_kind=None, jud=False):
-    """Classify one card. Audit fix_kind is authoritative; reason text disambiguates."""
+    """Classify one card with one shared priority, used by both the audit and the feed.
+
+    Priority (non-J, non-T0):
+      DERIVED_DRAFT  unratified transcribed slot: ratification is the first gate
+      TRANSPORT      tag / environment / third-party vendor drift
+      NO_DATA        waits on an unreleased external observation
+      NO_DEFINITION  acceptance semantics the row does not state
+      NO_HARNESS     verifier missing; engineering can close once the spec exists
+    """
     if jud or tier == "J":
         return "J_LAYER"
     if tier == "T0" or fix_kind == "none":
         return None
-    if fix_kind in ("data", "definition", "external", "draft", "code"):
-        base = _FIX_KIND_MAP[fix_kind]
-        text = _text(card)
-        if any(k in text for k in ("could not resolve", "third-party", "not vendored", "runtime dependency")):
-            return "TRANSPORT"
-        return base
     text = _text(card)
+
+    draft_markers = ("derived slot (unratified)", "registrar ratification")
+    if any(m in text for m in draft_markers):
+        return "DERIVED_DRAFT"
     if any(k in text for k in ("could not resolve", "third-party", "not vendored", "runtime dependency")):
         return "TRANSPORT"
-    if "blocked definition" in text:
+    if any(k in text for k in ("observation data not released", "awaiting external release",
+                               "external release", "external")):
+        if fix_kind == "external":
+            return "NO_DATA"
+    if fix_kind in ("data", "external"):
+        return "NO_DATA"
+    if fix_kind == "definition" or "no pinned_command" in text or "blocked definition" in text:
         return "NO_DEFINITION"
+    if fix_kind == "code":
+        return "NO_HARNESS"
     if any(k in text for k in ("verifier implementing the declared search domain",
                                "pinned_command", "structured protocol slot", "no command")):
         return "NO_HARNESS"
