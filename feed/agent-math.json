@@ -251,14 +251,11 @@
       "statement_en": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
       "class": "",
       "t_seconds": 3600,
-      "command": "python3 checker/align_0005.py",
+      "command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
       "expected_output": "RESULT: ALL CHECKS PASS",
       "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "public corpus: checker/align_0005.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
-        "ATT-01.md vendored into this repo or pinned by content hash"
-      ],
+      "state": "ADMISSIBLE",
+      "missing": null,
       "read": "rows/ROW-2026-0011.json"
     },
     {
@@ -340,14 +337,11 @@
       "statement_en": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
       "class": "",
       "t_seconds": 3600,
-      "command": "python3 checker/align_0001.py",
+      "command": "python3 tools/fetch_corpus.py && python3 checker/align_0001.py",
       "expected_output": "RESULT: ALL CHECKS PASS",
       "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "public corpus: checker/align_0001.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
-        "ATT-01.md vendored into this repo or pinned by content hash"
-      ],
+      "state": "ADMISSIBLE",
+      "missing": null,
       "read": "rows/ROW-2026-0016.json"
     },
     {
@@ -375,14 +369,11 @@
       "statement_en": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
       "class": "",
       "t_seconds": 1800,
-      "command": "python3 checker/verify_manifest.py --corpus-dir ../sgc_extracted/cangzeng-semantic-grounding-corpus-ba7b403",
+      "command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
       "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
       "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "public corpus: checker/verify_manifest.py needs --corpus-dir ../sgc_extracted/... which is a machine-local path, absent on a clean clone",
-        "vendored 12-attachment corpus or a pinned downloader with a sha256 manifest"
-      ],
+      "state": "ADMISSIBLE",
+      "missing": null,
       "read": "rows/ROW-2026-0018.json"
     },
     {
