@@ -68,18 +68,24 @@ def math_card(r):
                 'read': 'rows/%s.json' % rid,
             }]
         if d:
+            live = bool(d.get('pinned_command') and d.get('expected_output')
+                        and d.get('harness_status') == 'implemented')
             return [{
                 'card_id': d['slot_id'],
                 'register': 'math', 'kind': 'certificate', 'row_id': rid,
-                'slot_status': 'draft',
+                'slot_type': d.get('slot_type', 'certificate'),
+                'slot_status': d.get('status') or 'draft',
                 'derived': True,
                 'title': (obj.get('name') or prop.get('text') or '')[:140],
                 'statement_en': prop.get('statement_en') or obj.get('statement_en'),
                 'artifact_type': d.get('artifact_type'),
                 'acceptance': d.get('acceptance'),
-                'command': None,
-                'state': 'MATERIAL_DEBT',
-                'missing': d.get('missing') or ['registrar ratification'],
+                'command': d.get('pinned_command') if live else None,
+                'expected_output': d.get('expected_output') if live else None,
+                'search_domain': d.get('search_domain'),
+                'closure_token': d.get('closure_token'),
+                'state': 'ADMISSIBLE' if live else 'MATERIAL_DEBT',
+                'missing': [] if live else (d.get('missing') or ['registrar ratification']),
                 'read': 'rows/%s.json' % rid,
             }]
         # prose slot row: still gets a card, honestly labelled
