@@ -39,7 +39,11 @@
         "statement_en filed",
         "source_anchor_zh filed"
       ],
-      "missing": []
+      "missing": [
+        "public corpus: checker/align_0001.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
+        "ATT-01.md vendored into this repo or pinned by content hash"
+      ],
+      "material_debt": true
     }
   ],
   "budget": {
@@ -60,6 +64,12 @@
       "event": "slot_structured",
       "actor": "registrar",
       "note": "Converted prose slot to structured slot with pinned_command. Checker align_0001.py written and locally verified: ALL CHECKS PASS. ROW-2026-0001 statement_en corrected (M1+M2)."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "card_downgraded_to_material_debt",
+      "actor": "registrar",
+      "note": "Slot ALIGN-0001 was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
     }
   ]
 }
