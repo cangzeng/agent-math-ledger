@@ -49,6 +49,13 @@
    "event": "registered",
    "actor": "registrar",
    "note": "Non-Mersenne multi-orbit candidates first; verifier is the pinned script."
+  },
+  {
+   "timestamp": "2026-12-10T06:20:00Z",
+   "event": "reading-note",
+   "actor": "tool:three_dot",
+   "note": "Six slot tori computed locally: dim 0 at 65, 2 at 81 and 117, 6 at 91, 20 at 105, 126 at 127. Ternary functional vanishes at every power of two below N on all 17 tori tried; no sorting rule for 5 and 7 (they vanish at 9/27/81/99/117, not at 18/45/63/91/105/127). Recorded under `read` so the next reader does not rederive it."
   }
- ]
+ ],
+ "read": "Start at harness/ROW-2026-0024/spec.json, then the D volume Ch.7 for the rule x_{i,j}+x_{i+1,j}+x_{i,j+1}=0 on Z_N x Z_N over GF(2); `python tools/three_dot.py --scan` reprints every N below in about a second. Caveat a reader will otherwise rediscover: N=65 is degenerate (rank 4225 = number of variables, dim 0), so the slot's orbit-decomposition / factor-table clause has a one-point object there; dim is 6 at 91 and 126 at 127, and the ternary set {1,2,4} among a<=7 is an N=15 statement, not a law. `3 divides N` is NOT the criterion. Table and reasoning: docs/ADMISSIBILITY-TIERS.md."
 }
