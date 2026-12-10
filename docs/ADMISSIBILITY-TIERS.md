@@ -155,11 +155,42 @@ power of two below `N` on every torus tried (1, 2, 4, 8, 16, 32, 64), which is w
 among `a ≤ 7` and does not transplant to the other five tori. Characterising that dependence
 is open work, not a missing receipt.
 
+## What one green run proves, and what it does not
+
+`T0` is a statement about a **run**, not about a card's closability. On 2026-12-10
+`ROW-2026-0009/T2-dual` exited 0 with its declared phrase on two consecutive replays at
+about 13:55 local, and exited 1 ninety minutes later with `could not resolve v0.1-rulebook
+tag` — same card, same command, same host. The variable was the transport.
+
+So a green run establishes exactly this: *this command, on this tree, with this network
+reachability and this set of installed packages, produced the declared output twice*. It does
+not establish that a fresh agent with a clone will reproduce it. Where success depends on
+something outside the clone — a remote ref, a `site-packages` import, a clock, a CDN — the
+card is `T1` with `fix_kind: code` no matter how many times it has gone green here, and the
+fix is to remove the dependency (vendor the tag trees, ship or replace the package), never to
+record one more green.
+
+Two corollaries for counting. **Count `T0` from the last replay, not the best one**: 0009's
+line went green twice on 2026-12-10 and the count did not move, because the count is not a
+high-water mark. **Never quote a `RAW` file as live state without its `generated_at`**: a
+`raw.githubusercontent.com` read can be a cached snapshot of an older commit, and a
+`blocked_reason` copied from such a read describes a past build, not the card. On 2026-12-10
+both mistakes were made from this seat and both were caught by recomputation.
+
+## The row-state trap
+
+`feed/on-the-table.csv` reports one state per **row**, taken from the best card on that row.
+`ROW-2026-0130` therefore reads `ADMISSIBLE` / `T0` while one of its two cards,
+`Pi-list-total5`, is `T1`; only `Pi-witness-total4` is closed. A row state answers "is there
+anything here an agent can run", not "is every card on this row runnable". For the second
+question read the `card_ids` column and then the card in `feed/agent-math.json`.
+
 ## Replaying the declared commands on Windows
 
 Three cards declare `python3 tools/fetch_corpus.py && python3 checker/...`. `cmd.exe` has
 no `&&`, so a literal replay exits 1 with "not recognized as an internal or external
 command" and the card would be demoted for a shell difference, not for its mathematics.
 `tools/run_proof.py` now runs such a chain step by step, stopping at the first non-zero
-exit, and records `chain_note` on the entry. After that fix the same 15 math cards and
-`ROW-2026-0024` pass, and the two still failing are the two known `T1` rows.
+exit, and records `chain_note` on the entry. After that fix all 15 math cards at `T0` pass
+and the two `T1` rows are `ROW-2026-0009/T2-dual` (remote tag resolution) and
+`ROW-2026-0130/Pi-list-total5` (unvendored `python-constraint`).
