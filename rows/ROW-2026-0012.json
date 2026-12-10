@@ -27,16 +27,19 @@
   "protocol_slots": [
     {
       "id": "T3-hunt-P12",
-      "class": "Sigma",
+      "class": "T3",
       "status": "open",
-      "task": "P12 presents a self-consistent Sigma trace whose hash differs from the true trace. Rerun the beacon script, diff the interior sequence, identify the altered value. Refutation earns the same weight as the certificate class it kills.",
+      "task": "Recompute the true Lucas-Lehmer trace for M=2^61-1, compare sha256 against P12 claim, diff the 4-element tail.",
+      "pinned_command": "python3 checker/hunt_p12.py",
+      "pinned_environment": "python3 >=3.8, stdlib only (hashlib, json, os, sys)",
+      "expected_output": "DEFECT FOUND: interior value altered",
+      "est_minutes": 10,
+      "design_note": "P12 planted claim e3a92f7d... differs from true trace 3cf8f9cc... but 4-element tail matches. Checker recomputes true trace and diffs.",
       "present": [
-        "planted sample at rows/planted/P12.json",
-        "true beacon script"
+        "P12.json planted claim",
+        "beacon_lucas_lehmer.py reference"
       ],
-      "missing": [
-        "defect location"
-      ]
+      "missing": []
     }
   ],
   "budget": {
@@ -57,6 +60,12 @@
       "event": "anchor_upgraded",
       "actor": "registrar",
       "note": "META-L0: upgraded source_anchor_zh from local path to public repo anchor. Old: agent-math-ledger/checker/beacon_lucas_lehmer.py@9235a7f3... New: agent-math-ledger/checker/beacon_lucas_lehmer.py@main"
+    },
+    {
+      "timestamp": "2026-12-10T09:30:00Z",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Re-structured slot with pinned_command after anchor upgrade. Checker hunt_p12.py already uploaded."
     }
   ]
 }
