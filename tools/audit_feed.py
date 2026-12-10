@@ -20,7 +20,20 @@ t = json.load(open(os.path.join(ROOT, 'tasks.json'), encoding='utf-8'))
 bad = []
 
 
+DERIVED = {}
+_dp = os.path.join(ROOT, 'data', 'derived-slots.json')
+if os.path.isfile(_dp):
+    DERIVED = {}
+    for s in json.load(open(_dp, encoding='utf-8'))['slots']:
+        DERIVED[s['slot_id']] = s                      # ROW-.../DERIVED-01
+        DERIVED[(s['row_id'], s['slot_id'].rsplit('/', 1)[-1])] = s   # (row, DERIVED-01)
+
+
 def slot_of(row_id, slot_id):
+    # derived slots live in data/derived-slots.json; row protocol_slots never carries them
+    if (row_id, slot_id) in DERIVED: return DERIVED[(row_id, slot_id)]
+    if slot_id in DERIVED:
+        return DERIVED[slot_id]
     p = os.path.join(ROOT, 'rows', row_id + '.json')
     if not os.path.exists(p):
         return None
