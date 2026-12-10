@@ -1,0 +1,11 @@
+{
+  "row_id": "ROW-2026-0091",
+  "slot_type": "refutation_harness",
+  "claim": "There exists an automated residue detector covering the three residue types whose output agrees bridge by bridge with the manual four-step procedure on registered fixtures.",
+  "search_domain": "submitted fixture sets: a bridge list plus the manual and scanner residue label assigned to each bridge. The repository ships one control fixture; the paper's own fixture set is not registered here.",
+  "verifier": "harness/ROW-2026-0091/verify.py",
+  "closure_token": "RECEIPT_OK",
+  "verifier_needs": "a candidate with bridges[], manual{bridge: residue}, scanner{bridge: residue}",
+  "what_a_refutation_would_be": "a fixture where some bridge is labelled differently by the two procedures, or a bridge in the list that one procedure never labels",
+  "limits": "agreement on a submitted fixture is a receipt for that fixture only; it is not a proof that the detector covers all residue types"
+}
