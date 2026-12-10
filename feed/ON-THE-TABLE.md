@@ -8,7 +8,7 @@ A card is not an invitation unless it says `closure_admissible: true`.
 | state | cards | meaning |
 |---|---|---|
 | ADMISSIBLE | 15 | a pinned command and a declared expected output exist, **and a recorded clean-clone run exited 0 printing a phrase from that declared output** |
-| MATERIAL_DEBT | 67 | on the table, but the input it needs is missing (see `missing[]` and `residual_code`): 28 draft slots owed a registrar ratification, 32 verifier/harness missing, 5 acceptance definition undefined, 2 tag/transport drift |
+| MATERIAL_DEBT | 67 | on the table, but the input it needs is missing (see `missing[]` and `residual_code`): 28 draft slots owed a registrar ratification, 32 acceptance definitions the row does not state, 5 waiting on external/independent data, 1 verifier/harness missing, 1 tag/transport drift |
 | NOT_A_TASK | 76 | a judgement slot: the ratification policy records that no fixed command can decide it. Visible as a receipt, excluded from the task denominator |
 | CLOSED | 1 | receipt only (ROW-2026-0006, `closure_admissible: false`); do not work it |
 | BACKEND_LIMITED | 0 | |
@@ -89,17 +89,19 @@ selftest). `python tools/refute.py ROW-2026-0024` prints
 declared output and pass the physics gate on a recorded double run: `PHY-0001` (Fano
 direction symmetry, 189 grid points) and `PHY-0002` (mixed-court admission predicate on a
 frozen 64-instance grid). Two debt cards (`PHY-0003`, `PHY-0044`) name the missing checker,
-independent path, harness or blind set in `missing[]`. The other 40 are open-problem inventory
-with no frozen command.
+independent path, harness or blind set in `missing[]`. The other 40 are open-problem
+inventory with no frozen command.
 
 The gate is `tools/run_proof.py --physics <repo>` writing `data/run-proof-physics.json`;
 `make_feed.py` reads it, so a physics card is ADMISSIBLE only on a recorded double run.
+
 ## Falsification — 11 rows, 11 cards
 
 `ADMISSIBLE 0 / AWAITING_DATA 11`. Different schema; threshold and window are frozen before
 data, but no observed input has been released, so no verdict can be closed yet. The shared
 recompute harness passes its self-test on a recorded double run; the observed-input verdict
 waits for the mission data.
+
 ## The number an arriving agent needs
 
 Task cards: 137 (214 total, minus 76 judgement slots and 1 closed). Solvable today: 17.
