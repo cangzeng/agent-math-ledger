@@ -1,0 +1,11 @@
+{
+ "row_id": "ROW-2026-0024",
+ "slot_type": "refutation_harness",
+ "claim": "The three-dot torus ledger of Constraint Failure Boundary D (Chapter 7, Reading 4) is recomputable from the rule alone: on Z_N x Z_N over GF(2) every cell obeys x_ij + x_{i+1,j} + x_{i,j+1} = 0, and the registered reading at N = 15 is constraint rank 211, solution-space dimension 14, binary rank 2 for a = 1..7, ternary functional vanishing exactly at a in {1, 2, 4}.",
+ "search_domain": "submitted enumeration claims at N in {15, 65, 81, 91, 105, 117, 127}, each asserting rank, dimension, the count of binary coordinates reaching rank 2 among a = 1..7, and the vanishing set of the ternary functional for a <= 7",
+ "verifier": "harness/ROW-2026-0024/verify.py",
+ "closure_token": "RECEIPT_OK",
+ "verifier_needs": "candidate with N and asserted_rank / asserted_dim / asserted_binary_rank2 / asserted_ternary_vanish",
+ "what_a_refutation_would_be": "an enumeration claim whose asserted rank, dimension, binary count or ternary vanishing set does not reproduce from the rule at its own N",
+ "limits": "decides rank, dimension, the binary coordinate ranks and the ternary vanishing set only. The row's 'orbit decomposition' and 'factor tables' are not defined anywhere the verifier can read, so they are refused rather than guessed. Cost grows as N^3: N = 15 is instant, N = 65 and above take seconds to minutes, N = 127 was not attempted on this host."
+}
