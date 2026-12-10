@@ -105,6 +105,9 @@ for path in sorted(glob.glob(os.path.join(ROWS, '*.json'))):
         'pinned_command': None,
         'expected_output': None,
         'row_state': state,
+        'effort_minutes': {'min': 20, 'max': 30,
+                           'basis': 'rule of thumb for reading the row and writing one certificate; '
+                                    'not measured on this register'},
         'row_declared_present': present,
         'row_declared_missing': declared_missing,
         'missing': missing,
