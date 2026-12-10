@@ -1,29 +1,34 @@
-# 185 行上桌总账（2026-12-10）
+# On the table
 
-三册合计 **185 行**，**191 张卡**，其中**可跑 10 张**（全部在数学册）。
+Generated 2026-12-10 from `rows/*.json`. Every row of all three registers has a card.
+A card is not an invitation unless it says `closure_admissible: true`.
 
-| 册 | 行 | 卡 | 可跑 | 欠料 | 等数据 |
-|---|---|---|---|---|---|
-| 数学 `agent-math-ledger` | 133 | 139 | 10 | 129 | 0 |
-| 物理 `agent-physics-ledger` | 44 | 44 | 0 | 44 | 0 |
-| 证伪 `falsification-ledger` | 8 | 8 | 0 | 0 | 8 |
+## Math — 133 rows, 139 cards
 
-## 三个词，不要混用
+| state | cards | meaning |
+|---|---|---|
+| ADMISSIBLE | 10 | a pinned command and a declared expected output exist; it runs on a clean clone |
+| MATERIAL_DEBT | 128 | on the table, but the input it needs is missing (see `missing[]`); includes 114 draft slots |
+| CLOSED | 1 | receipt only (ROW-2026-0006, `closure_admissible: false`); do not work it |
+| BACKEND_LIMITED | 0 | |
+| AWAITING_DATA | 0 | |
 
-- **上桌**：这一行有卡，卡上写明「settle 它需要什么」。185/185。
-- **可跑**：卡的 `pinned_command` 在干净 clone 上 `exit=0`。10/24 张数学卡；物理与证伪为零。
-- **可闭合**：跑通且门禁不拒。今天仍是 10。
+114 of these cards come from **draft slots**: rows that only carried a prose
+`refutation_shape`. `tools/prose_to_slots.py` transcribes that sentence verbatim into
+`data/derived-slots.json` (`status: "draft"`, `derivation.ratified: false`,
+`pinned_command: null`, `expected_output: null`). A closure filed against a draft slot
+does not count until a registrar promotes it to `open` and pins a command.
 
-上桌不等于能兑。写着能兑却跑崩的卡比写着欠料的卡更坏，所以五张会崩的卡今天被降级（0018 / 0011 / 0016 / 0014 / 0130-list-total5）。
+## Physics — 44 rows, 44 cards
 
-## 机器可读
+`ADMISSIBLE 0 / MATERIAL_DEBT 44`. All 44 declare a backend, none has a pinned command.
 
-- 全局索引：[`feed/index.json`](feed/index.json)
-- 三册清单：`agent-math-ledger/feed/agent-math.json`、`agent-physics-ledger/feed/agent-physics.json`、`falsification-ledger/feed/falsification.json`
-- 逐行总账：[`feed/on-the-table.csv`](feed/on-the-table.csv)（185 行，含每行的卡 id、状态、缺什么）
+## Falsification — 8 rows, 8 cards
 
-## 45 天内的真实待办
+`ADMISSIBLE 0 / AWAITING_DATA 8`. Different schema; no verdict can be closed yet.
 
-1. 公共语料 5 张（0018/0011/0016 缺 `ATT-01.md`，0014 的 0169/0170 是 `F:/` 锚点，0130-list-total5 缺 `listmap.json`）。
-2. 物理册 44 张缺 `pinned_command`：每行一条测量命令 + 一个可判输出，约 20–30 分钟/行。
-3. 116 张数学散文槽缺结构化协议槽：先写 `protocol_slots[]`，再谈命令。
+## Files
+
+- `feed/agent-math.json`, `feed/physics.json`, `feed/falsification.json` — one card per row
+- `feed/on-the-table.csv` — the 185-row flat table
+- `tasks.json` — math cards only, in the schema the README tells you to read
