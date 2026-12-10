@@ -1,0 +1,1554 @@
+{
+ "schema": "admissibility-audit/v1",
+ "tiers": {
+  "T0": "double clean-clone run passes",
+  "T1": "command and declared output exist, run fails",
+  "T2": "task statement exists, no runnable command or no declared output",
+  "T3": "not decidable by a fixed command, or waits on external data",
+  "CLOSED": "closed, outside the denominator"
+ },
+ "counts": {
+  "T0": 14,
+  "T1": 2,
+  "T2": 15,
+  "T3": 159,
+  "CLOSED": 1
+ },
+ "by_fix_kind": {
+  "none": 55,
+  "data": 35,
+  "definition": 89,
+  "code": 4,
+  "external": 8
+ },
+ "cards": [
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0130",
+   "card_id": "ROW-2026-0130/Pi-witness-total4",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0131",
+   "card_id": "ROW-2026-0131/Pi-witness-partial9",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0132",
+   "card_id": "ROW-2026-0132/Pi-witness-jacobian",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0013",
+   "card_id": "ROW-2026-0013/T3-hunt-P13",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0017",
+   "card_id": "ROW-2026-0017/T3-hunt-P17",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0091",
+   "card_id": "ROW-2026-0091/DERIVED-01",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0128",
+   "card_id": "ROW-2026-0128/DERIVED-01",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0134",
+   "card_id": "ROW-2026-0134/DERIVED-01",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0148",
+   "card_id": "ROW-2026-0148/DERIVED-01",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0012",
+   "card_id": "ROW-2026-0012/T3-hunt-P12",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0018",
+   "card_id": "ROW-2026-0018/T2-manifest",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0011",
+   "card_id": "ROW-2026-0011/ALIGN-0005",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0014",
+   "card_id": "ROW-2026-0014/META-L0",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0016",
+   "card_id": "ROW-2026-0016/ALIGN-0001",
+   "tier": "T0",
+   "fix_kind": "none",
+   "blocking": ""
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0130",
+   "card_id": "ROW-2026-0130/Pi-list-total5",
+   "tier": "T1",
+   "fix_kind": "data",
+   "blocking": "the list assignment in data/ROW-2026-0130-listmap.json is not in the repo; the dependency is only the second blocker"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0019",
+   "card_id": "ROW-2026-0019/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0020",
+   "card_id": "ROW-2026-0020/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0021",
+   "card_id": "ROW-2026-0021/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0022",
+   "card_id": "ROW-2026-0022/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0023",
+   "card_id": "ROW-2026-0023/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0024",
+   "card_id": "ROW-2026-0024/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: the three-dot torus constraint construction (D:OP-2) is not stated in the row; without the matrix rule there is nothing to build"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0025",
+   "card_id": "ROW-2026-0025/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: the five bases are named but not defined here; only the last one carries a number a verifier could compare"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0026",
+   "card_id": "ROW-2026-0026/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0027",
+   "card_id": "ROW-2026-0027/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0028",
+   "card_id": "ROW-2026-0028/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0029",
+   "card_id": "ROW-2026-0029/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: no group is disclosed in this repository, and the closed form per group is not registered"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0030",
+   "card_id": "ROW-2026-0030/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0031",
+   "card_id": "ROW-2026-0031/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0032",
+   "card_id": "ROW-2026-0032/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0034",
+   "card_id": "ROW-2026-0034/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0035",
+   "card_id": "ROW-2026-0035/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0036",
+   "card_id": "ROW-2026-0036/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0037",
+   "card_id": "ROW-2026-0037/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0038",
+   "card_id": "ROW-2026-0038/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0039",
+   "card_id": "ROW-2026-0039/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0040",
+   "card_id": "ROW-2026-0040/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0041",
+   "card_id": "ROW-2026-0041/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0043",
+   "card_id": "ROW-2026-0043/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0044",
+   "card_id": "ROW-2026-0044/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0045",
+   "card_id": "ROW-2026-0045/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0046",
+   "card_id": "ROW-2026-0046/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0047",
+   "card_id": "ROW-2026-0047/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0048",
+   "card_id": "ROW-2026-0048/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0049",
+   "card_id": "ROW-2026-0049/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0050",
+   "card_id": "ROW-2026-0050/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0051",
+   "card_id": "ROW-2026-0051/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0052",
+   "card_id": "ROW-2026-0052/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0053",
+   "card_id": "ROW-2026-0053/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0054",
+   "card_id": "ROW-2026-0054/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0090",
+   "card_id": "ROW-2026-0090/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0092",
+   "card_id": "ROW-2026-0092/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0093",
+   "card_id": "ROW-2026-0093/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0094",
+   "card_id": "ROW-2026-0094/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0095",
+   "card_id": "ROW-2026-0095/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0096",
+   "card_id": "ROW-2026-0096/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0097",
+   "card_id": "ROW-2026-0097/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0098",
+   "card_id": "ROW-2026-0098/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0099",
+   "card_id": "ROW-2026-0099/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0100",
+   "card_id": "ROW-2026-0100/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0101",
+   "card_id": "ROW-2026-0101/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0102",
+   "card_id": "ROW-2026-0102/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0103",
+   "card_id": "ROW-2026-0103/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0104",
+   "card_id": "ROW-2026-0104/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0105",
+   "card_id": "ROW-2026-0105/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0106",
+   "card_id": "ROW-2026-0106/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0107",
+   "card_id": "ROW-2026-0107/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0108",
+   "card_id": "ROW-2026-0108/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0109",
+   "card_id": "ROW-2026-0109/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0110",
+   "card_id": "ROW-2026-0110/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0111",
+   "card_id": "ROW-2026-0111/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0112",
+   "card_id": "ROW-2026-0112/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0113",
+   "card_id": "ROW-2026-0113/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0114",
+   "card_id": "ROW-2026-0114/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0115",
+   "card_id": "ROW-2026-0115/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0116",
+   "card_id": "ROW-2026-0116/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0117",
+   "card_id": "ROW-2026-0117/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0118",
+   "card_id": "ROW-2026-0118/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0119",
+   "card_id": "ROW-2026-0119/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0120",
+   "card_id": "ROW-2026-0120/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0121",
+   "card_id": "ROW-2026-0121/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0122",
+   "card_id": "ROW-2026-0122/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0123",
+   "card_id": "ROW-2026-0123/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0124",
+   "card_id": "ROW-2026-0124/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0125",
+   "card_id": "ROW-2026-0125/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0126",
+   "card_id": "ROW-2026-0126/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0127",
+   "card_id": "ROW-2026-0127/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0129",
+   "card_id": "ROW-2026-0129/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0133",
+   "card_id": "ROW-2026-0133/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0135",
+   "card_id": "ROW-2026-0135/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: the propositions and their hypotheses (H2) are in vol C, not in the row"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0136",
+   "card_id": "ROW-2026-0136/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0137",
+   "card_id": "ROW-2026-0137/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0138",
+   "card_id": "ROW-2026-0138/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0139",
+   "card_id": "ROW-2026-0139/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: the proposed bridge formula is in vol D 7.2; the row states only its shape"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0140",
+   "card_id": "ROW-2026-0140/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0141",
+   "card_id": "ROW-2026-0141/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0142",
+   "card_id": "ROW-2026-0142/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0143",
+   "card_id": "ROW-2026-0143/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0144",
+   "card_id": "ROW-2026-0144/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0145",
+   "card_id": "ROW-2026-0145/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0146",
+   "card_id": "ROW-2026-0146/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0147",
+   "card_id": "ROW-2026-0147/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0149",
+   "card_id": "ROW-2026-0149/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; a verifier implementing the declared search domain, blocked definition: the generation rule and the manifest are in vol E 6; neither is here"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0150",
+   "card_id": "ROW-2026-0150/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0151",
+   "card_id": "ROW-2026-0151/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0152",
+   "card_id": "ROW-2026-0152/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0153",
+   "card_id": "ROW-2026-0153/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0154",
+   "card_id": "ROW-2026-0154/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0155",
+   "card_id": "ROW-2026-0155/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0156",
+   "card_id": "ROW-2026-0156/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0157",
+   "card_id": "ROW-2026-0157/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0158",
+   "card_id": "ROW-2026-0158/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0159",
+   "card_id": "ROW-2026-0159/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0160",
+   "card_id": "ROW-2026-0160/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0161",
+   "card_id": "ROW-2026-0161/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0162",
+   "card_id": "ROW-2026-0162/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0163",
+   "card_id": "ROW-2026-0163/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0164",
+   "card_id": "ROW-2026-0164/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0165",
+   "card_id": "ROW-2026-0165/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0166",
+   "card_id": "ROW-2026-0166/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0167",
+   "card_id": "ROW-2026-0167/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0168",
+   "card_id": "ROW-2026-0168/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0169",
+   "card_id": "ROW-2026-0169/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0170",
+   "card_id": "ROW-2026-0170/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0171",
+   "card_id": "ROW-2026-0171/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "a judgement slot: the ratification policy records that no fixed command can decide it; it must leave the task surface, not gain a command"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0172",
+   "card_id": "ROW-2026-0172/DERIVED-01",
+   "tier": "T3",
+   "fix_kind": "data",
+   "blocking": "a refutation slot without a defined candidate space; registrar ratification of the transcribed slot, pinned_command, expected_output"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0001",
+   "card_id": "ROW-2026-0001/O1",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出制品地址可解析且时间戳与声明一致的独立核验); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0001",
+   "card_id": "ROW-2026-0001/O5",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (声明中的形式化定理陈述哈希与本行目标命题表述哈希一致); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0001",
+   "card_id": "ROW-2026-0001/O6",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (干净环境可复现检查器结果，或 k 个独立核验路径一致); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0009",
+   "card_id": "ROW-2026-0009/T2-dual",
+   "tier": "T1",
+   "fix_kind": "code",
+   "blocking": "the checker resolves a git tag over the network; offline it must read the tag from the clone, otherwise the verdict rides on transport"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0002",
+   "card_id": "ROW-2026-0002/D1",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出 P=NP 或 P≠NP 的判决性证明证书（含协议）); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0002",
+   "card_id": "ROW-2026-0002/D2",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出可复现的核验程序与环境哈希); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0004",
+   "card_id": "ROW-2026-0004/F",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (固定统一编码 F); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0005",
+   "card_id": "ROW-2026-0005/Pi1",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出 TOT Π₂ 完全的推导证书；必须先固定编码方案); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0005",
+   "card_id": "ROW-2026-0005/U1",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出可由第三方重跑的形式化核验程序与环境哈希); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0007",
+   "card_id": "ROW-2026-0007/Pi-decisive",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (给出判决性归约协议（含可复核证书）；本槽闭合前不解除 SUSPENDED); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0007",
+   "card_id": "ROW-2026-0007/Consistency",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (解决 0.71 s / 0.71 ms 的量纲未对齐：取得原始实验日志、统一单位后重报；在此之前不得把两数称为同一实验的对照); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0015",
+   "card_id": "ROW-2026-0015/L2-excl-rigidity",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (Weaken each premise (primitive recursive coding; coverage of counterexample positions; reliable Sigma-1 system) and show where rigidity fails.); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0010",
+   "card_id": "ROW-2026-0010/L2-excl-unbounded",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "blocking": "no artifact stands behind the obligation (For each weakened variant demonstrate failure or collapse; register the exclusion in L2 with the exact dropped premise.); a checker written today would produce a verdict nobody has earned"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0001",
+   "card_id": "PHY-0001/measure",
+   "tier": "T2",
+   "fix_kind": "code",
+   "blocking": "the command names a test module that does not exist in the repository"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0002",
+   "card_id": "PHY-0002/measure",
+   "tier": "T2",
+   "fix_kind": "code",
+   "blocking": "the command names a test module that does not exist in the repository"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0003",
+   "card_id": "PHY-0003/measure",
+   "tier": "T2",
+   "fix_kind": "code",
+   "blocking": "the command names a test module that does not exist in the repository"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0004",
+   "card_id": "PHY-0004/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0005",
+   "card_id": "PHY-0005/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0006",
+   "card_id": "PHY-0006/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0007",
+   "card_id": "PHY-0007/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0008",
+   "card_id": "PHY-0008/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0009",
+   "card_id": "PHY-0009/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0010",
+   "card_id": "PHY-0010/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0011",
+   "card_id": "PHY-0011/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0012",
+   "card_id": "PHY-0012/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0013",
+   "card_id": "PHY-0013/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0014",
+   "card_id": "PHY-0014/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0015",
+   "card_id": "PHY-0015/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0016",
+   "card_id": "PHY-0016/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0017",
+   "card_id": "PHY-0017/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0018",
+   "card_id": "PHY-0018/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0019",
+   "card_id": "PHY-0019/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0020",
+   "card_id": "PHY-0020/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0021",
+   "card_id": "PHY-0021/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0022",
+   "card_id": "PHY-0022/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0023",
+   "card_id": "PHY-0023/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0024",
+   "card_id": "PHY-0024/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0025",
+   "card_id": "PHY-0025/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0026",
+   "card_id": "PHY-0026/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0027",
+   "card_id": "PHY-0027/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0028",
+   "card_id": "PHY-0028/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0029",
+   "card_id": "PHY-0029/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0030",
+   "card_id": "PHY-0030/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0031",
+   "card_id": "PHY-0031/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0032",
+   "card_id": "PHY-0032/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0033",
+   "card_id": "PHY-0033/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0034",
+   "card_id": "PHY-0034/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0035",
+   "card_id": "PHY-0035/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0036",
+   "card_id": "PHY-0036/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0037",
+   "card_id": "PHY-0037/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0038",
+   "card_id": "PHY-0038/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0039",
+   "card_id": "PHY-0039/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0040",
+   "card_id": "PHY-0040/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0041",
+   "card_id": "PHY-0041/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0042",
+   "card_id": "PHY-0042/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0043",
+   "card_id": "PHY-0043/measure",
+   "tier": "T3",
+   "fix_kind": "none",
+   "blocking": "the row states no frozen command exists: an open problem or an inventory registration, not a task"
+  },
+  {
+   "register": "physics",
+   "row_id": "PHY-0044",
+   "card_id": "PHY-0044/measure",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "blocking": "no command form recognised"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0001",
+   "card_id": "FAL-0001/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is CMB-S4, LiteBIRD; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0002",
+   "card_id": "FAL-0002/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is LISA, BBO, 21cm intensity mapping; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0003",
+   "card_id": "FAL-0003/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is LISA, BBO; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0004",
+   "card_id": "FAL-0004/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is public CMB small-scale anisotropy data; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0005",
+   "card_id": "FAL-0005/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is judgment-corpus AI判词2/3 public task-flow and judgment-service ledger; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0006",
+   "card_id": "FAL-0006/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is judgment-corpus AI判词2/3 public task-flow and judgment-service ledger; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0007",
+   "card_id": "FAL-0007/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is judgment-corpus AI判词2/3 public task-flow and judgment-service ledger; waits on a public data release"
+  },
+  {
+   "register": "falsification",
+   "row_id": "FAL-0008",
+   "card_id": "FAL-0008/verdict",
+   "tier": "T3",
+   "fix_kind": "external",
+   "blocking": "probe is judgment-corpus AI判词2/3 public task-flow and judgment-service ledger; waits on a public data release"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0006",
+   "card_id": "ROW-2026-0006/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "blocking": "closed; not part of the solvable denominator"
+  }
+ ]
+}
