@@ -1,0 +1,73 @@
+{
+  "row_id": "ROW-2026-0178",
+  "object_registration": {
+    "class": "S",
+    "name": "AV-06: Compressing the ledger head on a restricted class",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "ai-verdicts-corpus",
+    "field": "mathematics",
+    "text": "M:§8.4 第二条：定理 6.2(iii) 排除的是「对所有 S」存在比 Δ* 更小的判定数据（最坏情形 Θ(2^n/√n)）；「对受限的 S 类能否压缩」未决。",
+    "statement_en": "M:§8.4 item two: Thm 6.2(iii) excludes a decision datum smaller than the full differential family 'for all S' (worst case Theta(2^n/sqrt(n))); whether one exists for a restricted class of S is undecided.",
+    "source_anchor": "ai-verdicts-corpus/QUESTIONS.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"AV-06\"",
+    "source_quote": "for a restricted class of S",
+    "source_frozen_at": "2026-12-10T14:33:29+08:00",
+    "volume_anchor": "ai-verdicts-corpus/attachments/text/AV-M.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"for a restricted class of S\"",
+    "volume_pdf": "ai-verdicts-corpus/attachments/AI Verdicts M;  The Register of Verdicts - Differential Transversals, the Antichain Normal Form, and the Cost of the Ledger Head.pdf",
+    "volume_pdf_sha256": "f2526bab1887ae5914637b1f3ba2dc7e2411da1e1e9b5e81a2b7648404f10367",
+    "provenance": {
+      "corpus": "ai-verdicts-corpus",
+      "commit": "b432d2ed23ad925135e48b5aa97496308eef8f7e",
+      "volume": "M",
+      "cell": "AV-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "M:§8.4 第二条：定理 6.2(iii) 排除的是「对所有 S」存在比 Δ* 更小的判定数据（最坏情形 Θ(2^n/√n)）；「对受限的 S 类能否压缩」未决。",
+    "statement_en": "M:§8.4 item two: Thm 6.2(iii) excludes a decision datum smaller than the full differential family 'for all S' (worst case Theta(2^n/sqrt(n))); whether one exists for a restricted class of S is undecided.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a restricted class with a strictly smaller equivalent decision datum plus its decision procedure; or a proof that none exists inside the classes Thm 9.1 covers",
+    "failure_branch_pays": "the compressed datum and its procedure, or the no-go",
+    "source_anchor_zh": "ai-verdicts-corpus/attachments/text/AV-M.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"for a restricted class of S\"",
+    "truth_note": "the corpus records the question; it makes no claim that the volume's surrounding thesis is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: ai-verdicts-corpus/QUESTIONS.md AV-06 @b432d2ed23; text track AV-M.md",
+      "L1": "partial: question, receipt shape and refutation shape stated",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open list",
+      "refutation shape stated",
+      "source anchor pinned to a corpus commit",
+      "receipt shape stated in AGENT-FACING.md"
+    ],
+    "missing": [
+      "the exact computation and its trace"
+    ]
+  },
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "decision procedure on combinatorial registers"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-10T14:33:29+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "M:§8.4 item two; worst-case exclusion already proved, restricted-class question open."
+    }
+  ]
+}

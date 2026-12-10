@@ -1,0 +1,73 @@
+{
+  "row_id": "ROW-2026-0179",
+  "object_registration": {
+    "class": "S",
+    "name": "AV-07: Computable collapse threshold under majority mutation",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "ai-verdicts-corpus",
+    "field": "mathematics",
+    "text": "G:App-G G.1（[Program]，未开跑）：多数突变下的生态崩溃是否有可计算阈值。K2:§1 给出的是单主体突变比例的均场阈值 θ*=bn*/(c_m+bn*)；多数突变是多主体博弈，非均场，两者不可混。",
+    "statement_en": "G:App-G G.1 ([Program]): whether ecological collapse under a majority mutation has a computable threshold. K2 supplies a mean-field threshold for the single-subject mutation fraction; the majority case is a game among actors, not a mean field.",
+    "source_anchor": "ai-verdicts-corpus/QUESTIONS.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"AV-07\"",
+    "source_quote": "whether the ecological collapse under a majority mutation has a",
+    "source_frozen_at": "2026-12-10T14:33:29+08:00",
+    "volume_anchor": "ai-verdicts-corpus/attachments/text/AV-G.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"whether the ecological collapse under a majority mutation has a\"",
+    "volume_pdf": "ai-verdicts-corpus/attachments/AI Verdicts G;  The Arms Race of Verification - Coevolutionary Dynamics of Solvers and Checkers.pdf",
+    "volume_pdf_sha256": "252db8598a437581b06acbe3cb80219b5fcfdd70b2f45401073a15a8baac4831",
+    "provenance": {
+      "corpus": "ai-verdicts-corpus",
+      "commit": "b432d2ed23ad925135e48b5aa97496308eef8f7e",
+      "volume": "G",
+      "cell": "AV-07"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "G:App-G G.1（[Program]，未开跑）：多数突变下的生态崩溃是否有可计算阈值。K2:§1 给出的是单主体突变比例的均场阈值 θ*=bn*/(c_m+bn*)；多数突变是多主体博弈，非均场，两者不可混。",
+    "statement_en": "G:App-G G.1 ([Program]): whether ecological collapse under a majority mutation has a computable threshold. K2 supplies a mean-field threshold for the single-subject mutation fraction; the majority case is a game among actors, not a mean field.",
+    "settlement_certificate_class": "Sigma",
+    "d_deficit": 0,
+    "refutation_shape": "a registered payoff family with no threshold (pass rate non-monotone in the mutation fraction); or a threshold table whose one-actor limit disagrees with K2's theta*",
+    "failure_branch_pays": "the threshold table with the payoff matrix printed, or a no-threshold family",
+    "source_anchor_zh": "ai-verdicts-corpus/attachments/text/AV-G.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"whether the ecological collapse under a majority mutation has a\"",
+    "truth_note": "the corpus records the question; it makes no claim that the volume's surrounding thesis is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: ai-verdicts-corpus/QUESTIONS.md AV-07 @b432d2ed23; text track AV-G.md",
+      "L1": "partial: question, receipt shape and refutation shape stated",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open list",
+      "refutation shape stated",
+      "source anchor pinned to a corpus commit",
+      "receipt shape stated in AGENT-FACING.md"
+    ],
+    "missing": [
+      "the exact computation and its trace"
+    ]
+  },
+  "budget": {
+    "t": "days",
+    "L": "1 row",
+    "k": "1",
+    "E": "enumeration over a registered two-by-two payoff family"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-10T14:33:29+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "G:App-G G.1. Restart condition asks for a measured record of simultaneous switching; that record is a stipulated input table, not an observation of nature, hence math not falsification."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "row_id": "ROW-2026-0173",
+  "object_registration": {
+    "class": "S",
+    "name": "AV-01: Number of intersection-closed families (closed form)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "ai-verdicts-corpus",
+    "field": "mathematics",
+    "text": "n 元集合上逐位与封闭（交闭）的族，其总数在 n=2,3,4 为 14,122,4960，其中含最小元者 8,90,4542；M2 明言该数列无已知闭式，只报数并声明枚举约定。问：闭式、递推或可判定核在哪一侧？n=5 一项能否在桌面算力内定出？",
+    "statement_en": "The number of families on an n-set closed under bitwise and is 14, 122, 4960 for n=2,3,4 (8, 90, 4542 of them contain the minimal element); M2 states no closed form is known. Does a closed form / recurrence exist, and is the n=5 term reachable at desktop scale?",
+    "source_anchor": "ai-verdicts-corpus/QUESTIONS.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"AV-01\"",
+    "source_quote": "these numbers have no known closed form",
+    "source_frozen_at": "2026-12-10T14:33:29+08:00",
+    "volume_anchor": "ai-verdicts-corpus/attachments/text/AV-M2.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"these numbers have no known closed form\"",
+    "volume_pdf": "ai-verdicts-corpus/attachments/AI Verdicts M2;  The Intersection-Closed Structure of the Register Space and the Counting of Transversals.pdf",
+    "volume_pdf_sha256": "456830724e7329b6ac8800cbf39fd124272c6ee9215665116743e357bc58695d",
+    "provenance": {
+      "corpus": "ai-verdicts-corpus",
+      "commit": "b432d2ed23ad925135e48b5aa97496308eef8f7e",
+      "volume": "M2",
+      "cell": "AV-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "n 元集合上逐位与封闭（交闭）的族，其总数在 n=2,3,4 为 14,122,4960，其中含最小元者 8,90,4542；M2 明言该数列无已知闭式，只报数并声明枚举约定。问：闭式、递推或可判定核在哪一侧？n=5 一项能否在桌面算力内定出？",
+    "statement_en": "The number of families on an n-set closed under bitwise and is 14, 122, 4960 for n=2,3,4 (8, 90, 4542 of them contain the minimal element); M2 states no closed form is known. Does a closed form / recurrence exist, and is the n=5 term reachable at desktop scale?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a closed form that reproduces 14/122/4960 and 8/90/4542 exactly and predicts the next term; or an exact recount disagreeing with any printed count on the stated convention",
+    "failure_branch_pays": "closed form, recurrence, or a disagreeing exact integer with the offending family attached",
+    "source_anchor_zh": "ai-verdicts-corpus/attachments/text/AV-M2.md@b432d2ed23ad925135e48b5aa97496308eef8f7e:\"these numbers have no known closed form\"",
+    "truth_note": "the corpus records the question; it makes no claim that the volume's surrounding thesis is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: ai-verdicts-corpus/QUESTIONS.md AV-01 @b432d2ed23; text track AV-M2.md",
+      "L1": "partial: question, receipt shape and refutation shape stated",
+      "L2": "incomplete: no independent actor has run the cell",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "present": [
+      "question mined from the volume's own open list",
+      "refutation shape stated",
+      "source anchor pinned to a corpus commit",
+      "receipt shape stated in AGENT-FACING.md"
+    ],
+    "missing": [
+      "the exact computation and its trace"
+    ]
+  },
+  "budget": {
+    "t": "hours at n<=4; unbounded for the closed form",
+    "L": "1 row",
+    "k": "1",
+    "E": "exact integer enumeration over bitmasks"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-10T14:33:29+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "M2:§1/§5. Tier-1. Recount reproduces the two columns; the shelf cell is the formula, not the recount."
+    }
+  ]
+}
