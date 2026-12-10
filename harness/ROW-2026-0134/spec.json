@@ -1,0 +1,11 @@
+{
+  "row_id": "ROW-2026-0134",
+  "slot_type": "refutation_harness",
+  "claim": "Multi-scale exact-arithmetic check of the exact power of the divergence factor (Hopf A:D-3): the factor's exponent is stated in the main theorem and is registered as needing a machine check.",
+  "search_domain": "submitted geometric scale ladders (ratio 2) of exact rational values of the divergence factor, each with the power declared by the source",
+  "verifier": "harness/ROW-2026-0134/verify.py",
+  "closure_token": "RECEIPT_OK",
+  "verifier_needs": "ladder[] of {scale, value} as exact rationals with ratio 2, plus declared_power as an integer",
+  "what_a_refutation_would_be": "any step whose recomputed ratio v_(k+1)/v_k differs from 2^p, with the ladder attached",
+  "limits": "only integer powers are decidable: for non-integer p, 2^p is irrational and a float comparison would be the very evidence the receipt forbids. The harness refuses in that case rather than guessing. A ladder is a submitted fixture, not a derivation of the factor."
+}
