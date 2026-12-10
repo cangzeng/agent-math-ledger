@@ -18,7 +18,7 @@ Usage:
 import argparse, json, os, glob, datetime, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from residual_code import classify_missing
+from residual_code import classify_missing, classify_card
 
 MISSING = None
 DERIVED = {}
@@ -26,6 +26,7 @@ PROOFS = {}
 PHYS_PROOFS = {}
 FAL_PROOFS = {}
 JUDGEMENT_ROWS = set()
+AUDIT_CODE = {}
 
 
 def load_fal_proofs(root):
@@ -325,6 +326,14 @@ def main():
     if a.math:
         load_proofs(a.math)
         load_judgement(a.math)
+        ap = os.path.join(a.math, 'data', 'admissibility-audit.json')
+        if os.path.isfile(ap):
+            try:
+                A = json.load(open(ap, encoding='utf-8'))
+                AUDIT_CODE = {c['card_id']: c.get('residual_code')
+                              for c in A.get('cards', [])}
+            except Exception:
+                AUDIT_CODE = {}
         dp = os.path.join(a.math, 'data', 'derived-slots.json')
         if os.path.isfile(dp):
             try:
@@ -344,10 +353,15 @@ def main():
     rows_total = 0
     for k, v in regs.items():
         for c in v:
-            if c['state'] == 'MATERIAL_DEBT':
-                c['residual_code'] = classify_missing(c.get('missing') or [])
+            if c['card_id'] in AUDIT_CODE:
+                c['residual_code'] = AUDIT_CODE[c['card_id']]
+            elif c['state'] == 'MATERIAL_DEBT':
+                c['residual_code'] = classify_card(
+                    {'blocked_reason': '', 'missing': c.get('missing') or []})
             elif c['state'] == 'NOT_A_TASK':
                 c['residual_code'] = 'J_LAYER'
+            elif c['state'] == 'AWAITING_DATA':
+                c['residual_code'] = 'NO_DATA'
             else:
                 c['residual_code'] = None
         json.dump({'register': k, 'cards': v, 'count': len(v)},
