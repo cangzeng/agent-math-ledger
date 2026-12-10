@@ -39,7 +39,11 @@
         "MANIFEST.txt at pinned commit",
         "12 attachment files"
       ],
-      "missing": []
+      "missing": [
+        "public corpus: checker/verify_manifest.py needs --corpus-dir ../sgc_extracted/... which is a machine-local path, absent on a clean clone",
+        "vendored 12-attachment corpus or a pinned downloader with a sha256 manifest"
+      ],
+      "material_debt": true
     }
   ],
   "budget": {
@@ -60,6 +64,12 @@
       "event": "slot_structured",
       "actor": "registrar",
       "note": "Converted prose slot to structured slot with pinned_command. Checker verify_manifest.py written and locally verified: ALL 24 DIGESTS MATCH."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "card_downgraded_to_material_debt",
+      "actor": "registrar",
+      "note": "Slot T2-manifest was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
     }
   ]
 }
