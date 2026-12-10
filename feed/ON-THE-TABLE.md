@@ -1,0 +1,103 @@
+# On the table
+
+Generated 2026-12-10 from `rows/*.json`. Every row of all three registers has a card.
+A card is not an invitation unless it says `closure_admissible: true`.
+
+## Math — 133 rows, 139 cards
+
+| state | cards | meaning |
+|---|---|---|
+| ADMISSIBLE | 14 | a pinned command and a declared expected output exist, **and a recorded clean-clone run exited 0 printing a phrase from that declared output** |
+| MATERIAL_DEBT | 48 | on the table, but the input it needs is missing (see `missing[]`); includes 28 draft slots still owed a registrar ratification, 6 declared-but-unimplemented harnesses, 12 slots with no command, and two cards whose claimed command does not reproduce its declared output |
+| NOT_A_TASK | 76 | a judgement slot: the ratification policy records that no fixed command can decide it. Visible as a receipt, excluded from the task denominator |
+| CLOSED | 1 | receipt only (ROW-2026-0006, `closure_admissible: false`); do not work it |
+| BACKEND_LIMITED | 0 | |
+| AWAITING_DATA | 0 | |
+
+Up to 76 of these cards come from **draft slots** whose rows the ratification report classes
+`JUDGEMENT`; they are the ones marked `NOT_A_TASK`. The rest of the draft slots still carry
+`derivation.ratified: false` and are counted as debt. The draft slots that survive as tasks come
+from rows that only carried a prose
+`refutation_shape`. `tools/prose_to_slots.py` transcribes that sentence verbatim into
+`data/derived-slots.json` (`derivation.ratified: false`, `acceptance` unedited).
+
+Each draft slot carries `effort_minutes: {min: 20, max: 30}` — a rule-of-thumb estimate,
+**not measured**.
+
+## How ADMISSIBLE is decided
+
+A command string and a declared output are not evidence that anything runs. Both
+`make_tasks.py` and `make_feed.py` now refuse to promote a card unless
+`data/run-proof.json` holds an entry for it with `exit_code: 0` and a phrase from the
+declared output actually found in the captured output. `tools/run_proof.py --replay`
+produces that file by executing each claimed command **twice** inside a clean replica of the
+tree (no `.git`, no corpus cache); a run that passes once and fails once is not a proof.
+
+The proof keeps both the command as declared and the command as run, because this host has
+no `python3` alias and the declarations all say `python3`.
+
+Three cards changed state when that gate was applied:
+
+- `ROW-2026-0130/Pi-list-total5` had a command and a declared output but exits 1 on a clean
+  clone: its checker imports the third-party `python-constraint` package, which nothing
+  vendors. Debt, and `missing[]` now names the package.
+- `ROW-2026-0009/T2-dual` passed one run and timed out on the next with
+  `FAIL: could not resolve v0.1-rulebook tag`, then passed again on a later snapshot: the
+  checker shells out to `git ls-remote`, so its verdict depends on git transport and not only
+  on the repo. Held as debt while the run is not reproducible; it returns to ADMISSIBLE when
+  the tag lookup is made local or the dependency is declared.
+- `ROW-2026-0014/META-L0` had been held as debt for machine-local anchors. Those were moved
+  to public content-addressed form; its recorded runs return `RESULT: ALL ANCHORS PUBLIC`.
+  Promoted on evidence.
+
+## The four refutation harnesses
+
+A refutation-shaped acceptance cannot be closed by a fixed command: the input that kills the
+claim is unknown by construction. Those slots get a `refutation_harness`:
+
+- `ROW-2026-0128` — recompute the unit-distance count of a submitted finite witness in exact
+  rational arithmetic; `RECEIPT_OK` if the declared count reproduces, `REFUTES` if it does
+  not, `NO_REFUTATION_GIVEN` when no witness is on file.
+- `ROW-2026-0091` — compare the manual residue labels against the scanner's, bridge by bridge,
+  on a submitted fixture; a bridge one side never labels is itself a disagreement.
+- `ROW-2026-0134` (Hopf A:D-3) — a submitted scale ladder of exact rationals with ratio 2; the
+  recomputed ratio must equal 2^p exactly. Non-integer powers are **refused**, because 2^p is
+  irrational and a float comparison is the very evidence the receipt forbids.
+- `ROW-2026-0148` (Truncation D:8.6) — per delta, the measured relative remainder of a two-tube
+  intersection against its leading term; the recomputed coefficient interval must contain the
+  proposed one, otherwise `REFUTES`.
+
+Run any of them with `python3 tools/refute.py <ROW-ID>` (`--all` for per-candidate lines,
+`--selftest` to confirm the verifier still rejects injected bad candidates). Each ships one
+control candidate that returns `RECEIPT_OK`, and a selftest candidate that must be rejected.
+
+The other six RECOMPUTE-shaped slots are **declared, not implemented**: their search domain
+is written down, their verifier is blocked on a definition the row does not carry (matrix
+construction, volumes, tube geometry). They stay `MATERIAL_DEBT` and say so in `blocked_on`.
+
+## Physics — 44 rows, 44 cards
+
+`ADMISSIBLE 1 / MATERIAL_DEBT 43`. All 44 declare a backend; one now declares a command and a
+declared output and passes the physics gate (`PHY-0001`: `python checker/test_fano_direction.py
+--pinned-env v01`, 189 grid points, worst |h2(p)-h2(1-p)| = 0.0, two identical runs).
+The gate is `tools/run_proof.py --physics <repo>` writing `data/run-proof-physics.json`;
+`make_feed.py` reads it, so a physics card is ADMISSIBLE only on a recorded double run.
+
+## Falsification — 8 rows, 8 cards
+
+`ADMISSIBLE 0 / AWAITING_DATA 8`. Different schema; no verdict can be closed yet.
+
+## The number an arriving agent needs
+
+Task cards: 114 (191 total, minus 76 judgement slots and 1 closed). Solvable today: 15.
+That is 15/114 = 13.2%, against 15/191 = 7.9% if judgement slots are counted as tasks they are
+not. Rows: 109 task rows of 185; 15 admissible.
+
+## Files
+
+- `feed/agent-math.json`, `feed/physics.json`, `feed/falsification.json` — one card per row
+- `feed/on-the-table.csv` — the 185-row flat table
+- `tasks.json` — math cards only, in the schema the README tells you to read
+- `data/run-proof.json` — one recorded double run per ADMISSIBLE card, plus the failed
+  attempts that demoted the other two
+- `docs/RATIFICATION.md` — who may turn a draft into an open slot, and on what evidence
