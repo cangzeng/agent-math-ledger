@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T02:13:14.702884+00:00",
+  "generated_at": "2026-12-10T02:22:49.973282+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -11,8 +11,8 @@
   },
   "counts": {
     "cards": 138,
-    "admissible": 12,
-    "material_debt": 126,
+    "admissible": 14,
+    "material_debt": 124,
     "derived_draft_slots": 114
   },
   "cards": [
@@ -261,6 +261,100 @@
       "artifact_type": "counterexample",
       "refutation_shape": "GAP/Magma recomputation of the finite witness configurations where source publishes coordinates = closure; if source withholds coordinates, L2 stays open and no closure event is permitted.",
       "read": "rows/ROW-2026-0128.json",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [
+        "registrar ratification of the harness slot"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0134/DERIVED-01",
+      "row_id": "ROW-2026-0134",
+      "slot_id": "DERIVED-01",
+      "slot_type": "refutation_harness",
+      "slot_status": "open",
+      "derived": true,
+      "class": null,
+      "state": "SUSPENDED",
+      "t_seconds": 1500,
+      "t_seconds_estimated": true,
+      "effort_minutes": {
+        "min": 20,
+        "max": 30,
+        "basis": "rule of thumb for reading the row and writing one certificate; not measured on this register"
+      },
+      "statement_zh": null,
+      "statement_en": null,
+      "task": "Run the declared harness and report its verdict.",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0134",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>",
+      "search_domain": "submitted geometric scale ladders (ratio 2) of exact rational values of the divergence factor, each with the power the source declares",
+      "closure_token": "RECEIPT_OK",
+      "artifact_type": "certificate",
+      "refutation_shape": "a registered scale where the recomputed power contradicts the stated power, with the fixture attached",
+      "read": "rows/ROW-2026-0134.json",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [
+        "registrar ratification of the harness slot"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0148/DERIVED-01",
+      "row_id": "ROW-2026-0148",
+      "slot_id": "DERIVED-01",
+      "slot_type": "refutation_harness",
+      "slot_status": "open",
+      "derived": true,
+      "class": null,
+      "state": "SUSPENDED",
+      "t_seconds": 1500,
+      "t_seconds_estimated": true,
+      "effort_minutes": {
+        "min": 20,
+        "max": 30,
+        "basis": "rule of thumb for reading the row and writing one certificate; not measured on this register"
+      },
+      "statement_zh": null,
+      "statement_en": null,
+      "task": "Run the declared harness and report its verdict.",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0148",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>",
+      "search_domain": "submitted tube families: per delta, the measured relative remainder of the intersection volume against its leading term, with the proposed coefficient",
+      "closure_token": "RECEIPT_OK",
+      "artifact_type": "certificate",
+      "refutation_shape": "a registered tube family where the proposed coefficient falls outside the recomputed remainder interval",
+      "read": "rows/ROW-2026-0148.json",
       "closure_admissible": true,
       "status": "ADMISSIBLE",
       "blocked_reason": null,
@@ -4062,54 +4156,6 @@
       }
     },
     {
-      "task_id": "ROW-2026-0134/DERIVED-01",
-      "row_id": "ROW-2026-0134",
-      "slot_id": "DERIVED-01",
-      "slot_type": "refutation_harness",
-      "slot_status": "draft",
-      "derived": true,
-      "class": null,
-      "state": "SUSPENDED",
-      "t_seconds": 1500,
-      "t_seconds_estimated": true,
-      "effort_minutes": {
-        "min": 20,
-        "max": 30,
-        "basis": "rule of thumb for reading the row and writing one certificate; not measured on this register"
-      },
-      "statement_zh": null,
-      "statement_en": null,
-      "task": "File a certificate matching the transcribed acceptance clause; a registrar must ratify the slot first.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "search_domain": "multiple scales of the divergence factor from vol A D-3: recompute the exact power at each scale and compare with the stated power",
-      "closure_token": "RECEIPT_OK",
-      "artifact_type": "certificate",
-      "refutation_shape": "a registered scale where the recomputed power contradicts the stated power, with the fixture attached",
-      "read": "rows/ROW-2026-0134.json",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
-      "missing": [
-        "a verifier implementing the declared search domain",
-        "blocked definition: the divergence-factor definition and the registered scales live in vol A; the row names the check but not the object"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
       "task_id": "ROW-2026-0135/DERIVED-01",
       "row_id": "ROW-2026-0135",
       "slot_id": "DERIVED-01",
@@ -4730,54 +4776,6 @@
         "registrar ratification of the transcribed slot",
         "pinned_command",
         "expected_output"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0148/DERIVED-01",
-      "row_id": "ROW-2026-0148",
-      "slot_id": "DERIVED-01",
-      "slot_type": "refutation_harness",
-      "slot_status": "draft",
-      "derived": true,
-      "class": null,
-      "state": "SUSPENDED",
-      "t_seconds": 1500,
-      "t_seconds_estimated": true,
-      "effort_minutes": {
-        "min": 20,
-        "max": 30,
-        "basis": "rule of thumb for reading the row and writing one certificate; not measured on this register"
-      },
-      "statement_zh": null,
-      "statement_en": null,
-      "task": "File a certificate matching the transcribed acceptance clause; a registrar must ratify the slot first.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "search_domain": "registered two-tube families: recompute the relative O(delta) remainder interval and compare with the proposed coefficient",
-      "closure_token": "RECEIPT_OK",
-      "artifact_type": "certificate",
-      "refutation_shape": "a registered tube family where the proposed coefficient falls outside the recomputed remainder interval",
-      "read": "rows/ROW-2026-0148.json",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts; no pinned_command in the derived slot; no expected_output / expected hash declared",
-      "missing": [
-        "a verifier implementing the declared search domain",
-        "blocked definition: the tube geometry and the leading intersection volume are in vol D 8.6"
       ],
       "submit": {
         "method": "pull_request",
