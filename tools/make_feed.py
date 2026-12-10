@@ -18,6 +18,7 @@ Usage:
 import argparse, json, os, glob, datetime
 
 MISSING = None
+DERIVED = {}
 
 
 def load(dirpath, pattern):
@@ -51,6 +52,36 @@ def math_card(r):
         opens = []
 
     if not opens:
+        d = DERIVED.get(rid)
+        closed_state = ((r.get('certificate_status') or {}).get('state') or '')
+        if closed_state in ('VERIFIED', 'REFUTED') and d is None:
+            # A closed row is on the table as a receipt, never as work.
+            return [{
+                'card_id': rid + '/closed',
+                'register': 'math', 'kind': 'certificate', 'row_id': rid,
+                'title': (obj.get('name') or prop.get('text') or '')[:140],
+                'state': 'CLOSED',
+                'row_state': closed_state,
+                'command': None,
+                'missing': [],
+                'note': 'closed row: receipt only, do not work it',
+                'read': 'rows/%s.json' % rid,
+            }]
+        if d:
+            return [{
+                'card_id': d['slot_id'],
+                'register': 'math', 'kind': 'certificate', 'row_id': rid,
+                'slot_status': 'draft',
+                'derived': True,
+                'title': (obj.get('name') or prop.get('text') or '')[:140],
+                'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+                'artifact_type': d.get('artifact_type'),
+                'acceptance': d.get('acceptance'),
+                'command': None,
+                'state': 'MATERIAL_DEBT',
+                'missing': d.get('missing') or ['registrar ratification'],
+                'read': 'rows/%s.json' % rid,
+            }]
         # prose slot row: still gets a card, honestly labelled
         return [{
             'card_id': rid + '/prose',
@@ -158,6 +189,13 @@ def main():
 
     regs = {}
     if a.math:
+        dp = os.path.join(a.math, 'data', 'derived-slots.json')
+        if os.path.isfile(dp):
+            try:
+                for s in (json.load(open(dp, encoding='utf-8')) or {}).get('slots', []):
+                    DERIVED[s['row_id']] = s
+            except Exception:
+                pass
         regs['math'] = sum((math_card(r) for r in load(os.path.join(a.math, 'rows'), '*.json')), [])
     if a.physics:
         regs['physics'] = sum((physics_card(r) for r in load(os.path.join(a.physics, 'rows'), '*.json')), [])
@@ -176,7 +214,7 @@ def main():
         'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'registers': {k: {'cards': len(v),
                           'states': {s: sum(1 for c in v if c['state'] == s)
-                                     for s in ('ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA')}}
+                                     for s in ('ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'CLOSED')}}
                       for k, v in regs.items()},
         'total_cards': total,
         'definition': {
