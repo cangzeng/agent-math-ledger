@@ -2066,9 +2066,8 @@
       "expected_sha256": null,
       "state": "MATERIAL_DEBT",
       "missing": [
-        "runtime dependency python-constraint (third-party; a clean clone has stdlib only), declared in pinned_environment but not vendored",
-        "data/ROW-2026-0130-listmap.json (source list assignment from arXiv 2609.38417 sec.2)",
-        "no recorded clean-clone run in data/run-proof.json: exit 1: ERROR: python-constraint not installed. Run: pip install python-constraint"
+        "runtime dependency python-constraint (third-party, not in the stdlib and not vendored); on this host it was installed on 2026-12-10 and the checker then exits 0, but a clean clone still exits 1 at the import",
+        "the source list assignment: CORRECTION 2026-12-10 — data/ROW-2026-0130-listmap.json IS in the repository and is byte-identical to HEAD (2877 bytes, verified through raw at d348c13), so the earlier claim that the list was missing was wrong"
       ],
       "read": "rows/ROW-2026-0130.json"
     },
