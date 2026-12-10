@@ -1,0 +1,9 @@
+{
+  "schema": "corpus-anchor/v1",
+  "repo": "cangzeng/semantic-grounding-corpus",
+  "commit": "ba7b403729e9e58fdf8abce1b4d0acaed6e908bd",
+  "manifest_sha256": "d5816c34614882761ec118eeef4ede8db70fe98121bfd501426189eebf9a2a49",
+  "manifest_entries": 24,
+  "why_not_vendored": "The register stores hash anchors only, never article text (README, 'what this repository does not do'). tools/fetch_corpus.py materialises this commit under corpus/ on demand and re-verifies the 24 digests before any checker runs.",
+  "fetch": "python3 tools/fetch_corpus.py"
+}
