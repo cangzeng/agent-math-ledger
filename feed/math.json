@@ -489,15 +489,12 @@
       "statement_en": "For odd N = 65,81,91,105,117,127 build the N^2 GF(2) constraint matrix, row-reduce, and record dim V_N, Z_N, orbit decomposition and factor tables as exact integers.",
       "artifact_type": "unspecified",
       "acceptance": "factor-condition overlap contradicting direct enumeration after recomputation",
-      "command": null,
-      "expected_output": null,
-      "search_domain": "N in {65, 81, 91, 105, 117, 127}: build the N^2 GF(2) constraint matrix of the three-dot torus ledger, row-reduce, read off dim V_N, Z_N, the orbit decomposition and the factor tables as exact integers",
+      "command": "python tools/refute.py ROW-2026-0024",
+      "expected_output": "RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>",
+      "search_domain": "N in {15, 65, 81, 91, 105, 117, 127}: build the N^2 GF(2) constraint matrix of the three-dot torus ledger from the rule x_ij + x_{i+1,j} + x_{i,j+1} = 0 (Constraint Failure Boundary D, Chapter 7), row-reduce, and read off rank, dimension, the binary coordinate ranks and the ternary vanishing set",
       "closure_token": "RECEIPT_OK",
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "a verifier implementing the declared search domain",
-        "blocked definition: the three-dot torus constraint construction (D:OP-2) is not stated in the row; without the matrix rule there is nothing to build"
-      ],
+      "state": "ADMISSIBLE",
+      "missing": [],
       "surface": "task",
       "read": "rows/ROW-2026-0024.json"
     },
