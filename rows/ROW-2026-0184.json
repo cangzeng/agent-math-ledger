@@ -1,0 +1,73 @@
+{
+ "row_id": "ROW-2026-0184",
+ "object_registration": {
+  "class": "S",
+  "name": "LT-05: Algebraic characterization of losslessness",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "ladder-of-truncation-corpus",
+  "field": "mathematics",
+  "text": "S:§9.4 陈述 9.4；边界 G-2：泄漏为零的划分能否由簇间权块行和加一个秩条件刻画，判据须与特征向量无关，并容许非零交叉块。",
+  "statement_en": "S:§9.4 Statement 9.4; boundary G-2: a partition with vanishing leakage can be characterised by the row sums of the inter-cluster weight blocks together with one rank condition; the criterion must be eigenvector-independent and allow a non-zero cross block.",
+  "source_anchor": "ladder-of-truncation-corpus/QUESTIONS.md@ff19ef764d2a049aec846bec048431f10ba9c615:\"LT-05\"",
+  "source_quote": "can be characterised by the row sums of the inter-",
+  "source_frozen_at": "2026-12-10T15:49:39+08:00",
+  "volume_anchor": "ladder-of-truncation-corpus/attachments/text/LT-S.md@ff19ef764d2a049aec846bec048431f10ba9c615:\"can be characterised by the row sums of the inter-\"",
+  "volume_pdf": "ladder-of-truncation-corpus/attachments/The Ladder of Truncation S - The Interference Form of the Coarse-Graining Ledger, the Sharp Constant, and the Minimal-Plus Law of the Ladder.pdf",
+  "volume_pdf_sha256": "00dee4e18b70f4174d4f8cea0913565eafeaaa1a03dacd5e1fae4d657db0d641",
+  "provenance": {
+   "corpus": "ladder-of-truncation-corpus",
+   "commit": "ff19ef764d2a049aec846bec048431f10ba9c615",
+   "volume": "S",
+   "cell": "LT-05"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "S:§9.4 陈述 9.4；边界 G-2：泄漏为零的划分能否由簇间权块行和加一个秩条件刻画，判据须与特征向量无关，并容许非零交叉块。",
+  "statement_en": "S:§9.4 Statement 9.4; boundary G-2: a partition with vanishing leakage can be characterised by the row sums of the inter-cluster weight blocks together with one rank condition; the criterion must be eigenvector-independent and allow a non-zero cross block.",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a partition the criterion calls lossless with positive leakage, or a lossless partition whose cross block must be zero under the criterion",
+  "failure_branch_pays": "the row-sum + rank criterion, the equivalence proof, and the non-zero-cross-block example",
+  "source_anchor_zh": "ladder-of-truncation-corpus/attachments/text/LT-S.md@ff19ef764d2a049aec846bec048431f10ba9c615:\"can be characterised by the row sums of the inter-\"",
+  "truth_note": "the corpus records the question; it makes no claim that the volume's surrounding thesis is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: ladder-of-truncation-corpus/QUESTIONS.md LT-05 @ff19ef764d2a; text track LT-S.md",
+   "L1": "partial: question, receipt shape and refutation shape stated",
+   "L2": "incomplete: no independent actor has run the cell",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": {
+  "present": [
+   "question mined from the volume's own open list",
+   "refutation shape stated",
+   "source anchor pinned to a corpus commit",
+   "receipt shape stated in AGENT-FACING.md"
+  ],
+  "missing": [
+   "the exact proof / computation and its trace"
+  ]
+ },
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "criterion check over the registered n <= 5 weighted-chain pairs"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-10T15:49:39+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Mined from S's own programme list. Flow consistency is sufficient and not necessary; row sums must not be equated with losslessness."
+  }
+ ]
+}
