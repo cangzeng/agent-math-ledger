@@ -1,8 +1,11 @@
 {
-  "schema": "ledger-feed/v2",
-  "generated_at": "2026-12-10T06:24:26.622556+00:00",
+  "schema": "ledger-feed/v3",
+  "generated_at": "2026-12-10T08:17:31.160968+00:00",
+  "this_repository": "cangzeng/agent-math-ledger",
   "registers": {
     "math": {
+      "repository": "cangzeng/agent-math-ledger",
+      "feed": "https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/feed/agent-math.json",
       "cards": 139,
       "states": {
         "ADMISSIBLE": 15,
@@ -14,31 +17,42 @@
       }
     },
     "physics": {
+      "repository": "cangzeng/agent-physics-ledger",
+      "feed": "https://raw.githubusercontent.com/cangzeng/agent-physics-ledger/main/feed/agent-physics.json",
       "cards": 44,
       "states": {
-        "ADMISSIBLE": 1,
-        "MATERIAL_DEBT": 43,
+        "ADMISSIBLE": 2,
+        "MATERIAL_DEBT": 2,
         "BACKEND_LIMITED": 0,
         "AWAITING_DATA": 0,
-        "NOT_A_TASK": 0,
+        "NOT_A_TASK": 40,
         "CLOSED": 0
       }
     },
     "falsification": {
-      "cards": 8,
+      "repository": "cangzeng/falsification-ledger",
+      "feed": "https://raw.githubusercontent.com/cangzeng/falsification-ledger/main/feed/falsification.json",
+      "cards": 11,
       "states": {
         "ADMISSIBLE": 0,
         "MATERIAL_DEBT": 0,
         "BACKEND_LIMITED": 0,
-        "AWAITING_DATA": 8,
+        "AWAITING_DATA": 11,
         "NOT_A_TASK": 0,
         "CLOSED": 0
       }
     }
   },
-  "total_cards": 191,
+  "totals": {
+    "rows": 188,
+    "cards": 194,
+    "runnable": 17
+  },
   "definition": {
-    "on_the_table": "a row has a card naming what would settle it",
-    "runnable": "ADMISSIBLE and the command passes on a clean clone"
-  }
+    "on_the_table": "the row has a card naming what would settle it (188 of 188)",
+    "runnable": "ADMISSIBLE and the pinned command exits 0 on a fresh clone",
+    "material_debt": "card names the missing input in missing[]; do not work it yet",
+    "awaiting_data": "falsification only: threshold frozen, observation not released"
+  },
+  "regenerate": "python tools/make_feed.py --math <math> --physics <phy> --fal <fal> --out feed"
 }
