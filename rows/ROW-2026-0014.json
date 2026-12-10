@@ -1,0 +1,78 @@
+{
+ "row_id": "ROW-2026-0014",
+ "object_registration": {
+  "status": "constructed",
+  "text": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+  "statement_en": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+  "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-12.md@c41a39c7b0e27ed71bcadf2cdb23279dae77ef36:\"Statement Alignment: Dense Failure Theorems and Evidence Stratificatio\""
+ },
+ "proposition_registration": {
+  "status": "author_claimed",
+  "text": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+  "statement_en": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
+  "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-12.md@c41a39c7b0e27ed71bcadf2cdb23279dae77ef36:\"Statement Alignment: Dense Failure Theorems and Evidence Stratificatio\"",
+  "translation_debt": "English source (PDF); statement_en is the registered rendering, alignment debt remains open"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "located: anchor ATT-12",
+   "L1": "open: public mapping not applied",
+   "L2": "open: not verified",
+   "L3": "advisory: 无记录"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "META-L0",
+   "class": "L0",
+   "status": "open",
+   "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with a public commit-pinned anchor; verify prefix and sha256. L0 closure only; no state promotion.",
+   "pinned_command": "python3 checker/verify_anchors.py",
+   "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
+   "expected_output": "RESULT: ALL ANCHORS PUBLIC",
+   "est_minutes": 15,
+   "design_note": "Originally registered as six legacy rows; actual scan found one (ROW-2026-0012) with local-path anchor in object_registration. Five additional rows (0166-0170) have F:/ local paths in proposition_registration but were registered after 0014 and are out of scope. Checker verify_anchors.py written and locally verified: ALL ANCHORS PUBLIC after 0012 upgrade.",
+   "present": [
+    "legacy rows identified",
+    "public corpus commit"
+   ],
+   "missing": [],
+   "material_debt": false
+  }
+ ],
+ "budget": {
+  "t": 3600,
+  "L": 6,
+  "k": 1,
+  "E": "git; corpus commit pinned"
+ },
+ "history": [
+  {
+   "timestamp": "2026-11-28T11:00:00Z",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+  },
+  {
+   "timestamp": "2026-12-10T09:20:00Z",
+   "event": "slot_structured",
+   "actor": "registrar",
+   "note": "Converted prose slot to structured slot with pinned_command. Checker verify_anchors.py written. ROW-2026-0012 anchor upgraded from local path to public repo anchor. Note: original registration said six legacy rows; actual scan found one in scope (0012). Five additional rows (0166-0170) have F:/ local paths but were registered later and are out of scope for this card."
+  },
+  {
+   "timestamp": "2026-12-10T00:00:00+08:00",
+   "event": "card_downgraded_to_material_debt",
+   "actor": "registrar",
+   "note": "Slot META-L0 was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
+  },
+  {
+   "timestamp": "2026-12-10T03:30:00Z",
+   "event": "material_debt_cleared_after_blocker_resolved",
+   "actor": "registrar",
+   "note": "The declared blocker was 0169/0170 carrying machine-local F:/ anchors. commit cf3101b moved all 224 anchors to public content-addressed form (verify_anchors.py now checks both source_anchor and source_anchor_zh and accepts doi: prefixes). Re-run on a clean snapshot: RESULT: ALL ANCHORS PUBLIC, exit 0. Recorded in data/run-proof.json. Card promoted on evidence, not on prose."
+  }
+ ]
+}
