@@ -28,9 +28,9 @@ Cards that are not tasks were never tasks; calling them "material debt" was the 
 191 cards across three registers:
 
 - `T0` 16, `T1` 2, `T2` 14, `T3` 82, `CLOSED` 1, `J` 76.
-- By what blocks them: `none` 133, `data` 6, `definition` 41, `code` 3, `external` 8.
+- By what blocks them: `none` 133, `code` 4, `data` 5, `definition` 41, `external` 8.
 - **Task surface 114 cards**, solvable 16, so **16/114 = 14.0%**.
-- Counting all 191, 15/191 = 7.9% — the lower number is the one to quote if judgement
+- Counting all 191, 16/191 = 8.4% — the lower number is the one to quote if judgement
   slots are treated as tasks, and they are not.
 
 Per register: math 139 cards (`T0` 15, `T1` 2, `T2` 12, `T3` 34, `CLOSED` 1, `J` 76);
@@ -40,17 +40,23 @@ Rows: 185, of which 109 are task rows and 76 are judgement rows. States:
 `ADMISSIBLE` 16, `MATERIAL_DEBT` 84, `NOT_A_TASK` 76, `AWAITING_DATA` 8, `CLOSED` 1.
 16/109 = 14.7% of rows.
 
-## The 99 task cards that are not `T0`
+## The 98 task cards that are not `T0`
 
 1. **14 `T2`.** 12 slots with no command at all: they ask for a certificate nobody has
    produced (`P=NP` or its negation, a totalling derivation, a formalisation hash, a
    reproducible verifier). The missing command is a symptom; the missing artifact is the
    disease. 2 are physics rows (`PHY-0002`, `PHY-0003`) whose command names a test module
    that does not exist and whose input is undefined.
-2. **2 `T1`.** `ROW-2026-0130/Pi-list-total5` needs `data/ROW-2026-0130-listmap.json`,
-   which is not in the repository (the `python-constraint` dependency is the second
-   blocker). `ROW-2026-0009/T2-dual` resolves a git tag over the network, so its verdict
-   rides on transport.
+2. **2 `T1`.** `ROW-2026-0130/Pi-list-total5` imports `python-constraint`, which its slot
+   declares in `pinned_environment` but which is not vendored, so a clone with the stdlib
+   only exits 1 at the import. Its input is fine: `data/ROW-2026-0130-listmap.json` **is** in
+   the repository and byte-identical to HEAD (2877 bytes at `d348c13`) — the earlier note
+   that the assignment was missing was wrong. With the package installed on this host the
+   checker exits 0 and prints `RESULT: EXHAUSTED no-witness (chi''_ell = 5 confirmed)`, which
+   is the declared reading; it stays out of `T0` only because the dependency is not shipped.
+   `ROW-2026-0009/T2-dual` resolves a git tag over the network: it exited 0 twice earlier
+   today and failed once with `could not resolve v0.1-rulebook tag`, so its green is a
+   property of the transport, not of the card.
 3. **33 `T3` refutation rows, split by what is missing.** 5 name a candidate space
    (`ROW-2026-0025`, `0029`, `0135`, `0139`, `0149`) but the construction or
    recomputation rule lives in an external volume (D:OP-2, D Ch.2/App.A-E, C 8.1/8.2,
@@ -66,13 +72,16 @@ Rows: 185, of which 109 are task rows and 76 are judgement rows. States:
 
 ## What this means for "getting them on the table"
 
-Only 3 cards are blocked by code (`fix_kind: code`): `PHY-0002`, `PHY-0003` and nothing
-else among the tasks. `ROW-2026-0009` is `data`, not code: its checker clones the repo at
-tags `v0.1-rulebook` and `v0.2-rulebook`, the lane totals differ because the `rows/` trees
-differ, so offline reproducibility needs those two trees vendored. The remaining 96 are
-blocked by a definition the row does not state, a datum that is not in the repository, or
-an observation that does not exist yet. Writing more checkers would raise the count only
-by inventing verdicts.
+Four cards are blocked by code (`fix_kind: code`): `PHY-0002`, `PHY-0003`,
+`ROW-2026-0009/T2-dual` and `ROW-2026-0130/Pi-list-total5`. The last two are each one small
+piece of engineering away from `T0`, and both are honest as `T1` until it is done: 0009 needs
+the `v0.1-rulebook` and `v0.2-rulebook` trees vendored so the checker stops resolving tags
+over the network, and 0130 needs its declared CSP dependency shipped (or its checker rewritten
+against the stdlib) so a clone without site-packages can run it. The other 94 are blocked by a
+definition the row does not state (41), a datum that is not in the repository (5), an
+observation that does not exist yet (8), or the row's own statement that no frozen command
+exists (40) — the last group is a scope declaration, not a defect. Writing more checkers would
+raise the count only by inventing verdicts.
 
 ## The physics gate
 
@@ -113,8 +122,38 @@ recomputes the same numbers standalone and refutes a wrong rule.
 What it does not decide: the row's `orbit decomposition` and `factor tables` are defined
 in no text the verifier can read, so they are refused rather than guessed, and are listed
 in the card's `missing[]`. Running the same rule at the row's larger tori is cheap and
-informative: `N = 65` gives rank 4225, dimension 0, because a torus that is not a multiple
-of 3 admits only the zero configuration. `N = 127` was not attempted on this host.
+informative — `python tools/three_dot.py --scan` prints all of the following in about a second:
+
+| N | vars | rank | dim | binary rows of 7 | ternary vanishes at a≤7 |
+|---:|---:|---:|---:|---:|---|
+| 3 | 9 | 7 | 2 | 5 | 1, 2 |
+| 6 | 36 | 32 | 4 | 6 | 1, 2, 4 |
+| 9 | 81 | 79 | 2 | 5 | 1, 2, 4, 5, 7 |
+| 12 | 144 | 136 | 8 | 7 | 1, 2, 4 |
+| 15 | 225 | 211 | 14 | 7 | 1, 2, 4 |
+| 18 | 324 | 320 | 4 | 6 | 1, 2, 4, 7 |
+| 21 | 441 | 433 | 8 | 7 | 1, 2, 4 |
+| 27 | 729 | 727 | 2 | 5 | 1, 2, 4, 5, 7 |
+| 45 | 2025 | 2011 | 14 | 7 | 1, 2, 4 |
+| 63 | 3969 | 3907 | 62 | 7 | 1, 2, 4 |
+| 65 | 4225 | 4225 | **0** | 0 | 1–7 (all) |
+| 81 | 6561 | 6559 | 2 | 5 | 1, 2, 4, 5, 7 |
+| 91 | 8281 | 8275 | 6 | 6 | 1, 2, 4 |
+| 99 | 9801 | 9799 | 2 | 5 | 1, 2, 4, 5, 7 |
+| 105 | 11025 | 11005 | 20 | 7 | 1, 2, 4 |
+| 117 | 13689 | 13687 | 2 | 5 | 1, 2, 4, 5, 7 |
+| 127 | 16129 | 16003 | 126 | 7 | 1, 2, 4 |
+
+Two facts worth keeping. `N = 65` is the one degenerate case: rank equals the number of
+variables, the kernel is a single point, so binary rank is 0 and every functional vanishes —
+trivially, not structurally. It is **not** because 65 is not a multiple of 3: 91 (dim 6) and
+127 (dim 126) are not multiples of 3 either. Second, the ternary functional vanishes at every
+power of two below `N` on every torus tried (1, 2, 4, 8, 16, 32, 64), which is what
+`(1+x+y)^{2^k} = 1+x^{2^k}+y^{2^k}` predicts. Beyond the powers of two I can claim no pattern:
+5 and 7 vanish at 9, 27, 81, 99, 117 but not at 18, 45, 63, 91, 105 or 127, and neither
+`3 | N` nor `9 | N` sorts those cases. So the registered set `{1,2,4}` describes `N = 15`
+among `a ≤ 7` and does not transplant to the other five tori. Characterising that dependence
+is open work, not a missing receipt.
 
 ## Replaying the declared commands on Windows
 
