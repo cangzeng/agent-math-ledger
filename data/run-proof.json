@@ -17,7 +17,7 @@
     "matched_expected_phrase": null
    },
    "row_id": "ROW-2026-0009",
-   "seconds": 85.3,
+   "seconds": 85.4,
    "slot_id": "T2-dual",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -40,7 +40,7 @@
     "matched_expected_phrase": "RESULT: ALL CHECKS PASS"
    },
    "row_id": "ROW-2026-0011",
-   "seconds": 0.8,
+   "seconds": 0.7,
    "slot_id": "ALIGN-0005",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
@@ -63,7 +63,7 @@
     "matched_expected_phrase": "DEFECT FOUND: interior value altered"
    },
    "row_id": "ROW-2026-0012",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "slot_id": "T3-hunt-P12",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -86,7 +86,7 @@
     "matched_expected_phrase": "DEFECT FOUND: budget tuple missing field"
    },
    "row_id": "ROW-2026-0013",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "slot_id": "T3-hunt-P13",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -132,7 +132,7 @@
     "matched_expected_phrase": "RESULT: ALL CHECKS PASS"
    },
    "row_id": "ROW-2026-0016",
-   "seconds": 0.9,
+   "seconds": 0.7,
    "slot_id": "ALIGN-0001",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
@@ -155,7 +155,7 @@
     "matched_expected_phrase": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor"
    },
    "row_id": "ROW-2026-0017",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "slot_id": "T3-hunt-P17",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -178,7 +178,7 @@
     "matched_expected_phrase": "RESULT: ALL 24 DIGESTS MATCH"
    },
    "row_id": "ROW-2026-0018",
-   "seconds": 1.9,
+   "seconds": 0.8,
    "slot_id": "T2-manifest",
    "stdout_volatile": true,
    "stdout_volatile_note": "stdout carries download progress from fetch_corpus.py, so the hash is run-specific; the verdict line is what this proof compares",
@@ -259,18 +259,18 @@
    "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/exhaustive_list_total.py",
    "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\proofrun",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
-   "exit_code": 1,
-   "failure_reason": "exit 1: ERROR: python-constraint not installed. Run: pip install python-constraint",
+   "exit_code": 0,
+   "failure_reason": null,
    "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
-   "last_line": "ERROR: python-constraint not installed. Run: pip install python-constraint",
-   "matched_expected_phrase": null,
-   "output_sha256": "f269e935a1eb1c12e6db047b197568d40d19d351ff1d4a3dac935232e1b4423c",
+   "last_line": "RESULT: EXHAUSTED no-witness (chi''_ell = 5 confirmed)",
+   "matched_expected_phrase": "EXHAUSTED no-witness",
+   "output_sha256": "b31e4e910123faaf3cf0fac148af684cfca3812660af58de4bdfc20902e23925",
    "replay": {
-    "exit_code": 1,
-    "matched_expected_phrase": null
+    "exit_code": 0,
+    "matched_expected_phrase": "EXHAUSTED no-witness"
    },
    "row_id": "ROW-2026-0130",
-   "seconds": 0.4,
+   "seconds": 9.0,
    "slot_id": "Pi-list-total5",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -316,7 +316,7 @@
     "matched_expected_phrase": "STRUCT PASS"
    },
    "row_id": "ROW-2026-0131",
-   "seconds": 5.9,
+   "seconds": 6.3,
    "slot_id": "Pi-witness-partial9",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -339,7 +339,7 @@
     "matched_expected_phrase": "witness_sha256"
    },
    "row_id": "ROW-2026-0132",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "slot_id": "Pi-witness-jacobian",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
