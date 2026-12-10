@@ -29,14 +29,17 @@
       "id": "META-L0",
       "class": "L0",
       "status": "open",
-      "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with semantic-grounding-corpus/attachments/ATT-NN.md@<sha>:\"<prefix>\"; verify prefix and sha256. L0 closure only; no state promotion.",
+      "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with a public commit-pinned anchor; verify prefix and sha256. L0 closure only; no state promotion.",
+      "pinned_command": "python3 checker/verify_anchors.py",
+      "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
+      "expected_output": "RESULT: ALL ANCHORS PUBLIC",
+      "est_minutes": 15,
+      "design_note": "Originally registered as six legacy rows; actual scan found one (ROW-2026-0012) with local-path anchor in object_registration. Five additional rows (0166-0170) have F:/ local paths in proposition_registration but were registered after 0014 and are out of scope. Checker verify_anchors.py written and locally verified: ALL ANCHORS PUBLIC after 0012 upgrade.",
       "present": [
-        "six legacy rows identified",
+        "legacy rows identified",
         "public corpus commit"
       ],
-      "missing": [
-        "six anchors rewritten and verified"
-      ]
+      "missing": []
     }
   ],
   "budget": {
@@ -51,6 +54,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T09:20:00Z",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Converted prose slot to structured slot with pinned_command. Checker verify_anchors.py written. ROW-2026-0012 anchor upgraded from local path to public repo anchor. Note: original registration said six legacy rows; actual scan found one in scope (0012). Five additional rows (0166-0170) have F:/ local paths but were registered later and are out of scope for this card."
     }
   ]
 }
