@@ -1,5 +1,43 @@
 {
   "register": "math",
+  "entry_ladder": [
+    {
+      "card_id": "ROW-2026-0011/ALIGN-0005",
+      "row_id": "ROW-2026-0011",
+      "title": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "eta_minutes": 1,
+      "measured": [
+        "0.28",
+        "0.26"
+      ]
+    },
+    {
+      "card_id": "ROW-2026-0018/T2-manifest",
+      "row_id": "ROW-2026-0018",
+      "title": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+      "command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
+      "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
+      "eta_minutes": 1,
+      "measured": [
+        "0.30",
+        "0.30"
+      ]
+    },
+    {
+      "card_id": "ROW-2026-0131/Pi-witness-partial9",
+      "row_id": "ROW-2026-0131",
+      "title": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
+      "command": "python3 checker/exhaustive_0131.py",
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "eta_minutes": 1,
+      "measured": [
+        "2.85",
+        "2.84"
+      ]
+    }
+  ],
   "cards": [
     {
       "card_id": "ROW-2026-0001/O1",
@@ -269,7 +307,9 @@
       "state": "ADMISSIBLE",
       "missing": null,
       "read": "rows/ROW-2026-0011.json",
-      "residual_code": null
+      "residual_code": null,
+      "first_close": true,
+      "eta_minutes": 1
     },
     {
       "card_id": "ROW-2026-0012/T3-hunt-P12",
@@ -391,7 +431,9 @@
       "state": "ADMISSIBLE",
       "missing": null,
       "read": "rows/ROW-2026-0018.json",
-      "residual_code": null
+      "residual_code": null,
+      "first_close": true,
+      "eta_minutes": 1
     },
     {
       "card_id": "ROW-2026-0019/DERIVED-01",
@@ -2183,7 +2225,9 @@
       "state": "ADMISSIBLE",
       "missing": null,
       "read": "rows/ROW-2026-0131.json",
-      "residual_code": null
+      "residual_code": null,
+      "first_close": true,
+      "eta_minutes": 1
     },
     {
       "card_id": "ROW-2026-0132/Pi-witness-jacobian",
