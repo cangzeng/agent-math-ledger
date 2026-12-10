@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T00:11:43.235911+00:00",
+  "generated_at": "2026-12-10T00:13:54.847509+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -11,8 +11,8 @@
   },
   "counts": {
     "cards": 24,
-    "admissible": 5,
-    "material_debt": 19
+    "admissible": 6,
+    "material_debt": 18
   },
   "cards": [
     {
@@ -186,6 +186,40 @@
       }
     },
     {
+      "task_id": "ROW-2026-0016/ALIGN-0001",
+      "row_id": "ROW-2026-0016",
+      "slot_id": "ALIGN-0001",
+      "class": "L1",
+      "state": "SUSPENDED",
+      "t_seconds": 3600,
+      "statement_zh": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "statement_en": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
+      "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
+      "pinned_command": "python3 checker/align_0001.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "environment": "bilingual reader; pinned corpus commit",
+      "refutation_shape": null,
+      "read": "rows/ROW-2026-0016.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
       "task_id": "ROW-2026-0130/Pi-list-total5",
       "row_id": "ROW-2026-0130",
       "slot_id": "Pi-list-total5",
@@ -303,7 +337,7 @@
       "state": "SUSPENDED",
       "t_seconds": 1800,
       "statement_zh": "黎曼猜想：ζ 的全部非平凡零点位于 Re(s)=1/2",
-      "statement_en": "Riemann Hypothesis: every nontrivial zero of ζ lies on Re(s)=1/2.",
+      "statement_en": "Riemann Hypothesis: the real part of every nontrivial zero of the zeta function is 1/2.",
       "task": "给出制品地址可解析且时间戳与声明一致的独立核验",
       "pinned_command": null,
       "expected_residue": null,
@@ -337,7 +371,7 @@
       "state": "SUSPENDED",
       "t_seconds": 1800,
       "statement_zh": "黎曼猜想：ζ 的全部非平凡零点位于 Re(s)=1/2",
-      "statement_en": "Riemann Hypothesis: every nontrivial zero of ζ lies on Re(s)=1/2.",
+      "statement_en": "Riemann Hypothesis: the real part of every nontrivial zero of the zeta function is 1/2.",
       "task": "声明中的形式化定理陈述哈希与本行目标命题表述哈希一致",
       "pinned_command": null,
       "expected_residue": null,
@@ -371,7 +405,7 @@
       "state": "SUSPENDED",
       "t_seconds": 1800,
       "statement_zh": "黎曼猜想：ζ 的全部非平凡零点位于 Re(s)=1/2",
-      "statement_en": "Riemann Hypothesis: every nontrivial zero of ζ lies on Re(s)=1/2.",
+      "statement_en": "Riemann Hypothesis: the real part of every nontrivial zero of the zeta function is 1/2.",
       "task": "干净环境可复现检查器结果，或 k 个独立核验路径一致",
       "pinned_command": null,
       "expected_residue": null,
@@ -729,43 +763,6 @@
       "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
       "missing": [
         "six anchors rewritten and verified"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0016/ALIGN-0001",
-      "row_id": "ROW-2026-0016",
-      "slot_id": "ALIGN-0001",
-      "class": "L1",
-      "state": "SUSPENDED",
-      "t_seconds": 3600,
-      "statement_zh": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "statement_en": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "environment": "bilingual reader; pinned corpus commit",
-      "refutation_shape": null,
-      "read": "rows/ROW-2026-0016.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
-      "missing": [
-        "L1 mapping",
-        "two mistranslation exclusions"
       ],
       "submit": {
         "method": "pull_request",
