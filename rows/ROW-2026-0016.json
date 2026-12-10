@@ -30,14 +30,16 @@
       "class": "L1",
       "status": "open",
       "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
+      "pinned_command": "python3 checker/align_0001.py",
+      "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "est_minutes": 10,
+      "design_note": "Checker verifies M1 (lies on vs real part) and M2 (zeta vs the zeta function). ROW-2026-0001 statement_en was corrected: lies on->real part, zeta->the zeta function.",
       "present": [
         "statement_en filed",
         "source_anchor_zh filed"
       ],
-      "missing": [
-        "L1 mapping",
-        "two mistranslation exclusions"
-      ]
+      "missing": []
     }
   ],
   "budget": {
@@ -52,6 +54,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T09:05:00Z",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Converted prose slot to structured slot with pinned_command. Checker align_0001.py written and locally verified: ALL CHECKS PASS. ROW-2026-0001 statement_en corrected (M1+M2)."
     }
   ]
 }
