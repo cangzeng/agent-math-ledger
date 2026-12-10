@@ -18,7 +18,7 @@ if len(ROOTS) > 0: reg_root['math'] = ROOTS[0]
 if len(ROOTS) > 1: reg_root['physics'] = ROOTS[1]
 if len(ROOTS) > 2: reg_root['falsification'] = ROOTS[2]
 
-STATES = {'ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA'}
+STATES = {'ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'CLOSED'}
 problems = []
 
 index = json.load(open(os.path.join(FEED, 'index.json'), encoding='utf-8'))
@@ -68,7 +68,7 @@ for reg, root in reg_root.items():
         cs = [c for c in cards if c.get('row_id') == rid]
         best = 'ADMISSIBLE' if any(c['state'] == 'ADMISSIBLE' for c in cs) else \
                ('BACKEND_LIMITED' if any(c['state'] == 'BACKEND_LIMITED' for c in cs) else
-                ('MATERIAL_DEBT' if any(c['state'] == 'MATERIAL_DEBT' for c in cs) else 'AWAITING_DATA'))
+                ('MATERIAL_DEBT' if any(c['state'] == 'MATERIAL_DEBT' for c in cs) else 'AWAITING_DATA', 'CLOSED'))
         csv_rows.append({
             'register': reg, 'row_id': rid, 'cards': len(cs), 'best_state': best,
             'card_ids': ' '.join(c['card_id'] for c in cs),
