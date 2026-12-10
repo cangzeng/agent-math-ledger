@@ -30,7 +30,7 @@
       "class": "U",
       "status": "open",
       "task": "Fetch ATT-01..ATT-12 at pinned commit, compute sha256 byte-for-byte, compare to MANIFEST.txt. Baseline is THIS repository's MANIFEST, not the undelivered sandbox manifest.",
-      "pinned_command": "python3 checker/verify_manifest.py --corpus-dir ../sgc_extracted/cangzeng-semantic-grounding-corpus-ba7b403",
+      "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
       "pinned_environment": "python3 >=3.8, stdlib only (hashlib, argparse, os, sys)",
       "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
       "est_minutes": 5,
@@ -39,11 +39,7 @@
         "MANIFEST.txt at pinned commit",
         "12 attachment files"
       ],
-      "missing": [
-        "public corpus: checker/verify_manifest.py needs --corpus-dir ../sgc_extracted/... which is a machine-local path, absent on a clean clone",
-        "vendored 12-attachment corpus or a pinned downloader with a sha256 manifest"
-      ],
-      "material_debt": true
+      "environment": "python3 >= 3.8, stdlib only, network for the pinned corpus fetch"
     }
   ],
   "budget": {
@@ -70,6 +66,12 @@
       "event": "card_downgraded_to_material_debt",
       "actor": "registrar",
       "note": "Slot T2-manifest was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "material_debt_cleared",
+      "actor": "registrar",
+      "note": "Corpus text is not vendored. corpus/ANCHOR.json pins cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd with MANIFEST.txt sha256 d5816c34...; tools/fetch_corpus.py materialises it and re-verifies all 24 digests before the checker runs. Pin updated accordingly."
     }
   ]
 }
