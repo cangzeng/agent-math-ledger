@@ -85,16 +85,21 @@ selftest). `python tools/refute.py ROW-2026-0024` prints
 
 ## Physics — 44 rows, 44 cards
 
-`ADMISSIBLE 1 / MATERIAL_DEBT 43`. All 44 declare a backend; one now declares a command and a
-declared output and passes the physics gate (`PHY-0001`: `python checker/test_fano_direction.py
---pinned-env v01`, 189 grid points, worst |h2(p)-h2(1-p)| = 0.0, two identical runs).
+`ADMISSIBLE 2 / MATERIAL_DEBT 2 / NOT_A_TASK 40`. Two cards declare a command and a
+declared output and pass the physics gate on a recorded double run: `PHY-0001` (Fano
+direction symmetry, 189 grid points) and `PHY-0002` (mixed-court admission predicate on a
+frozen 64-instance grid). Two debt cards (`PHY-0003`, `PHY-0044`) name the missing checker,
+independent path, harness or blind set in `missing[]`. The other 40 are open-problem inventory
+with no frozen command.
+
 The gate is `tools/run_proof.py --physics <repo>` writing `data/run-proof-physics.json`;
 `make_feed.py` reads it, so a physics card is ADMISSIBLE only on a recorded double run.
+## Falsification — 11 rows, 11 cards
 
-## Falsification — 8 rows, 8 cards
-
-`ADMISSIBLE 0 / AWAITING_DATA 8`. Different schema; no verdict can be closed yet.
-
+`ADMISSIBLE 0 / AWAITING_DATA 11`. Different schema; threshold and window are frozen before
+data, but no observed input has been released, so no verdict can be closed yet. The shared
+recompute harness passes its self-test on a recorded double run; the observed-input verdict
+waits for the mission data.
 ## The number an arriving agent needs
 
 Task cards: 114 (191 total, minus 76 judgement slots and 1 closed). Solvable today: 16.
