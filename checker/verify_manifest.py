@@ -17,10 +17,18 @@ import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
-DEFAULT_CORPUS = os.path.join(
-    REPO_ROOT, "..", "sgc_extracted",
-    "cangzeng-semantic-grounding-corpus-ba7b403",
-)
+def _resolve_corpus():
+    """corpus/ if fetched, else $SGC_CORPUS_DIR, else the historical sibling checkout."""
+    env = os.environ.get("SGC_CORPUS_DIR")
+    if env and os.path.isdir(env):
+        return env
+    local = os.path.join(REPO_ROOT, "corpus")
+    if os.path.isdir(os.path.join(local, "attachments", "text")):
+        return local
+    return os.path.join(REPO_ROOT, "..", "sgc_extracted",
+                        "cangzeng-semantic-grounding-corpus-ba7b403")
+
+DEFAULT_CORPUS = _resolve_corpus()
 
 
 def sha256_file(path):
