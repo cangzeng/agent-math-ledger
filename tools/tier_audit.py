@@ -86,9 +86,10 @@ def math_verdict(card, ref_rows, jud_rows, domains=None):
                 "no artifact stands behind the obligation (%s); a checker written today "
                 "would produce a verdict nobody has earned" % (card.get("task") or ""))
     if "runtime dependency" in reason:
-        return ("T1", "data",
-                "the list assignment in data/ROW-2026-0130-listmap.json is not in the repo; "
-                "the dependency is only the second blocker")
+        return ("T1", "code",
+                "the checker imports a third-party CSP package that is declared in "
+                "pinned_environment but not vendored, so a clean clone exits 1 at the import; "
+                "the input data is in the repository")
     if reason.startswith("no recorded clean-clone run"):
         return ("T1", "code",
                 "the checker resolves a git tag over the network; offline it must read "
