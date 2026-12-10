@@ -30,14 +30,16 @@
       "class": "L1",
       "status": "open",
       "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
+      "pinned_command": "python3 checker/align_0005.py",
+      "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
+      "expected_output": "RESULT: ALL CHECKS PASS",
+      "est_minutes": 10,
+      "design_note": "Checker verifies M1 (total vs global decidability) and M2 (separation attributed to objects vs relation). ROW-2026-0005 statement_en was corrected: total->global, separation claim separated from formal objects list.",
       "present": [
         "statement_en filed",
         "source_anchor_zh filed"
       ],
-      "missing": [
-        "L1 mapping",
-        "two mistranslation exclusions"
-      ]
+      "missing": []
     }
   ],
   "budget": {
@@ -52,6 +54,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T08:50:00Z",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Converted prose slot to structured slot with pinned_command. Checker align_0005.py written and locally verified: ALL CHECKS PASS. ROW-2026-0005 statement_en corrected (M1+M2)."
     }
   ]
 }
