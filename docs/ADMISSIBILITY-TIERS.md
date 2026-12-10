@@ -27,18 +27,18 @@ Cards that are not tasks were never tasks; calling them "material debt" was the 
 
 191 cards across three registers:
 
-- `T0` 15, `T1` 2, `T2` 14, `T3` 83, `CLOSED` 1, `J` 76.
-- By what blocks them: `none` 132, `data` 7, `definition` 41, `code` 3, `external` 8.
-- **Task surface 114 cards**, solvable 15, so **15/114 = 13.2%**.
+- `T0` 16, `T1` 2, `T2` 14, `T3` 82, `CLOSED` 1, `J` 76.
+- By what blocks them: `none` 133, `data` 6, `definition` 41, `code` 3, `external` 8.
+- **Task surface 114 cards**, solvable 16, so **16/114 = 14.0%**.
 - Counting all 191, 15/191 = 7.9% — the lower number is the one to quote if judgement
   slots are treated as tasks, and they are not.
 
-Per register: math 139 cards (`T0` 14, `T1` 2, `T2` 12, `T3` 34, `CLOSED` 1, `J` 76);
+Per register: math 139 cards (`T0` 15, `T1` 2, `T2` 12, `T3` 34, `CLOSED` 1, `J` 76);
 physics 44 (`T0` 1, `T2` 2, `T3` 41); falsification 8 (`T3` 8).
 
 Rows: 185, of which 109 are task rows and 76 are judgement rows. States:
-`ADMISSIBLE` 15, `MATERIAL_DEBT` 85, `NOT_A_TASK` 76, `AWAITING_DATA` 8, `CLOSED` 1.
-15/109 = 13.8% of rows.
+`ADMISSIBLE` 16, `MATERIAL_DEBT` 84, `NOT_A_TASK` 76, `AWAITING_DATA` 8, `CLOSED` 1.
+16/109 = 14.7% of rows.
 
 ## The 99 task cards that are not `T0`
 
@@ -51,15 +51,15 @@ Rows: 185, of which 109 are task rows and 76 are judgement rows. States:
    which is not in the repository (the `python-constraint` dependency is the second
    blocker). `ROW-2026-0009/T2-dual` resolves a git tag over the network, so its verdict
    rides on transport.
-3. **34 `T3` refutation rows, split by what is missing.** 6 name a candidate space
-   (`ROW-2026-0024`, `0025`, `0029`, `0135`, `0139`, `0149`) but the construction or
+3. **33 `T3` refutation rows, split by what is missing.** 5 name a candidate space
+   (`ROW-2026-0025`, `0029`, `0135`, `0139`, `0149`) but the construction or
    recomputation rule lives in an external volume (D:OP-2, D Ch.2/App.A-E, C 8.1/8.2,
    D 7.2, E 6) and not in the repository, so `fix_kind: data`. The other 28 carry only a
    one-sentence acceptance ("a proof that…", "a counterexample where…") with no candidate
    space at all: there is nothing a verifier could recompute, so `fix_kind: definition`.
    Four other refutation rows are already `T0` because a harness exists for them
    (`ROW-2026-0128`, `0091`, `0134`, `0148`).
-4. **41 physics `T3`.** 40 state in the row itself that no frozen command exists (open
+4. **40 physics `T3`.** 40 state in the row itself that no frozen command exists (open
    problem or inventory registration). 1 has a command form the audit does not recognise.
 5. **8 falsification `T3`.** Their probe is a future public data release
    (CMB-S4/LiteBIRD, LISA/BBO, 21 cm). No code substitutes for the observation.
@@ -96,3 +96,31 @@ same rows `J` / `fix_kind: none` and writes the `task_surface` block
 No row content was edited to produce this split; the classes were already in the
 ratification report and the audit's own blocking text already said these slots must
 leave the task surface.
+
+## The first harness built from an external volume
+
+`ROW-2026-0024` sat at `data` because its slot needs the three-dot constraint matrix and
+the row never states it. Constraint Failure Boundary D states it in Chapter 7
+(`x_{i,j} + x_{i+1,j} + x_{i,j+1} = 0` on `Z_N x Z_N` over GF(2)) together with its
+registered reading at `N = 15`: rank 211, dimension 14, binary rank 2 for `a = 1..7`,
+ternary functional vanishing at `a in {1, 2, 4}`. With that in hand the harness is
+`harness/ROW-2026-0024/{spec.json, verify.py}` plus one control candidate and one
+selftest candidate; `tools/refute.py ROW-2026-0024` returns
+`RECEIPT_OK control-n15 rank=211 dim=14 binary_rank2=7 ternary_vanish=[1, 2, 4] at N=15`,
+and `--selftest` rejects a candidate that asserts rank 210. `tools/three_dot.py`
+recomputes the same numbers standalone and refutes a wrong rule.
+
+What it does not decide: the row's `orbit decomposition` and `factor tables` are defined
+in no text the verifier can read, so they are refused rather than guessed, and are listed
+in the card's `missing[]`. Running the same rule at the row's larger tori is cheap and
+informative: `N = 65` gives rank 4225, dimension 0, because a torus that is not a multiple
+of 3 admits only the zero configuration. `N = 127` was not attempted on this host.
+
+## Replaying the declared commands on Windows
+
+Three cards declare `python3 tools/fetch_corpus.py && python3 checker/...`. `cmd.exe` has
+no `&&`, so a literal replay exits 1 with "not recognized as an internal or external
+command" and the card would be demoted for a shell difference, not for its mathematics.
+`tools/run_proof.py` now runs such a chain step by step, stopping at the first non-zero
+exit, and records `chain_note` on the entry. After that fix the same 15 math cards and
+`ROW-2026-0024` pass, and the two still failing are the two known `T1` rows.
