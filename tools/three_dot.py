@@ -21,6 +21,7 @@ does not define; the tool refuses to print them rather than guess.
 Usage:
   python tools/three_dot.py                 # N = 15, the volume's registered reading
   python tools/three_dot.py --N 65          # same rule, larger torus (cost grows as N^3)
+  python tools/three_dot.py --scan          # the six N the slot names, one line each
   python tools/three_dot.py --selftest      # a wrong rule must not reproduce 211/14
 Exit 0 only when the recomputation matches the declared reading.
 """
@@ -28,6 +29,9 @@ import sys
 import time
 
 DECLARED = {"rank": 211, "dim": 14, "binary_all": 7, "ternary_set": (1, 2, 4)}
+# the six tori the slot names, plus the small ones that pin down the pattern
+SLOT_N = (65, 81, 91, 105, 117, 127)
+SCAN = (3, 6, 9, 12, 15, 18, 21, 27, 45, 63) + SLOT_N + (99,)
 
 
 def idx(i, j, n):
@@ -77,7 +81,34 @@ def rank_of(basis):
     return len(basis)
 
 
+def scan():
+    """One line per N the slot names. No verdict: this is a survey, not a receipt."""
+    print("N vars rank dim binary_rank2_rows ternary_vanish(a<=7) powers_of_two")
+    for n in SCAN:
+        rows = constraint_rows(n, "L")
+        basis = basis_of(rows)
+        rank = rank_of(basis)
+        dim = n * n - rank
+
+        def point(a, b, n=n):
+            return 1 << idx(a, b, n)
+
+        binary_ok = 0
+        for a in range(1, 8):
+            p1, p2 = point(0, 0), point(a, 0)
+            dep = in_span(basis, p1) or in_span(basis, p2) or in_span(basis, p1 ^ p2)
+            binary_ok += 0 if dep else 1
+        vanish = [a for a in range(1, n)
+                  if in_span(basis, point(0, 0) ^ point(a, 0) ^ point(0, a))]
+        vanish7 = [a for a in vanish if a <= 7]
+        pow2 = [a for a in vanish if a and (a & (a - 1)) == 0]
+        print("%d %d %d %d %d %s %s" % (n, n * n, rank, dim, binary_ok, vanish7, pow2))
+    return 0
+
+
 def main(argv):
+    if "--scan" in argv:
+        return scan()
     n = 15
     selftest = "--selftest" in argv
     if "--N" in argv:
