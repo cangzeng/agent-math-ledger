@@ -1,0 +1,27 @@
+{
+  "schema": "repair-log/v1",
+  "constitution": "docs/REPAIR-CONSTITUTION.md",
+  "note": "修复只追加不改写；历史失败永久保留；修复成本默认登记处承担，例外须记名。每条 what_stands 引用的运行必须仍在 run-proof.json 中。",
+  "entries": [
+    {
+      "repair_id": "R-2026-12-10-01",
+      "failed_ref": "ROW-2026-0009/T2-dual runs: exit 1: FAIL: could not resolve v0.1-rulebook tag",
+      "failure_class": "TRANSPORT",
+      "what_stands": "run-proof.json 中既有双跑记录原样保留，不被本次修复覆盖或删除；0009 仍按最后一次 replay 计数，不取高水位。",
+      "what_was_repaired": "tools/run_proof.py 拆分 win32 下的 && 链：cmd.exe 无 &&，步骤按序执行，首个非零退出即停链，chain_note 注明该语义；不再把链退化成单次整体运行。",
+      "cost_bearer": "registrar",
+      "receipt": "tools/run_proof.py:exec_cmd (chain split + chain_note)",
+      "repaired_at": "2026-12-10T02:35:00Z"
+    },
+    {
+      "repair_id": "R-2026-12-10-02",
+      "failed_ref": "T0 计数口径：曾按高水位（出现过绿）记可跑，未按最后一次 replay 计",
+      "failure_class": "DEFINITION",
+      "what_stands": "既有 run-proof 条目逐条保留；双跑失败的条目不因其历史绿过而翻成 ADMISSIBLE。",
+      "what_was_repaired": "run_proof.py --replay 口径入档：第二次非零退出或未命中声明短语即置 hit=None，卡不接受；计数以最后一次 replay 为准。",
+      "cost_bearer": "registrar",
+      "receipt": "tools/run_proof.py:main (replay gate: exit 0 and matched phrase)",
+      "repaired_at": "2026-12-10T02:50:00Z"
+    }
+  ]
+}
