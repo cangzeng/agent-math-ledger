@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T00:18:02.808320+00:00",
+  "generated_at": "2026-12-10T00:20:27.764210+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -11,8 +11,8 @@
   },
   "counts": {
     "cards": 24,
-    "admissible": 8,
-    "material_debt": 16
+    "admissible": 10,
+    "material_debt": 14
   },
   "cards": [
     {
@@ -32,6 +32,74 @@
       "environment": "python3 >= 3.8, stdlib only",
       "refutation_shape": "GAP exhaustive check: verify chi''(G)=4 (4-colouring exists) and no 4-list-total-colouring for the source's list assignment; both must reproduce -> closure; any mismatch -> refute this row.",
       "read": "rows/ROW-2026-0130.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0131/Pi-witness-partial9",
+      "row_id": "ROW-2026-0131",
+      "slot_id": "Pi-witness-partial9",
+      "class": "Pi",
+      "state": "SUSPENDED",
+      "t_seconds": 300,
+      "statement_zh": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
+      "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
+      "task": "Run the pinned checker to reproduce the witness for ROW-2026-0131.",
+      "pinned_command": "python3 checker/exhaustive_0131.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "environment": "python3 >= 3.8, stdlib only",
+      "refutation_shape": "GAP exhaustive check: enumerate all proper partial L-colourings, confirm max coloured = 9, and confirm chi_ell(G)=3; both must reproduce -> closure; any mismatch -> refute this row.",
+      "read": "rows/ROW-2026-0131.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "row_id": "ROW-2026-0132",
+      "slot_id": "Pi-witness-jacobian",
+      "class": "Pi",
+      "state": "SUSPENDED",
+      "t_seconds": 300,
+      "statement_zh": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
+      "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
+      "task": "Run the pinned checker to reproduce the witness for ROW-2026-0132.",
+      "pinned_command": "python3 checker/exhaustive_0132.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "environment": "python3 >= 3.8, stdlib only",
+      "refutation_shape": "Symbolic recomputation of Jacobian determinant and fibre collision = closure of the ANNOUNCEMENT event only (not endorsement of the conjecture status); failure -> refute this row. State stays SUSPENDED regardless until independent peer-reviewed source appears.",
+      "read": "rows/ROW-2026-0132.json#protocol_slots",
       "closure_admissible": true,
       "status": "ADMISSIBLE",
       "blocked_reason": null,
@@ -311,78 +379,6 @@
         "data/ROW-2026-0130-graph.json (edge list)",
         "data/ROW-2026-0130-listmap.json (source list assignment)",
         "checker/exhaustive_list_total.py"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0131/Pi-witness-partial9",
-      "row_id": "ROW-2026-0131",
-      "slot_id": "Pi-witness-partial9",
-      "class": "Pi",
-      "state": "SUSPENDED",
-      "t_seconds": 300,
-      "statement_zh": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
-      "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
-      "task": "Run the pinned checker to reproduce the witness for ROW-2026-0131.",
-      "pinned_command": "python3 checker/exhaustive_0131.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "environment": "python3 >= 3.8, stdlib only",
-      "refutation_shape": "GAP exhaustive check: enumerate all proper partial L-colourings, confirm max coloured = 9, and confirm chi_ell(G)=3; both must reproduce -> closure; any mismatch -> refute this row.",
-      "read": "rows/ROW-2026-0131.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "MATERIAL_DEBT: missing checker/exhaustive_0131.py",
-      "missing": [
-        "checker/exhaustive_0131.py"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
-      "row_id": "ROW-2026-0132",
-      "slot_id": "Pi-witness-jacobian",
-      "class": "Pi",
-      "state": "SUSPENDED",
-      "t_seconds": 300,
-      "statement_zh": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
-      "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
-      "task": "Run the pinned checker to reproduce the witness for ROW-2026-0132.",
-      "pinned_command": "python3 checker/exhaustive_0132.py",
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "environment": "python3 >= 3.8, stdlib only",
-      "refutation_shape": "Symbolic recomputation of Jacobian determinant and fibre collision = closure of the ANNOUNCEMENT event only (not endorsement of the conjecture status); failure -> refute this row. State stays SUSPENDED regardless until independent peer-reviewed source appears.",
-      "read": "rows/ROW-2026-0132.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "MATERIAL_DEBT: missing checker/exhaustive_0132.py",
-      "missing": [
-        "checker/exhaustive_0132.py"
       ],
       "submit": {
         "method": "pull_request",
