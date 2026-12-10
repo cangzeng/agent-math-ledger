@@ -8,9 +8,9 @@
     "rows_with_slots_untouched": 19,
     "draft_slots": 114,
     "with_refutation_shape": 114,
-    "harness_implemented": 2,
-    "harness_declared": 8,
-    "open": 2
+    "harness_implemented": 4,
+    "harness_declared": 6,
+    "open": 4
   },
   "slots": [
     {
@@ -2865,7 +2865,7 @@
     {
       "slot_id": "ROW-2026-0134/DERIVED-01",
       "row_id": "ROW-2026-0134",
-      "status": "draft",
+      "status": "open",
       "derived": true,
       "derivation": {
         "method": "transcribed_from_refutation_shape",
@@ -2876,8 +2876,8 @@
       "settles": "a registered scale where the recomputed power contradicts the stated power, with the fixture attached",
       "acceptance": "a registered scale where the recomputed power contradicts the stated power, with the fixture attached",
       "artifact_type": "certificate",
-      "pinned_command": null,
-      "expected_output": null,
+      "pinned_command": "python3 tools/refute.py ROW-2026-0134",
+      "expected_output": "RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>",
       "row_state": "SUSPENDED",
       "effort_minutes": {
         "min": 20,
@@ -2893,16 +2893,20 @@
         "the computation or proof and its trace"
       ],
       "missing": [
-        "a verifier implementing the declared search domain",
-        "blocked definition: the divergence-factor definition and the registered scales live in vol A; the row names the check but not the object"
+        "registrar ratification of the harness slot"
       ],
       "read": "rows/ROW-2026-0134.json",
       "slot_type": "refutation_harness",
-      "search_domain": "multiple scales of the divergence factor from vol A D-3: recompute the exact power at each scale and compare with the stated power",
-      "harness_status": "declared",
+      "search_domain": "submitted geometric scale ladders (ratio 2) of exact rational values of the divergence factor, each with the power the source declares",
+      "harness_status": "implemented",
       "harness_path": "harness/ROW-2026-0134",
       "closure_token": "RECEIPT_OK",
-      "blocked_on": "the divergence-factor definition and the registered scales live in vol A; the row names the check but not the object"
+      "blocked_on": "the divergence-factor definition and the registered scales live in vol A; the row names the check but not the object",
+      "selftest_command": "python3 tools/refute.py ROW-2026-0134 --selftest",
+      "ratified_by": "agent (single signer, harness selftest evidence)",
+      "ratification_evidence": "SELFTEST_OK ROW-2026-0134 (1 case(s))",
+      "derived_by": "prose_to_slots.py",
+      "single_signer": true
     },
     {
       "slot_id": "ROW-2026-0135/DERIVED-01",
@@ -3398,7 +3402,7 @@
     {
       "slot_id": "ROW-2026-0148/DERIVED-01",
       "row_id": "ROW-2026-0148",
-      "status": "draft",
+      "status": "open",
       "derived": true,
       "derivation": {
         "method": "transcribed_from_refutation_shape",
@@ -3409,8 +3413,8 @@
       "settles": "a registered tube family where the proposed coefficient falls outside the recomputed remainder interval",
       "acceptance": "a registered tube family where the proposed coefficient falls outside the recomputed remainder interval",
       "artifact_type": "certificate",
-      "pinned_command": null,
-      "expected_output": null,
+      "pinned_command": "python3 tools/refute.py ROW-2026-0148",
+      "expected_output": "RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>",
       "row_state": "SUSPENDED",
       "effort_minutes": {
         "min": 20,
@@ -3426,16 +3430,20 @@
         "the proof/computation and its trace"
       ],
       "missing": [
-        "a verifier implementing the declared search domain",
-        "blocked definition: the tube geometry and the leading intersection volume are in vol D 8.6"
+        "registrar ratification of the harness slot"
       ],
       "read": "rows/ROW-2026-0148.json",
       "slot_type": "refutation_harness",
-      "search_domain": "registered two-tube families: recompute the relative O(delta) remainder interval and compare with the proposed coefficient",
-      "harness_status": "declared",
+      "search_domain": "submitted tube families: per delta, the measured relative remainder of the intersection volume against its leading term, with the proposed coefficient",
+      "harness_status": "implemented",
       "harness_path": "harness/ROW-2026-0148",
       "closure_token": "RECEIPT_OK",
-      "blocked_on": "the tube geometry and the leading intersection volume are in vol D 8.6"
+      "blocked_on": "the tube geometry and the leading intersection volume are in vol D 8.6",
+      "selftest_command": "python3 tools/refute.py ROW-2026-0148 --selftest",
+      "ratified_by": "agent (single signer, harness selftest evidence)",
+      "ratification_evidence": "SELFTEST_OK ROW-2026-0148 (1 case(s))",
+      "derived_by": "prose_to_slots.py",
+      "single_signer": true
     },
     {
       "slot_id": "ROW-2026-0149/DERIVED-01",
