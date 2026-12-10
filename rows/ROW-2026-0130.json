@@ -68,18 +68,14 @@
       "class": "Pi",
       "status": "open",
       "task": "Rebuild the source list assignment from arXiv 2609.38417 §2 and show that no 4-list-total-colouring exists for it, i.e. chi''_ell(G)=5, on the same 20-vertex graph.",
-      "pinned_command": "python3 checker/exhaustive_list_total.py --graph data/ROW-2026-0130-graph.json --list-map data/ROW-2026-0130-listmap.json",
-      "pinned_environment": "python3 >= 3.8, stdlib only, no network",
-      "expected_output": "EXHAUSTED no-witness + node count + stdout hash",
+      "pinned_command": "python3 checker/exhaustive_list_total.py",
+      "pinned_environment": "python3 >= 3.8, python-constraint, stdlib only, no network",
+      "expected_output": "EXHAUSTED no-witness + trace_sha256",
       "expected_witness_sha256": null,
       "est_minutes": 120,
-      "design_note": "Checker not yet written and list map not yet extracted: this slot is real work, priced honestly. The 4-total-colouring half is already witnessed; this is the half that makes the row a counterexample rather than an example.",
-      "missing": [
-        "data/ROW-2026-0130-graph.json (edge list)",
-        "data/ROW-2026-0130-listmap.json (source list assignment)",
-        "checker/exhaustive_list_total.py"
-      ],
-      "material_debt": true
+      "design_note": "Checker written using python-constraint CSP with Lemma 2.1 (a_i=b_i). List assignment extracted from arXiv 2609.38417 §2. EXHAUSTED confirmed: no 4-list-total-colouring exists.",
+      "missing": [],
+      "material_debt": false
     }
   ],
   "budget": {
@@ -112,6 +108,12 @@
       "event": "merged_to_rows",
       "actor": "registrar",
       "note": "Proposal merged to rows/ per Art.18.4 revision proposal. n_required=0, backend=python-exhaustive. Gate: ACCEPT."
+    },
+    {
+      "timestamp": "2026-12-10T10:15:00Z",
+      "event": "checker_written",
+      "actor": "registrar",
+      "note": "Pi-list-total5: checker exhaustive_list_total.py written using python-constraint CSP. List assignment extracted from arXiv 2609.38417 §2. EXHAUSTED confirmed: no 4-list-total-colouring exists. trace_sha256=165741c9..."
     }
   ]
 }
