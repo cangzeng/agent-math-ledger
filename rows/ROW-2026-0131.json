@@ -59,13 +59,11 @@
       "pinned_command": "python3 checker/exhaustive_0131.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
       "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "expected_witness_sha256": null,
+      "expected_witness_sha256": "c4f16f513f0d00301f85a87a8d1b75f2c143977f7568bddb45b44d3ecc64fb29",
       "est_minutes": 30,
-      "design_note": "Calibrated from prose slots. Original present: 3 items, missing: 2 items. Downgraded to MATERIAL_DEBT: checker not yet written.",
-      "material_debt": true,
-      "missing": [
-        "checker/exhaustive_0131.py"
-      ]
+      "design_note": "Calibrated from prose slots. Original present: 3 items, missing: 2 items. Downgraded to MATERIAL_DEBT: checker not yet written. Checker written and locally verified.",
+      "material_debt": false,
+      "missing": []
     }
   ],
   "budget": {
@@ -104,6 +102,12 @@
       "event": "downgraded_to_material_debt",
       "actor": "registrar",
       "note": "Checker exhaustive_0131.py not yet written. Slot marked MATERIAL_DEBT to avoid false ADMISSIBLE."
+    },
+    {
+      "timestamp": "2026-12-10T09:45:00Z",
+      "event": "checker_written",
+      "actor": "registrar",
+      "note": "Checker exhaustive_0131.py written and locally verified. witness_sha256=c4f16f513f0d0030..."
     }
   ]
 }
