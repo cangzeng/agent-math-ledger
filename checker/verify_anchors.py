@@ -26,8 +26,10 @@ REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 ROWS_DIR = os.path.join(REPO_ROOT, "rows")
 
 PUBLIC_PREFIXES = (
+    "doi:",
     "semantic-grounding-corpus/",
     "agent-math-ledger/",
+    "filtered-geometric-compactness-corpus/",
     "theoretical-cartography-corpus/",
     "cayley-dickson-ladder-corpus/",
     "rigid-crypto-solutions/",
@@ -74,12 +76,13 @@ def main():
             row = json.load(f)
 
         for field in ("object_registration", "proposition_registration"):
-            anchor = row.get(field, {}).get("source_anchor_zh", "")
-            if not anchor:
-                continue
-            checked += 1
-            if is_local_path(anchor) and not is_public_anchor(anchor):
-                violations.append((fname, field, anchor[:80]))
+            for key in ("source_anchor", "source_anchor_zh"):
+                anchor = row.get(field, {}).get(key, "")
+                if not anchor:
+                    continue
+                checked += 1
+                if is_local_path(anchor) and not is_public_anchor(anchor):
+                    violations.append((fname, field + "." + key, anchor[:80]))
 
     print("Anchors checked: %d" % checked)
     if violations:
