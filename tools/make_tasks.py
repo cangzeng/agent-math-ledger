@@ -121,14 +121,20 @@ if os.path.isfile(DERIVED):
         derived_slots = []
 
 for s in derived_slots:
-    gaps = ['DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts',
-            'no pinned_command in the derived slot',
-            'no expected_output / expected hash declared']
+    cmd = s.get('pinned_command')
+    exp = s.get('expected_output')
+    ok = bool(cmd and exp and s.get('harness_status') == 'implemented')
+    gaps = []
+    if not ok:
+        gaps = ['DERIVED SLOT (unratified): registrar must promote draft -> open before a closure counts',
+                'no pinned_command in the derived slot',
+                'no expected_output / expected hash declared']
     cards.append({
         'task_id': s['slot_id'],
         'row_id': s['row_id'],
         'slot_id': 'DERIVED-01',
-        'slot_status': 'draft',
+        'slot_type': s.get('slot_type', 'certificate'),
+        'slot_status': s.get('status') or 'draft',
         'derived': True,
         'class': None,
         'state': s.get('row_state'),
@@ -137,18 +143,21 @@ for s in derived_slots:
         'effort_minutes': s.get('effort_minutes'),
         'statement_zh': None,
         'statement_en': None,
-        'task': 'File a certificate matching the transcribed acceptance clause; a registrar '
-                'must ratify the slot first.',
-        'pinned_command': None,
+        'task': ('Run the declared harness and report its verdict.' if ok else
+                 'File a certificate matching the transcribed acceptance clause; a registrar '
+                 'must ratify the slot first.'),
+        'pinned_command': cmd,
         'expected_residue': None,
         'expected_trace_sha256': None,
-        'expected_output': None,
+        'expected_output': exp,
+        'search_domain': s.get('search_domain'),
+        'closure_token': s.get('closure_token'),
         'artifact_type': s.get('artifact_type'),
         'refutation_shape': s.get('acceptance'),
         'read': s.get('read'),
-        'closure_admissible': False,
-        'status': 'MATERIAL_DEBT',
-        'blocked_reason': '; '.join(gaps),
+        'closure_admissible': ok,
+        'status': 'ADMISSIBLE' if ok else 'MATERIAL_DEBT',
+        'blocked_reason': None if ok else '; '.join(gaps),
         'missing': s.get('missing', []),
         'submit': {
             'method': 'pull_request',
