@@ -156,6 +156,7 @@ def main(root):
             "card_id": c["task_id"],
             "tier": tier,
             "fix_kind": kind,
+            "reason": c.get("blocked_reason"),
             "blocking": why,
         })
 
@@ -186,21 +187,49 @@ def main(root):
             "blocking": why,
         })
 
-    # closed rows: present in the feed, absent from tasks.json
+    # rows the feed carries but tasks.json does not: closed receipts and prose slots
     known_rows = {c["row_id"] for c in cards}
     for path in sorted(glob.glob(os.path.join(root, "rows", "*.json"))):
         row = json.load(open(path, encoding="utf-8"))
         if row["row_id"] in known_rows:
             continue
-        if (row.get("certificate_status") or {}).get("state") in ("VERIFIED", "CLOSED"):
+        rid = row["row_id"]
+        state = (row.get("certificate_status") or {}).get("state")
+        if state in ("VERIFIED", "CLOSED", "REFUTED"):
             audit.append({
                 "register": "math",
-                "row_id": row["row_id"],
-                "card_id": "%s/closed" % row["row_id"],
+                "row_id": rid,
+                "card_id": "%s/closed" % rid,
                 "tier": "CLOSED",
                 "fix_kind": "none",
+                "reason": None,
                 "blocking": "closed; not part of the solvable denominator",
             })
+            continue
+        ps = row.get("protocol_slots")
+        opens = [s for s in (ps or []) if isinstance(s, dict) and s.get("status") == "open"] \
+            if isinstance(ps, list) else []
+        if opens:
+            continue
+        if rid in jud_rows:
+            audit.append({
+                "register": "math", "row_id": rid, "card_id": "%s/prose" % rid,
+                "tier": "J", "fix_kind": "none", "reason": None,
+                "blocking": "judgement slot: no fixed command can decide it",
+            })
+            continue
+        missing = (ps or {}).get("missing") if isinstance(ps, dict) else None
+        audit.append({
+            "register": "math",
+            "row_id": rid,
+            "card_id": "%s/prose" % rid,
+            "tier": "T3",
+            "fix_kind": "definition",
+            "reason": "no pinned_command: prose registration, no structured protocol slot",
+            "missing": missing or ["pinned_command", "expected_output"],
+            "blocking": "an open question mined from the corpus; no frozen command or "
+                        "verifier stands behind the obligation",
+        })
 
     for a in audit:
         a["surface"] = ("closed" if a["tier"] == "CLOSED" else
@@ -208,6 +237,11 @@ def main(root):
         a["residual_code"] = (None if a["tier"] in ("CLOSED", "T0")
                               else classify_card(a, tier=a["tier"], fix_kind=a["fix_kind"],
                                                  jud=(a["tier"] == "J")))
+        # Physics inventory rows state no frozen command: a judgement face, not a task.
+        if (a["register"] == "physics" and a["tier"] == "T3"
+                and a["fix_kind"] == "none" and a["residual_code"] is None):
+            a["residual_code"] = "J_LAYER"
+            a["surface"] = "judgement"
 
     counts = {t: 0 for t in TIERS}
     for a in audit:
