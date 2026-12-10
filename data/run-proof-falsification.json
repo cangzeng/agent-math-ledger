@@ -1,0 +1,28 @@
+{
+ "schema": "run-proof/v1",
+ "host": "win32",
+ "python": "3.13.16",
+ "entries": {
+  "threshold_recompute/self-test": {
+   "command_as_declared": "python tools/threshold_recompute.py --self-test",
+   "command_as_run": "python tools/threshold_recompute.py --self-test",
+   "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\scan-falsification-ledger\\falsification-ledger-main",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "script pins python 3.13.14; host ran 3.13.16; two fuzz states replay identical",
+   "matched_expected_phrase": "FUZZ_ALL_OK",
+   "script_sha256": "86be22a826304ad77ac1b5d24bd35aecf2ceb1c58d3d0c1080eb193af7a2b4cc",
+   "output_sha256": "d52451874b57a0dd199200380c6dcf00001458d3d98f79d5f8fdd2d488c91b53",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "FUZZ_ALL_OK"
+   },
+   "scope": "shared harness for all FAL rows; observed-input verdict still AWAITING_DATA",
+   "slot_id": "self-test",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null
+  }
+ },
+ "note": "harness receipt only; no observed data has been read or unblinded"
+}
