@@ -132,7 +132,9 @@ for s in derived_slots:
         'derived': True,
         'class': None,
         'state': s.get('row_state'),
-        't_seconds': 10 ** 9,
+        't_seconds': 25 * 60,
+        't_seconds_estimated': True,
+        'effort_minutes': s.get('effort_minutes'),
         'statement_zh': None,
         'statement_en': None,
         'task': 'File a certificate matching the transcribed acceptance clause; a registrar '
