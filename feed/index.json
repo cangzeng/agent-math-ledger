@@ -1,15 +1,15 @@
 {
   "schema": "ledger-feed/v3",
-  "generated_at": "2026-12-10T08:17:31.160968+00:00",
+  "generated_at": null,
   "this_repository": "cangzeng/agent-math-ledger",
   "registers": {
     "math": {
       "repository": "cangzeng/agent-math-ledger",
       "feed": "https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/feed/agent-math.json",
-      "cards": 139,
+      "cards": 159,
       "states": {
         "ADMISSIBLE": 15,
-        "MATERIAL_DEBT": 47,
+        "MATERIAL_DEBT": 67,
         "BACKEND_LIMITED": 0,
         "AWAITING_DATA": 0,
         "NOT_A_TASK": 76,
@@ -44,12 +44,12 @@
     }
   },
   "totals": {
-    "rows": 188,
-    "cards": 194,
+    "rows": 208,
+    "cards": 214,
     "runnable": 17
   },
   "definition": {
-    "on_the_table": "the row has a card naming what would settle it (188 of 188)",
+    "on_the_table": "the row has a card naming what would settle it (208 of 208)",
     "runnable": "ADMISSIBLE and the pinned command exits 0 on a fresh clone",
     "material_debt": "card names the missing input in missing[]; do not work it yet",
     "awaiting_data": "falsification only: threshold frozen, observation not released"
