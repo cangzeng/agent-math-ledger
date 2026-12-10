@@ -1,34 +1,26 @@
 {
   "schema": "ratification-report/v1",
-  "policy": "a slot is promoted only when a pinned command and a declared expected output exist and the acceptance is decidable by that command",
+  "policy": "a slot is promoted only when a pinned command and a declared expected output exist and the acceptance is decidable by that command; a refutation harness is promoted only when its selftest rejects injected bad candidates",
   "counts": {
     "slots": 114,
-    "promoted": 0,
-    "refused": 114,
-    "RECOMPUTE": 10,
-    "REFUTATION": 28,
+    "promoted": 2,
+    "refused": 112,
+    "RECOMPUTE": 0,
+    "REFUTATION": 36,
     "JUDGEMENT": 76
   },
   "classes": {
     "RECOMPUTE": {
-      "n": 10,
+      "n": 0,
+      "rows": []
+    },
+    "REFUTATION": {
+      "n": 36,
       "rows": [
         "ROW-2026-0024",
         "ROW-2026-0025",
-        "ROW-2026-0029",
-        "ROW-2026-0091",
-        "ROW-2026-0128",
-        "ROW-2026-0134",
-        "ROW-2026-0135",
-        "ROW-2026-0139",
-        "ROW-2026-0148",
-        "ROW-2026-0149"
-      ]
-    },
-    "REFUTATION": {
-      "n": 28,
-      "rows": [
         "ROW-2026-0026",
+        "ROW-2026-0029",
         "ROW-2026-0031",
         "ROW-2026-0037",
         "ROW-2026-0043",
@@ -54,6 +46,11 @@
         "ROW-2026-0110",
         "ROW-2026-0116",
         "ROW-2026-0127",
+        "ROW-2026-0134",
+        "ROW-2026-0135",
+        "ROW-2026-0139",
+        "ROW-2026-0148",
+        "ROW-2026-0149",
         "ROW-2026-0161",
         "ROW-2026-0172"
       ]
@@ -140,6 +137,6 @@
       ]
     }
   },
-  "verdict": "none of the transcribed slots can be promoted today: none carries a pinned_command or an expected_output, and 104 of 114 are not decidable by a fixed command even if one were written (refutation-shaped or requiring a human reading)",
+  "verdict": "2 of 114 promoted (harness with a passing selftest); 112 refused. Of the refused, 112 cannot be decided by a fixed command even if one were written",
   "signer": null
 }
