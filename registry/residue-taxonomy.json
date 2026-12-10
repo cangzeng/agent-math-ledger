@@ -1,0 +1,48 @@
+{
+  "schema": "residue-taxonomy/v1",
+  "note": "把债务分诊落成固定枚举。每张 MATERIAL_DEBT 卡恰好一个 residual_code；自由文本 blocked_reason 不得残留。映射来自 audit fix_kind 与 missing[] 语义。",
+  "codes": {
+    "NO_HARNESS": {
+      "residual_position": "验证器缺",
+      "remedy": "按 0128/0024 模板建 spec + verify",
+      "owner": "executor agent",
+      "fix_kind": "code"
+    },
+    "NO_DATA": {
+      "residual_position": "外卷未入库",
+      "remedy": "入库 + 钉 sha256",
+      "owner": "executor/registrar",
+      "fix_kind": "data"
+    },
+    "NO_DEFINITION": {
+      "residual_position": "接受语义未定",
+      "remedy": "登记处亲手写清复算什么、容差多少；不可代理",
+      "owner": "registrar",
+      "fix_kind": "definition"
+    },
+    "TRANSPORT": {
+      "residual_position": "tag/环境漂移",
+      "remedy": "钉 tag、vendored 依赖",
+      "owner": "registrar",
+      "fix_kind": "code"
+    },
+    "DERIVED_DRAFT": {
+      "residual_position": "槽未裁决",
+      "remedy": "补 pinned command 后 ratify",
+      "owner": "registrar",
+      "fix_kind": "definition"
+    },
+    "J_LAYER": {
+      "residual_position": "判断面不是任务",
+      "remedy": "保持移出任务面",
+      "owner": "completed cut",
+      "fix_kind": "none"
+    }
+  },
+  "missing_patterns": [
+    {"code": "DERIVED_DRAFT", "any": ["registrar ratification of the transcribed slot"]},
+    {"code": "NO_DEFINITION", "any": ["blocked definition"]},
+    {"code": "TRANSPORT", "any": ["could not resolve", "third-party", "not vendored", "runtime dependency"]},
+    {"code": "NO_HARNESS", "any": ["verifier implementing the declared search domain", "pinned_command", "structured protocol slot"]}
+  ]
+}
