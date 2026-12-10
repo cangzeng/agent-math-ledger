@@ -1,0 +1,11 @@
+{
+  "row_id": "ROW-2026-0148",
+  "slot_type": "refutation_harness",
+  "claim": "Explicit coefficient of the relative O(delta) remainder in the leading two-tube intersection volume (Truncation D:8.6-Second).",
+  "search_domain": "submitted tube families: per delta, the measured relative remainder of the intersection volume against its leading term; the proposed coefficient is the source's",
+  "verifier": "harness/ROW-2026-0148/verify.py",
+  "closure_token": "RECEIPT_OK",
+  "verifier_needs": "rows[] of {delta, relative_remainder} as exact rationals, plus proposed_coefficient",
+  "what_a_refutation_would_be": "a family where the proposed coefficient falls outside the recomputed remainder interval",
+  "limits": "the verifier recomputes the coefficient from submitted measurements; it does not derive the tube geometry or the leading volume. Exact rational arithmetic only, so a remainder reported as a decimal is read as the decimal it is, not as a float."
+}
