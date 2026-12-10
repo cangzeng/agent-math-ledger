@@ -30,7 +30,7 @@
       "class": "L1",
       "status": "open",
       "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
-      "pinned_command": "python3 checker/align_0005.py",
+      "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
       "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
       "expected_output": "RESULT: ALL CHECKS PASS",
       "est_minutes": 10,
@@ -39,11 +39,7 @@
         "statement_en filed",
         "source_anchor_zh filed"
       ],
-      "missing": [
-        "public corpus: checker/align_0005.py reads ../sgc_extracted/.../attachments/text/ATT-01.md",
-        "ATT-01.md vendored into this repo or pinned by content hash"
-      ],
-      "material_debt": true
+      "environment": "python3 >= 3.8, stdlib only, network for the pinned corpus fetch"
     }
   ],
   "budget": {
@@ -70,6 +66,12 @@
       "event": "card_downgraded_to_material_debt",
       "actor": "registrar",
       "note": "Slot ALIGN-0005 was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "material_debt_cleared",
+      "actor": "registrar",
+      "note": "Corpus text is not vendored. corpus/ANCHOR.json pins cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd with MANIFEST.txt sha256 d5816c34...; tools/fetch_corpus.py materialises it and re-verifies all 24 digests before the checker runs. Pin updated accordingly."
     }
   ]
 }
