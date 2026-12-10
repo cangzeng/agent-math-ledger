@@ -27,6 +27,21 @@ PHYS_PROOFS = {}
 FAL_PROOFS = {}
 JUDGEMENT_ROWS = set()
 AUDIT_CODE = {}
+FIRST_CLOSE = {}
+
+
+def load_first_close(root):
+    """Entry ladder from data/first-close.json, keyed by card_id. Rows stay pristine;
+    this file is the only ladder source."""
+    global FIRST_CLOSE
+    p = os.path.join(root, 'data', 'first-close.json')
+    if os.path.isfile(p):
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+            FIRST_CLOSE = {e['card_id']: e for e in d.get('entries', [])}
+        except Exception:
+            FIRST_CLOSE = {}
+    return FIRST_CLOSE
 
 
 def load_fal_proofs(root):
@@ -326,6 +341,7 @@ def main():
     if a.math:
         load_proofs(a.math)
         load_judgement(a.math)
+        load_first_close(a.math)
         ap = os.path.join(a.math, 'data', 'admissibility-audit.json')
         if os.path.isfile(ap):
             try:
@@ -352,6 +368,7 @@ def main():
     total = sum(len(v) for v in regs.values())
     rows_total = 0
     for k, v in regs.items():
+        ladder = []
         for c in v:
             if c['card_id'] in AUDIT_CODE:
                 c['residual_code'] = AUDIT_CODE[c['card_id']]
@@ -364,7 +381,25 @@ def main():
                 c['residual_code'] = 'NO_DATA'
             else:
                 c['residual_code'] = None
-        json.dump({'register': k, 'cards': v, 'count': len(v)},
+            # Entry ladder stamp. Non-ladder cards must never carry the field
+            # (negative case: strip any stale copy before serialization).
+            if c['card_id'] in FIRST_CLOSE:
+                e = FIRST_CLOSE[c['card_id']]
+                c['first_close'] = True
+                c['eta_minutes'] = e['eta_minutes']
+                ladder.append({
+                    'card_id': c['card_id'],
+                    'row_id': c['row_id'],
+                    'title': c.get('title'),
+                    'command': c.get('command'),
+                    'expected_output': c.get('expected_output'),
+                    'eta_minutes': e['eta_minutes'],
+                    'measured': e['measured'],
+                })
+            else:
+                c.pop('first_close', None)
+                c.pop('eta_minutes', None)
+        json.dump({'register': k, 'entry_ladder': ladder, 'cards': v, 'count': len(v)},
                   open(os.path.join(a.out, k + '.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)
         rows_total += len(v)
