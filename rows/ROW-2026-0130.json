@@ -75,8 +75,8 @@
    "est_minutes": 120,
    "design_note": "Checker written using python-constraint CSP with Lemma 2.1 (a_i=b_i). List assignment extracted from arXiv 2609.38417 §2. EXHAUSTED confirmed: no 4-list-total-colouring exists.",
    "missing": [
-    "runtime dependency python-constraint (third-party; a clean clone has stdlib only), declared in pinned_environment but not vendored",
-    "data/ROW-2026-0130-listmap.json (source list assignment from arXiv 2609.38417 sec.2)"
+    "runtime dependency python-constraint (third-party, not in the stdlib and not vendored); on this host it was installed on 2026-12-10 and the checker then exits 0, but a clean clone still exits 1 at the import",
+    "the source list assignment: CORRECTION 2026-12-10 — data/ROW-2026-0130-listmap.json IS in the repository and is byte-identical to HEAD (2877 bytes, verified through raw at d348c13), so the earlier claim that the list was missing was wrong"
    ],
    "material_debt": true
   }
