@@ -21,7 +21,20 @@ MISSING = None
 DERIVED = {}
 PROOFS = {}
 PHYS_PROOFS = {}
+FAL_PROOFS = {}
 JUDGEMENT_ROWS = set()
+
+
+def load_fal_proofs(root):
+    """Shared falsification harness receipts, keyed by harness id."""
+    global FAL_PROOFS
+    p = os.path.join(root, 'data', 'run-proof-falsification.json')
+    if os.path.isfile(p):
+        try:
+            FAL_PROOFS = (json.load(open(p, encoding='utf-8')) or {}).get('entries', {})
+        except Exception:
+            FAL_PROOFS = {}
+    return FAL_PROOFS
 
 
 def load_judgement(root):
@@ -195,6 +208,11 @@ def math_card(r):
     return cards
 
 
+def _is_placeholder(cmd):
+    """A prose 'not applicable' string is not a pinned machine command."""
+    return (not cmd) or str(cmd).startswith('不涉及') or str(cmd).startswith('pending:')
+
+
 def physics_card(r):
     rid = r.get('row_id')
     obj = r.get('object_registration') or {}
@@ -205,29 +223,49 @@ def physics_card(r):
     band = (ps.get('tolerance_band') or {}).get('value')
     direc = ps.get('direction_stipulations') or {}
     cut = ps.get('cut_registration') or {}
-    cmd = None
-    for s in (ps.get('present') or []) if isinstance(ps.get('present'), list) else []:
-        pass
-    # physics rows declare their own command once the protocol slot carries it;
-    # a row that declares both still needs a recorded clean-clone run, and only a
-    # passed entry in data/run-proof-physics.json can supply that
-    gaps = [k for k in ('pinned_command', 'expected_output') if not ps.get(k)]
+    lane = obj.get('lane')
+    cmd_raw = ps.get('pinned_command')
+    placeholder = _is_placeholder(cmd_raw)
     cid = rid + '/measure'
-    if not gaps and not phys_proof_ok(cid):
-        gaps = ['no recorded clean-clone run in data/run-proof-physics.json']
-    state = 'ADMISSIBLE' if (gaps == [] and phys_proof_ok(cid)) else 'MATERIAL_DEBT'
+
+    if lane == 'open-problem' and not ps.get('material_debt'):
+        # Inventory row: no frozen command and no sealed slice. Do not dress a
+        # prose placeholder up as a runnable command.
+        return [{
+            'card_id': cid, 'register': 'physics', 'kind': 'measurement', 'row_id': rid,
+            'title': (obj.get('object_name') or prop.get('text') or '')[:140],
+            'statement_en': obj.get('statement_en') or prop.get('statement_en'),
+            'frozen_window': win, 'tolerance_band': band,
+            'direction_rule': direc.get('rule'), 'cut_grid': cut.get('grid'),
+            'backend': bd.get('backend'), 'n_supplied': bd.get('n_supplied'),
+            'command': None, 'expected_output': None,
+            'state': 'NOT_A_TASK',
+            'missing': ['open-problem inventory: no frozen command, sealed slice not registered'],
+            'receipt': None,
+            'refutation_shape': prop.get('refutation_shape'),
+            'read': 'rows/%s.json' % rid,
+        }]
+
+    proof_ok = phys_proof_ok(cid)
+    gaps = []
+    if placeholder:
+        gaps.append('pinned_command')
+    if not ps.get('expected_output'):
+        gaps.append('expected_output')
+    if not proof_ok:
+        gaps.append('no recorded clean-clone run in data/run-proof-physics.json')
+    gaps += (ps.get('material_debt') or [])
+    state = 'ADMISSIBLE' if (proof_ok and not gaps) else 'MATERIAL_DEBT'
     pr = PHYS_PROOFS.get(cid) or {}
     return [{
-        'card_id': rid + '/measure',
-        'register': 'physics', 'kind': 'measurement', 'row_id': rid,
+        'card_id': cid, 'register': 'physics', 'kind': 'measurement', 'row_id': rid,
         'title': (obj.get('object_name') or prop.get('text') or '')[:140],
         'statement_en': obj.get('statement_en') or prop.get('statement_en'),
         'frozen_window': win, 'tolerance_band': band,
-        'direction_rule': direc.get('rule'),
-        'cut_grid': cut.get('grid'),
+        'direction_rule': direc.get('rule'), 'cut_grid': cut.get('grid'),
         'backend': bd.get('backend'), 'n_supplied': bd.get('n_supplied'),
-        'command': ps.get('pinned_command'),
-        'expected_output': ps.get('expected_output'),
+        'command': cmd_raw if (not placeholder and proof_ok) else None,
+        'expected_output': ps.get('expected_output') if proof_ok else None,
         'state': state, 'missing': gaps,
         'receipt': ({'exit_code': pr.get('exit_code'),
                      'matched': pr.get('matched_expected_phrase'),
@@ -243,6 +281,8 @@ def fal_card(r):
     th = r.get('threshold') or {}
     probe = r.get('probe') or {}
     win = (r.get('frozen_window') or {})
+    harness = FAL_PROOFS.get('threshold_recompute/self-test') or {}
+    awaiting = r.get('verdict_state') == 'AWAITING_DATA'
     return [{
         'card_id': pid + '/verdict',
         'register': 'falsification', 'kind': 'verdict', 'row_id': pid,
@@ -250,12 +290,20 @@ def fal_card(r):
         'threshold_sigma': th.get('sigma_threshold'),
         'threshold_definition': th.get('definition'),
         'recompute_script': th.get('recompute_script'),
+        # Harness self-test receipt (shared across rows). The observed-input
+        # verdict cannot be run until the mission data releases.
+        'command': 'python tools/threshold_recompute.py --self-test',
+        'expected_output': 'FUZZ_ALL_OK',
+        'receipt': ({'exit_code': harness.get('exit_code'),
+                     'matched': harness.get('matched_expected_phrase'),
+                     'trace_sha256': harness.get('output_sha256'),
+                     'script_sha256': harness.get('script_sha256')} if harness else None),
         'channel': probe.get('channel'), 'missions': probe.get('mission'),
         'observation_window': win.get('observation_window'),
         'data_release_status': win.get('data_release_status'),
         'verdict_state': r.get('verdict_state'),
-        'state': 'AWAITING_DATA' if r.get('verdict_state') == 'AWAITING_DATA' else 'MATERIAL_DEBT',
-        'missing': ['observation data not released'] if r.get('verdict_state') == 'AWAITING_DATA' else ['verdict inputs'],
+        'state': 'AWAITING_DATA' if awaiting else 'MATERIAL_DEBT',
+        'missing': ['observation data not released'] if awaiting else ['verdict inputs'],
         'refutation_shape': r.get('refutation_shape'),
         'read': 'rows/%s.json' % pid,
     }]
@@ -286,6 +334,7 @@ def main():
         load_phys_proofs(a.math or a.physics)
         regs['physics'] = sum((physics_card(r) for r in load(os.path.join(a.physics, 'rows'), '*.json')), [])
     if a.fal:
+        load_fal_proofs(a.math or a.fal)
         regs['falsification'] = sum((fal_card(r) for r in load(os.path.join(a.fal, 'rows'), '*.json')), [])
 
     total = sum(len(v) for v in regs.values())
