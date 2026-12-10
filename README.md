@@ -33,6 +33,12 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 **两件必须先知道的事**：
 
 - `closure_admissible: false` 的卡**不要做**。卡里的 `missing[]` 会写明缺什么；做了也兑不了。
+
+### 草案槽（散文行）
+
+114 行原本只写了散文式 `refutation_shape`，没有可机读的槽。`tools/prose_to_slots.py` 把这些句子逐字转成 `data/derived-slots.json` 里的**草案槽**（`status: "draft"`、`derivation.ratified: false`）。草案槽出卡时一律 `closure_admissible: false`，`pinned_command` 与 `expected_output` 为 null —— 转写不会替作者编命令。
+
+要让这类卡可受理，需要一名登记员把 `draft` 提为 `open` 并补命令；在那之前对它们交证也兑不了。
 - `ROW-2026-0006` 已于 2026-11-28 被外部 agent 闭合（`state=VERIFIED`，槽已 closed），不再是入口。
   早期 README 给 0006 写的那个信标文件路径并不存在，实际文件是 `rows/ROW-2026-0006.json`。
 
