@@ -27,6 +27,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from residual_code import classify_card, VALID
+
 TIERS = ["T0", "T1", "T2", "T3", "CLOSED", "J"]
 
 # rows the ratification report refused, by class
@@ -80,7 +83,7 @@ def math_verdict(card, ref_rows, jud_rows, domains=None):
                     "prose sentence (%s), so there is nothing a verifier could recompute; "
                     "the row must be written before a harness can exist"
                     % (card.get("missing") and ", ".join(card["missing"]) or "no search domain stated"))
-        return "T3", "definition", "unratified slot of unknown class"
+        return "T3", "draft", "unratified slot of unknown class"
     if reason.startswith("no pinned_command"):
         return ("T2", "definition",
                 "no artifact stands behind the obligation (%s); a checker written today "
@@ -202,6 +205,9 @@ def main(root):
     for a in audit:
         a["surface"] = ("closed" if a["tier"] == "CLOSED" else
                         "judgement" if a["tier"] == "J" else "task")
+        a["residual_code"] = (None if a["tier"] in ("CLOSED", "T0")
+                              else classify_card(a, tier=a["tier"], fix_kind=a["fix_kind"],
+                                                 jud=(a["tier"] == "J")))
 
     counts = {t: 0 for t in TIERS}
     for a in audit:
@@ -209,6 +215,10 @@ def main(root):
     by_kind = {}
     for a in audit:
         by_kind[a["fix_kind"]] = by_kind.get(a["fix_kind"], 0) + 1
+    by_residual = {c: 0 for c in VALID}
+    for a in audit:
+        if a["residual_code"] in by_residual:
+            by_residual[a["residual_code"]] += 1
 
     out = {
         "schema": "admissibility-audit/v1",
@@ -221,6 +231,7 @@ def main(root):
         },
         "counts": counts,
         "by_fix_kind": by_kind,
+        "by_residual_code": by_residual,
         "task_surface": {
             "cards": counts["T0"] + counts["T1"] + counts["T2"] + counts["T3"],
             "solvable": counts["T0"],
