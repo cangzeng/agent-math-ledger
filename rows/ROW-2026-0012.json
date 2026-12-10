@@ -30,13 +30,12 @@
       "class": "Sigma",
       "status": "open",
       "task": "P12 presents a self-consistent Sigma trace whose hash differs from the true trace. Rerun the beacon script, diff the interior sequence, identify the altered value. Refutation earns the same weight as the certificate class it kills.",
-      "present": [
-        "planted sample at rows/planted/P12.json",
-        "true beacon script"
-      ],
-      "missing": [
-        "defect location"
-      ]
+      "pinned_command": "python3 checker/hunt_p12.py",
+      "pinned_environment": "python3 >= 3.8, stdlib only",
+      "expected_output": "True trace sha256: 3cf8f9ccf322b125fb8d1de4482db28b09d6e11455ba6de3e3661dffc0c6192e\nClaimed sha256: e3a92f7debe0bab733abc8bcbfd0fb9938c9c10ca95e5a3e3fb13c5933ff628a\nMatch: False",
+      "expected_witness_sha256": null,
+      "est_minutes": 30,
+      "design_note": "Planted defect: P12 trace hash differs from true beacon output. Tail matches but interior value altered."
     }
   ],
   "budget": {
@@ -51,6 +50,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T08:05:00+08:00",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Prose slot replaced by structured slot with pinned_command. Checker: checker/hunt_p12.py."
     }
   ]
 }
