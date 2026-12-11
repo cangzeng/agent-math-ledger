@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
+   "acceptance_mode": "recompute_run",
+   "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+   "acceptance_sha256": "ca23d2f2373a0d50f585bfc10e22850e85ce7d9003a54826c49a06c5a4153a54",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-33@7161838cebb4dc892fa36a0a934e53f0df3313eb",
