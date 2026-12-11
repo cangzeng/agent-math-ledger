@@ -9,22 +9,22 @@
  },
  "counts": {
   "T0": 18,
-  "T1": 2,
+  "T1": 1,
   "T2": 27,
-  "T3": 82,
+  "T3": 83,
   "CLOSED": 1,
   "J": 76
  },
  "by_fix_kind": {
   "none": 95,
-  "code": 2,
+  "code": 1,
   "data": 5,
-  "definition": 104
+  "definition": 105
  },
  "by_residual_code": {
   "TRANSPORT": 1,
-  "NO_HARNESS": 1,
-  "NO_DEFINITION": 76,
+  "NO_HARNESS": 0,
+  "NO_DEFINITION": 77,
   "DERIVED_DRAFT": 28,
   "J_LAYER": 76,
   "NO_DATA": 5
@@ -1484,12 +1484,12 @@
    "register": "math",
    "row_id": "ROW-2026-0009",
    "card_id": "ROW-2026-0009/T2-dual",
-   "tier": "T1",
-   "fix_kind": "code",
-   "reason": "no recorded clean-clone run showing this command emits the declared output (data/run-proof.json); command-string presence is not evidence: exit 1: FAIL: could not resolve v0.1-rulebook tag",
-   "blocking": "the checker resolves a git tag over the network; offline it must read the tag from the clone, otherwise the verdict rides on transport",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "expected_output has no provenance: a phrase the author invented is not an answer; no recorded clean-clone run showing this command emits the declared output (data/run-proof.json); command-string presence is not evidence: exit 1: FAIL: could not resolve v0.1-rulebook tag",
+   "blocking": "expected_output has no provenance: a phrase the author invented is not an answer; no recorded clean-clone run showing th",
    "surface": "task",
-   "residual_code": "NO_HARNESS"
+   "residual_code": "NO_DEFINITION"
   },
   {
    "register": "math",
