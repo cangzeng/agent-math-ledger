@@ -3885,7 +3885,7 @@
       "residual_code": "NO_DEFINITION"
     },
     {
-      "card_id": "ROW-2026-0214/T1-formalise",
+      "card_id": "ROW-2026-0214/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0214",
@@ -3894,20 +3894,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "Formalise the proof chain of lim1(L_N, iota) = coker(j) in Lean, focusing on the Weibel specialisation substitution and the cofinality step.",
+      "acceptance_mode": "lean_build",
+      "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+      "acceptance_sha256": "6ac3ae3f65777daf0498615c0be44b011f8545e49fbd46bca6a13a5bb59ecd4e",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "no Lean development exists",
-        "the specialisation substitution has no machine-checked form"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0214.json",
-      "residual_code": "NO_DEFINITION"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0215/T1-formalise",
+      "card_id": "ROW-2026-0215/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0215",
@@ -3916,20 +3914,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "Reproduce the cardinality dichotomy under a formalised topology library and exhibit any admitted countably infinite intermediate state.",
+      "acceptance_mode": "lean_build",
+      "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+      "acceptance_sha256": "ab69d6b13302ff3a9ab5e20ceac42c58903a7ade6525fc85123707348d4d241b",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the profinite plus Baire argument has no formalised proof",
-        "finite samples cannot exhaust the infinite topological cases"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0215.json",
-      "residual_code": "NO_DEFINITION"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0216/T1-formalise",
+      "card_id": "ROW-2026-0216/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0216",
@@ -3938,20 +3934,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "Formalise Hardt triviality and cell decomposition and derive sup_t c_q(t) < infinity.",
+      "acceptance_mode": "lean_build",
+      "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+      "acceptance_sha256": "1d66996d3f4b1013805fed25f00c873ea05222af6e74f6b69399be6f7169435e",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the general o-minimal existence has no machine verification",
-        "only subclasses carry explicit effective bounds"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0216.json",
-      "residual_code": "NO_DEFINITION"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0217/T1-receipt",
+      "card_id": "ROW-2026-0217/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0217",
@@ -3960,20 +3954,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula. The volume states the difficulty is computational load, not a missing concept.",
+      "acceptance_mode": "construction_artifact",
+      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+      "acceptance_sha256": "d4e2cb2e879e3b59032ca0a3ce8485126b9f93949ce0c1ffc2642ea031c37e16",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0217.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0218/T1-receipt",
+      "card_id": "ROW-2026-0218/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0218",
@@ -3982,20 +3974,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "energy-versus-time table on the overlap interval, the estimate of [8] evaluated at the same times, and the extrapolated singularity time with its bracket. The volume states the value of the task is to distinguish \"energy is monotone\" from \"energy converges to zero\".",
+      "acceptance_mode": "recompute_run",
+      "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+      "acceptance_sha256": "26a2188ac7f9ba676bc078fe9c3ad095ce4f01c3f834fe6234506406aa08c24f",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: energy-versus-time table on the overlap interval, the estimate of [8] evaluated at the same times, and the extrapolated singularity time with its bracket",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0218.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0219/T1-receipt",
+      "card_id": "ROW-2026-0219/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0219",
@@ -4004,20 +3994,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "local dimension per branch, branch count, and the deformation-theory prediction side by side. The volume states this supplies an instance for the constancy asserted in its Appendix E.",
+      "acceptance_mode": "table_schema",
+      "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+      "acceptance_sha256": "89a4fb28873d7fb69ab9d478d314ce8294b40e8f49f967095b4f972df08da3bb",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: local dimension per branch, branch count, and the deformation-theory prediction side by side",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0219.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0220/T1-receipt",
+      "card_id": "ROW-2026-0220/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0220",
@@ -4026,20 +4014,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
+      "acceptance_mode": "table_schema",
+      "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+      "acceptance_sha256": "c9106146902f02e59bb3f9360621d171de76ad7bf17390672c9507dbac6dae9c",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0220.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0221/T1-receipt",
+      "card_id": "ROW-2026-0221/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0221",
@@ -4048,20 +4034,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "the identity recomputed with sign tracked at every step, the convention for orientation written down, and a pass/fail per step. Independent of the earlier derivation.",
+      "acceptance_mode": "recompute_run",
+      "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+      "acceptance_sha256": "5724a41008ce0f2b907611c573cf7117aff91e25dfebe55a14fb33fa40b7b2a9",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: the identity recomputed with sign tracked at every step, the convention for orientation written down, and a pass/fail per step",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0221.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0222/T1-receipt",
+      "card_id": "ROW-2026-0222/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0222",
@@ -4070,20 +4054,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
+      "acceptance_mode": "construction_artifact",
+      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+      "acceptance_sha256": "674b2bbc6e3a5c35ea0a9546d540048df8a357ad6f3efe0a46b5b0408edd43e3",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0222.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0223/T1-receipt",
+      "card_id": "ROW-2026-0223/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0223",
@@ -4092,20 +4074,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a census table of published (b2, b3) pairs with one row per construction and a source per row; the falsifying instance (b2 = 0, b3 = 215) checked against its primary source; the interval of realised b2 reported as an observation, not as a bound on all manifolds.",
+      "acceptance_mode": "table_schema",
+      "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+      "acceptance_sha256": "5c54f5b547c579af4bc9192429a76cb46fa1325298fd9873187789e0b5748035",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a census table of published (b2, b3) pairs with one row per construction and a source per row; the falsifying instance (b2 = 0, b3 = 215) checked against its primary source; the interval of ",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0223.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0224/T1-receipt",
+      "card_id": "ROW-2026-0224/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0224",
@@ -4114,20 +4094,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "nominate one functional, state its domain and its critical-point condition, and test on the volume's own examples whether the selected topology is the one observed; report the functional's failure mode if it is not.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "4beca188e61f55440dbfff00c9bd32b570988fe1ed09bde4aaf464c12dd14c7b",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: nominate one functional, state its domain and its critical-point condition, and test on the volume's own examples whether the selected topology is the one observed; report the functional's f",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0224.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0225/T1-receipt",
+      "card_id": "ROW-2026-0225/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0225",
@@ -4136,20 +4114,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict per object.",
+      "acceptance_mode": "construction_artifact",
+      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+      "acceptance_sha256": "c48904b7516389c99bbd402d54f2451ce7d40af7c9fd046e7e2cf25345945257",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict ",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0225.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0226/T1-receipt",
+      "card_id": "ROW-2026-0226/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0226",
@@ -4158,20 +4134,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
+      "acceptance_mode": "construction_artifact",
+      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+      "acceptance_sha256": "fb2957d5675a7eae919dd2d03bd41e6c925f1109909f1735129740b099d16913",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0226.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0227/T1-receipt",
+      "card_id": "ROW-2026-0227/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0227",
@@ -4180,20 +4154,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "search the index-theorem literature for any theorem whose Euler-characteristic or signature form specialises to (r + N)b2 = N b3; report either the specialisation with its hypotheses or the exhaustive failure of the search with the query set named.",
+      "acceptance_mode": "judgement",
+      "acceptance_predicate": "acceptance is a reading defended step by step against the volume own text; this slot is a judgement face, outside the task denominator, and no certificate closes it",
+      "acceptance_sha256": "edb99a49cf159559ee8dd1cdb72b1224218b88c9c6cec76d526d1d51e7ca0126",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: search the index-theorem literature for any theorem whose Euler-characteristic or signature form specialises to (r + N)b2 = N b3; report either the specialisation with its hypotheses or the ",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "JUDGEMENT",
+      "missing": [],
       "read": "rows/ROW-2026-0227.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0228/T1-receipt",
+      "card_id": "ROW-2026-0228/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0228",
@@ -4202,20 +4174,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "state one screening quantity, state the alternative under which it would not be necessary, and check whether the alternative is excluded by any measurement or theorem already cited.",
+      "acceptance_mode": "judgement",
+      "acceptance_predicate": "acceptance is a reading defended step by step against the volume own text; this slot is a judgement face, outside the task denominator, and no certificate closes it",
+      "acceptance_sha256": "f98e95bd7a0740123461a43a8f0f9b96287fbe67c02a2df24ce1a7864cd20395",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: state one screening quantity, state the alternative under which it would not be necessary, and check whether the alternative is excluded by any measurement or theorem already cited.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "JUDGEMENT",
+      "missing": [],
       "read": "rows/ROW-2026-0228.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0229/T1-receipt",
+      "card_id": "ROW-2026-0229/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0229",
@@ -4224,20 +4194,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "c0f5bd061bd68e263db592cce2965873b7ac28f0aee1a896fe27050e44eb63ba",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0229.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0230/T1-receipt",
+      "card_id": "ROW-2026-0230/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0230",
@@ -4246,20 +4214,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "attempt one direction of the derivation under the volume's own stated premises and report the exact step where it fails.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "d816c261146c9ad991103aa7e02eb0ca2e65f201949019f01cb9a349263cd270",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: attempt one direction of the derivation under the volume's own stated premises and report the exact step where it fails.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0230.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0231/T1-receipt",
+      "card_id": "ROW-2026-0231/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0231",
@@ -4268,20 +4234,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "propose one definition of \"dynamically unstable\" that (a) is decidable on the volume's own models and (b) excludes at least one of them; report whether the exclusion is by instability or by fiat.",
+      "acceptance_mode": "judgement",
+      "acceptance_predicate": "acceptance is a reading defended step by step against the volume own text; this slot is a judgement face, outside the task denominator, and no certificate closes it",
+      "acceptance_sha256": "76515ca44f39f3081b40bed7497ff5a46a44ea7429f8bc19844b7690f3217f75",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: propose one definition of \"dynamically unstable\" that (a) is decidable on the volume's own models and (b) excludes at least one of them; report whether the exclusion is by instability or by ",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "JUDGEMENT",
+      "missing": [],
       "read": "rows/ROW-2026-0231.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0232/T1-receipt",
+      "card_id": "ROW-2026-0232/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0232",
@@ -4290,20 +4254,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a selection principle whose output is 7 without being fitted to 7, plus the exclusion of the neighbouring special-holonomy dimensions on the same principle.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "24dee8ddaf9a306d25f42c96807f6e39ebac104cec8373bc41b429f4513f7436",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a selection principle whose output is 7 without being fitted to 7, plus the exclusion of the neighbouring special-holonomy dimensions on the same principle.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0232.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0233/T1-receipt",
+      "card_id": "ROW-2026-0233/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0233",
@@ -4312,20 +4274,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "9411c093534cb096d6675dbb1d65073b418602cadf142a4cd52c49eee73718fe",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0233.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0234/T1-receipt",
+      "card_id": "ROW-2026-0234/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0234",
@@ -4334,20 +4294,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "either a decision procedure for the unbounded case or a reduction showing the question inherits an undecidable problem; the volume itself warns that `undecidable` means \"currently undecided\" and may not be written as algorithmic undecidability.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "3a67817d1414679be1c5d0cee37a62e014c9a3971ad99771370631c363fd14eb",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: either a decision procedure for the unbounded case or a reduction showing the question inherits an undecidable problem; the volume itself warns that `undecidable` means \"currently undecided\"",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0234.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0235/T1-receipt",
+      "card_id": "ROW-2026-0235/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0235",
@@ -4356,20 +4314,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
+      "acceptance_mode": "recompute_run",
+      "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+      "acceptance_sha256": "ca23d2f2373a0d50f585bfc10e22850e85ce7d9003a54826c49a06c5a4153a54",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0235.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0236/T1-receipt",
+      "card_id": "ROW-2026-0236/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0236",
@@ -4378,20 +4334,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a definable-family homology tower with such non-diagonal growth, or a no-go theorem that only degree arithmetic can produce it.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "1076e1be25d7864c33f5c1f613eba5bce98f5b13c821407f9704924a541fa6ed",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a definable-family homology tower with such non-diagonal growth, or a no-go theorem that only degree arithmetic can produce it.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0236.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0237/T1-receipt",
+      "card_id": "ROW-2026-0237/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0237",
@@ -4400,20 +4354,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a definable family-complexity → triangulation-complexity function, proved uniformly bounded in `N`, or a no-go theorem.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "06ad6522570a2955765ead65e04c0c756d6a5ae578bb43e64b9c07c8186670ec",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a definable family-complexity → triangulation-complexity function, proved uniformly bounded in `N`, or a no-go theorem.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0237.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0238/T1-receipt",
+      "card_id": "ROW-2026-0238/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0238",
@@ -4422,20 +4374,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a self-contained proof downgrading the subcase to D0, or a counterexample showing D1 cannot be eliminated.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "c72ac4f11c708fae2f90ca6d8dc1c8107b4efafca411e32bf181da40fff71865",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a self-contained proof downgrading the subcase to D0, or a counterexample showing D1 cannot be eliminated.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0238.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0239/T1-receipt",
+      "card_id": "ROW-2026-0239/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0239",
@@ -4444,20 +4394,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "the complexity function with uniform `N`-comparison and the computable effective index, or a no-go theorem.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "225808963e1a429a1a0ff6aebaaeed76f277ecb40d071d3ebd6654468faad399",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: the complexity function with uniform `N`-comparison and the computable effective index, or a no-go theorem.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0239.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0240/T1-receipt",
+      "card_id": "ROW-2026-0240/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0240",
@@ -4466,20 +4414,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "d6beaf141de190cb99874d980c1f54a761b5776be012da799039575b040d09c5",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0240.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0241/T1-receipt",
+      "card_id": "ROW-2026-0241/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0241",
@@ -4488,20 +4434,18 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "f2287ae554f1914150c7fedc6356992646d4b345b0900916cd2463f1868f82f2",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0241.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     },
     {
-      "card_id": "ROW-2026-0242/T1-receipt",
+      "card_id": "ROW-2026-0242/A1-artifact",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0242",
@@ -4510,17 +4454,15 @@
       "class": "S",
       "t_seconds": null,
       "command": null,
+      "artifact_form": "a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+      "acceptance_sha256": "81c6f420057183cf31f69dead5a416ee12b27aa0accb5a69831fa1f1f295c919",
       "expected_output": null,
-      "expected_sha256": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "pinned_command",
-        "expected_output",
-        "the receipt artifact itself: a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
-        "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-      ],
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
       "read": "rows/ROW-2026-0242.json",
-      "residual_code": "NO_HARNESS"
+      "residual_code": null
     }
   ],
   "count": 206
