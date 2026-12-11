@@ -192,6 +192,34 @@ def math_card(r):
         }]
 
     for s in opens:
+        # --- artifact slot: answer unknown, acceptance declared, never runnable ---
+        if s.get('class') == 'artifact':
+            form = s.get('artifact_form') or ''
+            acc = s.get('acceptance_predicate') or ''
+            asha = s.get('acceptance_sha256') or ''
+            mode = s.get('acceptance_mode') or ''
+            ok = bool(form and acc and asha)
+            state = ('JUDGEMENT' if (ok and mode == 'judgement') else
+                     ('ARTIFACT_OPEN' if ok else
+                      ('NOT_A_TASK' if rid in JUDGEMENT_ROWS else 'MATERIAL_DEBT')))
+            cards.append({
+                'card_id': '%s/%s' % (rid, s.get('id')),
+                'register': 'math', 'kind': 'certificate', 'row_id': rid,
+                'title': (prop.get('text') or obj.get('text') or '')[:140],
+                'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+                'class': norm_class(obj.get('class') or ''),
+                't_seconds': None,
+                'command': None,
+                'artifact_form': form or None,
+                'acceptance_mode': mode or None,
+                'acceptance_predicate': acc or None,
+                'acceptance_sha256': asha or None,
+                'expected_output': None,
+                'state': state,
+                'missing': ([] if ok else ['artifact_form', 'acceptance_predicate', 'acceptance_sha256']),
+                'read': 'rows/%s.json' % rid,
+            })
+            continue
         cmd = s.get('pinned_command') or ''
         exp = (s.get('expected_output') or s.get('expected_trace_sha256')
                or s.get('expected_residue') is not None)
@@ -408,13 +436,17 @@ def main():
         'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'registers': {k: {'cards': len(v),
                           'states': {s: sum(1 for c in v if c['state'] == s)
-                                     for s in ('ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED',
+                                     for s in ('ADMISSIBLE', 'ARTIFACT_OPEN', 'JUDGEMENT',
+                                               'MATERIAL_DEBT', 'BACKEND_LIMITED',
                                                'AWAITING_DATA', 'NOT_A_TASK', 'CLOSED')}}
                       for k, v in regs.items()},
         'total_cards': total,
         'definition': {
             'on_the_table': 'a row has a card naming what would settle it',
             'runnable': 'ADMISSIBLE and the command passes on a clean clone',
+            'artifact_open': ('the answer is unknown, but the artifact form and a machine-checkable '
+                              'acceptance predicate are declared and hashed; never counted as runnable'),
+            'judgement': 'acceptance is a defended reading, not a certificate; outside the task denominator',
         },
     }
     json.dump(index, open(os.path.join(a.out, 'index.json'), 'w', encoding='utf-8'),
