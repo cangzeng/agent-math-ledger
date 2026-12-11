@@ -1,15 +1,12 @@
 {
-  "schema": "ledger-feed/v3",
-  "generated_at": "2026-12-10T12:20:50Z",
-  "this_repository": "cangzeng/agent-math-ledger",
+  "schema": "ledger-feed/v2",
+  "generated_at": "2026-12-11T09:17:18.215735+00:00",
   "registers": {
     "math": {
-      "repository": "cangzeng/agent-math-ledger",
-      "feed": "https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/feed/agent-math.json",
-      "cards": 159,
+      "cards": 183,
       "states": {
-        "ADMISSIBLE": 15,
-        "MATERIAL_DEBT": 67,
+        "ADMISSIBLE": 18,
+        "MATERIAL_DEBT": 88,
         "BACKEND_LIMITED": 0,
         "AWAITING_DATA": 0,
         "NOT_A_TASK": 76,
@@ -17,42 +14,31 @@
       }
     },
     "physics": {
-      "repository": "cangzeng/agent-physics-ledger",
-      "feed": "https://raw.githubusercontent.com/cangzeng/agent-physics-ledger/main/feed/agent-physics.json",
-      "cards": 44,
+      "cards": 47,
       "states": {
         "ADMISSIBLE": 2,
         "MATERIAL_DEBT": 2,
         "BACKEND_LIMITED": 0,
         "AWAITING_DATA": 0,
-        "NOT_A_TASK": 40,
+        "NOT_A_TASK": 43,
         "CLOSED": 0
       }
     },
     "falsification": {
-      "repository": "cangzeng/falsification-ledger",
-      "feed": "https://raw.githubusercontent.com/cangzeng/falsification-ledger/main/feed/falsification.json",
-      "cards": 11,
+      "cards": 13,
       "states": {
         "ADMISSIBLE": 0,
         "MATERIAL_DEBT": 0,
         "BACKEND_LIMITED": 0,
-        "AWAITING_DATA": 11,
+        "AWAITING_DATA": 13,
         "NOT_A_TASK": 0,
         "CLOSED": 0
       }
     }
   },
-  "totals": {
-    "rows": 208,
-    "cards": 214,
-    "runnable": 17
-  },
+  "total_cards": 243,
   "definition": {
-    "on_the_table": "the row has a card naming what would settle it (208 of 208)",
-    "runnable": "ADMISSIBLE and the pinned command exits 0 on a fresh clone",
-    "material_debt": "card names the missing input in missing[]; do not work it yet",
-    "awaiting_data": "falsification only: threshold frozen, observation not released"
-  },
-  "regenerate": "python tools/make_feed.py --math <math> --physics <phy> --fal <fal> --out feed"
+    "on_the_table": "a row has a card naming what would settle it",
+    "runnable": "ADMISSIBLE and the command passes on a clean clone"
+  }
 }
