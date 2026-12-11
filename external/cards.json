@@ -1,0 +1,2420 @@
+{
+  "schema": "aml-external-index/v1",
+  "derived_only": true,
+  "generated_at": "2026-12-11T21:05:46+08:00",
+  "note": "Pointers, not a mirror. Each card carries origin + licence + a two-stage acceptance. Nothing here is a claim of ours: we host where the problem came from and what would count as done.",
+  "licence": {
+    "name": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://oeis.org/wiki/The_OEIS_End-User_License_Agreement",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/",
+    "note": "sequence name and formula line are stored verbatim under CC-BY-SA-4.0; the statement in our own words and the acceptance stages are ours"
+  },
+  "counts": {
+    "cards": 51,
+    "primary": 50,
+    "children": 1
+  },
+  "stage_vocabulary": {
+    "S1": "statement elaborate, no sorry/axiom, origin hash matches",
+    "S2": "proof compiles, axioms within whitelist, no sorryAx"
+  },
+  "cards": [
+    {
+      "card_id": "EXT-OEIS-0001",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000045",
+        "url": "https://oeis.org/A000045",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 2656,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1.",
+        "formula": "G.f.: x / (1 - x - x^2).",
+        "keyword": "nonn,core,nice,easy,hear,changed",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000045 (Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1) satisfies the ordinary generating function x / (1 - x - x^2).",
+      "statement_sha256": "2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0002",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000108",
+        "url": "https://oeis.org/A000108",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 2268,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Catalan numbers: C(n) = binomial(2n,n)/(n+1) = (2n)!/(n!(n+1)!).",
+        "formula": "a(n) = binomial(2*n, n)/(n+1) = (2*n)!/(n!*(n+1)!) = A000984(n)/(n+1).",
+        "keyword": "core,nonn,easy,eigen,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000108 (Catalan numbers: C(n) = binomial(2n,n)/(n+1) = (2n)!/(n!(n+1)!)) satisfies the closed form a(n) = binomial(2*n, n)/(n+1) = (2*n)!/(n!*(n+1)!) = A000984(n)/(n+1).",
+      "statement_sha256": "f3188f5c4220108525086953d870c89c8054740b5de69ede5946b51f27ae6cf7",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0003",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000110",
+        "url": "https://oeis.org/A000110",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 1468,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Bell or exponential numbers: number of ways to partition a set of n labeled elements.",
+        "formula": "E.g.f.: exp(exp(x) - 1).",
+        "keyword": "core,nonn,easy,nice,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000110 (Bell or exponential numbers: number of ways to partition a set of n labeled elements) satisfies the exponential generating function exp(exp(x) - 1).",
+      "statement_sha256": "e5061199098c9235bf672ea2dc5e2cacd4dc2952a01d7478f31cb26f27f94154",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0004",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000984",
+        "url": "https://oeis.org/A000984",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 1196,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Central binomial coefficients: binomial(2*n,n) = (2*n)!/(n!)^2.",
+        "formula": "G.f.: A(x) = (1 - 4*x)^(-1/2) = 1F0(1/2;;4x).",
+        "keyword": "nonn,easy,core,nice,walk,frac",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000984 (Central binomial coefficients: binomial(2*n,n) = (2*n)!/(n!)^2) satisfies the ordinary generating function A(x) = (1 - 4*x)^(-1/2) = 1F0(1/2;;4x).",
+      "statement_sha256": "f3e190a4d286f48a9158637fef38117c66eb5492718b39fc20a656ded40c8622",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0005",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001147",
+        "url": "https://oeis.org/A001147",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 765,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Double factorial of odd numbers: a(n) = (2*n-1)!! = 1*3*5*...*(2*n-1).",
+        "formula": "E.g.f.: 1 / sqrt(1 - 2*x).",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001147 (Double factorial of odd numbers: a(n) = (2*n-1)!! = 1*3*5*...*(2*n-1)) satisfies the exponential generating function 1 / sqrt(1 - 2*x).",
+      "statement_sha256": "ebd4f4208a6a4f7ea80f3cadeaa4ea77b17440c13144d52ddac503172b1849a8",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0006",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000142",
+        "url": "https://oeis.org/A000142",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 993,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Factorial numbers: n! = 1*2*3*4*...*n (order of symmetric group S_n, number of permutations of n letters).",
+        "formula": "E.g.f.: 1/(1-x). - _Michael Somos_, Mar 04 2004",
+        "keyword": "core,easy,nonn,nice,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000142 (Factorial numbers: n! = 1*2*3*4*...*n (order of symmetric group S_n, number of permutations of n letters)) satisfies the exponential generating function 1/(1-x).",
+      "statement_sha256": "46ab87f8c38812517324d834fcf44d91e58248e9622d985410b8570f3f9c7d0d",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0007",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000079",
+        "url": "https://oeis.org/A000079",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 963,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Powers of 2: a(n) = 2^n.",
+        "formula": "a(n) = 2^n.",
+        "keyword": "nonn,core,easy,nice,changed",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000079 (Powers of 2: a(n) = 2^n) satisfies the closed form a(n) = 2^n.",
+      "statement_sha256": "bf3957c629de3dc0ba0df1c210d6e7d41f4394c0837269c4a9d4ec33e91442dd",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0008",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000203",
+        "url": "https://oeis.org/A000203",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 655,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n).",
+        "formula": "G.f.: -x*deriv(eta(x))/eta(x) where eta(x) = Product_{n>=1} (1-x^n). - _Joerg Arndt_, Mar 14 2010",
+        "keyword": "easy,core,nonn,nice,mult,changed",
+        "offset": "1,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000203 (a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)) satisfies the ordinary generating function -x*deriv(eta(x))/eta(x) where eta(x) = Product_{n>=1} (1-x^n).",
+      "statement_sha256": "ff3f2df94d3c0e3482d7fc536fe9e2cf05319a946c7365a4de4e83db478cde8a",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0009",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000005",
+        "url": "https://oeis.org/A000005",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 627,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "d(n) (also called tau(n) or sigma_0(n)), the number of divisors of n.",
+        "formula": "a(n) = 2 iff n is prime.",
+        "keyword": "nonn,easy,core,nice,mult,hear",
+        "offset": "1,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000005 (d(n) (also called tau(n) or sigma_0(n)), the number of divisors of n) satisfies the closed form a(n) = 2 iff n is prime.",
+      "statement_sha256": "efc3b2670b0dae48879389e9001cdd710cc27b6eb130ef22b9f4a683cb5a5dc8",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0010",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000010",
+        "url": "https://oeis.org/A000010",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 660,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Euler totient function phi(n): count numbers <= n and prime to n.",
+        "formula": "a(n) = binomial(n+1, 2) - Sum_{i=1..n-1} a(i)*floor(n/i) (see A000217 for inverse). - _Jon Perry_, Mar 02 2004",
+        "keyword": "easy,core,nonn,mult,nice,hear,changed",
+        "offset": "1,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000010 (Euler totient function phi(n): count numbers <= n and prime to n) satisfies the closed form a(n) = binomial(n+1, 2) - Sum_{i=1..n-1} a(i)*floor(n/i) (see A000217 for inverse).",
+      "statement_sha256": "c875f70abaf5e852dee3cfa6447b00df35332ec85d1d663700df4ff2158629da",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0011",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000041",
+        "url": "https://oeis.org/A000041",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 1245,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) is the number of partitions of n (the partition numbers).",
+        "formula": "G.f.: Product_{k>0} 1/(1-x^k) = Sum_{k>= 0} x^k Product_{i = 1..k} 1/(1-x^i) = 1 + Sum_{k>0} x^(k^2)/(Product_{i = 1..k} (1-x^i))^2.",
+        "keyword": "core,easy,nonn,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000041 (a(n) is the number of partitions of n (the partition numbers)) satisfies the ordinary generating function Product_{k>0} 1/(1-x^k) = Sum_{k>= 0} x^k Product_{i = 1..k} 1/(1-x^i) = 1 + Sum_{k>0} x^(k^2)/(Product_{i = 1..k} (1-x^i))^2.",
+      "statement_sha256": "fac67eb88f0b4f8eed02a7eb28557141c64636e54231f292d11e748cffc195b5",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0012",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000931",
+        "url": "https://oeis.org/A000931",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 752,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Padovan sequence (or Padovan numbers): a(n) = a(n-2) + a(n-3) with a(0) = 1, a(1) = a(2) = 0.",
+        "formula": "G.f.: (1-x^2)/(1-x^2-x^3).",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,9"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000931 (Padovan sequence (or Padovan numbers): a(n) = a(n-2) + a(n-3) with a(0) = 1, a(1) = a(2) = 0) satisfies the ordinary generating function (1-x^2)/(1-x^2-x^3).",
+      "statement_sha256": "08cf7c00c6bf4b82ead1f599e2205c7fc545da5cf8ed17de03b0d41b9e86dff0",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0013",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001353",
+        "url": "https://oeis.org/A001353",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 501,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = 4*a(n-1) - a(n-2) with a(0) = 0, a(1) = 1.",
+        "formula": "G.f.: x/(1-4*x+x^2). - _Simon Plouffe_ in his 1992 dissertation.",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001353 (a(n) = 4*a(n-1) - a(n-2) with a(0) = 0, a(1) = 1) satisfies the ordinary generating function x/(1-4*x+x^2).",
+      "statement_sha256": "e53cf6d767fcd8e03b4b1dea45201c7de6bb80d434da680c564d7dbc88f03ecf",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0014",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001519",
+        "url": "https://oeis.org/A001519",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 923,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = 3*a(n-1) - a(n-2) for n >= 2, with a(0) = a(1) = 1.",
+        "formula": "G.f.: (1-2*x)/(1-3*x+x^2).",
+        "keyword": "nonn,nice,easy,core",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001519 (a(n) = 3*a(n-1) - a(n-2) for n >= 2, with a(0) = a(1) = 1) satisfies the ordinary generating function (1-2*x)/(1-3*x+x^2).",
+      "statement_sha256": "f884ae00c7dcbf266ead34b2046eddcd2ff065ce3bc8a75bdfa284b08254e844",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0015",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001006",
+        "url": "https://oeis.org/A001006",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 1178,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Motzkin numbers: number of ways of drawing any number of nonintersecting chords joining n (labeled) points on a circle.",
+        "formula": "G.f.: A(x) = ( 1 - x - (1-2*x-3*x^2)^(1/2) ) / (2*x^2).",
+        "keyword": "nonn,core,easy,nice,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001006 (Motzkin numbers: number of ways of drawing any number of nonintersecting chords joining n (labeled) points on a circle) satisfies the ordinary generating function A(x) = ( 1 - x - (1-2*x-3*x^2)^(1/2) ) / (2*x^2).",
+      "statement_sha256": "958de585dd2bb2237ec583735ab438e82eea9d762adc9ddd06df32ec3d31644a",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0016",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A005043",
+        "url": "https://oeis.org/A005043",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 621,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Riordan numbers: a(n) = (n-1)*(2*a(n-1) + 3*a(n-2))/(n+1).",
+        "formula": "a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n, k)*A000108(k). a(n) = (1/(n+1)) * Sum_{k=0..ceiling(n/2)} binomial(n+1, k)*binomial(n-k-1, k-1), for n > 1. - _Len Smiley_. [Comment from Amitai Regev (amitai.regev(AT)weizmann.ac.il), Mar 02 2010: the latter sum should be over the range k=1..floor(n/2).]",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,5"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A005043 (Riordan numbers: a(n) = (n-1)*(2*a(n-1) + 3*a(n-2))/(n+1)) satisfies the closed form a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n, k)*A000108(k). a(n) = (1/(n+1)) * Sum_{k=0..ceiling(n/2)} binomial(n+1, k)*binomial(n-k-1, k-1), for n > 1.",
+      "statement_sha256": "415e1dacf673f79dcde2b9c0d258c70f69e8110ff0ab0f96d3059bec09c6c84a",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0017",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A006318",
+        "url": "https://oeis.org/A006318",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 903,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Large Schröder numbers (or large Schroeder numbers, or big Schroeder numbers).",
+        "formula": "G.f.: (1 - x - (1 - 6*x + x^2)^(1/2))/(2*x).",
+        "keyword": "nonn,easy,core,nice,changed",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A006318 (Large Schröder numbers (or large Schroeder numbers, or big Schroeder numbers)) satisfies the ordinary generating function (1 - x - (1 - 6*x + x^2)^(1/2))/(2*x).",
+      "statement_sha256": "d305f40fdeb02d7d5ff7a3fd70a17b2562cdcf0f0c0af2eded7f02d4324f20a5",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0018",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001003",
+        "url": "https://oeis.org/A001003",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 829,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Schroeder's second problem (generalized parentheses); also called super-Catalan numbers or little Schroeder numbers.",
+        "formula": "a(n) = 3*a(n-1) + 2*A065096(n-2) (n>2). If g(x) = 1 + 3*x + 11*x^2 + 45*x^3 + ... + a(n)*x^n + ..., then g(x) = 1 + 3(x*g(x)) + 2(x*g(x))^2, g(x)^2 = 1 + 6*x + 31*x^2 + 156*x^3 + ... + A065096(n)*x^n + ... - _Paul D. Hanna_, Jun 10 2002",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001003 (Schroeder's second problem (generalized parentheses); also called super-Catalan numbers or little Schroeder numbers) satisfies the closed form a(n) = 3*a(n-1) + 2*A065096(n-2) (n>2). If g(x) = 1 + 3*x + 11*x^2 + 45*x^3 + ... + a(n)*x^n + ..., then g(x) = 1 + 3(x*g(x)) + 2(x*g(x))^2, g(x)^2 = 1 + 6*x + 31*x^2 + 156*x^3 + ... + A065096(n)*x^n + .",
+      "statement_sha256": "e71178fc2bd5b1876ea63b4a7e4b347e84d948ba344ebed68a3d2297c4045fba",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0019",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000670",
+        "url": "https://oeis.org/A000670",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 919,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Fubini numbers: number of preferential arrangements of n labeled elements; or number of weak orders on n labeled elements; or number of ordered partitions of [n].",
+        "formula": "a(n) = Sum_{k=0..n} k! * StirlingS2(n,k) (whereas the Bell numbers A000110(n) = Sum_{k=0..n} StirlingS2(n,k)).",
+        "keyword": "nonn,core,nice,easy",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000670 (Fubini numbers: number of preferential arrangements of n labeled elements; or number of weak orders on n labeled elements; or number of ordered partitions of [n]) satisfies the closed form a(n) = Sum_{k=0..n} k! * StirlingS2(n,k) (whereas the Bell numbers A000110(n) = Sum_{k=0..n} StirlingS2(n,k)).",
+      "statement_sha256": "87693044231a3d2aad1cb75c968b5cb05ddae775d823fbaab8fc7543efdb4c42",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0020",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000166",
+        "url": "https://oeis.org/A000166",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 807,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Subfactorial or rencontres numbers, or derangements: number of permutations of n elements with no fixed points.",
+        "formula": "a(n) = A008290(n,0).",
+        "keyword": "core,nonn,easy,nice",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000166 (Subfactorial or rencontres numbers, or derangements: number of permutations of n elements with no fixed points) satisfies the closed form a(n) = A008290(n,0).",
+      "statement_sha256": "86651bc6ef8f2886efa8c7afe997b1db43b8683eb8f6a0ec9e0a03528eb10be7",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0021",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000292",
+        "url": "https://oeis.org/A000292",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 1116,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Tetrahedral (or triangular pyramidal) numbers: a(n) = C(n+2,3) = n*(n+1)*(n+2)/6.",
+        "formula": "a(n) = C(n+2,3) = n*(n+1)*(n+2)/6 (see the name).",
+        "keyword": "nonn,core,easy,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000292 (Tetrahedral (or triangular pyramidal) numbers: a(n) = C(n+2,3) = n*(n+1)*(n+2)/6) satisfies the closed form a(n) = C(n+2,3) = n*(n+1)*(n+2)/6 (see the name).",
+      "statement_sha256": "95a30916974d1021f6f9cbdfc4ebf526613563ce6dfc1df06ea4e08fec1eb388",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0022",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000330",
+        "url": "https://oeis.org/A000330",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 714,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Square pyramidal numbers: a(n) = 0^2 + 1^2 + 2^2 + ... + n^2 = n*(n+1)*(2*n+1)/6.",
+        "formula": "G.f.: x*(1+x)/(1-x)^4. - _Simon Plouffe_ (in his 1992 dissertation: generating function for sequence starting at a(1))",
+        "keyword": "nonn,easy,core,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000330 (Square pyramidal numbers: a(n) = 0^2 + 1^2 + 2^2 + ... + n^2 = n*(n+1)*(2*n+1)/6) satisfies the ordinary generating function x*(1+x)/(1-x)^4.",
+      "statement_sha256": "0d7390c0210d1e2e4412466cacca8b2c21159e8847faab253748c8ca04e3dea3",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0023",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000537",
+        "url": "https://oeis.org/A000537",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 443,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Sum of first n cubes; or n-th triangular number squared.",
+        "formula": "a(n) = (n*(n+1)/2)^2 = A000217(n)^2 = Sum_{k=1..n} A000578(k), that is, 1^3 + 2^3 + 3^3 + ... + n^3 = (1 + 2 + 3 + ... + n)^2.",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000537 (Sum of first n cubes; or n-th triangular number squared) satisfies the closed form a(n) = (n*(n+1)/2)^2 = A000217(n)^2 = Sum_{k=1..n} A000578(k), that is, 1^3 + 2^3 + 3^3 + ... + n^3 = (1 + 2 + 3 + ... + n)^2.",
+      "statement_sha256": "70cd0afbda730372909f56a4a408f64f8c5353e10e2814656800316e9cb53ec4",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0024",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001110",
+        "url": "https://oeis.org/A001110",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 458,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Square triangular numbers: numbers that are both triangular and square.",
+        "formula": "G.f.: x*(1 + x) / (( 1 - x )*( 1 - 34*x + x^2 )).",
+        "keyword": "nonn,easy,nice,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001110 (Square triangular numbers: numbers that are both triangular and square) satisfies the ordinary generating function x*(1 + x) / (( 1 - x )*( 1 - 34*x + x^2 )).",
+      "statement_sha256": "a25ec68eb39aa668d9bd11369612348f1f64049498bcf7fc7f7987eca16cfab5",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0025",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001653",
+        "url": "https://oeis.org/A001653",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 537,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Numbers k such that 2*k^2 - 1 is a square.",
+        "formula": "G.f.: x*(1-x)/(1-6*x+x^2).",
+        "keyword": "nonn,easy,nice",
+        "offset": "1,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001653 (Numbers k such that 2*k^2 - 1 is a square) satisfies the ordinary generating function x*(1-x)/(1-6*x+x^2).",
+      "statement_sha256": "5cee258f7c8ec6dcedc71c0981f1c9f00cd7a2cfa5fc9f5ad4195d98adf4e6bc",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0026",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001844",
+        "url": "https://oeis.org/A001844",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 657,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Centered square numbers: a(n) = 2*n*(n+1)+1. Sums of two consecutive squares. Also, consider all Pythagorean triples (X, Y, Z=Y+1) ordered by increasing Z; then sequence gives Z values.",
+        "formula": "a(n) = 2*n^2 + 2*n + 1 = n^2 + (n+1)^2.",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001844 (Centered square numbers: a(n) = 2*n*(n+1)+1. Sums of two consecutive squares. Also, consider all Pythagorean triples (X, Y, Z=Y+1) ordered by increasing Z; then sequence gives Z values) satisfies the closed form a(n) = 2*n^2 + 2*n + 1 = n^2 + (n+1)^2.",
+      "statement_sha256": "851077e5dc46dc4c4e947036e753e026833642d3d5f8ac3171eaef99ae87cdc7",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0027",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001906",
+        "url": "https://oeis.org/A001906",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 822,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "F(2n) = bisection of Fibonacci sequence: a(n) = 3*a(n-1) - a(n-2).",
+        "formula": "G.f.: x / (1 - 3*x + x^2). -  _Simon Plouffe_ in his 1992 dissertation",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001906 (F(2n) = bisection of Fibonacci sequence: a(n) = 3*a(n-1) - a(n-2)) satisfies the ordinary generating function x / (1 - 3*x + x^2). -  _Simon Plouffe_ in his 1992 dissertation.",
+      "statement_sha256": "20b1f4ac81b4d3f3645904faa56a2ba47e721bd2f6d411e783786419d57099d7",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0028",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A002487",
+        "url": "https://oeis.org/A002487",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 719,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Stern's diatomic series (or Stern-Brocot sequence): a(0) = 0, a(1) = 1; for n > 0: a(2*n) = a(n), a(2*n+1) = a(n) + a(n+1).",
+        "formula": "a(n) = Sum_{k=0..floor((n-1)/2)} (binomial(n-k-1, k) mod 2). - _Paul Barry_, Sep 13 2004",
+        "keyword": "nonn,easy,nice,core,look",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A002487 (Stern's diatomic series (or Stern-Brocot sequence): a(0) = 0, a(1) = 1; for n > 0: a(2*n) = a(n), a(2*n+1) = a(n) + a(n+1)) satisfies the closed form a(n) = Sum_{k=0..floor((n-1)/2)} (binomial(n-k-1, k) mod 2).",
+      "statement_sha256": "0ea817007aed4ea08f7c229bbb6f4cea3131a69604d431e4c537299093d49fa6",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0029",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A002620",
+        "url": "https://oeis.org/A002620",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 885,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Quarter-squares: a(n) = floor(n/2)*ceiling(n/2). Equivalently, a(n) = floor(n^2/4).",
+        "formula": "a(n) = (2*n^2-1+(-1)^n)/8. - _Paul Barry_, May 27 2003",
+        "keyword": "nonn,easy,nice,core,changed",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A002620 (Quarter-squares: a(n) = floor(n/2)*ceiling(n/2). Equivalently, a(n) = floor(n^2/4)) satisfies the closed form a(n) = (2*n^2-1+(-1)^n)/8.",
+      "statement_sha256": "4703fe88d49ecd8420207d1af5a3c870876eeadce84820937104e3a0f197f2fe",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0030",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A003418",
+        "url": "https://oeis.org/A003418",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 511,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Least common multiple (or LCM) of {1, 2, ..., n} for n >= 1, a(0) = 1.",
+        "formula": "a(n) = Product (p^(floor(log n/log p))), where p runs through primes not exceeding n (i.e., primes 2 through A007917(n)). - _Lekraj Beedassy_, Jul 27 2004",
+        "keyword": "nonn,easy,core,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A003418 (Least common multiple (or LCM) of {1, 2, ..., n} for n >= 1, a(0) = 1) satisfies the closed form a(n) = Product (p^(floor(log n/log p))), where p runs through primes not exceeding n (i.e., primes 2 through A007917(n)).",
+      "statement_sha256": "e7d4361b93b4e581554fcd7c52fcd2d485012d34fb200db4b95c3c81152aeca4",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0031",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000111",
+        "url": "https://oeis.org/A000111",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 803,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Euler or up/down numbers: e.g.f. sec(x) + tan(x). Also for n >= 2, half the number of alternating permutations on n letters (A001250).",
+        "formula": "E.g.f.: (1+sin(x))/cos(x) = tan(x) + sec(x).",
+        "keyword": "nonn,core,eigen,nice,easy",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000111 (Euler or up/down numbers: e.g.f. sec(x) + tan(x). Also for n >= 2, half the number of alternating permutations on n letters (A001250)) satisfies the exponential generating function (1+sin(x))/cos(x) = tan(x) + sec(x).",
+      "statement_sha256": "4120bb8699d13a8beff42a8f6f5af43b659be3234bd2f88d88f2180b3f3b49e0",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0032",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A002110",
+        "url": "https://oeis.org/A002110",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 405,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Primorial numbers (first definition): product of first n primes. Sometimes written prime(n)#.",
+        "formula": "a(n) = A054842(A002275(n)).",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A002110 (Primorial numbers (first definition): product of first n primes. Sometimes written prime(n)#) satisfies the closed form a(n) = A054842(A002275(n)).",
+      "statement_sha256": "3a6dd394b86d9ff82de90810c46b9efe2d6be984d0efb3dfad16e2d6681ccb45",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0033",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A006882",
+        "url": "https://oeis.org/A006882",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 168,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Double factorials n!!: a(n) = n*a(n-2) for n > 1, a(0) = a(1) = 1.",
+        "formula": "a(n) = Product_{i=0..floor((n-1)/2)} (n - 2*i).",
+        "keyword": "nonn,easy,core,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A006882 (Double factorials n!!: a(n) = n*a(n-2) for n > 1, a(0) = a(1) = 1) satisfies the closed form a(n) = Product_{i=0..floor((n-1)/2)} (n - 2*i).",
+      "statement_sha256": "50f39b4fb76cf4bd877b1141a15bf285e1be220cc9bb04531364a396bda6eef8",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0034",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A007504",
+        "url": "https://oeis.org/A007504",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 247,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Sum of the first n primes.",
+        "formula": "a(n) = A014284(n+1) - 1. - _Jaroslav Krizek_, Aug 19 2009",
+        "keyword": "nonn,nice,changed",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A007504 (Sum of the first n primes) satisfies the closed form a(n) = A014284(n+1) - 1.",
+      "statement_sha256": "b1a4d0bc07e028196b1a529fadddf2bc40130f90602a810aac81f5e20f3dc4d6",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0035",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A008683",
+        "url": "https://oeis.org/A008683",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 421,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Möbius (or Moebius) function mu(n). mu(1) = 1; mu(n) = (-1)^k if n is the product of k different primes; otherwise mu(n) = 0.",
+        "formula": "a(n) = A091219(A091202(n)).",
+        "keyword": "core,sign,easy,mult,nice",
+        "offset": "1,1"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A008683 (Möbius (or Moebius) function mu(n). mu(1) = 1; mu(n) = (-1)^k if n is the product of k different primes; otherwise mu(n) = 0) satisfies the closed form a(n) = A091219(A091202(n)).",
+      "statement_sha256": "87d5ac6039330f8ee7ef05e4a810e760138d2b84554ee9b48d23c549d6adaea3",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0036",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000593",
+        "url": "https://oeis.org/A000593",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 313,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Sum of odd divisors of n.",
+        "formula": "a(n) = A054785(n) - A000203(n). - _Reinhard Zumkeller_, Apr 23 2008",
+        "keyword": "nonn,core,easy,nice,mult",
+        "offset": "1,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000593 (Sum of odd divisors of n) satisfies the closed form a(n) = A054785(n) - A000203(n).",
+      "statement_sha256": "29ed09433282b519e295db146d7c4dd2b00174aa91a7d50c77abcac2a41cfde2",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0037",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001157",
+        "url": "https://oeis.org/A001157",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 178,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = sigma_2(n): sum of squares of divisors of n.",
+        "formula": "G.f.: Sum_{k>0} k^2 x^k/(1-x^k). Dirichlet g.f.: zeta(s)*zeta(s-2). - _Michael Somos_, Apr 05 2003",
+        "keyword": "nonn,core,nice,easy,mult",
+        "offset": "1,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001157 (a(n) = sigma_2(n): sum of squares of divisors of n) satisfies the ordinary generating function Sum_{k>0} k^2 x^k/(1-x^k). Dirichlet g.f.: zeta(s)*zeta(s-2).",
+      "statement_sha256": "515d9c5d3f59aff9f84a288be793cb56c631fea4d8c53bdb6dc6f8315d1a8a8e",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0038",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001221",
+        "url": "https://oeis.org/A001221",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 242,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Number of distinct primes dividing n (also called omega(n)).",
+        "formula": "G.f.: Sum_{k>=1} x^prime(k)/(1-x^prime(k)). - _Benoit Cloitre_, Apr 21 2003; corrected by _Franklin T. Adams-Watters_, Sep 01 2009",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "1,6"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001221 (Number of distinct primes dividing n (also called omega(n))) satisfies the ordinary generating function Sum_{k>=1} x^prime(k)/(1-x^prime(k)).",
+      "statement_sha256": "9668e182d1543cbf8d3c941faca719ba2d88c13a4c60126aff1142576008f25b",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0039",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001222",
+        "url": "https://oeis.org/A001222",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 244,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Number of prime divisors of n counted with multiplicity (also called big omega of n, bigomega(n) or Omega(n)).",
+        "formula": "a(n) = if n=1 then 0 else a(n/A020639(n)) + 1. - _Reinhard Zumkeller_, Feb 25 2008",
+        "keyword": "nonn,easy,nice,core",
+        "offset": "1,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001222 (Number of prime divisors of n counted with multiplicity (also called big omega of n, bigomega(n) or Omega(n))) satisfies the closed form a(n) = if n=1 then 0 else a(n/A020639(n)) + 1.",
+      "statement_sha256": "9d05562ae4fc3c492d856714291a0edc86a7494a16141bef7e3a8a43c04f58cc",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0040",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000120",
+        "url": "https://oeis.org/A000120",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 520,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Ones-counting sequence: number of 1's in binary expansion of n (or the binary weight of n).",
+        "formula": "G.f.: Product_{k >= 0} (1 + y*x^(2^k)) = Sum_{n >= 0} y^a(n)*x^n. - _N. J. A. Sloane_, Jun 04 2009",
+        "keyword": "nonn,easy,core,nice,hear,look,base",
+        "offset": "0,4"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000120 (Ones-counting sequence: number of 1's in binary expansion of n (or the binary weight of n)) satisfies the ordinary generating function Product_{k >= 0} (1 + y*x^(2^k)) = Sum_{n >= 0} y^a(n)*x^n.",
+      "statement_sha256": "c74675ea8c648aec6659dda6473e2f99d75f14535c35b830082f734704e2883c",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0041",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000788",
+        "url": "https://oeis.org/A000788",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 308,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Total number of 1's in binary expansions of 0, ..., n.",
+        "formula": "a(n) = Sum_{k=1..n} A000120(k). - _Benoit Cloitre_, Dec 19 2002",
+        "keyword": "nonn,nice,base,easy",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000788 (Total number of 1's in binary expansions of 0, ..., n) satisfies the closed form a(n) = Sum_{k=1..n} A000120(k).",
+      "statement_sha256": "bad2215f9799c3b67033613f43fd6da7c6ae095cd929b63317d52b394c625f86",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0042",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001405",
+        "url": "https://oeis.org/A001405",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 701,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = binomial(n, floor(n/2)).",
+        "formula": "a(n) = max_{k=0..n} binomial(n, k).",
+        "keyword": "nonn,easy,nice,core,walk,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001405 (a(n) = binomial(n, floor(n/2))) satisfies the closed form a(n) = max_{k=0..n} binomial(n, k).",
+      "statement_sha256": "0c9a1294f785bef2419dd7292a7bf55fced7ab7a22d73efda4491018faee00d1",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0043",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A002212",
+        "url": "https://oeis.org/A002212",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 367,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Number of restricted hexagonal polyominoes with n cells.",
+        "formula": "a(n) = Sum_{i=ceiling((n-1)/2)..n-1} (3^(2i+1-n)*binomial(n, i)*binomial(i, n-i-1))/n for n >= 1. - _Emeric Deutsch_, Jul 23 2002",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A002212 (Number of restricted hexagonal polyominoes with n cells) satisfies the closed form a(n) = Sum_{i=ceiling((n-1)/2)..n-1} (3^(2i+1-n)*binomial(n, i)*binomial(i, n-i-1))/n for n >= 1.",
+      "statement_sha256": "8c35a16e0457f92eb4671cb149933513f91968e811146b19ea2d45e29a9ee040",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0044",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A005773",
+        "url": "https://oeis.org/A005773",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 511,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Number of directed animals of size n (or directed n-ominoes in standard position).",
+        "formula": "G.f.: 2*x/(3*x-1+sqrt(1-2*x-3*x^2)). - _Len Smiley_",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A005773 (Number of directed animals of size n (or directed n-ominoes in standard position)) satisfies the ordinary generating function 2*x/(3*x-1+sqrt(1-2*x-3*x^2)).",
+      "statement_sha256": "29074a57b3e57dbb19b8100f748ffc3d7b3aebbdeae0ce1eee20a19fa2d42775",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0045",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A006134",
+        "url": "https://oeis.org/A006134",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 199,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "a(n) = Sum_{k=0..n} binomial(2*k,k).",
+        "formula": "a(n) = Sum_{k=0..n} (2k)!/(k!)^2.",
+        "keyword": "nonn",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A006134 (a(n) = Sum_{k=0..n} binomial(2*k,k)) satisfies the closed form a(n) = Sum_{k=0..n} (2k)!/(k!)^2.",
+      "statement_sha256": "029999056d6fdcaca5d6d2678efa6d0f6b1c05f2daec45e5d079a4b1e13fdf1f",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0046",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A001850",
+        "url": "https://oeis.org/A001850",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 541,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Central Delannoy numbers: a(n) = Sum_{k=0..n} C(n,k)*C(n+k,k).",
+        "formula": "a(n) = P_n(3), where P_n is n-th Legendre polynomial.",
+        "keyword": "nonn,easy,nice,changed",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001850 (Central Delannoy numbers: a(n) = Sum_{k=0..n} C(n,k)*C(n+k,k)) satisfies the closed form a(n) = P_n(3), where P_n is n-th Legendre polynomial.",
+      "statement_sha256": "fc841db53a7f3c4d8fe78861e129c3bd1aa8769df5d692303fc14f05cb8080cb",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0047",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000522",
+        "url": "https://oeis.org/A000522",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 581,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Total number of ordered k-tuples (k=0..n) of distinct elements from an n-element set: a(n) = Sum_{k=0..n} n!/k!.",
+        "formula": "a(n) = n*a(n-1) + 1, a(0) = 1.",
+        "keyword": "nonn,easy,nice",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000522 (Total number of ordered k-tuples (k=0..n) of distinct elements from an n-element set: a(n) = Sum_{k=0..n} n!/k!) satisfies the closed form a(n) = n*a(n-1) + 1, a(0) = 1.",
+      "statement_sha256": "1439ab5cd1cb0fe971a6e3f6bbc8da39165a31ae3c8945fdd038e90b9eaa2cd4",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0048",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000217",
+        "url": "https://oeis.org/A000217",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 2095,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n.",
+        "formula": "G.f.: x/(1-x)^3. - _Simon Plouffe_ in his 1992 dissertation",
+        "keyword": "nonn,core,easy,nice,changed",
+        "offset": "0,3"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000217 (Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n) satisfies the ordinary generating function x/(1-x)^3.",
+      "statement_sha256": "75fe538d978191f68bc90f6754fa5e19706414040632518e5139ffa66a551ad1",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0049",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000032",
+        "url": "https://oeis.org/A000032",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 889,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1.",
+        "formula": "G.f.: (2 - x)/(1 - x - x^2).",
+        "keyword": "nonn,nice,easy,core,changed",
+        "offset": "0,1"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000032 (Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1) satisfies the ordinary generating function (2 - x)/(1 - x - x^2).",
+      "statement_sha256": "724b39ac43a8a5563234534292b15de7541dbe0bcbd70b942cb8f9724ae84db8",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0050",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A005408",
+        "url": "https://oeis.org/A005408",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 527,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+      },
+      "source_text_verbatim": {
+        "name": "The odd numbers: a(n) = 2*n + 1.",
+        "formula": "a(n) = 2*n + 1. a(-1 - n) = -a(n). a(n+1) = a(n) + 2.",
+        "keyword": "nonn,core,nice,easy",
+        "offset": "0,2"
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A005408 (The odd numbers: a(n) = 2*n + 1) satisfies the closed form a(n) = 2*n + 1. a(-1 - n) = -a(n). a(n+1) = a(n) + 2.",
+      "statement_sha256": "426ab12dde72ff5fb34d7c3c9fb6b39ff5c73c54e1d310c78e1ad24b7d2890ca",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    },
+    {
+      "card_id": "EXT-OEIS-0108-L1",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "origin": {
+        "source": "OEIS",
+        "source_id": "A000108",
+        "url": "https://oeis.org/A000108",
+        "retrieved_at": "2026-12-11T21:05:46+08:00",
+        "revision": 2268,
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/",
+        "note": "derived_split"
+      },
+      "source_text_verbatim": {
+        "name": "Catalan numbers: C(n) = binomial(2n,n)/(n+1) = (2n)!/(n!(n+1)!).",
+        "formula": "Recurrence: a(n) = 2*(2*n-1)*a(n-1)/(n+1) with a(0) = 1."
+      },
+      "statement_en": "Formalise in Lean 4, and prove, that the sequence A000108 (Catalan numbers) satisfies the recurrence Recurrence: a(n) = 2*(2*n-1)*a(n-1)/(n+1) with a(0) = 1, and that this recurrence is equivalent to the closed form already indexed as EXT-OEIS-0002.",
+      "statement_sha256": "2b5b7d48d163cbcc86cdada0ff7c2f09f3a3055eb4b9aa1715a21c2ccf4779a2",
+      "claim_status": "oeis_stated_identity",
+      "claim_status_note": "derived split of EXT-OEIS-0002: the recurrence is an OEIS formula line; the split into a child card is ours.",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement",
+          "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+          "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+          "effort_min": 25
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+          "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+          "effort_min": 120
+        }
+      ],
+      "parent_slot": "EXT-OEIS-0002",
+      "closure_admissible": false,
+      "missing": [
+        "S1 与 S2 都未提交"
+      ]
+    }
+  ]
+}
