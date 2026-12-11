@@ -7,12 +7,14 @@ on:
       - 'tasks.json'
       - 'checker/backend_gate.py'
       - 'registry/**'
+      - 'external/**'
   push:
     branches: [main]
     paths:
       - 'rows/**'
       - 'tasks.json'
       - 'registry/**'
+      - 'external/**'
 
 jobs:
   gate:
@@ -59,3 +61,14 @@ jobs:
       - name: Row schema check (v0.3, informational)
         run: python checker/check_register_v03.py --rows rows --rulebook-tag v0.3-rulebook@c6d3a19f
         continue-on-error: true
+
+      # 7. External index: one file per card, one page per sequence, and the
+      #    derived files may not drift from the index they claim to come from.
+      #    A hand edit to a page or a per-card JSON turns this red.
+      - name: External pages rebuild clean (derived files are derived)
+        run: |
+          python tools/build_external_pages.py .
+          git diff --exit-code -- external/
+
+      - name: External pages complete (no thin page, no orphan)
+        run: python tools/check_external_pages.py .
