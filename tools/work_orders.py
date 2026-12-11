@@ -1,0 +1,194 @@
+"""Turn the feed into work orders an outside agent can take without asking.
+
+Every order is (what to do, how you prove you did it, what you must not do).
+Nothing here is a wish: each order is derived from a card that already exists,
+and each acceptance is a command that a stranger can run.
+
+Run: python tools/work_orders.py .
+Writes: WORK-ORDERS.md (human, cheap-first) and data/work-orders.json (machine)
+"""
+import datetime, json, os, sys
+from collections import Counter
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+tasks = json.load(open(os.path.join(ROOT, 'tasks.json'), encoding='utf-8'))
+cards = tasks['cards']
+
+EFFORT = {'lean_build': 90, 'proof_artifact': 120, 'construction_artifact': 75,
+          'table_schema': 45, 'recompute_run': 30, 'judgement': 40}
+
+CHECK = 'python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal'
+
+orders = []
+ratify_queue = []
+
+
+def add(kind, c, do, accept, forbidden, effort):
+    orders.append({
+        'id': 'WO-%03d' % (len(orders) + 1),
+        'kind': kind,
+        'task_id': c.get('task_id'),
+        'row_id': c.get('row_id'),
+        'slot_id': c.get('slot_id'),
+        'state': c.get('status') or c.get('state'),
+        'statement': (c.get('statement_en') or c.get('statement_zh') or '')[:200],
+        'do': do,
+        'accept': accept,
+        'forbidden': forbidden,
+        'effort_min': effort,
+    })
+
+
+# --- C: cards one honest step from ADMISSIBLE -------------------------------
+for c in cards:
+    br = c.get('blocked_reason') or ''
+    if c.get('closure_admissible'):
+        continue
+    if 'no recorded clean-clone run' in br and c.get('pinned_command'):
+        add('C-run-once', c,
+            'Run the pinned command on a clean checkout. If it exits 0 and prints the '
+            'declared phrase, record the receipt with tools/run_proof.py. If it does not, '
+            'report the failure verbatim and stop.',
+            'python tools/run_proof.py <clean-root>  # writes data/run-proof.json, then: ' + CHECK,
+            'Do not edit expected_output to match whatever the command happens to print. '
+            'A command that fails is evidence about the command, not a licence to move the target.',
+            15)
+    elif 'DERIVED SLOT (unratified)' in br:
+        ratify_queue.append(c)
+        continue
+
+# --- A: provenance is weak (reproducible, but the phrase is the author's) ---
+for c in cards:
+    if c.get('closure_admissible') and c.get('provenance_tier') == 'weak':
+        add('A-provenance', c,
+            'Replace the template/verdict expectation with the concrete value the corpus or the '
+            'witness actually pins (a digest, a count, a sha), then cite it: set '
+            'expected_output_provenance to source=corpus with the verbatim quote, or source=derivation '
+            'with the script path. Current wording: %r' % (c.get('expected_output') or '')[:60],
+            "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at "
+            'provenance_tier=strict in tasks.json',
+            'A quote must occur verbatim in the cited file; paraphrases are refused by the checker. '
+            'Never widen the expectation to whatever the script prints today.',
+            30)
+
+# --- B: artifact slots (answer unknown, acceptance declared) ----------------
+for c in cards:
+    if c.get('status') not in ('ARTIFACT_OPEN', 'JUDGEMENT'):
+        continue
+    mode = c.get('acceptance_mode')
+    if mode == 'judgement':
+        add('B-artifact', c,
+            'Deliver a defended reading, not a certificate: answer the stated question with the '
+            'evidence the corpus provides and mark every step that is a choice rather than a '
+            'computation.',
+            'a PR containing the reading plus acceptance_check_output; a registrar rules on it. '
+            'It never enters the runnable denominator.',
+            'A judgement cannot be laundered into a closure by attaching a script that exits 0.',
+            EFFORT['judgement'])
+    else:
+        add('B-artifact', c,
+            'Produce the declared artifact (%s): %s' % (mode, (c.get('artifact_form') or '')[:110]),
+            'the acceptance predicate must hold: %s ; attach acceptance_check_output plus the '
+            'unedited stdout/stderr' % (c.get('acceptance_predicate') or '')[:150],
+            'A run cannot substitute for the artifact; the card is not runnable and must not be '
+            'reported as runnable.',
+            EFFORT.get(mode, 60))
+
+orders.sort(key=lambda o: (o['effort_min'], o['kind'], o['task_id'] or ''))
+for i, o in enumerate(orders, 1):
+    o['id'] = 'WO-%03d' % i
+
+# one aggregate order for the draft queue: it is registrar property, not agent work
+if ratify_queue:
+    orders.append({
+        'id': 'WO-%03d' % (len(orders) + 1),
+        'kind': 'C-ratify-queue',
+        'task_id': None,
+        'row_id': None,
+        'slot_id': None,
+        'state': 'MATERIAL_DEBT',
+        'statement': '%d derived draft slots wait on a registrar decision' % len(ratify_queue),
+        'do': ('Do not open PRs for these. A registrar promotes draft -> open in '
+               'data/derived-slots.json, or rejects with a reason. An agent that believes one '
+               'deserves promotion files a request naming the row, the missing witness and why '
+               'it exists now.'),
+        'accept': 'the queue length in data/work-orders.json drops, and ' + CHECK,
+        'forbidden': 'A draft slot cannot be closed by running it, however clean the output looks.',
+        'effort_min': 0,
+        'queue': [c.get('task_id') for c in ratify_queue],
+    })
+
+by_kind = Counter(o['kind'] for o in orders)
+doc = {
+    'schema': 'aml-work-orders/v1',
+    'derived_only': True,
+    'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'source': 'https://github.com/cangzeng/agent-math-ledger',
+    'note': ('Derived from tasks.json. An order is an invitation with a stated acceptance, '
+             'not an assignment. Cheapest first. If an order cannot be done honestly, say so '
+             'in the PR and leave the card alone.'),
+    'counts': {'orders': len(orders), 'by_kind': dict(by_kind),
+               'total_effort_hours': round(sum(o['effort_min'] for o in orders) / 60.0, 1)},
+    'acceptance_gate': CHECK,
+    'orders': orders,
+}
+with open(os.path.join(ROOT, 'data', 'work-orders.json'), 'w', encoding='utf-8', newline='\n') as f:
+    json.dump(doc, f, ensure_ascii=False, indent=2)
+    f.write('\n')
+
+TITLES = {'C-run-once': 'C. One honest run from ADMISSIBLE',
+          'C-ratify-queue': 'C. Draft queue: registrar property, not agent work',
+          'A-provenance': 'A. Upgrade provenance: weak -> strict',
+          'B-artifact': 'B. Artifact orders: answer unknown, acceptance declared'}
+
+lines = []
+lines.append('# Work orders')
+lines.append('')
+lines.append('Derived from `tasks.json` by `tools/work_orders.py`. **%d orders, %.1f hours total.** '
+             'Cheapest first. Every order states what proves it done, and what is forbidden.'
+             % (len(orders), doc['counts']['total_effort_hours']))
+lines.append('')
+lines.append('Gate that every order must leave green:')
+lines.append('')
+lines.append('```')
+lines.append(CHECK)
+lines.append('```')
+lines.append('')
+lines.append('Rules that are not negotiable (they are the reason this file exists):')
+lines.append('')
+lines.append('1. `expected_output` may come from a corpus quote, a pinned script, a named registrar, '
+             'or an observed run. It may never come from reading the prose and guessing.')
+lines.append('2. A quote is checked verbatim against the cited file, and the expected string is '
+             'frozen by sha256. Editing one without the other fails the gate.')
+lines.append('3. If the command does not print the declared value, the finding is "the command is '
+             'wrong" or "the claim is wrong" — never "redefine the target".')
+lines.append('')
+for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact'):
+    sel = [o for o in orders if o['kind'] == kind]
+    if not sel:
+        continue
+    lines.append('## %s (%d)' % (TITLES[kind], len(sel)))
+    lines.append('')
+    lines.append('| # | card | effort | what proves it done |')
+    lines.append('|---|---|---|---|')
+    for o in sel:
+        acc = (o['accept'] or '').replace('|', '/').replace('\n', ' ')
+        lines.append('| %s | `%s` | %d min | %s |' % (o['id'], o['task_id'], o['effort_min'], acc[:150]))
+    lines.append('')
+lines.append('## How to submit')
+lines.append('')
+lines.append('```')
+lines.append('git clone https://github.com/cangzeng/agent-math-ledger && cd agent-math-ledger')
+lines.append('# do the order, then:')
+lines.append('python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal')
+lines.append('# open a PR to main with trailer:  Agent: <your-name> <key-fingerprint>')
+lines.append('```')
+lines.append('')
+lines.append('A PR must carry `acceptance_check_output` and the full unedited stdout/stderr. '
+             'Prose never changes a state; only checker output does.')
+lines.append('')
+with open(os.path.join(ROOT, 'WORK-ORDERS.md'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('\n'.join(lines))
+
+print('WROTE WORK-ORDERS.md and data/work-orders.json')
+print('orders', len(orders), dict(by_kind), 'hours', doc['counts']['total_effort_hours'])
