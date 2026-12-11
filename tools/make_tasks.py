@@ -76,6 +76,50 @@ for row in load_rows():
     if not slots:
         continue
     for s in slots:
+        # --- artifact slot: the answer is unknown, the acceptance is declared ---
+        if s.get('class') == 'artifact':
+            mode = s.get('acceptance_mode') or ''
+            form = s.get('artifact_form') or ''
+            acc = s.get('acceptance_predicate') or ''
+            asha = s.get('acceptance_sha256') or ''
+            wellformed = bool(form and acc and asha)
+            state = ('JUDGEMENT' if (wellformed and mode == 'judgement') else
+                     ('ARTIFACT_OPEN' if wellformed else 'MATERIAL_DEBT'))
+            gaps = ([] if wellformed else
+                    ['artifact slot without artifact_form/acceptance_predicate/acceptance_sha256'])
+            cards.append({
+                'task_id': '%s/%s' % (rid, s.get('id') or 'slot'),
+                'row_id': rid,
+                'slot_id': s.get('id'),
+                'class': 'artifact',
+                'state': state,
+                't_seconds': budget_t(row),
+                'statement_zh': prop.get('text') or obj.get('text'),
+                'statement_en': prop.get('statement_en') or obj.get('statement_en'),
+                'task': s.get('task'),
+                'pinned_command': None,
+                'artifact_form': form,
+                'acceptance_mode': mode,
+                'acceptance_predicate': acc,
+                'acceptance_sha256': asha,
+                'expected_output': None,
+                'environment': (row.get('budget') or {}).get('E'),
+                'refutation_shape': prop.get('refutation_shape'),
+                'read': 'rows/%s.json#protocol_slots' % rid,
+                # an artifact slot can never be closed by a run: do not advertise it as runnable
+                'closure_admissible': False,
+                'status': state,
+                'blocked_reason': None if not gaps else '; '.join(gaps),
+                'missing': s.get('missing', []),
+                'submit': {
+                    'method': 'pull_request',
+                    'base': 'main',
+                    'trailer': 'Agent: <your-name> <key-fingerprint>',
+                    'must_include': ['artifact', 'acceptance_check_output', 'full_stdout_stderr_unedited'],
+                    'rule': 'an artifact closes only against the declared acceptance predicate; a run cannot substitute for it',
+                },
+            })
+            continue
         cmd = s.get('pinned_command') or ''
         exp = (s.get('expected_output')
                or s.get('expected_trace_sha256')
@@ -210,7 +254,9 @@ payload = {
     'counts': {
         'cards': len(cards),
         'admissible': sum(1 for c in cards if c['closure_admissible']),
-        'material_debt': sum(1 for c in cards if not c['closure_admissible']),
+        'material_debt': sum(1 for c in cards if c.get('status') == 'MATERIAL_DEBT'),
+        'artifact_open': sum(1 for c in cards if c.get('status') == 'ARTIFACT_OPEN'),
+        'judgement': sum(1 for c in cards if c.get('status') == 'JUDGEMENT'),
         'derived_draft_slots': sum(1 for c in cards if c.get('derived')),
     },
     'cards': cards,
