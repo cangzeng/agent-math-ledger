@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "9411c093534cb096d6675dbb1d65073b418602cadf142a4cd52c49eee73718fe",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-31@7161838cebb4dc892fa36a0a934e53f0df3313eb",
