@@ -9,6 +9,9 @@ spends hours on work the gate will refuse.
 """
 import json, os, sys, datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import provenance
+
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 ROWS = os.path.join(ROOT, 'rows')
 OUT = os.path.join(ROOT, 'tasks.json')
@@ -136,6 +139,14 @@ for row in load_rows():
             gaps.append(reason)
         if s.get('material_debt'):
             gaps.append('MATERIAL_DEBT: missing ' + ', '.join(s.get('missing', [])))
+        prov = s.get('expected_output_provenance')
+        prov_tier = None
+        if exp:
+            prov_ok, prov_why, prov_tier = provenance.check(
+                ROOT, s, s.get('expected_output') or s.get('expected_trace_sha256')
+                or str(s.get('expected_residue')), tid, PROOFS)
+            if not prov_ok:
+                gaps.append(prov_why)
         if cmd and exp and not run_proof_ok(tid):
             pr = (PROOFS.get(tid) or {})
             why = pr.get('failure_reason')
@@ -158,6 +169,8 @@ for row in load_rows():
             'expected_residue': s.get('expected_residue'),
             'expected_trace_sha256': s.get('expected_trace_sha256'),
             'expected_output': s.get('expected_output'),
+            'expected_output_provenance': prov,
+            'provenance_tier': prov_tier,
             'environment': (row.get('budget') or {}).get('E'),
             'refutation_shape': prop.get('refutation_shape'),
             'read': 'rows/%s.json#protocol_slots' % rid,
@@ -189,6 +202,11 @@ for s in derived_slots:
     cmd = s.get('pinned_command')
     exp = s.get('expected_output')
     ok = bool(cmd and exp and s.get('harness_status') == 'implemented' and run_proof_ok(s['slot_id']))
+    dv_tier = None
+    if exp:
+        dv_ok, dv_why, dv_tier = provenance.check(ROOT, s, exp, s['slot_id'], PROOFS)
+        if not dv_ok:
+            ok = False
     gaps = []
     if not ok:
         if not (cmd and exp and s.get('harness_status') == 'implemented'):
@@ -219,6 +237,8 @@ for s in derived_slots:
         'expected_residue': None,
         'expected_trace_sha256': None,
         'expected_output': exp,
+        'expected_output_provenance': s.get('expected_output_provenance'),
+        'provenance_tier': dv_tier,
         'search_domain': s.get('search_domain'),
         'closure_token': s.get('closure_token'),
         'artifact_type': s.get('artifact_type'),
@@ -254,6 +274,8 @@ payload = {
     'counts': {
         'cards': len(cards),
         'admissible': sum(1 for c in cards if c['closure_admissible']),
+        'admissible_strict': sum(1 for c in cards if c['closure_admissible'] and c.get('provenance_tier') == 'strict'),
+        'admissible_weak': sum(1 for c in cards if c['closure_admissible'] and c.get('provenance_tier') == 'weak'),
         'material_debt': sum(1 for c in cards if c.get('status') == 'MATERIAL_DEBT'),
         'artifact_open': sum(1 for c in cards if c.get('status') == 'ARTIFACT_OPEN'),
         'judgement': sum(1 for c in cards if c.get('status') == 'JUDGEMENT'),
