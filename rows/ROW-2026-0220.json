@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
+   "acceptance_mode": "table_schema",
+   "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+   "acceptance_sha256": "c9106146902f02e59bb3f9360621d171de76ad7bf17390672c9507dbac6dae9c",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-11@7161838cebb4dc892fa36a0a934e53f0df3313eb",

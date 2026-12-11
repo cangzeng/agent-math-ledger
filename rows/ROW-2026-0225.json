@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict per object.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict ",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict per object.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "c48904b7516389c99bbd402d54f2451ce7d40af7c9fd046e7e2cf25345945257",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-18@7161838cebb4dc892fa36a0a934e53f0df3313eb",

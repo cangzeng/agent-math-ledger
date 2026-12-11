@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "the identity recomputed with sign tracked at every step, the convention for orientation written down, and a pass/fail per step. Independent of the earlier derivation.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: the identity recomputed with sign tracked at every step, the convention for orientation written down, and a pass/fail per step",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "the identity recomputed with sign tracked at every step, the convention for orientation written down, and a pass/fail per step. Independent of the earlier derivation.",
+   "acceptance_mode": "recompute_run",
+   "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+   "acceptance_sha256": "5724a41008ce0f2b907611c573cf7117aff91e25dfebe55a14fb33fa40b7b2a9",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-12@7161838cebb4dc892fa36a0a934e53f0df3313eb",
