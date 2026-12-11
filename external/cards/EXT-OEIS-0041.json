@@ -1,0 +1,59 @@
+{
+ "card_id": "EXT-OEIS-0041",
+ "kind": "external",
+ "state": "ARTIFACT_OPEN",
+ "acceptance_mode": "lean_build",
+ "origin": {
+  "source": "OEIS",
+  "source_id": "A000788",
+  "url": "https://oeis.org/A000788",
+  "retrieved_at": "2026-12-11T21:05:46+08:00",
+  "revision": 308,
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+ },
+ "source_text_verbatim": {
+  "name": "Total number of 1's in binary expansions of 0, ..., n.",
+  "formula": "a(n) = Sum_{k=1..n} A000120(k). - _Benoit Cloitre_, Dec 19 2002",
+  "keyword": "nonn,nice,base,easy",
+  "offset": "0,3"
+ },
+ "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000788 (Total number of 1's in binary expansions of 0, ..., n) satisfies the closed form a(n) = Sum_{k=1..n} A000120(k).",
+ "statement_sha256": "bad2215f9799c3b67033613f43fd6da7c6ae095cd929b63317d52b394c625f86",
+ "claim_status": "oeis_stated_identity",
+ "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
+ "milestones": [
+  {
+   "stage": "S1",
+   "name": "statement",
+   "predicate": "提交 Statement.lean：其中定义 target : Prop 且 `#check target` 能 elaborate；文件不含 sorry、不含 axiom；同时提交 origin.json，其 statement_sha256 等于本卡的值（防止把题目改写成更好证的样子），其 lean_target_sha256 等于 Statement.lean 中 target 命题文本的 sha256（防止声明之后又换文件）。S1 只证明\"这道题被正确地陈述了\"，不证明它成立。",
+   "sha256": "dbdd36f152e0fa47fbef1c1e6e1367ca16242cb66d93d9cb6c13299a0c09e97e",
+   "effort_min": 25
+  },
+  {
+   "stage": "S2",
+   "name": "proof",
+   "predicate": "提交 Proof.lean：含 `theorem proof : target := by ...` 的完整证明；`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述的提交冒充本阶段。",
+   "sha256": "c616a54915a28460bc8e4f95316cbbe1714877c6b2743de502bd675ae8faa2c9",
+   "effort_min": 90
+  }
+ ],
+ "parent_slot": null,
+ "closure_admissible": false,
+ "missing": [
+  "S1 与 S2 都未提交"
+ ],
+ "_index": {
+  "licence": {
+   "name": "CC-BY-SA-4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "terms": "https://oeis.org/wiki/The_OEIS_End-User_License_Agreement",
+   "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/",
+   "note": "sequence name and formula line are stored verbatim under CC-BY-SA-4.0; the statement in our own words and the acceptance stages are ours"
+  },
+  "generated_at": "2026-12-11T21:05:46+08:00",
+  "derived_only": true,
+  "note": "Derived from external/cards.json. Do not edit here; edit the index."
+ }
+}
