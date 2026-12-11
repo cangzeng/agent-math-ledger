@@ -35,7 +35,14 @@
       "expected_output": "DEFECT FOUND: budget tuple missing field(s): [k]",
       "expected_witness_sha256": null,
       "est_minutes": 15,
-      "design_note": "Planted defect: P13 budget lacks k. Checker verifies budget tuple completeness."
+      "design_note": "Planted defect: P13 budget lacks k. Checker verifies budget tuple completeness.",
+      "expected_output_provenance": {
+        "source": "observed_stdout",
+        "ref": "data/run-proof.json#ROW-2026-0013/T3-hunt-P13",
+        "sha256_output": "fb7898e87b09d6fa402a02e216618b8cab63f2ff34e606c73c3158ae42c0d577",
+        "sha256_evidence": "b19ce6528482f5262dcf8faba12c98735faaa81c894034149a10d9a0809d06e2",
+        "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
+      }
     }
   ],
   "budget": {
