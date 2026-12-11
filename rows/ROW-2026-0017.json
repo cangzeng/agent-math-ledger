@@ -35,7 +35,14 @@
       "expected_output": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar",
       "expected_witness_sha256": null,
       "est_minutes": 15,
-      "design_note": "Planted defect: P17 closure actor is registrar but claims external credit. Checker verifies actor consistency."
+      "design_note": "Planted defect: P17 closure actor is registrar but claims external credit. Checker verifies actor consistency.",
+      "expected_output_provenance": {
+        "source": "observed_stdout",
+        "ref": "data/run-proof.json#ROW-2026-0017/T3-hunt-P17",
+        "sha256_output": "c8bdccd9e7bb81d6f50efc56749c8f09de7abfa27bd2893b137db9606b962738",
+        "sha256_evidence": "3fb05de1ec5a7d0b629306311e6c20f8129ec6b62305e3126486e11fa1db4c4a",
+        "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
+      }
     }
   ],
   "budget": {
