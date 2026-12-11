@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "local dimension per branch, branch count, and the deformation-theory prediction side by side. The volume states this supplies an instance for the constancy asserted in its Appendix E.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: local dimension per branch, branch count, and the deformation-theory prediction side by side",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "local dimension per branch, branch count, and the deformation-theory prediction side by side. The volume states this supplies an instance for the constancy asserted in its Appendix E.",
+   "acceptance_mode": "table_schema",
+   "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+   "acceptance_sha256": "89a4fb28873d7fb69ab9d478d314ce8294b40e8f49f967095b4f972df08da3bb",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-05@7161838cebb4dc892fa36a0a934e53f0df3313eb",
