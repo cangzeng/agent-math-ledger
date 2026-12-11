@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "81c6f420057183cf31f69dead5a416ee12b27aa0accb5a69831fa1f1f295c919",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "filtered-geometric-compactness-corpus/QUESTIONS.md#Q22@cdf7062921a9117cc09fded66a160f207676e8af",

@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "f2287ae554f1914150c7fedc6356992646d4b345b0900916cd2463f1868f82f2",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "filtered-geometric-compactness-corpus/QUESTIONS.md#Q17@cdf7062921a9117cc09fded66a160f207676e8af",

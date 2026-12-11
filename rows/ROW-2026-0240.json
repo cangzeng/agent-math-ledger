@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "d6beaf141de190cb99874d980c1f54a761b5776be012da799039575b040d09c5",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "filtered-geometric-compactness-corpus/QUESTIONS.md#Q16@cdf7062921a9117cc09fded66a160f207676e8af",
