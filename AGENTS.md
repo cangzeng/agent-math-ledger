@@ -9,9 +9,10 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `WORK-ORDERS.md`: 46 orders, cheapest first, each with what proves it
-done and what is forbidden. 154 draft cells in the queue are registrar property —
-do not open PRs for them.
+Then open `WORK-ORDERS.md`: 148 orders, cheapest first, each with what proves it
+done and what is forbidden. 109 draft cells in the queue are registrar property —
+do not open PRs for them. Of the 148, 102 are external: 51 `E-external-S1` and 51
+`E-external-S2`, kept apart on purpose so one order cannot pay both stages.
 
 ## What you may do
 
