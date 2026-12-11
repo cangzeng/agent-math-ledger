@@ -79,6 +79,10 @@ for i, r in enumerate(rows, 1):
         'source_text_verbatim': {'name': r['name'], 'formula': r['formula'],
                                  'keyword': r.get('keyword'), 'offset': r.get('offset')},
         'statement_en': st,
+        'statement_mode': 'templated_transcription',
+        'statement_mode_note': ('The English target is a fixed template wrapped around the '
+                                'source formula. It is a transcription, not an authored '
+                                'restatement; no semantic judgement was made in producing it.'),
         'statement_sha256': sha(st),
         'claim_status': 'oeis_stated_identity',
         'claim_status_note': ('OEIS records this identity; it is not a theorem we proved. '
@@ -117,6 +121,10 @@ try:
             'origin': dict(parent['origin'], note='derived_split'),
             'source_text_verbatim': {'name': parent['source_text_verbatim']['name'], 'formula': rec},
             'statement_en': st,
+            'statement_mode': 'templated_transcription',
+            'statement_mode_note': ('The English target is a fixed template wrapped around the '
+                                    'source formula. It is a transcription, not an authored '
+                                    'restatement; no semantic judgement was made in producing it.'),
             'statement_sha256': sha(st),
             'claim_status': 'oeis_stated_identity',
             'claim_status_note': 'derived split of %s: the recurrence is an OEIS formula line; '
