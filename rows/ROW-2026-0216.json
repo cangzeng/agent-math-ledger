@@ -40,23 +40,23 @@
   "marker_scope": "certificate-only",
   "alignment": {
    "L0": "filed: FG filtered-geometric-compactness-corpus QUESTIONS.md Q3 @cdf70629; text track FG-E.md",
-   "L1": "partial: proposition, refutation shape and slot registered",
+   "L1": "complete: artifact form, acceptance predicate and hash on file",
    "L2": "incomplete: no independent run of the cell",
    "L3": "none"
   }
  },
  "protocol_slots": [
   {
-   "id": "T1-formalise",
-   "class": "formalisation",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "Formalise Hardt triviality and cell decomposition and derive sup_t c_q(t) < infinity.",
-   "material_debt": true,
-   "missing": [
-    "the general o-minimal existence has no machine verification",
-    "only subclasses carry explicit effective bounds"
-   ],
-   "est_minutes": null
+   "artifact_form": "Formalise Hardt triviality and cell decomposition and derive sup_t c_q(t) < infinity.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+   "acceptance_sha256": "1d66996d3f4b1013805fed25f00c873ea05222af6e74f6b69399be6f7169435e",
+   "material_debt": false,
+   "missing": []
   }
  ],
  "budget": {
@@ -77,6 +77,12 @@
    "event": "registered_debt",
    "actor": "registrar",
    "note": "half-finished floor: slot open, inputs missing: the general o-minimal existence has no machine verification, only subclasses carry explicit effective bounds"
+  },
+  {
+   "timestamp": "2026-12-11T23:55:00+08:00",
+   "event": "slot_class_upgraded",
+   "actor": "registrar",
+   "note": "Prose debt slot replaced by an artifact slot: acceptance (lean build, no sorry) is declared and hashed; the answer stays unknown, so the card is ARTIFACT_OPEN, never ADMISSIBLE."
   }
  ],
  "timer_note": [

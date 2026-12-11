@@ -40,23 +40,23 @@
   "marker_scope": "certificate-only",
   "alignment": {
    "L0": "filed: FG filtered-geometric-compactness-corpus QUESTIONS.md Q1 @cdf70629; text track FG-E.md",
-   "L1": "partial: proposition, refutation shape and slot registered",
+   "L1": "complete: artifact form, acceptance predicate and hash on file",
    "L2": "incomplete: no independent run of the cell",
    "L3": "none"
   }
  },
  "protocol_slots": [
   {
-   "id": "T1-formalise",
-   "class": "formalisation",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "Formalise the proof chain of lim1(L_N, iota) = coker(j) in Lean, focusing on the Weibel specialisation substitution and the cofinality step.",
-   "material_debt": true,
-   "missing": [
-    "no Lean development exists",
-    "the specialisation substitution has no machine-checked form"
-   ],
-   "est_minutes": null
+   "artifact_form": "Formalise the proof chain of lim1(L_N, iota) = coker(j) in Lean, focusing on the Weibel specialisation substitution and the cofinality step.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+   "acceptance_sha256": "6ac3ae3f65777daf0498615c0be44b011f8545e49fbd46bca6a13a5bb59ecd4e",
+   "material_debt": false,
+   "missing": []
   }
  ],
  "budget": {
@@ -77,6 +77,12 @@
    "event": "registered_debt",
    "actor": "registrar",
    "note": "half-finished floor: slot open, inputs missing: no Lean development exists, the specialisation substitution has no machine-checked form"
+  },
+  {
+   "timestamp": "2026-12-11T23:55:00+08:00",
+   "event": "slot_class_upgraded",
+   "actor": "registrar",
+   "note": "Prose debt slot replaced by an artifact slot: acceptance (lean build, no sorry) is declared and hashed; the answer stays unknown, so the card is ARTIFACT_OPEN, never ADMISSIBLE."
   }
  ],
  "timer_note": [
