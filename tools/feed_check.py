@@ -22,7 +22,7 @@ if len(ROOTS) > 1: reg_root['physics'] = ROOTS[1]
 if len(ROOTS) > 2: reg_root['falsification'] = ROOTS[2]
 
 STATES = {'ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'NOT_A_TASK', 'CLOSED',
-          'ARTIFACT_OPEN', 'JUDGEMENT'}
+          'ARTIFACT_OPEN', 'ARTIFACT_STATED', 'JUDGEMENT'}
 problems = []
 
 # tier stamps, written by tools/tier_audit.py; a table without them still renders
@@ -163,8 +163,8 @@ for reg, root in reg_root.items():
         if c.get('state') == 'ARTIFACT_OPEN' and c.get('command'):
             problems.append('ARTIFACT_OPEN must not carry a command: %s' % cid)
 
-    order = ('ADMISSIBLE', 'ARTIFACT_OPEN', 'BACKEND_LIMITED', 'MATERIAL_DEBT', 'CLOSED',
-             'AWAITING_DATA', 'JUDGEMENT', 'NOT_A_TASK')
+    order = ('ADMISSIBLE', 'ARTIFACT_STATED', 'ARTIFACT_OPEN', 'BACKEND_LIMITED', 'MATERIAL_DEBT',
+             'CLOSED', 'AWAITING_DATA', 'JUDGEMENT', 'NOT_A_TASK')
     for rid in rows:
         cs = [c for c in cards if c.get('row_id') == rid]
         best = next((s for s in order if any(c['state'] == s for c in cs)), 'NO_CARD') if cs else 'NO_CARD'
@@ -184,6 +184,63 @@ def _ff(reg):
     return found[0] if found else None
 
 
+# --- external index: pointers must stay pointed, and S1 must never look closed ---
+ext_summary = {'cards': 0, 'stated': 0, 'closed': 0, 'children': 0}
+_tasks = None
+for _root in reg_root.values():
+    _tp = os.path.join(_root, 'tasks.json')
+    if os.path.isfile(_tp):
+        try:
+            _tasks = json.load(open(_tp, encoding='utf-8'))
+        except Exception:
+            problems.append('tasks.json unreadable: %s' % _tp)
+        break
+_task_by_id = {c.get('task_id'): c for c in (_tasks or {}).get('cards', [])}
+
+for _root in reg_root.values():
+    _ep = os.path.join(_root, 'external', 'cards.json')
+    if not os.path.isfile(_ep):
+        continue
+    try:
+        _doc = json.load(open(_ep, encoding='utf-8'))
+    except Exception:
+        problems.append('external/cards.json unreadable')
+        continue
+    _ids = {c.get('card_id') for c in _doc.get('cards', [])}
+    for c in _doc.get('cards', []):
+        cid = c.get('card_id')
+        ext_summary['cards'] += 1
+        if c.get('parent_slot'):
+            ext_summary['children'] += 1
+            if c['parent_slot'] not in _ids:
+                problems.append('%s: parent_slot %r is not in the index' % (cid, c['parent_slot']))
+        o = c.get('origin') or {}
+        for k in ('source', 'source_id', 'url', 'retrieved_at', 'license', 'license_url', 'attribution'):
+            if not o.get(k):
+                problems.append('%s: origin.%s missing (a pointer without provenance is a copy)' % (cid, k))
+        if not c.get('statement_sha256'):
+            problems.append('%s: no statement_sha256' % cid)
+        if c.get('acceptance_mode') != 'lean_build':
+            problems.append('%s: external card must use lean_build' % cid)
+        stages = {m.get('stage'): m for m in (c.get('milestones') or []) if isinstance(m, dict)}
+        for st in ('S1', 'S2'):
+            if st not in stages or not stages[st].get('predicate') or not stages[st].get('sha256'):
+                problems.append('%s: stage %s incomplete (statement and proof cannot share one gate)'
+                                % (cid, st))
+        card = _task_by_id.get(cid) or {}
+        prog = c.get('stage_progress') or 'OPEN'
+        if prog == 'S1':
+            ext_summary['stated'] += 1
+            if card.get('closure_admissible'):
+                problems.append('%s: S1-only card is advertised as closure-admissible' % cid)
+            if card.get('status') == 'CLOSED':
+                problems.append('%s: S1-only card reported CLOSED' % cid)
+        if prog == 'S2':
+            ext_summary['closed'] += 1
+        if card.get('class') == 'external' and card.get('closure_admissible'):
+            problems.append('%s: an external card may never be closure-admissible' % cid)
+
+
 ids = [c['card_id'] for reg in reg_root if _ff(reg)
        for c in json.load(open(_ff(reg), encoding='utf-8'))['cards']]
 dups = sorted({i for i in ids if ids.count(i) > 1})
@@ -194,6 +251,8 @@ print(json.dumps(summary, ensure_ascii=False, indent=2))
 print('PROVENANCE strict=%d weak=%d debt_unprovened=%d' % (prov_tier_count.get('strict', 0),
                                                            prov_tier_count.get('weak', 0),
                                                            len(unprovened_debt)))
+print('EXTERNAL cards=%d children=%d stated=%d closed=%d'
+      % (ext_summary['cards'], ext_summary['children'], ext_summary['stated'], ext_summary['closed']))
 print('PROBLEMS', len(problems))
 for p in problems[:12]:
     print(' -', p)
