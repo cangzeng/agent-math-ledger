@@ -1,0 +1,86 @@
+{
+ "row_id": "ROW-2026-0196",
+ "object_registration": {
+  "class": "S",
+  "name": "AS-AS-02",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "algebraic-stability-cosmological-structure-corpus",
+  "field": "mathematics",
+  "text": "AS-02 Stabilisation point of the numerical kernel dimension：- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension",
+  "statement_en": "- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension over s = 1..S, report the first s1 with three consecutive equal ranks, and bracket it against the two bounds of the volume's Table 4.1. Report the value in exact rank terms, not a",
+  "source_anchor": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-02\"",
+  "source_quote": "of the numerical kernel dimension",
+  "source_frozen_at": "2026-12-11T21:40:00+08:00",
+  "volume_anchor": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-0.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"of the numerical kernel dimension\"",
+  "volume_pdf": "algebraic-stability-cosmological-structure-corpus/attachments/Algebraic Stability and Cosmological Structure 0 - The Principle of Algebraic Stability — The Ultimate Form of Physical Laws.pdf",
+  "volume_pdf_sha256": "bb70a0461c406cb1f6a2393a79c02f1c704efbf30fafcc3f020ed6b65f58b863",
+  "provenance": {
+   "corpus": "algebraic-stability-cosmological-structure-corpus",
+   "commit": "7161838cebb4dc892fa36a0a934e53f0df3313eb",
+   "volume": "0",
+   "cell": "AS-02"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "AS-02 Stabilisation point of the numerical kernel dimension：- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension",
+  "statement_en": "- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension over s = 1..S, report the first s1 with three consecutive equal ranks, and bracket it against the two bounds of the volume's Table 4.1. Report the value in exact rank terms, not a",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+  "failure_branch_pays": "the specific step or value that fails, with its locator",
+  "source_anchor_zh": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-0.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"of the numerical kernel dimension\"",
+  "truth_note": "the corpus records the question; it makes no claim that the volume thesis is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: AS algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-02 @7161838c; text track AS-0.md",
+   "L1": "partial: proposition, refutation shape and slot registered",
+   "L2": "incomplete: no independent run of the cell",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.",
+   "material_debt": true,
+   "missing": [
+    "the constants C, epsilon, kappa and s0 of Table 4.1 are not transcribed",
+    "no expected s1 bound is stated as a number in the volume"
+   ],
+   "est_minutes": null
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "analytic / enumeration inside the volume stipulations"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Mined from the corpus own QUESTIONS.md (AS-02, tier T2-half)."
+  },
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "registered_debt",
+   "actor": "registrar",
+   "note": "half-finished floor: slot open, inputs missing: the constants C, epsilon, kappa and s0 of Table 4.1 are not transcribed, no expected s1 bound is stated as a number in the volume"
+  }
+ ],
+ "timer_note": [
+  "the constants C, epsilon, kappa and s0 of Table 4.1 are not transcribed",
+  "no expected s1 bound is stated as a number in the volume"
+ ]
+}

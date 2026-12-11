@@ -1,0 +1,84 @@
+{
+ "row_id": "ROW-2026-0194",
+ "object_registration": {
+  "class": "S",
+  "name": "AS-AS-06",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "algebraic-stability-cosmological-structure-corpus",
+  "field": "mathematics",
+  "text": "AS-06 Fifty solution families of the balance system：- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility",
+  "statement_en": "- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility test in integers, never in floats. - Certificate class: Sigma. - Failure branch pays: any count other than 50 refutes the record as printed; a count of 50 with a different solutio",
+  "source_anchor": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-06\"",
+  "source_quote": "The input is the equations (r + N)b2 = Nb3, b2 + b3 = 98",
+  "source_frozen_at": "2026-12-11T21:40:00+08:00",
+  "volume_anchor": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-E.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"The input is the equations (r + N)b2 = Nb3, b2 + b3 = 98\"",
+  "volume_pdf": "algebraic-stability-cosmological-structure-corpus/attachments/Algebraic Stability and Cosmological Structure E - The Arithmetic Necessity of Three Fermion Generations.pdf",
+  "volume_pdf_sha256": "f93be66657ed92093ace8ee0606bb92f017ce4d8b70287cb498100ed9ab7b55c",
+  "provenance": {
+   "corpus": "algebraic-stability-cosmological-structure-corpus",
+   "commit": "7161838cebb4dc892fa36a0a934e53f0df3313eb",
+   "volume": "E",
+   "cell": "AS-06"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "AS-06 Fifty solution families of the balance system：- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility",
+  "statement_en": "- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility test in integers, never in floats. - Certificate class: Sigma. - Failure branch pays: any count other than 50 refutes the record as printed; a count of 50 with a different solutio",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+  "failure_branch_pays": "the specific step or value that fails, with its locator",
+  "source_anchor_zh": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-E.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"The input is the equations (r + N)b2 = Nb3, b2 + b3 = 98\"",
+  "truth_note": "the corpus records the question; it makes no claim that the volume thesis is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: AS algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-06 @7161838c; text track AS-E.md",
+   "L1": "complete: command pinned, expected output declared, clean-clone double run exit 0",
+   "L2": "registrar-side run only (double run, byte-identical stdout); no independent actor yet",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "T1-enumerate",
+   "class": "enumerate",
+   "status": "open",
+   "task": "Enumerate integer solutions of (r+N)b2 = N b3 with b2+b3=98, r,N in [1,30], b2,b3>=1, and print the count and the list hash.",
+   "pinned_command": "python3 checker/solution_families_c1_0194.py",
+   "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+   "expected_output": "C1_COUNT=50",
+   "receipt": "data/run-proof.json#ROW-2026-0194/T1-enumerate",
+   "receipt_note": "double run, stdout sha256 a1f5202464dbbe68..., exit 0",
+   "est_minutes": 5,
+   "material_debt": false,
+   "missing": []
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "analytic / enumeration inside the volume stipulations"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Mined from the corpus own QUESTIONS.md (AS-06, tier T1-finished)."
+  },
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "checker solution_families_c1_0194.py run twice on a clean replica (no .git), stdout byte-identical, exit 0; receipt in data/run-proof.json"
+  }
+ ]
+}

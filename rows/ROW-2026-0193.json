@@ -1,0 +1,84 @@
+{
+ "row_id": "ROW-2026-0193",
+ "object_registration": {
+  "class": "S",
+  "name": "AS-AS-01",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "algebraic-stability-cosmological-structure-corpus",
+  "field": "mathematics",
+  "text": "AS-01 Fibonacci multiplicities, integer equality：- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receip 实测附注：n=1..5 重算得 0,1,1,2,3，文中印刷序列 1,1,2,3,5 对应 n=2..6 窗口，索引偏移一位；两个承重数值（n=3 单位重数 1、n=5 单位重数 3）不受影响。",
+  "statement_en": "- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receipt: enumerate the fusion rule X ⊗ X = 1 ⊕ X by iterated integer addition, report the multiplicity sequence for n = 1..10, and compare element by element with the claimed 1 and 3. Co",
+  "source_anchor": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-01\"",
+  "source_quote": "the three-generation fermion count equals the multiplicity of the unit object",
+  "source_frozen_at": "2026-12-11T21:40:00+08:00",
+  "volume_anchor": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-0.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"the three-generation fermion count equals the multiplicity of the unit object\"",
+  "volume_pdf": "algebraic-stability-cosmological-structure-corpus/attachments/Algebraic Stability and Cosmological Structure 0 - The Principle of Algebraic Stability — The Ultimate Form of Physical Laws.pdf",
+  "volume_pdf_sha256": "bb70a0461c406cb1f6a2393a79c02f1c704efbf30fafcc3f020ed6b65f58b863",
+  "provenance": {
+   "corpus": "algebraic-stability-cosmological-structure-corpus",
+   "commit": "7161838cebb4dc892fa36a0a934e53f0df3313eb",
+   "volume": "0",
+   "cell": "AS-01"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "AS-01 Fibonacci multiplicities, integer equality：- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receip",
+  "statement_en": "- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receipt: enumerate the fusion rule X ⊗ X = 1 ⊕ X by iterated integer addition, report the multiplicity sequence for n = 1..10, and compare element by element with the claimed 1 and 3. Co",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+  "failure_branch_pays": "the specific step or value that fails, with its locator",
+  "source_anchor_zh": "algebraic-stability-cosmological-structure-corpus/attachments/text/AS-0.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"the three-generation fermion count equals the multiplicity of the unit object\"",
+  "truth_note": "the corpus records the question; it makes no claim that the volume thesis is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: AS algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-01 @7161838c; text track AS-0.md",
+   "L1": "complete: command pinned, expected output declared, clean-clone double run exit 0",
+   "L2": "registrar-side run only (double run, byte-identical stdout); no independent actor yet",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Iterate the fusion rules 1 (x) X = X, X (x) X = 1 + X and print the unit multiplicity at n=3 and n=5.",
+   "pinned_command": "python3 checker/fibonacci_multiplicity_0193.py",
+   "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+   "expected_output": "UNIT_MULT_N3=1 UNIT_MULT_N5=3",
+   "receipt": "data/run-proof.json#ROW-2026-0193/T1-recompute",
+   "receipt_note": "double run, stdout sha256 88b3b88754eb2905..., exit 0",
+   "est_minutes": 5,
+   "material_debt": false,
+   "missing": []
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "analytic / enumeration inside the volume stipulations"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "Mined from the corpus own QUESTIONS.md (AS-01, tier T1-finished)."
+  },
+  {
+   "timestamp": "2026-12-11T21:40:00+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "checker fibonacci_multiplicity_0193.py run twice on a clean replica (no .git), stdout byte-identical, exit 0; receipt in data/run-proof.json"
+  }
+ ]
+}
