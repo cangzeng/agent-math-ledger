@@ -149,6 +149,10 @@ def main(root):
 
     audit = []
     for c in cards:
+        if c.get("class") == "external":
+            # external pointers have their own two-stage ledger (json/lean_stage_check);
+            # letting them into the math admissibility distribution would misstate it
+            continue
         tier, kind, why = math_verdict(c, ref_rows, jud_rows, domains)
         audit.append({
             "register": "math",
