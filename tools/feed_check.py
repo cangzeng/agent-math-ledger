@@ -11,6 +11,9 @@ the user asked about ("185 rows").
 """
 import csv, glob, json, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import provenance
+
 FEED, ROOTS = sys.argv[1], sys.argv[2:]   # feed math_root physics_root fal_root
 
 reg_root = {}
@@ -38,9 +41,30 @@ if os.path.isfile(audit_path):
 index = json.load(open(os.path.join(FEED, 'index.json'), encoding='utf-8'))
 csv_rows = []
 summary = {}
+prov_tier_count = {'strict': 0, 'weak': 0, None: 0}
+unprovened_debt = []
+
+
+def _feed_file(reg):
+    names = [reg + '.json'] + (['agent-math.json'] if reg == 'math' else [])
+    return next((os.path.join(FEED, n) for n in names if os.path.isfile(os.path.join(FEED, n))), None)
+
+
+# only a card that claims ADMISSIBLE must carry provenance; debt rows have none by definition
+ADMISSIBLE_IDS = set()
+for reg in reg_root:
+    f = _feed_file(reg)
+    if f:
+        try:
+            for c in json.load(open(f, encoding='utf-8'))['cards']:
+                if c.get('state') == 'ADMISSIBLE':
+                    ADMISSIBLE_IDS.add(c.get('card_id'))
+        except Exception:
+            problems.append('feed unreadable while collecting ADMISSIBLE ids: %s' % f)
 
 for reg, root in reg_root.items():
     rows = []
+    row_objs = []
     for p in sorted(glob.glob(os.path.join(root, 'rows', '*.json'))):
         try:
             r = json.load(open(p, encoding='utf-8'))
@@ -48,6 +72,52 @@ for reg, root in reg_root.items():
             problems.append('unparsable row: %s' % p)
             continue
         rows.append(r.get('row_id') or r.get('prophecy_id'))
+        row_objs.append(r)
+
+    # provenance: every declared output must say where the answer came from.
+    # Run-proof entries live next to the rows they cover.
+    _proofs = {}
+    _pp = os.path.join(root, 'data', 'run-proof.json')
+    if os.path.isfile(_pp):
+        try:
+            _proofs = (json.load(open(_pp, encoding='utf-8')) or {}).get('entries', {})
+        except Exception:
+            problems.append('run-proof.json present but unreadable: %s' % _pp)
+    for r in row_objs:
+        _rid = r.get('row_id') or r.get('prophecy_id')
+        _slots = r.get('protocol_slots') or []
+        if isinstance(_slots, dict):
+            _slots = _slots.get('present') or []
+        for s in _slots:
+            if not isinstance(s, dict) or not s.get('expected_output'):
+                continue
+            _tid = '%s/%s' % (_rid, s.get('id') or 'slot')
+            _ok, _why, _tier = provenance.check(root, s, s['expected_output'], _tid, _proofs)
+            if not _ok:
+                if _tid in ADMISSIBLE_IDS:
+                    problems.append('%s: %s' % (_tid, _why))
+                else:
+                    unprovened_debt.append('%s: %s' % (_tid, _why))
+            else:
+                prov_tier_count[_tier] = prov_tier_count.get(_tier, 0) + 1
+
+    # derived draft slots live in data/derived-slots.json, not in rows/
+    _dp = os.path.join(root, 'data', 'derived-slots.json')
+    if os.path.isfile(_dp):
+        try:
+            for s in (json.load(open(_dp, encoding='utf-8')) or {}).get('slots', []):
+                if not isinstance(s, dict) or not s.get('expected_output'):
+                    continue
+                _ok, _why, _tier = provenance.check(root, s, s['expected_output'], s.get('slot_id'), _proofs)
+                if not _ok:
+                    if s.get('slot_id') in ADMISSIBLE_IDS:
+                        problems.append('%s: %s' % (s.get('slot_id'), _why))
+                    else:
+                        unprovened_debt.append('%s: %s' % (s.get('slot_id'), _why))
+                else:
+                    prov_tier_count[_tier] = prov_tier_count.get(_tier, 0) + 1
+        except Exception as e:
+            problems.append('derived-slots.json unreadable: %s' % e)
 
     names = [reg + '.json']
     if reg == 'math':
@@ -121,6 +191,9 @@ if dups:
     problems.append('duplicate card_id across registers: %s' % dups[:5])
 
 print(json.dumps(summary, ensure_ascii=False, indent=2))
+print('PROVENANCE strict=%d weak=%d debt_unprovened=%d' % (prov_tier_count.get('strict', 0),
+                                                           prov_tier_count.get('weak', 0),
+                                                           len(unprovened_debt)))
 print('PROBLEMS', len(problems))
 for p in problems[:12]:
     print(' -', p)
@@ -138,3 +211,5 @@ else:
         w.writeheader()
         w.writerows(csv_rows)
     print('WROTE', out, len(csv_rows), 'rows')
+
+sys.exit(1 if problems else 0)
