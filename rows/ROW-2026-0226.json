@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "fb2957d5675a7eae919dd2d03bd41e6c925f1109909f1735129740b099d16913",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-23@7161838cebb4dc892fa36a0a934e53f0df3313eb",

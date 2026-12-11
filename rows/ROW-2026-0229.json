@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "c0f5bd061bd68e263db592cce2965873b7ac28f0aee1a896fe27050e44eb63ba",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-27@7161838cebb4dc892fa36a0a934e53f0df3313eb",
