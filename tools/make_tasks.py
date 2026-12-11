@@ -260,6 +260,97 @@ for s in derived_slots:
 
 cards.sort(key=lambda c: (not c['closure_admissible'], c['t_seconds'], c['row_id']))
 
+# --- external index: pointers with a two-stage acceptance -------------------
+# An external card can never be closure_admissible: its state is driven by which
+# stage the outside submission has reached, and S1 alone is a statement, not a proof.
+EXT = os.path.join(ROOT, 'external', 'cards.json')
+ext_ids, ext_count, ext_bad = [], 0, []
+if os.path.isfile(EXT):
+    try:
+        ext_doc = json.load(open(EXT, encoding='utf-8'))
+    except Exception:
+        ext_doc = {'cards': []}
+    parents = {c.get('card_id'): c for c in ext_doc.get('cards', [])}
+    for c in ext_doc.get('cards', []):
+        cid = c.get('card_id')
+        ms = [m for m in (c.get('milestones') or []) if isinstance(m, dict)]
+        stages = {m.get('stage'): m for m in ms}
+        origin = c.get('origin') or {}
+        two = all(k in stages for k in ('S1', 'S2'))
+        wellformed = bool(
+            c.get('acceptance_mode') == 'lean_build' and two
+            and all(stages[k].get('predicate') and stages[k].get('sha256') for k in ('S1', 'S2'))
+            and origin.get('license') and origin.get('url') and c.get('statement_sha256'))
+        if not wellformed:
+            ext_bad.append(cid)
+        prog = c.get('stage_progress') or 'OPEN'
+        state = ('MATERIAL_DEBT' if not wellformed else
+                 'CLOSED' if prog == 'S2' else
+                 'ARTIFACT_STATED' if prog == 'S1' else 'ARTIFACT_OPEN')
+        par = c.get('parent_slot')
+        cards.append({
+            'task_id': cid,
+            'row_id': cid,
+            'slot_id': 'LEAN',
+            'class': 'external',
+            'state': state,
+            't_seconds': sum(int(m.get('effort_min') or 0) for m in ms) * 60,
+            'statement_zh': None,
+            'statement_en': c.get('statement_en'),
+            'task': c.get('statement_en'),
+            'pinned_command': None,
+            'expected_output': None,
+            'expected_output_provenance': None,
+            'provenance_tier': None,
+            'origin': origin,
+            'source_text_verbatim': c.get('source_text_verbatim'),
+            'statement_sha256': c.get('statement_sha256'),
+            'acceptance_mode': c.get('acceptance_mode'),
+            'stages': [{'stage': m.get('stage'), 'name': m.get('name'),
+                        'predicate': m.get('predicate'), 'sha256': m.get('sha256'),
+                        'effort_min': m.get('effort_min')} for m in ms],
+            'parent_slot': par,
+            'environment': 'lean4 + mathlib',
+            'read': 'external/cards.json#%s' % cid,
+            'closure_admissible': False,
+            'status': state,
+            'blocked_reason': (None if wellformed else
+                               'external card without two stages / origin licence / statement hash'),
+            'missing': c.get('missing') or [],
+            'submit': {
+                'method': 'pull_request',
+                'base': 'main',
+                'trailer': 'Agent: <your-name> <key-fingerprint>',
+                'must_include': ['Statement.lean', 'origin.json', 'acceptance_check_output'],
+                'rule': ('S1 states the target; S2 proves it. A submission that only states '
+                         'the target is ARTIFACT_STATED and may never be reported as closed.'),
+            },
+        })
+        ext_ids.append(cid)
+        ext_count += 1
+
+# parent_slot must exist, and the forest must be acyclic
+seen, broken = set(), []
+by_id = {c['task_id']: c for c in cards}
+for c in cards:
+    par = c.get('parent_slot')
+    if not par:
+        continue
+    if par not in by_id:
+        broken.append('%s -> %s (missing parent)' % (c['task_id'], par))
+        continue
+    chain, cur = {c['task_id']}, c
+    while True:
+        nxt = by_id[cur['task_id']].get('parent_slot')
+        if not nxt:
+            break
+        if nxt in chain:
+            broken.append('%s -> ... -> cycle at %s' % (c['task_id'], nxt))
+            break
+        chain.add(nxt)
+        cur = by_id.get(nxt) or {}
+    seen.add(c['task_id'])
+
 payload = {
     'schema': 'aml-task-feed/v1',
     'derived_only': True,
@@ -280,12 +371,19 @@ payload = {
         'artifact_open': sum(1 for c in cards if c.get('status') == 'ARTIFACT_OPEN'),
         'judgement': sum(1 for c in cards if c.get('status') == 'JUDGEMENT'),
         'derived_draft_slots': sum(1 for c in cards if c.get('derived')),
+        'external_cards': ext_count,
+        'external_illformed': len(ext_bad),
+        'external_parent_breaks': len(broken),
+        'artifact_stated': sum(1 for c in cards if c.get('status') == 'ARTIFACT_STATED'),
     },
     'cards': cards,
 }
 
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
-    json.dump(payload, f, ensure_ascii=False, indent=2)
+    # machine entry point: compact on purpose. Human reading happens in feed/ and
+    # WORK-ORDERS.md; a 600 KB pretty-printed feed also fails the upload path here.
+    json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
+    f.write('\n')
 
 print('WROTE', OUT)
 print('cards=%d admissible=%d material_debt=%d' % (
