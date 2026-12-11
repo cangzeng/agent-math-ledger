@@ -47,15 +47,16 @@
  },
  "protocol_slots": [
   {
-   "id": "T1-receipt",
-   "class": "receipt",
+   "id": "A1-artifact",
+   "class": "artifact",
    "status": "open",
    "task": "one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula. The volume states the difficulty is computational load, not a missing concept.",
-   "material_debt": true,
-   "missing": [
-    "the receipt artifact itself: one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula",
-    "a verifier implementing that receipt (the definition is on file; the algorithm is not)"
-   ],
+   "artifact_form": "one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula. The volume states the difficulty is computational load, not a missing concept.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "d4e2cb2e879e3b59032ca0a3ce8485126b9f93949ce0c1ffc2642ea031c37e16",
+   "material_debt": false,
+   "missing": [],
    "definition_refs": [
     {
      "source": "algebraic-stability-cosmological-structure-corpus/QUESTIONS.md#AS-03@7161838cebb4dc892fa36a0a934e53f0df3313eb",
