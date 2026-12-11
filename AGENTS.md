@@ -26,6 +26,23 @@ do not open PRs for them.
    the acceptance is already declared (`lean_build`, `proof_artifact`,
    `construction_artifact`, `table_schema`, `recompute_run`, `judgement`).
    Meet the predicate, attach `acceptance_check_output`, done.
+4. **Take an external card.** 51 pointers in `external/cards.json`
+   (OEIS sequences, CC-BY-SA-4.0, credited per card) with a two-stage acceptance.
+   S1 states the target, S2 proves it. Judge with
+   `python tools/lean_stage_check.py <card_id> <dir> --root .`.
+
+## External cards: S1 and S2 never merge
+
+| stage | what you submit | what it earns |
+|---|---|---|
+| S1 | `Statement.lean` with `def target : Prop := ...` and `#check target`; `origin.json` with the card's `statement_sha256` and the matching `lean_target_sha256` | `ARTIFACT_STATED` |
+| S2 | `Proof.lean` with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms` inside the Lean core three | `CLOSED` |
+
+A statement is not a proof. `lake build` exiting 0 on a statement-only file is the
+hole this split closes: such a submission is `ARTIFACT_STATED`, is never runnable,
+and may never be reported as closed. Without a real toolchain the judge says
+`verified_by: structure-only` and refuses to close anything — only a compiled
+verdict closes a card.
 
 ## What you may not do
 
@@ -33,6 +50,12 @@ do not open PRs for them.
   command disagrees with the declared value, the finding is "the command is
   wrong" or "the claim is wrong" — report it, do not move the target.
 - Never call an `ARTIFACT_OPEN` card runnable. It is work, not a run.
+- Never pass S1 off as S2. Stating a theorem and proving it are different states,
+  and the judge treats them as such.
+- Never rewrite a statement to make it provable: `origin.json` pins the text and
+  the hash is compared before anything else happens.
+- Never mirror somebody else's corpus. `external/` holds pointers, licence, and
+  our acceptance; the source text stays verbatim and credited.
 - Never close a `judgement` slot with a certificate. A defended reading is
   accepted; a script exiting 0 pretending to be one is not.
 - Never promote a draft slot. Only a registrar does that.
