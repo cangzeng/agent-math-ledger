@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-10T06:24:26.317857+00:00",
+  "generated_at": "2026-12-11T09:17:17.971365+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -10,9 +10,9 @@
     "warning": "the legacy entry beacon is closed; use cards[] below"
   },
   "counts": {
-    "cards": 138,
-    "admissible": 15,
-    "material_debt": 123,
+    "cards": 162,
+    "admissible": 18,
+    "material_debt": 144,
     "derived_draft_slots": 114
   },
   "cards": [
@@ -575,6 +575,108 @@
       "environment": "bilingual reader; pinned corpus commit",
       "refutation_shape": null,
       "read": "rows/ROW-2026-0016.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0193/T1-recompute",
+      "row_id": "ROW-2026-0193",
+      "slot_id": "T1-recompute",
+      "class": "recompute",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-01 Fibonacci multiplicities, integer equality：- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receip",
+      "statement_en": "- Source: volume 0 §8.1, Corollary 8.1 (P1). - Currently decidable: the multiplicity of the unit object of the Fibonacci category in the n-fold tensor power is claimed to be 1 at n = 3 and 3 at n = 5, independent of the computing environment. The volume itself states the sequence for n = 1..5 as 1, 1, 2, 3, 5 and states that the genuine falsifier of \"the multiplicity is constantly 3\" is the value 1 at n = 3. - Receipt: enumerate the fusion rule X ⊗ X = 1 ⊕ X by iterated integer addition, report the multiplicity sequence for n = 1..10, and compare element by element with the claimed 1 and 3. Co",
+      "task": "Iterate the fusion rules 1 (x) X = X, X (x) X = 1 + X and print the unit multiplicity at n=3 and n=5.",
+      "pinned_command": "python3 checker/fibonacci_multiplicity_0193.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "UNIT_MULT_N3=1 UNIT_MULT_N5=3",
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0193.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0194/T1-enumerate",
+      "row_id": "ROW-2026-0194",
+      "slot_id": "T1-enumerate",
+      "class": "enumerate",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-06 Fifty solution families of the balance system：- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility",
+      "statement_en": "- Source: volume E §2.2, Record C1 (equations (r + N)b2 = N b3 and b2 + b3 = 98, ranges r, N ∈ [1, 30], b2 and b3 positive integers). - Currently decidable: exhaustive enumeration with counting after a divisibility test; the raw output recorded in the volume is fifty solution families. - Receipt: independent exact-integer enumeration; report the count and the full solution list (b2, b3, r, N) as a table. Divisibility test in integers, never in floats. - Certificate class: Sigma. - Failure branch pays: any count other than 50 refutes the record as printed; a count of 50 with a different solutio",
+      "task": "Enumerate integer solutions of (r+N)b2 = N b3 with b2+b3=98, r,N in [1,30], b2,b3>=1, and print the count and the list hash.",
+      "pinned_command": "python3 checker/solution_families_c1_0194.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "C1_COUNT=50",
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0194.json#protocol_slots",
+      "closure_admissible": true,
+      "status": "ADMISSIBLE",
+      "blocked_reason": null,
+      "missing": [],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0195/T1-enumerate",
+      "row_id": "ROW-2026-0195",
+      "slot_id": "T1-enumerate",
+      "class": "enumerate",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-07 Provenance of the count \"seventy-three\"：- Source: volume E §2.2, Record C2 (same equations, five window variants: degenerate b2 = 0 admitted; r, N ∈ [1, 35]; r, N ∈ [1, 40]; r ∈ [1, 30], N ∈ [1, 73]; r ∈ [1, 73], N ∈ [1, 30]). - Currently decidable: the counts recorded in the volume for those five variants are, in order, 50, 60, 78, 82, 96, and none of them equals 73. - Receipt: reproduce all five counts under exact enumeration and report the five integers",
+      "statement_en": "- Source: volume E §2.2, Record C2 (same equations, five window variants: degenerate b2 = 0 admitted; r, N ∈ [1, 35]; r, N ∈ [1, 40]; r ∈ [1, 30], N ∈ [1, 73]; r ∈ [1, 73], N ∈ [1, 30]). - Currently decidable: the counts recorded in the volume for those five variants are, in order, 50, 60, 78, 82, 96, and none of them equals 73. - Receipt: reproduce all five counts under exact enumeration and report the five integers plus the solution lists. The volume's own conclusion — that 73 matches no natural domain of this enumeration — stands or falls with the five numbers. - Certificate class: Sigma. -",
+      "task": "Recompute the five admissible-rank window variants in the volume order and print the five counts.",
+      "pinned_command": "python3 checker/window_variants_c2_0195.py",
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": "C2_COUNTS=50,60,78,82,96",
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0195.json#protocol_slots",
       "closure_admissible": true,
       "status": "ADMISSIBLE",
       "blocked_reason": null,
@@ -6397,6 +6499,783 @@
       "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared",
       "missing": [
         "L2 exclusion of 4-6 weakened variants"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0196/T1-recompute",
+      "row_id": "ROW-2026-0196",
+      "slot_id": "T1-recompute",
+      "class": "recompute",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-02 Stabilisation point of the numerical kernel dimension：- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension",
+      "statement_en": "- Source: volume 0 §8.1, Corollary 8.2 (P2). - Currently decidable: for a given (C, ε, κ, s0) satisfying the hypotheses of Theorem 4.1, there exists s1 such that for all s ≥ s1 the numerical kernel dimension is constant; the pass criterion is numerical rank invariance over three consecutive steps; cost bound O(Nd³) in sampling depth N. - Receipt: pick a registered (C, ε, κ, s0), compute the numerical kernel dimension over s = 1..S, report the first s1 with three consecutive equal ranks, and bracket it against the two bounds of the volume's Table 4.1. Report the value in exact rank terms, not a",
+      "task": "Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0196.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the constants C, epsilon, kappa and s0 of Table 4.1 are not transcribed, no expected s1 bound is stated as a number in the volume",
+      "missing": [
+        "the constants C, epsilon, kappa and s0 of Table 4.1 are not transcribed",
+        "no expected s1 bound is stated as a number in the volume"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0197/T1-table",
+      "row_id": "ROW-2026-0197",
+      "slot_id": "T1-table",
+      "class": "symbolic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-08 Exceptional character tables wired into Theorem 4.4：- Source: volume M §9.4, Question 9.1. - Currently decidable: the task is to write the full character tables of the three exceptional preimage groups into Theorem 4.4 and recompute the library and the extrema; the mode of decision is to produce the three tables, rerun the two sectors, and compare whether the extrema move. The volume states the expected effect: the charge distribution of the exceptional types becomes ",
+      "statement_en": "- Source: volume M §9.4, Question 9.1. - Currently decidable: the task is to write the full character tables of the three exceptional preimage groups into Theorem 4.4 and recompute the library and the extrema; the mode of decision is to produce the three tables, rerun the two sectors, and compare whether the extrema move. The volume states the expected effect: the charge distribution of the exceptional types becomes denser and might demote two-point minimality to one point. - Receipt: three character tables with rows and columns explicit; the recomputed charge library; the extrema before and a",
+      "task": "Transcribe the three exceptional character tables and wire them into Theorem 4.4 for each singular orbit link.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0197.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing three exceptional-orbit character tables not supplied, the link class per table not enumerated",
+      "missing": [
+        "three exceptional-orbit character tables not supplied",
+        "the link class per table not enumerated"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0198/T1-search",
+      "row_id": "ROW-2026-0198",
+      "slot_id": "T1-search",
+      "class": "enumerate",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-09 Existence of a one-point solution：- Source: volume M §9.4, Question 9.2. - Currently decidable: does there exist a subgroup of order above 60 together with an irreducible self-conjugate representation whose charge equals 3, equivalently an index equal to minus six? The volume states the mode of decision is a direct search with the closed form, no new theory, over a finite search space in bounded order and bounded dimension. - Receipt: the search tabl",
+      "statement_en": "- Source: volume M §9.4, Question 9.2. - Currently decidable: does there exist a subgroup of order above 60 together with an irreducible self-conjugate representation whose charge equals 3, equivalently an index equal to minus six? The volume states the mode of decision is a direct search with the closed form, no new theory, over a finite search space in bounded order and bounded dimension. - Receipt: the search table — subgroup order, representation label, charge, index — over the stated bounded domain, plus the exhaustion argument that the domain is closed. - Certificate class: Sigma. - Fail",
+      "task": "Search the bounded-order, bounded-dimension space for a charge configuration with index minus six and print the closed form used.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0198.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the closed form for the charge is not printed in the volume, the search box (order, dimension) is not bounded numerically",
+      "missing": [
+        "the closed form for the charge is not printed in the volume",
+        "the search box (order, dimension) is not bounded numerically"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0199/T1-reprove",
+      "row_id": "ROW-2026-0199",
+      "slot_id": "T1-reprove",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-22 Removal of the moduli assumption：- Source: volume M §9.4, Question 9.3. The volume names this \"the true boundary of the framework and the hardest question\". - Status in the volume: without the flat transverse cone, allowing a general hyper-Kähler cone, the link is no longer confined to spherical space forms and the index varies continuously with the moduli; the closed form must become an integral representation over the moduli, and a measure on the ",
+      "statement_en": "- Source: volume M §9.4, Question 9.3. The volume names this \"the true boundary of the framework and the hardest question\". - Status in the volume: without the flat transverse cone, allowing a general hyper-Kähler cone, the link is no longer confined to spherical space forms and the index varies continuously with the moduli; the closed form must become an integral representation over the moduli, and a measure on the moduli space must first be defined. - Why it is not Tier-1: the required object — a measure on the moduli space — is not defined, so there is no finite computation to run. - Bounde",
+      "task": "Repeat the link argument without the flat transverse cone, admitting a general hyper-Kaehler cone.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0199.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the general hyper-Kaehler cone replaces a spherical space form, so the link is no longer a quotient of the sphere, no worked case exists in the series",
+      "missing": [
+        "the general hyper-Kaehler cone replaces a spherical space form, so the link is no longer a quotient of the sphere",
+        "no worked case exists in the series"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0200/T1-recompute",
+      "row_id": "ROW-2026-0200",
+      "slot_id": "T1-recompute",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-19 Additivity under non-zero flux：- Source: volume F §8.1, Proposition 8.1, marked `[Programmatic]`. - Status in the volume: the additivity of Theorem 5.1 and the no-rigidity conclusion drawn from it rest on the background being flux-free; with flux the volume term does not vanish, the chiral count is no longer an affine function of ρ, and the additive conclusion no longer applies. The volume also warns against the over-reading that no additive struc",
+      "statement_en": "- Source: volume F §8.1, Proposition 8.1, marked `[Programmatic]`. - Status in the volume: the additivity of Theorem 5.1 and the no-rigidity conclusion drawn from it rest on the background being flux-free; with flux the volume term does not vanish, the chiral count is no longer an affine function of ρ, and the additive conclusion no longer applies. The volume also warns against the over-reading that no additive structure of any kind survives. - Why it is not Tier-1: the corrected decomposition is not given. - Bounded attack: write the flux-carrying chiral count as affine plus a volume term on ",
+      "task": "Recompute the flux term in the volume functional with non-zero flux and check whether additivity of the rigidity conclusion survives.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0200.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the flux profile is not specified numerically, the background manifold in the flux case is not pinned",
+      "missing": [
+        "the flux profile is not specified numerically",
+        "the background manifold in the flux case is not pinned"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0201/T1-construct",
+      "row_id": "ROW-2026-0201",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-20 A filling-independent mod-two class：- Source: volume F, Conjecture A.9. - Status in the volume: when the filling X is replaceable, the collar is not a product, and ρ is only rational, it is unknown whether a mod-two non-trivial class independent of the filling exists; the volume states that no conclusion of the paper depends on this conjecture. - Why it is not Tier-1: the object to be constructed does not exist yet. - Bounded attack: construct a candid",
+      "statement_en": "- Source: volume F, Conjecture A.9. - Status in the volume: when the filling X is replaceable, the collar is not a product, and ρ is only rational, it is unknown whether a mod-two non-trivial class independent of the filling exists; the volume states that no conclusion of the paper depends on this conjecture. - Why it is not Tier-1: the object to be constructed does not exist yet. - Bounded attack: construct a candidate invariant on one replaceable filling, then test independence under a second filling; report both evaluations and the difference. - Failure branch pays: a pair of fillings givin",
+      "task": "Construct a mod-two class that survives replacement of the filling X, or prove none exists under the stated collar conditions.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0201.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the wider range admits non-product collars, so the mod-two class may not be well defined, no worked example in the series",
+      "missing": [
+        "the wider range admits non-product collars, so the mod-two class may not be well defined",
+        "no worked example in the series"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0202/T1-recompute",
+      "row_id": "ROW-2026-0202",
+      "slot_id": "T1-recompute",
+      "class": "recompute",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-10 The DT invariant 2875：- Source: volume G §8.5, Measurement 8.1; status `[Measured]`, marked \"to be recomputed\". - Currently decidable: the degree-one Donaldson–Thomas invariant of the quintic threefold is recorded as 2875; the volume notes that the number commonly appears in algebraic geometry as the degree-one Gromov–Witten invariant of the quintic hypersurface and that labelling it as a DT invariant requires checking the DT/GW correspon",
+      "statement_en": "- Source: volume G §8.5, Measurement 8.1; status `[Measured]`, marked \"to be recomputed\". - Currently decidable: the degree-one Donaldson–Thomas invariant of the quintic threefold is recorded as 2875; the volume notes that the number commonly appears in algebraic geometry as the degree-one Gromov–Witten invariant of the quintic hypersurface and that labelling it as a DT invariant requires checking the DT/GW correspondence and the degree convention. - Receipt: the DT/GW correspondence check and the degree convention, written out; the recomputed integer with the convention named. - Certificate c",
+      "task": "Recompute the DT invariant 2875 from the primary table with the volume conventions and compare.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0202.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the primary DT table and its conventions are not held locally, the 2875 figure enters the volume as a citation",
+      "missing": [
+        "the primary DT table and its conventions are not held locally",
+        "the 2875 figure enters the volume as a citation"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0203/T1-classify",
+      "row_id": "ROW-2026-0203",
+      "slot_id": "T1-classify",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-24 Complete topological classification of compact G2 manifolds：- Source: volume E §9.4.4, Proposition 9.6, first undecided item. - Status in the volume: listed as currently undecided; the volume states that solving it requires an independent strict proof and cannot be obtained by extending the existing derivation chain. - Why it is not Tier-1: it is a classification theorem, and no finite search exhausts it. - Bounded attack: restrict to one Betti-number stratum and classify wit",
+      "statement_en": "- Source: volume E §9.4.4, Proposition 9.6, first undecided item. - Status in the volume: listed as currently undecided; the volume states that solving it requires an independent strict proof and cannot be obtained by extending the existing derivation chain. - Why it is not Tier-1: it is a classification theorem, and no finite search exhausts it. - Bounded attack: restrict to one Betti-number stratum and classify within it; report the stratum's boundary and what the restriction leaves open. - Failure branch pays: a stratum with two non-homeomorphic manifolds sharing all invariants used by the ",
+      "task": "Complete the topological classification of compact G2 manifolds, or exhibit the obstruction to a classification.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0203.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing no known classification beyond the constructed families, the volume registers the item without a route",
+      "missing": [
+        "no known classification beyond the constructed families",
+        "the volume registers the item without a route"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0204/T1-flow",
+      "row_id": "ROW-2026-0204",
+      "slot_id": "T1-flow",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "AS-16 Long-term behaviour of the Laplacian flow：- Source: volume A §8, Boundary 2, marked `[programmatic]`. - Status in the volume: the flow equation of Theorem 5.1 admits a solution only for short time; long-term behaviour involves singularity formation; whether every initial value converges to a torsion-free structure is stated as an open problem. - Why it is not Tier-1: the missing ingredient is a compactness estimate, not a computation; partial results exist i",
+      "statement_en": "- Source: volume A §8, Boundary 2, marked `[programmatic]`. - Status in the volume: the flow equation of Theorem 5.1 admits a solution only for short time; long-term behaviour involves singularity formation; whether every initial value converges to a torsion-free structure is stated as an open problem. - Why it is not Tier-1: the missing ingredient is a compactness estimate, not a computation; partial results exist in the volume's reference [8], but the behaviour after singularity formation is unknown. - Bounded attack: extend the short-time estimate past the first singularity time on a family",
+      "task": "Determine the long-term behaviour of the Laplacian flow away from torsion-free structures.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "analytic / enumeration inside the volume stipulations",
+      "refutation_shape": "a constructed object or completed computation that contradicts the cell as the volume words it, at the registered parameters",
+      "read": "rows/ROW-2026-0204.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing no long-term existence theorem is registered, singularity formation is not excluded in the volume",
+      "missing": [
+        "no long-term existence theorem is registered",
+        "singularity formation is not excluded in the volume"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0205/T1-construct",
+      "row_id": "ROW-2026-0205",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q4 A:Statement-8.4.3：- Source: A §7.2 \"Open problem: geometric families with unbounded torsion growth\"; Statement 8.4.3. - Currently decidable: the algebraic witness `p^i Z` sits outside the termwise-finiteness regime; the dimension bound alone does not force finite length, a torsion-order bound is also required. - Undecidable: whether there exists a filtered family of geometric origin whose torsion order of integral homology grows unboundedly with the number of layers, so that `lim¹ ≠ 0` occurs ",
+      "statement_en": "- Source: A §7.2 \"Open problem: geometric families with unbounded torsion growth\"; Statement 8.4.3. - Currently decidable: the algebraic witness `p^i Z` sits outside the termwise-finiteness regime; the dimension bound alone does not force finite length, a torsion-order bound is also required. - Undecidable: whether there exists a filtered family of geometric origin whose torsion order of integral homology grows unboundedly with the number of layers, so that `lim¹ ≠ 0` occurs geometrically rather than by algebraic construction. The paper neither conjectures existence nor nonexistence. - Receipt",
+      "task": "Exhibit a filtered family of geometric origin with unbounded torsion order, or prove a no-go under the stated geometric hypotheses.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0205.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the algebraic witness p^i Z is not of geometric origin, no family with the registered torsion growth is known",
+      "missing": [
+        "the algebraic witness p^i Z is not of geometric origin",
+        "no family with the registered torsion growth is known"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0206/T1-construct",
+      "row_id": "ROW-2026-0206",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q5 B:Programme-7.3：- Source: B §7.3 \"The sampling tower problem\", Programme 7.3. - Currently decidable: Statement 7.2 splits the fixed-level index into a lattice-component factor and a torsion factor; unbounded index at a fixed level is a free-part phenomenon, while cross-level torsion growth is an independent second axis. - Undecidable: whether, in some fixed-dimensional Euclidean space, a family of Čech or Vietoris–Rips point-sample complexes, transferred by inclusion into an N-indexed tower,",
+      "statement_en": "- Source: B §7.3 \"The sampling tower problem\", Programme 7.3. - Currently decidable: Statement 7.2 splits the fixed-level index into a lattice-component factor and a torsion factor; unbounded index at a fixed level is a free-part phenomenon, while cross-level torsion growth is an independent second axis. - Undecidable: whether, in some fixed-dimensional Euclidean space, a family of Čech or Vietoris–Rips point-sample complexes, transferred by inclusion into an N-indexed tower, has uniformly bounded Betti numbers while torsion orders are unbounded. - Receipt: such a sampling tower with both axes",
+      "task": "Exhibit a sampling tower with uniformly bounded Betti numbers and unbounded torsion orders, or a no-go under BB-type assumptions.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0206.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing torsion growth along depth is a second axis not carried by any registered family, no Betti-bounded example is constructed",
+      "missing": [
+        "torsion growth along depth is a second axis not carried by any registered family",
+        "no Betti-bounded example is constructed"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0207/T1-prove",
+      "row_id": "ROW-2026-0207",
+      "slot_id": "T1-prove",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q6 B:Programme-7.4：- Source: B §7.4 \"The higher-rank equivalence problem\", Programme 7.4. - Currently decidable: bounded index ⇒ ML holds at arbitrary rank (Lemma B does not depend on rank); the bounded-torsion hypothesis locks the problem onto free-part lattice arithmetic. - Undecidable: for a finitely generated abelian group tower of rank `r ≥ 2`, full-rank free-part transitions and uniformly bounded torsion orders, whether ML and vanishing of `lim¹` are equivalent; the open half is `lim¹ = 0",
+      "statement_en": "- Source: B §7.4 \"The higher-rank equivalence problem\", Programme 7.4. - Currently decidable: bounded index ⇒ ML holds at arbitrary rank (Lemma B does not depend on rank); the bounded-torsion hypothesis locks the problem onto free-part lattice arithmetic. - Undecidable: for a finitely generated abelian group tower of rank `r ≥ 2`, full-rank free-part transitions and uniformly bounded torsion orders, whether ML and vanishing of `lim¹` are equivalent; the open half is `lim¹ = 0 ⇒ bounded index`. The two rank-one dependent mechanisms are CRT assembly and diagonalisation. - Receipt: the equivalenc",
+      "task": "Prove lim1 = 0 implies bounded index at rank r >= 2, or exhibit a counterexample tower.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0207.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing only the rank-one mechanisms (CRT assembly, diagonalisation) are known, the rank r >= 2 equivalence is open on one side",
+      "missing": [
+        "only the rank-one mechanisms (CRT assembly, diagonalisation) are known",
+        "the rank r >= 2 equivalence is open on one side"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0208/T1-construct",
+      "row_id": "ROW-2026-0208",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q7 B:Programme-7.6：- Source: B §7.6 \"The complete invariant problem\", Programme 7.6. - Currently decidable: the pure rank-one free end is a function of the degree-sequence prime pattern (Statement 7.5, supernatural-number type); the pure torsion end degenerates to the stable image itself (Theorem 3.2). - Undecidable: the composition rule for a mixed tower, combining the free-part Smith-invariant divisibility pattern with the stable image structure of the torsion part. How the two components mul",
+      "statement_en": "- Source: B §7.6 \"The complete invariant problem\", Programme 7.6. - Currently decidable: the pure rank-one free end is a function of the degree-sequence prime pattern (Statement 7.5, supernatural-number type); the pure torsion end degenerates to the stable image itself (Theorem 3.2). - Undecidable: the composition rule for a mixed tower, combining the free-part Smith-invariant divisibility pattern with the stable image structure of the torsion part. How the two components multiply is unknown. - Receipt: an explicit composition invariant, or a no-go theorem that no such rule exists. - Certifica",
+      "task": "Give the composition rule for mixed towers, or a no-go. Conserved with Q13 (D:Residual-Question-2): one axis, one row.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0208.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the free-part Smith pattern and the torsion stable image multiply by an unknown rule, Q13 registers the same axis as an invariant question and is folded here",
+      "missing": [
+        "the free-part Smith pattern and the torsion stable image multiply by an unknown rule",
+        "Q13 registers the same axis as an invariant question and is folded here"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0209/T1-search",
+      "row_id": "ROW-2026-0209",
+      "slot_id": "T1-search",
+      "class": "enumerate",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q8 B2:Conjecture-6.9：- Source: B2 §6.6 \"An unproved conjecture\", Conjecture 6.9. - Currently decidable: Theorem λ_N covers the case all eigenvalues coincide; Theorem diagonal covers the diagonalisable case; a zero eigenvalue freezes its direction and contributes nothing. - Undecidable: let `M ∈ M_r(Z)` have characteristic polynomial splitting completely over Z as `∏(x − λ_i)`, `|λ_i| ≥ 1`. Is `lim¹ T_M ≅ ⊕_{i: |λ_i| ≥ 2} Z_{|λ_i|}/Z` — every eigenvalue of absolute value at least 2 contributing on",
+      "statement_en": "- Source: B2 §6.6 \"An unproved conjecture\", Conjecture 6.9. - Currently decidable: Theorem λ_N covers the case all eigenvalues coincide; Theorem diagonal covers the diagonalisable case; a zero eigenvalue freezes its direction and contributes nothing. - Undecidable: let `M ∈ M_r(Z)` have characteristic polynomial splitting completely over Z as `∏(x − λ_i)`, `|λ_i| ≥ 1`. Is `lim¹ T_M ≅ ⊕_{i: |λ_i| ≥ 2} Z_{|λ_i|}/Z` — every eigenvalue of absolute value at least 2 contributing one Prüfer summand, absolute value 1 contributing none? The general non-diagonalisable, distinct-eigenvalue case is untouc",
+      "task": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0209.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the formula is proved only for coincident eigenvalues and for diagonalisable matrices, no search over small r is registered",
+      "missing": [
+        "the formula is proved only for coincident eigenvalues and for diagonalisable matrices",
+        "no search over small r is registered"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0210/T1-construct",
+      "row_id": "ROW-2026-0210",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q9 C:Registration-8.3：- Source: C §8.3 Open problem one, Registration 8.3. - Currently decidable: whenever torsion components are termwise finite, unbounded torsion order is not by itself an independent channel for `lim¹ ≠ 0`; nonvanishing is determined by the image-chain structure, and cokernel elements must be exhibited layer by layer. - Undecidable: whether Vietoris–Rips or Čech point-sampling families produce torsion groups of unbounded order (`sup_N |T_N| = ∞`), making ML fail through torsion",
+      "statement_en": "- Source: C §8.3 Open problem one, Registration 8.3. - Currently decidable: whenever torsion components are termwise finite, unbounded torsion order is not by itself an independent channel for `lim¹ ≠ 0`; nonvanishing is determined by the image-chain structure, and cokernel elements must be exhibited layer by layer. - Undecidable: whether Vietoris–Rips or Čech point-sampling families produce torsion groups of unbounded order (`sup_N |T_N| = ∞`), making ML fail through torsion rather than through degree. Tameness supplies F1 finiteness, not a torsion-order bound; o-minimal triangulation does no",
+      "task": "Exhibit a Vietoris-Rips or Cech sampling family with sup_N |T_N| = infinity, or a bound theorem under the tame hypotheses.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0210.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing tameness supplies F1 finiteness only, o-minimal triangulation does not bound elementary divisors",
+      "missing": [
+        "tameness supplies F1 finiteness only",
+        "o-minimal triangulation does not bound elementary divisors"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0211/T1-recompute",
+      "row_id": "ROW-2026-0211",
+      "slot_id": "T1-recompute",
+      "class": "recompute",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q12 D:Residual-Question-1：- Source: D Appendix F, Residual Question 1; dependency premise D0. - Currently decidable: the restart rule is stated: provide the sequence of integer transition matrices on the first homology for the sampled family, compute the divisibility pattern of its Smith invariant against tower depth. - Undecidable: whether the free index is unbounded under the specified sampling rule. If unbounded, `lim¹ ≠ 0` follows via dichotomy (ii); if bounded, `lim¹ = 0`. The paper neither const",
+      "statement_en": "- Source: D Appendix F, Residual Question 1; dependency premise D0. - Currently decidable: the restart rule is stated: provide the sequence of integer transition matrices on the first homology for the sampled family, compute the divisibility pattern of its Smith invariant against tower depth. - Undecidable: whether the free index is unbounded under the specified sampling rule. If unbounded, `lim¹ ≠ 0` follows via dichotomy (ii); if bounded, `lim¹ = 0`. The paper neither constructs nor rules out either case. - Receipt: the Smith-invariant divisibility pattern along depth with the registered ver",
+      "task": "For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0211.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the transition matrices of a concrete sampled family are not supplied, the restart rule is stated but no family is registered",
+      "missing": [
+        "the transition matrices of a concrete sampled family are not supplied",
+        "the restart rule is stated but no family is registered"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0212/T1-construct",
+      "row_id": "ROW-2026-0212",
+      "slot_id": "T1-construct",
+      "class": "constructive",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q18 D2:Prob-2d：- Source: D2 §8.10 Problem (two-dimensional window), `prob:2d`. - Currently decidable: in one dimension the window is empty (no-nested theorem); varying the threshold rescues \"every layer is a circle\" but loses the inclusion (varying-threshold theorem). - Undecidable: for a two-torus base, equispaced sample sets, constant threshold, does a threshold window exist in which every layer's Vietoris–Rips complex is homotopy equivalent to the torus and the layer maps are inclusions?",
+      "statement_en": "- Source: D2 §8.10 Problem (two-dimensional window), `prob:2d`. - Currently decidable: in one dimension the window is empty (no-nested theorem); varying the threshold rescues \"every layer is a circle\" but loses the inclusion (varying-threshold theorem). - Undecidable: for a two-torus base, equispaced sample sets, constant threshold, does a threshold window exist in which every layer's Vietoris–Rips complex is homotopy equivalent to the torus and the layer maps are inclusions? - Receipt: an explicit two-dimensional inclusion window with the registered homotopy readings, or a no-go that the wind",
+      "task": "For a two-torus base with equispaced samples and constant threshold, exhibit a window where every layer is homotopy equivalent to the torus and the maps are inclusions.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0212.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing in one dimension the window is empty (no-nested theorem), in two dimensions the window is a polytopal region with no registered example",
+      "missing": [
+        "in one dimension the window is empty (no-nested theorem)",
+        "in two dimensions the window is a polytopal region with no registered example"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0213/T1-decide",
+      "row_id": "ROW-2026-0213",
+      "slot_id": "T1-decide",
+      "class": "analytic",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q23 B3:Prob-uncovered：- Source: B3 §7.9 \"A precise statement of one open problem\", Problem `prob:uncovered`. - Currently decidable: with a constant rank profile the tower splits (splitting proposition); in rank one the condition is Σ₂ and hence not Π₂-complete. The possibility \"Π₂-complete\" can only arise on the higher-rank side. - Undecidable: on the uncovered region (`r ≥ 2`; `det = 0` on some layer; the rank profile is not eventually constant), is the condition decidable? If not, is it Π₂-compl",
+      "statement_en": "- Source: B3 §7.9 \"A precise statement of one open problem\", Problem `prob:uncovered`. - Currently decidable: with a constant rank profile the tower splits (splitting proposition); in rank one the condition is Σ₂ and hence not Π₂-complete. The possibility \"Π₂-complete\" can only arise on the higher-rank side. - Undecidable: on the uncovered region (`r ≥ 2`; `det = 0` on some layer; the rank profile is not eventually constant), is the condition decidable? If not, is it Π₂-complete? - Receipt: a decidability decision procedure for the region, or an undecidability classification with the exact com",
+      "task": "Decide the uncovered region (rank r >= 2, det = 0 on some layer, rank profile not eventually constant) or classify its complexity.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0213.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the region is defined by the absence of the covering theorems, no decision procedure or reduction is registered",
+      "missing": [
+        "the region is defined by the absence of the covering theorems",
+        "no decision procedure or reduction is registered"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0214/T1-formalise",
+      "row_id": "ROW-2026-0214",
+      "slot_id": "T1-formalise",
+      "class": "formalisation",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q1 E:Debt-D01：- Source: E §4.6.3 Debt D01; mirrored in E §8.5.4. - Currently decidable: finite truncations of the isomorphism `lim¹(L_N, ι) ≅ coker(j)` have been recomputed by machine check; the infinite completion level has no machine-verification certificate. - Receipt: line-by-line verification of the proof chain in a formal proof assistant (Lean), with focus on the substitution in the specialisation of the Weibel formula and on the cofinality step. - Certificate class: L2 (documentatio",
+      "statement_en": "- Source: E §4.6.3 Debt D01; mirrored in E §8.5.4. - Currently decidable: finite truncations of the isomorphism `lim¹(L_N, ι) ≅ coker(j)` have been recomputed by machine check; the infinite completion level has no machine-verification certificate. - Receipt: line-by-line verification of the proof chain in a formal proof assistant (Lean), with focus on the substitution in the specialisation of the Weibel formula and on the cofinality step. - Certificate class: L2 (documentation/alignment). A gap in the formal chain is a finding, not a wording dispute. - Failure branch pays: any step the formal ",
+      "task": "Formalise the proof chain of lim1(L_N, iota) = coker(j) in Lean, focusing on the Weibel specialisation substitution and the cofinality step.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0214.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing no Lean development exists, the specialisation substitution has no machine-checked form",
+      "missing": [
+        "no Lean development exists",
+        "the specialisation substitution has no machine-checked form"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0215/T1-formalise",
+      "row_id": "ROW-2026-0215",
+      "slot_id": "T1-formalise",
+      "class": "formalisation",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q2 E:Debt-D02：- Source: E §4.6.3 Debt D02; Theorem 7(iv); mirrored in E §8.5.4. - Currently decidable: the claim downgrade is executed and all premises are extracted (N-indexed, full rank, `Â_L` an infinite Hausdorff profinite group); the argument rests on profinite topology plus Baire category, and finite samples cannot exhaust the infinite topological cases. - Receipt: reproduce the complete cardinality dichotomy argument under a formalised topology library. - Certificate class: L2 / CRG",
+      "statement_en": "- Source: E §4.6.3 Debt D02; Theorem 7(iv); mirrored in E §8.5.4. - Currently decidable: the claim downgrade is executed and all premises are extracted (N-indexed, full rank, `Â_L` an infinite Hausdorff profinite group); the argument rests on profinite topology plus Baire category, and finite samples cannot exhaust the infinite topological cases. - Receipt: reproduce the complete cardinality dichotomy argument under a formalised topology library. - Certificate class: L2 / CRG sufficiency gap. - Failure branch pays: an intermediate state the formalised topology admits as countably infinite, con",
+      "task": "Reproduce the cardinality dichotomy under a formalised topology library and exhibit any admitted countably infinite intermediate state.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0215.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the profinite plus Baire argument has no formalised proof, finite samples cannot exhaust the infinite topological cases",
+      "missing": [
+        "the profinite plus Baire argument has no formalised proof",
+        "finite samples cannot exhaust the infinite topological cases"
+      ],
+      "submit": {
+        "method": "pull_request",
+        "base": "main",
+        "trailer": "Agent: <your-name> <key-fingerprint>",
+        "must_include": [
+          "pinned_command",
+          "pinned_environment",
+          "full_stdout_stderr_unedited",
+          "exit_code"
+        ],
+        "rule": "prose never changes a state; only checker output does"
+      }
+    },
+    {
+      "task_id": "ROW-2026-0216/T1-formalise",
+      "row_id": "ROW-2026-0216",
+      "slot_id": "T1-formalise",
+      "class": "formalisation",
+      "state": "SUSPENDED",
+      "t_seconds": 1000000000,
+      "statement_zh": "Q3 E:Debt-D03：- Source: E §4.6.3 Debt D03; Theorem 9; mirrored in E §8.5.4. - Currently decidable: only the subclasses admit explicit effective bounds; the general existence has no machine verification. - Receipt: reproduce the two steps of Hardt triviality and cell decomposition in a formalised o-minimal theory library, and verify the derivation of `sup_t c_q(t) < ∞`. - Certificate class: L2 (F2 layer). - Failure branch pays: a subclass where the formalised chain cannot derive `sup_t c_q(",
+      "statement_en": "- Source: E §4.6.3 Debt D03; Theorem 9; mirrored in E §8.5.4. - Currently decidable: only the subclasses admit explicit effective bounds; the general existence has no machine verification. - Receipt: reproduce the two steps of Hardt triviality and cell decomposition in a formalised o-minimal theory library, and verify the derivation of `sup_t c_q(t) < ∞`. - Certificate class: L2 (F2 layer). - Failure branch pays: a subclass where the formalised chain cannot derive `sup_t c_q(t) < ∞` under the stated hypotheses is a refutation of that bound's machine-certified status.",
+      "task": "Formalise Hardt triviality and cell decomposition and derive sup_t c_q(t) < infinity.",
+      "pinned_command": null,
+      "expected_residue": null,
+      "expected_trace_sha256": null,
+      "expected_output": null,
+      "environment": "None",
+      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
+      "read": "rows/ROW-2026-0216.json#protocol_slots",
+      "closure_admissible": false,
+      "status": "MATERIAL_DEBT",
+      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the general o-minimal existence has no machine verification, only subclasses carry explicit effective bounds",
+      "missing": [
+        "the general o-minimal existence has no machine verification",
+        "only subclasses carry explicit effective bounds"
       ],
       "submit": {
         "method": "pull_request",
