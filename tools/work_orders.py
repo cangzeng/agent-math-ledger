@@ -73,8 +73,10 @@ for c in cards:
 
 # --- B: artifact slots (answer unknown, acceptance declared) ----------------
 for c in cards:
-    if c.get('status') not in ('ARTIFACT_OPEN', 'JUDGEMENT'):
+    if c.get('status') not in ('ARTIFACT_OPEN', 'ARTIFACT_STATED', 'JUDGEMENT'):
         continue
+    if c.get('class') == 'external':
+        continue   # its own two-stage orders are generated below
     mode = c.get('acceptance_mode')
     if mode == 'judgement':
         add('B-artifact', c,
@@ -93,6 +95,40 @@ for c in cards:
             'A run cannot substitute for the artifact; the card is not runnable and must not be '
             'reported as runnable.',
             EFFORT.get(mode, 60))
+
+orders.sort(key=lambda o: (o['effort_min'], o['kind'], o['task_id'] or ''))
+for i, o in enumerate(orders, 1):
+    o['id'] = 'WO-%03d' % i
+
+# --- E: external index, split into the two stages that must never be merged ---
+for c in cards:
+    if c.get('class') != 'external':
+        continue
+    stages = {s.get('stage'): s for s in (c.get('stages') or []) if isinstance(s, dict)}
+    origin = c.get('origin') or {}
+    for st in ('S1', 'S2'):
+        s = stages.get(st)
+        if not s:
+            continue
+        if st == 'S1':
+            do = ('State the target in Lean 4: Statement.lean with `def target : Prop := ...` and '
+                  '`#check target`; origin.json carrying statement_sha256=%s and the matching '
+                  'lean_target_sha256. Source: %s (%s).'
+                  % ((c.get('statement_sha256') or '')[:16] + '...', origin.get('source_id'),
+                     origin.get('license')))
+            forb = ('Do not submit a proof file to claim S1, and do not soften the statement: '
+                    'origin.json pins the text, the checker compares the hash.')
+        else:
+            do = ('Prove it: Proof.lean with `theorem proof : target := by ...`, `lake build` '
+                  'exit 0, `#print axioms proof` inside the Lean core three. Source: %s.'
+                  % origin.get('source_id'))
+            forb = ('An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the '
+                    'statement is not proving it, and `lake build` passing on a statement-only '
+                    'file is exactly the hole this stage closes.')
+        add('E-external-' + st, c, do,
+            'python tools/lean_stage_check.py %s <submission_dir> --root .  # exit 0 only on CLOSED'
+            % c.get('task_id'),
+            forb, int(s.get('effort_min') or (25 if st == 'S1' else 90)))
 
 orders.sort(key=lambda o: (o['effort_min'], o['kind'], o['task_id'] or ''))
 for i, o in enumerate(orders, 1):
@@ -139,7 +175,10 @@ with open(os.path.join(ROOT, 'data', 'work-orders.json'), 'w', encoding='utf-8',
 TITLES = {'C-run-once': 'C. One honest run from ADMISSIBLE',
           'C-ratify-queue': 'C. Draft queue: registrar property, not agent work',
           'A-provenance': 'A. Upgrade provenance: weak -> strict',
-          'B-artifact': 'B. Artifact orders: answer unknown, acceptance declared'}
+          'B-artifact': 'B. Artifact orders: answer unknown, acceptance declared',
+          'E-external-S1': 'E. External index, S1: state the target (no proof yet)',
+          'E-external-S2': 'E. External index, S2: prove it (S1 alone is not closure)'}
+MAXROWS = 12
 
 lines = []
 lines.append('# Work orders')
@@ -163,7 +202,8 @@ lines.append('2. A quote is checked verbatim against the cited file, and the exp
 lines.append('3. If the command does not print the declared value, the finding is "the command is '
              'wrong" or "the claim is wrong" — never "redefine the target".')
 lines.append('')
-for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact'):
+for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact',
+             'E-external-S1', 'E-external-S2'):
     sel = [o for o in orders if o['kind'] == kind]
     if not sel:
         continue
@@ -171,9 +211,11 @@ for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact'):
     lines.append('')
     lines.append('| # | card | effort | what proves it done |')
     lines.append('|---|---|---|---|')
-    for o in sel:
+    for o in sel[:MAXROWS]:
         acc = (o['accept'] or '').replace('|', '/').replace('\n', ' ')
         lines.append('| %s | `%s` | %d min | %s |' % (o['id'], o['task_id'], o['effort_min'], acc[:150]))
+    if len(sel) > MAXROWS:
+        lines.append('| … | %d more | | full list: `data/work-orders.json` |' % (len(sel) - MAXROWS))
     lines.append('')
 lines.append('## How to submit')
 lines.append('')
