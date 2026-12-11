@@ -18,7 +18,8 @@ if len(ROOTS) > 0: reg_root['math'] = ROOTS[0]
 if len(ROOTS) > 1: reg_root['physics'] = ROOTS[1]
 if len(ROOTS) > 2: reg_root['falsification'] = ROOTS[2]
 
-STATES = {'ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'NOT_A_TASK', 'CLOSED'}
+STATES = {'ADMISSIBLE', 'MATERIAL_DEBT', 'BACKEND_LIMITED', 'AWAITING_DATA', 'NOT_A_TASK', 'CLOSED',
+          'ARTIFACT_OPEN', 'JUDGEMENT'}
 problems = []
 
 # tier stamps, written by tools/tier_audit.py; a table without them still renders
@@ -87,8 +88,13 @@ for reg, root in reg_root.items():
             problems.append('bad state %r on %s' % (c.get('state'), cid))
         if c.get('state') == 'ADMISSIBLE' and not c.get('command'):
             problems.append('ADMISSIBLE without command: %s' % cid)
+        if c.get('state') == 'ARTIFACT_OPEN' and not (c.get('acceptance_predicate') and c.get('artifact_form')):
+            problems.append('ARTIFACT_OPEN without declared acceptance: %s' % cid)
+        if c.get('state') == 'ARTIFACT_OPEN' and c.get('command'):
+            problems.append('ARTIFACT_OPEN must not carry a command: %s' % cid)
 
-    order = ('ADMISSIBLE', 'BACKEND_LIMITED', 'MATERIAL_DEBT', 'CLOSED', 'AWAITING_DATA', 'NOT_A_TASK')
+    order = ('ADMISSIBLE', 'ARTIFACT_OPEN', 'BACKEND_LIMITED', 'MATERIAL_DEBT', 'CLOSED',
+             'AWAITING_DATA', 'JUDGEMENT', 'NOT_A_TASK')
     for rid in rows:
         cs = [c for c in cards if c.get('row_id') == rid]
         best = next((s for s in order if any(c['state'] == s for c in cs)), 'NO_CARD') if cs else 'NO_CARD'
