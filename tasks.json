@@ -1,7 +1,7 @@
 {
   "schema": "aml-task-feed/v1",
   "derived_only": true,
-  "generated_at": "2026-12-11T09:17:17.971365+00:00",
+  "generated_at": "2026-12-11T09:29:58.732558+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from rows/. Not a claim board. A card is an invitation to submit a certificate, not an assertion. Admissible=false means the gate will reject closure at merge: do not work it. material_debt=true means the direction is right but inputs/checkers are missing.",
   "entry": {
@@ -10,9 +10,9 @@
     "warning": "the legacy entry beacon is closed; use cards[] below"
   },
   "counts": {
-    "cards": 162,
+    "cards": 159,
     "admissible": 18,
-    "material_debt": 144,
+    "material_debt": 141,
     "derived_draft_slots": 114
   },
   "cards": [
@@ -6958,43 +6958,6 @@
       }
     },
     {
-      "task_id": "ROW-2026-0208/T1-construct",
-      "row_id": "ROW-2026-0208",
-      "slot_id": "T1-construct",
-      "class": "constructive",
-      "state": "SUSPENDED",
-      "t_seconds": 1000000000,
-      "statement_zh": "Q7 B:Programme-7.6：- Source: B §7.6 \"The complete invariant problem\", Programme 7.6. - Currently decidable: the pure rank-one free end is a function of the degree-sequence prime pattern (Statement 7.5, supernatural-number type); the pure torsion end degenerates to the stable image itself (Theorem 3.2). - Undecidable: the composition rule for a mixed tower, combining the free-part Smith-invariant divisibility pattern with the stable image structure of the torsion part. How the two components mul",
-      "statement_en": "- Source: B §7.6 \"The complete invariant problem\", Programme 7.6. - Currently decidable: the pure rank-one free end is a function of the degree-sequence prime pattern (Statement 7.5, supernatural-number type); the pure torsion end degenerates to the stable image itself (Theorem 3.2). - Undecidable: the composition rule for a mixed tower, combining the free-part Smith-invariant divisibility pattern with the stable image structure of the torsion part. How the two components multiply is unknown. - Receipt: an explicit composition invariant, or a no-go theorem that no such rule exists. - Certifica",
-      "task": "Give the composition rule for mixed towers, or a no-go. Conserved with Q13 (D:Residual-Question-2): one axis, one row.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "environment": "None",
-      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
-      "read": "rows/ROW-2026-0208.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the free-part Smith pattern and the torsion stable image multiply by an unknown rule, Q13 registers the same axis as an invariant question and is folded here",
-      "missing": [
-        "the free-part Smith pattern and the torsion stable image multiply by an unknown rule",
-        "Q13 registers the same axis as an invariant question and is folded here"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
       "task_id": "ROW-2026-0209/T1-search",
       "row_id": "ROW-2026-0209",
       "slot_id": "T1-search",
@@ -7017,43 +6980,6 @@
       "missing": [
         "the formula is proved only for coincident eigenvalues and for diagonalisable matrices",
         "no search over small r is registered"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0210/T1-construct",
-      "row_id": "ROW-2026-0210",
-      "slot_id": "T1-construct",
-      "class": "constructive",
-      "state": "SUSPENDED",
-      "t_seconds": 1000000000,
-      "statement_zh": "Q9 C:Registration-8.3：- Source: C §8.3 Open problem one, Registration 8.3. - Currently decidable: whenever torsion components are termwise finite, unbounded torsion order is not by itself an independent channel for `lim¹ ≠ 0`; nonvanishing is determined by the image-chain structure, and cokernel elements must be exhibited layer by layer. - Undecidable: whether Vietoris–Rips or Čech point-sampling families produce torsion groups of unbounded order (`sup_N |T_N| = ∞`), making ML fail through torsion",
-      "statement_en": "- Source: C §8.3 Open problem one, Registration 8.3. - Currently decidable: whenever torsion components are termwise finite, unbounded torsion order is not by itself an independent channel for `lim¹ ≠ 0`; nonvanishing is determined by the image-chain structure, and cokernel elements must be exhibited layer by layer. - Undecidable: whether Vietoris–Rips or Čech point-sampling families produce torsion groups of unbounded order (`sup_N |T_N| = ∞`), making ML fail through torsion rather than through degree. Tameness supplies F1 finiteness, not a torsion-order bound; o-minimal triangulation does no",
-      "task": "Exhibit a Vietoris-Rips or Cech sampling family with sup_N |T_N| = infinity, or a bound theorem under the tame hypotheses.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "environment": "None",
-      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
-      "read": "rows/ROW-2026-0210.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing tameness supplies F1 finiteness only, o-minimal triangulation does not bound elementary divisors",
-      "missing": [
-        "tameness supplies F1 finiteness only",
-        "o-minimal triangulation does not bound elementary divisors"
       ],
       "submit": {
         "method": "pull_request",
@@ -7128,43 +7054,6 @@
       "missing": [
         "in one dimension the window is empty (no-nested theorem)",
         "in two dimensions the window is a polytopal region with no registered example"
-      ],
-      "submit": {
-        "method": "pull_request",
-        "base": "main",
-        "trailer": "Agent: <your-name> <key-fingerprint>",
-        "must_include": [
-          "pinned_command",
-          "pinned_environment",
-          "full_stdout_stderr_unedited",
-          "exit_code"
-        ],
-        "rule": "prose never changes a state; only checker output does"
-      }
-    },
-    {
-      "task_id": "ROW-2026-0213/T1-decide",
-      "row_id": "ROW-2026-0213",
-      "slot_id": "T1-decide",
-      "class": "analytic",
-      "state": "SUSPENDED",
-      "t_seconds": 1000000000,
-      "statement_zh": "Q23 B3:Prob-uncovered：- Source: B3 §7.9 \"A precise statement of one open problem\", Problem `prob:uncovered`. - Currently decidable: with a constant rank profile the tower splits (splitting proposition); in rank one the condition is Σ₂ and hence not Π₂-complete. The possibility \"Π₂-complete\" can only arise on the higher-rank side. - Undecidable: on the uncovered region (`r ≥ 2`; `det = 0` on some layer; the rank profile is not eventually constant), is the condition decidable? If not, is it Π₂-compl",
-      "statement_en": "- Source: B3 §7.9 \"A precise statement of one open problem\", Problem `prob:uncovered`. - Currently decidable: with a constant rank profile the tower splits (splitting proposition); in rank one the condition is Σ₂ and hence not Π₂-complete. The possibility \"Π₂-complete\" can only arise on the higher-rank side. - Undecidable: on the uncovered region (`r ≥ 2`; `det = 0` on some layer; the rank profile is not eventually constant), is the condition decidable? If not, is it Π₂-complete? - Receipt: a decidability decision procedure for the region, or an undecidability classification with the exact com",
-      "task": "Decide the uncovered region (rank r >= 2, det = 0 on some layer, rank profile not eventually constant) or classify its complexity.",
-      "pinned_command": null,
-      "expected_residue": null,
-      "expected_trace_sha256": null,
-      "expected_output": null,
-      "environment": "None",
-      "refutation_shape": "a tower or family admitted by the cell hypotheses on which the registered conclusion fails",
-      "read": "rows/ROW-2026-0213.json#protocol_slots",
-      "closure_admissible": false,
-      "status": "MATERIAL_DEBT",
-      "blocked_reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing the region is defined by the absence of the covering theorems, no decision procedure or reduction is registered",
-      "missing": [
-        "the region is defined by the absence of the covering theorems",
-        "no decision procedure or reduction is registered"
       ],
       "submit": {
         "method": "pull_request",
