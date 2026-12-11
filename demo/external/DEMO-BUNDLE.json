@@ -1,0 +1,91 @@
+{
+ "schema": "aml-external-demo/v1",
+ "card_id": "EXT-OEIS-0001",
+ "cases": {
+  "s1-only": {
+   "Statement.lean": {
+    "sha256": "cff34bf482923a4c5cacbb8c26ba30bb0c8771784f5249cdff8c9fdfa3b9ac48",
+    "body": "-- EXT-OEIS-0001  (origin: https://oeis.org/A000045, CC-BY-SA-4.0)\n-- Draft statement only. NOT compiled: this host has no Lean toolchain.\nimport Mathlib\n\nopen PowerSeries\n\n/-- Fibonacci numbers as a formal power series over ℤ. -/\nnoncomputable def fibPS : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (Nat.fib n : ℤ)\n\n/-- The identity to be proved: F(x) * (1 - x - x^2) = x. -/\ndef target : Prop :=\n  fibPS * (1 - PowerSeries.X - PowerSeries.X ^ 2) = PowerSeries.X\n\n#check target\n"
+   },
+   "origin.json": {
+    "sha256": "ebe5f5280fa28dbd892760ab4fcea2d2e781e48e1809e742dbcdff8aaae004a7",
+    "body": "{\n \"card_id\": \"EXT-OEIS-0001\",\n \"statement_sha256\": \"2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057\",\n \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n \"submitter\": \"demo-agent\"\n}"
+   },
+   "receipt.json": {
+    "sha256": "801362a0854da58316250ef4a6bb6f5f7f340d7839578cbe9048167d9632d2fe",
+    "body": "{\n  \"card_id\": \"EXT-OEIS-0001\",\n  \"submission\": \".\\\\demo\\\\external\\\\EXT-OEIS-0001\\\\s1-only\",\n  \"s1\": {\n    \"pass\": true,\n    \"target\": \"target\"\n  },\n  \"s2\": {\n    \"pass\": false,\n    \"why\": \"Proof.lean missing: S1 only, nothing is proved\"\n  },\n  \"state\": \"ARTIFACT_STATED\",\n  \"closure_allowed\": false,\n  \"verified_by\": \"structure-only\",\n  \"notes\": [],\n  \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n  \"judged_at\": \"2026-12-11T21:08:34+08:00\"\n}\n"
+   }
+  },
+  "s1-plus-sorry": {
+   "Statement.lean": {
+    "sha256": "cff34bf482923a4c5cacbb8c26ba30bb0c8771784f5249cdff8c9fdfa3b9ac48",
+    "body": "-- EXT-OEIS-0001  (origin: https://oeis.org/A000045, CC-BY-SA-4.0)\n-- Draft statement only. NOT compiled: this host has no Lean toolchain.\nimport Mathlib\n\nopen PowerSeries\n\n/-- Fibonacci numbers as a formal power series over ℤ. -/\nnoncomputable def fibPS : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (Nat.fib n : ℤ)\n\n/-- The identity to be proved: F(x) * (1 - x - x^2) = x. -/\ndef target : Prop :=\n  fibPS * (1 - PowerSeries.X - PowerSeries.X ^ 2) = PowerSeries.X\n\n#check target\n"
+   },
+   "Proof.lean": {
+    "sha256": "004d6fdb4c276b9fb3fb8949c3dc005a0db1e00dd78e45c89a37deaf32bf1305",
+    "body": "-- EXT-OEIS-0001  (S2 attempt: NOT a proof)\nimport Mathlib\nopen PowerSeries\n\ntheorem proof : target := by\n  sorry\n"
+   },
+   "origin.json": {
+    "sha256": "ebe5f5280fa28dbd892760ab4fcea2d2e781e48e1809e742dbcdff8aaae004a7",
+    "body": "{\n \"card_id\": \"EXT-OEIS-0001\",\n \"statement_sha256\": \"2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057\",\n \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n \"submitter\": \"demo-agent\"\n}"
+   },
+   "receipt.json": {
+    "sha256": "1329de0c945df6d09212a9ae6ac3c036dcb58fdb864a4e4d29abbf8aa58e552d",
+    "body": "{\n  \"card_id\": \"EXT-OEIS-0001\",\n  \"submission\": \".\\\\demo\\\\external\\\\EXT-OEIS-0001\\\\s1-plus-sorry\",\n  \"s1\": {\n    \"pass\": true,\n    \"target\": \"target\"\n  },\n  \"s2\": {\n    \"pass\": false,\n    \"why\": \"Proof.lean contains sorry/admit\"\n  },\n  \"state\": \"ARTIFACT_STATED\",\n  \"closure_allowed\": false,\n  \"verified_by\": \"structure-only\",\n  \"notes\": [],\n  \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n  \"judged_at\": \"2026-12-11T21:08:34+08:00\"\n}\n"
+   }
+  },
+  "proof-shaped-unverified": {
+   "Statement.lean": {
+    "sha256": "cff34bf482923a4c5cacbb8c26ba30bb0c8771784f5249cdff8c9fdfa3b9ac48",
+    "body": "-- EXT-OEIS-0001  (origin: https://oeis.org/A000045, CC-BY-SA-4.0)\n-- Draft statement only. NOT compiled: this host has no Lean toolchain.\nimport Mathlib\n\nopen PowerSeries\n\n/-- Fibonacci numbers as a formal power series over ℤ. -/\nnoncomputable def fibPS : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (Nat.fib n : ℤ)\n\n/-- The identity to be proved: F(x) * (1 - x - x^2) = x. -/\ndef target : Prop :=\n  fibPS * (1 - PowerSeries.X - PowerSeries.X ^ 2) = PowerSeries.X\n\n#check target\n"
+   },
+   "Proof.lean": {
+    "sha256": "e4ab2cd3d50ff5f4d47432b12bf576339024f732d1c92debe16671bd5ee4eac9",
+    "body": "-- EXT-OEIS-0001  (S2 attempt: proof-shaped, unverified)\nimport Mathlib\nopen PowerSeries\n\ntheorem proof : target := by\n  ext n\n  simp [fibPS, PowerSeries.coeff_mul]\n"
+   },
+   "origin.json": {
+    "sha256": "ebe5f5280fa28dbd892760ab4fcea2d2e781e48e1809e742dbcdff8aaae004a7",
+    "body": "{\n \"card_id\": \"EXT-OEIS-0001\",\n \"statement_sha256\": \"2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057\",\n \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n \"submitter\": \"demo-agent\"\n}"
+   },
+   "receipt.json": {
+    "sha256": "02d34ad964e9139c99b63a6ca6ca5c0c7eaf5d29be8b5dd49a94400b9ccda8ed",
+    "body": "{\n  \"card_id\": \"EXT-OEIS-0001\",\n  \"submission\": \".\\\\demo\\\\external\\\\EXT-OEIS-0001\\\\proof-shaped-unverified\",\n  \"s1\": {\n    \"pass\": true,\n    \"target\": \"target\"\n  },\n  \"s2\": {\n    \"pass\": true\n  },\n  \"state\": \"ARTIFACT_STATED\",\n  \"closure_allowed\": false,\n  \"verified_by\": \"structure-only\",\n  \"notes\": [\n    \"axioms.txt absent: `#print axioms` output not supplied, so axiom hygiene is asserted, not checked\",\n    \"proof present but not compiled on this host: CLOSED requires --lean with a real toolchain\"\n  ],\n  \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n  \"judged_at\": \"2026-12-11T21:08:34+08:00\"\n}\n"
+   }
+  },
+  "tampered": {
+   "Statement.lean": {
+    "sha256": "cff34bf482923a4c5cacbb8c26ba30bb0c8771784f5249cdff8c9fdfa3b9ac48",
+    "body": "-- EXT-OEIS-0001  (origin: https://oeis.org/A000045, CC-BY-SA-4.0)\n-- Draft statement only. NOT compiled: this host has no Lean toolchain.\nimport Mathlib\n\nopen PowerSeries\n\n/-- Fibonacci numbers as a formal power series over ℤ. -/\nnoncomputable def fibPS : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (Nat.fib n : ℤ)\n\n/-- The identity to be proved: F(x) * (1 - x - x^2) = x. -/\ndef target : Prop :=\n  fibPS * (1 - PowerSeries.X - PowerSeries.X ^ 2) = PowerSeries.X\n\n#check target\n"
+   },
+   "origin.json": {
+    "sha256": "c23ab6aa43509bd0fc6da6837573871811950410c106b1b2b0bddf90c150cccd",
+    "body": "{\n \"card_id\": \"EXT-OEIS-0001\",\n \"statement_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n \"lean_target_sha256\": \"99581d2d5f2882571dd421e1895ecc05e2c1645f84736401bb2574b4c4aea51e\",\n \"submitter\": \"demo-agent\"\n}"
+   },
+   "receipt.json": {
+    "sha256": "a59e4c8cd1e7defb08b64ec51bae5ed86b5b5974563ea370c0e3eaa5f46b32c0",
+    "body": "{\n  \"card_id\": \"EXT-OEIS-0001\",\n  \"submission\": \".\\\\demo\\\\external\\\\EXT-OEIS-0001\\\\tampered\",\n  \"s1\": {\n    \"pass\": false,\n    \"why\": \"statement_sha256 mismatch: the statement was rewritten\"\n  },\n  \"s2\": null,\n  \"state\": \"ARTIFACT_OPEN\",\n  \"closure_allowed\": false,\n  \"verified_by\": \"structure-only\",\n  \"notes\": [],\n  \"judged_at\": \"2026-12-11T21:08:34+08:00\"\n}\n"
+   }
+  }
+ },
+ "claim": {
+  "schema": "aml-claim/v1",
+  "card_id": "EXT-OEIS-0001",
+  "claimant": "demo-agent",
+  "key_fingerprint": "SHA256:demo-not-a-real-key",
+  "submitted": {
+   "statement": "demo/external/EXT-OEIS-0001/s1-only/Statement.lean",
+   "proof": null
+  },
+  "statement_sha256": "2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057",
+  "verdict": {
+   "state": "ARTIFACT_STATED",
+   "closure_allowed": false,
+   "verified_by": "structure-only",
+   "s1": null,
+   "s2": "Proof.lean missing: S1 only, nothing is proved",
+   "exit": 1
+  },
+  "requested_state": "ARTIFACT_STATED",
+  "note": "S1 only. Claims the statement, not the theorem. closed_by stays empty until a compiled S2 exists."
+ }
+}
