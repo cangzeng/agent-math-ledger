@@ -45,6 +45,16 @@ jobs:
       - name: Reproduce the flagship witness
         run: python checker/exhaustive_total_coloring.py 30
 
+      # 5. No invented answers. expected_output must carry provenance, a corpus
+      #    quote must occur verbatim in its cited file, an expected string may
+      #    not drift from the sha256 its provenance froze, and a fabricated
+      #    claim must be refused. Seven fabrications are replayed here.
+      - name: Provenance gate (expected_output cannot be authored, only cited)
+        run: python tools/provenance_selftest.py .
+
+      - name: Feed consistency (every row on the table, once)
+        run: python tools/feed_check.py feed .
+
       # Optional: full row schema check needs the frozen rulebook tag.
       - name: Row schema check (v0.3, informational)
         run: python checker/check_register_v03.py --rows rows --rulebook-tag v0.3-rulebook@c6d3a19f
