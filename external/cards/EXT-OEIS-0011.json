@@ -20,6 +20,8 @@
   "offset": "0,3"
  },
  "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A000041 (a(n) is the number of partitions of n (the partition numbers)) satisfies the ordinary generating function Product_{k>0} 1/(1-x^k) = Sum_{k>= 0} x^k Product_{i = 1..k} 1/(1-x^i) = 1 + Sum_{k>0} x^(k^2)/(Product_{i = 1..k} (1-x^i))^2.",
+ "statement_mode": "templated_transcription",
+ "statement_mode_note": "The English target is a fixed template wrapped around the source formula. It is a transcription, not an authored restatement; no semantic judgement was made in producing it.",
  "statement_sha256": "fac67eb88f0b4f8eed02a7eb28557141c64636e54231f292d11e748cffc195b5",
  "claim_status": "oeis_stated_identity",
  "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",

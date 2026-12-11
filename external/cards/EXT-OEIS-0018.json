@@ -20,6 +20,8 @@
   "offset": "0,3"
  },
  "statement_en": "Formalise in Lean 4, and prove, that the integer sequence A001003 (Schroeder's second problem (generalized parentheses); also called super-Catalan numbers or little Schroeder numbers) satisfies the closed form a(n) = 3*a(n-1) + 2*A065096(n-2) (n>2). If g(x) = 1 + 3*x + 11*x^2 + 45*x^3 + ... + a(n)*x^n + ..., then g(x) = 1 + 3(x*g(x)) + 2(x*g(x))^2, g(x)^2 = 1 + 6*x + 31*x^2 + 156*x^3 + ... + A065096(n)*x^n + .",
+ "statement_mode": "templated_transcription",
+ "statement_mode_note": "The English target is a fixed template wrapped around the source formula. It is a transcription, not an authored restatement; no semantic judgement was made in producing it.",
  "statement_sha256": "e71178fc2bd5b1876ea63b4a7e4b347e84d948ba344ebed68a3d2297c4045fba",
  "claim_status": "oeis_stated_identity",
  "claim_status_note": "OEIS records this identity; it is not a theorem we proved. Our task is the Lean formalisation, nothing more.",
