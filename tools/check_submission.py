@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""check_submission.py — the mechanical part of submissions/README.md, in one place.
+
+Why this file exists: the four checks were prose with a human behind them, and the
+workflow could only run three of them by copy-pasting shell into YAML. Copy-pasted
+logic cannot be run against a fixture, so it cannot be shown to be right; it can only
+be shown to have run. This script is the same checks, callable on any tree:
+
+    python3 tools/check_submission.py                # checks ./submissions
+    python3 tools/check_submission.py --root FIXTURE # checks FIXTURE/submissions
+
+Exit 0 if every submission is well formed, 1 otherwise. It never decides whether a
+theorem is true, never closes a row, and never merges anything.
+
+Lanes. A submission directory is one of:
+  lean      contains *.lean            -> needs origin.json{statement_sha256, lean_target_sha256}
+  run_once  contains receipt.json only -> needs origin.json{origin_kind: run_once, task_id, one anchor}
+The run_once lane was documented ("submit receipt.json alone") but not checkable, so a
+conforming run_once submission failed the layout rule. That is what made this file
+necessary; see docs/PROTOCOL-run_once-2026-12-12.md for the report.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+FORBIDDEN = ("sorry", "axiom", "admit")
+RUNTIME_KEYS = ("pinned_command", "pinned_environment", "exit_code", "stdout")
+
+
+def err(path, msg):
+    print("::error file=%s::%s" % (path, msg))
+
+
+def load_json(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f), None
+    except Exception as e:  # noqa: BLE001 - report, never raise
+        return None, "%s" % e
+
+
+def scan_tokens(path):
+    """Token scan that sees through line endings and comments.
+
+    The workflow used grep with a word-boundary regex. On CRLF content the trailing
+    \\r is not a word character, so the pattern still matched; but a token at the very
+    start of a line whose file begins with a BOM did not. Splitting on non-identifier
+    characters is both simpler and stricter.
+    """
+    hits = []
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        for n, line in enumerate(f, 1):
+            for tok in FORBIDDEN:
+                if re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % tok, line):
+                    hits.append((n, tok, line.rstrip("\r\n")[:120]))
+    return hits
+
+
+def check_lean(d, rel, origin):
+    ok = True
+    for key in ("statement_sha256", "lean_target_sha256"):
+        if not origin.get(key):
+            err(os.path.join(d, "origin.json"), "lean lane needs %s" % key)
+            ok = False
+    return ok
+
+
+def check_run_once(d, rel, origin, receipt):
+    ok = True
+    for key in RUNTIME_KEYS:
+        if key not in receipt:
+            err(os.path.join(d, "receipt.json"), "run_once receipt needs '%s' (card: must_include)" % key)
+            ok = False
+    code = receipt.get("exit_code")
+    if not isinstance(code, int):
+        err(os.path.join(d, "receipt.json"), "exit_code must be an int, got %r" % (code,))
+        ok = False
+    elif code != 0:
+        # A non-zero receipt is a legitimate submission of a failed run, but it cannot
+        # close anything, so it must say so rather than look like a success.
+        if receipt.get("outcome") != "failed":
+            err(os.path.join(d, "receipt.json"),
+                "exit_code=%d but outcome is not 'failed'; a failing run must be labelled" % code)
+            ok = False
+    if not str(receipt.get("stdout") or "").strip():
+        err(os.path.join(d, "receipt.json"), "stdout is empty; there is nothing to read")
+        ok = False
+    if origin.get("origin_kind") != "run_once":
+        err(os.path.join(d, "origin.json"), "run_once lane needs origin_kind='run_once', got %r"
+            % (origin.get("origin_kind"),))
+        ok = False
+    if not origin.get("corpus_anchor") and not origin.get("manifest_sha256"):
+        err(os.path.join(d, "origin.json"),
+            "run_once lane needs an anchor (corpus_anchor and/or manifest_sha256); "
+            "without one the board cannot tell which bytes this receipt is about")
+        ok = False
+    return ok
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".", help="repository root (default: .)")
+    a = ap.parse_args()
+    base = os.path.join(os.path.abspath(a.root), "submissions")
+    if not os.path.isdir(base):
+        print("::error::no submissions/ directory at %s" % base)
+        return 1
+
+    dirs = []
+    for cur, subs, files in os.walk(base):
+        if os.path.abspath(cur) == os.path.abspath(base):
+            continue
+        if files:
+            dirs.append(os.path.relpath(cur, base).replace(os.sep, "/"))
+    dirs.sort()
+
+    if not dirs:
+        print("no submission directories; nothing to check")
+        return 0
+
+    failures = 0
+    for rel in dirs:
+        d = os.path.join(base, rel.replace("/", os.sep))
+        lean = [f for f in sorted(os.listdir(d)) if f.endswith(".lean")]
+        has_receipt = os.path.isfile(os.path.join(d, "receipt.json"))
+        origin_path = os.path.join(d, "origin.json")
+
+        print("-- %s (lean=%d receipt=%s)" % (rel, len(lean), has_receipt))
+
+        if not lean and not has_receipt:
+            err(d, "neither a .lean file nor receipt.json — nothing to judge")
+            failures += 1
+            continue
+
+        origin, e = load_json(origin_path)
+        if origin is None:
+            err(origin_path, "missing or unreadable origin.json (%s) — the board cannot match "
+                             "this submission to a claim" % (e or "absent"))
+            failures += 1
+            continue
+        if origin.get("task_id") != rel:
+            err(origin_path, "task_id %r does not match the directory path %r"
+                % (origin.get("task_id"), rel))
+            failures += 1
+
+        if os.path.isfile(os.path.join(d, "Proof.lean")) and not os.path.isfile(
+                os.path.join(d, "Statement.lean")):
+            err(d, "Proof.lean without Statement.lean — the proof has no target of its own")
+            failures += 1
+
+        ok = True
+        for f in lean:
+            p = os.path.join(d, f)
+            for n, tok, line in scan_tokens(p):
+                err(p, "line %d contains '%s' — a submission with %s is not a certificate: %s"
+                    % (n, tok, tok, line))
+                ok = False
+        if not ok:
+            failures += 1
+
+        if lean:
+            if not check_lean(d, rel, origin):
+                failures += 1
+        else:
+            receipt, e = load_json(os.path.join(d, "receipt.json"))
+            if receipt is None:
+                err(os.path.join(d, "receipt.json"), "not valid JSON (%s)" % e)
+                failures += 1
+                continue
+            if not check_run_once(d, rel, origin, receipt):
+                failures += 1
+
+    print("")
+    if failures:
+        print("RESULT: %d submission director%s failed" % (failures, "y" if failures == 1 else "ies"))
+        return 1
+    print("RESULT: %d submission director%s well formed" % (len(dirs), "y" if len(dirs) == 1 else "ies"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
