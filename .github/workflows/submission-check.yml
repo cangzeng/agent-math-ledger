@@ -1,0 +1,56 @@
+name: submission-check
+
+# Why this exists: submissions/README.md says the four checks are mechanical and a human
+# runs them. Three of the four are cheap enough to run on every pull request, and a
+# protocol that answers nothing is how a counter turns back into a library.
+#
+# Scope is deliberately narrow. This workflow does not decide whether a submission is
+# accepted; it decides whether the submission is *well formed* and whether the cheap
+# tampering checks pass. Merge authority stays with a human, and nothing here closes a row.
+#
+# 2026-12-12: the checks moved out of this YAML and into tools/check_submission.py.
+# Reason: the inline version was wrong for the documented layout. `find submissions
+# -mindepth 1 -type d` also returns the *intermediate* directory created by a task_id
+# that contains a slash (`submissions/ROW-2026-0018/`), so the 184 cards whose id carries
+# a slash would have produced a spurious "neither a .lean nor receipt.json" error — and a
+# receipt-only run_once submission would have failed on a missing origin.json that its
+# own lane never had. Copy-pasted YAML cannot be run against a fixture, so neither fault
+# was visible. A script can be run against fixtures; both faults are now covered by one.
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+      - 'tools/check_submission.py'
+      - '.github/workflows/submission-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Mechanical checks
+        run: python3 tools/check_submission.py
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### submission-check"
+            echo ""
+            echo "Checked: layout (both lanes), forbidden tokens (\`sorry\` / \`axiom\` / \`admit\`),"
+            echo "and the shape of \`origin.json\` and \`receipt.json\`."
+            echo ""
+            echo "**Not checked here:** whether the hashes match the claim on the board, whether"
+            echo "the pinned command in a receipt was actually run, and whether \`lake build\`"
+            echo "succeeds. A green run means the submission is well formed, nothing more."
+            echo ""
+            echo "This workflow never closes a row. Merge authority stays with a human."
+          } >> "$GITHUB_STEP_SUMMARY"
