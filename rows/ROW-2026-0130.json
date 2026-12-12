@@ -137,6 +137,13 @@
       "event": "card_downgraded_to_material_debt",
       "actor": "registrar",
       "note": "Slot Pi-list-total5 was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
+    },
+    {
+      "timestamp": "2026-12-12T09:38:00+08:00",
+      "event": "closure_blocked",
+      "actor": "registrar",
+      "note": "B4 review. Gate passes (0<=0) and slot Pi-witness-total4 is reproducible (witness sha 611e61df, 189 nodes), but slot Pi-list-total5 stays material_debt: python-constraint is a third-party import and a clean clone still exits 1 at the import. A Pi settlement of 'chi''(G)=4 AND chi''_ell(G)=5' needs both conjuncts; one witness does not carry the second. State stays SUSPENDED. This is a materials defect of this row, not of the backend entry — the entry is not weakened to make the row printable.",
+      "source": "docs/REVIEW-B4-2026-12-12.md"
     }
   ]
 }

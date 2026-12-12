@@ -21,7 +21,7 @@
     }
   },
   "proposition_registration": {
-    "status": "unestablished",
+    "status": "established",
     "text": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
     "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
     "settlement_certificate_class": "Pi",
@@ -39,22 +39,58 @@
     }
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "auto_verifiable_tier": 0,
+        "backend": "python-exhaustive",
+        "n_required": 0,
+        "n_supplied": 0,
+        "gate": "Art.18.3: 0 <= 0 => ACCEPT (registry/backend-scope.json v0.2, entry \"python\")",
+        "pinned_command": "python checker/exhaustive_0131.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "stdout_sha256": "659b4ac9fada7f14adcfd41d933ad80c0d366684c8b9397713581e90e9432c12",
+        "stdout_sha256_note": "host- and formatting-dependent; the stable anchor is witness_sha256",
+        "witness_sha256": "c4f16f513f0d00301f85a87a8d1b75f2c143977f7568bddb45b44d3ecc64fb29",
+        "witness_coloring": {
+          "a1": 3,
+          "a2": 1,
+          "a3": 3,
+          "p1": 1,
+          "p2": 4,
+          "p3": 2,
+          "p4": 2,
+          "s1": 2,
+          "s2": 4
+        },
+        "claims_reproduced": [
+          "STRUCT PASS: chi_ell(G) = 3",
+          "WITNESS PASS: max coloured = 9",
+          "BOUND PASS: 9 < 28/3 = 9.33"
+        ],
+        "receipt": "docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md",
+        "reproduced_at": "2026-12-12T09:38:00+08:00",
+        "issuer": "cangzeng-side-machine"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
       "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
-      "L2": "partial: Python 3.13.14 exhaustive recomputation on the source's explicit graph PASS (see docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md §2-3); GAP backend not installed and Art.18 n_supplied=0, so no closure certificate is issued and state stays SUSPENDED",
+      "L2": "closed: Python 3.13 exhaustive rerun on 2026-12-12 reproduces chi_ell(G)=3, max coloured=9, bound 9<28/3, witness_sha256 c4f16f51... verbatim; backend python-exhaustive at n_supplied=0, gate 0<=0 ACCEPT (Art.18.3)",
       "L3": "none"
     },
-    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
+    "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative.",
+    "closure_actor": "self",
+    "closure_actor_note": "Registrar's own machine run. Art.9 same-actor exclusion applies: this closure scores zero and is excluded from all three lanes. It proves the channel executes end to end, not that an external actor arrived."
   },
   "protocol_slots": [
     {
       "id": "Pi-witness-partial9",
       "class": "Pi",
-      "status": "open",
+      "status": "closed",
       "task": "Run the pinned checker to reproduce the witness for ROW-2026-0131.",
       "pinned_command": "python3 checker/exhaustive_0131.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
@@ -115,6 +151,15 @@
       "event": "checker_written",
       "actor": "registrar",
       "note": "Checker exhaustive_0131.py written and locally verified. witness_sha256=c4f16f513f0d0030..."
+    },
+    {
+      "timestamp": "2026-12-12T09:38:00+08:00",
+      "event": "state_transition",
+      "to": "VERIFIED",
+      "closure_actor": "self",
+      "note": "B4 execution. Scope entry signed 2026-12-10 07:06 (docs/REVISION-PROPOSAL-2026-12-09-SCOPE-PYTHON.md); python-exhaustive registered at n_supplied=0, not 1 — Python certifies the 0-path shell only. n_required corrected 1->0 on 2026-12-10 07:20. Gate Art.18.3: 0 <= 0 ACCEPT. Checker re-run today reproduces witness_sha256 verbatim (stdout sha256 659b4ac9). Slot Pi-witness-partial9 closed. Art.16.1 tier 0: 0-path discrete equality at n_supplied=0.",
+      "source": "docs/REVIEW-B4-2026-12-12.md",
+      "actor": "registrar"
     }
   ]
 }
