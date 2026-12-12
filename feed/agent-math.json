@@ -24,6 +24,18 @@
         "0.30",
         "0.30"
       ]
+    },
+    {
+      "card_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "row_id": "ROW-2026-0132",
+      "title": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
+      "command": "python3 checker/exhaustive_0132.py",
+      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "eta_minutes": 1,
+      "measured": [
+        "0.11",
+        "0.11"
+      ]
     }
   ],
   "cards": [
@@ -2227,7 +2239,9 @@
       "state": "ADMISSIBLE",
       "missing": null,
       "read": "rows/ROW-2026-0132.json",
-      "residual_code": null
+      "residual_code": null,
+      "first_close": true,
+      "eta_minutes": 1
     },
     {
       "card_id": "ROW-2026-0133/DERIVED-01",
