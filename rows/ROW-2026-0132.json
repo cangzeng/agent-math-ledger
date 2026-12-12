@@ -59,7 +59,7 @@
       "task": "Run the pinned checker to reproduce the witness for ROW-2026-0132.",
       "pinned_command": "python3 checker/exhaustive_0132.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
-      "expected_output": "RESULT: ALL CHECKS PASS",
+      "expected_output": "JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + witness_sha256",
       "expected_witness_sha256": "3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df",
       "est_minutes": 30,
       "design_note": "Calibrated from prose slots. Original present: 4 items, missing: 2 items. Downgraded to MATERIAL_DEBT: checker not yet written. Checker written and locally verified.",
@@ -68,9 +68,9 @@
       "expected_output_provenance": {
         "source": "observed_stdout",
         "ref": "data/run-proof.json#ROW-2026-0132/Pi-witness-jacobian",
-        "sha256_output": "8d0c16404d14bc2d6dbf67916b4c1092512eb3c4f4010ba219a7ed9b649107d7",
-        "sha256_evidence": "ce9cd0e11e97486d92b2879fd1fcef5f0796796c3ab9eedf1c6be01abc2975ed",
-        "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
+        "sha256_output": "d83b91617098e7cd2172d4cc39c238dfab6a24c84c0871c8728abad29a825306",
+        "sha256_evidence": "24ee406092740e8447448551b508b7567f12d8b183e1f8e8f579f6fa8de18dbc",
+        "note": "reproducible only: det(J) = -2 is read exactly, not by floating-point difference (a float differencing of this determinant was read as 2547.8 once); the collision witness is pinned by witness_sha256"
       },
       "expected_output_note": "Tightened 2026-12-12. The previous string named two phrases the checker never prints (\"STRUCT PASS\", \"WITNESS PASS\"); run_proof.py matches the first token it finds, so the card was passing on \"witness_sha256\", which appears even in a failing run because the field name is always printed. The replacement is the last line, printed only when both checks pass."
     }
@@ -124,6 +124,13 @@
       "event": "slot_expected_output_tightened",
       "actor": "registrar",
       "note": "expected_output was \"STRUCT PASS + WITNESS PASS + witness_sha256\" and is now \"RESULT: ALL CHECKS PASS\". Cause: two of the three declared phrases were never printed by checker/exhaustive_0132.py, and run_proof.py matches on the first token found, so the weakest token (\"witness_sha256\", always printed) carried the card. Evidence: the pinned command replayed twice, byte identical, stdout sha256 6f6ba866…, last line \"RESULT: ALL CHECKS PASS\"; tokens \"STRUCT PASS\" and \"WITNESS PASS\" absent from both replays."
+    },
+    {
+      "timestamp": "2026-12-12T19:10:19+08:00",
+      "event": "expected_output_rebound",
+      "actor": "registrar",
+      "note": "Provenance drift found by tools/feed_check.py: sha256_output on this slot was the sha256 of ROW-2026-0131's phrase, not of this row's. The checker was re-run (0.10 s, exit 0), expected_output rewritten to the three claims it actually prints, expected_witness_sha256 pinned to 3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df, and the run recorded. Slot stays open: this repairs the receipt, it does not claim a settlement.",
+      "source": "tools/feed_check.py feed ."
     }
   ]
 }

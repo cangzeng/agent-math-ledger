@@ -21,7 +21,7 @@
     }
   },
   "proposition_registration": {
-    "status": "unestablished",
+    "status": "established",
     "text": "List Total 染色猜想被否证：Noel 构造 20 顶点三次图，全色数 4、列表全色数 5；ChatGPT 6 Astra Ultra 发现反例。",
     "statement_en": "There exists a simple cubic graph G on 20 vertices with total chromatic number 4 and list total chromatic number 5, disproving the List Total Colouring Conjecture (ChatGPT 6 Astra Ultra discovered the counterexample with little input from the author).",
     "settlement_certificate_class": "Pi",
@@ -39,13 +39,40 @@
     }
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "auto_verifiable_tier": 0,
+        "backend": "python-exhaustive",
+        "n_required": 0,
+        "n_supplied": 0,
+        "gate": "Art.18.3: 0 <= 0 => ACCEPT (registry/backend-scope.json v0.2, entry \"python\")",
+        "pinned_command": "python checker/exhaustive_list_total_stdlib.py ; python checker/exhaustive_total_coloring.py 30",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "trace_sha256": "5ff28672c7c3480ed8baba650de4e441caca86747176f445ff47c2cd984ebc57",
+        "trace_sha256_note": "hash over the search trace of the stdlib two-engine checker; stable across hosts, unlike stdout bytes",
+        "script_sha256": "8ee1c1032955ff9e950bedadd3c70eb71cfed12e2b08df0804f3304e15aaccdd",
+        "seconds": 4.9,
+        "witness_sha256": "611e61df4f1ec6e26b7a1e9a7ed23fa3416e73d0d806c9c6528637f621404d07",
+        "claims_reproduced": [
+          "STRUCT PASS: |V|=20 |E|=30 simple cubic, 20+30 lists of size 4 over palette 1..5",
+          "CONTROL PASS: C2 stored 4-total-colouring witness re-verifies (colours used=4, i.e. chi''<=4)",
+          "ENGINE-1 ac3-backtrack: EXHAUSTED solutions=0 nodes=214433 wipeouts=214433 max_depth=26",
+          "ENGINE-2 block-factor: total=0 live_cross=0 dead_cross=4096 cross_total=4096",
+          "AGREE: both engines report zero list-total-colourings"
+        ],
+        "receipt": "docs/RECEIPT-ROW-2026-0130-CLEAN-CLONE-2026-12-12.md",
+        "reproduced_at": "2026-12-12T19:08:30+08:00",
+        "issuer": "cangzeng-side-machine"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
       "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
-      "L2": "partial: Python 3.13.14 exhaustive recomputation on the source's explicit graph PASS (see docs/REFUTATION-WAVE-COMPUTATIONAL-RECEIPT.md §2-3); GAP backend not installed and Art.18 n_supplied=0, so no closure certificate is issued and state stays SUSPENDED",
+      "L2": "closed: clean-clone rerun 2026-12-12 exits 0 and prints AGREE: both engines report zero list-total-colourings with trace_sha256 5ff28672... verbatim; conjunct chi''<=4 carried by slot Pi-witness-total4 (witness 611e61df, 189 nodes)",
       "L3": "none"
     },
     "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
@@ -54,7 +81,7 @@
     {
       "id": "Pi-witness-total4",
       "class": "Pi",
-      "status": "open",
+      "status": "closed",
       "task": "Run the pinned checker to reproduce the 4-total-colouring witness for the 20-vertex cubic graph in data/ROW-2026-0130-graph.json; write witness_sha256 into history.",
       "pinned_command": "python3 checker/exhaustive_total_coloring.py 30",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
@@ -68,31 +95,30 @@
         "sha256_output": "8d0c16404d14bc2d6dbf67916b4c1092512eb3c4f4010ba219a7ed9b649107d7",
         "sha256_evidence": "16c116c144023a2c330e72346e2641e423ce57479a6cf609ee428fcdbc6f3f18",
         "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
-      }
+      },
+      "material_debt": false
     },
     {
       "id": "Pi-list-total5",
       "class": "Pi",
-      "status": "open",
+      "status": "closed",
       "task": "Rebuild the source list assignment from arXiv 2609.38417 §2 and show that no 4-list-total-colouring exists for it, i.e. chi''_ell(G)=5, on the same 20-vertex graph.",
-      "pinned_command": "python3 checker/exhaustive_list_total.py",
-      "pinned_environment": "python3 >= 3.8, python-constraint, stdlib only, no network",
-      "expected_output": "EXHAUSTED no-witness + trace_sha256",
+      "pinned_command": "python3 checker/exhaustive_list_total_stdlib.py",
+      "pinned_environment": "python3 >= 3.8, stdlib only (no python-constraint), no network",
+      "expected_output": "EXHAUSTED no-witness + AGREE: both engines report zero list-total-colourings + trace_sha256",
       "expected_witness_sha256": null,
       "est_minutes": 120,
-      "design_note": "Checker written using python-constraint CSP with Lemma 2.1 (a_i=b_i). List assignment extracted from arXiv 2609.38417 §2. EXHAUSTED confirmed: no 4-list-total-colouring exists.",
-      "missing": [
-        "runtime dependency python-constraint (third-party, not in the stdlib and not vendored); on this host it was installed on 2026-12-10 and the checker then exits 0, but a clean clone still exits 1 at the import",
-        "the source list assignment: CORRECTION 2026-12-10 — data/ROW-2026-0130-listmap.json IS in the repository and is byte-identical to HEAD (2877 bytes, verified through raw at d348c13), so the earlier claim that the list was missing was wrong"
-      ],
-      "material_debt": true,
+      "design_note": "stdlib two-engine rewrite merged as PR #4 (merge commit 20d8e67e): engine 1 is AC-3 backtracking, engine 2 an independent block-factor count, both report zero. The old python-constraint checker is kept in the tree but is no longer the pinned command. Retained correction: data/ROW-2026-0130-listmap.json IS in the repository (2,877 B) — the earlier 'list is missing' claim was wrong.",
+      "missing": [],
+      "material_debt": false,
       "expected_output_provenance": {
         "source": "observed_stdout",
         "ref": "data/run-proof.json#ROW-2026-0130/Pi-list-total5",
-        "sha256_output": "0522d04fc568a2b00209167fd95f4d703e7428e99010f26ad8d7fe177cd6a86f",
-        "sha256_evidence": "265b18f93177e918928d871bb0772a61564de0b08bb74725c93cd12f07b917c0",
-        "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
-      }
+        "sha256_output": "8a43ed0779ac792c08594aaafd2cd0571b66f02666365ee0a118a0209d579d33",
+        "sha256_evidence": "4f5dfb4dda5358b385f33a60a1f18225a4fa6138775a9f3a143005b4153c6c0b",
+        "note": "reproducible only: the phrase names what the two-engine stdlib checker prints on exit 0; this entry supersedes the 2026-12-10 python-constraint run"
+      },
+      "expected_trace_sha256": "5ff28672c7c3480ed8baba650de4e441caca86747176f445ff47c2cd984ebc57"
     }
   ],
   "budget": {
@@ -144,6 +170,15 @@
       "actor": "registrar",
       "note": "B4 review. Gate passes (0<=0) and slot Pi-witness-total4 is reproducible (witness sha 611e61df, 189 nodes), but slot Pi-list-total5 stays material_debt: python-constraint is a third-party import and a clean clone still exits 1 at the import. A Pi settlement of 'chi''(G)=4 AND chi''_ell(G)=5' needs both conjuncts; one witness does not carry the second. State stays SUSPENDED. This is a materials defect of this row, not of the backend entry — the entry is not weakened to make the row printable.",
       "source": "docs/REVIEW-B4-2026-12-12.md"
+    },
+    {
+      "timestamp": "2026-12-12T19:08:30+08:00",
+      "event": "state_transition",
+      "to": "VERIFIED",
+      "closure_actor": "self",
+      "note": "B4 follow-through. REVIEW-B4 §4 kept this row SUSPENDED for exactly one reason: Pi-list-total5 imported python-constraint, so a clean clone exited 1 at the import. PR #4 (merge 20d8e67e) adds checker/exhaustive_list_total_stdlib.py, stdlib only, two independent engines. Clean-clone rerun today: exit 0 in 4.9 s, EXHAUSTED no-witness, AGREE: both engines report zero list-total-colourings, trace_sha256 5ff28672c7c3480ed8baba650de4e441caca86747176f445ff47c2cd984ebc57. Both conjuncts now reproduced: chi''<=4 (Pi-witness-total4, witness 611e61df) and chi''_ell=5 (this run). Gate Art.18.3: 0 <= 0 ACCEPT. Art.9: closure_actor self, weight zero — evidence the channel executes end to end, not that an external actor arrived.",
+      "source": "docs/REVIEW-B4-2026-12-12.md §4; PR #4 merge commit 20d8e67e",
+      "actor": "registrar"
     }
   ]
 }
