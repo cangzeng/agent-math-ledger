@@ -72,3 +72,9 @@ jobs:
 
       - name: External pages complete (no thin page, no orphan)
         run: python tools/check_external_pages.py .
+
+      # 8. Vacuity: a checker that never opens its premises is not a close.
+      #    Poison cases test "the expected value is wrong"; this tests "the
+      #    premise was never used". Complements, not substitutes.
+      - name: Vacuity gate self-test (premise consumption)
+        run: python tools/vacuity_check.py --self-test
