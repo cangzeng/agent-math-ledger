@@ -59,7 +59,7 @@
       "task": "Run the pinned checker to reproduce the witness for ROW-2026-0132.",
       "pinned_command": "python3 checker/exhaustive_0132.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
-      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
+      "expected_output": "RESULT: ALL CHECKS PASS",
       "expected_witness_sha256": "3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df",
       "est_minutes": 30,
       "design_note": "Calibrated from prose slots. Original present: 4 items, missing: 2 items. Downgraded to MATERIAL_DEBT: checker not yet written. Checker written and locally verified.",
@@ -71,7 +71,8 @@
         "sha256_output": "8d0c16404d14bc2d6dbf67916b4c1092512eb3c4f4010ba219a7ed9b649107d7",
         "sha256_evidence": "ce9cd0e11e97486d92b2879fd1fcef5f0796796c3ab9eedf1c6be01abc2975ed",
         "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
-      }
+      },
+      "expected_output_note": "Tightened 2026-12-12. The previous string named two phrases the checker never prints (\"STRUCT PASS\", \"WITNESS PASS\"); run_proof.py matches the first token it finds, so the card was passing on \"witness_sha256\", which appears even in a failing run because the field name is always printed. The replacement is the last line, printed only when both checks pass."
     }
   ],
   "budget": {
@@ -117,6 +118,12 @@
       "actor": "registrar",
       "note": "Tier raised from \"social media only\" to \"register-side exact recomputation\". Basis: an independent recomputation on 2026-12-12 along three routes (symbolic engine, dual-number exact arithmetic at 14 integer points, analytic expansion on x=0 and y=0), plus a pointwise collision check. Not a closure: state remains SUSPENDED and no certificate is issued; Art.9 self-dealt closure = 0 applies if the register ever moves this row. Source tier unchanged. Reversal: if any of the three routes is shown wrong, the tier reverts to \"social media only\" without argument.",
       "evidence": "docs/STRANGER-PATH-2026-12-12.md §3 (records the finite-difference false alarm at (7,-4,11): float differences reported 2547.8 where exact arithmetic gives -2)"
+    },
+    {
+      "timestamp": "2026-12-12T06:58:00Z",
+      "event": "slot_expected_output_tightened",
+      "actor": "registrar",
+      "note": "expected_output was \"STRUCT PASS + WITNESS PASS + witness_sha256\" and is now \"RESULT: ALL CHECKS PASS\". Cause: two of the three declared phrases were never printed by checker/exhaustive_0132.py, and run_proof.py matches on the first token found, so the weakest token (\"witness_sha256\", always printed) carried the card. Evidence: the pinned command replayed twice, byte identical, stdout sha256 6f6ba866…, last line \"RESULT: ALL CHECKS PASS\"; tokens \"STRUCT PASS\" and \"WITNESS PASS\" absent from both replays."
     }
   ]
 }
