@@ -1,0 +1,115 @@
+{
+  "row_id": "ROW-2026-0018",
+  "object_registration": {
+    "status": "constructed",
+    "text": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.",
+    "statement_en": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+    "source_anchor_zh": "semantic-grounding-corpus/MANIFEST.txt@c41a39c7b0e27ed71bcadf2cdb23279dae77ef36"
+  },
+  "proposition_registration": {
+    "status": "author_claimed",
+    "text": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+    "statement_en": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+    "source_anchor_zh": "semantic-grounding-corpus/MANIFEST.txt@c41a39c7b0e27ed71bcadf2cdb23279dae77ef36",
+    "translation_debt": "English source (PDF); statement_en is the registered rendering, alignment debt remains open"
+  },
+  "certificate_status": {
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "U",
+        "class": "U",
+        "task_id": "ROW-2026-0018/T2-manifest",
+        "checker": "checker/verify_manifest.py",
+        "environment": "python3 >=3.8, stdlib only (hashlib, argparse, os, sys, urllib, zipfile, json)",
+        "run_record": "data/run-proof.json#ROW-2026-0018/T2-manifest",
+        "artifact_sha256": "349cd2f5c35fd7ee02911eee101ebe97aa078426240e4aa9188c05cc23e9f850",
+        "manifest_sha256": "d5816c34614882761ec118eeef4ede8db70fe98121bfd501426189eebf9a2a49",
+        "digests_matched": 24,
+        "verdict_line": "RESULT: ALL 24 DIGESTS MATCH",
+        "receipt": "submissions/ROW-2026-0018/T2-manifest/receipt.json",
+        "closure_actor": "self-issued",
+        "credit_weight": 0
+      }
+    ],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: MANIFEST.txt at pinned commit",
+      "L1": "partial: format mapped",
+      "L2": "closed: 24/24 digests recomputed independently; run-proof replay exit 0 twice; stdout sha256 equals the receipt",
+      "L3": "advisory: 无记录"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "T2-manifest",
+      "class": "U",
+      "status": "closed",
+      "task": "Fetch ATT-01..ATT-12 at pinned commit, compute sha256 byte-for-byte, compare to MANIFEST.txt. Baseline is THIS repository's MANIFEST, not the undelivered sandbox manifest.",
+      "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
+      "pinned_environment": "python3 >=3.8, stdlib only (hashlib, argparse, os, sys)",
+      "expected_output": "RESULT: ALL 24 DIGESTS MATCH",
+      "est_minutes": 5,
+      "design_note": "Corpus must be fetched at pinned commit c41a39c7b0e27ed71bcadf2cdb23279dae77ef36. MANIFEST covers 12 PDFs + 12 text extracts = 24 entries. Checker recomputes sha256 byte-for-byte and diffs against MANIFEST.txt.",
+      "present": [
+        "MANIFEST.txt at pinned commit",
+        "12 attachment files"
+      ],
+      "environment": "python3 >= 3.8, stdlib only, network for the pinned corpus fetch",
+      "expected_output_provenance": {
+        "source": "observed_stdout",
+        "ref": "data/run-proof.json#ROW-2026-0018/T2-manifest",
+        "sha256_output": "f51a298676b14f803e7fc5c19b642043e8f417de2c058cc1e7e1626a452bfa85",
+        "sha256_evidence": "e4537d0158608642bbc0d393574d221b0e37148c688e6724c463552bf4888930",
+        "note": "reproducible only: the phrase is the author's wording, not an external fact. Work order: replace with the concrete pinned value and cite the corpus."
+      }
+    }
+  ],
+  "budget": {
+    "t": 1800,
+    "L": 12,
+    "k": 1,
+    "E": "python3 >=3.8 sha256; pinned corpus commit"
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-28T11:00:00Z",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "stocking wave: multi-tier bounties; registrar-authored: excluded from demand evidence"
+    },
+    {
+      "timestamp": "2026-12-10T08:30:00Z",
+      "event": "slot_structured",
+      "actor": "registrar",
+      "note": "Converted prose slot to structured slot with pinned_command. Checker verify_manifest.py written and locally verified: ALL 24 DIGESTS MATCH."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "card_downgraded_to_material_debt",
+      "actor": "registrar",
+      "note": "Slot T2-manifest was advertised ADMISSIBLE but failed on a clean-clone replay (2026-12-10). Downgraded rather than repaired: the feed must not issue receipts it cannot honour. Missing inputs named in the slot."
+    },
+    {
+      "timestamp": "2026-12-10T00:00:00+08:00",
+      "event": "material_debt_cleared",
+      "actor": "registrar",
+      "note": "Corpus text is not vendored. corpus/ANCHOR.json pins cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd with MANIFEST.txt sha256 d5816c34...; tools/fetch_corpus.py materialises it and re-verifies all 24 digests before the checker runs. Pin updated accordingly."
+    },
+    {
+      "timestamp": "2026-12-12T06:22:00Z",
+      "event": "certificate_closure",
+      "actor": "registrar",
+      "accepted": true,
+      "note": "T2-manifest receipt accepted: pinned command exit 0, verdict line \"RESULT: ALL 24 DIGESTS MATCH\" matched, stdout sha256 349cd2f5… equals the receipt's own value; data/run-proof.json holds the recorded run with replay exit 0. Receipt: submissions/ROW-2026-0018/T2-manifest/. closure_actor: self-issued — the submitting agent ran on the registrar account with no independent external actor; credit weight 0, excluded from demand evidence."
+    },
+    {
+      "timestamp": "2026-12-12T06:22:00Z",
+      "event": "state_transition",
+      "actor": "registrar",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "note": "R2 L0-L4 all satisfied: checker accepts (exit 0), 0.8 s against t=1800 s, recorded lines within L=12, independent verifiers within k=1, environment matches E. Also recorded as a fact, not repaired: object_registration and proposition_registration still pin MANIFEST.txt@c41a39c7 while corpus/ANCHOR.json pins @ba7b403; both commits exist and the MANIFEST bytes are identical, so no repair is due — but nothing compares the two pin sites, which is a latent defect worth naming. Editing either would touch an object field, which R1 forbids in a legal transition."
+    }
+  ]
+}
