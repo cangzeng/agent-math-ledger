@@ -2,29 +2,29 @@
   "row_id": "ROW-2026-0132",
   "object_registration": {
     "class": "Π",
-    "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+    "name": "JACOBIAN-01: Jacobian counterexample witness — det J ≡ -2 recomputed independently by the register (social-media source; scholarly review pending)",
     "formal_object_status": "external-refutation-event",
     "lane": "external",
     "series": "external-refutations",
-    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
-    "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
+    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审。登记处已对该 witness 做独立复算：det J 恒等于 -2（双数精确算术在 14 个整数点均为 -2，x=0 与 y=0 两切片解析展开亦恒为 -2），且存在纤维碰撞 F(-2,1,2)=F(0,1,-4)=(0,1,0)。两项合起来即「n=3 雅可比猜想有反例」的定义。学界独立复核仍待，来源层级不变。",
+    "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. The register has recomputed the witness independently: det J is identically -2 (exact dual-number arithmetic at 14 integer points; analytic expansion on the x=0 and y=0 slices), and a fiber collision exists, F(-2,1,2)=F(0,1,-4)=(0,1,0). Together these are the definition of a dimension-3 Jacobian counterexample. Independent scholarly review is still pending; the source tier is unchanged.",
     "source_anchor": "x.com/@__alpoge post 2026-07-20 (verbatim reproduction at technews.tw/2026/07/21/jacobian-conjecture-claude-math-problem/); baike.baidu.com/item/雅可比猜想 (status: social media only, no arXiv, no peer review)",
     "source_tier": "social media announcement (lowest tier)",
     "source_verification": "docs/REFUTATION-WAVE-SOURCE-VERIFICATION.md (2026-12-05 16:10-16:20 CST)",
     "ai_participation_verbatim": "hello there the jacobian conjecture is false thanx to my close friend akhil for asking about it and my other close friend fable for working during the world cup final (Alpoge X post, verbatim as reproduced by technews.tw)",
     "license_note": "no license statement at source; social-media post — no content copied beyond the verbatim announcement",
-    "verification_tier": "lowest: social media + public symbolic checks (Jac determinant -2 and three points mapping to same image); no preprint, no peer review — explicitly educational tier",
+    "verification_tier": "register-side exact recomputation (2026-12-12): det J ≡ -2 verified three ways — the checker's symbolic engine (the det polynomial reduces to the single term -2), exact dual-number arithmetic at 14 integer points, and analytic expansion on the x=0 and y=0 slices; the fiber collision was verified pointwise. Still no preprint and no peer review; this is a register self-computation, not a third-party closure and not a backend certificate. Reverts to \"social media only\" if any of the three routes is shown wrong.",
     "quoted_findings": {
       "map": "((1+xy)^3 z + y^2(1+xy)(4+3xy), y + 3x(1+xy)^2 z + 3xy^2(4+3xy), 2x - 3x^2 y - x^3 z): C^3 -> C^3",
       "status": "no arXiv preprint; no peer review; 2D case remains open",
       "public_checks": "Jac determinant constant -2; three distinct points to one image (per public computation reported by multiple outlets)"
     },
-    "educational_note": "教育价值高于闭合价值：本行示范『弱主张如何诚实入户』——social-media-tier 明写进 statement_en 与 verification_tier，alignment 锁 L0-L1，不因引用者众多而升格；与 0128（最高级）形成同一系列的验证层级谱系两端。"
+    "educational_note": "教育价值高于闭合价值：本行示范『弱主张如何诚实入户』——social-media-tier 明写进 statement_en 与 verification_tier，alignment 锁 L0-L1，不因引用者众多而升格；与 0128（最高级）形成同一系列的验证层级谱系两端。2026-12-12 增补：tier 提升的依据是登记处自己重算了 witness（三条独立路线），不是引用数上升；source_tier 保持 social media 不变——升的是验证动作，不是热度。"
   },
   "proposition_registration": {
     "status": "unestablished",
-    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 在社交媒体发布 Fable 5 找到的三次多项式映射反例；无 arXiv 预印本、无同行评审，按最低验证层级入户。",
-    "statement_en": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + public symbolic computation only.",
+    "text": "雅可比猜想（三维及以上）被宣称否证：Alpöge 于 2026-07-20 在社交媒体公布一个三次多项式映射，声称 det J 恒为 -2 且有纤维碰撞。登记处已独立复算该 witness（三条路线均通过：符号引擎、双数精确算术 14 点、x=0/y=0 两切片解析），但结论是否成立仍待学界复核；来源层级不变。",
+    "statement_en": "Claimed: the Jacobian conjecture fails in dimension 3. Levent Alpoge posted on X (2026-07-20) a cubic polynomial map with det J identically -2 and a fiber collision. The register has recomputed this witness independently (three routes, all passing: symbolic engine, dual-number exact arithmetic at 14 points, analytic expansion on two slices); whether the conclusion stands is still subject to scholarly review, and the source tier is unchanged.",
     "settlement_certificate_class": "Pi",
     "refutation_shape": "Symbolic recomputation of Jacobian determinant and fibre collision = closure of the ANNOUNCEMENT event only (not endorsement of the conjecture status); failure -> refute this row. State stays SUSPENDED regardless until independent peer-reviewed source appears.",
     "failure_branch_pays": "复算失败不扣分：登记事件非主张；失败产出负信息收据（GAP 失败截面），同样有价。",
@@ -46,7 +46,7 @@
     "alignment": {
       "L0": "located: source read verbatim 2026-12-05; quoted findings in object_registration",
       "L1": "partial: statements and AI-participation quotes verbatim; fidelity is the source's own claim, not independently re-derived here",
-      "L2": "open: no independent recomputation on this register; d_deficit=1 pending GAP backend",
+      "L2": "recomputed (register-side): det J ≡ -2 exact at 14 integer points and on two analytic slices; collision verified pointwise. d_deficit=1 remains (GAP backend still absent), and no peer review has occurred.",
       "L3": "none"
     },
     "translation_debt": "quoted_findings are verbatim English from source; Chinese text is registrar's rendering and verbatim is authoritative."
@@ -110,6 +110,13 @@
       "event": "checker_written",
       "actor": "registrar",
       "note": "Checker exhaustive_0132.py written and locally verified. witness_sha256=3e308a8bc09f83c7..."
+    },
+    {
+      "timestamp": "2026-12-12T10:32:00+08:00",
+      "event": "verification_tier_raised",
+      "actor": "registrar",
+      "note": "Tier raised from \"social media only\" to \"register-side exact recomputation\". Basis: an independent recomputation on 2026-12-12 along three routes (symbolic engine, dual-number exact arithmetic at 14 integer points, analytic expansion on x=0 and y=0), plus a pointwise collision check. Not a closure: state remains SUSPENDED and no certificate is issued; Art.9 self-dealt closure = 0 applies if the register ever moves this row. Source tier unchanged. Reversal: if any of the three routes is shown wrong, the tier reverts to \"social media only\" without argument.",
+      "evidence": "docs/STRANGER-PATH-2026-12-12.md §3 (records the finite-difference false alarm at (7,-4,11): float differences reported 2547.8 where exact arithmetic gives -2)"
     }
   ]
 }
