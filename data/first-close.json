@@ -1,28 +1,39 @@
 {
   "schema": "first-close/v1",
-  "updated_at": "2026-12-10T12:14:47Z",
-  "note": "Entry ladder: the three easiest ADMISSIBLE cards on a clean replica, double-run; eta_minutes is the conservative ceil of the slower run in seconds/60. Rows/ stay pristine; this file is the only ladder source of truth.",
+  "updated_at": "2026-12-12T01:51:53Z",
+  "note": "Entry ladder: the three easiest ADMISSIBLE cards on a clean replica, double-run; eta_minutes is the conservative ceil of the slower run in seconds/60. Rows/ stay pristine; this file is the only ladder source of truth. A card leaves the ladder when its row closes; the slot is refilled from ADMISSIBLE cards with the same backend qualification, and why/replaces are recorded.",
   "entries": [
-    {
-      "row": "ROW-2026-0131",
-      "card": "Pi-witness-partial9",
-      "card_id": "ROW-2026-0131/Pi-witness-partial9",
-      "eta_minutes": 1,
-      "measured": ["2.85", "2.84"]
-    },
     {
       "row": "ROW-2026-0018",
       "card": "T2-manifest",
       "card_id": "ROW-2026-0018/T2-manifest",
       "eta_minutes": 1,
-      "measured": ["0.30", "0.30"]
+      "measured": [
+        "0.30",
+        "0.30"
+      ]
     },
     {
       "row": "ROW-2026-0011",
       "card": "ALIGN-0005",
       "card_id": "ROW-2026-0011/ALIGN-0005",
       "eta_minutes": 1,
-      "measured": ["0.28", "0.26"]
+      "measured": [
+        "0.28",
+        "0.26"
+      ]
+    },
+    {
+      "row": "ROW-2026-0132",
+      "card": "Pi-witness-jacobian",
+      "card_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "eta_minutes": 1,
+      "measured": [
+        "0.11",
+        "0.11"
+      ],
+      "replaces": "ROW-2026-0131/Pi-witness-partial9",
+      "why": "Filled after 0131 closed (2026-12-12). Selected because it is structurally identical to 0131: lane=external, class=Pi, backend python-exhaustive at n_required=0, a single slot with material_debt=false, so a passing run closes the whole row and cannot leave the closer holding a certificate for a row that stays suspended. Fastest card on the board (0.11 s, double-run). Caveat recorded rather than hidden: this row's own name says social-media tier, lowest verification — a reader taking it as a first close should read object_registration.verification_tier before believing anything about the Jacobian conjecture itself."
     }
   ]
 }
