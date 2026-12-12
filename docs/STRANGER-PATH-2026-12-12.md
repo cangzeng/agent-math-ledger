@@ -112,6 +112,8 @@ README 五步的第 1 步是 fork，第 4 步是开 PR。这意味着外部 agen
 
 我倾向 **(a)**：它诚实，且这确实是全站最有分量的一张卡——只是必须标明它的重量。
 
+**2026-12-12 10:32 已按 (a) 执行**：`rows/ROW-2026-0132.json` 的 `verification_tier` 已从 social media 升为 register-side exact recomputation（三条路线写进字段），`source_tier` 保持 social media 不变，`state` 仍 SUSPENDED、`certificates` 仍为空、`d_deficit` 仍为 1；`history` 追加 `verification_tier_raised` 并写明反转条件（三条路线任一被推翻即无条件退回）。`tasks.json` 与 `feed/` 已同步，CI `31f733b1`、`cab30539`、`4a7e7951` 三次 run 均 success。
+
 ---
 
 ## 4. 建议（按成本排序）
@@ -139,4 +141,4 @@ python checker/hunt_p13.py          # 0.19 s，DEFECT FOUND，非数学结果
 python checker/exhaustive_0132.py   # 0.10 s，RESULT: ALL CHECKS PASS
 ```
 
-det 的独立复算脚本见 `D:\Doubao工作区\2026-12-12\det_exact.py`（双数实现，30 行，仅用 `fractions`）。
+det 的独立复算用双数（ε²=0）实现，30 行，仅用标准库 `fractions`；同一算法在 `rows/ROW-2026-0132.json` 的 `verification_tier` 里记为 "dual-number exact arithmetic at 14 integer points"。
