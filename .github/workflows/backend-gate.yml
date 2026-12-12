@@ -1,6 +1,11 @@
 name: backend-gate
 
 on:
+  # Manual re-run. Without it, a run that goes red on an ordering artifact (rows landed
+  # before the feed it changes) stays red until an unrelated push happens to touch one of
+  # the paths below, and the last recorded verdict on main is a state that no longer exists.
+  workflow_dispatch:
+
   pull_request:
     paths:
       - 'rows/**'
