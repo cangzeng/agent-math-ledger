@@ -24,18 +24,6 @@
         "0.30",
         "0.30"
       ]
-    },
-    {
-      "card_id": "ROW-2026-0131/Pi-witness-partial9",
-      "row_id": "ROW-2026-0131",
-      "title": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
-      "command": "python3 checker/exhaustive_0131.py",
-      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "eta_minutes": 1,
-      "measured": [
-        "2.85",
-        "2.84"
-      ]
     }
   ],
   "cards": [
@@ -2211,23 +2199,18 @@
       "residual_code": "TRANSPORT"
     },
     {
-      "card_id": "ROW-2026-0131/Pi-witness-partial9",
+      "card_id": "ROW-2026-0131/closed",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0131",
-      "title": "Partial List 染色猜想被否证：Noel 构造 14 顶点图（χ_ℓ=3），存在 2-列表分配使至多 9 顶点可正常染色，反例由 ChatGPT 6 Astra Ultra 发现并完全验证。",
-      "statement_en": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGPT 6 Astra Ultra.",
-      "class": "Pi",
-      "t_seconds": 300,
-      "command": "python3 checker/exhaustive_0131.py",
-      "expected_output": "STRUCT PASS + WITNESS PASS + witness_sha256",
-      "expected_sha256": "c4f16f513f0d00301f85a87a8d1b75f2c143977f7568bddb45b44d3ecc64fb29",
-      "state": "ADMISSIBLE",
-      "missing": null,
+      "title": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
+      "command": null,
+      "missing": [],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/ROW-2026-0131.json",
-      "residual_code": null,
-      "first_close": true,
-      "eta_minutes": 1
+      "residual_code": null
     },
     {
       "card_id": "ROW-2026-0132/Pi-witness-jacobian",
