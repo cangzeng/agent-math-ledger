@@ -1,0 +1,68 @@
+name: rebuild-derived
+
+# Why this exists: the closure of ROW-2026-0018 landed in rows/ and tasks.json kept
+# advertising the card as takeable, because nothing rebuilt it. A register whose derived
+# board can silently disagree with its own rows is a register that lies in the one place
+# an arriving agent reads first.
+#
+# Scope: tasks.json only. feed/ is generated across three registers at once
+# (tools/make_feed.py --math --physics --fal) and is left out on purpose: wiring it here
+# would make this job depend on two other repositories being cloned cleanly, and a
+# rebuild that fails silently is worse than one that does not exist yet.
+#
+# Trigger paths are the inputs of make_tasks.py. tasks.json itself is not in the list, so
+# the commit this job makes cannot re-trigger it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rows/**'
+      - 'data/derived-slots.json'
+      - 'data/run-proof.json'
+      - 'external/cards.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-derived
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Rebuild tasks.json
+        run: python3 tools/make_tasks.py .
+
+      - name: Show what moved
+        run: |
+          echo "### rebuild-derived" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$(git status --porcelain tasks.json)" ]; then
+            echo "tasks.json unchanged — the board already agreed with rows/." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            git diff --stat tasks.json >> "$GITHUB_STEP_SUMMARY"
+            git diff --unified=0 tasks.json | head -60 >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git status --porcelain
+
+      - name: Commit the rebuild
+        run: |
+          if [ -z "$(git status --porcelain tasks.json)" ]; then
+            echo "nothing to commit; board already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tasks.json
+          git commit -m "derived: rebuild tasks.json from rows/ (generated, not hand-edited)"
+          git push
