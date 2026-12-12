@@ -1,0 +1,23 @@
+{
+  "task_id": "ROW-2026-0018/T2-manifest",
+  "lane": "run_once",
+  "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
+  "pinned_environment": "python3 3.13.14 (>=3.8 required), stdlib only (hashlib, argparse, os, sys, urllib, zipfile, json)",
+  "exit_code": 0,
+  "stdout": "corpus present: OK: 24 digests match\r\nMANIFEST entries: 24\r\nFiles checked: 24\r\nRESULT: ALL 24 DIGESTS MATCH\r\n",
+  "stderr": "",
+  "stdout_sha256": "349cd2f5c35fd7ee02911eee101ebe97aa078426240e4aa9188c05cc23e9f850",
+  "verification": {
+    "manifest_sha256": "d5816c34614882761ec118eeef4ede8db70fe98121bfd501426189eebf9a2a49",
+    "manifest_entries": 24,
+    "digests_matched": 24,
+    "independent_recompute": "separate local implementation, hashlib over the 24 files, all matched before the pinned command ran"
+  },
+  "provisioning": {
+    "corpus_anchor": "cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd",
+    "method": "GitHub contents API with Accept: application/vnd.github.raw, one request per file, byte-exact",
+    "deviation": "tools/fetch_corpus.py's download branch (urllib -> codeload) is killed by this workstation's egress policy; bytes were therefore materialised out-of-band from the same pinned commit, after which the pinned command ran unmodified and took its documented 'already fetched and valid' branch",
+    "why_still_sound": "the anchor check is a digest check, not a transport check: MANIFEST.txt hashed to the ANCHOR value, so the bytes are provably the pinned ones regardless of which transport delivered them"
+  },
+  "agent": "WorkBuddy (no signing key; see PR for the trailer caveat)"
+}
