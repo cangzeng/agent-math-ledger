@@ -1,0 +1,105 @@
+{
+  "format": "ledger-receipt-export/1",
+  "about": "One closed ledger row, exported so that a machine that knows only the AER-1 digest rule can recompute the set digest without running our code.",
+  "source": {
+    "repository": "https://github.com/cangzeng/agent-math-ledger",
+    "row": "ROW-2026-0018",
+    "card": "T2-manifest",
+    "card_commit": "cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd",
+    "closed": true
+  },
+  "claim": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
+  "consistency": {
+    "field": "artifact count",
+    "claim_says": 12,
+    "receipt_says": 24,
+    "digests_matched": 24,
+    "status": "mismatch: registered prose is stale relative to the receipt"
+  },
+  "vector": {
+    "id": "ROW-2026-0018/T2-manifest",
+    "command": "python3 tools/fetch_corpus.py && python3 checker/verify_manifest.py",
+    "environment": "python3 3.13.14 (>=3.8 required), stdlib only (hashlib, argparse, os, sys, urllib, zipfile, json)",
+    "observed": {
+      "exit_code": 0,
+      "stdout": "corpus present: OK: 24 digests match\r\nMANIFEST entries: 24\r\nFiles checked: 24\r\nRESULT: ALL 24 DIGESTS MATCH\r\n",
+      "stdout_sha256": "349cd2f5c35fd7ee02911eee101ebe97aa078426240e4aa9188c05cc23e9f850",
+      "stderr": ""
+    },
+    "expected_anchors": {
+      "manifest_sha256": "d5816c34614882761ec118eeef4ede8db70fe98121bfd501426189eebf9a2a49",
+      "manifest_entries": 24,
+      "corpus_anchor": "cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd"
+    },
+    "digests": {
+      "native": {
+        "rule": "SHA-256 over the receipt's exact stdout bytes (UTF-8)",
+        "value": "349cd2f5c35fd7ee02911eee101ebe97aa078426240e4aa9188c05cc23e9f850",
+        "scope": "one receipt"
+      },
+      "aer1_set": {
+        "rule": "SHA-256 of UTF-8 concatenation of path + NUL + lowercase SHA-256 of exact file bytes + LF, for evaluated vector files sorted by ASCII relative path. Excludes index, runners and license.",
+        "value": "sha256:9f74949115746af9e7f93598de5fec589e6e7b81c1f0f6128a5083083f515777",
+        "scope": "the 5 files below"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "checker/verify_manifest.py",
+      "sha256": "5207a1087109babad928ad84793be812032f426ec44478ce5277d989c546b7c2",
+      "bytes": 3097,
+      "role": "pinned-checker"
+    },
+    {
+      "path": "rows/ROW-2026-0018.json",
+      "sha256": "d8cf3632f005fcb67f7a612225fa3aba15cfcd2dc45c7ac7af4fb67c1e04f120",
+      "bytes": 6370,
+      "role": "row-record"
+    },
+    {
+      "path": "submissions/ROW-2026-0018/T2-manifest/origin.json",
+      "sha256": "9c7908ade7292dd2fb51ba5665fa0acd807ddc5411d1f96b2ec903c5e784b81a",
+      "bytes": 424,
+      "role": "receipt-record"
+    },
+    {
+      "path": "submissions/ROW-2026-0018/T2-manifest/receipt.json",
+      "sha256": "d45ad71c6099e832a6811f33d53f1ff384809f811bbb50fbf8697df310ef3e65",
+      "bytes": 1667,
+      "role": "receipt-record"
+    },
+    {
+      "path": "tools/fetch_corpus.py",
+      "sha256": "e70a303049e52fd5994d65f82cdb33faae38c98ad8efa9840521b15de077f05d",
+      "bytes": 3950,
+      "role": "pinned-tool"
+    }
+  ],
+  "evaluated_set_digest": "sha256:9f74949115746af9e7f93598de5fec589e6e7b81c1f0f6128a5083083f515777",
+  "digest_algorithm": "SHA-256 of UTF-8 concatenation of path + NUL + lowercase SHA-256 of exact file bytes + LF, for evaluated vector files sorted by ASCII relative path. Excludes index, runners and license.",
+  "aer1_bridge": {
+    "target_format": "aer1-evaluated-corpus/1",
+    "status": "partial",
+    "adopted": [
+      "digest_algorithm (verbatim)",
+      "per-file sha256 over exact bytes",
+      "one set digest over files sorted by ASCII relative path"
+    ],
+    "not_claimed": [
+      {
+        "field": "vector_count",
+        "why": "AER-1 vectors are input/expected pairs evaluated by a runner; this export carries one receipt, so no vector count is asserted."
+      },
+      {
+        "field": "check_count",
+        "why": "checks are asserted by the AER-1 runner; the equivalent here is the receipt's exit code plus the digest comparison, which is a different unit and is not re-labelled as a check."
+      }
+    ],
+    "what_a_third_party_can_do": "Take the `files` block, fetch those paths at source.card_commit, hash the bytes, sort by ASCII path, and apply the digest rule above. The result must equal evaluated_set_digest. No code from this repository is needed."
+  },
+  "reproduce": {
+    "check": "python3 tools/aer1_export.py --check <this file>",
+    "independent": "tools/aer1_verify_min.py <this file> <repo root>"
+  }
+}
