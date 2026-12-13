@@ -1,0 +1,33 @@
+guardedness receipt -- 2026-12-14 (snapshot 2026-12-13)
+repo: cangzeng/agent-math-ledger @ f04e6c4
+
+[A] 11 道门实跑退出码（本机，python 3.x, Windows）
+  checker/backend_gate.py --poison                         exit=0  POISON_TEST PASS (failure path is live)
+  checker/backend_gate.py --rows rows --expect baseline     exit=0  EVALUATED=16 ACCEPT=3 REJECT=13 NO_CLAIM=184; SNAPSHOT MATCH
+  tools/audit_feed.py .                                     exit=0  CARDS=232 ADMISSIBLE=15 VIOLATIONS=0
+  checker/exhaustive_total_coloring.py 30                    exit=0  witness_sha256=611e61df4f1e... (工作区已复归 0 脏)
+  tools/provenance_selftest.py .                            exit=1  11 子用例: 8 PASS / 3 FAIL (0193,0194,0195 脚本改后哈希不符)
+  tools/feed_check.py feed .                                exit=1  同三处 provenance 失配; 另检出 only 1 of 3 feeds present
+  tools/build_external_pages.py + git diff --exit-code      未跑   就地写 external/，为避免污染工作区，只核存在与 CI 挂钩
+  tools/check_external_pages.py .                           exit=0  pages checked 51, problems 0
+  tools/vacuity_check.py --self-test                        exit=0  SELFTEST PASSED (consumed/vacuous/skip/byte-identical)
+  tools/check_submission.py                                  exit=0  RESULT: 1 submission directory well formed
+  checker/check_register_v03.py --rulebook-tag ...           exit=1  本地 tag 非 TAG@40-hex; CI 中为 continue-on-error（信息性）
+  tools/anchor.py I0-I6 (2026-12-13 收据)                    exit=0  七判据全绿; poison 4/4 CAUGHT; 双跑哈希一致
+
+[B] 清单审计
+  guardedness_audit.py --root <repo>              exit=0  RESULT: GUARDEDNESS AUDIT PASS
+  guardedness_audit.py --strict                   exit=2  RESULT: GUARDEDNESS AUDIT FAIL (2 red)
+  覆盖率: 19 行 / 扣 policy 18 行 -> 建成 15/18=83.3%  跑绿 13/18=72.2%  残余 3/18=16.7%
+  S2 首跑即抓到清单自身分类错误: TS-key-06 由 human 改判 policy（设计禁令不进分母）
+
+[C] 工作区
+  git status --porcelain -> 0 行; ## main...origin/main
+
+[D] 工件 sha256
+  0508eea4b28f9b4577ac6a2fdc2ba9e3c193e7d251b49d9d09452ca812149240  data\machine-guardedness.json  7341B
+  6c334a1ac3e902d03240ccf3bdc5bc9ee113a3bed227e6eb20fd28fec15fbac4  tools\guardedness_audit.py  6917B
+  e1b175dad6dc09483d65dceb02c3c71e48e2baf288d983eec43d6f6683aeb0e0  docs\GUARDEDNESS-2026-12-13.md  4412B
+
+[E] 工作区复核
+  dirty=0
