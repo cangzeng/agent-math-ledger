@@ -13,6 +13,12 @@ Usage:
 """
 import hashlib, json, os, re, subprocess, sys, time
 
+try:  # 自举层：每份收据带上环境指纹，漂移由 tools/env_drift_check.py 机读，见 docs/GUARDEDNESS-2026-12-13.md
+    from env_drift_check import env_digest as _env_digest
+    ENV_DIGEST = _env_digest()
+except Exception:
+    ENV_DIGEST = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPLAY = '--replay' in sys.argv
 skips = {'<candidate-id>', '<n>', 'result:', 'and'}
@@ -162,6 +168,7 @@ def main():
                 'declared expected_output are the two conditions make_tasks accepts',
         'host': sys.platform,
         'python': sys.version.split()[0],
+        'env_digest': ENV_DIGEST,
         'entries': proof,
     }
     json.dump(payload, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
