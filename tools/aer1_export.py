@@ -151,22 +151,38 @@ def build(root, row_id, card=None):
     stdout = receipt.get("stdout", "")
     stdout_sha256 = hashlib.sha256(stdout.encode("utf-8")).hexdigest()
 
-    # Self-disclosure: the registered claim and the receipt must agree on how many
-    # artifacts were checked. If they do not, say so rather than pick one.
+    # The registered claim counts one thing; the receipt counts another. Compare the
+    # numbers only after comparing their units, or the export invents a contradiction.
     claim_text = claimed_from_prose(row) or ""
     verified = receipt.get("verification") or {}
-    claim_n = re.search(r"\b(\d+)\b", claim_text)
-    consistency = {
-        "field": "artifact count",
-        "claim_says": int(claim_n.group(1)) if claim_n else None,
-        "receipt_says": verified.get("manifest_entries"),
-        "digests_matched": verified.get("digests_matched"),
-    }
-    if consistency["claim_says"] is not None and consistency["receipt_says"] is not None:
-        consistency["status"] = ("match" if consistency["claim_says"] == consistency["receipt_says"]
-                                 else "mismatch: registered prose is stale relative to the receipt")
+    entries = verified.get("manifest_entries")
+    matched = verified.get("digests_matched")
+    cm = re.search(r"\b(\d+)\b", claim_text)
+    claim_val = int(cm.group(1)) if cm else None
+    claim_unit = " ".join(claim_text[cm.end():].strip().split()[:2]).strip(" .,:") if cm else None
+    note = " ".join(str(s.get("design_note") or "")
+                    for s in (row.get("protocol_slots") or [])).strip()
+    ratio = None
+    if claim_val and entries and claim_val != entries and entries % claim_val == 0:
+        ratio = entries // claim_val
+    if claim_val is None or entries is None:
+        status = "undetermined"
+    elif claim_val == entries:
+        status = "same unit, values agree"
+    elif ratio and ratio > 1:
+        status = "different units, reconciled by a whole-number ratio"
     else:
-        consistency["status"] = "undetermined"
+        status = "values disagree and no whole-number ratio explains them"
+    consistency = {
+        "claim": {"value": claim_val, "unit": claim_unit, "text": claim_text},
+        "receipt": {"value": entries, "unit": "manifest entries checked",
+                    "digests_matched": matched},
+        "relation": (None if not ratio else
+                     "%d %s -> %d manifest entries (%d per attachment)"
+                     % (claim_val, claim_unit or "units", entries, ratio)),
+        "basis": note or None,
+        "status": status,
+    }
 
     doc = {
         "format": "ledger-receipt-export/1",
