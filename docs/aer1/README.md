@@ -42,17 +42,23 @@ The exporter can also check its own output:
 python3 tools/aer1_export.py --check docs/aer1/ROW-2026-0018.json
 ```
 
-## Disclosed inconsistency
+## Two counts, two units
 
-`consistency` in the export:
+`consistency` in the export reads:
 
 ```
-claim_says    : 12
-receipt_says  : 24
-digests_matched: 24
-status        : mismatch: registered prose is stale relative to the receipt
+claim    : 12  corpus attachments
+receipt  : 24  manifest entries checked, 24 digests matched
+relation : 12 attachments -> 24 manifest entries (2 per attachment)
+status   : different units, reconciled by a whole-number ratio
 ```
 
-The registered proposition text says "all 12 corpus attachments"; the receipt that closed
-the row says 24 entries, 24 digests matched. Both are in the export; neither was silently
-preferred. Correcting the registered prose is a separate row event and has not been done.
+MANIFEST.txt at the pinned commit carries 24 lines: `attachments/ATT-01..12.pdf` and
+`attachments/text/ATT-01..12.md`. One attachment is two files; the claim counts the first
+kind, the receipt counts the second. Both numbers are true and neither is stale.
+
+An earlier version of this export compared those two numbers without comparing their units
+and printed `status: mismatch: registered prose is stale relative to the receipt`. That was
+wrong. It is recorded here rather than quietly deleted: the row itself was never edited
+(its object fields are frozen by R1, and both counts were right), the exporter now reports
+units and their relation, and the reading above is what the numbers actually mean.

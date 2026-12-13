@@ -10,11 +10,19 @@
   },
   "claim": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
   "consistency": {
-    "field": "artifact count",
-    "claim_says": 12,
-    "receipt_says": 24,
-    "digests_matched": 24,
-    "status": "mismatch: registered prose is stale relative to the receipt"
+    "claim": {
+      "value": 12,
+      "unit": "corpus attachments",
+      "text": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt."
+    },
+    "receipt": {
+      "value": 24,
+      "unit": "manifest entries checked",
+      "digests_matched": 24
+    },
+    "relation": "12 corpus attachments -> 24 manifest entries (2 per attachment)",
+    "basis": "Corpus must be fetched at pinned commit c41a39c7b0e27ed71bcadf2cdb23279dae77ef36. MANIFEST covers 12 PDFs + 12 text extracts = 24 entries. Checker recomputes sha256 byte-for-byte and diffs against MANIFEST.txt.",
+    "status": "different units, reconciled by a whole-number ratio"
   },
   "vector": {
     "id": "ROW-2026-0018/T2-manifest",
