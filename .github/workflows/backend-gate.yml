@@ -13,6 +13,8 @@ on:
       - 'checker/backend_gate.py'
       - 'registry/**'
       - 'external/**'
+      - 'tools/**'
+      - 'data/**'
   push:
     branches: [main]
     paths:
@@ -20,6 +22,8 @@ on:
       - 'tasks.json'
       - 'registry/**'
       - 'external/**'
+      - 'tools/**'
+      - 'data/**'
 
 jobs:
   gate:
@@ -83,3 +87,30 @@ jobs:
       #    premise was never used". Complements, not substitutes.
       - name: Vacuity gate self-test (premise consumption)
         run: python tools/vacuity_check.py --self-test
+
+      # 9. The guardedness registry itself must not rot. A list of security
+      #    properties is a document that fails in its own way: it can cite a
+      #    gate that does not exist, call a design prohibition a "human residual",
+      #    or quietly drop a row. This step audits the list, not the gates.
+      - name: Guardedness registry audit (the list must not rot)
+        run: python tools/guardedness_audit.py --root .
+
+      # 10. Institutional liveness: a registrar nobody notices is missing is
+      #     the failure the succession page writes prose about. This turns
+      #     "long silent" into a dated status file. Informational, because
+      #     lapsed is a fact to publish, not a build failure.
+      - name: Registrar presence (liveness, informational)
+        run: python tools/registrar_presence.py --root . --max-idle-days 30
+        continue-on-error: true
+
+      # 11. Bootstrap layer: the same judgement run on a different environment.
+      #     Cannot remove the bootstrap trust; makes its drift readable.
+      #     Informational until every receipt carries env_digest.
+      - name: Environment drift (bootstrap layer, informational)
+        run: python tools/env_drift_check.py --root .
+        continue-on-error: true
+
+      - name: Poison test for the two new instruments (they must be able to fail)
+        run: |
+          python tools/env_drift_check.py --selftest
+          python tools/registrar_presence.py --selftest
