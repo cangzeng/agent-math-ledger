@@ -79,8 +79,9 @@
       "name": "验证环境一致性（env_digest 漂移可见）",
       "guard": "tool:env-drift",
       "file": "tools/env_drift_check.py",
-      "status": "absent",
-      "note": "run_proof 收据里没有 env_digest 字段，tools/env_drift_check.py 不存在——提案点名的自举层残点，本轮盘点确认为未建"
+      "status": "machine",
+      "last_run": { "exit": 0,
+        "note": "selftest 3/3 PASS（漂移必 FLAG、同指纹不 FLAG、缺指纹不算漂移）；扫 43 份 run-proof 收据 instrumented=0——run_proof.py 已加 env_digest 字段，下一次跑才带上，此前的收据不补造" }
     },
     {
       "id": "TS-boot-02",
@@ -100,7 +101,7 @@
       "file": ".github/workflows/backend-gate.yml",
       "status": "machine",
       "last_run": { "exit": 0,
-        "note": "9 步，其中 check_register_v03 标 continue-on-error（信息性）；submission-check.yml 另挂 check_submission.py" }
+        "note": "16 步，其中 3 步标 continue-on-error（信息性：register_v03、registrar_presence、env_drift）；submission-check.yml 另挂 check_submission.py" }
     },
     {
       "id": "TS-inst-01",
@@ -128,8 +129,9 @@
       "name": "注册员失联判定",
       "guard": "tool:registrar-presence",
       "file": "tools/registrar_presence.py",
-      "status": "absent",
-      "note": "该脚本不存在；继任文档 SUCCESSION-2026-12-13.md 里仍是人工报警分工的散文条款"
+      "status": "machine",
+      "last_run": { "exit": 0,
+        "note": "selftest 2/2 PASS（现场 idle 0.01 天 present；拨钟 +40 天 lapsed）；--as-of 可做反事实，--write 出 data/registrar-status.json" }
     },
     {
       "id": "TS-key-01",
