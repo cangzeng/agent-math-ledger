@@ -1,33 +1,39 @@
-guardedness receipt -- 2026-12-14 (snapshot 2026-12-13)
-repo: cangzeng/agent-math-ledger @ f04e6c4
+guardedness receipt -- 2026-12-14 (snapshot 2026-12-13), round 2: Phase 2 + CI wiring
+repo: cangzeng/agent-math-ledger
 
-[A] 11 道门实跑退出码（本机，python 3.x, Windows）
-  checker/backend_gate.py --poison                         exit=0  POISON_TEST PASS (failure path is live)
-  checker/backend_gate.py --rows rows --expect baseline     exit=0  EVALUATED=16 ACCEPT=3 REJECT=13 NO_CLAIM=184; SNAPSHOT MATCH
-  tools/audit_feed.py .                                     exit=0  CARDS=232 ADMISSIBLE=15 VIOLATIONS=0
-  checker/exhaustive_total_coloring.py 30                    exit=0  witness_sha256=611e61df4f1e... (工作区已复归 0 脏)
-  tools/provenance_selftest.py .                            exit=1  11 子用例: 8 PASS / 3 FAIL (0193,0194,0195 脚本改后哈希不符)
-  tools/feed_check.py feed .                                exit=1  同三处 provenance 失配; 另检出 only 1 of 3 feeds present
-  tools/build_external_pages.py + git diff --exit-code      未跑   就地写 external/，为避免污染工作区，只核存在与 CI 挂钩
-  tools/check_external_pages.py .                           exit=0  pages checked 51, problems 0
-  tools/vacuity_check.py --self-test                        exit=0  SELFTEST PASSED (consumed/vacuous/skip/byte-identical)
-  tools/check_submission.py                                  exit=0  RESULT: 1 submission directory well formed
-  checker/check_register_v03.py --rulebook-tag ...           exit=1  本地 tag 非 TAG@40-hex; CI 中为 continue-on-error（信息性）
-  tools/anchor.py I0-I6 (2026-12-13 收据)                    exit=0  七判据全绿; poison 4/4 CAUGHT; 双跑哈希一致
+[A] 新增两件（Phase 2, absent 清零）
+  tools/env_drift_check.py   selftest 3/3 PASS   scan: receipts=43 instrumented=0 -> NO ENV DRIFT // 旧收据不补造
+  tools/registrar_presence.py selftest 2/2 PASS  live idle=0.01d present / +40d lapsed   // --as-of 反事实
+  tools/run_proof.py         新增顶层 env_digest 字段（try/except 包裹，缺依赖不破坏证明）
 
-[B] 清单审计
-  guardedness_audit.py --root <repo>              exit=0  RESULT: GUARDEDNESS AUDIT PASS
-  guardedness_audit.py --strict                   exit=2  RESULT: GUARDEDNESS AUDIT FAIL (2 red)
-  覆盖率: 19 行 / 扣 policy 18 行 -> 建成 15/18=83.3%  跑绿 13/18=72.2%  残余 3/18=16.7%
-  S2 首跑即抓到清单自身分类错误: TS-key-06 由 human 改判 policy（设计禁令不进分母）
+[B] CI 接线（backend-gate.yml 10 步 -> 16 步；paths 加 tools/** data/**）
+  13 Guardedness registry audit      阻断  exit 0 PASS
+  14 Registrar presence             信息性  exit 0 REGISTRAR PRESENT
+  15 Environment drift              信息性  exit 0 NO ENV DRIFT
+  16 Poison test for the two new    阻断    exit 0 两自测均 PASSED
 
-[C] 工作区
-  git status --porcelain -> 0 行; ## main...origin/main
+[C] 覆盖率（第二轮）
+  19 行 / 扣 1 policy 后 18 行 -> 建成 17/18=94.4%  跑绿 15/18=83.3%  残余 1/18=5.6%
+  残余仅 TS-enc-05 全局语义（篇13 定理 6.2）
+  红门 2: provenance_selftest(3/11 子例红) / feed_check —— 处置需人拍板（重签 vs NO_CLAIM）
 
-[D] 工件 sha256
-  0508eea4b28f9b4577ac6a2fdc2ba9e3c193e7d251b49d9d09452ca812149240  data\machine-guardedness.json  7341B
+[D] 11 道门首轮退出码（未变项沿用首轮读数）
+  provenance_selftest exit=1   8 PASS / 3 FAIL (0193,0194,0195)
+  feed_check exit=1            same three mismatches; only 1 of 3 feeds present
+  backend_gate --poison exit=0; --rows exit=0 (3/13/16, 184 no-claim)
+  audit_feed exit=0 (232 cards, 15 admissible, 0 violations)
+  exhaustive_total_coloring exit=0 (witness 611e61df4f1e)
+  check_external_pages exit=0 (51 pages, 0 problems)
+  vacuity --self-test exit=0; check_submission exit=0 (1 dir well formed)
+  build_external_pages 未跑（就地写 external/）
+  anchor I0-I6 exit=0（12-13 收据）
+
+[E] 工件 sha256
+  445ae832fa2cf2db2e47a8fa9f9230437c6cf25d1aa93c818dd37ed51a5c580a  data\machine-guardedness.json  7563B
   6c334a1ac3e902d03240ccf3bdc5bc9ee113a3bed227e6eb20fd28fec15fbac4  tools\guardedness_audit.py  6917B
-  e1b175dad6dc09483d65dceb02c3c71e48e2baf288d983eec43d6f6683aeb0e0  docs\GUARDEDNESS-2026-12-13.md  4412B
+  71e85217747d081e606cf1d5e8694ee5d85b2175ca5bd9e40e36118fd56197e2  tools\env_drift_check.py  5066B
+  a35dbcb912c6764366ce1dabf92ad2f88419e10ff86e6067d5e04ff5ce65a400  tools\registrar_presence.py  4407B
+  f6d7496b6ebf3da06623e01d8eb194cace45e0a54531ffdb7e5e9f5eba8d46c6  docs\GUARDEDNESS-2026-12-13.md  4243B
 
-[E] 工作区复核
-  dirty=0
+[F] 工作区（推送前）
+  dirty lines = 6
