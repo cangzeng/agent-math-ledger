@@ -1,0 +1,62 @@
+# key-hardening 收据（2026-12-13）
+# 内容：tools/anchor.py 的七组判据实跑 + 四个毒化用例 + 双跑一致性
+
+## 文件哈希（sha256）
+760360445c64dc436678b06f331d6a6867b3930ac48bfcd9ea35351c00860f5e  tools/anchor.py
+5bf35d14d65585b8d134cf465639f402dc67f1cfb08c4f5cc41d7168459cbbdc  docs/KEY-TIMELOCK-CONTRACT-2026-12-13.md
+9960c6b58431b196abf30730033dd3efd6e710bbff984c0814d8ef3ef40b309a  docs/SUCCESSION-2026-12-13.md
+
+## 双跑一致性
+run1 c5b4fa2fabb3a58a8952fb724cd5d05a43e5c48a016563e9619e4206f58655f9
+run2 c5b4fa2fabb3a58a8952fb724cd5d05a43e5c48a016563e9619e4206f58655f9
+identical: True
+
+## 判据组（逐条实跑，时钟用 --now 固定以可复现）
+## S1 初始 + 入队
+initialised D:\Doubao工作区\2026-11-19\new-chat\agent-entry-2026-12-13\key-hardening\_rc\queue.json (timelock 48h, heartbeat 36h, ceiling $20.00)
+queued a1 ($2.00 -> 0xTEST); broadcast opens 2026-12-15T22:00:00+08:00
+## S2 未满 48h 广播（应 exit 2）
+REFUSED: 0.0h elapsed, timelock is 48h
+exit=2
+## S3 +48.8h 心跳后广播（应 exit 0）
+heartbeat at 2026-12-15T22:50:00+08:00
+allowed: a1 broadcast after 48.8h
+exit=0
+## S4 死手：新队列，入队后 49.5h 无心跳
+initialised D:\Doubao工作区\2026-11-19\new-chat\agent-entry-2026-12-13\key-hardening\_rc2\queue.json (timelock 48h, heartbeat 36h, ceiling $20.00)
+queued a1 ($2.00 -> 0xT4); broadcast opens 2026-12-15T22:00:00+08:00
+  I0   PASS  2 events, chain intact
+  I1   PASS  all broadcasts respect the timelock
+  I2   PASS  cancel authorities disjoint and respected
+  I3   PASS  no cancelled item was broadcast
+  I4   FAIL  heartbeat 49.5h old, 1 queued — rearm required
+  I5   PASS  exposure $2.00 / ceiling $20.00
+  I6   PASS  no item broadcast twice
+  RESULT: BLOCKED
+exit=1
+heartbeat at 2026-12-16T00:30:00+08:00
+allowed: a1 broadcast after 50.7h
+exit=0
+## S5 签名人自取消（应 exit 2）
+queued a2 ($2.00 -> 0xT2); broadcast opens 2026-12-15T22:10:00+08:00
+REFUSED: cold-1 is not a cancel authority
+exit=2
+## S6 纸钥取消（应 exit 0）
+cancelled a2 by cancel-paper-1
+exit=0
+## S7 毒化自检
+poison cancel-by-signer -> expect I2 FAIL
+   I2 is FAIL -> CAUGHT
+poison chain-tamper -> expect I0 FAIL
+   I0 is FAIL -> CAUGHT
+poison dead-man -> expect I4 FAIL
+   I4 is FAIL -> CAUGHT
+poison early-broadcast -> expect I1 FAIL
+   I1 is FAIL -> CAUGHT
+exit=0
+
+
+## 边界（不构成声明）
+- 本收据证明"闸会拒"，不证明"链上交易已发生"：anchor.py 不联网、不持有私钥。
+- I4 的负龄检查（心跳落在未来）已加：负数年龄判 FAIL。
+- 未做：Shamir/FROST 分片、Safe 多签部署。触发条件见契约 §4。
