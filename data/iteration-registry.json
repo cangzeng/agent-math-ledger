@@ -1,0 +1,245 @@
+{
+  "registry": "iteration-registry/v1",
+  "snapshot": "2026-12-14",
+  "base_date": "2026-12-12",
+  "base_sha": "b32dd18",
+  "window": {
+    "from": "2026-12-12",
+    "to": "2026-12-14"
+  },
+  "note": "本仓的 git 史起于 2026-12-12T13:17+08:00（b32dd18，首次导入），此前的状态没有任何树可数，所以一律记 null 而不是 0——与账本 UNMEASURED 同律。维度里带 count 的由工具重算，带 evidence 的按『每条必须有 link』计数。",
+  "dimensions": [
+    {
+      "id": "D-tools",
+      "class": "output",
+      "name": "工具在役数（tools/*.py）",
+      "count": {
+        "kind": "files",
+        "path": "tools/*.py"
+      }
+    },
+    {
+      "id": "D-checkers",
+      "class": "output",
+      "name": "校验脚本数（checker/*.py）",
+      "count": {
+        "kind": "files",
+        "path": "checker/*.py"
+      }
+    },
+    {
+      "id": "D-rows",
+      "class": "output",
+      "name": "登记行数（rows/*.json）",
+      "count": {
+        "kind": "files",
+        "path": "rows/*.json"
+      }
+    },
+    {
+      "id": "D-docs",
+      "class": "output",
+      "name": "文档数（docs/*.md）",
+      "count": {
+        "kind": "files",
+        "path": "docs/*.md"
+      }
+    },
+    {
+      "id": "D-data",
+      "class": "output",
+      "name": "机读登记件数（data/*.json）",
+      "count": {
+        "kind": "files",
+        "path": "data/*.json"
+      }
+    },
+    {
+      "id": "D-guards",
+      "class": "output",
+      "name": "安全属性条数（guardedness properties）",
+      "count": {
+        "kind": "guardedness",
+        "path": "data/machine-guardedness.json",
+        "key": "properties"
+      }
+    },
+    {
+      "id": "D-orders",
+      "class": "output",
+      "name": "工单数（work-orders.orders）",
+      "count": {
+        "kind": "json_list_len",
+        "path": "data/work-orders.json",
+        "key": "orders"
+      }
+    },
+    {
+      "id": "D-conversion",
+      "class": "capability",
+      "name": "概念→工件转化（每条指向落地产物）",
+      "evidence": [
+        {
+          "name": "0A-thm6.7 → tools/vacuity_check.py",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/vacuity_check.py"
+        },
+        {
+          "name": "判词13 五元分类 → data/machine-guardedness.json",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/data/machine-guardedness.json"
+        },
+        {
+          "name": "C6 收据→可复算摘要门 → tools/provenance_selftest.py",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/provenance_selftest.py"
+        },
+        {
+          "name": "corpus 3/20 事实 → tools/supply_meter.py",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/supply_meter.py"
+        },
+        {
+          "name": "写入唯一性 → tools/guard_dupe.py",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/guard_dupe.py"
+        },
+        {
+          "name": "迭代仪表 → tools/iteration_snapshot.py",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/iteration_snapshot.py"
+        }
+      ]
+    },
+    {
+      "id": "D-correction",
+      "class": "culture",
+      "name": "公开自我更正（只计带 link 的）",
+      "evidence": [
+        {
+          "name": "C6 自有导出件更正（单位混淆）",
+          "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7666521151"
+        },
+        {
+          "name": "确认帖重复的自标注（7684869278）",
+          "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7684869278"
+        },
+        {
+          "name": "两红门判为换行符、明确不重签（回执 §9）",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/agility-receipt-2026-12-14.txt"
+        },
+        {
+          "name": "TS-key-06 human→policy 分类改判",
+          "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/GUARDEDNESS-2026-12-13.md"
+        }
+      ],
+      "note": "12-14 撤回的『我们两条过时读数』没有公开 link，因此不计入——宁可少不可凑。补 link 后再加。"
+    }
+  ],
+  "history": [
+    {
+      "window": {
+        "from": "2026-12-12",
+        "to": "2026-12-14"
+      },
+      "base_sha": "b32dd18",
+      "head_sha": "5cb9068",
+      "dimensions": [
+        {
+          "id": "D-tools",
+          "class": "output",
+          "base": 26,
+          "now": 37
+        },
+        {
+          "id": "D-checkers",
+          "class": "output",
+          "base": 19,
+          "now": 20
+        },
+        {
+          "id": "D-rows",
+          "class": "output",
+          "base": 203,
+          "now": 203
+        },
+        {
+          "id": "D-docs",
+          "class": "output",
+          "base": 66,
+          "now": 77
+        },
+        {
+          "id": "D-data",
+          "class": "output",
+          "base": 12,
+          "now": 16
+        },
+        {
+          "id": "D-guards",
+          "class": "output",
+          "base": null,
+          "now": 21
+        },
+        {
+          "id": "D-orders",
+          "class": "output",
+          "base": 148,
+          "now": 148
+        },
+        {
+          "id": "D-conversion",
+          "class": "capability",
+          "base": null,
+          "now": 6,
+          "entries": [
+            {
+              "name": "0A-thm6.7 → tools/vacuity_check.py",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/vacuity_check.py"
+            },
+            {
+              "name": "判词13 五元分类 → data/machine-guardedness.json",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/data/machine-guardedness.json"
+            },
+            {
+              "name": "C6 收据→可复算摘要门 → tools/provenance_selftest.py",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/provenance_selftest.py"
+            },
+            {
+              "name": "corpus 3/20 事实 → tools/supply_meter.py",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/supply_meter.py"
+            },
+            {
+              "name": "写入唯一性 → tools/guard_dupe.py",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/guard_dupe.py"
+            },
+            {
+              "name": "迭代仪表 → tools/iteration_snapshot.py",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/tools/iteration_snapshot.py"
+            }
+          ]
+        },
+        {
+          "id": "D-correction",
+          "class": "culture",
+          "base": null,
+          "now": 4,
+          "entries": [
+            {
+              "name": "C6 自有导出件更正（单位混淆）",
+              "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7666521151"
+            },
+            {
+              "name": "确认帖重复的自标注（7684869278）",
+              "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7684869278"
+            },
+            {
+              "name": "两红门判为换行符、明确不重签（回执 §9）",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/agility-receipt-2026-12-14.txt"
+            },
+            {
+              "name": "TS-key-06 human→policy 分类改判",
+              "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/GUARDEDNESS-2026-12-13.md"
+            }
+          ]
+        }
+      ],
+      "culture_count": 4,
+      "worktree_dirty": true
+    }
+  ]
+}
