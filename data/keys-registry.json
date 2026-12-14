@@ -1,0 +1,40 @@
+{
+  "registry": "keys-registry/v1",
+  "updated": "2026-12-14",
+  "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no secret material and no locations.",
+  "keys": [
+    {
+      "key_id": "closer-2026-12-13",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEo3wR2MnwkI7wb4dzqO7Frak3+QXbV0hJBMP5zBAP13 cangzeng C6 closer",
+      "purpose": "C6 closer envelope signatures (case pos-asinhhc-examination)",
+      "status": "active",
+      "custody": "single key, offline; never thresholded (SUCCESSION §1: thresholding would change what a closer signature means)",
+      "filings": ["arc-open-governance/agent-consequence-challenge#6 comment 7665573347 (2026-12-13 04:02, filed before any closing row)"]
+    },
+    {
+      "key_id": "alarm-2026-12-13",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": null,
+      "fingerprint_to_be_derived": "paper-key export, on the day the paper card is first read back (SUCCESSION §1 row cancel-paper-1)",
+      "pubkey": null,
+      "purpose": "cancel authority for the anchoring queue; power is limited to voiding queued anchors",
+      "status": "active",
+      "custody": "paper, offline, stored off-site; not on any daily device (SUCCESSION §1)",
+      "exposure_note": "forgery here costs a recoverable denial of service (a cancelled anchor can be requeued), not an asset loss",
+      "filings": []
+    },
+    {
+      "key_id": "gpg-future",
+      "sig_alg": "hybrid:ed25519+slh-dsa",
+      "fingerprint_sha256": null,
+      "pubkey": null,
+      "purpose": "long-term repository identity (commit and tag signing)",
+      "status": "reserved",
+      "custody": "not built yet",
+      "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both."
+    }
+  ]
+}
