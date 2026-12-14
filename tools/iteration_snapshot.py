@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""iteration_snapshot.py — make the iteration table a machine instrument, not prose.
+
+`data/iteration-registry.json` holds the SPEC (what is counted, how, and which
+culture claims carry a link) plus an append-only `history` of snapshots. This
+tool recomputes every dimension from the repository and appends one block; it
+never edits an old block, because a trend that overwrites itself cannot show a
+slow start.
+
+Counting rules (the same two the guardedness registry lives by):
+  - output  every number is either len() of real files or a git tree listing
+            at a recorded base_sha. No number without a source.
+  - culture every entry must carry a resolvable link. Culture is counted by
+            citations, never by recollection: eight linked beats fifteen
+            remembered.
+
+    python tools/iteration_snapshot.py [--root .] [--write] [--verify-links]
+
+Without --write it prints the weekly delta line and touches nothing.
+"""
+import argparse, json, os, subprocess, sys, urllib.request
+
+LINK_PREFIX = ('https://github.com/', 'https://raw.githubusercontent.com/')
+
+
+def sh(root, *args):
+    out = subprocess.run(['git', '-C', root] + list(args), capture_output=True,
+                         text=True, encoding='utf-8')
+    return out.stdout.strip() if out.returncode == 0 else ''
+
+
+def tree_at(root, sha):
+    return sh(root, 'ls-tree', '-r', '--name-only', sha).splitlines()
+
+
+def count_files(root, spec, tree=None):
+    """len() of a glob: at HEAD from the filesystem, at base from the git tree."""
+    import fnmatch
+    if tree is None:
+        hits = []
+        for dirpath, _, names in os.walk(root):
+            for n in names:
+                rel = os.path.relpath(os.path.join(dirpath, n), root).replace(os.sep, '/')
+                if fnmatch.fnmatch(rel, spec):
+                    hits.append(rel)
+        return len(hits)
+    return sum(1 for p in tree if fnmatch.fnmatch(p, spec))
+
+
+def count_json_len(root, spec, key, sha=None):
+    if sha:
+        text = sh(root, 'show', '%s:%s' % (sha, spec))
+        if not text:
+            return None
+        data = json.loads(text)
+    else:
+        path = os.path.join(root, spec)
+        if not os.path.isfile(path):
+            return None
+        data = json.load(open(path, encoding='utf-8'))
+    node = data
+    for part in key.split('.'):
+        if isinstance(node, list):
+            node = node[int(part)]
+        else:
+            node = node.get(part)
+        if node is None:
+            return None
+    return len(node) if isinstance(node, list) else node
+
+
+def measure(root, dim, tree=None, sha=None):
+    kind = dim['count']['kind']
+    if kind == 'files':
+        return count_files(root, dim['count']['path'], tree if sha else None)
+    if kind == 'json_list_len':
+        return count_json_len(root, dim['count']['path'], dim['count']['key'], sha)
+    if kind == 'guardedness':
+        props = count_json_len(root, dim['count']['path'], 'properties', sha)
+        return props
+    raise SystemExit('unknown count kind: %s' % kind)
+
+
+def link_ok(url, verify):
+    if not url.startswith(LINK_PREFIX):
+        return False, 'not a github link'
+    if not verify:
+        return True, 'format'
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'cangzeng-agent'}, method='HEAD')
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status < 400, str(r.status)
+    except Exception as e:
+        return False, str(e)[:40]
+
+
+def render_md(reg, block, root):
+    """Human view, generated from the JSON. Hand edits are void."""
+    to = block['window']['to']
+    cls_name = {'output': '产出', 'capability': '能力', 'culture': '文化'}
+    rows = []
+    for d in block['dimensions']:
+        spec = next((x for x in reg['dimensions'] if x['id'] == d['id']), {})
+        if d['class'] == 'output':
+            ev = spec['count']['path'] + ('' if spec['count']['kind'] == 'files'
+                                          else ' → ' + spec['count'].get('key', ''))
+            base = 'null' if d['base'] is None else str(d['base'])
+            rows.append('| %s | %s | %s | %s | %s | `%s` |' %
+                        (cls_name[d['class']], d['id'], spec.get('name', d['id']),
+                         base, d['now'], ev))
+        else:
+            n = len(d.get('entries', []))
+            rows.append('| %s | %s | %s | null | %d | %d 条带 link（见下） |' %
+                        (cls_name[d['class']], d['id'], spec.get('name', d['id']), n, n))
+    out = ['# ITERATION %s — 迭代账（机器生成）' % to, '',
+           '窗口 %s → %s；base `%s` → head `%s`。' %
+           (block['window']['from'], block['window']['to'], block['base_sha'], block['head_sha']),
+           '',
+           '| 类 | id | 名称 | base | now | 证据来源 |', '|---|---|---|---|---|---|'] + rows + ['']
+    for d in block['dimensions']:
+        if d['class'] == 'output':
+            continue
+        spec = next((x for x in reg['dimensions'] if x['id'] == d['id']), {})
+        out.append('## %s 的带链证据（%s）' % (spec.get('name', d['id']), d['id']))
+        out.append('')
+        for e in d.get('entries', []):
+            out.append('- %s — %s' % (e.get('name'), e.get('link')))
+        out.append('')
+    out += ['本表由 `tools/iteration_snapshot.py` 自 `data/iteration-registry.json` 生成，手改无效。', '']
+    path = os.path.join(root, 'docs', 'ITERATION-%s.md' % to)
+    open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
+    print('  wrote %s' % path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--write', action='store_true')
+    ap.add_argument('--verify-links', action='store_true')
+    a = ap.parse_args()
+    root = os.path.abspath(a.root)
+    spec_path = os.path.join(root, 'data', 'iteration-registry.json')
+    reg = json.load(open(spec_path, encoding='utf-8'))
+
+    head = sh(root, 'rev-parse', 'HEAD')[:7]
+    base = reg.get('base_sha') or sh(root, 'rev-list', '--max-parents=0', 'HEAD').splitlines()[-1][:7]
+    base_tree = tree_at(root, base)
+
+    dims, fails = [], []
+    for d in reg['dimensions']:
+        if 'count' in d:
+            now = measure(root, d)
+            was = measure(root, d, tree=base_tree, sha=base)
+            dims.append({'id': d['id'], 'class': d['class'], 'base': was, 'now': now})
+            if d['class'] == 'output' and now is None:
+                fails.append('%s: output dimension has no computable value' % d['id'])
+        else:
+            # evidence dimension: the number is how many claims carry a resolvable link
+            good = []
+            for e in d.get('evidence', []):
+                ok, why = link_ok(e.get('link', ''), a.verify_links)
+                if ok:
+                    good.append(e)
+                else:
+                    fails.append('%s entry %r: link %s' % (d['id'], e.get('name'), why))
+            dims.append({'id': d['id'], 'class': d['class'], 'base': None,
+                         'now': len(good), 'entries': good})
+
+
+    culture_n = next((d['now'] for d in dims if d['class'] == 'culture'), 0)
+    block = {'window': {'from': reg.get('base_date'), 'to': reg.get('snapshot')},
+             'base_sha': base, 'head_sha': head, 'dimensions': dims,
+             'culture_count': culture_n,
+             'worktree_dirty': bool(sh(root, 'status', '--porcelain'))}
+    delta = []
+    for d in dims:
+        if d['now'] is None or d['base'] is None:
+            delta.append('%s=%s' % (d['id'], d['now']))
+        else:
+            delta.append('%s=%+d' % (d['id'], int(d['now']) - int(d['base'])))
+    print('SNAPSHOT window %s..%s  base=%s head=%s%s' %
+          (block['window']['from'], block['window']['to'], base, head,
+           ' (+uncommitted worktree)' if block['worktree_dirty'] else ''))
+    print('SNAPSHOT week  ' + '  '.join(delta) + '  culture=%d' % culture_n)
+    for f in fails:
+        print('  FAIL ' + f)
+    print('RESULT: ' + ('ITERATION SNAPSHOT PASS' if not fails else 'ITERATION SNAPSHOT FAIL'))
+
+    if a.write:
+        hist = reg.get('history', [])
+        hist = [h for h in hist if not (h['window']['to'] == block['window']['to']
+                                        and h['head_sha'] == head)]
+        hist.append(block)
+        reg['history'] = hist
+        reg['snapshot'] = block['window']['to']
+        json.dump(reg, open(spec_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        open(spec_path, 'a', encoding='utf-8').write('\n')
+        print('  wrote %s (history blocks: %d)' % (spec_path, len(hist)))
+        render_md(reg, block, root)
+    return 0 if not fails else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
