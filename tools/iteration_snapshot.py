@@ -18,7 +18,8 @@ Counting rules (the same two the guardedness registry lives by):
 
 Without --write it prints the weekly delta line and touches nothing.
 """
-import argparse, json, os, subprocess, sys, urllib.request
+import argparse, json, os, subprocess, sys, time, urllib.request
+from datetime import datetime, timezone
 
 LINK_PREFIX = ('https://github.com/', 'https://raw.githubusercontent.com/')
 
@@ -82,16 +83,30 @@ def measure(root, dim, tree=None, sha=None):
 
 
 def link_ok(url, verify):
+    """Three states, not two: no-link / unreachable / ok.
+
+    A DNS hiccup or a CDN stall is not the same fact as "this claim cites nothing".
+    Only the second is a failure of the ledger's counting rule; the first is weather,
+    so it is retried three times and, if it still fails, kept in the count with an
+    `unverified` mark instead of being silently dropped (network weather must not
+    steal culture points).
+    """
     if not url.startswith(LINK_PREFIX):
-        return False, 'not a github link'
+        return 'no-link', 'not a github link'
     if not verify:
-        return True, 'format'
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'cangzeng-agent'}, method='HEAD')
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.status < 400, str(r.status)
-    except Exception as e:
-        return False, str(e)[:40]
+        return 'ok', 'format'
+    last = ''
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'cangzeng-agent'}, method='HEAD')
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if r.status < 400:
+                    return 'ok', str(r.status)
+            last = 'status %s' % r.status
+        except Exception as e:
+            last = str(e)[:40]
+        time.sleep(1.5 * (attempt + 1))
+    return 'unreachable', last
 
 
 def render_md(reg, block, root):
@@ -113,8 +128,9 @@ def render_md(reg, block, root):
             rows.append('| %s | %s | %s | null | %d | %d 条带 link（见下） |' %
                         (cls_name[d['class']], d['id'], spec.get('name', d['id']), n, n))
     out = ['# ITERATION %s — 迭代账（机器生成）' % to, '',
-           '窗口 %s → %s；base `%s` → head `%s`。' %
-           (block['window']['from'], block['window']['to'], block['base_sha'], block['head_sha']),
+           '窗口 %s → %s；base `%s` → local head `%s`；remote head `%s` 采样于 %s。' %
+           (block['window']['from'], block['window']['to'], block['base_sha'],
+            block['head_sha'], block.get('remote_head'), block.get('remote_head_sampled_at')),
            '',
            '| 类 | id | 名称 | base | now | 证据来源 |', '|---|---|---|---|---|---|'] + rows + ['']
     for d in block['dimensions']:
@@ -124,7 +140,8 @@ def render_md(reg, block, root):
         out.append('## %s 的带链证据（%s）' % (spec.get('name', d['id']), d['id']))
         out.append('')
         for e in d.get('entries', []):
-            out.append('- %s — %s' % (e.get('name'), e.get('link')))
+            mark = ' — 未验证：%s' % e['unverified'] if e.get('unverified') else ''
+            out.append('- %s — %s%s' % (e.get('name'), e.get('link'), mark))
         out.append('')
     out += ['本表由 `tools/iteration_snapshot.py` 自 `data/iteration-registry.json` 生成，手改无效。', '']
     path = os.path.join(root, 'docs', 'ITERATION-%s.md' % to)
@@ -133,20 +150,24 @@ def render_md(reg, block, root):
 
 
 def remote_head(reg):
-    """The real head of the branch, asked over the API.
+    """The real head of the branch, asked over the API — with the moment it was asked.
 
     This repository is written through the web editor, so the local git object
-    store lags by design; recording both heads keeps the block honest about
-    which commit the numbers were taken next to. A missing network is null, not
-    a guess.
+    store lags by design; recording both heads keeps the block honest about which
+    commit the numbers were taken next to. The fetch is live and unauthenticated,
+    so a CDN-pinned or stale answer is possible: that is why the sample time is
+    stored next to the sha instead of being implied. No network is null, not a guess.
     """
     repo = reg.get('remote') or 'cangzeng/agent-math-ledger'
+    at = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     try:
         req = urllib.request.Request('https://api.github.com/repos/%s/commits/main' % repo,
                                      headers={'User-Agent': 'iteration-snapshot'})
-        return json.load(urllib.request.urlopen(req, timeout=8))['sha'][:7]
-    except Exception:
-        return None
+        return {'sha': json.load(urllib.request.urlopen(req, timeout=8))['sha'][:7],
+                'sampled_at': at, 'source': 'api.github.com'}
+    except Exception as e:
+        return {'sha': None, 'sampled_at': at, 'source': 'api.github.com',
+                'error': str(e)[:40]}
 
 
 def main():
@@ -154,16 +175,20 @@ def main():
     ap.add_argument('--root', default='.')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--verify-links', action='store_true')
+    ap.add_argument('--as-of', default=None,
+                    help='block date, YYYY-MM-DD; defaults to today. Only for testing a '
+                         'later day in a scratch copy - the real registry rolls itself.')
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     spec_path = os.path.join(root, 'data', 'iteration-registry.json')
     reg = json.load(open(spec_path, encoding='utf-8'))
+    as_of = a.as_of or datetime.now().strftime('%Y-%m-%d')
 
     head = sh(root, 'rev-parse', 'HEAD')[:7]
     base = reg.get('base_sha') or sh(root, 'rev-list', '--max-parents=0', 'HEAD').splitlines()[-1][:7]
     base_tree = tree_at(root, base)
 
-    dims, fails = [], []
+    dims, fails, warns = [], [], []
     for d in reg['dimensions']:
         if 'count' in d:
             now = measure(root, d)
@@ -175,31 +200,41 @@ def main():
             # evidence dimension: the number is how many claims carry a resolvable link
             good = []
             for e in d.get('evidence', []):
-                ok, why = link_ok(e.get('link', ''), a.verify_links)
-                if ok:
-                    good.append(e)
-                else:
+                st, why = link_ok(e.get('link', ''), a.verify_links)
+                if st == 'no-link':
                     fails.append('%s entry %r: link %s' % (d['id'], e.get('name'), why))
+                elif st == 'unreachable':
+                    # kept in the count: the claim cites something, the network blinked
+                    warned = dict(e, unverified=why)
+                    good.append(warned)
+                    warns.append('%s entry %r: link unreachable after 3 tries (%s)'
+                                 % (d['id'], e.get('name'), why))
+                else:
+                    good.append(e)
             dims.append({'id': d['id'], 'class': d['class'], 'base': None,
                          'now': len(good), 'entries': good})
 
 
     culture_n = next((d['now'] for d in dims if d['class'] == 'culture'), 0)
-    block = {'window': {'from': reg.get('base_date'), 'to': reg.get('snapshot')},
-             'base_sha': base, 'head_sha': head, 'remote_head': remote_head(reg),
+    rh = remote_head(reg)
+    block = {'window': {'from': reg.get('base_date'), 'to': as_of},
+             'base_sha': base, 'head_sha': head, 'remote_head': rh['sha'],
+             'remote_head_sampled_at': rh['sampled_at'],
              'dimensions': dims, 'culture_count': culture_n,
-             'measured': 'worktree'}
+             'measured': 'worktree', 'unverified_links': len(warns)}
     delta = []
     for d in dims:
         if d['now'] is None or d['base'] is None:
             delta.append('%s=%s' % (d['id'], d['now']))
         else:
             delta.append('%s=%+d' % (d['id'], int(d['now']) - int(d['base'])))
-    print('SNAPSHOT window %s..%s  base=%s local_head=%s remote_head=%s' %
+    print('SNAPSHOT window %s..%s  base=%s local_head=%s remote_head=%s@%s' %
           (block['window']['from'], block['window']['to'], base, head,
-           block['remote_head'] or 'null'))
+           rh['sha'] or 'null', rh['sampled_at']))
     print('SNAPSHOT note  numbers are counted from the worktree; local git may lag the web commits')
     print('SNAPSHOT week  ' + '  '.join(delta) + '  culture=%d' % culture_n)
+    for w in warns:
+        print('  WARN ' + w)
     for f in fails:
         print('  FAIL ' + f)
     print('RESULT: ' + ('ITERATION SNAPSHOT PASS' if not fails else 'ITERATION SNAPSHOT FAIL'))
