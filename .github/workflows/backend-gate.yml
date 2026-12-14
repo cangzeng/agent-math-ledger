@@ -15,6 +15,11 @@ on:
       - 'external/**'
       - 'tools/**'
       - 'data/**'
+      # The workflow and the generated docs are part of the ledger too. Leaving them
+      # out meant a green run could describe a tree nobody had run, and the new
+      # iteration meter (step 14) never executed at all.
+      - '.github/**'
+      - 'docs/**'
   push:
     branches: [main]
     paths:
@@ -24,6 +29,8 @@ on:
       - 'external/**'
       - 'tools/**'
       - 'data/**'
+      - '.github/**'
+      - 'docs/**'
 
 jobs:
   gate:
