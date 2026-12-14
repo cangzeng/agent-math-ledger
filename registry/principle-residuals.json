@@ -1,0 +1,12 @@
+{
+  "schema": "principle-residuals/v1",
+  "note": "原理性悬置的登记处。registry/residue-taxonomy.json 里的三个 principle 码（NO_DECIDER / NO_META_RESOURCE / NO_EXPRESSION）机器不得自行推断：判定程序不存在、需要超出系统证明力的资源、系统内不可定义，这三件事都不是从卡片的 missing[] 文本里能读出来的，只能由登记处写下依据。没有登记的卡片一律仍记 NO_DEFINITION——那是可修的欠账，不是原理边界。",
+  "rules": [
+    "每条 override 必须指向 data/admissibility-audit.json 里真实存在的 card_id，指向不存在的卡片即拒收（fail-closed）。",
+    "residual_code 必须是 taxonomy 里 class=principle 的码；把工程欠账登记成 principle 等于宣布它永不修，属伪造。",
+    "basis 必须是人能读、能被反驳的依据原句（定理编号、判定的不可能性陈述），不得写“显然”“相关文献”。",
+    "登记 principle 之后，该卡的 remedy 必须是 null：写得出动作的就不是原理边界。",
+    "撤销而非删除：要收回一条 override，保留该条并把 status 改成 revoked，附 revoke_reason。"
+  ],
+  "overrides": []
+}

@@ -71,6 +71,10 @@ v0.3 的顶层白名单是封闭集：
   本次全部改用 `git hash-object` 与 `git cat-file blob` 直接比对，并在写回时按各文件自己的 blob EOL 还原，
   避免把 112 行的行尾噪声带进这两个 commit。
 - 这条不修（要修就得整树重写行尾，属治理动作），但必须写下来：**绿不等于同字节**。
+- 操作层面的推论，两个都要记：其一，在这台机器上用编辑器改任何文本文件，落盘后行尾会变成 CRLF，
+  而 blob 是 LF，直接 `git add` 就会把一个只改了三行的文件记成整文件重写；改完先按 blob 行尾归一，
+  再 `git add`，再用 `git diff --cached --numstat` 确认行数增量与改动规模相称。
+  其二，复查一律用 `git hash-object --no-filters` 对 `git cat-file blob`，不用 `git status`。
 
 ## 6. 复核读数（本次改动之后）
 

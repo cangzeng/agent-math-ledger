@@ -194,3 +194,39 @@ command" and the card would be demoted for a shell difference, not for its mathe
 exit, and records `chain_note` on the entry. After that fix all 15 math cards at `T0` pass
 and the two `T1` rows are `ROW-2026-0009/T2-dual` (remote tag resolution) and
 `ROW-2026-0130/Pi-list-total5` (unvendored `python-constraint`).
+
+## Residual codes: engineering debt vs principle boundary
+
+Every `MATERIAL_DEBT` card carries exactly one `residual_code` from
+`registry/residue-taxonomy.json`; free text is never accepted as a code. Until 2026-12-14
+all six codes were **engineering** shapes — each carried a remedy that names an action
+(build the spec, ingest the volume, pin the tag, add a pinned command). A principle
+boundary had nowhere to go and was therefore written into `NO_DEFINITION`, whose meaning is
+"not written down yet": a scheduling statement about an impossibility. RULEBOOK Art.19.3
+forbids exactly that.
+
+Three codes now exist for it:
+
+| code | position | class | remedy |
+|---|---|---|---|
+| `NO_DECIDER` | no decision procedure exists | `principle` | `null` |
+| `NO_META_RESOURCE` | needs resources beyond the system's own proving power | `principle` | `null` |
+| `NO_EXPRESSION` | not definable inside the system | `principle` | `null` |
+
+The discriminant is the pair (`class`, `remedy`): six codes write an action, these three
+write `null`. Writing `principle` is a declaration that this is **not** a scheduling
+problem, so it may not be done by a classifier. `tools/residual_code.py` returns `None`
+even for text that says "undecidable" in plain words: the machine cannot tell "cannot be
+decided" from "not decided yet", and the self-test asserts that no text reaches these codes
+(`--self-test`, 3 of its 13 cases are this leak check).
+
+The only door is `registry/principle-residuals.json`, one override per card with a written
+`basis` (the theorem number or the impossibility statement). It is fail-closed on: unknown
+`card_id`, a code that is not a principle code, an empty `basis`, or a principle card that
+still carries a remedy. Revoking keeps the entry and flips `status` to `revoked`.
+
+Reading on 2026-12-14: of the 77 cards then sitting in `NO_DEFINITION`, **0 were promoted**.
+All 77 state a missing artifact or a missing command; none asserts impossibility. One of
+them is the tempting case — "give a decisive proof certificate for P=NP or P≠NP" — and it
+stays `NO_DEFINITION`: an open problem is not an undecidable one, it has a decision
+procedure, just not one within reach. See `docs/FINDING-2026-12-14-PRINCIPLE-RECLASS.md`.

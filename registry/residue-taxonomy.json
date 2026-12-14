@@ -37,8 +37,33 @@
       "remedy": "保持移出任务面",
       "owner": "completed cut",
       "fix_kind": "none"
+    },
+    "NO_DECIDER": {
+      "residual_position": "判定程序不存在（原理性）",
+      "remedy": null,
+      "owner": "none",
+      "fix_kind": "none",
+      "class": "principle",
+      "witness": "语义落地 0C 定理 6"
+    },
+    "NO_META_RESOURCE": {
+      "residual_position": "需要超出该系统证明力的资源（原理性）",
+      "remedy": null,
+      "owner": "none",
+      "fix_kind": "none",
+      "class": "principle",
+      "witness": "语义落地 0C 定理 7"
+    },
+    "NO_EXPRESSION": {
+      "residual_position": "该系统内不可定义（原理性）",
+      "remedy": null,
+      "owner": "none",
+      "fix_kind": "none",
+      "class": "principle",
+      "witness": "语义落地 0C 定理 8"
     }
   },
+  "principle_note": "上三码的区分力全在 class=principle 与 remedy=null：现有六码的 remedy 都写着一个可执行动作（建 spec、入库、钉 tag、补 pinned command），principle 类写不出动作。写成 principle 等于宣告：这不是排期问题。机器不得自行推断 principle 码——只能由登记处在 registry/principle-residuals.json 里逐条写明依据；无依据的一律仍记 NO_DEFINITION（可修的欠账）。",
   "missing_patterns": [
     {"code": "DERIVED_DRAFT", "any": ["registrar ratification of the transcribed slot"]},
     {"code": "NO_DEFINITION", "any": ["blocked definition"]},
