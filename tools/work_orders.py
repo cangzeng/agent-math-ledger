@@ -154,6 +154,36 @@ if ratify_queue:
         'queue': [c.get('task_id') for c in ratify_queue],
     })
 
+# Standing orders: things that belong on the board but are frozen behind a trigger. They are
+# not derived from tasks.json because no card exists yet, and there must not be one — the
+# whole point is that nobody starts building before the trigger fires (machine-guardedness
+# TS-key-07). They still carry an acceptance and a forbidden, because an order without
+# acceptance is a wish.
+STANDING = [
+    {
+        'id': 'E-quantum-SLH-1',
+        'kind': 'F-standing',
+        'task_id': None,
+        'row_id': None,
+        'slot_id': None,
+        'state': 'FROZEN_UNTIL_TRIGGER',
+        'trigger': 'TS-key-07 (data/machine-guardedness.json): NIST transition timetable change '
+                   'OR integer factorisation / discrete log actually done on a quantum machine '
+                   'OR the Base chain starting its own PQC migration',
+        'statement': 'Post-quantum receipts: integrate SLH-DSA (FIPS 205) across the pipeline',
+        'do': ('Nothing until the trigger fires. Then: adopt SLH-DSA for receipts, keep ed25519 '
+               'accepted during the transition, and define one hybrid format for GPG key signing.'),
+        'accept': ('FIPS 205 KAT vectors all pass; every signature carries an algorithm id '
+                   '(slh-dsa-sha2-128s and friends); the verifier accepts both ed25519 and slh-dsa '
+                   'receipts by dispatching on sig_alg; the hybrid format is defined and merged into '
+                   'the keys-registry schema; a receipt signed under the old algorithm still verifies.'),
+        'forbidden': ('Writing one line of SLH-DSA implementation before the trigger. Early work here '
+                      'is debt, not defence: it changes formats nobody is attacking yet.'),
+        'effort_min': 480,
+    },
+]
+orders.extend(STANDING)
+
 by_kind = Counter(o['kind'] for o in orders)
 doc = {
     'schema': 'aml-work-orders/v1',
@@ -216,6 +246,15 @@ for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact',
         lines.append('| %s | `%s` | %d min | %s |' % (o['id'], o['task_id'], o['effort_min'], acc[:150]))
     if len(sel) > MAXROWS:
         lines.append('| … | %d more | | full list: `data/work-orders.json` |' % (len(sel) - MAXROWS))
+    lines.append('')
+for o in [x for x in orders if x['kind'] == 'F-standing']:
+    lines.append('## F. Standing order, frozen until trigger (%s)' % o['id'])
+    lines.append('')
+    lines.append('%s — **%d min of work, none of it to be started now.**' % (o['statement'], o['effort_min']))
+    lines.append('')
+    lines.append('* trigger: %s' % o['trigger'])
+    lines.append('* proves it done: %s' % o['accept'])
+    lines.append('* forbidden: %s' % o['forbidden'])
     lines.append('')
 lines.append('## How to submit')
 lines.append('')
