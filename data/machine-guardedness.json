@@ -166,6 +166,18 @@
       }
     },
     {
+      "id": "TS-inst-04",
+      "layer": "制度",
+      "name": "写入唯一性（重复提交在写入前被拒）",
+      "guard": "tool:guard-dupe",
+      "file": "tools/guard_dupe.py",
+      "status": "machine",
+      "last_run": {
+        "exit": 0,
+        "note": "2026-12-14 本机 selftest 7/7 PASS（归一化三例 + 文件通道三态 + CRLF 两字节态可分）；评论通道需网络，人工四态已测（已同步→1 / 新文件→0 / 待发→0 / 重复正文→1）。与 TS-hash-01 同一病灶的另一症状：web 写通道静默失败，使「重试」成了重复提交的许可证；本条守的是写入侧的唯一性，TS-hash-01 守的是写入后摘要与字节一致。"
+      }
+    },
+    {
       "id": "TS-key-01",
       "layer": "密钥",
       "name": "广播 ≥ 入队 + 48h",
