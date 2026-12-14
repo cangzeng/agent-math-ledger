@@ -3,7 +3,13 @@
   "audited_at": "2026-12-14",
   "repo": "cangzeng/agent-math-ledger",
   "commit": "f04e6c4",
-  "layers": ["散列", "编码", "自举", "制度", "密钥"],
+  "layers": [
+    "散列",
+    "编码",
+    "自举",
+    "制度",
+    "密钥"
+  ],
   "properties": [
     {
       "id": "TS-hash-01",
@@ -11,9 +17,13 @@
       "name": "收据摘要绑定工件（脚本 / 引文 / 输出三绑）",
       "guard": "ci:provenance-selftest",
       "file": "tools/provenance_selftest.py",
-      "status": "machine-red",
-      "last_run": { "exit": 1, "subcases_pass": 8, "subcases_fail": 3,
-        "note": "ROW-2026-0193/0194/0195 的 sha256_evidence 与已改脚本不符；11 个子用例 8 过 3 红" }
+      "status": "machine",
+      "last_run": {
+        "exit": 0,
+        "subcases_pass": 11,
+        "subcases_fail": 0,
+        "note": "2026-12-14 本机复跑 SELFTEST OK，11/11。此前红的原因是本机工作副本被 CRLF 化（Windows 全局 core.autocrlf=true，仓库级 core.autocrlf=false，git 比对做归一化所以 status 干净），而仓内 blob 自 2026-12-12 导入起未变且与登记 sha256_evidence 逐字节相等（8c9b8a89 / 7038c58d / e3301198）。把三份 checker 归一为 LF 后两门转绿，不需要也不应该重签。"
+      }
     },
     {
       "id": "TS-hash-02",
@@ -22,8 +32,10 @@
       "guard": "tool:anchor-I0",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "2026-12-13 收据 docs/key-hardening-receipt-2026-12-13.txt；本轮未复跑" }
+      "last_run": {
+        "exit": 0,
+        "note": "2026-12-13 收据 docs/key-hardening-receipt-2026-12-13.txt；本轮未复跑"
+      }
     },
     {
       "id": "TS-enc-01",
@@ -32,8 +44,10 @@
       "guard": "ci:flagship-witness",
       "file": "checker/exhaustive_total_coloring.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "ROW-2026-0130 witness_sha256=611e61df4f1e…、跑后工作区无残留改动" }
+      "last_run": {
+        "exit": 0,
+        "note": "ROW-2026-0130 witness_sha256=611e61df4f1e…、跑后工作区无残留改动"
+      }
     },
     {
       "id": "TS-enc-02",
@@ -42,8 +56,10 @@
       "guard": "ci:vacuity-selftest",
       "file": "tools/vacuity_check.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "--self-test：good consumed / bad vacuous / empty premise skipped / premise restored byte-identical" }
+      "last_run": {
+        "exit": 0,
+        "note": "--self-test：good consumed / bad vacuous / empty premise skipped / premise restored byte-identical"
+      }
     },
     {
       "id": "TS-enc-03",
@@ -51,9 +67,11 @@
       "name": "行与表一一对应（每行在表上、只一次）",
       "guard": "ci:feed-consistency",
       "file": "tools/feed_check.py",
-      "status": "machine-red",
-      "last_run": { "exit": 1,
-        "note": "同 TS-hash-01 三处 provenance 失配；另有 'only 1 of 3 feeds present' 的截断检出（此 checkout 缺两个 feed）" }
+      "status": "machine",
+      "last_run": {
+        "exit": 0,
+        "note": "2026-12-14 本机复跑 PROBLEMS 0，strict=3 weak=16。上一轮的三处 provenance 失配与 TS-hash-01 同因（工作副本 CRLF），非表数据错。尾行 \"SKIP csv rewrite: only 1 of 3 feeds present\" 是注释，因该 checkout 只有 math feed，不影响判定。"
+      }
     },
     {
       "id": "TS-enc-04",
@@ -62,8 +80,10 @@
       "guard": "ci:derived-clean",
       "file": "tools/build_external_pages.py",
       "status": "machine",
-      "last_run": { "exit": null,
-        "note": "CI 里由 build + git diff --exit-code external/ 判定；本轮未复跑（该脚本就地写 external/，避免污染工作区）" }
+      "last_run": {
+        "exit": null,
+        "note": "CI 里由 build + git diff --exit-code external/ 判定；本轮未复跑（该脚本就地写 external/，避免污染工作区）"
+      }
     },
     {
       "id": "TS-enc-05",
@@ -80,8 +100,10 @@
       "guard": "tool:env-drift",
       "file": "tools/env_drift_check.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "selftest 3/3 PASS（漂移必 FLAG、同指纹不 FLAG、缺指纹不算漂移）；扫 43 份 run-proof 收据 instrumented=0——run_proof.py 已加 env_digest 字段，下一次跑才带上，此前的收据不补造" }
+      "last_run": {
+        "exit": 0,
+        "note": "selftest 3/3 PASS（漂移必 FLAG、同指纹不 FLAG、缺指纹不算漂移）；扫 43 份 run-proof 收据 instrumented=0——run_proof.py 已加 env_digest 字段，下一次跑才带上，此前的收据不补造"
+      }
     },
     {
       "id": "TS-boot-02",
@@ -90,8 +112,10 @@
       "guard": "ci:gate-poison",
       "file": "checker/backend_gate.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "--poison：n_required=2 vs n_supplied=0 -> REJECT；POISON_TEST PASS（失败路径活着）" }
+      "last_run": {
+        "exit": 0,
+        "note": "--poison：n_required=2 vs n_supplied=0 -> REJECT；POISON_TEST PASS（失败路径活着）"
+      }
     },
     {
       "id": "TS-boot-03",
@@ -100,8 +124,10 @@
       "guard": "ci:backend-gate",
       "file": ".github/workflows/backend-gate.yml",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "16 步，其中 3 步标 continue-on-error（信息性：register_v03、registrar_presence、env_drift）；submission-check.yml 另挂 check_submission.py" }
+      "last_run": {
+        "exit": 0,
+        "note": "16 步，其中 3 步标 continue-on-error（信息性：register_v03、registrar_presence、env_drift）；submission-check.yml 另挂 check_submission.py"
+      }
     },
     {
       "id": "TS-inst-01",
@@ -110,8 +136,10 @@
       "guard": "ci:admissibility-baseline",
       "file": "checker/backend_gate.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "MODE=baseline EVALUATED=16 ACCEPT=3 REJECT=13 NO_CLAIM=184；SNAPSHOT MATCH" }
+      "last_run": {
+        "exit": 0,
+        "note": "MODE=baseline EVALUATED=16 ACCEPT=3 REJECT=13 NO_CLAIM=184；SNAPSHOT MATCH"
+      }
     },
     {
       "id": "TS-inst-02",
@@ -120,8 +148,10 @@
       "guard": "ci:submission-check",
       "file": "tools/check_submission.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "RESULT: 1 submission directory well formed（ROW-2026-0018/T2-manifest）" }
+      "last_run": {
+        "exit": 0,
+        "note": "RESULT: 1 submission directory well formed（ROW-2026-0018/T2-manifest）"
+      }
     },
     {
       "id": "TS-inst-03",
@@ -130,8 +160,10 @@
       "guard": "tool:registrar-presence",
       "file": "tools/registrar_presence.py",
       "status": "machine",
-      "last_run": { "exit": 0,
-        "note": "selftest 2/2 PASS（现场 idle 0.01 天 present；拨钟 +40 天 lapsed）；--as-of 可做反事实，--write 出 data/registrar-status.json" }
+      "last_run": {
+        "exit": 0,
+        "note": "selftest 2/2 PASS（现场 idle 0.01 天 present；拨钟 +40 天 lapsed）；--as-of 可做反事实，--write 出 data/registrar-status.json"
+      }
     },
     {
       "id": "TS-key-01",
@@ -140,7 +172,10 @@
       "guard": "tool:anchor-I1",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0, "note": "未满 48h 广播 exit 2 拒；+48.8h 补心跳后放行" }
+      "last_run": {
+        "exit": 0,
+        "note": "未满 48h 广播 exit 2 拒；+48.8h 补心跳后放行"
+      }
     },
     {
       "id": "TS-key-02",
@@ -149,7 +184,10 @@
       "guard": "tool:anchor-I2",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0, "note": "签名人 cold-1 自取消 exit 2 拒；纸钥 cancel-paper-1 取消被接受" }
+      "last_run": {
+        "exit": 0,
+        "note": "签名人 cold-1 自取消 exit 2 拒；纸钥 cancel-paper-1 取消被接受"
+      }
     },
     {
       "id": "TS-key-03",
@@ -158,7 +196,10 @@
       "guard": "tool:anchor-I4",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0, "note": "49.5h 无心跳 I4 FAIL / RESULT: BLOCKED，过 48h 也拒发" }
+      "last_run": {
+        "exit": 0,
+        "note": "49.5h 无心跳 I4 FAIL / RESULT: BLOCKED，过 48h 也拒发"
+      }
     },
     {
       "id": "TS-key-04",
@@ -167,7 +208,10 @@
       "guard": "tool:anchor-I5",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0, "note": "七条判据同跑，I0–I6 全绿；四个毒化用例 4/4 CAUGHT" }
+      "last_run": {
+        "exit": 0,
+        "note": "七条判据同跑，I0–I6 全绿；四个毒化用例 4/4 CAUGHT"
+      }
     },
     {
       "id": "TS-key-05",
@@ -176,7 +220,10 @@
       "guard": "tool:anchor-I6",
       "file": "tools/anchor.py",
       "status": "machine",
-      "last_run": { "exit": 0, "note": "同 I0–I6 同跑" }
+      "last_run": {
+        "exit": 0,
+        "note": "同 I0–I6 同跑"
+      }
     },
     {
       "id": "TS-key-06",
@@ -201,6 +248,14 @@
       "note": "暴露面按现值定，不按五年后定。"
     }
   ],
-  "coverage": { "total": null, "policy": null, "guarded_properties": null, "machine": null, "machine_red": null, "human": null, "absent": null,
-    "computed_by": "tools/guardedness_audit.py" }
+  "coverage": {
+    "total": null,
+    "policy": null,
+    "guarded_properties": null,
+    "machine": null,
+    "machine_red": null,
+    "human": null,
+    "absent": null,
+    "computed_by": "tools/guardedness_audit.py"
+  }
 }
