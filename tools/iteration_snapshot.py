@@ -18,7 +18,7 @@ Counting rules (the same two the guardedness registry lives by):
 
 Without --write it prints the weekly delta line and touches nothing.
 """
-import argparse, json, os, subprocess, sys, time, urllib.request
+import argparse, json, os, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 LINK_PREFIX = ('https://github.com/', 'https://raw.githubusercontent.com/')
@@ -83,13 +83,13 @@ def measure(root, dim, tree=None, sha=None):
 
 
 def link_ok(url, verify):
-    """Three states, not two: no-link / unreachable / ok.
+    """Four states, not two: no-link / bad-link / unreachable / ok.
 
-    A DNS hiccup or a CDN stall is not the same fact as "this claim cites nothing".
-    Only the second is a failure of the ledger's counting rule; the first is weather,
-    so it is retried three times and, if it still fails, kept in the count with an
-    `unverified` mark instead of being silently dropped (network weather must not
-    steal culture points).
+    - no-link      the claim cites nothing: a failure of the counting rule.
+    - bad-link     the URL answered 4xx/5xx: the citation is broken, also a failure.
+    - unreachable  DNS, timeout, TLS reset after three tries: weather. The claim still
+                   cites something, so it stays in the count with an `unverified` mark
+                   instead of being silently dropped by a network blip.
     """
     if not url.startswith(LINK_PREFIX):
         return 'no-link', 'not a github link'
@@ -102,7 +102,9 @@ def link_ok(url, verify):
             with urllib.request.urlopen(req, timeout=15) as r:
                 if r.status < 400:
                     return 'ok', str(r.status)
-            last = 'status %s' % r.status
+                last = 'status %s' % r.status
+        except urllib.error.HTTPError as e:
+            return 'bad-link', 'status %s' % e.code
         except Exception as e:
             last = str(e)[:40]
         time.sleep(1.5 * (attempt + 1))
@@ -201,7 +203,7 @@ def main():
             good = []
             for e in d.get('evidence', []):
                 st, why = link_ok(e.get('link', ''), a.verify_links)
-                if st == 'no-link':
+                if st in ('no-link', 'bad-link'):
                     fails.append('%s entry %r: link %s' % (d['id'], e.get('name'), why))
                 elif st == 'unreachable':
                     # kept in the count: the claim cites something, the network blinked
