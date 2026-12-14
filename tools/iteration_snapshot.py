@@ -132,6 +132,23 @@ def render_md(reg, block, root):
     print('  wrote %s' % path)
 
 
+def remote_head(reg):
+    """The real head of the branch, asked over the API.
+
+    This repository is written through the web editor, so the local git object
+    store lags by design; recording both heads keeps the block honest about
+    which commit the numbers were taken next to. A missing network is null, not
+    a guess.
+    """
+    repo = reg.get('remote') or 'cangzeng/agent-math-ledger'
+    try:
+        req = urllib.request.Request('https://api.github.com/repos/%s/commits/main' % repo,
+                                     headers={'User-Agent': 'iteration-snapshot'})
+        return json.load(urllib.request.urlopen(req, timeout=8))['sha'][:7]
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
@@ -169,18 +186,19 @@ def main():
 
     culture_n = next((d['now'] for d in dims if d['class'] == 'culture'), 0)
     block = {'window': {'from': reg.get('base_date'), 'to': reg.get('snapshot')},
-             'base_sha': base, 'head_sha': head, 'dimensions': dims,
-             'culture_count': culture_n,
-             'worktree_dirty': bool(sh(root, 'status', '--porcelain'))}
+             'base_sha': base, 'head_sha': head, 'remote_head': remote_head(reg),
+             'dimensions': dims, 'culture_count': culture_n,
+             'measured': 'worktree'}
     delta = []
     for d in dims:
         if d['now'] is None or d['base'] is None:
             delta.append('%s=%s' % (d['id'], d['now']))
         else:
             delta.append('%s=%+d' % (d['id'], int(d['now']) - int(d['base'])))
-    print('SNAPSHOT window %s..%s  base=%s head=%s%s' %
+    print('SNAPSHOT window %s..%s  base=%s local_head=%s remote_head=%s' %
           (block['window']['from'], block['window']['to'], base, head,
-           ' (+uncommitted worktree)' if block['worktree_dirty'] else ''))
+           block['remote_head'] or 'null'))
+    print('SNAPSHOT note  numbers are counted from the worktree; local git may lag the web commits')
     print('SNAPSHOT week  ' + '  '.join(delta) + '  culture=%d' % culture_n)
     for f in fails:
         print('  FAIL ' + f)
@@ -188,8 +206,10 @@ def main():
 
     if a.write:
         hist = reg.get('history', [])
-        hist = [h for h in hist if not (h['window']['to'] == block['window']['to']
-                                        and h['head_sha'] == head)]
+        # One snapshot per day: a same-day rerun replaces that day's block (still
+        # append-only across days), because the head moves under us while we fix
+        # the very files the table counts.
+        hist = [h for h in hist if h['window']['to'] != block['window']['to']]
         hist.append(block)
         reg['history'] = hist
         reg['snapshot'] = block['window']['to']
