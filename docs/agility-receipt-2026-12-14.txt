@@ -100,3 +100,34 @@ The upload page is a dead end on this machine (its manifest upload hangs on "Upl
 files"), and judging success by the page is useless: the contents API served a stale blob for
 SUCCESSION right after the commit had already landed. Judgement was by commit files' blob sha
 vs git hash-object, and by re-reading after a delay.
+
+9. The two red gates, and why re-signing was the wrong fix  (supersedes section 7)
+------------------------------------------------------------------------------
+The instruction was: re-sign the three rows' sha256_evidence. Measuring first showed there
+was nothing to re-sign.
+
+* The blobs at HEAD for the three checkers are LF and hash to exactly the evidence already
+  recorded: 8c9b8a89 (0193), 7038c58d (0194), e3301198 (0195) - the values in the rows since
+  2026-12-11. The repository was never wrong.
+* The working copy on this Windows box holds all three as CRLF (518 tracked files are CRLF on
+  disk while their blobs are LF). The system gitconfig sets core.autocrlf=true, the repo
+  config says false, and git normalises when it compares, so "git status" reports clean while
+  the bytes on disk differ. That is why this looked like a script change: the gates hash the
+  file as it lies on disk.
+* So the red was local only; CI on Linux checks out LF and never saw it. Fix applied: convert
+  the three working copies to LF. No commit follows from it - after conversion the bytes
+  equal the blobs and "git add -u" records nothing.
+
+What was committed is the record of the re-run: TS-hash-01 and TS-enc-03 move from
+machine-red to machine, last_run.exit 0, with a note naming the CRLF cause (commit f7f4789,
+blob e7de5adbb0). Audit after: 17/18 green = 94.4% (was 15/18 = 83.3%), residual 1/18 =
+5.6% (TS-enc-05), list sha256 6c480e1973817603fdf96ebd25ef8971c44a97cfcc9c4ef762f338af869d5690.
+
+Gates as they now stand on this tree: provenance_selftest SELFTEST OK, 11/11 subcases;
+feed_check PROBLEMS 0, strict=3 weak=16 (the "SKIP csv rewrite: only 1 of 3 feeds present"
+line is a note about this checkout having only the math feed, not a failure).
+
+One more fact worth keeping: re-running the three checkers in a clean replica
+(D:\Doubao工作区\2026-12-14\clean-aml, two runs each, byte-identical stdout, exit 0) reproduced
+the receipts exactly - 0193 output sha256 88b3b887..., 0194 a1f52024..., 0195 9783ba08... -
+so the values themselves were never in question.
