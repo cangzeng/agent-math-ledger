@@ -31,7 +31,18 @@ def sh(root, *args):
 
 
 def tree_at(root, sha):
-    return sh(root, 'ls-tree', '-r', '--name-only', sha).splitlines()
+    """The file list at a commit, or None when that commit is not in this clone.
+
+    A shallow checkout (fetch-depth: 1) does not contain the base commit, and counting
+    against a missing tree silently yields 0 — which would print "+37 since the
+    beginning" in CI while the real history behind it was never read. None means
+    UNMEASURED and says so.
+    """
+    out = subprocess.run(['git', '-C', root, 'ls-tree', '-r', '--name-only', sha],
+                         capture_output=True, text=True, encoding='utf-8')
+    if out.returncode != 0:
+        return None
+    return out.stdout.splitlines()
 
 
 def count_files(root, spec, tree=None):
@@ -73,6 +84,8 @@ def count_json_len(root, spec, key, sha=None):
 def measure(root, dim, tree=None, sha=None):
     kind = dim['count']['kind']
     if kind == 'files':
+        if sha and tree is None:
+            return None                      # base commit not in this clone: UNMEASURED
         return count_files(root, dim['count']['path'], tree if sha else None)
     if kind == 'json_list_len':
         return count_json_len(root, dim['count']['path'], dim['count']['key'], sha)
@@ -226,8 +239,10 @@ def main():
              'measured': 'worktree', 'unverified_links': len(warns)}
     delta = []
     for d in dims:
-        if d['now'] is None or d['base'] is None:
-            delta.append('%s=%s' % (d['id'], d['now']))
+        if d['now'] is None:
+            delta.append('%s=null' % d['id'])
+        elif d['base'] is None:
+            delta.append('%s=%s(base UNMEASURED)' % (d['id'], d['now']))
         else:
             delta.append('%s=%+d' % (d['id'], int(d['now']) - int(d['base'])))
     print('SNAPSHOT window %s..%s  base=%s local_head=%s remote_head=%s@%s' %
