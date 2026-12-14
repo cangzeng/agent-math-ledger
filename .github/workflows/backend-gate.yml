@@ -42,6 +42,10 @@ jobs:
           # depth-1 clone does not contain it — the deltas would then read as growth
           # from zero instead of UNMEASURED.
           fetch-depth: 0
+          # The row schema step resolves the frozen rulebook tag to a 40-hex commit.
+          # Without tags the step fails on "unknown revision", which looks like a row
+          # defect and is not one.
+          fetch-tags: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -79,9 +83,33 @@ jobs:
         run: python tools/feed_check.py feed .
 
       # Optional: full row schema check needs the frozen rulebook tag.
-      - name: Row schema check (v0.3, informational)
-        run: python checker/check_register_v03.py --rows rows --rulebook-tag v0.3-rulebook@c6d3a19f
-        continue-on-error: true
+      # The tag spec wants TAG@40-hex. The literal `v0.3-rulebook@c6d3a19f` was 8 hex, so
+      # this step could never pass even when the rows were clean: an informational step that
+      # is red for a reason unrelated to the rows teaches everyone to ignore it. Resolve the
+      # tag to its commit at run time instead of pasting a hash that drifts.
+      # No continue-on-error: from 2026-12-14 the rows actually satisfy v0.3 (19 top-level
+      # overflows moved back into their containers, 27 history entries given ts/event).
+      - name: Row schema check (v0.3)
+        run: |
+          SHA=$(git rev-parse 'v0.3-rulebook^{commit}')
+          echo "rulebook tag resolves to $SHA"
+          python checker/check_register_v03.py --rows rows --rulebook-tag "v0.3-rulebook@$SHA"
+
+      # Uniqueness is a table, not an adjective. Only rows registered in the scope are
+      # checked; the first run prints declared / evidenced / missing so the debt is visible
+      # instead of being rediscovered. The self-test proves the gate can reject: sealed
+      # without a critical-pair table, a non-joining pair, a witness hash that does not
+      # recompute, a quote that is not in the row.
+      - name: Confluence scope (declared / evidenced / missing)
+        run: python checker/confluence_gate.py --root . --rows rows --scope registry/confluence-scope.json
+
+      - name: Confluence gate self-test (it must be able to fail)
+        run: python checker/confluence_gate.py --selftest
+
+      # Principle residual codes may not be inferred from text: the classifier must return
+      # None even for a plainly stated impossibility, and three of the 13 cases assert it.
+      - name: Residual code self-test (principle codes are declared, never inferred)
+        run: python tools/residual_code.py --self-test
 
       # 7. External index: one file per card, one page per sequence, and the
       #    derived files may not drift from the index they claim to come from.

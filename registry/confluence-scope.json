@@ -1,0 +1,66 @@
+{
+  "schema": "confluence-scope/v1",
+  "note": "唯一性登记表。只收在命题里声明了唯一性（uniqueness / canonical-form / normal-form）的行，不普查。理由是规则书 Art.18.5 那句：一个无法失败的闸是假绿的制造机——反过来，一个一上来把 200 行全判红的闸是一份弃用通知书。登记制让闸从第一天起既能拒绝也能通过。",
+  "selection_rule": "入口条件只有一条：该行的 proposition_registration 里，声明本身的主语是唯一性（唯一阈值、唯一规范形、唯一最小截断点）。语料引文里出现 uniqueness 不算声明，只是引文。",
+  "entries": [
+    {
+      "row_id": "ROW-2026-0146",
+      "claim": "uniqueness",
+      "basis_quote": "B 卷 7.1：最小截断点 k* 的位置、唯一性与有限判定算法。",
+      "system": {
+        "symbols": "有限链、两条约束、截断点 k*",
+        "rules": [],
+        "rules_reference": null
+      },
+      "critical_pairs": null,
+      "witness": null,
+      "status": "open",
+      "registered_at": "2026-12-14",
+      "missing": "重写系统的规则集没有写下来，因此连临界对的形状都还无法枚举。该行的 refutation_shape 已给出反驳形（同数据两条链给出不同 k*），但那是反驳形，不是临界对表。"
+    },
+    {
+      "row_id": "ROW-2026-0176",
+      "claim": "uniqueness",
+      "basis_quote": "D:§9.3 第二条：一维模型「唯一阈值存在」已证，二维及以上未证",
+      "system": {
+        "symbols": "单调系统、阈值参数、维数 d",
+        "rules": [],
+        "rules_reference": null
+      },
+      "critical_pairs": null,
+      "witness": null,
+      "status": "open",
+      "registered_at": "2026-12-14",
+      "missing": "一维情形已证，二维及以上的唯一性没有规则集，也没有临界对枚举。"
+    },
+    {
+      "row_id": "ROW-2026-0183",
+      "claim": "canonical-form",
+      "basis_quote": "缺少使等号类唯一的多项式层面规范形",
+      "system": {
+        "symbols": "多项式、零点集、等号类、伪乘积",
+        "rules": [],
+        "rules_reference": null
+      },
+      "critical_pairs": null,
+      "witness": null,
+      "status": "open",
+      "registered_at": "2026-12-14",
+      "missing": "规范形存在与否未定；该行自己已声明缺口（缺少使等号类唯一的规范形），但缺的不是声明，是规则集与临界对枚举。"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "row_id": "ROW-2026-0098",
+      "why": "该行原文写明「this is not a uniqueness theorem」——它是否认唯一性，不是声明唯一性。否认不入口。"
+    },
+    {
+      "row_id": "ROW-2026-0233",
+      "why": "uniqueness 出现在 source_quote（语料引文）里，不出现在本行声称的命题里。引文里的词不构成声明。"
+    },
+    {
+      "row_id": "ROW-2026-0102",
+      "why": "该行的对象是「cross-layer confluence ledger」本身（登记格式即交付物），不是一条数学唯一性主张。它是本表的元层，不入口。"
+    }
+  ]
+}
