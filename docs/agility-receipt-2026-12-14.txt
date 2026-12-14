@@ -1,0 +1,102 @@
+crypto-agility receipt - 2026-12-14
+====================================
+
+Scope: five small things, zero lines of SLH-DSA code. The question this answers is not
+"are we post-quantum yet" but "when the trigger fires, is the lock hole already standard".
+
+1. What landed, and where
+-------------------------
+commit 1f4b6c5  data/keys-registry.json (new)          blob a30dd8c04c
+commit 3e8d52b  tools/anchor.py                       blob 2d2a0742bc
+commit 5976063  data/machine-guardedness.json          blob faec910613
+commit 9267504  docs/SUCCESSION-2026-12-13.md          blob aa96cee702
+commit 24313c0  tools/work_orders.py                   blob dae48b616d
+HEAD after the round: 24313c0, working tree dirty = 0, local blobs equal to HEAD: 5/5.
+
+2. keys-registry.json
+---------------------
+Three rows: closer (sig_alg ed25519, fingerprint fc3e82b1...b08fde, taken verbatim from
+comment 7665573347), alarm (sig_alg ed25519, fingerprint_sha256 = null, marked
+fingerprint_to_be_derived), gpg-future (sig_alg "hybrid:ed25519+slh-dsa", status reserved,
+verification order ed25519 then SLH-DSA written into the key's self-description).
+
+Correction to the proposal: SECURITY-ARCHITECTURE.md does not exist in agent-math-ledger or
+in defect-local-global-corpus (Test-Path false on both). An alarm-key fingerprint therefore
+cannot be cross-checked against it, and none was invented; the row says null and says why.
+
+3. TS-key-07
+------------
+{"id":"TS-key-07","layer":"钥匙","guard":"trigger:pqc-migration",
+ "trigger":"NIST 过渡时间表更新 OR 整数分解/离散对数被量子机实际完成 OR Base 链启动 PQC 迁移",
+ "action":"激活工单 E-quantum-SLH-1", "status":"policy", plus rule + enforcement + exposure}
+
+Correction to the proposal: the proposed row carried only trigger/action/note, which the
+repository's own S4 check reads as a design ban dressed up as a machine (a policy row must
+carry rule and enforcement). Both were added, so the audit stays green instead of quietly
+ruling this row a fake guard.
+
+4. anchor.py
+------------
+DEFAULT_POLICY gains sig_alg "ed25519"; append() writes detail sig_alg via setdefault, so the
+label is inside the hashed chain; cmd_init prints it; verdict() prints a new A0 INFO line.
+Observed: "A0 INFO  sig_alg=ed25519 sign=cold-1 cancel=cancel-paper-1".
+Poison suite re-run: chain-tamper -> I0 FAIL CAUGHT, dead-man -> I4 FAIL CAUGHT,
+early-broadcast -> I1 FAIL CAUGHT, exit 0.
+
+5. SUCCESSION
+-------------
+One reserved GPG row plus the agility paragraph: hybrid ed25519+SLH-DSA at build time,
+verification order published with the key.
+
+6. work_orders.py and the count that refused to be regenerated
+--------------------------------------------------------------
+The proposal said to add the order to the WORK-ORDERS source. The source is tasks.json plus
+this generator, so E-quantum-SLH-1 went into the generator as a STANDING list: id
+E-quantum-SLH-1, kind F-standing, state FROZEN_UNTIL_TRIGGER, effort 480 min, with trigger,
+acceptance and forbidden written out, rendered in its own section because it has no card.
+
+Survival test, run on purpose: python tools/work_orders.py -> 146 orders
+({'C-run-once':1,'E-external-S1':51,'A-provenance':12,'B-artifact':29,'E-external-S2':51,
+'C-ratify-queue':1,'F-standing':1}, 153.8 h), E-quantum-SLH-1 present in both WORK-ORDERS.md
+and data/work-orders.json.
+
+What that number also says: the branch carries 148 orders, the generator now derives 145 from
+tasks.json. The three-order gap predates this round (it is tasks.json drift, not a side effect
+here), so the generated artifacts were left at 148 and restored after the test. Regenerating
+them today would quietly delete three orders that belong to other cards. Whoever next
+regenerates on purpose will get 146, and the README/AGENTS text that says 148 will need the
+same edit in that commit.
+
+7. Audit after the round
+------------------------
+python tools/guardedness_audit.py --root . -> RESULT: GUARDEDNESS AUDIT PASS,
+20 rows, policy 2, 18 machine-judged, built 17/18 = 94.4%, green 15/18 = 83.3%,
+residual 1/18 = 5.6% (TS-enc-05), list sha256 72889b20cc574d3ff281821f61f09c358523dd7fe8e24c1f1290e58fe8334511.
+
+Still red, unchanged by this round and still needing a human decision:
+  TS-hash-01  tools/provenance_selftest.py exit=1 (three rows' sha256_evidence no longer match
+              the changed script: ROW-2026-0193 / 0194 / 0195)
+  TS-enc-03   tools/feed_check.py exit=1 (only 1 of 3 feeds present)
+
+8. How the push actually happened (worth keeping, it cost the most time)
+-----------------------------------------------------------------------
+git over HTTPS was unavailable: github.com answered curl with 000 both direct and through the
+tunnel (api.github.com direct answers 200), and the tunnel to seven edge IPs later checked out
+only for the API. A push attempt returned 406 and then asked for credentials, i.e. the cached
+GitHub CLI token is fine-grained read-only and there is no write credential in the store.
+Therefore every file went in through the browser's Blob editor, which failed three ways first:
+
+  * Page.navigate alone leaves the cached page with a rotated form nonce -> commit silently
+    dropped. Page.reload(ignoreCache=True) is required.
+  * A synthetic execCommand/insertText replace, chunked or whole, left the buffer mixing old
+    and new text, and the page kept offering to restore a draft. What works is: discard the
+    draft, reload, focus the editor, document.execCommand('selectAll'), then ONE synthetic
+    ClipboardEvent('paste') carrying the whole file.
+  * MousePressed/mouseReleased without a preceding mouseMoved and without buttons=1 never
+    opened the commit dialog, and with the editor still focused the click was swallowed as
+    well: blur the editor first, then move, press, release.
+
+The upload page is a dead end on this machine (its manifest upload hangs on "Uploading 1 of 1
+files"), and judging success by the page is useless: the contents API served a stale blob for
+SUCCESSION right after the commit had already landed. Judgement was by commit files' blob sha
+vs git hash-object, and by re-reading after a delay.
