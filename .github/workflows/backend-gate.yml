@@ -114,3 +114,19 @@ jobs:
         run: |
           python tools/env_drift_check.py --selftest
           python tools/registrar_presence.py --selftest
+
+      # 12. Write uniqueness. A retry that does not first ask "is the remote
+      #     already this exact content" is a licence to double-post; the same
+      #     silent failure mode that puts a CRLF worktree at odds with its blob
+      #     also produces duplicated comments. Offline cases only here (the
+      #     comment channel needs the network).
+      - name: Write-uniqueness guard self-test (duplicate writes refused)
+        run: python tools/guard_dupe.py --selftest
+
+      # 13. Supply thermometer. Not a gate: a thin strict share is a fact about
+      #     who supplies evidence, not a build error, and any change that raises
+      #     it without new evidence is index massage. It prints one line so the
+      #     number is visible on every run instead of being rediscovered.
+      - name: Supply meter (informational, never a target)
+        run: python tools/supply_meter.py .
+        continue-on-error: true
