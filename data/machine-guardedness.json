@@ -186,6 +186,19 @@
       "rule": "身份绑定密钥（closer / 未来 GPG）保持单钥离线；阈值化会改写签名语义——2-of-3 签出的 closer 不指向任何单一签署人。",
       "enforcement": "评审（清单审 + 契约审），不做机器检查：机器化它等于把语义禁令当成可优化项",
       "status": "policy"
+    },
+    {
+      "id": "TS-key-07",
+      "layer": "密钥",
+      "name": "签名算法 PQC 迁移（触发器，非工程）",
+      "guard": "trigger:pqc-migration",
+      "trigger": "NIST 过渡时间表更新 OR 整数分解/离散对数被量子机实际完成 OR Base 链启动 PQC 迁移",
+      "action": "激活工单 E-quantum-SLH-1",
+      "rule": "触发器三条件未成真前，SLH-DSA 集成一行不写：提前施工是负债，不是防御。签名字段先做成通用锁孔（sig_alg），换锁的订单先挂在 WORK-ORDERS。",
+      "enforcement": "季度审计核 trigger 三条件的公开读数；任一成真时本行由 policy 转 active 并激活工单，转换本身记账。已锚定历史额外受链时间戳保护，攻击者无法回写过去。",
+      "exposure": "closer 钥一次性近端使用；报警钥被伪造=可恢复的 DoS；锚定钱包敞口 ≤$20（I5 锁定）",
+      "status": "policy",
+      "note": "暴露面按现值定，不按五年后定。"
     }
   ],
   "coverage": { "total": null, "policy": null, "guarded_properties": null, "machine": null, "machine_red": null, "human": null, "absent": null,
