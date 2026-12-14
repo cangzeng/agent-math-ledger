@@ -1,13 +1,13 @@
 # ITERATION 2026-12-14 — 迭代账（机器生成）
 
-窗口 2026-12-12 → 2026-12-14；base `b32dd18` → local head `5cb9068`；remote head `351c2ec` 采样于 2026-12-14T04:13:51Z。
+窗口 2026-12-12 → 2026-12-14；base `b32dd18` → local head `1bba2b4`；remote head `1bba2b4` 采样于 2026-12-14T05:13:08Z。
 
 | 类 | id | 名称 | base | now | 证据来源 |
 |---|---|---|---|---|---|
 | 产出 | D-tools | 工具在役数（tools/*.py） | 26 | 37 | `tools/*.py` |
 | 产出 | D-checkers | 校验脚本数（checker/*.py） | 19 | 20 | `checker/*.py` |
 | 产出 | D-rows | 登记行数（rows/*.json） | 203 | 203 | `rows/*.json` |
-| 产出 | D-docs | 文档数（docs/*.md） | 66 | 77 | `docs/*.md` |
+| 产出 | D-docs | 文档数（docs/*.md） | 66 | 78 | `docs/*.md` |
 | 产出 | D-data | 机读登记件数（data/*.json） | 12 | 16 | `data/*.json` |
 | 产出 | D-guards | 安全属性条数（guardedness properties） | null | 21 | `data/machine-guardedness.json → properties` |
 | 产出 | D-orders | 工单数（work-orders.orders） | 148 | 148 | `data/work-orders.json → orders` |

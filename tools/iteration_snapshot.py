@@ -191,12 +191,26 @@ def main():
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--verify-links', action='store_true')
     ap.add_argument('--as-of', default=None,
-                    help='block date, YYYY-MM-DD; defaults to today. Only for testing a '
-                         'later day in a scratch copy - the real registry rolls itself.')
+                    help='block date, YYYY-MM-DD; defaults to today. Scratch copies only.')
+    ap.add_argument('--scratch', action='store_true',
+                    help='declare this tree a scratch copy; required, together with a '
+                         'data/.scratch marker, before --as-of is honoured.')
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     spec_path = os.path.join(root, 'data', 'iteration-registry.json')
     reg = json.load(open(spec_path, encoding='utf-8'))
+
+    # --as-of exists to test a later day without waiting for it. It must never touch the
+    # real registry: a hand-supplied date in the canonical tree is a forged snapshot, and
+    # a discipline enforced only by a help string gets forgotten. Two keys: the flag and
+    # a marker file that a real checkout has no reason to contain.
+    if a.as_of:
+        marker = os.path.join(root, 'data', '.scratch')
+        if not (a.scratch and os.path.isfile(marker)):
+            print('REFUSE: --as-of is for scratch copies only. '
+                  'Both --scratch and data/.scratch are required; this tree has '
+                  'marker=%s, flag=%s' % (os.path.isfile(marker), a.scratch))
+            return 4
     as_of = a.as_of or datetime.now().strftime('%Y-%m-%d')
 
     head = sh(root, 'rev-parse', 'HEAD')[:7]
