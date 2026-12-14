@@ -130,3 +130,11 @@ jobs:
       - name: Supply meter (informational, never a target)
         run: python tools/supply_meter.py .
         continue-on-error: true
+
+      # 14. Iteration thermometer. Not a gate either: it observes how fast ideas
+      #     became artifacts, and a slow week is a fact about supply, not a build
+      #     error. Dry run only - it prints one weekly line and must never rewrite
+      #     the registry inside CI.
+      - name: Iteration meter (informational, weekly accounting)
+        run: python tools/iteration_snapshot.py --root .
+        continue-on-error: true
