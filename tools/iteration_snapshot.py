@@ -213,8 +213,11 @@ def main():
         hist.append(block)
         reg['history'] = hist
         reg['snapshot'] = block['window']['to']
-        json.dump(reg, open(spec_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-        open(spec_path, 'a', encoding='utf-8').write('\n')
+        # LF, always: a CRLF registry would hash differently from its blob and
+        # look like a red gate that is not one (the §11.8 lesson).
+        json.dump(reg, open(spec_path, 'w', encoding='utf-8', newline='\n'),
+                  ensure_ascii=False, indent=2)
+        open(spec_path, 'a', encoding='utf-8', newline='\n').write('\n')
         print('  wrote %s (history blocks: %d)' % (spec_path, len(hist)))
         render_md(reg, block, root)
     return 0 if not fails else 1
