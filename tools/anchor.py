@@ -45,6 +45,9 @@ DEFAULT_POLICY = {
     "timelock_hours": 48,
     "heartbeat_hours": 36,
     "max_exposure_usd": 20.0,
+    # crypto-agility: the algorithm is data, not a constant in the verifier. A future
+    # migration changes this string and the event field, never the receipt format.
+    "sig_alg": "ed25519",
     "sign_authorities": ["cold-1"],
     "cancel_authorities": ["cancel-paper-1"],
 }
@@ -93,13 +96,17 @@ def chain_hash(prev, ev):
 
 def append(st, actor, action, item=None, detail=None, ts=None):
     prev = st["events"][-1]["hash"] if st["events"] else "GENESIS"
+    detail = dict(detail or {})
+    # Every event names the algorithm that will sign it. Inside `detail` it is covered by
+    # the chain hash, so an algorithm label cannot be swapped after the fact.
+    detail.setdefault("sig_alg", st.get("policy", {}).get("sig_alg", "ed25519"))
     ev = {
         "seq": len(st["events"]) + 1,
         "ts": ts or now_iso(),
         "actor": actor,
         "action": action,
         "item": item,
-        "detail": detail or {},
+        "detail": detail,
     }
     ev["prev"] = prev
     ev["hash"] = chain_hash(prev, ev)
@@ -189,10 +196,16 @@ def check(st, now=None):
     return out
 
 
-def verdict(rows):
+def verdict(rows, st=None):
     fails = [r for r in rows if r[1] == "FAIL"]
     for code, v, note in rows:
         print("  %-4s %-5s %s" % (code, v, note))
+    if st is not None:
+        pol = st.get("policy", {})
+        print("  A0   INFO  sig_alg=%s sign=%s cancel=%s"
+              % (pol.get("sig_alg", "ed25519"),
+                 ",".join(pol.get("sign_authorities", [])),
+                 ",".join(pol.get("cancel_authorities", []))))
     print("  RESULT:", "BLOCKED" if fails else "CLEAR")
     return 1 if fails else 0
 
@@ -209,9 +222,9 @@ def cmd_init(a):
     }
     append(st, a.actor, "init", None, {"policy": st["policy"]}, ts=a.now)
     save(a.dir, st)
-    print("initialised %s (timelock %dh, heartbeat %dh, ceiling $%.2f)"
+    print("initialised %s (timelock %dh, heartbeat %dh, ceiling $%.2f, sig_alg %s)"
           % (path(a.dir), st["policy"]["timelock_hours"], st["policy"]["heartbeat_hours"],
-             st["policy"]["max_exposure_usd"]))
+             st["policy"]["max_exposure_usd"], st["policy"]["sig_alg"]))
     return 0
 
 
@@ -266,7 +279,7 @@ def cmd_broadcast(a):
     rows = check(st, a.now)
     if any(r[1] == "FAIL" for r in rows):
         print("REFUSED — the gate is not clear:")
-        verdict(rows)
+        verdict(rows, st)
         return 2
     if it["state"] != "queued":
         print("REFUSED: state is %s" % it["state"])
@@ -288,7 +301,7 @@ def cmd_broadcast(a):
 
 def cmd_check(a):
     st = load(a.dir)
-    return verdict(check(st, a.now))
+    return verdict(check(st, a.now), st)
 
 
 def cmd_poison(a):
