@@ -114,3 +114,4 @@
 
 1. **`ssh-keygen -N '""'` 在 PowerShell 里会把两个双引号当成口令本体**，钥变成有口令的；后果是 `ssh` 明明打印 "Server accepts key"，紧接着仍是 `Permission denied (publickey)`——因为 `BatchMode=yes` 下无法提示输口令，签名根本没发出去。判别法：`ssh-keygen -y -P '' -f <钥>` 若报 `incorrect passphrase` 就是被包了口令。去口令：`ssh-keygen -p -P '""' -N '' -f <钥>`。
 2. **本仓原本是浅克隆**，直接推到新远端会 `remote rejected ... (shallow update not allowed)`。先 `git fetch --unshallow <原远端>` 补全历史再推。
+3. **仓内原有的 `core.sshCommand` 会劫持所有远端**：本仓曾设 `core.sshCommand = ssh -p 443 -i …id_ed25519_gh`，于是推 codeberg 时也被强制走 443 端口与 github 的钥，报 `Connection closed by 217.197.84.140 port 443`。环境变量 `GIT_SSH_COMMAND` 能临时压住它，所以先前用环境变量推成功、去掉后就失败。根治办法：删掉 `core.sshCommand`，把端口与钥按 Host 段分工写进 `~/.ssh/config`（`Host ssh.github.com` 用 443 + `id_ed25519_gh`；`Host codeberg.org` 用 22 + `id_ed25519_codeberg`）。现已如此，两个远端在无任何环境变量下均可读：`gh-ssh` 与 `codeberg` 都是 `80db45d29cdb7437dac78eb101efa95633777f97`。
