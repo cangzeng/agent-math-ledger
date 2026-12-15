@@ -99,3 +99,18 @@
 - 第 1 / 6 步引用的 `anchors.json`——**不存在**；三仓 grep `sepolia|base-mainnet` 命中 0，无任何测试网或主网批次记录。
 
 所以 §2 目前是设计稿，不是可执行程序：照它操作会在第 2 步停住。停不是失败，但把不可执行的程序写成可执行的口吻，就是负债。补件时点：主网锚定施工单 ① 的写侧。
+
+### 7.4 镜像（第二个托管点，2026-12-15 建立）
+
+| 项 | 读数 |
+|---|---|
+| 远端 | 名为 `codeberg`，仓库 `cangzeng/agent-math-ledger`，**私有** |
+| 传输 | 只有 22 端口 SSH 可用；`ssh.codeberg.org:443` DNS 解析失败，`codeberg.org` 的 HTTPS 在本机被掐（rc=56），故无 443 备用入口 |
+| 专用钥 | `id_ed25519_codeberg`，指纹 `SHA256:XNV0Shz3a1Br+M/Mom8zBLpNvIK6Qs2ISc+PDAA9xHo`，**无口令**，ACL 仅本人读写。与 §7.1 的签名钥用途分离，互不代偿 |
+| 首次推送 | 975 个提交全量；远端 `refs/heads/main` = `7b7538131d5f387baeed87fd199f3ad81217777b`，与本地逐字符相同 |
+| 恢复方式 | 本机全损时：`git clone git@codeberg.org:cangzeng/agent-math-ledger.git`，然后按 §7.2 取出签名钥 |
+
+两个当场踩到的坑，写下来省下一次：
+
+1. **`ssh-keygen -N '""'` 在 PowerShell 里会把两个双引号当成口令本体**，钥变成有口令的；后果是 `ssh` 明明打印 "Server accepts key"，紧接着仍是 `Permission denied (publickey)`——因为 `BatchMode=yes` 下无法提示输口令，签名根本没发出去。判别法：`ssh-keygen -y -P '' -f <钥>` 若报 `incorrect passphrase` 就是被包了口令。去口令：`ssh-keygen -p -P '""' -N '' -f <钥>`。
+2. **本仓原本是浅克隆**，直接推到新远端会 `remote rejected ... (shallow update not allowed)`。先 `git fetch --unshallow <原远端>` 补全历史再推。
