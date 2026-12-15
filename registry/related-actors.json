@@ -1,0 +1,28 @@
+{
+  "schema": "related-actors/v1",
+  "declared_at": "2026-12-15",
+  "declared_by": "cangzeng",
+  "what_this_is": "A declaration list, not a proof of identity. `tools/day45_shape.py` subtracts these actors from the external counts; nothing else in the register changes.",
+  "rule_it_implements": "docs/FALSIFICATION-PREREGISTER.md, definitions of external fork / external PR: an account under registrar control, or a fork carrying registrar-authored commits, does not count as external. The clause was frozen 2026-11-28, before the first external artifact; this file only supplies the names the clause needs, so that the count is a lookup and not a judgement call made after the fact.",
+  "declared_before": "day-45 checkpoint 2027-01-12T00:57:51Z (docs/PROBE-T0.md) — declared 28 days ahead of the checkpoint",
+  "actors": [
+    {
+      "login": "ziqingsuper",
+      "relation": "registrar-alternate",
+      "scored_as": "registrar",
+      "declared_at": "2026-12-15",
+      "evidence": [
+        "an OAuth token for this account is stored in the registrar's own Windows credential manager on the registrar's machine (`git credential fill` for github.com returns this login with scopes gist, repo, workflow); a third party's token does not sit in another person's DPAPI store",
+        "forks of all three ledgers were created within 2 minutes of one another on 2026-12-12 (10:12Z, 10:14Z, 10:14Z)",
+        "its PRs carry this register's own row schema and receipt format, and one of them re-derives the registrar's PHY-0003 material debt from the registrar's own harness",
+        "mirror of agent-physics-ledger/registry/related-actors.json, declared 2026-12-15"
+      ],
+      "not_claimed": [
+        "that this is proven to be the same person; it is declared, and the declaration — not a proof — is what the exclusion rests on",
+        "that the account's work is worthless or should be deleted; it is excluded from the external count, not from the record",
+        "that any other account is related; only logins listed here are subtracted"
+      ]
+    }
+  ],
+  "how_to_add": "append an actor with evidence, bump declared_at, commit. An actor with no evidence entry is not subtracted — the tool reads only this file, and only logins in it."
+}
