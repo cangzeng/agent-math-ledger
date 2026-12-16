@@ -4442,6 +4442,23 @@
       "residual_code": null
     },
     {
+      "card_id": "ROW-2026-0243/T1-enumerate",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0243",
+      "title": "在有限格 L 上，单调收缩算子 F1、F2 不交换时，gfp(F1∘F2) 与 gfp(F1∧F2) 之差（文中的“loss of order”）是否有简洁的结构刻画？这个差能有多大（两终点的格距离，或交替迭代超过 meet 的步数）？原文报告在其三对测试例上差为 0，构造与结构",
+      "statement_en": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, and how large can it be (lattice distance, or the number of steps by which the alternating iteration exceeds the meet)? The paper reports the difference vanishes on its three tested pairs and leaves construction and description open.",
+      "class": "S",
+      "t_seconds": null,
+      "command": "python3 checker/noncommuting_loss_0243.py",
+      "expected_output": "B3_OPERATORS=216 B3_PAIRS=46656 STRICT_GAP_PAIRS=0 MAX_DISTANCE=0",
+      "expected_sha256": null,
+      "state": "ADMISSIBLE",
+      "missing": null,
+      "read": "rows/ROW-2026-0243.json",
+      "residual_code": null
+    },
+    {
       "card_id": "ROW-2026-0244/A1-artifact",
       "register": "math",
       "kind": "certificate",
@@ -4542,5 +4559,5 @@
       "residual_code": null
     }
   ],
-  "count": 211
+  "count": 212
 }

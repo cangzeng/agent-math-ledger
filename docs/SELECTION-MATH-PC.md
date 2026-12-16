@@ -21,9 +21,20 @@ math 行 + 1 条 physics 行，但均属其他 series，逐条比对无同题。
 ## S2 证据形
 
 每条给 `settlement_certificate_class = Pi`、`refutation_shape`、`failure_branch_pays`、
-`d_deficit = 0`；`protocol_slots` 为一条 artifact slot（`status: open`），
+`d_deficit = 0`；`protocol_slots` 初版为一条 artifact slot（`status: open`），
 `material_debt: true`，`missing[]` 逐条点名缺项（证明/见证/枚举脚本/定义包）。
 `acceptance_sha256` 约定：对该行 `acceptance_predicate` 的 UTF-8 文本取 sha256。
+
+**2026-12-16 补记（PC-01 成品卡）**：`ROW-2026-0243` 追加了第二条槽 `T1-enumerate`
+（`class: enumerate`，`material_debt: false`）：`checker/noncommuting_loss_0243.py`
+在 B3 上穷举全部 216 个单调收缩算子、校验全部 46,656 个有序对，输出
+`B3_OPERATORS=216 B3_PAIRS=46656 STRICT_GAP_PAIRS=0 MAX_DISTANCE=0`；干净副本（无
+`.git`）双跑 exit 0、stdout 逐字节一致，收据 `data/run-proof.json#ROW-2026-0243/T1-enumerate`。
+该槽在 feed 中为 `ADMISSIBLE`（可运行成品卡）；行的 certificate 状态仍是 `SUSPENDED`
+（未声称闭合）。另附 `docs/PC-01-EQUALITY-NOTE.md` 给出 3 行证明：在单调收缩假设下
+`Fix(F1∘F2)=Fix(F1)∩Fix(F2)`，故 `gfp(F1∘F2)=gfp(F1∧F2)`；原文 Note 4.2 的严格
+“loss of order” 在原文自身假设下不可能发生（登记处观察，待独立复核）。其余 5 行仍只有
+artifact slot。
 
 ## S3 去重
 

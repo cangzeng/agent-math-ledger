@@ -70,6 +70,27 @@
         }
       ],
       "est_minutes": null
+    },
+    {
+      "id": "T1-enumerate",
+      "class": "enumerate",
+      "status": "open",
+      "task": "Recompute the exhaustive B3 census: enumerate all monotone contracting operators on B3 (expect 216) and all 46656 ordered pairs; verify gfp(F1 o F2) = gfp(F1 ^ F2) for every pair and report strict-gap count and maximum lattice distance.",
+      "pinned_command": "python3 checker/noncommuting_loss_0243.py",
+      "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+      "expected_output": "B3_OPERATORS=216 B3_PAIRS=46656 STRICT_GAP_PAIRS=0 MAX_DISTANCE=0",
+      "receipt": "data/run-proof.json#ROW-2026-0243/T1-enumerate",
+      "receipt_note": "clean replica (no .git) double run, exit 0, stdout byte-identical, sha256 36fdb02d9cd4b8ff; elapsed 0.14s",
+      "est_minutes": 2,
+      "material_debt": false,
+      "missing": [],
+      "expected_output_provenance": {
+        "source": "derivation",
+        "ref": "checker/noncommuting_loss_0243.py",
+        "sha256_output": "747f4f44ef171942f4648172249666e5bf426f867c98b4268f7176395c963e32",
+        "sha256_evidence": "3fe463d4609b822a52de93f4b9d50b75c09ae6a41d4ba851046419c0cb7d6b51",
+        "note": "exhaustive enumeration over all monotone contracting operators on B3; the script prints the counts itself"
+      }
     }
   ],
   "budget": {
@@ -84,6 +105,12 @@
       "event": "registered",
       "actor": "registrar",
       "note": "post-cybernetics provenance batch; PC-01; math only; open item mined from ATT-23 (series N); material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-16T12:24:35+08:00",
+      "event": "slot_added",
+      "actor": "registrar",
+      "note": "Added runnable finite-certificate slot T1-enumerate (B3 exhaustive 216-operator / 46656-pair census: zero strict gaps); clean-replica double run recorded in data/run-proof.json. Row state unchanged (SUSPENDED); no closure claimed."
     }
   ]
 }
