@@ -1,0 +1,315 @@
+{
+  "ledger": "rules-ledger/v1",
+  "note": "规则供需账。status 只许 live|candidate|retired；candidate 不计入 live 数；retired 必填 retired_reason；pre_window=true 的条目只登记存在，不进任何窗口流量数。回填事实：RULES.md 首行冻结日 2026-11-27；v0.1 标题 FROZEN 2026-11-28；v0.2 的 CHANGELOG 明言只修 checker lane 判定的代码缺陷，未改条文，因此不造退休行；v0.3 的 added 取 v0.3-rulebook tag/提交日 2026-12-04，两份修订案自载 2026-12-05 cutover batch 的条目取 2026-12-05，§X 标题自载 2026-12-05；Art.21 候选自载起草日 2026-12-14，不进 live 数。",
+  "rules": [
+    {
+      "id": "RULES-R1",
+      "title": "字段互斥",
+      "source": "docs/RULES.md#R1",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RULES-R2",
+      "title": "状态转移",
+      "source": "docs/RULES.md#R2",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RULES-R3",
+      "title": "两种核验模式不得混写",
+      "source": "docs/RULES.md#R3",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RULES-R4",
+      "title": "失败定价为零",
+      "source": "docs/RULES.md#R4",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RULES-R5",
+      "title": "机器闸要求",
+      "source": "docs/RULES.md#R5",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RULES-R6",
+      "title": "登记官与验证入口分离",
+      "source": "docs/RULES.md#R6",
+      "added": "2026-11-27",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART1",
+      "title": "Objects",
+      "source": "docs/RULEBOOK-v0.1.md#Article-1",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART2",
+      "title": "Three-value state machine",
+      "source": "docs/RULEBOOK-v0.1.md#Article-2",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART3",
+      "title": "Per-layer markers (anti-theater clause)",
+      "source": "docs/RULEBOOK-v0.1.md#Article-3",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART4",
+      "title": "Certificate types by object class",
+      "source": "docs/RULEBOOK-v0.1.md#Article-4",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART5",
+      "title": "Registrar separation",
+      "source": "docs/RULEBOOK-v0.1.md#Article-5",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART6",
+      "title": "Failure pricing",
+      "source": "docs/RULEBOOK-v0.1.md#Article-6",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART7",
+      "title": "Identity",
+      "source": "docs/RULEBOOK-v0.1.md#Article-7",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART8",
+      "title": "Alignment layers",
+      "source": "docs/RULEBOOK-v0.1.md#Article-8",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART9",
+      "title": "Scoring (frozen weights)",
+      "source": "docs/RULEBOOK-v0.1.md#Article-9",
+      "added": "2026-11-28",
+      "status": "retired",
+      "pre_window": true,
+      "retired": "2026-12-04",
+      "retired_reason": "amended by RULEBOOK v0.3 Art. 9 amendment (scoring)",
+      "superseded_by": "RB-v0.3-ART9"
+    },
+    {
+      "id": "RB-v0.1-ART10",
+      "title": "Trust surface declaration (single-registrar ceiling)",
+      "source": "docs/RULEBOOK-v0.1.md#Article-10",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.1-ART11",
+      "title": "Probe protocol",
+      "source": "docs/RULEBOOK-v0.1.md#Article-11",
+      "added": "2026-11-28",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART0",
+      "title": "First principle of the backend-faithfulness amendment",
+      "source": "docs/RULEBOOK-v0.3.md#Art-0",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-0",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART9",
+      "title": "Art. 9 amendment (scoring, v0.3)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-9",
+      "added": "2026-12-04",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null,
+      "supersedes": "RB-v0.1-ART9"
+    },
+    {
+      "id": "RB-v0.3-ART12",
+      "title": "Conjecture lane (猜想注册道)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-12",
+      "added": "2026-12-04",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART13",
+      "title": "Art. 13 amendment (duel lifecycle, v0.3-fix)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-13",
+      "added": "2026-12-04",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART14",
+      "title": "Repair scoring (修复计分)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-14",
+      "added": "2026-12-04",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART15",
+      "title": "Forbidden organs (UNAMENDABLE)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-15",
+      "origin": "docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md#Art-15",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART16",
+      "title": "Fidelity tiers (auto-verifiable order of every closure)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-16",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-16",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART17",
+      "title": "Multi-backend demand rule (ecosystem, not selection)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-17",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-17",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART18",
+      "title": "Backend scope registry and the d_deficit gate",
+      "source": "docs/RULEBOOK-v0.3.md#Art-18",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-18",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART19",
+      "title": "Forbidden inferences (UNAMENDABLE, same status as Art. 15)",
+      "source": "docs/RULEBOOK-v0.3.md#Art-19",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-19",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-ART20",
+      "title": "Dual-channel across logic bases",
+      "source": "docs/RULEBOOK-v0.3.md#Art-20",
+      "origin": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md#Art-20",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.3-X-MODE",
+      "title": "§X Mode-Transition Amendment",
+      "source": "docs/RULEBOOK-v0.3.md#X",
+      "added": "2026-12-05",
+      "status": "live",
+      "pre_window": true,
+      "retired": null,
+      "retired_reason": null
+    },
+    {
+      "id": "RB-v0.4-ART21",
+      "title": "Art. 21 外部计价声称（预注册草案）",
+      "source": "docs/RULEBOOK-v0.4-CANDIDATE-ART21-EXTERNAL-VALUE-CLAIMS.md#Art-21",
+      "added": "2026-12-14",
+      "status": "candidate",
+      "pre_window": false,
+      "retired": null,
+      "retired_reason": null
+    }
+  ]
+}

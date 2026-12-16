@@ -194,3 +194,12 @@ jobs:
           done
           echo "shape_lint: canonical PASS, poison 3/3 FAIL"
         continue-on-error: true
+
+      # 16. Rules-supply ledger (bureaucratization detector). A live/candidate
+      #     rule must point at an existing source, a retired rule must carry a
+      #     reason, and every Art. in RULEBOOK-v0.3 must be registered. This is
+      #     a real gate: the ledger is allowed to fail when it drifts.
+      - name: Rules balance lint (bureaucratization detector)
+        run: |
+          python tools/rules_lint.py --root .
+          python tools/rules_lint.py --selftest

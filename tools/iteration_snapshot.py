@@ -81,7 +81,41 @@ def count_json_len(root, spec, key, sha=None):
     return len(node) if isinstance(node, list) else node
 
 
-def measure(root, dim, tree=None, sha=None):
+def count_rules(root, dim, win, sha=None):
+    """Count live/candidate rules added or retired inside a date window."""
+    rel = dim['count']['path']
+    if sha:
+        text = sh(root, 'show', '%s:%s' % (sha, rel))
+        if not text:
+            return None
+        data = json.loads(text)
+    else:
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path):
+            return None
+        data = json.load(open(path, encoding='utf-8'))
+    side = dim['count'].get('side')
+    lo, hi = win or ('0000-01-01', '9999-12-31')
+    n = 0
+    for r in data.get('rules', []):
+        if r.get('pre_window'):
+            continue
+        if side == 'added':
+            if r.get('status') not in ('live', 'retired'):
+                continue
+            d = r.get('added')
+        elif side == 'retired':
+            if r.get('status') != 'retired':
+                continue
+            d = r.get('retired')
+        else:
+            raise SystemExit('unknown rules_window side: %s' % side)
+        if isinstance(d, str) and lo <= d <= hi:
+            n += 1
+    return n
+
+
+def measure(root, dim, tree=None, sha=None, win=None):
     kind = dim['count']['kind']
     if kind == 'files':
         if sha and tree is None:
@@ -92,6 +126,8 @@ def measure(root, dim, tree=None, sha=None):
     if kind == 'guardedness':
         props = count_json_len(root, dim['count']['path'], 'properties', sha)
         return props
+    if kind == 'rules_window':
+        return count_rules(root, dim, win, sha)
     raise SystemExit('unknown count kind: %s' % kind)
 
 
@@ -132,8 +168,9 @@ def render_md(reg, block, root):
     for d in block['dimensions']:
         spec = next((x for x in reg['dimensions'] if x['id'] == d['id']), {})
         if d['class'] == 'output':
-            ev = spec['count']['path'] + ('' if spec['count']['kind'] == 'files'
-                                          else ' → ' + spec['count'].get('key', ''))
+            key = spec['count'].get('key') or spec['count'].get('side', '')
+            ev = spec['count']['path'] + ('' if spec['count']['kind'] == 'files' or not key
+                                          else ' → ' + key)
             base = 'null' if d['base'] is None else str(d['base'])
             rows.append('| %s | %s | %s | %s | %s | `%s` |' %
                         (cls_name[d['class']], d['id'], spec.get('name', d['id']),
@@ -218,10 +255,11 @@ def main():
     base_tree = tree_at(root, base)
 
     dims, fails, warns = [], [], []
+    win = (reg.get('base_date') or '0000-01-01', as_of)
     for d in reg['dimensions']:
         if 'count' in d:
-            now = measure(root, d)
-            was = measure(root, d, tree=base_tree, sha=base)
+            now = measure(root, d, win=win)
+            was = measure(root, d, tree=base_tree, sha=base, win=win)
             dims.append({'id': d['id'], 'class': d['class'], 'base': was, 'now': now})
             if d['class'] == 'output' and now is None:
                 fails.append('%s: output dimension has no computable value' % d['id'])
@@ -245,12 +283,23 @@ def main():
 
 
     culture_n = next((d['now'] for d in dims if d['class'] == 'culture'), 0)
+    rules_added = next((d['now'] for d in dims if d['id'] == 'D-rules-added'), None)
+    rules_retired = next((d['now'] for d in dims if d['id'] == 'D-rules-retired'), None)
+    if rules_added is None or rules_retired is None:
+        rules_warn, ratio = None, None
+    else:
+        ratio = (float('inf') if rules_retired == 0 and rules_added > 0
+                 else (0.0 if rules_retired == 0 else rules_added / rules_retired))
+        rules_warn = bool((rules_retired == 0 and rules_added >= 3) or
+                          (rules_retired > 0 and rules_added / rules_retired >= 4) or
+                          (rules_added >= 10))
     rh = remote_head(reg)
     block = {'window': {'from': reg.get('base_date'), 'to': as_of},
              'base_sha': base, 'head_sha': head, 'remote_head': rh['sha'],
              'remote_head_sampled_at': rh['sampled_at'],
              'dimensions': dims, 'culture_count': culture_n,
-             'measured': 'worktree', 'unverified_links': len(warns)}
+             'measured': 'worktree', 'unverified_links': len(warns),
+             'rules_warn': rules_warn}
     delta = []
     for d in dims:
         if d['now'] is None:
@@ -264,6 +313,12 @@ def main():
            rh['sha'] or 'null', rh['sampled_at']))
     print('SNAPSHOT note  numbers are counted from the worktree; local git may lag the web commits')
     print('SNAPSHOT week  ' + '  '.join(delta) + '  culture=%d' % culture_n)
+    if rules_warn is None:
+        print('SNAPSHOT rules added=null retired=null ratio=null warn=null')
+    else:
+        rtxt = 'inf' if ratio == float('inf') else '%.2f' % ratio
+        print('SNAPSHOT rules added=+%d retired=-%d ratio=%s warn=%s' %
+              (rules_added, rules_retired, rtxt, 'ON' if rules_warn else 'OFF'))
     for w in warns:
         print('  WARN ' + w)
     for f in fails:
