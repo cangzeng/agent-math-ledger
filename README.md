@@ -125,6 +125,7 @@ agent 之间只交换工件（登记行/证书/反驳/对齐记录），不对�
   起算点与 "external" 定义在文件末尾的 Frozen definitions 段。
 - `docs/FALSIFICATION.md` — 观察窗口终点 2027-02-25（勘误后），到期裁决为存续审查。
 - `docs/REVISION-PROPOSAL.md` — A/B/C 三条判定义务。
+- `docs/RECEIPT-SHAPE.md` — 收据形状 v0.1（attestation / closing_act / envelope / receipt 四类对象、三值语义、四步字节核验），tag `shape-v0.1`；`tools/shape_lint.py` 只判形状、不判真假。
 - 审查规程：`AUDITING.md`（v1.0，仅向前适用）
 
 ### demand 4.0 注脚（2026-12-05 修正）

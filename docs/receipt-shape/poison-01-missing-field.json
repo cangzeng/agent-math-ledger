@@ -1,0 +1,11 @@
+{
+  "shape": "receipt-shape/v0.1",
+  "kind": "attestation",
+  "actor": "cangzeng",
+  "created_at": "2026-12-10",
+  "anchor": {"comment_id": 7577907932},
+  "subject": {"repo": "arc-open-governance/agent-consequence-challenge", "issue": 6, "comment": 6995418211},
+  "verdict": "VERIFIED",
+  "inputs": [{"ref": "ledger-export.json", "sha256": "44ace320dc1cd1b374280a253db779f8baa3f157e863d5a4aaafc7893bc20674"}],
+  "commands": [{"cmd": "python3 verify-canon-v1.py ledger-export.json", "exit_code": 0}]
+}

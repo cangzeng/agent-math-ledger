@@ -178,3 +178,19 @@ jobs:
       - name: Iteration meter (informational, weekly accounting)
         run: python tools/iteration_snapshot.py --root .
         continue-on-error: true
+
+      # 15. RECEIPT-SHAPE v0.1 (informational). A file that opts in by declaring
+      #     "shape": "receipt-shape/v0.1" must carry every required field of its
+      #     kind and at least one public anchor (comment_id | tx_hash | blob_sha).
+      #     The spec's canonical instance passes; the three poison cases under
+      #     docs/receipt-shape/ must FAIL (the lint must be able to fail).
+      - name: Receipt shape lint (informational; poison cases must fail)
+        run: |
+          python tools/shape_lint.py docs/RECEIPT-SHAPE.md docs/receipt-shape/canonical-package7-closing-act.json
+          for f in docs/receipt-shape/poison-*.json; do
+            if python tools/shape_lint.py "$f"; then
+              echo "POISON DID NOT FAIL: $f" && exit 1
+            fi
+          done
+          echo "shape_lint: canonical PASS, poison 3/3 FAIL"
+        continue-on-error: true
