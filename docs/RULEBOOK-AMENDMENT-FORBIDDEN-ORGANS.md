@@ -39,3 +39,9 @@ itself is the diagnosis that the proposer has stopped building a register.
 A forbidden organ that demonstrably (a) increases receipt-grade closures per external
 actor per month AND (b) leaves the three-lane scoreboard readings unchanged, would
 refute this clause. Absent such a Sigma trace, the clause stands.
+
+---
+
+## 规则供需账登记（2026-12-16，非规范标注）
+
+本文件是 Art. 15 并入 v0.3 的提出稿；规范登记在 `docs/RULEBOOK-v0.3.md` 的 `RB-v0.3-ART15`（`live`，`added=2026-12-05`）。本段只增加账务索引，不改变本文件正文；如与正文或 v0.3 有冲突，以 v0.3 为准。

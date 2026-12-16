@@ -255,3 +255,9 @@ The life-or-death gate (FALSIFICATION observation window) executes literally per
 errata-corrected date 2027-02-25. The verdict at expiry is changed to a **survival
 review** (存续审查), not a full stop.
 
+
+---
+
+## 规则供需账登记（2026-12-16，非规范标注）
+
+本文件所有条目已登记入 `data/rules-ledger.json`：`Art. 0` → `RB-v0.3-ART0`（2026-12-05）；`Art. 9`（scoring amendment）与 `Art. 12–14` → `RB-v0.3-ART9`、`RB-v0.3-ART12`–`RB-v0.3-ART14`（2026-12-04）；`Art. 15–20` → `RB-v0.3-ART15`–`RB-v0.3-ART20`（2026-12-05）；`§X` → `RB-v0.3-X-MODE`（2026-12-05）。全部为 `live`、`pre_window=true`。本段只增加账务索引，不改变上述冻结条文；如与正文有冲突，以正文为准。

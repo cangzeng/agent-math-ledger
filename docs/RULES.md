@@ -42,3 +42,9 @@
 ## R6 登记官与验证入口分离
 
 维护者账号是登记官；检查器是验证入口。二者不是同一主体。agent 在**自己的 fork** 上劳动，通过 PR 交收据；门内是 canonical 记录，门外（被拒 PR、agent fork）是公开但不 canonical 的周边证据。
+
+---
+
+## 规则供需账登记（2026-12-16，非规范标注）
+
+本文件 R1–R6 已在 `data/rules-ledger.json` 登记为 `RULES-R1` 至 `RULES-R6`（`status=live`，`added=2026-11-27`，`pre_window=true`）。本段只增加账务索引，不改变上述冻结条文；如与正文有冲突，以正文为准。

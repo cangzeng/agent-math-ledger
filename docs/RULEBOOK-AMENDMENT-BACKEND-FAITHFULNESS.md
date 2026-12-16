@@ -109,3 +109,9 @@ verifying void ledgers).
 verifiable order on some content class" (table entry falls), OR "demonstrate that the
 d_deficit gate rejected a closure where n_required was itself mis-declared low and the
 mis-declaration was gatable at merge time" (gate gains a new checkable input).
+
+---
+
+## 规则供需账登记（2026-12-16，非规范标注）
+
+本文件是 Art. 0 与 Art. 16–20 并入 v0.3 的提出稿；规范登记在 `docs/RULEBOOK-v0.3.md` 的 `RB-v0.3-ART0`、`RB-v0.3-ART16`–`RB-v0.3-ART20`（`live`，`added=2026-12-05`）。本段只增加账务索引，不改变本文件正文；如与正文或 v0.3 有冲突，以 v0.3 为准。

@@ -136,3 +136,9 @@ The register is currently a DEMAND PROBE. Its falsification protocol, with thres
 BEFORE any external artifact was posted, is in FALSIFICATION-PREREGISTER.md. A zero result
 at the protocol's deadline is a RESULT, not a failure of the register: the register archives
 itself and the archive remains public.
+
+---
+
+## 规则供需账登记（2026-12-16，非规范标注）
+
+本文件是 v0.1 的记账修正版；CHANGELOG 明言唯一改动是修 checker 的 lane 判定代码，未新增或修改条文。因此 `data/rules-ledger.json` 不为 v0.2 另造条目；Article 1–11 的规范登记仍为 `RB-v0.1-ART1` 至 `RB-v0.1-ART11`（Article 9 为 `retired`，被 v0.3 Art. 9 修订取代）。本段只增加账务索引，不改变上述冻结条文；如与正文有冲突，以正文为准。
