@@ -115,3 +115,35 @@
 1. **`ssh-keygen -N '""'` 在 PowerShell 里会把两个双引号当成口令本体**，钥变成有口令的；后果是 `ssh` 明明打印 "Server accepts key"，紧接着仍是 `Permission denied (publickey)`——因为 `BatchMode=yes` 下无法提示输口令，签名根本没发出去。判别法：`ssh-keygen -y -P '' -f <钥>` 若报 `incorrect passphrase` 就是被包了口令。去口令：`ssh-keygen -p -P '""' -N '' -f <钥>`。
 2. **本仓原本是浅克隆**，直接推到新远端会 `remote rejected ... (shallow update not allowed)`。先 `git fetch --unshallow <原远端>` 补全历史再推。
 3. **仓内原有的 `core.sshCommand` 会劫持所有远端**：本仓曾设 `core.sshCommand = ssh -p 443 -i …id_ed25519_gh`，于是推 codeberg 时也被强制走 443 端口与 github 的钥，报 `Connection closed by 217.197.84.140 port 443`。环境变量 `GIT_SSH_COMMAND` 能临时压住它，所以先前用环境变量推成功、去掉后就失败。根治办法：删掉 `core.sshCommand`，把端口与钥按 Host 段分工写进 `~/.ssh/config`（`Host ssh.github.com` 用 443 + `id_ed25519_gh`；`Host codeberg.org` 用 22 + `id_ed25519_codeberg`）。现已如此，两个远端在无任何环境变量下均可读：`gh-ssh` 与 `codeberg` 都是 `80db45d29cdb7437dac78eb101efa95633777f97`。
+
+**2026-12-16 干净机器干跑补记**：上面「恢复方式」那一行只给了 Codeberg 的 SSH 地址，而 Codeberg 仓是**私有**的。
+云主机（无凭据、无历史克隆）照原文执行 `git clone git@codeberg.org:cangzeng/agent-math-ledger.git` 回
+`Permission denied (publickey)`（rc=128，1 s），匿名 HTTPS 回 `could not read Username` —— **走 Codeberg 要有 Codeberg 专用钥（在纸质卡上）**。
+**匿名恢复路径**：公开 GitHub 仓 `git clone https://github.com/cangzeng/agent-math-ledger.git`
+（2026-12-16 实测 2 s，HEAD `f17b324`，978 提交，含 `shape-v0.1`、`v0.3-rulebook` tag）。本机全损时先走这一条，或用纸质卡上的 Codeberg 钥。
+
+## 8 2026-12-16 消失干跑、单登记官风险入册、死手测试
+
+**干跑**（云主机 vm，无凭据、无历史克隆；全文 `docs/DRYRUN-DISAPPEARANCE-2026-12-16.md`）
+
+| 步 | 读数 |
+|---|---|
+| 照 §7.4 原句 clone Codeberg | `Permission denied (publickey)`，rc=128，1 s（卡壳点 K1，已在 §7.4 补记修掉） |
+| `git clone https://github.com/cangzeng/agent-math-ledger.git` | OK 2 s；HEAD `f17b3244ce4dd6421842a4d26bb08b9a591e1781`，978 提交，tag `shape-v0.1` 在 |
+| `python3 tools/iteration_snapshot.py --root .` | `RESULT: ITERATION SNAPSHOT PASS` |
+| `python3 tools/guardedness_audit.py --root .` | `RESULT: GUARDEDNESS AUDIT PASS`；机器守卫 18/19，残余 1/19（UNRUN TS-enc-04） |
+| `python3 tools/anchor.py --dir .anchor check` | `no queue at .anchor/queue.json — run: anchor.py init`（§2 不可执行，§7.3 复现） |
+
+**单登记官 = 已知风险（2026-12-16 记）**：第二管理员无候选。机器侧（权限表、双签流程、PQC 共签）在 12-14 基线里；人选侧为空。
+此条入册；day-90 卷宗成卷时引本节。
+
+**死手测试信号**（2026-12-16 08:19 +08，临时目录 `/tmp/dryrun-2026-12-16/deadman/.anchor`，不上链、不动真钥）
+
+- `init` → timelock 48h / heartbeat 36h / ceiling $20.00 / sig_alg ed25519
+- `add a1 --amount 0.01 --to 0x000…0000 --memo "DEAD-MAN TEST SIGNAL 2026-12-16 — not a chain tx — no key touched"` → `broadcast opens 2026-12-18T08:19:49+08:00`
+- `check` 当时 → I0–I6 全 PASS，`I4 PASS heartbeat 0.0h old, 1 queued`，`RESULT: CLEAR`，rc=0
+- `--now 2026-12-17T21:19:49+08:00 check`（+37.0h）→ `I4 FAIL heartbeat 37.0h old, 1 queued — rearm required`，`RESULT: BLOCKED`，rc=1
+- `--now … heartbeat` → `I4 PASS heartbeat 0.0h old, 1 queued`，`RESULT: CLEAR`，rc=0
+
+周期依据：`data/machine-guardedness.json` TS-key-03「心跳 ≤ 36h，负龄算 FAIL」= `tools/anchor.py` 的 `heartbeat_hours=36`。
+「继任页能收到」读的就是 §2 第 5 步同一行数（`last_heartbeat` 写入 `.anchor/queue.json`，事件链 I0 校验通过）。
