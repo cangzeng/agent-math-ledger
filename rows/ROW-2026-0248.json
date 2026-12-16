@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0248",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-06: N Appendix H, open problem (iii) — asynchronous semantics on finite lattices",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "把每步所有算子同时作用的同步迭代，改成异步语义（每步非确定地选一个算子作用）；在有限格上，公平性假设与终点（不动点 / gfp）之间的关系是否可判定？原文指出这是过程理论的旧问题，在有限格上很可能完全可判定，但本文没有展开。",
+    "statement_en": "Under asynchronous semantics (at each step one non-deterministically chosen operator acts), is the relation between fairness assumptions and endpoints (fixed points / gfp) decidable on finite lattices? The paper notes this is an old problem of process theory, which may well be fully decidable on finite lattices, and is not developed there.",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (iii) (several parties and asynchrony).\"",
+    "source_quote": "Open problem (iii) (several parties and asynchrony).",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (iii) (several parties and asynchrony).\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-23.pdf",
+    "volume_pdf_sha256": "d7c5ed81defd0a74d97acaa64636cdf82ead67e71a92b7f7551feaa7afce8643",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "N",
+      "cell": "PC-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "把每步所有算子同时作用的同步迭代，改成异步语义（每步非确定地选一个算子作用）；在有限格上，公平性假设与终点（不动点 / gfp）之间的关系是否可判定？原文指出这是过程理论的旧问题，在有限格上很可能完全可判定，但本文没有展开。",
+    "statement_en": "Under asynchronous semantics (at each step one non-deterministically chosen operator acts), is the relation between fairness assumptions and endpoints (fixed points / gfp) decidable on finite lattices? The paper notes this is an old problem of process theory, which may well be fully decidable on finite lattices, and is not developed there.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a decision procedure (with correctness proof and complexity) for the fairness→endpoint relation on finite lattices, or a reduction proving undecidability in the stated class; a finite counterexample to a proposed fairness characterization is partial.",
+    "failure_branch_pays": "decision procedure + proof, or undecidability reduction with verification on the finite-lattice class.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (iii) (several parties and asynchrony).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Formalize the asynchronous semantics for a finite family of monotone contracting operators on finite lattices, state the fairness assumptions, and decide or characterize the endpoint relation.",
+      "artifact_form": "decision procedure + proof (or undecidability reduction)",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "a proof establishing decidability with an explicit procedure on finite lattices, or an undecidability proof; the scope and fairness notion must be defined before the answer.",
+      "acceptance_sha256": "e180b434fb5674789b9b621a25e6b7f448904e74efbf1a55ac0eb91459cfc605",
+      "material_debt": true,
+      "missing": [
+        "no formal fairness definition pinned on file",
+        "no decision procedure or undecidability reduction",
+        "no finite-lattice test suite for the endpoint relation"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": " full-step family and\nof the trigger family; the former is trivial (exactly the height), the latter involves the\nrandom geometry of trigger sets and may be accessible through the influence spectrum\nof Boolean functions.\nOpen problem (iii) (several parties and asynchrony). Theorem 4.2 extends the inter-\nsection theorem to arbitrarily many parties, but the semantics of all the iterations is still\nsynchronous (at each step every operator acts once). Under asynchronous semantics —\none non-deterministically chosen operator acts per step — the relation between fairness\nassumptions and endpoints is an old problem of process theory, which may well be fully\ndecidable on finite lattices; this ",
+          "sha256": "c603b70b0d03163728744fa84ba4c2355f83b31b047563a85d8d2f0e57410536"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-06; math only; open item mined from ATT-23 (series N); material debt: true (missing receipt artifact)."
+    }
+  ]
+}

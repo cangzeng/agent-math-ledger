@@ -14,7 +14,7 @@ math,ROW-2026-0014,1,ADMISSIBLE,ROW-2026-0014/META-L0,,rows/ROW-2026-0014.json,T
 math,ROW-2026-0015,1,MATERIAL_DEBT,ROW-2026-0015/L2-excl-rigidity,pinned_command | expected_output,rows/ROW-2026-0015.json,T2
 math,ROW-2026-0016,1,ADMISSIBLE,ROW-2026-0016/ALIGN-0001,,rows/ROW-2026-0016.json,T0
 math,ROW-2026-0017,1,ADMISSIBLE,ROW-2026-0017/T3-hunt-P17,,rows/ROW-2026-0017.json,T0
-math,ROW-2026-0018,1,ADMISSIBLE,ROW-2026-0018/T2-manifest,,rows/ROW-2026-0018.json,T0
+math,ROW-2026-0018,1,CLOSED,ROW-2026-0018/closed,,rows/ROW-2026-0018.json,
 math,ROW-2026-0019,1,NOT_A_TASK,ROW-2026-0019/DERIVED-01,,rows/ROW-2026-0019.json,J
 math,ROW-2026-0020,1,NOT_A_TASK,ROW-2026-0020/DERIVED-01,,rows/ROW-2026-0020.json,J
 math,ROW-2026-0021,1,NOT_A_TASK,ROW-2026-0021/DERIVED-01,,rows/ROW-2026-0021.json,J
@@ -89,8 +89,8 @@ math,ROW-2026-0126,1,NOT_A_TASK,ROW-2026-0126/DERIVED-01,,rows/ROW-2026-0126.jso
 math,ROW-2026-0127,1,MATERIAL_DEBT,ROW-2026-0127/DERIVED-01,registrar ratification of the transcribed slot | pinned_command | expected_output,rows/ROW-2026-0127.json,T3
 math,ROW-2026-0128,1,ADMISSIBLE,ROW-2026-0128/DERIVED-01,,rows/ROW-2026-0128.json,T0
 math,ROW-2026-0129,1,NOT_A_TASK,ROW-2026-0129/DERIVED-01,,rows/ROW-2026-0129.json,J
-math,ROW-2026-0130,2,ADMISSIBLE,ROW-2026-0130/Pi-witness-total4 ROW-2026-0130/Pi-list-total5,,rows/ROW-2026-0130.json,T0
-math,ROW-2026-0131,1,CLOSED,ROW-2026-0131/closed,,rows/ROW-2026-0131.json,CLOSED
+math,ROW-2026-0130,1,CLOSED,ROW-2026-0130/closed,,rows/ROW-2026-0130.json,
+math,ROW-2026-0131,1,CLOSED,ROW-2026-0131/closed,,rows/ROW-2026-0131.json,
 math,ROW-2026-0132,1,ADMISSIBLE,ROW-2026-0132/Pi-witness-jacobian,,rows/ROW-2026-0132.json,T0
 math,ROW-2026-0133,1,NOT_A_TASK,ROW-2026-0133/DERIVED-01,,rows/ROW-2026-0133.json,J
 math,ROW-2026-0134,1,ADMISSIBLE,ROW-2026-0134/DERIVED-01,,rows/ROW-2026-0134.json,T0
@@ -199,9 +199,15 @@ math,ROW-2026-0239,1,ARTIFACT_OPEN,ROW-2026-0239/A1-artifact,,rows/ROW-2026-0239
 math,ROW-2026-0240,1,ARTIFACT_OPEN,ROW-2026-0240/A1-artifact,,rows/ROW-2026-0240.json,T3
 math,ROW-2026-0241,1,ARTIFACT_OPEN,ROW-2026-0241/A1-artifact,,rows/ROW-2026-0241.json,T3
 math,ROW-2026-0242,1,ARTIFACT_OPEN,ROW-2026-0242/A1-artifact,,rows/ROW-2026-0242.json,T3
+math,ROW-2026-0243,1,ARTIFACT_OPEN,ROW-2026-0243/A1-artifact,,rows/ROW-2026-0243.json,
+math,ROW-2026-0244,1,ARTIFACT_OPEN,ROW-2026-0244/A1-artifact,,rows/ROW-2026-0244.json,
+math,ROW-2026-0245,1,ARTIFACT_OPEN,ROW-2026-0245/A1-artifact,,rows/ROW-2026-0245.json,
+math,ROW-2026-0246,1,ARTIFACT_OPEN,ROW-2026-0246/A1-artifact,,rows/ROW-2026-0246.json,
+math,ROW-2026-0247,1,ARTIFACT_OPEN,ROW-2026-0247/A1-artifact,,rows/ROW-2026-0247.json,
+math,ROW-2026-0248,1,ARTIFACT_OPEN,ROW-2026-0248/A1-artifact,,rows/ROW-2026-0248.json,
 physics,PHY-0001,1,ADMISSIBLE,PHY-0001/measure,,rows/PHY-0001.json,
 physics,PHY-0002,1,ADMISSIBLE,PHY-0002/measure,,rows/PHY-0002.json,
-physics,PHY-0003,1,MATERIAL_DEBT,PHY-0003/measure,"expected_output | no recorded clean-clone run in data/run-proof-physics.json | tolerance_band: '0 exact rational equality at registered grid points' conflicts with h2(p) being irrational for generic rational p; a finite declared band must be fixed before either implementation is written | checker/test_independent_entropy.py does not exist in the tree | second independent arithmetic path not vendored: n_supplied=2 declared, both paths absent from this repository",rows/PHY-0003.json,
+physics,PHY-0003,1,MATERIAL_DEBT,PHY-0003/measure,no recorded clean-clone run in data/run-proof-physics.json,rows/PHY-0003.json,
 physics,PHY-0004,1,NOT_A_TASK,PHY-0004/measure,"open-problem inventory: no frozen command, sealed slice not registered",rows/PHY-0004.json,
 physics,PHY-0005,1,NOT_A_TASK,PHY-0005/measure,"open-problem inventory: no frozen command, sealed slice not registered",rows/PHY-0005.json,
 physics,PHY-0006,1,NOT_A_TASK,PHY-0006/measure,"open-problem inventory: no frozen command, sealed slice not registered",rows/PHY-0006.json,

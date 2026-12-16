@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0245",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-03: L Conjecture 6.1 — extremal count of minimal coalitions (base gap)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "设 M(n) 为 n 点控制网络中极小 coalition（s-t 极小横截集）个数的最大值，g(m) 为整数分拆极值函数。是否有 M(n) = 1 + g(n−2)，即极值总在串并联网络类内达到？这等价于闭合摘要中 1.4425^n 与 2^n 之间的底数缺口。原文指出若 conjecture 失败，首个反例位于 n=7 与 18 之间，可用全枚举判定。",
+    "statement_en": "Does M(n) = 1 + g(n−2), i.e. is the maximum number of minimal coalitions over n-vertex control networks attained inside the series-parallel class? Equivalently, close the base gap between 1.4425^n and 2^n for the maximum µ(N).",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 6.1 (Explicitly unproved).\"",
+    "source_quote": "Conjecture 6.1 (Explicitly unproved).",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 6.1 (Explicitly unproved).\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-21.pdf",
+    "volume_pdf_sha256": "978afc32e01b80c50eb1733364dd782d08913ed66486c032a98cd5edb0aabb96",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "L",
+      "cell": "PC-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "设 M(n) 为 n 点控制网络中极小 coalition（s-t 极小横截集）个数的最大值，g(m) 为整数分拆极值函数。是否有 M(n) = 1 + g(n−2)，即极值总在串并联网络类内达到？这等价于闭合摘要中 1.4425^n 与 2^n 之间的底数缺口。原文指出若 conjecture 失败，首个反例位于 n=7 与 18 之间，可用全枚举判定。",
+    "statement_en": "Does M(n) = 1 + g(n−2), i.e. is the maximum number of minimal coalitions over n-vertex control networks attained inside the series-parallel class? Equivalently, close the base gap between 1.4425^n and 2^n for the maximum µ(N).",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a network at some n with µ(N) > 1 + g(n−2), verified by exact counting (a first counterexample is expected between n = 7 and 18 per the paper), or a proof that M(n) = 1 + g(n−2) for all n.",
+    "failure_branch_pays": "exact counting receipt for the counterexample network, or a complete proof.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 6.1 (Explicitly unproved).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide M(n) = 1 + g(n−2): prove it for all n, or find and verify a network beyond the series-parallel maximum; enumeration at n≥7 or a structural proof.",
+      "artifact_form": "exact enumeration receipt over control networks, or a written proof",
+      "acceptance_mode": "proof_or_computation_artifact",
+      "acceptance_predicate": "either a written proof that M(n) = 1 + g(n−2) for all n, or an explicit control network with exactly counted µ(N) exceeding 1 + g(n−2), with code and output.",
+      "acceptance_sha256": "bfd55b427b9ff00401adae442ab5bf55a509becfeec9bc7be7c0c2439d7980b6",
+      "material_debt": true,
+      "missing": [
+        "no proof of M(n)=1+g(n−2)",
+        "no counterexample construction beyond n=6",
+        "no enumeration script for n=7 (or range 7..18) with pinned output"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": "towards “the lower bound is\nthe true value”: the full-enumeration maxima at n ≤6 are 3, 4, 5, equal term by term to\n1 + g(n −2) (Reading R4.2), and the explicit construction at n = 7 attains 7 = 1 + g(5)\n(Reading R4.3).\nConjecture 6.1 (Explicitly unproved). M(n) = 1 + g(n −2): the extremal network\nis always attained inside the series-parallel class.\nWhat the label preserves. a plan to be tested, not cited by any downstream argument\nexcept where marked. How it is misread. citing it as an established conclusion, or using\nit to support other theorems.\nNote 6.1. If the conjecture holds, then the growth base of the number of minimal\ncoalitions is exactly 31/3, an interestin",
+          "sha256": "ddc3d0f75c0a5254eaeb6b4fea7a50965dfded957b8f14bc86697ccaa29fa0a2"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-03; math only; open item mined from ATT-21 (series L); material debt: true (missing receipt artifact)."
+    }
+  ]
+}

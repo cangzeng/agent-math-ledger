@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0246",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-04: M Open problem 6.1 — state gap for dynamic dominator maintenance",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "动态有向图（边插入/删除）维护支配关系所需状态的下界 Ω(n log n) 位与上界 O(n²m) 位之间有缺口。是否也存在 O(n²) 位的充分状态？J 表的逐边冗余能否压缩？另一开放项：完整模型（带 sink 可达约束）下不同支配映射的精确计数（n=6 为 54）没有一般公式。",
+    "statement_en": "Close the gap between the Ω(n log n)-bit lower bound and the O(n²m)-bit sufficient-state upper bound for dynamic dominator maintenance; in particular, does an O(n²)-bit sufficient state exist, and can the per-edge redundancy of the J table be compressed? Also open: a general formula for the number of distinct dominator maps in the complete model (54 at n = 6).",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-22.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem 6.1. The gap between the lower bound\"",
+    "source_quote": "Open problem 6.1. The gap between the lower bound",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-22.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem 6.1. The gap between the lower bound\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-22.pdf",
+    "volume_pdf_sha256": "9ff9babfe69182b45e3ada23716e0aabda4c40fe2af1c8ce1887ca4d668acc8f",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "M",
+      "cell": "PC-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "动态有向图（边插入/删除）维护支配关系所需状态的下界 Ω(n log n) 位与上界 O(n²m) 位之间有缺口。是否也存在 O(n²) 位的充分状态？J 表的逐边冗余能否压缩？另一开放项：完整模型（带 sink 可达约束）下不同支配映射的精确计数（n=6 为 54）没有一般公式。",
+    "statement_en": "Close the gap between the Ω(n log n)-bit lower bound and the O(n²m)-bit sufficient-state upper bound for dynamic dominator maintenance; in particular, does an O(n²)-bit sufficient state exist, and can the per-edge redundancy of the J table be compressed? Also open: a general formula for the number of distinct dominator maps in the complete model (54 at n = 6).",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an O(n²)-bit (or better) sufficient state with proof and update algorithm, or a lower bound exceeding it; for the counting sub-question, a general formula proved or a first failing n.",
+    "failure_branch_pays": "the state representation + proof + update analysis, or matching lower bound.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-22.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem 6.1. The gap between the lower bound\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-22.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Prove or refute the existence of an O(n²)-bit sufficient state for incremental/decremental dominator maintenance, or tighten the two bounds; optionally derive the general count formula.",
+      "artifact_form": "sufficient-state definition + correctness proof + update algorithm on the paper's model",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "a written proof establishing the claimed state bound (with explicit definition, update algorithm, and accounting in bits), or a matching lower bound; the artifact must address the registered dynamic model.",
+      "acceptance_sha256": "6940b16e4429427a4d6d273b49ae04555f06cf3502ae4b85a9aabb0f3d8806f1",
+      "material_debt": true,
+      "missing": [
+        "no O(n²)-bit sufficient state proposed",
+        "no matching lower bound beyond Ω(n log n)",
+        "no general formula for the dominator-map count"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-22.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": "ted by definition. The induction step\nholds and the base case is trivial. Number of entries: the dom table has n entries, the\nI table O(n2), the J table O(nm), each entry a set of O(n) bits, giving O(n2m) bits in\ntotal.\nOpen problem 6.1. The gap between the lower bound Ω(n log n) and the upper bound\nO(n2m) is not closed. In particular, this paper does not know whether an O(n2)-bit\nsufficient state exists; whether the per-edge redundancy of the J table can be compressed\nis the entry point for tightening the upper bound. Another direction: the exact count of\ndistinct dominator maps in the complete model (with the sink-reachability constraint),\nwhich is 54 at n = 6, has no general fo",
+          "sha256": "4875e56327fa184ee81df0265d66e009706e6c74cde22e56465d0f6282d4679e"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-04; math only; open item mined from ATT-22 (series M); material debt: true (missing receipt artifact)."
+    }
+  ]
+}

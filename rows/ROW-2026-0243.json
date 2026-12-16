@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0243",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-01: N Appendix H, open problem (i) — the non-commuting loss",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "在有限格 L 上，单调收缩算子 F1、F2 不交换时，gfp(F1∘F2) 与 gfp(F1∧F2) 之差（文中的“loss of order”）是否有简洁的结构刻画？这个差能有多大（两终点的格距离，或交替迭代超过 meet 的步数）？原文报告在其三对测试例上差为 0，构造与结构描述均留给后续。",
+    "statement_en": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, and how large can it be (lattice distance, or the number of steps by which the alternating iteration exceeds the meet)? The paper reports the difference vanishes on its three tested pairs and leaves construction and description open.",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (i) (the non-commuting loss).\"",
+    "source_quote": "Open problem (i) (the non-commuting loss).",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (i) (the non-commuting loss).\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-23.pdf",
+    "volume_pdf_sha256": "d7c5ed81defd0a74d97acaa64636cdf82ead67e71a92b7f7551feaa7afce8643",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "N",
+      "cell": "PC-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "在有限格 L 上，单调收缩算子 F1、F2 不交换时，gfp(F1∘F2) 与 gfp(F1∧F2) 之差（文中的“loss of order”）是否有简洁的结构刻画？这个差能有多大（两终点的格距离，或交替迭代超过 meet 的步数）？原文报告在其三对测试例上差为 0，构造与结构描述均留给后续。",
+    "statement_en": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, and how large can it be (lattice distance, or the number of steps by which the alternating iteration exceeds the meet)? The paper reports the difference vanishes on its three tested pairs and leaves construction and description open.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a finite lattice with monotone contracting F1, F2 and gfp(F1∘F2) strictly above gfp(F1∧F2) together with a check of the claimed structural description; or a proof that no strict-gap pair exists. A single witness is partial progress, not a closure of the description question.",
+    "failure_branch_pays": "explicit finite witness (lattice + operator pair) with reproducible check output, or a written non-existence/structural proof.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Open problem (i) (the non-commuting loss).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Exhibit a finite lattice and monotone contracting operators F1, F2 with gfp(F1∘F2) strictly greater than gfp(F1∧F2) (or prove no such pair exists), then give a structural description / exact gap measure.",
+      "artifact_form": "witness pair + enumeration/check script with pinned output (or a written proof)",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "artifacts: a reproducible check on the witness plus a written argument establishing the structural claim; or a theorem ruling out the strict gap. Acceptance requires the artifact to settle the registered statement itself, not a restricted example.",
+      "acceptance_sha256": "96ed855ff6f8772ce51fec24b0880801a72d5737b258fe68ccd03045bab0300e",
+      "material_debt": true,
+      "missing": [
+        "no witness lattice + operator pair on file",
+        "no enumeration script with pinned command/output",
+        "no structural description or non-existence proof"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": "owest contraction is exactly the gentlest one. The witness of tightness in Theorem\n3.2 is therefore a “gentle extreme”, while the typical member of the trigger family is\n“violent and short”.\nH\nA Chapter of Open Problems\nOpen problem (i) (the non-commuting loss). Note 4.2 points out that without com-\nmutativity gfp(F1◦F2) can be strictly greater than gfp(F1∧F2), but no such situation was\nconstructed on the lattices of this paper (the difference vanishes for all three pairs of §6.2),\nand “by how much” is even further from a structural description. Candidate measures:\nthe lattice distance between the two endpoints, or the number of steps by which the\nalternating iteration exce",
+          "sha256": "f6af965a6e922ed7a2f574ef71491bc5da467c141f6366dedcafe0ac1d8b8ccd"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-01; math only; open item mined from ATT-23 (series N); material debt: true (missing receipt artifact)."
+    }
+  ]
+}

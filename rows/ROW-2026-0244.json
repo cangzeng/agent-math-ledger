@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0244",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-02: K Conjecture 3.1 — gradedness of the minimal-separator lattice",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "有向控制网络的极小分离子格（separator lattice）是否总是分次格（graded：任意两元素间极大链等长）？机器检查在所有 n≤6 的合法网络上未发现非分次格（n=5 有 122 个实例，n=6 有 3346 个），原文明确不主张任何证明方向。",
+    "statement_en": "Is the lattice of minimal separators of a directed control network always graded (all maximal chains between any two elements have equal length)? Machine checks on all legal networks with n ≤ 6 found no non-graded lattice (122 instances at n = 5 and 3346 at n = 6); no proof direction is claimed.",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-20.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 3.1 (Gradedness; explicitly unproved).\"",
+    "source_quote": "Conjecture 3.1 (Gradedness; explicitly unproved).",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-20.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 3.1 (Gradedness; explicitly unproved).\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-20.pdf",
+    "volume_pdf_sha256": "24ed7951950fe936f408dc00931e7e3d8e7d9a2eca5eafe1e714dc755965232b",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "K",
+      "cell": "PC-02"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "有向控制网络的极小分离子格（separator lattice）是否总是分次格（graded：任意两元素间极大链等长）？机器检查在所有 n≤6 的合法网络上未发现非分次格（n=5 有 122 个实例，n=6 有 3346 个），原文明确不主张任何证明方向。",
+    "statement_en": "Is the lattice of minimal separators of a directed control network always graded (all maximal chains between any two elements have equal length)? Machine checks on all legal networks with n ≤ 6 found no non-graded lattice (122 instances at n = 5 and 3346 at n = 6); no proof direction is claimed.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a directed control network whose minimal-separator lattice is non-graded (two maximal chains of different length), verified by enumeration; or a general proof that the lattice is always graded.",
+    "failure_branch_pays": "the explicit counterexample network with complete chain-length verification; or a proof covering all n.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-20.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"Conjecture 3.1 (Gradedness; explicitly unproved).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-20.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Either exhibit a non-graded minimal-separator lattice with verification (a first counterexample beyond the paper's n≤6 census), or prove gradedness for all directed control networks.",
+      "artifact_form": "verified counterexample network + script output, or a written proof",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "a written proof of gradedness for all directed control networks with every cited theorem located, or an explicit non-graded control network with all maximal chains enumerated by a reproducible script.",
+      "acceptance_sha256": "48b34e671e32c98e1b143b13e95c4f6341ace25e5c8e079f44bf51c7aa868b28",
+      "material_debt": true,
+      "missing": [
+        "no proof of gradedness",
+        "no counterexample network beyond n=6",
+        "no independent enumeration script beyond the paper's m3.py"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-20.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": ".\nTightness: the only s →t path of Cn is the chain itself, so the minimal transversals\nare exactly the singletons {1}, . . . , {n −1}, with regions R({i}) = {0, . . . , i −1} strictly\nincreasing, a chain of length n −2.\nConjecture 3.1 (Gradedness; explicitly unproved).\nDespite covering steps swal-\nlowing several vertices (Proposition 3.1), the lattice of separators may still be graded\n(maximal chains between any two elements have equal length): machine checks of maximal\nchain lengths on all legal networks with n ≤6 found no non-graded lattice, over the 122\ninstances at n = 5 and the 3346 at n = 6 (Reading R3.7). No direction of proof is claimed\nhere.\nWhat the label preserves. a pl",
+          "sha256": "7b1d6220004cedf368b079c0012d56ae769dcb9c577559a41ca8b933cc12e189"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-02; math only; open item mined from ATT-20 (series K); material debt: true (missing receipt artifact)."
+    }
+  ]
+}

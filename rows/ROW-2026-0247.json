@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0247",
+  "object_registration": {
+    "class": "S",
+    "name": "PC-05: G6 Appendix F.1 — tight bound when p is unknown",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-cybernetics-corpus",
+    "field": "mathematics",
+    "text": "有限带宽审计的漏检（missed-detection）下界定理在缺陷率 p 已知时成立；当 p 未知时只能代入最坏情形，界偏松（§8.3 第一条边界）。能否给出 p 未知情形下的紧界？",
+    "statement_en": "Can the missed-detection bound under finite-bandwidth audit be tightened when the defect rate p is unknown, instead of the loose worst-case substitution? The paper notes in §8.3 that Theorem 2.3 assumes p is known; if unknown the worst case must be substituted and the bound loosens.",
+    "source_anchor": "post-cybernetics-corpus/attachments/text/ATT-15.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"A tight bound when p is unknown, since the worst-case substitution is loose.\"",
+    "source_quote": "A tight bound when p is unknown, since the worst-case substitution is loose.",
+    "source_frozen_at": "2026-12-16T12:55:00+08:00",
+    "volume_anchor": "post-cybernetics-corpus/attachments/text/ATT-15.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"A tight bound when p is unknown, since the worst-case substitution is loose.\"",
+    "volume_pdf": "post-cybernetics-corpus/attachments/ATT-15.pdf",
+    "volume_pdf_sha256": "4169462cb600f64629ac9bb8807d8c53a36a78ddf0b6e45276fa980f340a7f35",
+    "provenance": {
+      "corpus": "post-cybernetics-corpus",
+      "commit": "1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+      "volume": "G6",
+      "cell": "PC-05"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "有限带宽审计的漏检（missed-detection）下界定理在缺陷率 p 已知时成立；当 p 未知时只能代入最坏情形，界偏松（§8.3 第一条边界）。能否给出 p 未知情形下的紧界？",
+    "statement_en": "Can the missed-detection bound under finite-bandwidth audit be tightened when the defect rate p is unknown, instead of the loose worst-case substitution? The paper notes in §8.3 that Theorem 2.3 assumes p is known; if unknown the worst case must be substituted and the bound loosens.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of a tight bound for unknown p that strictly improves the worst-case substitution under the paper's terms (C, p, ε), or a matching lower bound showing the worst-case substitution is tight; a counterexample family would be attached.",
+    "failure_branch_pays": "tight bound proof (upper and/or lower) with explicit comparison to the paper's Theorem 2.3 expression.",
+    "source_anchor_zh": "post-cybernetics-corpus/attachments/text/ATT-15.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f:\"A tight bound when p is unknown, since the worst-case substitution is loose.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-15.md@1af7d55a; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Derive a tight bound (or matching lower bound) for the finite-bandwidth audit missed-detection probability when p is unknown, stated precisely against the terms of Theorem 2.3.",
+      "artifact_form": "written bound proof with explicit parameter dependence and comparison to worst-case substitution",
+      "acceptance_mode": "proof_artifact",
+      "acceptance_predicate": "a proof of an improved bound for the unknown-p case (or a matching lower bound proving the worst-case substitution tight), with all definitions tied to the paper's audit model.",
+      "acceptance_sha256": "d632e81bfe55d40491210723813eb59176dd8fbd55c48f1d3fece5065c819c76",
+      "material_debt": true,
+      "missing": [
+        "no p-unknown tight-bound statement on file",
+        "no matching lower bound for the worst-case substitution",
+        "no worked numerical comparison in the paper's parameters"
+      ],
+      "definition_refs": [
+        {
+          "source": "post-cybernetics-corpus/attachments/text/ATT-15.md@1af7d55abfb83e3bbd5cebbb58df7e7e447f799f",
+          "kind": "corpus text track excerpt around the anchor quote",
+          "quote": "ze should not be built. Computing the bounds costs nothing and can save the\nwhole of step four.\nBuilding first and checking later is the common order and the expensive one.\nF\nOpen problems\nF.1\nThree unresolved questions\nA tight bound when p is unknown, since the worst-case substitution is loose.\nAn optimal number of samples without independence, where only the union bound is\navailable and the trade-off between k and δ is unclear.\nA lower bound for the coverage certificate, since at present only an upper bound is\nknown and the floor of the protocol is therefore not pinned from both sides.\nF.2\nThree feasible tests\nRaise C and watch whether ε falls: this tests Theorem 2.3 directly, and a failure to fall\nindica",
+          "sha256": "fad7f14f7a920e173606b7a359b9824b51aff9f14d1a576c2b206664976bcaee"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-16T12:55:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-cybernetics provenance batch; PC-05; math only; open item mined from ATT-15 (series G6); material debt: true (missing receipt artifact)."
+    }
+  ]
+}
