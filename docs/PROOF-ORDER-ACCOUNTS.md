@@ -52,9 +52,15 @@
 - 赋值：`strength_class = "pi"`。
 - 依据：同 Batch 6，逐点等式恒等式为普遍全称陈述（Pi 类）；保留既有 `width_class = "finite"` 读数。
 
+### Batch 8（2026-12-17）：external OEIS 卡 `strength_account` 第 3 组（10 张）
+
+- 范围：按 `task_id` 排序的 external 卡第 22–31 张。
+- 赋值：`strength_class = "pi"`。
+- 依据：同 Batch 6–7，逐点等式恒等式为普遍全称陈述（Pi 类）；保留既有 `width_class = "finite"` 读数。
+
 ## 未做与下一步
 
-- 剩余 `strength_account` 为 `UNMEASURED` 的卡按批次继续处理（Batch 7 后读数为 `computable` 29、`pi` 25、`Π⁰₂-hard` 2、`UNMEASURED` 194）。下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- 剩余 `strength_account` 为 `UNMEASURED` 的卡按批次继续处理（Batch 8 后读数为 `computable` 29、`pi` 35、`Π⁰₂-hard` 2、`UNMEASURED` 184）。下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
 - Batch 3 未纳入 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`；`0196/T1-recompute` 已在 Batch 5 按卡面的有限秩扫描判据赋 `computable`。
 - feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
