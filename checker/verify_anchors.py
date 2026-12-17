@@ -36,6 +36,13 @@ PUBLIC_PREFIXES = (
     "negative-information-corpus/",
     "constraint-failure-corpus/",
     "axiom-dynamics-corpus/",
+    "ai-verdicts-corpus/",
+    "algebraic-stability-cosmological-structure-corpus/",
+    "hopf-arithmetic-corpus/",
+    "ladder-of-truncation-corpus/",
+    "post-cybernetics-corpus/",
+    "truncation-spacetime-corpus/",
+    "NP-Complexity-Reduction-corpus/",
 )
 
 LOCAL_PATH_PATTERNS = [
