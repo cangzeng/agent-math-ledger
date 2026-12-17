@@ -1,0 +1,42 @@
+{
+  "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+  "lane": "run_once",
+  "pinned_command": "python3 checker/exhaustive_0132.py",
+  "pinned_environment": "python3 3.13.16 (>=3.8 required), stdlib only, no network; host: Windows 11 (win32)",
+  "exit_code": 0,
+  "stdout": "Building polynomial map F...\r\nF1 = x^3*y^3*z + 3*x^2*y^4 + 3*x^2*y^2*z + 7*x*y^3 + 3*x*y*z + 4*y^2 + z\r\nF2 = 3*x^3*y^2*z + 9*x^2*y^3 + 6*x^2*y*z + 12*x*y^2 + 3*x*z + y\r\nF3 = -1*x^3*z - 3*x^2*y + 2*x\r\n\r\nComputing Jacobian determinant...\r\ndet(J) = -2\r\nJACOBIAN PASS: det(J) = -2 (constant, nonzero)\r\n\r\nSearching for fiber collision...\r\nFIBER PASS: collision found\r\n  p1 = (-2, 1, 2)\r\n  p2 = (0, 1, -4)\r\n  F(p1) = F(p2) = (0, 1, 0)\r\n  Verified: F(p1) = F(p2) = (0, 1, 0)\r\n\r\nwitness_sha256=3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df\r\nwitness={\"collision\": {\"image\": [0, 1, 0], \"p1\": [-2, 1, 2], \"p2\": [0, 1, -4]}, \"det_J\": -2}\r\n\r\nRESULT: ALL CHECKS PASS\r\n",
+  "stderr": "",
+  "stdout_sha256": "6f6ba866f999f78af2614b780e4bd72f99d9f5f5a366a89b082a6283d0375a30",
+  "verification": {
+    "witness_sha256": "3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df",
+    "det_J": -2,
+    "collision": {
+      "p1": [
+        -2,
+        1,
+        2
+      ],
+      "p2": [
+        0,
+        1,
+        -4
+      ],
+      "image": [
+        0,
+        1,
+        0
+      ]
+    },
+    "script_sha256": "838045f65112fa10e5fc32fffdf4b8df1fcaaac723c57c534a53dbbbc1860411",
+    "verdict_lines": [
+      "JACOBIAN PASS: det(J) = -2",
+      "FIBER PASS: collision found",
+      "RESULT: ALL CHECKS PASS"
+    ],
+    "independent_recompute": "separate local run of the same checker before submitting: det(J) = -2 and the same fibre COLLISION reproduced; witness_sha256 identical to the row's expected value 3e308a8b..."
+  },
+  "provisioning": {
+    "note": "self-contained checker: no corpus fetch, no network; run from repository root; python3 symlink absent on this Windows host, so the interpreter was invoked as `python` (same CPython 3.13.16); line endings in stdout are CRLF, hence stdout_sha256 differs across platforms while witness_sha256 is stable"
+  },
+  "agent": "david8881818 (GitHub account david8881818; no signing key; trailer in the commit message)"
+}
