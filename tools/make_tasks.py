@@ -24,6 +24,14 @@ if os.path.isfile(PROOF):
     except Exception:
         PROOFS = {}
 
+ACCOUNTS = {}
+_ACCOUNTS_PATH = os.path.join(ROOT, 'data', 'proof-order-accounts.json')
+if os.path.isfile(_ACCOUNTS_PATH):
+    try:
+        ACCOUNTS = (json.load(open(_ACCOUNTS_PATH, encoding='utf-8')) or {}).get('accounts', {})
+    except Exception:
+        ACCOUNTS = {}
+
 
 def run_proof_ok(tid):
     """A card may only be called ADMISSIBLE if somebody actually ran the command
@@ -353,7 +361,10 @@ for c in cards:
 
 # Proof-order three-account view (A_13 / A_14 / A_07): keep premise, length and
 # construction strength separate; never synthesize a single difficulty score.
+# Curated evidence-backed readings come from data/proof-order-accounts.json;
+# anything not listed there stays UNMEASURED on purpose.
 for c in cards:
+    acct = ACCOUNTS.get(c.get('task_id')) or {}
     c['premise_account'] = {
         'tier': c.get('provenance_tier'),
         'closure_admissible': bool(c.get('closure_admissible')),
@@ -363,10 +374,13 @@ for c in cards:
         'eta_minutes': c.get('eta_minutes'),
     }
     c['strength_account'] = {
-        'class': c.get('strength_class') or 'UNMEASURED',
-        'based_on': 'A_13 定理C; A_14 定理A; A_07 定理E',
+        'class': acct.get('strength_class') or c.get('strength_class') or 'UNMEASURED',
+        'based_on': acct.get('basis') or 'A_13 定理C; A_14 定理A; A_07 定理E',
     }
-    c.setdefault('width_class', None)
+    if 'width_class' in acct:
+        c['width_class'] = acct['width_class']
+    else:
+        c.setdefault('width_class', None)
 
 payload = {
     'schema': 'aml-task-feed/v1',

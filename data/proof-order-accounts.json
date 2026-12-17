@@ -1,0 +1,88 @@
+{
+  "schema": "proof-order-accounts/v1",
+  "as_of": "2026-12-17",
+  "policy": "Only evidence-backed assignments; unlisted cards stay UNMEASURED. Batch 1 covers the 16 ADMISSIBLE cards, each with a pinned finite checker/verification command and closure_admissible=true.",
+  "notes": "strength_class values follow docs/PROPOSAL-v0.4-PROOF-ORDER.md; width_class stays null unless the card is an external/identity-family card needing per-family classification.",
+  "accounts": {
+    "ROW-2026-0132/Pi-witness-jacobian": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; pinned finite witness checker checker/exhaustive_0132.py (symbolic/double arithmetic verification).",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0013/T3-hunt-P13": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite defect hunt checker/hunt_p13.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0017/T3-hunt-P17": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite defect hunt checker/hunt_p17.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0024/DERIVED-01": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; declared harness tools/refute.py with pinned expected output.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0091/DERIVED-01": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; declared harness tools/refute.py with pinned expected output.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0128/DERIVED-01": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; declared harness tools/refute.py with pinned expected output.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0134/DERIVED-01": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; declared harness tools/refute.py with pinned expected output.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0148/DERIVED-01": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; declared harness tools/refute.py with pinned expected output.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0012/T3-hunt-P12": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite trace-defect locator checker/hunt_p12.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0011/ALIGN-0005": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite text-alignment checker/align_0005.py with pinned checks.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0014/META-L0": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite anchor verifier checker/verify_anchors.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0016/ALIGN-0001": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite text-alignment checker/align_0001.py with pinned checks.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0193/T1-recompute": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite exact recomputation checker/fibonacci_multiplicity_0193.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0194/T1-enumerate": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite exact enumeration checker/solution_families_c1_0194.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0195/T1-enumerate": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite exact enumeration checker/window_variants_c2_0195.py.",
+      "batch": "2026-12-17-b1-admissible"
+    },
+    "ROW-2026-0243/T1-enumerate": {
+      "strength_class": "computable",
+      "basis": "Batch 1: ADMISSIBLE; finite exhaustive lattice computation checker/noncommuting_loss_0243.py.",
+      "batch": "2026-12-17-b1-admissible"
+    }
+  }
+}

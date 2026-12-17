@@ -28,6 +28,7 @@ FAL_PROOFS = {}
 JUDGEMENT_ROWS = set()
 AUDIT_CODE = {}
 FIRST_CLOSE = {}
+ACCOUNTS = {}
 
 
 def load_first_close(root):
@@ -42,6 +43,21 @@ def load_first_close(root):
         except Exception:
             FIRST_CLOSE = {}
     return FIRST_CLOSE
+
+
+def load_accounts(root):
+    """Curated proof-order strength/width readings, keyed by card_id.
+
+    Missing file or missing entry keeps the honest UNMEASURED default.
+    """
+    global ACCOUNTS
+    p = os.path.join(root, 'data', 'proof-order-accounts.json')
+    if os.path.isfile(p):
+        try:
+            ACCOUNTS = (json.load(open(p, encoding='utf-8')) or {}).get('accounts', {})
+        except Exception:
+            ACCOUNTS = {}
+    return ACCOUNTS
 
 
 def load_fal_proofs(root):
@@ -370,6 +386,7 @@ def main():
         load_proofs(a.math)
         load_judgement(a.math)
         load_first_close(a.math)
+        load_accounts(a.math)
         ap = os.path.join(a.math, 'data', 'admissibility-audit.json')
         if os.path.isfile(ap):
             try:
@@ -429,8 +446,10 @@ def main():
                 c.pop('eta_minutes', None)
         # Proof-order three-account view (A_13 / A_14 / A_07): premise, length
         # and construction strength stay separate; width_class is explicit null
-        # when not applicable or not yet classified.
+        # when not applicable or not yet classified. Evidence-backed readings
+        # come from data/proof-order-accounts.json; unlisted cards stay UNMEASURED.
         for c in v:
+            acct = ACCOUNTS.get(c.get('card_id')) or {}
             c['premise_account'] = {
                 'tier': c.get('provenance_tier'),
                 'closure_admissible': bool(c.get('closure_admissible')),
@@ -440,10 +459,13 @@ def main():
                 'eta_minutes': c.get('eta_minutes'),
             }
             c['strength_account'] = {
-                'class': c.get('strength_class') or 'UNMEASURED',
-                'based_on': 'A_13 定理C; A_14 定理A; A_07 定理E',
+                'class': acct.get('strength_class') or c.get('strength_class') or 'UNMEASURED',
+                'based_on': acct.get('basis') or 'A_13 定理C; A_14 定理A; A_07 定理E',
             }
-            c.setdefault('width_class', None)
+            if 'width_class' in acct:
+                c['width_class'] = acct['width_class']
+            else:
+                c.setdefault('width_class', None)
         json.dump({'register': k, 'entry_ladder': ladder, 'cards': v, 'count': len(v)},
                   open(os.path.join(a.out, k + '.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)
