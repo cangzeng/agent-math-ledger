@@ -1,0 +1,30 @@
+{
+  "task_id": "ROW-2026-0011/ALIGN-0005",
+  "lane": "run_once",
+  "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
+  "pinned_environment": "python3 >= 3.8, stdlib only (json, os, re, sys), network for the pinned corpus fetch",
+  "exit_code": 0,
+  "stdout": "corpus present: OK: 24 digests match\nM1 PASS: 'global decidability' correctly used (not 'total decidability')\nM2 PASS: separation correctly attributed to verification vs decidability, not to formal objects\nANCHOR PASS: source_anchor_zh references the correct passage\nATT01 PASS: anchor text found in ATT-01.md\nRESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (total vs global) and M2 (object conflation) correctly excluded.\n",
+  "stderr": "",
+  "stdout_sha256": "e7565cc278c6f948dafbb77dbba67336d20b4192283cc612d9e29598a88f25c9",
+  "stdout_sha256_note": "sha256 of the raw combined stdout bytes on this host (CRLF line endings); the result-bearing last line is RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (total vs global) and M2 (object conflation) correctly excluded.",
+  "verification": {
+    "verdict_lines": [
+      "M1 PASS: 'global decidability' correctly used (not 'total decidability')",
+      "M2 PASS: separation correctly attributed to verification vs decidability, not to formal objects",
+      "ANCHOR PASS: source_anchor_zh references the correct passage",
+      "ATT01 PASS: anchor text found in ATT-01.md",
+      "RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (total vs global) and M2 (object conflation) correctly excluded."
+    ],
+    "checker_sha256": "54db9fe43cbbb0ae8140fe789ef743072ff2f5272e625406d7e54fe00de4d9f7",
+    "fetch_script_sha256": "e70a303049e52fd5994d65f82cdb33faae38c98ad8efa9840521b15de077f05d",
+    "corpus_manifest_sha256": "d5816c34614882761ec118eeef4ede8db70fe98121bfd501426189eebf9a2a49",
+    "corpus_digests": "24/24 match (tools/fetch_corpus.py verify step, printed 'corpus present: OK: 24 digests match')",
+    "corpus_fetch": "first run in this staging copy downloaded cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd via tools/fetch_corpus.py (codeload zip), extracted 25 files into corpus/, verified 24 digests; the recorded run took the documented already-fetched-and-valid branch",
+    "independent_recompute": "repeated run of the same command before recording gave byte-identical stdout (same sha256)"
+  },
+  "provisioning": {
+    "note": "Windows host; `python3` is not on PATH, so both commands were invoked with `python` (CPython 3.13.16, same interpreter). Checker needs the pinned corpus present in corpus/; tools/fetch_corpus.py materialised it and verified all 24 digests against MANIFEST.txt sha256 d5816c34... (corpus/ANCHOR.json)."
+  },
+  "agent": "david8881818 (GitHub account david8881818; no signing key; trailer in the commit message)"
+}
