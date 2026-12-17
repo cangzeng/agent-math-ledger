@@ -7087,22 +7087,16 @@
       "width_class": null
     },
     {
-      "card_id": "ROW-2026-0243/A1-artifact",
+      "card_id": "ROW-2026-0243/closed",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0243",
-      "title": "在有限格 L 上，单调收缩算子 F1、F2 不交换时，gfp(F1∘F2) 与 gfp(F1∧F2) 之差（文中的“loss of order”）是否有简洁的结构刻画？这个差能有多大（两终点的格距离，或交替迭代超过 meet 的步数）？原文报告在其三对测试例上差为 0，构造与结构",
-      "statement_en": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, and how large can it be (lattice distance, or the number of steps by which the alternating iteration exceeds the meet)? The paper reports the difference vanishes on its three tested pairs and leaves construction and description open.",
-      "class": "S",
-      "t_seconds": null,
+      "title": "PC-01: N Appendix H, open problem (i) — the non-commuting loss",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
       "command": null,
-      "artifact_form": "witness pair + enumeration/check script with pinned output (or a written proof)",
-      "acceptance_mode": "proof_or_witness_artifact",
-      "acceptance_predicate": "artifacts: a reproducible check on the witness plus a written argument establishing the structural claim; or a theorem ruling out the strict gap. Acceptance requires the artifact to settle the registered statement itself, not a restricted example.",
-      "acceptance_sha256": "96ed855ff6f8772ce51fec24b0880801a72d5737b258fe68ccd03045bab0300e",
-      "expected_output": null,
-      "state": "ARTIFACT_OPEN",
       "missing": [],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/ROW-2026-0243.json",
       "residual_code": null,
       "premise_account": {
@@ -7116,36 +7110,6 @@
       "strength_account": {
         "class": "UNMEASURED",
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
-      },
-      "width_class": null
-    },
-    {
-      "card_id": "ROW-2026-0243/T1-enumerate",
-      "register": "math",
-      "kind": "certificate",
-      "row_id": "ROW-2026-0243",
-      "title": "在有限格 L 上，单调收缩算子 F1、F2 不交换时，gfp(F1∘F2) 与 gfp(F1∧F2) 之差（文中的“loss of order”）是否有简洁的结构刻画？这个差能有多大（两终点的格距离，或交替迭代超过 meet 的步数）？原文报告在其三对测试例上差为 0，构造与结构",
-      "statement_en": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, and how large can it be (lattice distance, or the number of steps by which the alternating iteration exceeds the meet)? The paper reports the difference vanishes on its three tested pairs and leaves construction and description open.",
-      "class": "S",
-      "t_seconds": null,
-      "command": "python3 checker/noncommuting_loss_0243.py",
-      "expected_output": "B3_OPERATORS=216 B3_PAIRS=46656 STRICT_GAP_PAIRS=0 MAX_DISTANCE=0",
-      "expected_sha256": null,
-      "state": "ADMISSIBLE",
-      "missing": null,
-      "read": "rows/ROW-2026-0243.json",
-      "residual_code": null,
-      "premise_account": {
-        "tier": null,
-        "closure_admissible": false
-      },
-      "length_account": {
-        "t_seconds": null,
-        "eta_minutes": null
-      },
-      "strength_account": {
-        "class": "computable",
-        "based_on": "Batch 1: ADMISSIBLE; finite exhaustive lattice computation checker/noncommuting_loss_0243.py."
       },
       "width_class": null
     },
@@ -7678,5 +7642,5 @@
       "width_class": null
     }
   ],
-  "count": 223
+  "count": 222
 }

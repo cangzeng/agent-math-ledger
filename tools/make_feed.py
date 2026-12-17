@@ -280,6 +280,21 @@ def physics_card(r):
     rid = r.get('row_id')
     obj = r.get('object_registration') or {}
     prop = r.get('proposition_registration') or {}
+    closed_state = ((r.get('certificate_status') or {}).get('state') or '')
+    if closed_state in ('VERIFIED', 'REFUTED'):
+        # A closed physics row is on the table as a receipt, never as work.
+        return [{
+            'card_id': rid + '/closed',
+            'register': 'physics', 'kind': 'measurement', 'row_id': rid,
+            'title': (obj.get('object_name') or prop.get('text') or '')[:140],
+            'statement_en': obj.get('statement_en') or prop.get('statement_en'),
+            'state': 'CLOSED',
+            'row_state': closed_state,
+            'command': None,
+            'missing': [],
+            'note': 'closed row: receipt only, do not work it',
+            'read': 'rows/%s.json' % rid,
+        }]
     bd = prop.get('backend_declaration') or {}
     ps = r.get('protocol_slots') or {}
     win = (ps.get('frozen_window') or {}).get('interval')
