@@ -141,8 +141,8 @@
       "file": "tools/build_external_pages.py",
       "status": "machine",
       "last_run": {
-        "exit": null,
-        "note": "CI 里由 build + git diff --exit-code external/ 判定；本轮未复跑（该脚本就地写 external/，避免污染工作区）"
+        "exit": 0,
+        "note": "2026-12-17 复跑 tools/build_external_pages.py .：WROTE 51 card files, 51 pages, 1 index；build 退出 0；git status --porcelain external/ 为空（与 HEAD 零漂移）"
       },
       "criterion_type": "A",
       "decision_values": [
@@ -154,7 +154,7 @@
       "human_entry_point": false,
       "downgrade": "失效层：编码层；失效程度：派生文件手改无法在 CI 自动拦截；剩余可用：build 后 git diff 仍可由人工复核。",
       "computation_due": "2026-Q4",
-      "last_computed": null,
+      "last_computed": "2026-12-17 build_external_pages.py 退出0，external/ 零漂移",
       "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
@@ -174,7 +174,7 @@
       "human_entry_point": true,
       "downgrade": "失效层：编码层（陈述忠实性）；失效程度：全局语义对应无有限机器判据，只能保留人工残余；剩余可用：Lean 编译、局部检查与人工登记三层覆盖。",
       "computation_due": "2026-Q4",
-      "last_computed": null,
+      "last_computed": "2026-12-17 人工层复核：check_external_pages 51 页/0 问题，lean_stage_check --self-test OK，TS-enc-01/02/04 三层在案；全局语义无有限机器判据（篇13 定理6.2）",
       "based_on": "篇13 定理6.2（meager 集）；A_08 定义3.1/定理A"
     },
     {
