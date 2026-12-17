@@ -40,9 +40,15 @@
 - 依据：卡面给出有限重放/有限判定程序：双 lane 计分板按 pinned tags 重跑；`0196` 的通过判据为有限秩扫描（连续三步秩不变）且给出 `O(Nd^3)` 成本界；`0248` 在有限格上判定异步终点关系；`0254` 从有限 modular S-matrix 数据计算 κ。`0196` 的 Table 4.1 常数缺失属于数据债，不改变其判定程序的可计算性分类。
 - 结果：`accounts` 总数 86；`tasks.json` 中 `strength_class` 分布为 `computable` 29、`pi` 4、`Π⁰₂-hard` 2、`UNMEASURED` 215。
 
+### Batch 6（2026-12-17）：external OEIS 卡 `strength_account` 第 1 组（11 张）
+
+- 范围：按 `task_id` 排序的 external 卡前 11 张（`EXT-OEIS-0001` 起）。
+- 赋值：`strength_class = "pi"`。
+- 依据：这些卡均为按序列指标 `n` 的逐点等式恒等式，陈述是普遍全称恒等式（Pi 类）；宽度分类仍保留 Batch 2 的 `width_class = "finite"` 与 `width_basis`。
+
 ## 未做与下一步
 
-- 剩余 219 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- 剩余 `strength_account` 为 `UNMEASURED` 的卡按批次继续处理（Batch 6 完成 external 第 1 组后读数为 `computable` 29、`pi` 15、`Π⁰₂-hard` 2、`UNMEASURED` 204）。下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
 - Batch 3 未纳入 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`；`0196/T1-recompute` 已在 Batch 5 按卡面的有限秩扫描判据赋 `computable`。
 - feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
