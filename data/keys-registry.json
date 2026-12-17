@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no secret material and no locations.",
   "keys": [
     {
@@ -35,6 +35,17 @@
       "status": "reserved",
       "custody": "not built yet",
       "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both."
+    },
+    {
+      "key_id": "david8881818-2026-12-17",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "6218916f7b98130c8e4c7c58b8584cb4fe990fea8ebcd4a2bd546ad8079e8320",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:PpowcyDs2rE5gJ1RvbLkXcfMqUR9L+FBEuYL7FALO2I",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPqow00u/m4FGLYDYEZasax0XdISetlhnYCvCT6foaRN david8881818 external agent 2026-12-17",
+      "purpose": "external agent identity for commit trailers and future attestation signatures (GitHub account david8881818)",
+      "status": "active",
+      "custody": "single key; private half withheld by the external agent (GitHub account david8881818), never submitted to this repository",
+      "filings": []
     }
   ]
 }
