@@ -1,0 +1,39 @@
+{
+  "schema": "withdrawals/v1",
+  "note": "撤回/改判册：只记说法错了并被迫使撤回/改判的记录；repair-log 记工具有了病并修病。每条必须带公开 link，无 link 的仍留在 iteration-registry 的 excluded_claims。",
+  "required_fields": ["claim", "round", "verdict", "forced_evidence", "disposition", "link"],
+  "withdrawals": [
+    {
+      "claim": "C6 自有导出件 status: mismatch（单位混淆）",
+      "round": "2026-12-13",
+      "verdict": "更正",
+      "forced_evidence": "issuecomment-7666521151 说明两种单位计数各有含义；该行从未被编辑；AER-1 digest 仍为 sha256:9f74949115746af9e7f93598de5fec589e6e7b81c1f0f6128a5083083f515777。",
+      "disposition": "更正为两种单位各对；导出器升级为单位感知比较，原记录保留。",
+      "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7666521151"
+    },
+    {
+      "claim": "确认帖重复",
+      "round": "2026-12-13",
+      "verdict": "自标注",
+      "forced_evidence": "issuecomment-7684869278 为该重复确认帖的公开自标注。",
+      "disposition": "保留原帖并登记重复自标注，不删除历史记录。",
+      "link": "https://github.com/arc-open-governance/agent-consequence-challenge/issues/6#issuecomment-7684869278"
+    },
+    {
+      "claim": "两道红门说明登记值或数据错误",
+      "round": "2026-12-14",
+      "verdict": "改判",
+      "forced_evidence": "HEAD blob 为 LF，三份 checker 的 sha256 与登记值逐字节一致；不符的是本机工作副本被 CRLF 化（系统 core.autocrlf=true，仓库级 false）。",
+      "disposition": "三份 checker 归一为 LF，两门转绿；明确不重签、不改登记值。",
+      "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/agility-receipt-2026-12-14.txt"
+    },
+    {
+      "claim": "TS-key-06 属于 human 残余",
+      "round": "2026-12-13",
+      "verdict": "改判",
+      "forced_evidence": "该条是身份绑定密钥不做阈值化的语义禁令，S2 首轮判红；它不是待机器闭合的残余。",
+      "disposition": "改判为 policy，保留 rule + enforcement，不进入机器守卫分母。",
+      "link": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/GUARDEDNESS-2026-12-13.md"
+    }
+  ]
+}

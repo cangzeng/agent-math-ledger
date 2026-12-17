@@ -23,7 +23,19 @@
         "subcases_pass": 11,
         "subcases_fail": 0,
         "note": "2026-12-14 本机复跑 SELFTEST OK，11/11。此前红的原因是本机工作副本被 CRLF 化（Windows 全局 core.autocrlf=true，仓库级 core.autocrlf=false，git 比对做归一化所以 status 干净），而仓内 blob 自 2026-12-12 导入起未变且与登记 sha256_evidence 逐字节相等（8c9b8a89 / 7038c58d / e3301198）。把三份 checker 归一为 LF 后两门转绿，不需要也不应该重签。"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：散列层；失效程度：收据摘要绑定门失效，误报风险上升；剩余可用：人工抽查与对账仍可保住已冻结字节。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 selftest 11/11",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-hash-02",
@@ -35,7 +47,19 @@
       "last_run": {
         "exit": 0,
         "note": "2026-12-13 收据 docs/key-hardening-receipt-2026-12-13.txt；本轮未复跑"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：散列层；失效程度：哈希链不可回改的自动核验失效；剩余可用：既有收据与远端历史仍可作为离线证据。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 收据（本轮未复跑）",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-enc-01",
@@ -47,7 +71,19 @@
       "last_run": {
         "exit": 0,
         "note": "ROW-2026-0130 witness_sha256=611e61df4f1e…、跑后工作区无残留改动"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：编码层；失效程度：声明输出可执行复现的哈希核验失效；剩余可用：行内 witness 哈希与历史收据仍可人工复核。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 witness_sha256=611e61df4f1e…",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-enc-02",
@@ -59,7 +95,19 @@
       "last_run": {
         "exit": 0,
         "note": "--self-test：good consumed / bad vacuous / empty premise skipped / premise restored byte-identical"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：编码层；失效程度：前提非空转检查失效，空转证明可能混入；剩余可用：人工审提前提消费清单与现有收据。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 --self-test 通过",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-enc-03",
@@ -71,7 +119,19 @@
       "last_run": {
         "exit": 0,
         "note": "2026-12-14 本机复跑 PROBLEMS 0，strict=3 weak=16。上一轮的三处 provenance 失配与 TS-hash-01 同因（工作副本 CRLF），非表数据错。尾行 \"SKIP csv rewrite: only 1 of 3 feeds present\" 是注释，因该 checkout 只有 math feed，不影响判定。"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：编码层；失效程度：行表一一对应漂移无法自动发现；剩余可用：feed 与 rows 仍可逐行离线对账。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 feed_check PROBLEMS 0",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-enc-04",
@@ -83,7 +143,19 @@
       "last_run": {
         "exit": null,
         "note": "CI 里由 build + git diff --exit-code external/ 判定；本轮未复跑（该脚本就地写 external/，避免污染工作区）"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：编码层；失效程度：派生文件手改无法在 CI 自动拦截；剩余可用：build 后 git diff 仍可由人工复核。",
+      "computation_due": "2026-Q4",
+      "last_computed": null,
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-enc-05",
@@ -91,7 +163,19 @@
       "name": "陈述忠实性·全局语义对应",
       "guard": "human",
       "reason": "全局语义保持是 meager 集（篇13 定理 6.2）：不存在有限机器判据，只能由语法层（Lean 编译）、局部层（TS-enc-01/02）加人工登记三层覆盖，残余不消除只留痕",
-      "status": "human"
+      "status": "human",
+      "criterion_type": "B",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "评审/归约无法形成可复核记录 → undetermined，不冒充通过",
+      "human_entry_point": true,
+      "downgrade": "失效层：编码层（陈述忠实性）；失效程度：全局语义对应无有限机器判据，只能保留人工残余；剩余可用：Lean 编译、局部检查与人工登记三层覆盖。",
+      "computation_due": "2026-Q4",
+      "last_computed": null,
+      "based_on": "篇13 定理6.2（meager 集）；A_08 定义3.1/定理A"
     },
     {
       "id": "TS-boot-01",
@@ -103,7 +187,19 @@
       "last_run": {
         "exit": 0,
         "note": "selftest 3/3 PASS（漂移必 FLAG、同指纹不 FLAG、缺指纹不算漂移）；扫 43 份 run-proof 收据 instrumented=0——run_proof.py 已加 env_digest 字段，下一次跑才带上，此前的收据不补造"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：自举层；失效程度：跨环境漂移不可见；剩余可用：收据内 env 字段与旧记录仍可人工比对。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 selftest 3/3 PASS；43 份收据 instrumented=0",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-boot-02",
@@ -115,7 +211,19 @@
       "last_run": {
         "exit": 0,
         "note": "--poison：n_required=2 vs n_supplied=0 -> REJECT；POISON_TEST PASS（失败路径活着）"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：自举层；失效程度：门自身不能失败的虚假保证；剩余可用：现有 poison 用例与代码审读仍可复核。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 --poison POISON_TEST PASS",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-boot-03",
@@ -127,7 +235,19 @@
       "last_run": {
         "exit": 0,
         "note": "16 步，其中 3 步标 continue-on-error（信息性：register_v03、registrar_presence、env_drift）；submission-check.yml 另挂 check_submission.py"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：自举层；失效程度：门套件未在 CI 实际运行；剩余可用：本地逐门复跑与 workflow 文本审读。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 16 步 workflow（3 步信息性）",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-inst-01",
@@ -139,7 +259,19 @@
       "last_run": {
         "exit": 0,
         "note": "MODE=baseline EVALUATED=16 ACCEPT=3 REJECT=13 NO_CLAIM=184；SNAPSHOT MATCH"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：制度层；失效程度：可受理分布静默漂移；剩余可用：基线快照与差异审计仍可人工比对。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 baseline EVALUATED=16 ACCEPT=3 REJECT=13",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-inst-02",
@@ -151,7 +283,19 @@
       "last_run": {
         "exit": 0,
         "note": "RESULT: 1 submission directory well formed（ROW-2026-0018/T2-manifest）"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：制度层；失效程度：提交目录格式校验失效；剩余可用：人工按模板核对提交目录。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 RESULT 1 submission well formed",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-inst-03",
@@ -163,7 +307,19 @@
       "last_run": {
         "exit": 0,
         "note": "selftest 2/2 PASS（现场 idle 0.01 天 present；拨钟 +40 天 lapsed）；--as-of 可做反事实，--write 出 data/registrar-status.json"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：制度层；失效程度：注册员失联判定失效；剩余可用：人工查看最近提交与公开活动记录。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 selftest 2/2 PASS",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-inst-04",
@@ -175,7 +331,19 @@
       "last_run": {
         "exit": 0,
         "note": "2026-12-14 本机 selftest 7/7 PASS（归一化三例 + 文件通道三态 + CRLF 两字节态可分）；评论通道需网络，人工四态已测（已同步→1 / 新文件→0 / 待发→0 / 重复正文→1）。与 TS-hash-01 同一病灶的另一症状：web 写通道静默失败，使「重试」成了重复提交的许可证；本条守的是写入侧的唯一性，TS-hash-01 守的是写入后摘要与字节一致。"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：制度层；失效程度：重复写入保护失效；剩余可用：写入前人工查远端哈希与评论线程。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-14 selftest 7/7 PASS",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-01",
@@ -187,7 +355,19 @@
       "last_run": {
         "exit": 0,
         "note": "未满 48h 广播 exit 2 拒；+48.8h 补心跳后放行"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：广播等待期与入队规则失效；剩余可用：离线审看时间戳与既有收据。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 未满 48h exit 2；+48.8h 放行",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-02",
@@ -199,7 +379,19 @@
       "last_run": {
         "exit": 0,
         "note": "签名人 cold-1 自取消 exit 2 拒；纸钥 cancel-paper-1 取消被接受"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：取消权与签名权不相交约束失效；剩余可用：人工核对签名人与取消人身份。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 自取消 exit 2 拒；纸钥取消接受",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-03",
@@ -211,7 +403,19 @@
       "last_run": {
         "exit": 0,
         "note": "49.5h 无心跳 I4 FAIL / RESULT: BLOCKED，过 48h 也拒发"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：心跳超时与负龄检测失效；剩余可用：人工查最近心跳时间戳。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 49.5h 无心跳 I4 FAIL",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-04",
@@ -223,7 +427,19 @@
       "last_run": {
         "exit": 0,
         "note": "七条判据同跑，I0–I6 全绿；四个毒化用例 4/4 CAUGHT"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：在途与已广播金额上限 $20 检查失效；剩余可用：人工汇总已签交易与在途记录。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 I0–I6 全绿；4/4 毒化用例 CAUGHT",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-05",
@@ -235,7 +451,19 @@
       "last_run": {
         "exit": 0,
         "note": "同 I0–I6 同跑"
-      }
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：单条只广播一次约束失效；剩余可用：人工检查广播日志与链上记录。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-13 同 I0–I6 同跑",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
       "id": "TS-key-06",
@@ -244,7 +472,19 @@
       "guard": "policy:key-identity-single-key",
       "rule": "身份绑定密钥（closer / 未来 GPG）保持单钥离线；阈值化会改写签名语义——2-of-3 签出的 closer 不指向任何单一签署人。",
       "enforcement": "评审（清单审 + 契约审），不做机器检查：机器化它等于把语义禁令当成可优化项",
-      "status": "policy"
+      "status": "policy",
+      "criterion_type": "policy",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "评审/归约无法形成可复核记录 → undetermined，不冒充通过",
+      "human_entry_point": false,
+      "downgrade": "失效层：密钥层；失效程度：单钥身份绑定设计禁令被绕过；剩余可用：离线清单审与契约审仍可追踪，但无机器强制。",
+      "computation_due": "2026-Q4",
+      "last_computed": "N/A (policy review)",
+      "based_on": "A_08 定义3.1/定理A；A_12 边界审计"
     },
     {
       "id": "TS-key-07",
@@ -257,7 +497,19 @@
       "enforcement": "季度审计核 trigger 三条件的公开读数；任一成真时本行由 policy 转 active 并激活工单，转换本身记账。已锚定历史额外受链时间戳保护，攻击者无法回写过去。",
       "exposure": "closer 钥一次性近端使用；报警钥被伪造=可恢复的 DoS；锚定钱包敞口 ≤$20（I5 锁定）",
       "status": "policy",
-      "note": "暴露面按现值定，不按五年后定。"
+      "note": "暴露面按现值定，不按五年后定。",
+      "criterion_type": "policy",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "评审/归约无法形成可复核记录 → undetermined，不冒充通过",
+      "human_entry_point": true,
+      "downgrade": "失效层：密钥层；失效程度：PQC 迁移触发器漏检；剩余可用：季度公开读数人工审计仍可发现。",
+      "computation_due": "2026-Q4",
+      "last_computed": "N/A (trigger audit; policy)",
+      "based_on": "A_08 定义3.1/定理A；A_12 边界审计"
     }
   ],
   "coverage": {
@@ -269,5 +521,12 @@
     "human": null,
     "absent": null,
     "computed_by": "tools/guardedness_audit.py"
-  }
+  },
+  "schema": "machine-guardedness/v2",
+  "contract_updated_at": "2026-12-17",
+  "contract_basis": [
+    "A_08 定义3.1/定理A/定义4.1（三层、判据契约、失效正交性）",
+    "A_12 边界审计（五道边界、三型判据、降级规则）"
+  ],
+  "contract_assignment": "criterion_type 由登记处人工指派；A_12 定理A(iv)（Rice）说明归类不可完全机械化。"
 }

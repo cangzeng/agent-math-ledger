@@ -427,6 +427,23 @@ def main():
             else:
                 c.pop('first_close', None)
                 c.pop('eta_minutes', None)
+        # Proof-order three-account view (A_13 / A_14 / A_07): premise, length
+        # and construction strength stay separate; width_class is explicit null
+        # when not applicable or not yet classified.
+        for c in v:
+            c['premise_account'] = {
+                'tier': c.get('provenance_tier'),
+                'closure_admissible': bool(c.get('closure_admissible')),
+            }
+            c['length_account'] = {
+                't_seconds': c.get('t_seconds'),
+                'eta_minutes': c.get('eta_minutes'),
+            }
+            c['strength_account'] = {
+                'class': c.get('strength_class') or 'UNMEASURED',
+                'based_on': 'A_13 定理C; A_14 定理A; A_07 定理E',
+            }
+            c.setdefault('width_class', None)
         json.dump({'register': k, 'entry_ladder': ladder, 'cards': v, 'count': len(v)},
                   open(os.path.join(a.out, k + '.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)

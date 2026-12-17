@@ -1,23 +1,37 @@
 #!/usr/bin/env python3
-"""guardedness_audit.py -- 审计 machine-guardedness.json 这份安全属性清单本身，而不是审计被守的东西。
+"""guardedness_audit.py -- audit data/machine-guardedness.json itself.
 
-三道结构检查（清单腐化的三种经典方式）：
-  S1 清单写了一个不存在的守卫      -> 每个 machine*/ 行必须有真实存在、非空的 file
-  S2 status=human 被当懒惰档       -> reason 必须带定理级引用（定理号/不等式名/不可判定结果）
-  S3 清单悄悄缩水                  -> 与上一季快照比，消失的 id 必须出现在 retired[] 里并带理由
-另外统计覆盖率，并按层打印。--strict 时若有 machine-red 则退出 2。
+v2 (2026-12-17) adds the proof-order contract checks from the A_08/A_12 mapping:
+  S0-S4  original structural checks (missing file, lazy human, silent shrink, fake policy)
+  Q1     criterion_type is declared for every row (A/B/C for criteria; policy for design rules)
+  Q2     the minimum evidence for the declared type is present
+  Q3     every row carries a pre-written downgrade sentence (失效层/失效程度/剩余可用)
+  Q4     computation_due is declared; a missing last_computed is reported as debt, never hidden
 
-用法：
-  python tools/guardedness_audit.py --root .                      # 结构审计
-  python tools/guardedness_audit.py --root . --strict             # 红门也当失败
-  python tools/guardedness_audit.py --root . --prev old.json      # 含单调性
+Debt is printed as a list; it does not make the structural audit fail. --strict only
+turns machine-red into a failure, as before.
+
+Usage:
+  python tools/guardedness_audit.py --root .
+  python tools/guardedness_audit.py --root . --strict
+  python tools/guardedness_audit.py --root . --prev old.json
+  python tools/guardedness_audit.py --root . --as-of 2026-12-17
 """
-import argparse, hashlib, json, re, sys
+import argparse
+import calendar
+import datetime
+import hashlib
+import json
+import re
+import sys
 from pathlib import Path
 
 THEOREM_RE = re.compile(r"(定理|Theorem|Proposition|Lemma|篇\s*\d|\d+\.\d+|Thompson|"
                         r"不可判定|undecidable|meager|反例|下界|不等式)")
 MIN_REASON = 25
+DECISION_VALUES = {"pass", "fail", "undetermined"}
+CRITERION_TYPES = {"A", "B", "C"}
+DOWNGRADE_KEYS = ("失效层", "失效程度", "剩余可用")
 
 
 def load(p):
@@ -33,10 +47,21 @@ def sha256(p):
     return h.hexdigest()
 
 
-def audit(root, spec, prev=None, strict=False):
-    fails, warns, notes = [], [], []
+def parse_quarter(value):
+    """Return the last calendar day of YYYY-QN, or None if malformed."""
+    m = re.fullmatch(r"(\d{4})-Q([1-4])", str(value or ""))
+    if not m:
+        return None
+    year, q = int(m.group(1)), int(m.group(2))
+    month = q * 3
+    return datetime.date(year, month, calendar.monthrange(year, month)[1])
+
+
+def audit(root, spec, prev=None, strict=False, as_of=None):
+    fails, warns, notes, debts = [], [], [], []
     props = spec.get("properties", [])
     layers = spec.get("layers", [])
+    today = as_of or datetime.date.today()
 
     ids = [p.get("id") for p in props]
     dup = {i for i in ids if ids.count(i) > 1}
@@ -46,6 +71,7 @@ def audit(root, spec, prev=None, strict=False):
     counts = {"machine": 0, "machine-red": 0, "human": 0, "absent": 0, "policy": 0}
     per_layer = {l: {"machine": 0, "machine-red": 0, "human": 0, "absent": 0, "policy": 0, "total": 0}
                  for l in layers}
+    q1_ok = q2_ok = q3_ok = 0
 
     for p in props:
         pid, st, ly = p.get("id"), p.get("status"), p.get("layer")
@@ -59,16 +85,17 @@ def audit(root, spec, prev=None, strict=False):
         counts[st] += 1
         per_layer[ly][st] += 1
 
+        # --- original structural checks S1-S4 ---
         if st in ("machine", "machine-red"):
             f = p.get("file")
             if not f:
                 fails.append(f"S1 {pid}: machine 行没有 file")
-                continue
-            fp = root / f
-            if not fp.exists():
-                fails.append(f"S1 {pid}: 守卫文件不存在 -> {f}")
-            elif fp.stat().st_size == 0:
-                fails.append(f"S1 {pid}: 守卫文件是空文件 -> {f}")
+            else:
+                fp = root / f
+                if not fp.exists():
+                    fails.append(f"S1 {pid}: 守卫文件不存在 -> {f}")
+                elif fp.stat().st_size == 0:
+                    fails.append(f"S1 {pid}: 守卫文件是空文件 -> {f}")
             if st == "machine-red":
                 warns.append(f"RED {pid}: {f} 存在但最近一跑 exit={p.get('last_run', {}).get('exit')}")
             lr = p.get("last_run") or {}
@@ -87,6 +114,72 @@ def audit(root, spec, prev=None, strict=False):
             if not p.get("rule") or not p.get("enforcement"):
                 fails.append(f"S4 {pid}: policy 行必须有 rule 与 enforcement（否则是把禁令伪装成机器守卫）")
 
+        # --- Q1 criterion_type ---
+        ctype = p.get("criterion_type")
+        if st == "policy":
+            q1_ok += int(ctype == "policy")
+            if ctype != "policy":
+                fails.append(f"Q1 {pid}: policy 行的 criterion_type 必须为 policy，实际 {ctype!r}")
+        else:
+            q1_ok += int(ctype in CRITERION_TYPES)
+            if ctype not in CRITERION_TYPES:
+                fails.append(f"Q1 {pid}: criterion_type 必须为 A/B/C，实际 {ctype!r}")
+
+        # --- contract fields required on every row ---
+        dv = p.get("decision_values")
+        if not isinstance(dv, list) or len(dv) != 3 or set(dv) != DECISION_VALUES:
+            fails.append(f"Q1 {pid}: decision_values 必须为 [pass, fail, undetermined]")
+        if not isinstance(p.get("stop_rule"), str) or not p.get("stop_rule").strip():
+            fails.append(f"Q1 {pid}: stop_rule 缺失")
+        if not isinstance(p.get("human_entry_point"), bool):
+            fails.append(f"Q1 {pid}: human_entry_point 必须为布尔值")
+
+        # --- Q2 minimum evidence by criterion type ---
+        if ctype == "A":
+            if not p.get("file") or not isinstance(p.get("last_run"), dict):
+                fails.append(f"Q2 {pid}: A 型必须有守卫文件与 last_run 复算记录")
+            else:
+                q2_ok += 1
+        elif ctype == "B":
+            hay = " ".join(str(p.get(k) or "") for k in ("reason", "rule", "reduction_target"))
+            if not THEOREM_RE.search(hay):
+                fails.append(f"Q2 {pid}: B 型必须给出归约到已知硬核/定理的引用")
+            else:
+                q2_ok += 1
+        elif ctype == "C":
+            hay = " ".join(str(p.get(k) or "") for k in ("bias_disclosure", "note", "reason"))
+            if "偏差" not in hay:
+                fails.append(f"Q2 {pid}: C 型必须披露代理量偏差")
+            else:
+                q2_ok += 1
+        elif ctype == "policy":
+            # policy rows are already checked by S4; count them as satisfied for Q2
+            q2_ok += 1
+        else:
+            fails.append(f"Q2 {pid}: 未知 criterion_type {ctype!r}")
+
+        # --- Q3 downgrade sentence ---
+        dg = p.get("downgrade")
+        if not isinstance(dg, str) or not dg.strip():
+            fails.append(f"Q3 {pid}: downgrade 缺失")
+        elif not all(k in dg for k in DOWNGRADE_KEYS):
+            fails.append(f"Q3 {pid}: downgrade 必须同时写明 失效层/失效程度/剩余可用")
+        else:
+            q3_ok += 1
+
+        # --- Q4 computation period ---
+        due = p.get("computation_due")
+        due_date = parse_quarter(due)
+        if not due_date:
+            fails.append(f"Q4 {pid}: computation_due 必须是 YYYY-QN，实际 {due!r}")
+        else:
+            last = p.get("last_computed")
+            if not last:
+                kind = "OVERDUE" if today > due_date else "UNCOMPUTED"
+                debts.append(f"{kind} {pid}: due={due} last_computed=missing")
+            elif today > due_date:
+                debts.append(f"REVIEW {pid}: due={due} last_computed={last}")
+
     if prev is not None:
         old = {p["id"] for p in prev.get("properties", [])}
         new = set(ids)
@@ -98,7 +191,7 @@ def audit(root, spec, prev=None, strict=False):
             elif len(retired[g]) < MIN_REASON:
                 fails.append(f"S3 {g}: retired 理由过短")
 
-    # 覆盖率：policy 行是设计禁令，不进分母（它不承诺"守住什么"，只承诺"不许做什么"）
+    # coverage: policy rows are design rules, not guarded properties
     tot = len(props)
     guarded = tot - counts["policy"]
     built = counts["machine"] + counts["machine-red"]
@@ -125,16 +218,24 @@ def audit(root, spec, prev=None, strict=False):
     print(f"已机器守卫（含红）= {built}/{guarded} = {cover['built_ratio']*100:.1f}%")
     print(f"当下跑绿         = {counts['machine']}/{guarded} = {cover['green_ratio']*100:.1f}%")
     print(f"残余（human+absent）= {counts['human']+counts['absent']}/{guarded} = {cover['residual_ratio']*100:.1f}%")
+    print(f"Q1 类型标注通过 = {q1_ok}/{tot}")
+    print(f"Q2 最低要求通过 = {q2_ok}/{tot}")
+    print(f"Q3 降级陈述通过 = {q3_ok}/{tot}")
+    print(f"Q4 计算期债务   = {len(debts)} 条")
     for w in warns:
         print("  " + w)
     for n in notes:
         print("  " + n)
+    for d in debts:
+        print("  DEBT " + d)
     for f in fails:
         print("  FAIL " + f)
 
     bad = len(fails) > 0 or (strict and counts["machine-red"] > 0)
     print("RESULT: " + ("GUARDEDNESS AUDIT FAIL" if bad else "GUARDEDNESS AUDIT PASS"))
-    return (1 if fails else (2 if strict and counts["machine-red"] else 0)), cover
+    return (1 if fails else (2 if strict and counts["machine-red"] else 0)), cover, {
+        "q1_ok": q1_ok, "q2_ok": q2_ok, "q3_ok": q3_ok, "q4_debt": len(debts), "debts": debts,
+    }
 
 
 def main():
@@ -143,11 +244,14 @@ def main():
     ap.add_argument("--spec", default="data/machine-guardedness.json")
     ap.add_argument("--prev")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--as-of", default=None,
+                    help="YYYY-MM-DD for deterministic Q4 debt checking (default: today)")
     a = ap.parse_args()
     root = Path(a.root).resolve()
     spec = load(root / a.spec)
     prev = load(a.prev) if a.prev else None
-    code, cover = audit(root, spec, prev, a.strict)
+    as_of = datetime.date.fromisoformat(a.as_of) if a.as_of else None
+    code, cover, q = audit(root, spec, prev, a.strict, as_of)
     print("清单 sha256=" + sha256(root / a.spec))
     return code
 

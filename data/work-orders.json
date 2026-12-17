@@ -1,20 +1,21 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-11T13:08:46.008653+00:00",
+  "generated_at": "2026-12-17T05:37:15.746892+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "counts": {
-    "orders": 148,
+    "orders": 163,
     "by_kind": {
       "C-run-once": 1,
       "E-external-S1": 51,
-      "A-provenance": 15,
-      "B-artifact": 29,
+      "A-provenance": 12,
+      "B-artifact": 46,
       "E-external-S2": 51,
-      "C-ratify-queue": 1
+      "C-ratify-queue": 1,
+      "F-standing": 1
     },
-    "total_effort_hours": 147.2
+    "total_effort_hours": 174.8
   },
   "acceptance_gate": "python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal",
   "orders": [
@@ -775,19 +776,6 @@
     {
       "id": "WO-059",
       "kind": "A-provenance",
-      "task_id": "ROW-2026-0018/T2-manifest",
-      "row_id": "ROW-2026-0018",
-      "slot_id": "T2-manifest",
-      "state": "ADMISSIBLE",
-      "statement": "Independently recompute the sha256 of all 12 corpus attachments and compare against MANIFEST.txt.",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RESULT: ALL 24 DIGESTS MATCH'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-060",
-      "kind": "A-provenance",
       "task_id": "ROW-2026-0024/DERIVED-01",
       "row_id": "ROW-2026-0024",
       "slot_id": "DERIVED-01",
@@ -799,7 +787,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-061",
+      "id": "WO-060",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0091/DERIVED-01",
       "row_id": "ROW-2026-0091",
@@ -812,7 +800,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-062",
+      "id": "WO-061",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0128/DERIVED-01",
       "row_id": "ROW-2026-0128",
@@ -825,46 +813,20 @@
       "effort_min": 30
     },
     {
-      "id": "WO-063",
-      "kind": "A-provenance",
-      "task_id": "ROW-2026-0130/Pi-witness-total4",
-      "row_id": "ROW-2026-0130",
-      "slot_id": "Pi-witness-total4",
-      "state": "ADMISSIBLE",
-      "statement": "There exists a simple cubic graph G on 20 vertices with total chromatic number 4 and list total chromatic number 5, disproving the List Total Colouring Conjecture (ChatGPT 6 Astra Ultra discovered the",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'STRUCT PASS + WITNESS PASS + witness_sha256'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-064",
-      "kind": "A-provenance",
-      "task_id": "ROW-2026-0131/Pi-witness-partial9",
-      "row_id": "ROW-2026-0131",
-      "slot_id": "Pi-witness-partial9",
-      "state": "ADMISSIBLE",
-      "statement": "There exists a graph G with 14 vertices and list chromatic number 3 and a 2-list assignment L such that at most 9 vertices of G can be properly coloured from L; discovered and fully verified by ChatGP",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'STRUCT PASS + WITNESS PASS + witness_sha256'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-065",
+      "id": "WO-062",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0132/Pi-witness-jacobian",
       "row_id": "ROW-2026-0132",
       "slot_id": "Pi-witness-jacobian",
       "state": "ADMISSIBLE",
-      "statement": "Levent Alpoge announced on X (2026-07-20) that Claude Fable 5 found a counterexample to the Jacobian conjecture in dimension 3; no arXiv preprint, no peer review. Verification tier: social media + pub",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'STRUCT PASS + WITNESS PASS + witness_sha256'",
+      "statement": "Claimed: the Jacobian conjecture fails in dimension 3. Levent Alpoge posted on X (2026-07-20) a cubic polynomial map with det J identically -2 and a fiber collision. The register has recomputed this w",
+      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + w'",
       "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
     {
-      "id": "WO-066",
+      "id": "WO-063",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0134/DERIVED-01",
       "row_id": "ROW-2026-0134",
@@ -877,7 +839,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-067",
+      "id": "WO-064",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0148/DERIVED-01",
       "row_id": "ROW-2026-0148",
@@ -890,7 +852,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-068",
+      "id": "WO-065",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0218/A1-artifact",
       "row_id": "ROW-2026-0218",
@@ -903,7 +865,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-069",
+      "id": "WO-066",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0221/A1-artifact",
       "row_id": "ROW-2026-0221",
@@ -916,7 +878,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-070",
+      "id": "WO-067",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0235/A1-artifact",
       "row_id": "ROW-2026-0235",
@@ -929,7 +891,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-071",
+      "id": "WO-068",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0227/A1-artifact",
       "row_id": "ROW-2026-0227",
@@ -942,7 +904,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-072",
+      "id": "WO-069",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0228/A1-artifact",
       "row_id": "ROW-2026-0228",
@@ -955,7 +917,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-073",
+      "id": "WO-070",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0231/A1-artifact",
       "row_id": "ROW-2026-0231",
@@ -968,7 +930,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-074",
+      "id": "WO-071",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0219/A1-artifact",
       "row_id": "ROW-2026-0219",
@@ -981,7 +943,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-075",
+      "id": "WO-072",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0220/A1-artifact",
       "row_id": "ROW-2026-0220",
@@ -994,7 +956,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-076",
+      "id": "WO-073",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0223/A1-artifact",
       "row_id": "ROW-2026-0223",
@@ -1007,7 +969,176 @@
       "effort_min": 45
     },
     {
+      "id": "WO-074",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0243/A1-artifact",
+      "row_id": "ROW-2026-0243",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, a",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): witness pair + enumeration/check script with pinned output (or a written proof)",
+      "accept": "the acceptance predicate must hold: artifacts: a reproducible check on the witness plus a written argument establishing the structural claim; or a theorem ruling out the strict gap. Acce ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-075",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0245/A1-artifact",
+      "row_id": "ROW-2026-0245",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Does M(n) = 1 + g(n−2), i.e. is the maximum number of minimal coalitions over n-vertex control networks attained inside the series-parallel class? Equivalently, close the base gap between 1.4425^n and",
+      "do": "Produce the declared artifact (proof_or_computation_artifact): exact enumeration receipt over control networks, or a written proof",
+      "accept": "the acceptance predicate must hold: either a written proof that M(n) = 1 + g(n−2) for all n, or an explicit control network with exactly counted µ(N) exceeding 1 + g(n−2), with code and  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-076",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0249/A1-artifact",
+      "row_id": "ROW-2026-0249",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "What are the average-case tight values of the three interfaces? The paper determines the worst-case tight values Θ(√N), Θ(N), Θ(log N), but leaves the average-case values as problem F1.",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof determining the average-case tight query complexity of each of the three interfaces O, M and M+ under the paper's stated input model, or an ex ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
       "id": "WO-077",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0250/A1-artifact",
+      "row_id": "ROW-2026-0250",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "What is the optimal identification scheme from finite observation inside a bounded-parameter analytic family? This is the open half of Section 5.6 (F2).",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof of the optimal identification scheme from finite observation inside a bounded-parameter analytic family, with matching upper and lower bounds  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-078",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0251/A1-artifact",
+      "row_id": "ROW-2026-0251",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "If the query type is interval intersection without a specified side, is the tight value of M+ still Θ(log N)? This is the natural complement of the query type simplified away in Section 4.4 (F3).",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof that the tight value of M+ with interval-intersection queries is Θ(log N), or a proof that it differs, with matching upper and lower bounds fo ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-079",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0252/A1-artifact",
+      "row_id": "ROW-2026-0252",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Replacing N in the bound by the number of tail terms requires a tail count; what is the explicit tail count (or a proved bound for it)?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: An explicit tail count for the truncated modular S-matrix data (or a proved formula/bound for the number of tail terms), together with the resulting r ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-080",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0253/A1-artifact",
+      "row_id": "ROW-2026-0253",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Using the spectral spacing to gain a factor (1 − e^{−κδ})^{-1} requires an equidistant or nearly equidistant spectrum; which spectra or models satisfy this condition?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof that the modular S-matrix spectrum is equidistant or nearly equidistant for a specified family (or an explicit counterexample spectrum), toget ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-081",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0254/A1-artifact",
+      "row_id": "ROW-2026-0254",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The explicit value of κ for a general Wess–Zumino–Witten model requires a model-by-model computation; what is the explicit value or formula for a named model?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: An explicit value or formula for κ for a specified general Wess–Zumino–Witten model, derived from its modular S-matrix data, and a reproducible check  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-082",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0255/A1-artifact",
+      "row_id": "ROW-2026-0255",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The asymptotics of Δ*(n, ε) in the family case requires an explicit formula for S_{00}^{(n)}; what is the resulting asymptotic formula or matching bounds?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: An explicit formula for S_{00}^{(n)} and the resulting asymptotic expansion of Δ*(n, ε) in the family case, or a matching upper and lower bound; accep ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-083",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0256/A1-artifact",
+      "row_id": "ROW-2026-0256",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "What is the attainable maximum number of subset-sum-separated vectors at d ≥ 4 and B = 1? The paper has not enumerated it; the d = 4 case already has 80 non-zero vectors.",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: An exact value or proved tight bound for the maximum number of subset-sum-separated vectors at d ≥ 4, B = 1, with a reproducible exhaustive search or  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-084",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0257/A1-artifact",
+      "row_id": "ROW-2026-0257",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "What sufficient condition for subset-sum separation goes beyond the box count by using the structural information that the box count discards, and what refinement does it give?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A sufficient condition for subset-sum separation that uses structural information beyond coordinate box bounds, with a proof that the condition is suf ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-085",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0258/A1-artifact",
+      "row_id": "ROW-2026-0258",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Can the explicit class-number bound h_K ≤ Σ_{m≤x} d(m) be sharpened with deeper analytic or geometric tools?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proved explicit class-number bound sharper than Σ_{m≤x} d(m), together with the range of discriminants or fields and the analytic or geometric input ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-086",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0259/A1-artifact",
+      "row_id": "ROW-2026-0259",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Is there a common abstraction of the arithmetic, linear and combinatorial capacity channels (for example a categorical formulation)? The paper does not attempt it.",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A formal common abstraction (for example a categorical or algebraic structure) into which the arithmetic, linear and combinatorial capacity channels e ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-087",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0217/A1-artifact",
       "row_id": "ROW-2026-0217",
@@ -1020,7 +1151,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-078",
+      "id": "WO-088",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0222/A1-artifact",
       "row_id": "ROW-2026-0222",
@@ -1033,7 +1164,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-079",
+      "id": "WO-089",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0225/A1-artifact",
       "row_id": "ROW-2026-0225",
@@ -1046,7 +1177,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-080",
+      "id": "WO-090",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0226/A1-artifact",
       "row_id": "ROW-2026-0226",
@@ -1059,7 +1190,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-081",
+      "id": "WO-091",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0214/A1-artifact",
       "row_id": "ROW-2026-0214",
@@ -1072,7 +1203,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-082",
+      "id": "WO-092",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0215/A1-artifact",
       "row_id": "ROW-2026-0215",
@@ -1085,7 +1216,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-083",
+      "id": "WO-093",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0216/A1-artifact",
       "row_id": "ROW-2026-0216",
@@ -1098,7 +1229,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-084",
+      "id": "WO-094",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0001",
       "row_id": "EXT-OEIS-0001",
@@ -1111,7 +1242,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-085",
+      "id": "WO-095",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0002",
       "row_id": "EXT-OEIS-0002",
@@ -1124,7 +1255,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-086",
+      "id": "WO-096",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0003",
       "row_id": "EXT-OEIS-0003",
@@ -1137,7 +1268,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-087",
+      "id": "WO-097",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0004",
       "row_id": "EXT-OEIS-0004",
@@ -1150,7 +1281,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-088",
+      "id": "WO-098",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0005",
       "row_id": "EXT-OEIS-0005",
@@ -1163,7 +1294,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-089",
+      "id": "WO-099",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0006",
       "row_id": "EXT-OEIS-0006",
@@ -1176,7 +1307,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-090",
+      "id": "WO-100",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0007",
       "row_id": "EXT-OEIS-0007",
@@ -1189,7 +1320,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-091",
+      "id": "WO-101",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0008",
       "row_id": "EXT-OEIS-0008",
@@ -1202,7 +1333,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-092",
+      "id": "WO-102",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0009",
       "row_id": "EXT-OEIS-0009",
@@ -1215,7 +1346,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-093",
+      "id": "WO-103",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0010",
       "row_id": "EXT-OEIS-0010",
@@ -1228,7 +1359,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-094",
+      "id": "WO-104",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0011",
       "row_id": "EXT-OEIS-0011",
@@ -1241,7 +1372,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-095",
+      "id": "WO-105",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0012",
       "row_id": "EXT-OEIS-0012",
@@ -1254,7 +1385,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-096",
+      "id": "WO-106",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0013",
       "row_id": "EXT-OEIS-0013",
@@ -1267,7 +1398,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-097",
+      "id": "WO-107",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0014",
       "row_id": "EXT-OEIS-0014",
@@ -1280,7 +1411,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-098",
+      "id": "WO-108",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0015",
       "row_id": "EXT-OEIS-0015",
@@ -1293,7 +1424,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-099",
+      "id": "WO-109",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0016",
       "row_id": "EXT-OEIS-0016",
@@ -1306,7 +1437,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-100",
+      "id": "WO-110",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0017",
       "row_id": "EXT-OEIS-0017",
@@ -1319,7 +1450,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-101",
+      "id": "WO-111",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0018",
       "row_id": "EXT-OEIS-0018",
@@ -1332,7 +1463,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-102",
+      "id": "WO-112",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0019",
       "row_id": "EXT-OEIS-0019",
@@ -1345,7 +1476,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-103",
+      "id": "WO-113",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0020",
       "row_id": "EXT-OEIS-0020",
@@ -1358,7 +1489,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-104",
+      "id": "WO-114",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0021",
       "row_id": "EXT-OEIS-0021",
@@ -1371,7 +1502,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-105",
+      "id": "WO-115",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0022",
       "row_id": "EXT-OEIS-0022",
@@ -1384,7 +1515,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-106",
+      "id": "WO-116",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0023",
       "row_id": "EXT-OEIS-0023",
@@ -1397,7 +1528,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-107",
+      "id": "WO-117",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0024",
       "row_id": "EXT-OEIS-0024",
@@ -1410,7 +1541,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-108",
+      "id": "WO-118",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0025",
       "row_id": "EXT-OEIS-0025",
@@ -1423,7 +1554,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-109",
+      "id": "WO-119",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0026",
       "row_id": "EXT-OEIS-0026",
@@ -1436,7 +1567,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-110",
+      "id": "WO-120",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0027",
       "row_id": "EXT-OEIS-0027",
@@ -1449,7 +1580,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-111",
+      "id": "WO-121",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0028",
       "row_id": "EXT-OEIS-0028",
@@ -1462,7 +1593,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-112",
+      "id": "WO-122",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0029",
       "row_id": "EXT-OEIS-0029",
@@ -1475,7 +1606,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-113",
+      "id": "WO-123",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0030",
       "row_id": "EXT-OEIS-0030",
@@ -1488,7 +1619,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-114",
+      "id": "WO-124",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0031",
       "row_id": "EXT-OEIS-0031",
@@ -1501,7 +1632,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-115",
+      "id": "WO-125",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0032",
       "row_id": "EXT-OEIS-0032",
@@ -1514,7 +1645,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-116",
+      "id": "WO-126",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0033",
       "row_id": "EXT-OEIS-0033",
@@ -1527,7 +1658,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-117",
+      "id": "WO-127",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0034",
       "row_id": "EXT-OEIS-0034",
@@ -1540,7 +1671,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-118",
+      "id": "WO-128",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0035",
       "row_id": "EXT-OEIS-0035",
@@ -1553,7 +1684,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-119",
+      "id": "WO-129",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0036",
       "row_id": "EXT-OEIS-0036",
@@ -1566,7 +1697,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-120",
+      "id": "WO-130",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0037",
       "row_id": "EXT-OEIS-0037",
@@ -1579,7 +1710,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-121",
+      "id": "WO-131",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0038",
       "row_id": "EXT-OEIS-0038",
@@ -1592,7 +1723,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-122",
+      "id": "WO-132",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0039",
       "row_id": "EXT-OEIS-0039",
@@ -1605,7 +1736,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-123",
+      "id": "WO-133",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0040",
       "row_id": "EXT-OEIS-0040",
@@ -1618,7 +1749,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-124",
+      "id": "WO-134",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0041",
       "row_id": "EXT-OEIS-0041",
@@ -1631,7 +1762,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-125",
+      "id": "WO-135",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0042",
       "row_id": "EXT-OEIS-0042",
@@ -1644,7 +1775,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-126",
+      "id": "WO-136",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0043",
       "row_id": "EXT-OEIS-0043",
@@ -1657,7 +1788,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-127",
+      "id": "WO-137",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0044",
       "row_id": "EXT-OEIS-0044",
@@ -1670,7 +1801,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-128",
+      "id": "WO-138",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0045",
       "row_id": "EXT-OEIS-0045",
@@ -1683,7 +1814,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-129",
+      "id": "WO-139",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0046",
       "row_id": "EXT-OEIS-0046",
@@ -1696,7 +1827,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-130",
+      "id": "WO-140",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0047",
       "row_id": "EXT-OEIS-0047",
@@ -1709,7 +1840,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-131",
+      "id": "WO-141",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0048",
       "row_id": "EXT-OEIS-0048",
@@ -1722,7 +1853,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-132",
+      "id": "WO-142",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0049",
       "row_id": "EXT-OEIS-0049",
@@ -1735,7 +1866,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-133",
+      "id": "WO-143",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0050",
       "row_id": "EXT-OEIS-0050",
@@ -1748,7 +1879,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-134",
+      "id": "WO-144",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0224/A1-artifact",
       "row_id": "ROW-2026-0224",
@@ -1761,7 +1892,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-135",
+      "id": "WO-145",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0229/A1-artifact",
       "row_id": "ROW-2026-0229",
@@ -1774,7 +1905,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-136",
+      "id": "WO-146",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0230/A1-artifact",
       "row_id": "ROW-2026-0230",
@@ -1787,7 +1918,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-137",
+      "id": "WO-147",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0232/A1-artifact",
       "row_id": "ROW-2026-0232",
@@ -1800,7 +1931,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-138",
+      "id": "WO-148",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0233/A1-artifact",
       "row_id": "ROW-2026-0233",
@@ -1813,7 +1944,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-139",
+      "id": "WO-149",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0234/A1-artifact",
       "row_id": "ROW-2026-0234",
@@ -1826,7 +1957,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-140",
+      "id": "WO-150",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0236/A1-artifact",
       "row_id": "ROW-2026-0236",
@@ -1839,7 +1970,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-141",
+      "id": "WO-151",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0237/A1-artifact",
       "row_id": "ROW-2026-0237",
@@ -1852,7 +1983,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-142",
+      "id": "WO-152",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0238/A1-artifact",
       "row_id": "ROW-2026-0238",
@@ -1865,7 +1996,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-143",
+      "id": "WO-153",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0239/A1-artifact",
       "row_id": "ROW-2026-0239",
@@ -1878,7 +2009,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-144",
+      "id": "WO-154",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0240/A1-artifact",
       "row_id": "ROW-2026-0240",
@@ -1891,7 +2022,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-145",
+      "id": "WO-155",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0241/A1-artifact",
       "row_id": "ROW-2026-0241",
@@ -1904,7 +2035,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-146",
+      "id": "WO-156",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0242/A1-artifact",
       "row_id": "ROW-2026-0242",
@@ -1917,7 +2048,59 @@
       "effort_min": 120
     },
     {
-      "id": "WO-147",
+      "id": "WO-157",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0244/A1-artifact",
+      "row_id": "ROW-2026-0244",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Is the lattice of minimal separators of a directed control network always graded (all maximal chains between any two elements have equal length)? Machine checks on all legal networks with n ≤ 6 found ",
+      "do": "Produce the declared artifact (proof_artifact): verified counterexample network + script output, or a written proof",
+      "accept": "the acceptance predicate must hold: a written proof of gradedness for all directed control networks with every cited theorem located, or an explicit non-graded control network with all m ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 120
+    },
+    {
+      "id": "WO-158",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0246/A1-artifact",
+      "row_id": "ROW-2026-0246",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Close the gap between the Ω(n log n)-bit lower bound and the O(n²m)-bit sufficient-state upper bound for dynamic dominator maintenance; in particular, does an O(n²)-bit sufficient state exist, and can",
+      "do": "Produce the declared artifact (proof_artifact): sufficient-state definition + correctness proof + update algorithm on the paper's model",
+      "accept": "the acceptance predicate must hold: a written proof establishing the claimed state bound (with explicit definition, update algorithm, and accounting in bits), or a matching lower bound;  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 120
+    },
+    {
+      "id": "WO-159",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0247/A1-artifact",
+      "row_id": "ROW-2026-0247",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Can the missed-detection bound under finite-bandwidth audit be tightened when the defect rate p is unknown, instead of the loose worst-case substitution? The paper notes in §8.3 that Theorem 2.3 assum",
+      "do": "Produce the declared artifact (proof_artifact): written bound proof with explicit parameter dependence and comparison to worst-case substitution",
+      "accept": "the acceptance predicate must hold: a proof of an improved bound for the unknown-p case (or a matching lower bound proving the worst-case substitution tight), with all definitions tied t ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 120
+    },
+    {
+      "id": "WO-160",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0248/A1-artifact",
+      "row_id": "ROW-2026-0248",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Under asynchronous semantics (at each step one non-deterministically chosen operator acts), is the relation between fairness assumptions and endpoints (fixed points / gfp) decidable on finite lattices",
+      "do": "Produce the declared artifact (proof_artifact): decision procedure + proof (or undecidability reduction)",
+      "accept": "the acceptance predicate must hold: a proof establishing decidability with an explicit procedure on finite lattices, or an undecidability proof; the scope and fairness notion must be def ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 120
+    },
+    {
+      "id": "WO-161",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0108-L1",
       "row_id": "EXT-OEIS-0108-L1",
@@ -1930,7 +2113,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-148",
+      "id": "WO-162",
       "kind": "C-ratify-queue",
       "task_id": null,
       "row_id": null,
@@ -2052,6 +2235,20 @@
         "ROW-2026-0171/DERIVED-01",
         "ROW-2026-0172/DERIVED-01"
       ]
+    },
+    {
+      "id": "E-quantum-SLH-1",
+      "kind": "F-standing",
+      "task_id": null,
+      "row_id": null,
+      "slot_id": null,
+      "state": "FROZEN_UNTIL_TRIGGER",
+      "trigger": "TS-key-07 (data/machine-guardedness.json): NIST transition timetable change OR integer factorisation / discrete log actually done on a quantum machine OR the Base chain starting its own PQC migration",
+      "statement": "Post-quantum receipts: integrate SLH-DSA (FIPS 205) across the pipeline",
+      "do": "Nothing until the trigger fires. Then: adopt SLH-DSA for receipts, keep ed25519 accepted during the transition, and define one hybrid format for GPG key signing.",
+      "accept": "FIPS 205 KAT vectors all pass; every signature carries an algorithm id (slh-dsa-sha2-128s and friends); the verifier accepts both ed25519 and slh-dsa receipts by dispatching on sig_alg; the hybrid format is defined and merged into the keys-registry schema; a receipt signed under the old algorithm still verifies.",
+      "forbidden": "Writing one line of SLH-DSA implementation before the trigger. Early work here is debt, not defence: it changes formats nobody is attacking yet.",
+      "effort_min": 480
     }
   ]
 }

@@ -351,6 +351,23 @@ for c in cards:
         cur = by_id.get(nxt) or {}
     seen.add(c['task_id'])
 
+# Proof-order three-account view (A_13 / A_14 / A_07): keep premise, length and
+# construction strength separate; never synthesize a single difficulty score.
+for c in cards:
+    c['premise_account'] = {
+        'tier': c.get('provenance_tier'),
+        'closure_admissible': bool(c.get('closure_admissible')),
+    }
+    c['length_account'] = {
+        't_seconds': c.get('t_seconds'),
+        'eta_minutes': c.get('eta_minutes'),
+    }
+    c['strength_account'] = {
+        'class': c.get('strength_class') or 'UNMEASURED',
+        'based_on': 'A_13 定理C; A_14 定理A; A_07 定理E',
+    }
+    c.setdefault('width_class', None)
+
 payload = {
     'schema': 'aml-task-feed/v1',
     'derived_only': True,
