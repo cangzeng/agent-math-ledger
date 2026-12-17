@@ -35,13 +35,41 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0243/A1-artifact",
+        "settlement": "theorem ruling out the strict gap (refutation_shape branch: a proof that no strict-gap pair exists)",
+        "claim": "For every finite lattice L and every pair of monotone contracting operators F1, F2 : L -> L: Fix(F1 o F2) = Fix(F1) ∩ Fix(F2) = Fix(F1 ∧ F2), hence gfp(F1 o F2) = gfp(F1 ∧ F2); the loss of order gfp(F1 o F2) ⊖ gfp(F1 ∧ F2) is identically 0 on every finite lattice.",
+        "proof": "docs/PROOF-ROW-2026-0243-LOSS-ZERO-2026-12-17.md",
+        "proof_kind": "written derivation (contractivity squeeze, 4 steps) + exhaustive machine check",
+        "checker": "checker/verify_loss_zero_0243.py",
+        "script_sha256": "f78a25a908832d3871da4b7fdd6b28b15f49a0340d794b679913fe3cf6bf5fe3",
+        "pinned_command": "python checker/verify_loss_zero_0243.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: LOSS_OF_ORDER_ALWAYS_ZERO",
+        "stdout_sha256": "6f0c235f8704b803825b1749c003f3912b458a8b9614d7951ccb8e36997f131a",
+        "stdout": "C3 N=3 OPERATORS=5 PAIRS=25 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nC4 N=4 OPERATORS=14 PAIRS=196 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nC5 N=5 OPERATORS=42 PAIRS=1764 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nC6 N=6 OPERATORS=132 PAIRS=17424 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nC7 N=7 OPERATORS=429 PAIRS=184041 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nB2 N=4 OPERATORS=9 PAIRS=81 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nB3 N=8 OPERATORS=216 PAIRS=46656 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nM3 N=5 OPERATORS=15 PAIRS=225 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nN5 N=5 OPERATORS=25 PAIRS=625 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nDiv12 N=6 OPERATORS=94 PAIRS=8836 FIXSET_VIOLATIONS=0 GFP_VIOLATIONS=0 STRICT_GAP_PAIRS=0\nCONTRAST_NON_CONTRACTING C3 F1=(0,0,1) F2=(0,2,2) GFP_COMPOSE=1 GFP_MEET=0 STRICT_GAP=YES\nTOTAL_PAIRS_CHECKED=259873\nRESULT: LOSS_OF_ORDER_ALWAYS_ZERO\n",
+        "stderr": "",
+        "checked_lattices": 10,
+        "ordered_pairs_checked": 259873,
+        "fixset_violations": 0,
+        "gfp_violations": 0,
+        "strict_gap_pairs": 0,
+        "contrast_non_contracting": "C3 F1=(0,0,1) F2=(0,2,2): gfp(F1 o F2)=1 > gfp(F1 ∧ F2)=0; contractivity is essential",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-17T07:48:44Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-23.md@1af7d55a; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: strict-gap non-existence theorem Fix(F1 o F2)=Fix(F1)∩Fix(F2)=Fix(F1∧F2) => gfp equal, loss of order identically 0 (docs/PROOF-ROW-2026-0243-LOSS-ZERO-2026-12-17.md); exhaustive machine check on 10 lattices / 259873 ordered pairs, 0 violations, verdict RESULT: LOSS_OF_ORDER_ALWAYS_ZERO",
       "L3": "none"
     }
   },
@@ -111,6 +139,25 @@
       "event": "slot_added",
       "actor": "registrar",
       "note": "Added runnable finite-certificate slot T1-enumerate (B3 exhaustive 216-operator / 46656-pair census: zero strict gaps); clean-replica double run recorded in data/run-proof.json. Row state unchanged (SUSPENDED); no closure claimed."
+    },
+    {
+      "timestamp": "2026-12-17T07:48:44Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled by theorem (refutation_shape branch: proof that no strict-gap pair exists). Fix(F1 o F2)=Fix(F1)∩Fix(F2)=Fix(F1∧F2) for monotone contracting operators => gfp(F1 o F2)=gfp(F1∧F2), loss of order identically 0 on every finite lattice. Proof docs/PROOF-ROW-2026-0243-LOSS-ZERO-2026-12-17.md; checker checker/verify_loss_zero_0243.py exit 0, stdout sha256 6f0c235f8704b803825b1749c003f3912b458a8b9614d7951ccb8e36997f131a, verdict line RESULT: LOSS_OF_ORDER_ALWAYS_ZERO; 10 lattices, 259873 ordered pairs, 0 violations. Also notes the source gap: Note 4.2/§6.2 claim strict gap possible without commutativity; under Definition 2.2 contractivity alone already forces F2(g')=g'.",
+      "source": "docs/PROOF-ROW-2026-0243-LOSS-ZERO-2026-12-17.md"
+    },
+    {
+      "timestamp": "2026-12-17T07:48:44Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of PC-01 open problem (i), A1-artifact: theorem ruling out the strict gap plus machine check (259873 ordered pairs, 0 violations). Art.16.1 tier 0 (discrete equality content). Solves the registered statement: the non-commuting loss is identically zero.",
+      "source": "docs/PROOF-ROW-2026-0243-LOSS-ZERO-2026-12-17.md"
     }
   ]
 }
