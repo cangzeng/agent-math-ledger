@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0251",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-03: A2 Appendix F, F3 — tight value of M+ for interval-intersection queries",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "若查询类型为不指定方向的区间交（interval intersection，不使用前缀/后缀方向），接口 M+ 的紧值是否仍为 Θ(log N)？这是原文 §4.4 简化掉的查询类型的补问题（F3）。",
+    "statement_en": "If the query type is interval intersection without a specified side, is the tight value of M+ still Θ(log N)? This is the natural complement of the query type simplified away in Section 4.4 (F3).",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F3: if the query type is interval intersection without a specified side, is\"",
+    "source_quote": "F3: if the query type is interval intersection without a specified side, is",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F3: if the query type is interval intersection without a specified side, is\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-A2.pdf",
+    "volume_pdf_sha256": "5eee87fda9a7f8cd0222a0358e701b4dcd39593385268eb41008d06b13b79f43",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "A2",
+      "cell": "NP3-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "若查询类型为不指定方向的区间交（interval intersection，不使用前缀/后缀方向），接口 M+ 的紧值是否仍为 Θ(log N)？这是原文 §4.4 简化掉的查询类型的补问题（F3）。",
+    "statement_en": "If the query type is interval intersection without a specified side, is the tight value of M+ still Θ(log N)? This is the natural complement of the query type simplified away in Section 4.4 (F3).",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof that the tight value of M+ under interval-intersection queries is Θ(log N), or a proof that it differs, with matching upper and lower bounds in the exact query model.",
+    "failure_branch_pays": "a written proof with both upper and lower bounds for the interval-intersection query model, or an explicit query adversary/witness with a reproducible check.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F3: if the query type is interval intersection without a specified side, is\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Determine whether the tight value of M+ is still Θ(log N) when the query type is interval intersection without a specified side.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof that the tight value of M+ with interval-intersection queries is Θ(log N), or a proof that it differs, with matching upper and lower bounds for the stated interval-intersection query model; acceptance checks both query directions and the interval promise.",
+      "acceptance_sha256": "bbda9daf0911c3400c55752ff1c2b583b1b9d08b7bc9b315a18ace2c4d862dd4",
+      "material_debt": true,
+      "missing": [
+        "no proof of the tight value for the interval-intersection query model",
+        "no formal definition pack for the no-specified-side query type",
+        "no independent checker or adversary certificate"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "F3: if the query type is interval intersection without a specified side, is",
+          "sha256": "8b21efe9fbf51dffa137eeb9556fdbe2b486785eafc4ccf21635e3b1f371fbbc"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-03; math only; open item mined from ATT-A2; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

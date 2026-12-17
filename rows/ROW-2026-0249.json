@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0249",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-01: A2 Appendix F, F1 — average-case tight values of the three interfaces",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "A2 的三个接口（O 识别 oracle、带邻接表的 M、带区间承诺的 M+）在平均情形下的紧确查询复杂度分别是多少？原文只确定了最坏情形下的紧值 Θ(√N)、Θ(N)、Θ(log N)。",
+    "statement_en": "What are the average-case tight values of the three interfaces? The paper determines the worst-case tight values Θ(√N), Θ(N), Θ(log N), but leaves the average-case values as problem F1.",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F1: what are the average-case tight values of the three interfaces?\"",
+    "source_quote": "F1: what are the average-case tight values of the three interfaces?",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F1: what are the average-case tight values of the three interfaces?\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-A2.pdf",
+    "volume_pdf_sha256": "5eee87fda9a7f8cd0222a0358e701b4dcd39593385268eb41008d06b13b79f43",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "A2",
+      "cell": "NP3-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "A2 的三个接口（O 识别 oracle、带邻接表的 M、带区间承诺的 M+）在平均情形下的紧确查询复杂度分别是多少？原文只确定了最坏情形下的紧值 Θ(√N)、Θ(N)、Θ(log N)。",
+    "statement_en": "What are the average-case tight values of the three interfaces? The paper determines the worst-case tight values Θ(√N), Θ(N), Θ(log N), but leaves the average-case values as problem F1.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof fixing the average-case tight query complexity of each interface O, M and M+ under the paper's stated input model; or a matching input-family witness showing a claimed average-case bound fails for at least one interface.",
+    "failure_branch_pays": "a written proof with matching upper and lower bounds for all three interfaces, or an explicit finite input-family witness with a reproducible check and the failed bound.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"F1: what are the average-case tight values of the three interfaces?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Determine the average-case tight query complexity of the three interfaces O, M and M+, with matching upper and lower bounds (or show why a stated average-case bound fails).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof determining the average-case tight query complexity of each of the three interfaces O, M and M+ under the paper's stated input model, or an explicit input-family witness showing a claimed average-case bound fails; acceptance checks that all three interfaces are covered in the same query model as the paper.",
+      "acceptance_sha256": "2465b78e41eb7bb427e44090aee1a1d79968c56465631167027948dacdcf56a4",
+      "material_debt": true,
+      "missing": [
+        "no proof or witness for the average-case values of the three interfaces",
+        "no pinned average-case input distribution or family definition",
+        "no independent recomputation artifact"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "F1: what are the average-case tight values of the three interfaces?",
+          "sha256": "96675b0dc86e713cf0ad92401a986c26de4d094c9ed76a2fd568267c6b28971b"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-01; math only; open item mined from ATT-A2; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

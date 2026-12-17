@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0257",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-09: K Appendix E, open problem 2 — sufficient condition for separation beyond the box count",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "超出一个盒计数的分离充分条件：能否利用被盒计数丢弃的结构信息给出更强的分离判据或上界改进？",
+    "statement_en": "What sufficient condition for subset-sum separation goes beyond the box count by using the structural information that the box count discards, and what refinement does it give?",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"beyond the box count: the structural information is not used, and no refinement is given\"",
+    "source_quote": "beyond the box count: the structural information is not used, and no refinement is given",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"beyond the box count: the structural information is not used, and no refinement is given\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-K.pdf",
+    "volume_pdf_sha256": "d888fd1b7677a2dbeffa656d371b1c80c504f5dad02eebd22630b5de6ae42bcd",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "K",
+      "cell": "NP3-09"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "超出一个盒计数的分离充分条件：能否利用被盒计数丢弃的结构信息给出更强的分离判据或上界改进？",
+    "statement_en": "What sufficient condition for subset-sum separation goes beyond the box count by using the structural information that the box count discards, and what refinement does it give?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proved sufficient condition for separation using structural information beyond the coordinate box, with an explicit example where it strictly improves on the box count; or a counterexample showing the proposed condition is not sufficient.",
+    "failure_branch_pays": "a written proof of sufficiency plus a worked example with exact counts, or a finite counterexample family with reproducible check.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"beyond the box count: the structural information is not used, and no refinement is given\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Give a sufficient condition for subset-sum separation that strictly strengthens the box count by using structural information, with proof and example.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A sufficient condition for subset-sum separation that uses structural information beyond coordinate box bounds, with a proof that the condition is sufficient and an explicit example where the box count is strictly weaker; acceptance verifies both the proof and the example.",
+      "acceptance_sha256": "116bf3e0d88d62e02add5c966eb48949137412bf0c3ac348d89a79b7f7d8c044",
+      "material_debt": true,
+      "missing": [
+        "no sufficient condition beyond the box count",
+        "no proof or structural-information analysis",
+        "no worked example with exact count check"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "beyond the box count: the structural information is not used, and no refinement is given",
+          "sha256": "6410df6ec5b2518e72b820372a277f95df3eea99bcd8b15d2dbb782f58122386"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-09; math only; open item mined from ATT-K; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

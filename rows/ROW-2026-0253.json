@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0253",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-05: H2 Appendix E, open problem 2 — spectral-spacing factor",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "用谱间距得到因子 (1 − e^{−κδ})^{-1} 需要等距或近等距谱；哪些谱或模型满足该条件，界中的常数如何随谱间距显式变化？",
+    "statement_en": "Using the spectral spacing to gain a factor (1 − e^{−κδ})^{-1} requires an equidistant or nearly equidistant spectrum; which spectra or models satisfy this condition?",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"requires an equidistant or nearly equidistant spectrum.\"",
+    "source_quote": "requires an equidistant or nearly equidistant spectrum.",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"requires an equidistant or nearly equidistant spectrum.\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-H2.pdf",
+    "volume_pdf_sha256": "b9126c0956ceddd78a9562a67a3331ff1c3cc8e61456cf3bc9c5754cb8bb19a0",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "H2",
+      "cell": "NP3-05"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "用谱间距得到因子 (1 − e^{−κδ})^{-1} 需要等距或近等距谱；哪些谱或模型满足该条件，界中的常数如何随谱间距显式变化？",
+    "statement_en": "Using the spectral spacing to gain a factor (1 − e^{−κδ})^{-1} requires an equidistant or nearly equidistant spectrum; which spectra or models satisfy this condition?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof that the modular S-matrix spectrum is equidistant or nearly equidistant for a specified family (or an explicit spectrum counterexample), together with the resulting factor analysis and κ, δ values.",
+    "failure_branch_pays": "a written spectrum proof plus explicit κ, δ, or a concrete counterexample spectrum with a reproducible check of the factor (1 − e^{−κδ})^{-1}.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"requires an equidistant or nearly equidistant spectrum.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Determine the spectral-spacing condition under which the factor (1 − e^{−κδ})^{-1} is available, and exhibit a spectrum/model satisfying it or a counterexample.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof that the modular S-matrix spectrum is equidistant or nearly equidistant for a specified family (or an explicit counterexample spectrum), together with the resulting (1 − e^{−κδ})^{-1} factor analysis; acceptance checks the spectrum condition and the κ, δ definitions.",
+      "acceptance_sha256": "ddc2179db89b7db540dd75795bd1114a5179d2431f98ab88081dca581520fc5a",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample for the spectrum-spacing condition",
+        "no pinned definition of nearly equidistant for the H2 modular data",
+        "no numerical spectrum fixture with check"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "requires an equidistant or nearly equidistant spectrum.",
+          "sha256": "0a0bd4da053b502130d116cf017cb814d37e59e7dbb9c23fa63a947ab70fc3fa"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-05; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

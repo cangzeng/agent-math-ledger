@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0252",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-04: H2 Appendix E, open problem 1 — tail count",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "把界中的总量 N 替换为尾项数需要尾计数（tail count）；尾计数的明确公式或可计算界是什么？",
+    "statement_en": "Replacing N in the bound by the number of tail terms requires a tail count; what is the explicit tail count (or a proved bound for it)?",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"number of tail terms requires a tail count.\"",
+    "source_quote": "number of tail terms requires a tail count.",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"number of tail terms requires a tail count.\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-H2.pdf",
+    "volume_pdf_sha256": "b9126c0956ceddd78a9562a67a3331ff1c3cc8e61456cf3bc9c5754cb8bb19a0",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "H2",
+      "cell": "NP3-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "把界中的总量 N 替换为尾项数需要尾计数（tail count）；尾计数的明确公式或可计算界是什么？",
+    "statement_en": "Replacing N in the bound by the number of tail terms requires a tail count; what is the explicit tail count (or a proved bound for it)?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicit tail count or formula/bound for the modular S-matrix tail terms, together with the resulting replacement of N in the stated bound; or an explicit counterexample to the proposed tail count.",
+    "failure_branch_pays": "a proof or explicit formula for the tail count with a reproducible numerical substitution on stated S-matrix data, or a counterexample family with check output.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"number of tail terms requires a tail count.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Give an explicit tail count (or a proved bound/formula for the number of tail terms) and the resulting replacement of N in the H2 bound.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit tail count for the truncated modular S-matrix data (or a proved formula/bound for the number of tail terms), together with the resulting replacement of N in the stated bound; acceptance verifies the count against the paper's S-matrix definitions and reproduces any numerical substitution.",
+      "acceptance_sha256": "a6b9ab682823f511cbdfa789020feae5d68b1b02636b84ab0c52b3fcbcc35208",
+      "material_debt": true,
+      "missing": [
+        "no explicit tail count formula or bound",
+        "no pinned S-matrix data table for a worked example",
+        "no checker for the replacement substitution"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "number of tail terms requires a tail count.",
+          "sha256": "0d7c9f7ca438c4ccae23bd99bc51503a6a8e365242515b21abbf5b1ba49d08d1"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-04; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

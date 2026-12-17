@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0255",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-07: H2 Appendix E, open problem 4 — asymptotics of Δ*(n, ε)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "族情形下 Δ*(n, ε) 的渐近需要 S_{00}^{(n)} 的显式公式；该渐近公式或匹配上下界是什么？",
+    "statement_en": "The asymptotics of Δ*(n, ε) in the family case requires an explicit formula for S_{00}^{(n)}; what is the resulting asymptotic formula or matching bounds?",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"the asymptotics of ∆∗(n, ε) in the family case requires an explicit\"",
+    "source_quote": "the asymptotics of ∆∗(n, ε) in the family case requires an explicit",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"the asymptotics of ∆∗(n, ε) in the family case requires an explicit\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-H2.pdf",
+    "volume_pdf_sha256": "b9126c0956ceddd78a9562a67a3331ff1c3cc8e61456cf3bc9c5754cb8bb19a0",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "H2",
+      "cell": "NP3-07"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "族情形下 Δ*(n, ε) 的渐近需要 S_{00}^{(n)} 的显式公式；该渐近公式或匹配上下界是什么？",
+    "statement_en": "The asymptotics of Δ*(n, ε) in the family case requires an explicit formula for S_{00}^{(n)}; what is the resulting asymptotic formula or matching bounds?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicit formula for S_{00}^{(n)} and the resulting asymptotic expansion or matching upper/lower bounds for Δ*(n, ε) in the family case, or a counterexample to a proposed asymptotics.",
+    "failure_branch_pays": "a written derivation of the S_{00}^{(n)} formula and the Δ*(n, ε) asymptotics, or a counterexample family plus a reproducible evaluation in the stated limit.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"the asymptotics of ∆∗(n, ε) in the family case requires an explicit\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Give an explicit formula for S_{00}^{(n)} and derive the asymptotics of Δ*(n, ε) in the family case (or matching bounds).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit formula for S_{00}^{(n)} and the resulting asymptotic expansion of Δ*(n, ε) in the family case, or a matching upper and lower bound; acceptance verifies the formula against the paper's S-matrix conventions and the ε, n limits.",
+      "acceptance_sha256": "3b183b5a5279dbf78693b7acdc0b4f87d62b5ecfd7b8b6b3dbacbbd684720915",
+      "material_debt": true,
+      "missing": [
+        "no explicit formula for S_{00}^{(n)}",
+        "no proof of the family-case asymptotics of Δ*(n, ε)",
+        "no numerical limit fixture with check"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "the asymptotics of ∆∗(n, ε) in the family case requires an explicit",
+          "sha256": "e4f8ab46270d1fae3924f811e7bfffa396987dadbded070bb44cf0848285efbf"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-07; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

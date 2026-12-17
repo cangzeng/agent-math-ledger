@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0256",
+  "object_registration": {
+    "class": "S",
+    "name": "NP3-08: K Appendix E, open problem 1 — attainable maximum at d ≥ 4 and B = 1",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "NP-Complexity-Reduction-corpus",
+    "field": "mathematics",
+    "text": "在 d ≥ 4、B = 1 时，子集和分离族的可达到最大规模是多少？原文未做枚举，d = 4 已有 80 个非零向量。",
+    "statement_en": "What is the attainable maximum number of subset-sum-separated vectors at d ≥ 4 and B = 1? The paper has not enumerated it; the d = 4 case already has 80 non-zero vectors.",
+    "source_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"The attainable maximum at d ≥4 and B = 1: enumeration has not been carried\"",
+    "source_quote": "The attainable maximum at d ≥4 and B = 1: enumeration has not been carried",
+    "source_frozen_at": "2026-12-17T08:46:53+08:00",
+    "volume_anchor": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"The attainable maximum at d ≥4 and B = 1: enumeration has not been carried\"",
+    "volume_pdf": "NP-Complexity-Reduction-corpus/attachments/ATT-K.pdf",
+    "volume_pdf_sha256": "d888fd1b7677a2dbeffa656d371b1c80c504f5dad02eebd22630b5de6ae42bcd",
+    "provenance": {
+      "corpus": "NP-Complexity-Reduction-corpus",
+      "commit": "2ef35540af608293420a36a9fbad09d1de8bc090",
+      "volume": "K",
+      "cell": "NP3-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "在 d ≥ 4、B = 1 时，子集和分离族的可达到最大规模是多少？原文未做枚举，d = 4 已有 80 个非零向量。",
+    "statement_en": "What is the attainable maximum number of subset-sum-separated vectors at d ≥ 4 and B = 1? The paper has not enumerated it; the d = 4 case already has 80 non-zero vectors.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an exact value or proved tight bound for the maximum at d ≥ 4, B = 1, with a reproducible exhaustive search, SAT/ILP certificate, or general proof; or an explicit counterexample to a proposed maximum.",
+    "failure_branch_pays": "a finite enumeration certificate for a specified range or a written extremal proof, with the separation predicate checked on every subset sum.",
+    "source_anchor_zh": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090:\"The attainable maximum at d ≥4 and B = 1: enumeration has not been carried\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Determine the attainable maximum number of subset-sum-separated vectors at d ≥ 4, B = 1 (start with d = 4), with a reproducible certificate.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An exact value or proved tight bound for the maximum number of subset-sum-separated vectors at d ≥ 4, B = 1, with a reproducible exhaustive search or SAT/ILP certificate for a specified range, or a general proof; acceptance checks the enumeration covers the claimed range and the separation predicate.",
+      "acceptance_sha256": "d8d4060f66146f58e499ad98fcb48a8efaf1b20ce788ac8ab7895988ee2aa849",
+      "material_debt": true,
+      "missing": [
+        "no enumeration for d = 4, B = 1 despite 80 non-zero vectors",
+        "no exact formula or extremal proof for general d ≥ 4",
+        "no SAT/ILP or backtracking certificate"
+      ],
+      "definition_refs": [
+        {
+          "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The attainable maximum at d ≥4 and B = 1: enumeration has not been carried",
+          "sha256": "79cf256c10bcd1180adac94d5041fa4f18b5a6504da4550f9284591ebe816830"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-17T08:46:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-08; math only; open item mined from ATT-K; material debt: true (missing receipt artifact)."
+    }
+  ]
+}
