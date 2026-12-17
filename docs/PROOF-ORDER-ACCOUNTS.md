@@ -20,9 +20,17 @@
 - 依据：51 张卡的陈述均为按序列指标 `n` 的逐点等式恒等式；每个坐标的值见证唯一，见证类 `W(A)` 为单点集。`width_basis` 已逐卡写入账户源。
 - 结果：`tasks.json` 250 卡中 `width_class=finite` 51、`null` 199；`null` 按 v0.4 草案表示其余卡不适用，不是欠账。
 
+### Batch 3（2026-12-17）：9 张“Currently decidable”有限判定卡的 `strength_account`
+
+- 范围：`MATERIAL_DEBT` 3 张（`0197/T1-table`、`0198/T1-search`、`0202/T1-recompute`）与 `ARTIFACT_OPEN` 6 张（`0217/A1-artifact`、`0219/A1-artifact`、`0220/A1-artifact`、`0221/A1-artifact`、`0222/A1-artifact`、`0223/A1-artifact`）。
+- 赋值：`strength_class = "computable"`。
+- 依据：这 9 张卡面均明确写有 “Currently decidable”，且决定方式是有限对象/有限重放（群特征标表、有限有界搜索、整数复算、逐行表回放、有限窗口静态检查、固定普查窗口）；逐卡 `basis` 已写入账户源。
+- 结果：`accounts` 总数 76；`tasks.json` 中 `strength_class=computable` 总数 25（原 16 + 本批 9），`UNMEASURED` 225。
+
 ## 未做与下一步
 
-- 剩余 234 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- 剩余 225 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- Batch 3 未纳入 `0196/T1-recompute`（需对无限尾做稳定化判定且参数未转录）与 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`。
 - feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
 ## 纪律
