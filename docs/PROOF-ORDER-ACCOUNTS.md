@@ -27,9 +27,15 @@
 - 依据：这 9 张卡面均明确写有 “Currently decidable”，且决定方式是有限对象/有限重放（群特征标表、有限有界搜索、整数复算、逐行表回放、有限窗口静态检查、固定普查窗口）；逐卡 `basis` 已写入账户源。
 - 结果：`accounts` 总数 76；`tasks.json` 中 `strength_class=computable` 总数 25（原 16 + 本批 9），`UNMEASURED` 225。
 
+### Batch 4（2026-12-17）：6 张显式算术层级卡的 `strength_account`
+
+- 范围：`MATERIAL_DEBT` 2 张（`0005/Pi1`、`0005/U1`）与 `ARTIFACT_OPEN` 4 张（`0238/A1-artifact`、`0239/A1-artifact`、`0241/A1-artifact`、`0242/A1-artifact`）。
+- 赋值：`0005/Pi1`、`0005/U1` 为 `Π⁰₂-hard`（卡面明写 TOT 为 Π₂ 完全且不可判定）；`0238`、`0239`、`0241`、`0242` 为 `pi`（卡面证书类明确为 Pi，或明写消失判据是 Π₂ 条件）。
+- 结果：`accounts` 总数 82；`tasks.json` 中 `strength_class` 分布为 `computable` 25、`pi` 4、`Π⁰₂-hard` 2、`UNMEASURED` 219。
+
 ## 未做与下一步
 
-- 剩余 225 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- 剩余 219 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
 - Batch 3 未纳入 `0196/T1-recompute`（需对无限尾做稳定化判定且参数未转录）与 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`。
 - feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
