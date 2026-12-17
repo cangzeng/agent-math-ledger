@@ -13,10 +13,17 @@
 - 结果：`tasks.json` 250 卡中 `computable` 16、`UNMEASURED` 234；feed math 223 卡中 `computable` 16、`UNMEASURED` 207；physics 47 与 falsification 13 不受影响，仍为 `UNMEASURED`。
 - 门禁：`audit_feed` 0 违规、`feed_check` 0 问题、`guardedness_audit` PASS、`rules_lint` 0 错误；`ADMISSIBLE=16` 未变。
 
+### Batch 2（2026-12-17）：51 张 external OEIS 卡的 `width_class`
+
+- 范围：`external/cards.json` 中全部 51 张 `EXT-OEIS-*` 卡。
+- 赋值：`width_class = "finite"`（同胚型为单点 1̅）。
+- 依据：51 张卡的陈述均为按序列指标 `n` 的逐点等式恒等式；每个坐标的值见证唯一，见证类 `W(A)` 为单点集。`width_basis` 已逐卡写入账户源。
+- 结果：`tasks.json` 250 卡中 `width_class=finite` 51、`null` 199；`null` 按 v0.4 草案表示其余卡不适用，不是欠账。
+
 ## 未做与下一步
 
-- `width_class` 当前仍为 250/250 `null`。按 v0.4 草案，只有 `external/` 与恒等式形卡族必填，其余 `null` 表示不适用；下一步按族处理 51 张 external OEIS 卡，不把其余 199 张的 `null` 当成欠账。
-- 其余 234 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- 剩余 234 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
+- feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
 ## 纪律
 
