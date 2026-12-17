@@ -33,10 +33,17 @@
 - 赋值：`0005/Pi1`、`0005/U1` 为 `Π⁰₂-hard`（卡面明写 TOT 为 Π₂ 完全且不可判定）；`0238`、`0239`、`0241`、`0242` 为 `pi`（卡面证书类明确为 Pi，或明写消失判据是 Π₂ 条件）。
 - 结果：`accounts` 总数 82；`tasks.json` 中 `strength_class` 分布为 `computable` 25、`pi` 4、`Π⁰₂-hard` 2、`UNMEASURED` 219。
 
+### Batch 5（2026-12-17）：4 张有限重算/有限状态判定卡的 `strength_account`
+
+- 范围：`0009/T2-dual`、`0196/T1-recompute`、`0248/A1-artifact`、`0254/A1-artifact`。
+- 赋值：`strength_class = "computable"`。
+- 依据：卡面给出有限重放/有限判定程序：双 lane 计分板按 pinned tags 重跑；`0196` 的通过判据为有限秩扫描（连续三步秩不变）且给出 `O(Nd^3)` 成本界；`0248` 在有限格上判定异步终点关系；`0254` 从有限 modular S-matrix 数据计算 κ。`0196` 的 Table 4.1 常数缺失属于数据债，不改变其判定程序的可计算性分类。
+- 结果：`accounts` 总数 86；`tasks.json` 中 `strength_class` 分布为 `computable` 29、`pi` 4、`Π⁰₂-hard` 2、`UNMEASURED` 215。
+
 ## 未做与下一步
 
 - 剩余 219 张 `strength_account` 保持 `UNMEASURED`；下一批按来源卷宗逐卡赋码，优先处理有明确复杂度/构造层级证据的卡。
-- Batch 3 未纳入 `0196/T1-recompute`（需对无限尾做稳定化判定且参数未转录）与 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`。
+- Batch 3 未纳入 `0218/A1-artifact`（数值外推与括号证书，非精确有限判定），继续保持 `UNMEASURED`；`0196/T1-recompute` 已在 Batch 5 按卡面的有限秩扫描判据赋 `computable`。
 - feed 三册不包含 external 卡，因此 width 字段体现在 `tasks.json` 的 external 卡对象上；feed math/physics/falsification 的 width 仍为 `null`。
 
 ## 纪律
