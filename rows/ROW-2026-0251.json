@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0251/A1-artifact",
+        "settlement": "interval-intersection M+ model formalized (Q(i,j)=1 iff [L,R] intersects [i,j]); matching lower and upper bounds ceil(log2(N(N+1)/2)) <= D(N) <= 2 ceil(log2 N), hence D(N)=2 log2 N + O(1) = Theta(log N); exact small-N minimax computed for N<=10 with strict finite advantage at N=5 (4 vs 5) and N=7 (5 vs 6) over prefix/suffix-only queries",
+        "claim": "Let the unknown interval [L,R] satisfy 1<=L<=R<=N and let Q(i,j) return whether [L,R] intersects [i,j]. Then the optimal worst-case query complexity D(N) satisfies ceil(log2(N(N+1)/2)) <= D(N) <= 2 ceil(log2 N), so D(N)=Theta(log N) and even D(N)=2 log2 N+O(1). The prefix and suffix cases are Q(1,j) iff L<=j and Q(i,N) iff R>=i, so both query directions and the interval promise are covered. Exhaustive minimax for N<=10 meets the counting lower bound; at N=5,7 unrestricted interval queries strictly beat prefix/suffix-only depth (4 vs 5; 5 vs 6).",
+        "proof": "docs/PROOF-ROW-2026-0251-INTERVAL-INTERSECTION-MPLUS-2026-12-18.md",
+        "proof_kind": "counting leaves lower bound; two monotone bisections upper bound using Q(1,j) and Q(i,N); exact subset-DP minimax for small N",
+        "checker": "checker/interval_intersection_mplus_0251.py",
+        "script_sha256": "b4d750baa124010ecd0e202117a14464839a27a7d25dce0abcfe9730248c5ff9",
+        "pinned_command": "python checker/interval_intersection_mplus_0251.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: MPLUS_INTERVAL_INTERSECTION_THETA_LOG_N",
+        "stdout_sha256": "f54795c6ea89d84d572c4a4cac86fc0e1f6364539d9bef89c18c7bf9a08af826",
+        "stdout": "MODEL: unknown interval [L,R], 1<=L<=R<=N; Q(i,j)=1 iff [L,R] intersects [i,j]\nPREFIX_SUFFIX_DIRECTION_CHECKS=OK\nN=1 intervals=1 counting_lower=0 D_interval=0 exact_eq_lower=YES\nN=2 intervals=3 counting_lower=2 D_interval=2 D_prefix_suffix=2 exact_eq_lower=YES\nN=3 intervals=6 counting_lower=3 D_interval=3 D_prefix_suffix=3 exact_eq_lower=YES\nN=4 intervals=10 counting_lower=4 D_interval=4 D_prefix_suffix=4 exact_eq_lower=YES\nN=5 intervals=15 counting_lower=4 D_interval=4 D_prefix_suffix=5 exact_eq_lower=YES\nN=6 intervals=21 counting_lower=5 D_interval=5 D_prefix_suffix=5 exact_eq_lower=YES\nN=7 intervals=28 counting_lower=5 D_interval=5 D_prefix_suffix=6 exact_eq_lower=YES\nN=8 intervals=36 counting_lower=6 D_interval=6 D_prefix_suffix=6 exact_eq_lower=YES\nN=9 intervals=45 counting_lower=6 D_interval=6 exact_eq_lower=YES\nN=10 intervals=55 counting_lower=6 D_interval=6 exact_eq_lower=YES\nSMALL_N_EXHAUSTIVE=OK ALL_N1_TO_10_EQUAL_COUNTING_LOWER=YES\nSTRICT_INTERVAL_ADVANTAGE N=5 D_interval=4 D_prefix_suffix=5\nSTRICT_INTERVAL_ADVANTAGE N=7 D_interval=5 D_prefix_suffix=6\nBOUNDS_NUMERIC_N=1..20000=OK\nASYMPTOTIC_SAMPLE N=1048576 lower=40 upper=40\nRESULT: MPLUS_INTERVAL_INTERSECTION_THETA_LOG_N\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:42:39Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: interval-intersection model formalized; matching bounds ceil(log2(N(N+1)/2)) <= D(N) <= 2 ceil(log2 N) proved, hence D(N)=Theta(log N) and D(N)=2 log2 N+O(1); exact small-N minimax N<=10 and strict N=5,7 advantage checked; checker exit 0, RESULT: MPLUS_INTERVAL_INTERSECTION_THETA_LOG_N",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Determine whether the tight value of M+ is still Θ(log N) when the query type is interval intersection without a specified side.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A proof that the tight value of M+ with interval-intersection queries is Θ(log N), or a proof that it differs, with matching upper and lower bounds for the stated interval-intersection query model; acceptance checks both query directions and the interval promise.",
       "acceptance_sha256": "bbda9daf0911c3400c55752ff1c2b583b1b9d08b7bc9b315a18ace2c4d862dd4",
-      "material_debt": true,
-      "missing": [
-        "no proof of the tight value for the interval-intersection query model",
-        "no formal definition pack for the no-specified-side query type",
-        "no independent checker or adversary certificate"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-A2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-03; math only; open item mined from ATT-A2; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:42:39Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: interval-intersection model with Q(i,j)=1 iff [L,R] intersects [i,j] has ceil(log2(N(N+1)/2)) <= D(N) <= 2 ceil(log2 N), so D(N)=Theta(log N) (leading constant 2); exact small-N minimax and prefix/suffix comparison checked. checker/interval_intersection_mplus_0251.py exit 0; stdout sha256 f54795c6ea89d84d572c4a4cac86fc0e1f6364539d9bef89c18c7bf9a08af826.",
+      "source": "docs/PROOF-ROW-2026-0251-INTERVAL-INTERSECTION-MPLUS-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:42:39Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-03 / ATT-A2 F3: M+ with unrestricted interval-intersection queries remains Theta(log N), with leading constant 2 and strict finite-N advantage at N=5,7.",
+      "source": "docs/PROOF-ROW-2026-0251-INTERVAL-INTERSECTION-MPLUS-2026-12-18.md"
     }
   ]
 }
