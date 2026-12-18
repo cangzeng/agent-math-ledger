@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0253/A1-artifact",
+        "settlement": "uniform non-vacuum spectral gap delta>0 yields geometric factor (1-exp(-kappa*delta))^{-1}; explicit models Ising and SU(2)_k; exact equidistance not necessary; no-uniform-gap boundary",
+        "claim": "If 0=h0<h1<...<h_{N-1} satisfies h_{a+1}-h_a >= delta > 0 for all 1<=a<=N-2, then for every Delta>=0 and kappa>0, sum_{h_a>Delta} exp(-kappa h_a) <= exp(-kappa Delta)/(1-exp(-kappa delta)), with the numerator multiplied by exp(-kappa delta) at exact weight levels. Combined with A1, T(Delta) <= C/(|S00|^2(1-exp(-kappa delta))) exp(-kappa Delta). Ising (delta=1/16) and SU(2)_k (delta=3/(4(k+2)), non-equidistant) satisfy the condition; gaps tending to 0 do not.",
+        "proof": "docs/PROOF-ROW-2026-0253-SPECTRAL-SPACING-FACTOR-2026-12-18.md",
+        "proof_kind": "geometric-series proof from uniform lower gap + finite verification across Ising, SU(2)_k k=1..12, synthetic equidistant profile, and gap->0 boundary",
+        "checker": "checker/spacing_factor_0253.py",
+        "script_sha256": "bba06d079a2868d8a6429a2a4d785015bb02de05c7cd5152f300249c616a40f5",
+        "pinned_command": "python checker/spacing_factor_0253.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: SPECTRAL_SPACING_FACTOR_UNIFORM_GAP",
+        "stdout_sha256": "ff87822d4292a2275e1642f49a13c33cf270c9ef67fa9dae8c03c1c93fe95d5d",
+        "stdout": "ISING h=(0,1/16,1/2) delta=0.062500 kappa=1 factor=16.505208\nSU2 k=1 delta=0.25000000 kappa=2.77258872 factor=2.000000 checks=6\nSU2 k=2 delta=0.18750000 kappa=2.77258872 factor=2.466721 checks=10\nSU2 k=3 delta=0.15000000 kappa=2.54163578 factor=3.154676 checks=14\nSU2 k=4 delta=0.12500000 kappa=2.21807098 factor=4.129813 checks=18\nSU2 k=5 delta=0.10714286 kappa=2.03582760 factor=5.102703 checks=22\nSU2_KS_CHECKED=1..12 ALL_UNIFORM_GAP=YES ALL_NON_EQUIDISTANT=YES\nEQUIDISTANT delta=1 kappa=1 c=0.1 |S00|^2=0.941802 factor=1.581977\nNO_UNIFORM_GAP h_a=1-1/(a+1) delta_min_first2000=0.00000025 LIMIT=0\nTAIL_SCAN_CHECKS=380\nRESULT: SPECTRAL_SPACING_FACTOR_UNIFORM_GAP\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:33:54Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: sufficient condition (uniform non-vacuum gap delta>0) giving explicit factor (1-exp(-kappa delta))^{-1}; proof by geometric series; models Ising delta=1/16 and SU(2)_k delta=3/(4(k+2)) (non-equidistant); checker exit 0, TAIL_SCAN_CHECKS=380",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Determine the spectral-spacing condition under which the factor (1 − e^{−κδ})^{-1} is available, and exhibit a spectrum/model satisfying it or a counterexample.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A proof that the modular S-matrix spectrum is equidistant or nearly equidistant for a specified family (or an explicit counterexample spectrum), together with the resulting (1 − e^{−κδ})^{-1} factor analysis; acceptance checks the spectrum condition and the κ, δ definitions.",
       "acceptance_sha256": "ddc2179db89b7db540dd75795bd1114a5179d2431f98ab88081dca581520fc5a",
-      "material_debt": true,
-      "missing": [
-        "no proof or counterexample for the spectrum-spacing condition",
-        "no pinned definition of nearly equidistant for the H2 modular data",
-        "no numerical spectrum fixture with check"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-05; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:33:54Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: uniform gap delta>0 yields sum_{h_a>Delta} exp(-kappa h_a) <= exp(-kappa Delta)/(1-exp(-kappa delta)); with A1, T(Delta) <= C/(|S00|^2(1-exp(-kappa delta))) exp(-kappa Delta). Ising and SU(2)_k (non-equidistant) satisfy. checker/spacing_factor_0253.py exit 0; stdout sha256 ff87822d4292a2275e1642f49a13c33cf270c9ef67fa9dae8c03c1c93fe95d5d.",
+      "source": "docs/PROOF-ROW-2026-0253-SPECTRAL-SPACING-FACTOR-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:33:54Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-05: sufficient spectral-spacing condition and explicit factor constant; exact equidistance not necessary; no-uniform-gap boundary exhibited.",
+      "source": "docs/PROOF-ROW-2026-0253-SPECTRAL-SPACING-FACTOR-2026-12-18.md"
     }
   ]
 }
