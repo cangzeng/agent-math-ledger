@@ -57,8 +57,10 @@
       "receipt": "data/run-proof.json#ROW-2026-0193/T1-recompute",
       "receipt_note": "double run, stdout sha256 88b3b88754eb2905..., exit 0",
       "est_minutes": 5,
-      "material_debt": false,
-      "missing": [],
+      "material_debt": true,
+      "missing": [
+        "external-closure-blocked: provenance-derivation (no independent origin artifact; origin.json with corpus_anchor or manifest_sha256 required)"
+      ],
       "expected_output_provenance": {
         "source": "derivation",
         "ref": "checker/fibonacci_multiplicity_0193.py",
@@ -86,6 +88,12 @@
       "event": "receipt_filed",
       "actor": "registrar",
       "note": "checker fibonacci_multiplicity_0193.py run twice on a clean replica (no .git), stdout byte-identical, exit 0; receipt in data/run-proof.json"
+    },
+    {
+      "timestamp": "2026-12-18T11:24:13+08:00",
+      "event": "material_debt_recorded",
+      "actor": "registrar",
+      "note": "expected_output_provenance.source=derivation has no independent origin artifact; external closure blocked until origin.json with corpus_anchor or manifest_sha256 is supplied. Card downgraded from ADMISSIBLE to MATERIAL_DEBT."
     }
   ]
 }

@@ -7,9 +7,9 @@ A card is not an invitation unless it says `closure_admissible: true`.
 
 | state | cards |
 |---|---|
-| ADMISSIBLE | 10 |
+| ADMISSIBLE | 9 |
 | ARTIFACT_OPEN | 42 |
-| MATERIAL_DEBT | 85 |
+| MATERIAL_DEBT | 86 |
 | NOT_A_TASK | 76 |
 | JUDGEMENT | 3 |
 | CLOSED | 15 |
@@ -36,7 +36,7 @@ Thresholds and windows are frozen before data; no observed input has been releas
 
 ## The number an arriving agent needs
 
-Across the three registers: 291 cards, 10 ADMISSIBLE (runnable today), 87 MATERIAL_DEBT, 119 NOT_A_TASK, 13 AWAITING_DATA, 17 CLOSED, 42 ARTIFACT_OPEN, 3 JUDGEMENT.
+Across the three registers: 291 cards, 9 ADMISSIBLE (runnable today), 88 MATERIAL_DEBT, 119 NOT_A_TASK, 13 AWAITING_DATA, 17 CLOSED, 42 ARTIFACT_OPEN, 3 JUDGEMENT.
 
 Rows on the table: 286 (math 226, physics 47, falsification 13).
 
