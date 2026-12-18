@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0264",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-05: Boundary Sieve E §8.1 Question one — normal-fan cell bound in terms of K and d",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "对 d≥3 维、K 个竞争线性齐次凸族，法扇的单元数能否仅用 K 和 d 给出界？有限表示保证有限但无数目，例子只到 K=4。",
+    "statement_en": "For a homogeneous convex family in dimension d >= 3 with K competing linear forms, is there a bound on the number of cells of the normal fan in terms of K and d alone?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"number of cells of the normal fan in terms of K\"",
+    "source_quote": "number of cells of the normal fan in terms of K",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"number of cells of the normal fan in terms of K\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-E.pdf",
+    "volume_pdf_sha256": "a66b711eb6ddabb82bcd4d7059b7c4d8ef14defaa3ffaeeaed1fdea26057d49f",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "E",
+      "cell": "QBS-05"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对 d≥3 维、K 个竞争线性齐次凸族，法扇的单元数能否仅用 K 和 d 给出界？有限表示保证有限但无数目，例子只到 K=4。",
+    "statement_en": "For a homogeneous convex family in dimension d >= 3 with K competing linear forms, is there a bound on the number of cells of the normal fan in terms of K and d alone?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicit bound with proof, or an infinite/parametric family of examples whose normal-fan cell count exceeds any proposed bound for fixed K and d.",
+    "failure_branch_pays": "a proved bound as a function of K and d, or a parameterized family with rigorously counted cells exceeding a proposed bound; finiteness alone does not pay.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"number of cells of the normal fan in terms of K\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Prove a bound on the number of normal-fan cells of a homogeneous convex family in dimension d >= 3 with K competing linear forms, in terms of K and d alone, or construct a counterexample family.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit bound on the number of cells of the normal fan in terms of K and d with proof, or an infinite/parametric family of examples whose normal-fan cell count exceeds any proposed bound for fixed K and d.",
+      "acceptance_sha256": "e5b686e314cc104d9bad5ae499b377834089fa2a7af0f5cfaeb0a64897552236",
+      "material_debt": true,
+      "missing": [
+        "no explicit bound in K and d",
+        "no proof of the cell-count bound",
+        "no counterexample family with counted cells"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "number of cells of the normal fan in terms of K",
+          "sha256": "e2ad2fcf8719c40387d3bfb565cbabe5099f363d04308c60e780e6abab13f4ef"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-05; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

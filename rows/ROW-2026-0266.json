@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0266",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-07: Boundary Sieve E §8.1 Question three — defect lower bound for coupled logical families",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "带耦合约束且含多个类的逻辑族，其缺陷是否由小数部分决定的下界控制，还是耦合可使缺陷达到总预算量级、并使比值无界逼近 -1？",
+    "statement_en": "For a logical family with several classes and a coupling constraint, is the superadditivity defect bounded below by a quantity determined only by the fractional parts, or can coupling produce a defect of the order of the total budget and drive the ratio arbitrarily close to -1?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"For a logical family with several classes and a coupling constraint\"",
+    "source_quote": "For a logical family with several classes and a coupling constraint",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"For a logical family with several classes and a coupling constraint\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-E.pdf",
+    "volume_pdf_sha256": "a66b711eb6ddabb82bcd4d7059b7c4d8ef14defaa3ffaeeaed1fdea26057d49f",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "E",
+      "cell": "QBS-07"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "带耦合约束且含多个类的逻辑族，其缺陷是否由小数部分决定的下界控制，还是耦合可使缺陷达到总预算量级、并使比值无界逼近 -1？",
+    "statement_en": "For a logical family with several classes and a coupling constraint, is the superadditivity defect bounded below by a quantity determined only by the fractional parts, or can coupling produce a defect of the order of the total budget and drive the ratio arbitrarily close to -1?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of a fractional-part lower bound under coupling, or an explicit coupled family showing the defect ratio approaches -1 arbitrarily closely.",
+    "failure_branch_pays": "a proof of the fractional-part bound for coupled families, or an explicit coupled family with a parameterized construction and proved defect ratio tending to -1; a single small example with ratio -1 does not pay the unbounded question.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"For a logical family with several classes and a coupling constraint\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether a coupled multi-class logical family has a fractional-part lower bound on its defect or whether the defect ratio can approach -1 without bound, with proof or an explicit parametric family.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of a fractional-part lower bound under coupling, or an explicit coupled family showing the defect ratio approaches -1 arbitrarily closely.",
+      "acceptance_sha256": "49e98defa6f21bb275d238b06190f5600b9e488324217767bb4516236c197b28",
+      "material_debt": true,
+      "missing": [
+        "no fractional-part lower bound under coupling",
+        "no parametric coupling family with unbounded ratio",
+        "no proof of sharpness or obstruction"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "For a logical family with several classes and a coupling constraint",
+          "sha256": "eb9e53e8cf26b21234f19ccd68299e3fcf0327390f62018680d15b76d1428f6f"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-07; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

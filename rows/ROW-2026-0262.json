@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0262",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-03: Boundary Sieve B Appendix F, F3 — structural lower bound for the superadditivity defect",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "超可加缺陷能否用约束族重叠的结构量给出下界？B 篇的 351/1000 只是经验频率。",
+    "statement_en": "Can the superadditivity defect of the extremal functional be bounded below by a structural quantity measuring the overlap of the two constraint families?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a lower bound on the excess in terms of the overlap of the constraint families\"",
+    "source_quote": "a lower bound on the excess in terms of the overlap of the constraint families",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a lower bound on the excess in terms of the overlap of the constraint families\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-B.pdf",
+    "volume_pdf_sha256": "5bb8ca31e94787455f1d8012cb49e0af2ec1669477eb744a88a928c057497501",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "B",
+      "cell": "QBS-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "超可加缺陷能否用约束族重叠的结构量给出下界？B 篇的 351/1000 只是经验频率。",
+    "statement_en": "Can the superadditivity defect of the extremal functional be bounded below by a structural quantity measuring the overlap of the two constraint families?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a formal overlap parameter for two constraint families, a proved lower bound on C+(beta+beta') - C+(beta) - C+(beta') in terms of it, and a family of equality cases or a checker verifying the bound on a declared finite instance.",
+    "failure_branch_pays": "a definition of the overlap parameter, a proof of the lower bound, and either sharpness/equality cases or a reproducible finite check; an empirical frequency alone does not pay.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a lower bound on the excess in terms of the overlap of the constraint families\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-B.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Define a structural overlap parameter for two constraint families and prove a lower bound on the superadditivity defect C+(beta+beta') - C+(beta) - C+(beta') in terms of it, with sharpness or a finite check.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A formal overlap parameter for two constraint families, a proved lower bound on C+(beta+beta') - C+(beta) - C+(beta') in terms of it, and a family of equality cases or a checker verifying the bound on a declared finite instance.",
+      "acceptance_sha256": "44b3ba5e4db0bdbaf2c4c371e81cfe5e5eec4657526788c851f715cdf64cd7c2",
+      "material_debt": true,
+      "missing": [
+        "no formal overlap parameter",
+        "no proved lower bound on the excess",
+        "no equality-case family or finite checker"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "a lower bound on the excess in terms of the overlap of the constraint families",
+          "sha256": "57372d0c7e27d63d7de8ffa92c0d363b85a143fd7cbe150a9571ff2e3008d2ad"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-03; math only; open item mined from ATT-B; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

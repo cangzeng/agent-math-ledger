@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0265",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-06: Boundary Sieve E §8.1 Question two — local-gap lower bound for K >= 3",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "当 K≥3 时，定理 4(c) 的局部间隙下界能否强化为两个活动集的闭式？K=2 已由 (d) 精确解决，三维例子显示未达到。",
+    "statement_en": "Can the local-gap lower bound of Theorem 4(c) be sharpened to a formula in terms of the two active sets when K >= 3?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Can the local-gap lower bound of Theorem 4(c) be sharpened\"",
+    "source_quote": "Can the local-gap lower bound of Theorem 4(c) be sharpened",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Can the local-gap lower bound of Theorem 4(c) be sharpened\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-E.pdf",
+    "volume_pdf_sha256": "a66b711eb6ddabb82bcd4d7059b7c4d8ef14defaa3ffaeeaed1fdea26057d49f",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "E",
+      "cell": "QBS-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "当 K≥3 时，定理 4(c) 的局部间隙下界能否强化为两个活动集的闭式？K=2 已由 (d) 精确解决，三维例子显示未达到。",
+    "statement_en": "Can the local-gap lower bound of Theorem 4(c) be sharpened to a formula in terms of the two active sets when K >= 3?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a closed formula for the active-set defect bound valid for K >= 3 with proof of attainment or sharpness, or a counterexample showing the bound is not attained in the proposed shape.",
+    "failure_branch_pays": "a closed formula in the two active sets with a proof for all K >= 3 plus sharpness/attainment evidence, or an explicit counterexample to the proposed formula; a numerical check for one K does not pay.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Can the local-gap lower bound of Theorem 4(c) be sharpened\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Find a closed formula in terms of the two active sets that sharpens the local-gap lower bound of Theorem 4(c) for all K >= 3, and prove sharpness or produce a counterexample to the proposed shape.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A closed formula for the active-set defect bound valid for K >= 3 with proof of attainment or sharpness, or a counterexample showing the bound is not attained in the proposed shape.",
+      "acceptance_sha256": "60745a4298a57e48a8c8bc9c12170a20676036908901b7600f4e2e8561bdf437",
+      "material_debt": true,
+      "missing": [
+        "no closed formula for the active sets",
+        "no proof valid for all K >= 3",
+        "no attainment/sharpness or counterexample analysis"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Can the local-gap lower bound of Theorem 4(c) be sharpened",
+          "sha256": "d3096af1634eeb97933aab93dac8fd064437171dc32471d558ee818c43b49da2"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-06; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

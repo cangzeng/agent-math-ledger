@@ -7640,7 +7640,304 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0260/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0260",
+      "title": "闭包测度的谱表示能否写成某个非对角算子的特征值？原文提出该问题，未给出算子。",
+      "statement_en": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either an explicit non-diagonal operator (matrix or kernel) is supplied with a reproducible finite instance whose eigenvalues match the closure measure, or a no-go proof shows that no operator in the declared class has that spectrum; acceptance checks the declared class, the operator entries/kernel, and the eigenvalue match or impossibility argument.",
+      "acceptance_sha256": "67713346e28377a11498838746f0f864d54ac68ca58bb9625ab8728498632d0d",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0260.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0261/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0261",
+      "title": "对实际筛的频率网格测试族，假设 H 是否成立？等价地，实际筛的 Type I 族在奇偶反演下是否不变；有限测试向量族能否在保持闭合的同时不成为全族。",
+      "statement_en": "Is hypothesis H true for the frequency-grid test family of an actual sieve? Equivalently, is the Type I family of an actual sieve invariant under parity inversion, and can a finite family of test vectors be closed under multiplication by lambda without becoming the full family?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A named actual sieve with its frequency family written explicitly, plus either a proof of Gamma-invariance/closure or an explicit vector and frequency where the closed family strictly exceeds the original family and changes the bound.",
+      "acceptance_sha256": "4e7965bf11ef61a93bfa80c0e729063676a3e1b616021e99b3c81e07d357ac6a",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0261.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0262/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0262",
+      "title": "超可加缺陷能否用约束族重叠的结构量给出下界？B 篇的 351/1000 只是经验频率。",
+      "statement_en": "Can the superadditivity defect of the extremal functional be bounded below by a structural quantity measuring the overlap of the two constraint families?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A formal overlap parameter for two constraint families, a proved lower bound on C+(beta+beta') - C+(beta) - C+(beta') in terms of it, and a family of equality cases or a checker verifying the bound on a declared finite instance.",
+      "acceptance_sha256": "44b3ba5e4db0bdbaf2c4c371e81cfe5e5eec4657526788c851f715cdf64cd7c2",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0262.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0263/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0263",
+      "title": "截断 von Mangoldt 序列是否满足 P2 双线性估计？原文将其列为超出论文范围的双线性估计。",
+      "statement_en": "Is P2 true for the truncated von Mangoldt sequence?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of the stated bilinear estimate for the truncated von Mangoldt sequence with an explicit constant, or a concrete counterexample/configuration where the estimate fails, with the configuration evaluated.",
+      "acceptance_sha256": "b2dbee0f0596f031c3577deb0947cac26dab029c3fb90d19fc976e46ebe9c258",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0263.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0264/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0264",
+      "title": "对 d≥3 维、K 个竞争线性齐次凸族，法扇的单元数能否仅用 K 和 d 给出界？有限表示保证有限但无数目，例子只到 K=4。",
+      "statement_en": "For a homogeneous convex family in dimension d >= 3 with K competing linear forms, is there a bound on the number of cells of the normal fan in terms of K and d alone?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit bound on the number of cells of the normal fan in terms of K and d with proof, or an infinite/parametric family of examples whose normal-fan cell count exceeds any proposed bound for fixed K and d.",
+      "acceptance_sha256": "e5b686e314cc104d9bad5ae499b377834089fa2a7af0f5cfaeb0a64897552236",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0264.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0265/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0265",
+      "title": "当 K≥3 时，定理 4(c) 的局部间隙下界能否强化为两个活动集的闭式？K=2 已由 (d) 精确解决，三维例子显示未达到。",
+      "statement_en": "Can the local-gap lower bound of Theorem 4(c) be sharpened to a formula in terms of the two active sets when K >= 3?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A closed formula for the active-set defect bound valid for K >= 3 with proof of attainment or sharpness, or a counterexample showing the bound is not attained in the proposed shape.",
+      "acceptance_sha256": "60745a4298a57e48a8c8bc9c12170a20676036908901b7600f4e2e8561bdf437",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0265.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0266/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0266",
+      "title": "带耦合约束且含多个类的逻辑族，其缺陷是否由小数部分决定的下界控制，还是耦合可使缺陷达到总预算量级、并使比值无界逼近 -1？",
+      "statement_en": "For a logical family with several classes and a coupling constraint, is the superadditivity defect bounded below by a quantity determined only by the fractional parts, or can coupling produce a defect of the order of the total budget and drive the ratio arbitrarily close to -1?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of a fractional-part lower bound under coupling, or an explicit coupled family showing the defect ratio approaches -1 arbitrarily closely.",
+      "acceptance_sha256": "49e98defa6f21bb275d238b06190f5600b9e488324217767bb4516236c197b28",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0266.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0267/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0267",
+      "title": "定理 7 能否推广到既非上半连续也非下半连续、但在 Hausdorff 度量下满足单边 Lipschitz 条件的对应？单块族的 Hausdorff 距离已由引理 9.1 精确算出。",
+      "statement_en": "Is there a version of Theorem 7 for correspondences that are neither upper nor lower semicontinuous but satisfy a one-sided Lipschitz condition in the Hausdorff metric?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A metric formulation with an explicit Hausdorff modulus and proof, or a counterexample pair of correspondences satisfying the one-sided Lipschitz condition for which the extremal-value jump conclusion fails.",
+      "acceptance_sha256": "bf4814a368047e6d6d1cb7092c0566b37ed5890c2fefb3e382aeb5b86d68ce1a",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0267.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0268/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0268",
+      "title": "定理 5(d) 的最小凹强函数描述，对非块基数型单调布尔约束是否仍成立？证明只用了乘积结构与目标整数性。",
+      "statement_en": "Does the minimal-concave-majorant description of Theorem 5(d) survive for monotone Boolean constraints that are not of block-cardinality type?",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof for a named class of monotone Boolean constraints identifying the replacement for the product structure, or an explicit constraint family where the minimal-concave-majorant description fails.",
+      "acceptance_sha256": "284584be0fa21001f535bcbc24d54e2c811af892acbda07a7614706b3eb44394",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0268.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 222
+  "count": 231
 }

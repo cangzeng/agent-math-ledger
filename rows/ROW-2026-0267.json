@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0267",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-08: Boundary Sieve E §8.1 Question four — one-sided Lipschitz replacement for the semicontinuity criterion",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "定理 7 能否推广到既非上半连续也非下半连续、但在 Hausdorff 度量下满足单边 Lipschitz 条件的对应？单块族的 Hausdorff 距离已由引理 9.1 精确算出。",
+    "statement_en": "Is there a version of Theorem 7 for correspondences that are neither upper nor lower semicontinuous but satisfy a one-sided Lipschitz condition in the Hausdorff metric?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a one-sided Lipschitz condition in the Hausdorff\"",
+    "source_quote": "a one-sided Lipschitz condition in the Hausdorff",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a one-sided Lipschitz condition in the Hausdorff\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-E.pdf",
+    "volume_pdf_sha256": "a66b711eb6ddabb82bcd4d7059b7c4d8ef14defaa3ffaeeaed1fdea26057d49f",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "E",
+      "cell": "QBS-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "定理 7 能否推广到既非上半连续也非下半连续、但在 Hausdorff 度量下满足单边 Lipschitz 条件的对应？单块族的 Hausdorff 距离已由引理 9.1 精确算出。",
+    "statement_en": "Is there a version of Theorem 7 for correspondences that are neither upper nor lower semicontinuous but satisfy a one-sided Lipschitz condition in the Hausdorff metric?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a metric formulation with an explicit Hausdorff modulus and proof, or a counterexample pair of correspondences satisfying the one-sided Lipschitz condition for which the extremal-value jump conclusion fails.",
+    "failure_branch_pays": "a theorem with an explicit Hausdorff modulus and proof, or a pair of correspondences with verified one-sided Lipschitz bound and a failed jump conclusion; a heuristic continuity remark does not pay.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"a one-sided Lipschitz condition in the Hausdorff\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Formulate and prove a version of Theorem 7 for correspondences satisfying a one-sided Hausdorff Lipschitz condition, with explicit modulus, or give a counterexample pair where the extremal-value jump conclusion fails.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A metric formulation with an explicit Hausdorff modulus and proof, or a counterexample pair of correspondences satisfying the one-sided Lipschitz condition for which the extremal-value jump conclusion fails.",
+      "acceptance_sha256": "bf4814a368047e6d6d1cb7092c0566b37ed5890c2fefb3e382aeb5b86d68ce1a",
+      "material_debt": true,
+      "missing": [
+        "no Hausdorff-modulus formulation",
+        "no proof of the one-sided Lipschitz version",
+        "no counterexample pair with failed jump"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "a one-sided Lipschitz condition in the Hausdorff",
+          "sha256": "117a1c02880b3a2ad1e2ea5f5bd078e7cba58e940df0fb90b31f2b51a29012d3"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-08; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

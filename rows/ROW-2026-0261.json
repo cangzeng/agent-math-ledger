@@ -1,0 +1,89 @@
+{
+  "row_id": "ROW-2026-0261",
+  "object_registration": {
+    "class": "S",
+    "name": "QBS-02: Boundary Sieve B Appendix F, F1 — actual-sieve frequency family under parity inversion (P1)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "boundary-sieve-corpus",
+    "field": "mathematics",
+    "text": "对实际筛的频率网格测试族，假设 H 是否成立？等价地，实际筛的 Type I 族在奇偶反演下是否不变；有限测试向量族能否在保持闭合的同时不成为全族。",
+    "statement_en": "Is hypothesis H true for the frequency-grid test family of an actual sieve? Equivalently, is the Type I family of an actual sieve invariant under parity inversion, and can a finite family of test vectors be closed under multiplication by lambda without becoming the full family?",
+    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Is H true for the frequency-grid test family of an actual sieve?\"",
+    "source_quote": "Is H true for the frequency-grid test family of an actual sieve?",
+    "source_frozen_at": "2026-12-18T09:41:14+08:00",
+    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Is H true for the frequency-grid test family of an actual sieve?\"",
+    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-B.pdf",
+    "volume_pdf_sha256": "5bb8ca31e94787455f1d8012cb49e0af2ec1669477eb744a88a928c057497501",
+    "provenance": {
+      "corpus": "boundary-sieve-corpus",
+      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+      "volume": "B",
+      "cell": "QBS-02"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对实际筛的频率网格测试族，假设 H 是否成立？等价地，实际筛的 Type I 族在奇偶反演下是否不变；有限测试向量族能否在保持闭合的同时不成为全族。",
+    "statement_en": "Is hypothesis H true for the frequency-grid test family of an actual sieve? Equivalently, is the Type I family of an actual sieve invariant under parity inversion, and can a finite family of test vectors be closed under multiplication by lambda without becoming the full family?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a named actual sieve with its frequency family written explicitly, plus either a proof of Gamma-invariance/closure or an explicit vector and frequency where the closed family strictly exceeds the family and changes the bound.",
+    "failure_branch_pays": "an explicit actual sieve and frequency family, and either a proof of parity-inversion invariance/closure or an explicit counterexample vector-frequency pair with recomputed bound; a generic citation without the named family does not pay.",
+    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"Is H true for the frequency-grid test family of an actual sieve?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-B.md@1815541f; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Name an actual sieve, write its frequency-grid test family explicitly, and decide whether it is Gamma-invariant (and whether a finite closed family exists), with a proof or an explicit counterexample where the closure changes the bound.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A named actual sieve with its frequency family written explicitly, plus either a proof of Gamma-invariance/closure or an explicit vector and frequency where the closed family strictly exceeds the original family and changes the bound.",
+      "acceptance_sha256": "4e7965bf11ef61a93bfa80c0e729063676a3e1b616021e99b3c81e07d357ac6a",
+      "material_debt": true,
+      "missing": [
+        "no named actual sieve with an explicit frequency family",
+        "no proof of Gamma-invariance/closure",
+        "no counterexample vector-frequency pair with recomputed bound"
+      ],
+      "definition_refs": [
+        {
+          "source": "boundary-sieve-corpus/attachments/text/ATT-B.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Is H true for the frequency-grid test family of an actual sieve?",
+          "sha256": "dbb5cb2fa51e8e2d86b8b87320801fa38f63571f262e89782f19266334a3b501"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-18T09:41:14+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-02; math only; open item mined from ATT-B; material debt: true (missing receipt artifact)."
+    }
+  ]
+}
