@@ -62,6 +62,32 @@
       "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
     },
     {
+      "id": "TS-hash-03",
+      "layer": "散列",
+      "name": "锚定批次根可由本地字节复算（读侧清单不依赖链）",
+      "guard": "tool:verify-anchor",
+      "file": "tools/verify_anchor.py",
+      "status": "machine",
+      "last_run": {
+        "exit": 0,
+        "subcases_pass": 5,
+        "subcases_fail": 0,
+        "note": "2026-12-18 本机复跑 --selftest 5/5（改一字、缺文件、坏条目哈希、坏根全 CAUGHT）；本地 verify PASS，batch b01 5 条目，根 e5760bfc38e2。"
+      },
+      "criterion_type": "A",
+      "decision_values": [
+        "pass",
+        "fail",
+        "undetermined"
+      ],
+      "stop_rule": "超时 600s 或无法给出可辨诊断 → undetermined",
+      "human_entry_point": false,
+      "downgrade": "失效层：散列层；失效程度：批次根本地复算的自动核验失效；剩余可用：逐文件 sha256 人工抽查与远端 blob 对账。",
+      "computation_due": "2026-Q4",
+      "last_computed": "2026-12-18 selftest 5/5，本地 verify PASS",
+      "based_on": "A_08 定义4.1判据契约；A_12 三型判据"
+    },
+    {
       "id": "TS-enc-01",
       "layer": "编码",
       "name": "声明输出可执行复现（witness 哈希）",

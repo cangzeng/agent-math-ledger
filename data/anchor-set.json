@@ -1,0 +1,35 @@
+{
+  "algorithm": "sha256",
+  "batch": "b01",
+  "created_at": "2026-12-18",
+  "entries": [
+    {
+      "bytes": 4731,
+      "path": "docs/KEY-TIMELOCK-CONTRACT-2026-12-13.md",
+      "sha256": "5bf35d14d65585b8d134cf465639f402dc67f1cfb08c4f5cc41d7168459cbbdc"
+    },
+    {
+      "bytes": 8440,
+      "path": "docs/RECEIPT-SHAPE.md",
+      "sha256": "fb0e4ac3128fc6a4ca2b2e1c5c6db5c128c97961c5153e815f30f7ea5b712889"
+    },
+    {
+      "bytes": 13349,
+      "path": "docs/SUCCESSION-2026-12-13.md",
+      "sha256": "66aae2b75089dab514d84054711d48613cdebd70899a63935346a6834dfc3993"
+    },
+    {
+      "bytes": 14762,
+      "path": "tools/anchor.py",
+      "sha256": "e857388ee226d6b6bb16b78b735e668ea0298bd27bb3317b158a513604772980"
+    },
+    {
+      "bytes": 2746,
+      "path": "tools/shape_lint.py",
+      "sha256": "0fa95ce0e6105e233510780b6ef86ec55f1420f1af9910e46f78c796362e95d6"
+    }
+  ],
+  "note": "Read-side batch 01: the governing instruments cited by the succession page, the timelock contract, and the receipt-shape spec. Entries are an explicit list chosen at build time; the chain-side sender later posts this root as calldata. This file recomputes from local bytes alone: no chain, key, or network.",
+  "root": "e5760bfc38e244116e8104942c098e4aaca8caac2ef986dd106788794c5c9191",
+  "schema": "anchor-set/v1"
+}

@@ -203,3 +203,12 @@ jobs:
         run: |
           python tools/rules_lint.py --root .
           python tools/rules_lint.py --selftest
+
+      # 17. Read-side anchor batch: the manifest root must recompute from local
+      #     bytes alone (no chain, key, or network), and the checker must be
+      #     able to fail: the selftest poisons an altered byte, a missing file,
+      #     a corrupted entry hash, and a corrupted root.
+      - name: Anchor batch root recompute (read side)
+        run: |
+          python tools/verify_anchor.py --root .
+          python tools/verify_anchor.py --selftest
