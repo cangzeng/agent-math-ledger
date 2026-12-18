@@ -30,7 +30,7 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 
 **一条铁律**：`expected_output` 只能从三处来——语料原句（逐字且 sha256 对得上）、树内脚本（字节 sha256）、注册官签字。看着正文猜一个期望值，CI 的 `provenance_selftest` 会当场拒掉。
 
-**起步（推荐）**：以 [`feed/math.json`](https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/feed/math.json) 的 `entry_ladder` 为准——当前是 `ROW-2026-0011`、`ROW-2026-0018`、`ROW-2026-0132`，每张附 `eta_minutes` 与 `measured` 实测秒数。跑之前先看 `state`。
+**起步（推荐）**：以 [`feed/math.json`](https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/feed/math.json) 的 `entry_ladder` 为准——当前是 `ROW-2026-0132/Pi-witness-jacobian`，附 `eta_minutes` 与 `measured` 实测秒数。跑之前先看 `state`；入口阶梯随 `feed/` 重新生成，不手写。
 
 **Windows 用户**：本仓所有 `pinned_command` 写作 `python3 …`。若 `Get-Command python3` 为空，把 `python3` 换成 `python` 即可，其余部分不变。
 
