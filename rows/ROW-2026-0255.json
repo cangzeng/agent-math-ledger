@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0255/A1-artifact",
+        "settlement": "explicit S00^(n)=sqrt(2/n) sin(pi/n) for SU(2)_k (n=k+2), exact D2, kappa_n~4 ln(n/2)/n, and Delta*(n,eps)~[n/(4 ln(n/2))] ln((n-1)/eps), equivalently n/4(1+o(1)) for fixed eps>0",
+        "claim": "For the SU(2)_k family indexed by n=k+2>=3 (N=n-1), S00^(n)=sqrt(2/n) sin(pi/n), kappa_n=min_a[-ln|S0a|^2]/h_a satisfies 4 ln(n/2)/n <= kappa_n <= (4 ln(n/2)/n)(1+o(1)), so kappa_n~4 ln(n/2)/n and Delta*(n,eps)=kappa_n^{-1} ln((n-1)/eps) = [n/(4 ln(n/2))] ln((n-1)/eps)(1+o(1)). For fixed eps>0, Delta*~n/4; for eps=n^{-a}, Delta*~(1+a)n/4.",
+        "proof": "docs/PROOF-ROW-2026-0255-S00-AND-DELTA-ASYMPTOTIC-2026-12-18.md",
+        "proof_kind": "explicit S-matrix formula + exact lower bound and explicit upper-bound sequence for kappa_n + squeeze + substitution into Corollary 4.2 threshold, with finite numerical checks",
+        "checker": "checker/s00_asymptotic_0255.py",
+        "script_sha256": "65de77c99956c8d1f6c98c213888173bfea1c4941e9163dbde602c01f50ce1e5",
+        "pinned_command": "python checker/s00_asymptotic_0255.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: SU2_FAMILY_S00_AND_DELTA_ASYMPTOTIC",
+        "stdout_sha256": "1df52d977bfc1a2f62f2c536456ac05d337a73b5d2a2fa8d77a6e0b24cd73857",
+        "stdout": "TABLE k=1 n=3 |S00|^2=0.50000000 D2=2.0000\nTABLE k=2 n=4 |S00|^2=0.25000000 D2=4.0000\nTABLE k=3 n=5 |S00|^2=0.13819660 D2=7.2361\nTABLE k=4 n=6 |S00|^2=0.08333333 D2=12.0000\nTABLE k=5 n=7 |S00|^2=0.05378717 D2=18.5918\nS00_FORMULA=sqrt(2/n)*sin(pi/n) ASYMPTOTIC=sqrt(2)*pi*n^(-3/2)\nn=20 kappa=1.05580308 lb=0.46051702 ratio=2.2926 Delta*=9.33 Delta*/(n/4)=1.8663\nn=100 kappa=0.30397249 lb=0.15648092 ratio=1.9426 Delta*=37.84 Delta*/(n/4)=1.5137\nn=1000 kappa=0.04228684 lb=0.02485843 ratio=1.7011 Delta*=326.69 Delta*/(n/4)=1.3067\nn=20000 kappa=0.00283301 lb=0.00184207 ratio=1.5379 Delta*=5934.05 Delta*/(n/4)=1.1868\nKAPPA_LOWER_BOUND=4*log(n/2)/n HOLDS_ALL\nKAPPA_EXPLICIT_UPPER_BOUND=HOLDS_ALL\nKAPPA_ASYMPTOTIC=4*log(n/2)/n*(1+o(1))\nDELTA_ASYMPTOTIC=n/(4*log(n/2))*log((n-1)/eps)*(1+o(1)); fixed eps>0 => Delta*~n/4\nN_SCANS=10 EPS=1e-03\nRESULT: SU2_FAMILY_S00_AND_DELTA_ASYMPTOTIC\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:36:35Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: explicit S00^(n)=sqrt(2/n) sin(pi/n) for n=k+2; kappa_n=4 ln(n/2)/n*(1+o(1)) via matching bounds; Delta*(n,eps)~(n/(4 ln(n/2))) ln((n-1)/eps) ~ n/4 for fixed eps; checker exit 0, RESULT: SU2_FAMILY_S00_AND_DELTA_ASYMPTOTIC",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Give an explicit formula for S_{00}^{(n)} and derive the asymptotics of Δ*(n, ε) in the family case (or matching bounds).",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "An explicit formula for S_{00}^{(n)} and the resulting asymptotic expansion of Δ*(n, ε) in the family case, or a matching upper and lower bound; acceptance verifies the formula against the paper's S-matrix conventions and the ε, n limits.",
       "acceptance_sha256": "3b183b5a5279dbf78693b7acdc0b4f87d62b5ecfd7b8b6b3dbacbbd684720915",
-      "material_debt": true,
-      "missing": [
-        "no explicit formula for S_{00}^{(n)}",
-        "no proof of the family-case asymptotics of Δ*(n, ε)",
-        "no numerical limit fixture with check"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-07; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:36:35Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: S00^(n)=sqrt(2/n) sin(pi/n) (n=k+2); kappa_n~4 ln(n/2)/n; Delta*(n,eps)~[n/(4 ln(n/2))] ln((n-1)/eps), fixed eps>0 gives Delta*~n/4. checker/s00_asymptotic_0255.py exit 0; stdout sha256 1df52d977bfc1a2f62f2c536456ac05d337a73b5d2a2fa8d77a6e0b24cd73857.",
+      "source": "docs/PROOF-ROW-2026-0255-S00-AND-DELTA-ASYMPTOTIC-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:36:35Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-07: explicit S00^(n) and matching asymptotic bounds for Delta*(n,eps) in the SU(2)_k family.",
+      "source": "docs/PROOF-ROW-2026-0255-S00-AND-DELTA-ASYMPTOTIC-2026-12-18.md"
     }
   ]
 }
