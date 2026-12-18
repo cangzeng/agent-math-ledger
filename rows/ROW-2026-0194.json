@@ -35,13 +35,40 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0194/T1-enumerate",
+        "settlement": "independent exact-integer enumeration under the registered parameters; reproduces the volume record",
+        "claim": "For (r+N)b2 = N b3 and b2+b3=98 with r,N in [1,30] and positive integers b2,b3, the exact solution count is 50 and the ordered solution-list sha256 is 64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39; the volume's Record C1 count reproduces.",
+        "checker": "checker/solution_families_c1_0194.py",
+        "script_sha256": "7038c58d518c08dcd2c894a577dcda89c2d913805108ea4488dc95189946f626",
+        "pinned_command": "python checker/solution_families_c1_0194.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "C1_COUNT=50",
+        "additional_verdict_lines": [
+          "C1_LIST_SHA256=64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39",
+          "VERDICT=record C1 reproduces: 50 solution families"
+        ],
+        "solution_count": 50,
+        "list_sha256": "64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39",
+        "stdout_sha256": "a1f5202464dbbe683fb12bbb4fa98092b2309c67bd28a161903bc1dfec241754",
+        "stdout_sha256_note": "raw stdout bytes on this Windows host (CRLF line endings); stdout field preserves the exact bytes as text",
+        "stdout": "system: (r+N)*b2 = N*b3 ; b2+b3=98 ; r,N in [1,30] ; b2,b3 >= 1\r\nb2=7 b3=91 r=12 N=1\r\nb2=7 b3=91 r=24 N=2\r\nb2=14 b3=84 r=5 N=1\r\nb2=14 b3=84 r=10 N=2\r\nb2=14 b3=84 r=15 N=3\r\nb2=14 b3=84 r=20 N=4\r\nb2=14 b3=84 r=25 N=5\r\nb2=14 b3=84 r=30 N=6\r\nb2=20 b3=78 r=29 N=10\r\nb2=21 b3=77 r=8 N=3\r\nb2=21 b3=77 r=16 N=6\r\nb2=21 b3=77 r=24 N=9\r\nb2=22 b3=76 r=27 N=11\r\nb2=24 b3=74 r=25 N=12\r\nb2=26 b3=72 r=23 N=13\r\nb2=28 b3=70 r=3 N=2\r\nb2=28 b3=70 r=6 N=4\r\nb2=28 b3=70 r=9 N=6\r\nb2=28 b3=70 r=12 N=8\r\nb2=28 b3=70 r=15 N=10\r\nb2=28 b3=70 r=18 N=12\r\nb2=28 b3=70 r=21 N=14\r\nb2=28 b3=70 r=24 N=16\r\nb2=28 b3=70 r=27 N=18\r\nb2=28 b3=70 r=30 N=20\r\nb2=30 b3=68 r=19 N=15\r\nb2=32 b3=66 r=17 N=16\r\nb2=34 b3=64 r=15 N=17\r\nb2=35 b3=63 r=4 N=5\r\nb2=35 b3=63 r=8 N=10\r\nb2=35 b3=63 r=12 N=15\r\nb2=35 b3=63 r=16 N=20\r\nb2=35 b3=63 r=20 N=25\r\nb2=35 b3=63 r=24 N=30\r\nb2=36 b3=62 r=13 N=18\r\nb2=38 b3=60 r=11 N=19\r\nb2=40 b3=58 r=9 N=20\r\nb2=42 b3=56 r=1 N=3\r\nb2=42 b3=56 r=2 N=6\r\nb2=42 b3=56 r=3 N=9\r\nb2=42 b3=56 r=4 N=12\r\nb2=42 b3=56 r=5 N=15\r\nb2=42 b3=56 r=6 N=18\r\nb2=42 b3=56 r=7 N=21\r\nb2=42 b3=56 r=8 N=24\r\nb2=42 b3=56 r=9 N=27\r\nb2=42 b3=56 r=10 N=30\r\nb2=44 b3=54 r=5 N=22\r\nb2=46 b3=52 r=3 N=23\r\nb2=48 b3=50 r=1 N=24\r\nC1_COUNT=50\r\nC1_LIST_SHA256=64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39\r\nVERDICT=record C1 reproduces: 50 solution families\r\n",
+        "stderr": "",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T00:58:20Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: AS algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-06 @7161838c; text track AS-E.md",
       "L1": "complete: command pinned, expected output declared, clean-clone double run exit 0",
-      "L2": "registrar-side run only (double run, byte-identical stdout); no independent actor yet",
+      "L2": "closed: independent external recomputation by david8881818 of checker/solution_families_c1_0194.py (exit 0, C1_COUNT=50; raw stdout sha256 a1f5202464dbbe68...) — no longer registrar-only",
       "L3": "none"
     }
   },
@@ -49,7 +76,7 @@
     {
       "id": "T1-enumerate",
       "class": "enumerate",
-      "status": "open",
+      "status": "closed",
       "task": "Enumerate integer solutions of (r+N)b2 = N b3 with b2+b3=98, r,N in [1,30], b2,b3>=1, and print the count and the list hash.",
       "pinned_command": "python3 checker/solution_families_c1_0194.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
@@ -86,6 +113,25 @@
       "event": "receipt_filed",
       "actor": "registrar",
       "note": "checker solution_families_c1_0194.py run twice on a clean replica (no .git), stdout byte-identical, exit 0; receipt in data/run-proof.json"
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "Independent exact-integer enumeration: python checker/solution_families_c1_0194.py exit 0; C1_COUNT=50; raw stdout sha256 a1f5202464dbbe683fb12bbb4fa98092b2309c67bd28a161903bc1dfec241754; checker sha256 7038c58d518c08dcd2c894a577dcda89c2d913805108ea4488dc95189946f626. Full stdout lists all 50 tuples (b2,b3,r,N); C1_LIST_SHA256=64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39; VERDICT=record C1 reproduces: 50 solution families.",
+      "source": "checker/solution_families_c1_0194.py"
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of ROW-2026-0194/T1-enumerate: independent exact enumeration reproduces the record; Art.16.1 tier 0 (finite exact enumeration, stdlib only). Full stdout lists all 50 tuples (b2,b3,r,N); C1_LIST_SHA256=64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39; VERDICT=record C1 reproduces: 50 solution families.",
+      "source": "checker/solution_families_c1_0194.py"
     }
   ]
 }
