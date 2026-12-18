@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0254/A1-artifact",
+        "settlement": "explicit formula and verified values for kappa in the named WZW model SU(2)_k at C=1",
+        "claim": "For SU(2)_k (level k>=1, central charge c=3k/(k+2), weights h_a=a(a+2)/(4(k+2)), |S0a|^2=2/(k+2) sin^2(pi(a+1)/(k+2))), the optimal exponential rate in A1 at C=1 is kappa_k = min_{1<=a<=k} [-ln|S0a|^2]/h_a = min_{1<=a<=k} 4(k+2)/(a(a+2)) ln((k+2)/(2 sin^2(pi(a+1)/(k+2)))).",
+        "proof": "docs/PROOF-ROW-2026-0254-SU2-WZW-KAPPA-2026-12-18.md",
+        "proof_kind": "exact formula derived from modular S-matrix data + finite verification script on k=1..10",
+        "checker": "checker/kappa_wzw_0254.py",
+        "script_sha256": "c9c5ea07d7f6a3573abb8e0bc7f650b06b2cdb0694223b55522b584f18e18e62",
+        "pinned_command": "python checker/kappa_wzw_0254.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: SU2_WZW_KAPPA_EXPLICIT",
+        "stdout_sha256": "1295c03a5c2b6412f984ed66eaebb12da8721698cc89fdbb820020b1a340f586",
+        "stdout": "MODEL=SU(2)_k  C=1\nFORMULA=kappa_k=min_{1<=a<=k} [-ln(|S0a|^2)/h_a]\nFORMULA_EXPLICIT=min_{1<=a<=k} 4(k+2)/(a(a+2))*ln((k+2)/(2*sin^2(pi(a+1)/(k+2))))\nCENTRAL_CHARGE c=3k/(k+2)\nk=1 c=1.000000 N=2 D2=2.000000 kappa=2.772589 a_min=1\nk=2 c=1.500000 N=3 D2=4.000000 kappa=2.772589 a_min=2\nk=3 c=1.800000 N=4 D2=7.236068 kappa=2.541636 a_min=2\nk=4 c=2.000000 N=5 D2=12.000000 kappa=2.218071 a_min=3\nk=5 c=2.142857 N=6 D2=18.591794 kappa=2.035828 a_min=4\nk=6 c=2.250000 N=7 D2=27.313708 kappa=1.901204 a_min=5\nk=7 c=2.333333 N=8 D2=38.468845 kappa=1.790969 a_min=6\nk=8 c=2.400000 N=9 D2=52.360680 kappa=1.694424 a_min=6\nk=9 c=2.454545 N=10 D2=69.292881 kappa=1.581792 a_min=7\nk=10 c=2.500000 N=11 D2=89.569219 kappa=1.490944 a_min=8\nA1_CHECK=HOLDS_AT_KAPPA_AND_FAILS_ABOVE\nRESULT: SU2_WZW_KAPPA_EXPLICIT\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:25:02Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: explicit formula kappa_k for SU(2)_k WZW model derived from ATT-H2 §6.5 S-matrix data and verified on k=1..10 (docs/PROOF-ROW-2026-0254-SU2-WZW-KAPPA-2026-12-18.md); checker exit 0, verdict RESULT: SU2_WZW_KAPPA_EXPLICIT",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Compute the explicit value or formula of κ for a named general Wess–Zumino–Witten model from its modular S-matrix data.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "An explicit value or formula for κ for a specified general Wess–Zumino–Witten model, derived from its modular S-matrix data, and a reproducible check on at least one named model; acceptance verifies the model's level/central-charge data and the exact formula for κ.",
       "acceptance_sha256": "10bc76746cc21b4939c0519c8e019a359f6d4b0f0aa2a2e5f6a82f1a8dcfac3f",
-      "material_debt": true,
-      "missing": [
-        "no named model with pinned level and central-charge data",
-        "no derivation or formula for κ",
-        "no checker reproducing κ from modular S-matrix data"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-06; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:25:02Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: explicit formula kappa_k=min_{1<=a<=k} [-ln|S0a|^2]/h_a for SU(2)_k at C=1; derived from the model's S-matrix and weights, verified term by term on k=1..10. checker/kappa_wzw_0254.py exit 0, stdout sha256 1295c03a5c2b6412f984ed66eaebb12da8721698cc89fdbb820020b1a340f586, verdict RESULT: SU2_WZW_KAPPA_EXPLICIT. Values k=1..5: 2.772589, 2.772589, 2.541636, 2.218071, 2.035828.",
+      "source": "docs/PROOF-ROW-2026-0254-SU2-WZW-KAPPA-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:25:02Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-06: named WZW model SU(2)_k with level k, central charge c=3k/(k+2), explicit kappa formula at C=1; Art.16.1 tier 0 (explicit finite formula and finite computation).",
+      "source": "docs/PROOF-ROW-2026-0254-SU2-WZW-KAPPA-2026-12-18.md"
     }
   ]
 }
