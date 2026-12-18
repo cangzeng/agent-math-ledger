@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0256/A1-artifact",
+        "settlement": "exact maximum M(4,1)=8 for subset-sum-separated families in {-1,0,1}^4 minus {0}, with exhaustive search certificate and explicit 8-vector witness",
+        "claim": "At dimension d=4 and bound B=1, the maximum number of nonzero integer vectors in {-1,0,1}^4 whose 2^m subset sums are pairwise distinct is exactly 8.",
+        "proof": "docs/PROOF-ROW-2026-0256-D4-SUBSET-SUM-MAX-2026-12-18.md",
+        "proof_kind": "exhaustive depth-first search over 40 canonical sign-class vectors with exact subset-sum maintenance, plus explicit witness verified across 2^8=256 subset sums",
+        "checker": "checker/d4_subset_sum_0256.py",
+        "script_sha256": "3ff190d98d3202997785c0b5c6e5417098dd5a60eab4f7a5f69f3fa479eec2ad",
+        "pinned_command": "python checker/d4_subset_sum_0256.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: D4_B1_MAX_SUBSET_SUM_SEPARATED=8",
+        "stdout_sha256": "f1e89788819fa54914d9ceac45ef412c5cb93fc981cdaa19cc36736f32812f25",
+        "stdout": "MODEL=subset_sum_separation d=4 B=1 vectors=80 canonical=40\nSYMMETRY=sign_flip_invariant_and_at_most_one_of_v_minus_v\nSEARCH=exhaustive_depth_first_over_all_canonical_subsets\nNODES=986539\nMAX_M=8\nMAX_EXACT=8\nV0=(0, 0, 0, 1)\nV1=(0, 0, 1, -1)\nV2=(0, 0, 1, 1)\nV3=(0, 1, -1, -1)\nV4=(1, -1, -1, -1)\nV5=(1, -1, 1, 1)\nV6=(1, 1, -1, 1)\nV7=(1, 1, 1, -1)\nSEPARATED_CHECK=YES\nSUBSET_SUMS=256\nRESULT: D4_B1_MAX_SUBSET_SUM_SEPARATED=8\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:32:05Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed at d=4, B=1: exact maximum M(4,1)=8 via exhaustive search over 40 canonical vectors (80 nonzero vectors in {-1,0,1}^4) and explicit 8-vector witness (256 distinct subset sums); checker exit 0, verdict RESULT: D4_B1_MAX_SUBSET_SUM_SEPARATED=8",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Determine the attainable maximum number of subset-sum-separated vectors at d ≥ 4, B = 1 (start with d = 4), with a reproducible certificate.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "An exact value or proved tight bound for the maximum number of subset-sum-separated vectors at d ≥ 4, B = 1, with a reproducible exhaustive search or SAT/ILP certificate for a specified range, or a general proof; acceptance checks the enumeration covers the claimed range and the separation predicate.",
       "acceptance_sha256": "d8d4060f66146f58e499ad98fcb48a8efaf1b20ce788ac8ab7895988ee2aa849",
-      "material_debt": true,
-      "missing": [
-        "no enumeration for d = 4, B = 1 despite 80 non-zero vectors",
-        "no exact formula or extremal proof for general d ≥ 4",
-        "no SAT/ILP or backtracking certificate"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-08; math only; open item mined from ATT-K; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:32:05Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled at d=4,B=1: exact maximum 8. Exhaustive depth-first search over 40 canonical sign-class vectors visits NODES=986539, MAX_M=8; explicit 8-vector witness has 256 distinct subset sums. checker/d4_subset_sum_0256.py exit 0; stdout sha256 f1e89788819fa54914d9ceac45ef412c5cb93fc981cdaa19cc36736f32812f25.",
+      "source": "docs/PROOF-ROW-2026-0256-D4-SUBSET-SUM-MAX-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:32:05Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP4-01 at specified range d=4,B=1: exact value M(4,1)=8; no claim made for d>=5.",
+      "source": "docs/PROOF-ROW-2026-0256-D4-SUBSET-SUM-MAX-2026-12-18.md"
     }
   ]
 }
