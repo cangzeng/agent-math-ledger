@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0264/A1-artifact",
+        "settlement": "normal fan of conv(W) with K weight vectors has at most 2^K-1 cones (one per nonempty face) and at most K full-dimensional cones, independent of ambient dimension d; in dimension d=3 full-dimensional full-polytope Euler bound 6K-9 for K>=4, sharp at K=4 tetrahedron 15",
+        "claim": "Let W={w(1),...,w(K)} subset R^m and g(beta)=min_k <w(k),beta>. Every normal-fan cell is the normal cone of a nonempty face F of conv(W), and F is determined by the nonempty subset F cap W, so the number of fan cones is at most 2^K-1 (and full-dimensional cones at most K); this is a bound in K and d alone (independent of d). For d=3 and a full-dimensional polytope with K>=4 vertices, V+E+F+1 <= K+(3K-6)+(2K-4)+1 = 6K-9, attained by the tetrahedron at K=4 (15 cones). Checker verifies the tetrahedron realizes 15 active sets and tabulates the bounds.",
+        "proof": "docs/PROOF-ROW-2026-0264-NORMAL-FAN-CELL-BOUND-2026-12-18.md",
+        "proof_kind": "face-subset injection; Euler polyhedral formula and planar edge bound; explicit tetrahedron witnesses and exact arithmetic",
+        "checker": "checker/normal_fan_cell_bound_0264.py",
+        "script_sha256": "6bac1ebd4be33f612a6b1e16d174b11d7c90dfcb3dc6dbe3d9628afa77ffa04f",
+        "pinned_command": "python checker/normal_fan_cell_bound_0264.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: NORMAL_FAN_CELL_BOUND_EXPLICIT",
+        "stdout_sha256": "ab893e3430f6e155a1b400b84992b5759737ad0f7a85cd0a63f1dde86f088232",
+        "stdout": "THEOREM: normal fan cones of conv(W) <= nonempty faces of conv(W) <= 2^K - 1 (independent of d)\nTHEOREM: full-dimensional cones <= vertices <= K\nK=1 subset_face_bound=1 full_dim_bound=1\nK=2 subset_face_bound=3 full_dim_bound=2\nK=3 subset_face_bound=7 full_dim_bound=3\nK=4 subset_face_bound=15 full_dim_bound=4\nK=5 subset_face_bound=31 full_dim_bound=5\nK=6 subset_face_bound=63 full_dim_bound=6\nK=7 subset_face_bound=127 full_dim_bound=7\nK=8 subset_face_bound=255 full_dim_bound=8\nK=9 subset_face_bound=511 full_dim_bound=9\nK=10 subset_face_bound=1023 full_dim_bound=10\nK=11 subset_face_bound=2047 full_dim_bound=11\nK=12 subset_face_bound=4095 full_dim_bound=12\nTETRAHEDRON_3D K=4 active_sets_witnessed=15 euler_bound=6K-9=15\nEULER_3D_BOUND_CHECK K=4..100=OK\nRESULT: NORMAL_FAN_CELL_BOUND_EXPLICIT\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:49:39Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: normal fan cell bound proved (<=2^K-1 cones independent of d; <=K full-dimensional; d=3 full polytope <=6K-9, tetrahedron K=4 attains 15); checker exit 0, RESULT: NORMAL_FAN_CELL_BOUND_EXPLICIT",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Prove a bound on the number of normal-fan cells of a homogeneous convex family in dimension d >= 3 with K competing linear forms, in terms of K and d alone, or construct a counterexample family.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "An explicit bound on the number of cells of the normal fan in terms of K and d with proof, or an infinite/parametric family of examples whose normal-fan cell count exceeds any proposed bound for fixed K and d.",
       "acceptance_sha256": "e5b686e314cc104d9bad5ae499b377834089fa2a7af0f5cfaeb0a64897552236",
-      "material_debt": true,
-      "missing": [
-        "no explicit bound in K and d",
-        "no proof of the cell-count bound",
-        "no counterexample family with counted cells"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-05; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:49:39Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: normal-fan cones of conv(W) <= 2^K-1 (one per nonempty subset face) and full-dimensional cones <= K; in d=3 upper bound 6K-9 sharp at tetrahedron K=4. checker/normal_fan_cell_bound_0264.py exit 0; stdout sha256 ab893e3430f6e155a1b400b84992b5759737ad0f7a85cd0a63f1dde86f088232.",
+      "source": "docs/PROOF-ROW-2026-0264-NORMAL-FAN-CELL-BOUND-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:49:39Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of QBS-05: explicit normal-fan cell bound in K and d, with d=3 Euler sharpening and tetrahedron attainment.",
+      "source": "docs/PROOF-ROW-2026-0264-NORMAL-FAN-CELL-BOUND-2026-12-18.md"
     }
   ]
 }
