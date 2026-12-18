@@ -35,13 +35,53 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0195/T1-enumerate",
+        "settlement": "independent exact-integer enumeration under the registered parameters; reproduces the volume record",
+        "claim": "For the five admissible-rank window variants of (r+N)b2 = N b3, b2+b3=98 in the volume order, the exact counts are 50,60,78,82,96 (none equals 73), with per-variant solution-list sha256 {\"b2=0_admitted_r30_N30\": \"64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39\", \"r35_N35\": \"1593600e7f1d0c2e5835e11f78f8509846f642074a5c208fe2a820f1491586a4\", \"r40_N40\": \"f54df5ae45e13a4458ed05866cfb32e086da45c218848a621d20eac4be346497\", \"r30_N73\": \"301acf9462bd2a7b1d5062a3a6dee430e9d525dc8fe82e5bb4fef499074b35a6\", \"r73_N30\": \"b82d83f71cbecc3130b141d507e8012d31e363787741a0ddab9d581f0b3868c9\"}.",
+        "checker": "checker/window_variants_c2_0195.py",
+        "script_sha256": "e330119858139039a343d68a17ba281fc08f19ebb7d00de6873663ed90c6add0",
+        "pinned_command": "python checker/window_variants_c2_0195.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "C2_COUNTS=50,60,78,82,96",
+        "additional_verdict_lines": [
+          "SEVENTY_THREE_PRESENT=no",
+          "VERDICT=record C2 reproduces: five counts as printed, none of them 73"
+        ],
+        "window_counts": [
+          50,
+          60,
+          78,
+          82,
+          96
+        ],
+        "seventy_three_present": false,
+        "list_sha256_by_variant": {
+          "b2=0_admitted_r30_N30": "64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39",
+          "r35_N35": "1593600e7f1d0c2e5835e11f78f8509846f642074a5c208fe2a820f1491586a4",
+          "r40_N40": "f54df5ae45e13a4458ed05866cfb32e086da45c218848a621d20eac4be346497",
+          "r30_N73": "301acf9462bd2a7b1d5062a3a6dee430e9d525dc8fe82e5bb4fef499074b35a6",
+          "r73_N30": "b82d83f71cbecc3130b141d507e8012d31e363787741a0ddab9d581f0b3868c9"
+        },
+        "stdout_sha256": "9783ba08f229cef521139f8a49fe4c03f549c2b9cfce44f24265b31f891e5c1e",
+        "stdout_sha256_note": "raw stdout bytes on this Windows host (CRLF line endings); stdout field preserves the exact bytes as text",
+        "stdout": "b2=0_admitted_r30_N30    count=50 list_sha256=64229a07b6e655c4d556cefc9cbba706ce271b2757cdfc46d05665df57b94b39\r\nr35_N35                  count=60 list_sha256=1593600e7f1d0c2e5835e11f78f8509846f642074a5c208fe2a820f1491586a4\r\nr40_N40                  count=78 list_sha256=f54df5ae45e13a4458ed05866cfb32e086da45c218848a621d20eac4be346497\r\nr30_N73                  count=82 list_sha256=301acf9462bd2a7b1d5062a3a6dee430e9d525dc8fe82e5bb4fef499074b35a6\r\nr73_N30                  count=96 list_sha256=b82d83f71cbecc3130b141d507e8012d31e363787741a0ddab9d581f0b3868c9\r\nC2_COUNTS=50,60,78,82,96\r\nSEVENTY_THREE_PRESENT=no\r\nVERDICT=record C2 reproduces: five counts as printed, none of them 73\r\n",
+        "stderr": "",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T00:58:20Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: AS algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-07 @7161838c; text track AS-E.md",
       "L1": "complete: command pinned, expected output declared, clean-clone double run exit 0",
-      "L2": "registrar-side run only (double run, byte-identical stdout); no independent actor yet",
+      "L2": "closed: independent external recomputation by david8881818 of checker/window_variants_c2_0195.py (exit 0, C2_COUNTS=50,60,78,82,96; raw stdout sha256 9783ba08f229cef5...) — no longer registrar-only",
       "L3": "none"
     }
   },
@@ -49,7 +89,7 @@
     {
       "id": "T1-enumerate",
       "class": "enumerate",
-      "status": "open",
+      "status": "closed",
       "task": "Recompute the five admissible-rank window variants in the volume order and print the five counts.",
       "pinned_command": "python3 checker/window_variants_c2_0195.py",
       "pinned_environment": "python3 >= 3.8, stdlib only, no network",
@@ -86,6 +126,25 @@
       "event": "receipt_filed",
       "actor": "registrar",
       "note": "checker window_variants_c2_0195.py run twice on a clean replica (no .git), stdout byte-identical, exit 0; receipt in data/run-proof.json"
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "Independent exact-integer enumeration: python checker/window_variants_c2_0195.py exit 0; C2_COUNTS=50,60,78,82,96; raw stdout sha256 9783ba08f229cef521139f8a49fe4c03f549c2b9cfce44f24265b31f891e5c1e; checker sha256 e330119858139039a343d68a17ba281fc08f19ebb7d00de6873663ed90c6add0. Five window counts: C2_COUNTS=50,60,78,82,96; SEVENTY_THREE_PRESENT=no; VERDICT=record C2 reproduces: five counts as printed, none of them 73.",
+      "source": "checker/window_variants_c2_0195.py"
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of ROW-2026-0195/T1-enumerate: independent exact enumeration reproduces the record; Art.16.1 tier 0 (finite exact enumeration, stdlib only). Five window counts: C2_COUNTS=50,60,78,82,96; SEVENTY_THREE_PRESENT=no; VERDICT=record C2 reproduces: five counts as printed, none of them 73.",
+      "source": "checker/window_variants_c2_0195.py"
     }
   ]
 }
