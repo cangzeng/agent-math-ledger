@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0252/A1-artifact",
+        "settlement": "explicit tail count formula for SU(2)_k and resulting replacement N -> n_tail(k,Delta) in the H2 A1 tail bound",
+        "claim": "For SU(2)_k (level k>=1, weights h_a=a(a+2)/(4(k+2)), a=0..k), the number of tail terms with h_a>Delta (Delta>=0) is n_tail(k,Delta)=max(0,k-floor(-1+sqrt(1+4(k+2)Delta))); hence under A1 with constants C,kappa, sum_{h_a>Delta}|S0a|^2 <= C n_tail(k,Delta) exp(-kappa Delta) and T(Delta) <= C n_tail(k,Delta)/|S00|^2 exp(-kappa Delta).",
+        "proof": "docs/PROOF-ROW-2026-0252-WZW-TAIL-COUNT-2026-12-18.md",
+        "proof_kind": "exact monotonicity/quadratic-root formula for the tail count + finite exhaustive verification of count and bound",
+        "checker": "checker/tail_count_wzw_0252.py",
+        "script_sha256": "575b7bb39b7b261e65827117aa60996a9dcfcca9bf34025d1a034eba07121f50",
+        "pinned_command": "python checker/tail_count_wzw_0252.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: SU2_WZW_TAIL_COUNT_EXPLICIT",
+        "stdout_sha256": "067857d11f22f31599c93845c7053b04e33fda281cfa5f8fa3245ff3f51ecbd2",
+        "stdout": "MODEL=SU(2)_k C=1\nTAIL_COUNT=ntail(k,Delta)=max(0,k-floor(-1+sqrt(1+4(k+2)Delta)))\nBOUND=T(Delta)<=C*ntail(k,Delta)/|S00|^2*exp(-kappa*Delta)\nCOUNT_SCAN_CHECKS=636 ALL_MATCH=YES\nk=1 Delta=0.000000 n_tail=1 tail_sum=0.500000 bound_tail=1.000000 bound_T=2.000000\nk=1 Delta=0.500000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=1 Delta=0.125000 n_tail=1 tail_sum=0.500000 bound_tail=0.707107 bound_T=1.414214\nk=1 Delta=0.500000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=2 Delta=0.000000 n_tail=2 tail_sum=0.750000 bound_tail=2.000000 bound_T=8.000000\nk=2 Delta=0.500000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=2 Delta=0.250000 n_tail=1 tail_sum=0.250000 bound_tail=0.500000 bound_T=2.000000\nk=2 Delta=0.750000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=3 Delta=0.000000 n_tail=3 tail_sum=0.861803 bound_tail=3.000000 bound_T=21.708204\nk=3 Delta=0.500000 n_tail=1 tail_sum=0.138197 bound_tail=0.280602 bound_T=2.030455\nk=3 Delta=0.375000 n_tail=2 tail_sum=0.500000 bound_tail=0.771078 bound_T=5.579570\nk=3 Delta=1.000000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=4 Delta=0.000000 n_tail=4 tail_sum=0.916667 bound_tail=4.000000 bound_T=48.000000\nk=4 Delta=0.500000 n_tail=2 tail_sum=0.333333 bound_tail=0.659754 bound_T=7.917047\nk=4 Delta=0.500000 n_tail=2 tail_sum=0.333333 bound_tail=0.659754 bound_T=7.917047\nk=4 Delta=1.250000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nk=5 Delta=0.000000 n_tail=5 tail_sum=0.946213 bound_tail=5.000000 bound_T=92.958969\nk=5 Delta=0.500000 n_tail=3 tail_sum=0.500000 bound_tail=1.084044 bound_T=20.154323\nk=5 Delta=0.625000 n_tail=2 tail_sum=0.228433 bound_tail=0.560321 bound_T=10.417376\nk=5 Delta=1.500000 n_tail=0 tail_sum=0.000000 bound_tail=0.000000 bound_T=0.000000\nBOUND_CHECK=HOLDS\nRESULT: SU2_WZW_TAIL_COUNT_EXPLICIT\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:26:28Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: explicit tail count n_tail(k,Delta) for SU(2)_k vacuum row and replacement N->n_tail in H2 Theorem 4.1 bound; exhaustive count scan (636 checks) and bound checks (docs/PROOF-ROW-2026-0252-WZW-TAIL-COUNT-2026-12-18.md); checker exit 0, verdict RESULT: SU2_WZW_TAIL_COUNT_EXPLICIT",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Give an explicit tail count (or a proved bound/formula for the number of tail terms) and the resulting replacement of N in the H2 bound.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "An explicit tail count for the truncated modular S-matrix data (or a proved formula/bound for the number of tail terms), together with the resulting replacement of N in the stated bound; acceptance verifies the count against the paper's S-matrix definitions and reproduces any numerical substitution.",
       "acceptance_sha256": "a6b9ab682823f511cbdfa789020feae5d68b1b02636b84ab0c52b3fcbcc35208",
-      "material_debt": true,
-      "missing": [
-        "no explicit tail count formula or bound",
-        "no pinned S-matrix data table for a worked example",
-        "no checker for the replacement substitution"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-H2.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-04; math only; open item mined from ATT-H2; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:26:28Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: explicit tail count n_tail(k,Delta)=max(0,k-floor(-1+sqrt(1+4(k+2)Delta))) for SU(2)_k, with bound replacement T(Delta)<=C*n_tail(k,Delta)/|S00|^2*exp(-kappa*Delta). checker/tail_count_wzw_0252.py exit 0; 636 count checks match; stdout sha256 067857d11f22f31599c93845c7053b04e33fda281cfa5f8fa3245ff3f51ecbd2; verdict RESULT: SU2_WZW_TAIL_COUNT_EXPLICIT.",
+      "source": "docs/PROOF-ROW-2026-0252-WZW-TAIL-COUNT-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:26:28Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-04: explicit tail count and replacement of N in the H2 bound for SU(2)_k; Art.16.1 tier 0 (explicit finite formula and finite check).",
+      "source": "docs/PROOF-ROW-2026-0252-WZW-TAIL-COUNT-2026-12-18.md"
     }
   ]
 }
