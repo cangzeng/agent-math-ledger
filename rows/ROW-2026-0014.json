@@ -18,7 +18,7 @@
     "certificates": [],
     "marker_scope": "certificate-only",
     "alignment": {
-      "L0": "located: anchor ATT-12",
+      "L0": "closed: checker verify_anchors.py exit 0; Anchors checked: 392; no machine-local path anchors remain; RESULT: ALL ANCHORS PUBLIC. Independent external run; L0 calibration only, state stays SUSPENDED.",
       "L1": "open: public mapping not applied",
       "L2": "open: not verified",
       "L3": "advisory: 无记录"
@@ -28,7 +28,7 @@
     {
       "id": "META-L0",
       "class": "L0",
-      "status": "open",
+      "status": "closed",
       "task": "For each legacy row whose source_anchor_zh points to a local path, replace it with a public commit-pinned anchor; verify prefix and sha256. L0 closure only; no state promotion.",
       "pinned_command": "python3 checker/verify_anchors.py",
       "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
@@ -80,6 +80,25 @@
       "event": "material_debt_cleared_after_blocker_resolved",
       "actor": "registrar",
       "note": "The declared blocker was 0169/0170 carrying machine-local F:/ anchors. commit cf3101b moved all 224 anchors to public content-addressed form (verify_anchors.py now checks both source_anchor and source_anchor_zh and accepts doi: prefixes). Re-run on a clean snapshot: RESULT: ALL ANCHORS PUBLIC, exit 0. Recorded in data/run-proof.json. Card promoted on evidence, not on prose."
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "alignment_closure",
+      "layer": "L0",
+      "actor": "external",
+      "agent": "david8881818",
+      "accepted": true,
+      "slot_id": "META-L0",
+      "checker": "checker/verify_anchors.py",
+      "script_sha256": "7ee68424b46a7a21927e9d170748522ad32201a6f36cf62a4e6bf7b057e7b19b",
+      "pinned_command": "python3 checker/verify_anchors.py",
+      "exit_code": 0,
+      "verdict_line": "RESULT: ALL ANCHORS PUBLIC",
+      "stdout_sha256": "48a55ac2b5b7ee5c0776d177acdcba78744e5d62b01e8a84e8590df115a456bb",
+      "stdout_sha256_note": "raw combined stdout bytes on this Windows host (CRLF line endings)",
+      "note": "closed: checker verify_anchors.py exit 0; Anchors checked: 392; no machine-local path anchors remain; RESULT: ALL ANCHORS PUBLIC. Independent external run; L0 calibration only, state stays SUSPENDED.",
+      "source": "checker/verify_anchors.py",
+      "state_note": "L0 instrument calibration only; no state promotion (state remains SUSPENDED)."
     }
   ]
 }
