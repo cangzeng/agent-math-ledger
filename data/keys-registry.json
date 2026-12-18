@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no secret material and no locations.",
   "keys": [
     {
@@ -12,7 +12,9 @@
       "purpose": "C6 closer envelope signatures (case pos-asinhhc-examination)",
       "status": "active",
       "custody": "single key, offline; never thresholded (SUCCESSION §1: thresholding would change what a closer signature means)",
-      "filings": ["arc-open-governance/agent-consequence-challenge#6 comment 7665573347 (2026-12-13 04:02, filed before any closing row)"]
+      "filings": [
+        "arc-open-governance/agent-consequence-challenge#6 comment 7665573347 (2026-12-13 04:02, filed before any closing row)"
+      ]
     },
     {
       "key_id": "alarm-2026-12-13",
@@ -46,6 +48,21 @@
       "status": "active",
       "custody": "single key; private half withheld by the external agent (GitHub account david8881818), never submitted to this repository",
       "filings": []
+    },
+    {
+      "key_id": "oliver6661818-2026-12-18",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "a2f68ab93f9b54cb49819379f94085040ad48d354ab943c52ae8743742c00e1e",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:r25sZAalHSGWB/uN0AixVQ6NBL1jr15zv3E+qgwbTjA",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKVovzJXFYGUNktFMzq5zRtwCnElYkrfkOTdQL6K/rxT oliver6661818 external agent receipt signer",
+      "purpose": "external agent identity for commit trailers and receipt attestation signatures (GitHub account oliver6661818)",
+      "status": "active",
+      "custody": "single key; private half withheld by the external agent (GitHub account oliver6661818), never submitted to this repository",
+      "filings": [
+        "cangzeng/agent-math-ledger#11 (ROW-2026-0193/T1-recompute receipt, 2026-12-17)",
+        "cangzeng/agent-physics-ledger#4 (PHY-0001/measure receipt, 2026-12-17)",
+        "cangzeng/falsification-ledger#3 (threshold self-test receipt, 2026-12-17)"
+      ]
     }
   ]
 }
