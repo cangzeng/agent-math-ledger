@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0257/A1-artifact",
+        "settlement": "linear-projection (superincreasing) and mod-p rank sufficient conditions for subset-sum separation; explicit d=2 examples where box count is strictly weaker; simplex total-weight refinement of box count",
+        "claim": "If w in Z^d has positive superincreasing projections b_i=w.a_i then the vector family is subset-sum separated; if reductions mod p are linearly independent over F_p then separated (m<=d). At d=2,B=1,m=2 both {e1,e2} and {e1,e1} satisfy box count while mod-2 rank separates them (2 vs 1). At d=2,B=2 w=(4,1) certifies the separated 3-vector family {(1,0),(0,1),(1,2)} with m=3>d. For nonnegative vectors of total weight <=S, 2^m <= C(mS+d,d), which at d=2,S=1 gives m<=3 vs nonnegative box 5 and signed box 8.",
+        "proof": "docs/PROOF-ROW-2026-0257-STRUCTURAL-SEPARATION-2026-12-18.md",
+        "proof_kind": "largest-differing-index proof for superincreasing projection; F_p linear algebra proof; stars-and-bars simplex count; explicit checked examples",
+        "checker": "checker/structural_separation_0257.py",
+        "script_sha256": "85122712584a3a653e877b37c74970b24d32a35c5fe16fabd18f3a4ec0d5a032",
+        "pinned_command": "python checker/structural_separation_0257.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: STRUCTURAL_SUFFICIENT_CONDITION_BEYOND_BOX",
+        "stdout_sha256": "a425ce1da96eabc0adf0c5877c35f7b368c02cbbd5b1f0a33f792e5efacb5ec6",
+        "stdout": "EX1_BOX_WEAKER d=2 B=1 m=2 box_condition=True A_sep=True B_sep=False mod2_rank_A=2 mod2_rank_B=1 exp_values=[1, 2]\nBOX_MAX_D2_B1=8 MOD2_RANK_LIMIT=2\nEX2_PROJECTION_BEYOND_RANK d=2 B=2 m=3 w=(4,1) values=[4, 1, 6] sorted=[1, 4, 6] superincreasing=True separated=True\nBOX_MAX_D2_B2=10 (box allows much more; projection certificate is sufficient not necessary)\nSIMPLEX d=2 S=1 simplex_max=3 nonneg_box_max=5 general_box_max=8 IMPROVES=YES\nSIMPLEX d=3 S=1 simplex_max=6 nonneg_box_max=10 general_box_max=14 IMPROVES=YES\nSEPARATION_DEFINITION_CHECKS=OK\nRESULT: STRUCTURAL_SUFFICIENT_CONDITION_BEYOND_BOX\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-18T01:38:32Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: projection/mod-p sufficient conditions proved; Example d=2,B=1 shows box count strictly weaker; Example d=2,B=2 certifies m=3>d; simplex bound improves box count (d=2,S=1: 3 vs 5 vs 8); checker exit 0, RESULT: STRUCTURAL_SUFFICIENT_CONDITION_BEYOND_BOX",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Give a sufficient condition for subset-sum separation that strictly strengthens the box count by using structural information, with proof and example.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A sufficient condition for subset-sum separation that uses structural information beyond coordinate box bounds, with a proof that the condition is sufficient and an explicit example where the box count is strictly weaker; acceptance verifies both the proof and the example.",
       "acceptance_sha256": "116bf3e0d88d62e02add5c966eb48949137412bf0c3ac348d89a79b7f7d8c044",
-      "material_debt": true,
-      "missing": [
-        "no sufficient condition beyond the box count",
-        "no proof or structural-information analysis",
-        "no worked example with exact count check"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "NP-Complexity-Reduction-corpus/attachments/text/ATT-K.md@2ef35540af608293420a36a9fbad09d1de8bc090",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "NP-Complexity-Reduction-corpus intake batch (A2, H2, K); NP3-09; math only; open item mined from ATT-K; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-18T01:38:32Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: superincreasing linear projection / mod-p rank sufficient conditions for subset-sum separation, plus total-weight simplex refinement. checker/structural_separation_0257.py exit 0; stdout sha256 a425ce1da96eabc0adf0c5877c35f7b368c02cbbd5b1f0a33f792e5efacb5ec6.",
+      "source": "docs/PROOF-ROW-2026-0257-STRUCTURAL-SEPARATION-2026-12-18.md"
+    },
+    {
+      "timestamp": "2026-12-18T01:38:32Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of NP3-09: structural sufficient condition beyond box count, explicit box-weaker example, and simplex refinement.",
+      "source": "docs/PROOF-ROW-2026-0257-STRUCTURAL-SEPARATION-2026-12-18.md"
     }
   ]
 }
