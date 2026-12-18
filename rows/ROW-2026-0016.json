@@ -19,7 +19,7 @@
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "located: anchor ATT-01",
-      "L1": "open: term-to-definition mapping",
+      "L1": "closed: fetch_corpus.py verified 24/24 corpus digests (MANIFEST sha256 d5816c34...); checker align_0001.py exit 0: M1 PASS ('real part' not 'lies on'), M2 PASS ('ζ function' not bare ζ), ANCHOR PASS, ATT01 PASS; RESULT: ALL CHECKS PASS. M1/M2 refuted as mistranslations against ATT-01.md; underlying ROW-2026-0001 claim remains SUSPENDED.",
       "L2": "open: competing readings not excluded",
       "L3": "advisory: 无记录"
     }
@@ -28,7 +28,7 @@
     {
       "id": "ALIGN-0001",
       "class": "L1",
-      "status": "open",
+      "status": "closed",
       "task": "Compare statement_en of ROW-2026-0001 with the quoted Chinese prefix; list and refute at least two concrete mistranslations in the three-layer review vocabulary.",
       "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0001.py",
       "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
@@ -79,6 +79,24 @@
       "event": "material_debt_cleared",
       "actor": "registrar",
       "note": "Corpus text is not vendored. corpus/ANCHOR.json pins cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd with MANIFEST.txt sha256 d5816c34...; tools/fetch_corpus.py materialises it and re-verifies all 24 digests before the checker runs. Pin updated accordingly."
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "alignment_closure",
+      "layer": "L1",
+      "actor": "external",
+      "agent": "david8881818",
+      "accepted": true,
+      "slot_id": "ALIGN-0001",
+      "checker": "checker/align_0001.py",
+      "script_sha256": "c4209d2354f24097363c56cce6b470630f60c4b2c1c94ea68b756250258fc31b",
+      "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0001.py",
+      "exit_code": 0,
+      "verdict_line": "RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (lies on vs real part) and M2 (ζ vs the ζ function) correctly excluded.",
+      "stdout_sha256": "7d30cc679ed8041c05e01001e44b4ad2411c5cffd984e4d050e270ba53a88367",
+      "stdout_sha256_note": "raw combined stdout bytes on this Windows host (CRLF line endings)",
+      "note": "closed: fetch_corpus.py verified 24/24 corpus digests (MANIFEST sha256 d5816c34...); checker align_0001.py exit 0: M1 PASS ('real part' not 'lies on'), M2 PASS ('ζ function' not bare ζ), ANCHOR PASS, ATT01 PASS; RESULT: ALL CHECKS PASS. M1/M2 refuted as mistranslations against ATT-01.md; underlying ROW-2026-0001 claim remains SUSPENDED.",
+      "source": "checker/align_0001.py"
     }
   ]
 }
