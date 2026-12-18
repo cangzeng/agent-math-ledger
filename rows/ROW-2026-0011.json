@@ -19,7 +19,7 @@
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "located: anchor ATT-01",
-      "L1": "open: term-to-definition mapping",
+      "L1": "closed: fetch_corpus.py verified 24/24 corpus digests (MANIFEST sha256 d5816c34...); checker align_0005.py exit 0: M1 PASS ('global decidability' not 'total decidability'), M2 PASS (separation between truncated verification and global decidability, not attributed to formal objects), ANCHOR PASS, ATT01 PASS; RESULT: ALL CHECKS PASS. M1/M2 refuted as mistranslations against ATT-01.md; underlying ROW-2026-0005 claim remains SUSPENDED.",
       "L2": "open: competing readings not excluded",
       "L3": "advisory: 无记录"
     }
@@ -28,7 +28,7 @@
     {
       "id": "ALIGN-0005",
       "class": "L1",
-      "status": "open",
+      "status": "closed",
       "task": "Compare statement_en of ROW-2026-0005 with the quoted Chinese prefix; list and refute at least two concrete mistranslations.",
       "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
       "pinned_environment": "python3 >=3.8, stdlib only (json, os, re, sys)",
@@ -79,6 +79,24 @@
       "event": "material_debt_cleared",
       "actor": "registrar",
       "note": "Corpus text is not vendored. corpus/ANCHOR.json pins cangzeng/semantic-grounding-corpus@ba7b403729e9e58fdf8abce1b4d0acaed6e908bd with MANIFEST.txt sha256 d5816c34...; tools/fetch_corpus.py materialises it and re-verifies all 24 digests before the checker runs. Pin updated accordingly."
+    },
+    {
+      "timestamp": "2026-12-18T00:58:20Z",
+      "event": "alignment_closure",
+      "layer": "L1",
+      "actor": "external",
+      "agent": "david8881818",
+      "accepted": true,
+      "slot_id": "ALIGN-0005",
+      "checker": "checker/align_0005.py",
+      "script_sha256": "54db9fe43cbbb0ae8140fe789ef743072ff2f5272e625406d7e54fe00de4d9f7",
+      "pinned_command": "python3 tools/fetch_corpus.py && python3 checker/align_0005.py",
+      "exit_code": 0,
+      "verdict_line": "RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (total vs global) and M2 (object conflation) correctly excluded.",
+      "stdout_sha256": "e7565cc278c6f948dafbb77dbba67336d20b4192283cc612d9e29598a88f25c9",
+      "stdout_sha256_note": "raw combined stdout bytes on this Windows host (CRLF line endings)",
+      "note": "closed: fetch_corpus.py verified 24/24 corpus digests (MANIFEST sha256 d5816c34...); checker align_0005.py exit 0: M1 PASS ('global decidability' not 'total decidability'), M2 PASS (separation between truncated verification and global decidability, not attributed to formal objects), ANCHOR PASS, ATT01 PASS; RESULT: ALL CHECKS PASS. M1/M2 refuted as mistranslations against ATT-01.md; underlying ROW-2026-0005 claim remains SUSPENDED.",
+      "source": "checker/align_0005.py"
     }
   ]
 }
