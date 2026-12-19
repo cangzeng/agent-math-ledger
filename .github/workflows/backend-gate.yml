@@ -13,6 +13,7 @@ on:
       - 'checker/backend_gate.py'
       - 'registry/**'
       - 'external/**'
+      - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
       # The workflow and the generated docs are part of the ledger too. Leaving them
@@ -28,6 +29,7 @@ on:
       - 'tasks.json'
       - 'registry/**'
       - 'external/**'
+      - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
       - '.github/**'
@@ -123,6 +125,14 @@ jobs:
 
       - name: External pages complete (no thin page, no orphan)
         run: python tools/check_external_pages.py .
+
+      # 7a. DeepMind Formal Conjectures S2 index: rebuild clean from the pinned
+      #     extract, and prove the guard can reject tampered hashes, open problems
+      #     marked admissible, already-formalised statements, and empty-doc strict.
+      - name: DeepMind S2 index rebuild clean (derived files are derived)
+        run: |
+          python tools/build_external_deepmind.py . --check
+          python tools/build_external_deepmind.py . --poison
 
       # 7b. Leaderboard: a derived view of the demand account (it owns no data).
       #     Rebuild from the checker's stdout and require no diff against the

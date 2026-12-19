@@ -1,0 +1,2983 @@
+{
+  "schema": "aml-external-index/v1",
+  "derived_only": true,
+  "generated_at": "2026-12-19T14:45:44+08:00",
+  "source": {
+    "repo": "google-deepmind/formal-conjectures",
+    "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+    "subset_file": "FormalConjectures/Subsets/FC100SolvedSet2.lean",
+    "subset_sha256": "c8ae7a398815674ce9f19d313986c1638cde64f0e1331e9f6af969a3d06b7900",
+    "retrieved_at": "2026-12-19T14:45:44+08:00"
+  },
+  "note": "Pointers, not a mirror. DeepMind supplies the formal statement (S1); each card here is an S2 proof order with a pinned statement hash. Nothing here is a claim of ours.",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures",
+    "note": "The upstream LICENSE file is the Apache License, Version 2.0; the upstream README ('Licensing') states all software is Apache-2.0 and all other materials are CC-BY-4.0."
+  },
+  "counts": {
+    "cards": 50,
+    "primary": 50,
+    "children": 0,
+    "s2_orders": 50,
+    "fidelity_strict": 43,
+    "fidelity_human_required": 7
+  },
+  "stage_vocabulary": {
+    "S1": "supplied upstream: statement pinned verbatim at the DeepMind commit; not an order",
+    "S2": "proof compiles, axioms within whitelist, no sorryAx"
+  },
+  "cards": [
+    {
+      "card_id": "EXT-FC-0001",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Millennium/Poincare.lean#L109-L110",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Millennium/Poincare.lean",
+        "line_range": "L109-L110",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem poincare_conjecture.variants.smooth_known_cases (n : ℕ) (hn : n ∈ SmoothTrueValues) :\n    SmoothConjectureFor n",
+        "docstring": "/-- The smooth version of the Poincaré conjecture is known to hold in dimensions\n$1, 2, 3, 5, 6, 12, 56, 61$. See [Wang2017]. -/",
+        "category_attr": "@[category research solved, AMS 54 57]",
+        "source_path": "FormalConjectures/Millennium/Poincare.lean",
+        "line_range": "L109-L110"
+      },
+      "statement_en": "theorem poincare_conjecture.variants.smooth_known_cases (n : ℕ) (hn : n ∈ SmoothTrueValues) :\n    SmoothConjectureFor n",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "4f7c264e0276ab4353d4b9fc1371eb8df12c8035aa95e0f593752968ee3449b0",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=4f7c264e0276ab4353d4b9fc1371eb8df12c8035aa95e0f593752968ee3449b0）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "ff20e461b19397f76cfe4093196915d78dae9227be3684e11431ea7869cc87ec",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0002",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "SatoTateConjecture.satoTate_conjecture",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/SatoTateConjecture.lean#L169-L177",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/SatoTateConjecture.lean",
+        "line_range": "L169-L177",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem satoTate_conjecture\n    (E : WeierstrassCurve ℚ) [E.IsElliptic] (hCM : ¬ HasCM E)\n    (a b : ℝ) (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (primeCountInInterval E a b N : ℝ) /\n          ((Nat.primesBelow N).card : ℝ))\n      Filter.atTop\n      (nhds (satoTateMeasure a b))",
+        "docstring": "/-- **The Sato–Tate conjecture**: for a non-CM elliptic curve $E$ over $\\mathbb{Q}$ and\n$-1 \\le a \\le b \\le 1$, the proportion of primes $p < N$ whose normalized coefficient\nbelongs to $[a,b]$ tends to\n$$\n\\frac{2}{\\pi}\\int_a^b \\sqrt{1-x^2}\\,dx\n$$\nas $N \\to \\infty$.\n\nThe finitely many primes where the supplied equation fails to have integral\ncoefficients and nonsingular reduction do not affect this limit.\n\nEstablished through the work of Clozel–Harris–Taylor [CHT08], Taylor [Tay08],\nHarris–Shepherd-Barron–Taylor [HST10], and\nBarnet-Lamb–Geraghty–Harris–Taylor [BGHT11]. -/",
+        "category_attr": "@[category research solved, AMS 11 14]",
+        "source_path": "FormalConjectures/Wikipedia/SatoTateConjecture.lean",
+        "line_range": "L169-L177"
+      },
+      "statement_en": "theorem satoTate_conjecture\n    (E : WeierstrassCurve ℚ) [E.IsElliptic] (hCM : ¬ HasCM E)\n    (a b : ℝ) (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (primeCountInInterval E a b N : ℝ) /\n          ((Nat.primesBelow N).card : ℝ))\n      Filter.atTop\n      (nhds (satoTateMeasure a b))",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "e479104dbd0f2c5c5915113afb97c0b6f9e72b31fdb9d0f52daa613a97d44937",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=e479104dbd0f2c5c5915113afb97c0b6f9e72b31fdb9d0f52daa613a97d44937）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "73d8a8b8155d3db127a09f47653b1f8426b4310d7bca90a6d60ae3cb536fe153",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0003",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "HasseWeil.exists_hasAnalyticContinuation_rat",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/HasseWeil.lean#L113-L114",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/HasseWeil.lean",
+        "line_range": "L113-L114",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem exists_hasAnalyticContinuation_rat (E : WeierstrassCurve ℚ) [E.IsElliptic] :\n    ∃ L, HasAnalyticContinuation E L",
+        "docstring": "/-- The **Hasse--Weil conjecture** over $\\mathbb{Q}$: the $L$-series of an elliptic curve over\n$\\mathbb{Q}$ has an analytic continuation to $\\mathbb{C}$. This follows from the modularity\ntheorem, see [Wikipedia]. -/",
+        "category_attr": "@[category research solved, AMS 11 14]",
+        "source_path": "FormalConjectures/Wikipedia/HasseWeil.lean",
+        "line_range": "L113-L114"
+      },
+      "statement_en": "theorem exists_hasAnalyticContinuation_rat (E : WeierstrassCurve ℚ) [E.IsElliptic] :\n    ∃ L, HasAnalyticContinuation E L",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "d1be1b62da263c8dd29d918eb83df2ba3abe89edfdbb164e3a9ccfa5184c41ef",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=d1be1b62da263c8dd29d918eb83df2ba3abe89edfdbb164e3a9ccfa5184c41ef）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "b66a6637d1c3021edb4e049df4c5e87a11d229ffed96d01f5d5a353ce45dcd53",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0004",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "AlgebraicGeometry.resolution_of_singularities_of_topologicalKrullDim_le_three",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean#L134-L138",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/ResolutionOfSingularities.lean",
+        "line_range": "L134-L138",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem resolution_of_singularities_of_topologicalKrullDim_le_three (k : Type u) [Field k]\n    [PerfectField k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsIntegral X]\n    [LocallyOfFiniteType sX] [QuasiCompact sX] [IsSeparated sX]\n    (hX : topologicalKrullDim X ≤ 3) :\n    Scheme.HasResolution sX",
+        "docstring": "/--\nResolution of singularities holds in dimension at most three over any perfect field. In\ncharacteristic zero this is [Hir1964]. In positive characteristic, dimension at most two is\n[Lip1978] and dimension three is due to Cossart and Piltant: [CP2008] and [CP2009] prove it for\nquasi-projective varieties over a field that is differentially finite over a perfect subfield,\nand [CP2019], Theorem 1.1, removes both restrictions, resolving every reduced separated\nNoetherian quasi-excellent scheme of dimension at most three in any characteristic. That theorem\ngives an everywhere regular source, which over a perfect field is the same as a smooth one. The\nproblem is open in positive characteristic from dimension four on.\n-/",
+        "category_attr": "@[category research solved, AMS 14]",
+        "source_path": "FormalConjectures/Wikipedia/ResolutionOfSingularities.lean",
+        "line_range": "L134-L138"
+      },
+      "statement_en": "theorem resolution_of_singularities_of_topologicalKrullDim_le_three (k : Type u) [Field k]\n    [PerfectField k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsIntegral X]\n    [LocallyOfFiniteType sX] [QuasiCompact sX] [IsSeparated sX]\n    (hX : topologicalKrullDim X ≤ 3) :\n    Scheme.HasResolution sX",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "39d7b3a84593e347f01a6912e46b7d19b67266ffa571eb69772ba56def18597c",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=39d7b3a84593e347f01a6912e46b7d19b67266ffa571eb69772ba56def18597c）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "273da6674bdf3d1073e71d9004aa04788067489984d400460a1bc672442f6c16",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0005",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "FermatCatalanConjecture.fermat_catalan.variants.darmon_granville",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean#L68-L72",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/FermatCatalanConjecture.lean",
+        "line_range": "L68-L72",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem fermat_catalan.variants.darmon_granville\n    (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k)\n    (H : (1 / m : ℝ) + 1 / n + 1 / k < 1) :\n    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ a^m + b^n = c^k ∧\n      ({a, b, c} : Set _).Pairwise Nat.Coprime}.Finite",
+        "docstring": "/--\nBy the **Darmon-Granville** theorem,\nfor any fixed choice of positive integers m, n and k satisfying $\\frac 1 m + \\frac 1 n + \\frac 1 k < 1$,\nonly finitely many coprime triples $(a, b, c)$ solving $a^m + b^n = c^k$ exist.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/FermatCatalanConjecture.lean",
+        "line_range": "L68-L72"
+      },
+      "statement_en": "theorem fermat_catalan.variants.darmon_granville\n    (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k)\n    (H : (1 / m : ℝ) + 1 / n + 1 / k < 1) :\n    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ a^m + b^n = c^k ∧\n      ({a, b, c} : Set _).Pairwise Nat.Coprime}.Finite",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "895ac6f6d6e5d3ce8ea301cdaa09f10aaa4214af0951034641043d7b44c287d6",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=895ac6f6d6e5d3ce8ea301cdaa09f10aaa4214af0951034641043d7b44c287d6）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "1cc36b10b823301bb54cb2a8440741eb3bbb4fb4197616d3cb6b3ccf92c98d3d",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0006",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Hilbert5.hilbert_smith_conjecture.variants.dimension_three",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/HilbertProblems/5.lean#L119-L124",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/HilbertProblems/5.lean",
+        "line_range": "L119-L124",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem hilbert_smith_conjecture.variants.dimension_three {X : Type*}\n    [TopologicalSpace X] [T2Space X] [ConnectedSpace X]\n    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]\n    [IsTopologicalGroup G] [LocallyCompactSpace G]\n    [MulAction G X] [ContinuousSMul G X] [FaithfulSMul G X] :\n    AdmitsLieGroupStructure G",
+        "docstring": "/-- **Pardon's theorem** (2013): the Hilbert–Smith conjecture holds for connected 3-manifolds,\nsee [Pardon 2013]. -/",
+        "category_attr": "@[category research solved, AMS 22 57 58]",
+        "source_path": "FormalConjectures/HilbertProblems/5.lean",
+        "line_range": "L119-L124"
+      },
+      "statement_en": "theorem hilbert_smith_conjecture.variants.dimension_three {X : Type*}\n    [TopologicalSpace X] [T2Space X] [ConnectedSpace X]\n    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]\n    [IsTopologicalGroup G] [LocallyCompactSpace G]\n    [MulAction G X] [ContinuousSMul G X] [FaithfulSMul G X] :\n    AdmitsLieGroupStructure G",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "9aebcd37def81aef2285b69114cffd7e088de8caab0d2fba3d43ea618317a132",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=9aebcd37def81aef2285b69114cffd7e088de8caab0d2fba3d43ea618317a132）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "609aecae8c4727e6c2fb2ff3963f3bf330e74f001f77c15570335fe7f2427f25",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0007",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "SmallCohenMacaulayModules.exists_isBalancedBigCohenMacaulay",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean#L153-L154",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean",
+        "line_range": "L153-L154",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem exists_isBalancedBigCohenMacaulay :\n    ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module R W), IsBalancedBigCohenMacaulay R W",
+        "docstring": "/--\n**Existence of balanced big Cohen-Macaulay modules.** Every Noetherian local ring has a balanced\nbig Cohen-Macaulay module: conjecture 8 of the Wikipedia list, and Theorem CMM of [Ho17]. Proved\nby Hochster in equal characteristic [Ho75a], and, using perfectoid methods, by André in mixed\ncharacteristic [An18].\n-/",
+        "category_attr": "@[category research solved, AMS 13]",
+        "source_path": "FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean",
+        "line_range": "L153-L154"
+      },
+      "statement_en": "theorem exists_isBalancedBigCohenMacaulay :\n    ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module R W), IsBalancedBigCohenMacaulay R W",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "e99b56d45fd6dc0b0c37e49beb76b86f5f14ab3be8309bf89379319b0cad6c89",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=e99b56d45fd6dc0b0c37e49beb76b86f5f14ab3be8309bf89379319b0cad6c89）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "c737df4bfda8833e97de8196626ae4e04d985ba5409e0824c134a3f0520773be",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0008",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/EllipticCurveRank.lean#L215-L218",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+        "line_range": "L215-L218",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr : 2 ≤ r) :\n    atTop.Tendsto\n      (fun H ↦ ({d ∈ twistIndexLE H | E.twistRank d = r}.ncard / (twistIndexLE H).ncard : ℝ))\n      (𝓝 0)",
+        "docstring": "/-- **Goldfeld's conjecture** ([Goldfeld1979], Conjecture B), in the form stated in the\nintroduction of [Smith2025], in the case $2 \\leq r$: a density $0$ of the quadratic twists $E^d$\nof an elliptic curve $E$ over $\\mathbb{Q}$ have rank $r$.\n\nFor the Mordell–Weil rank used here this is an unconditional theorem: by Theorem 1.1 of\n[Smith2025], $100\\%$ of the twists $E^d$ have $2^\\infty$-Selmer corank $0$ or $1$, and the\nMordell–Weil rank is at most the $2^\\infty$-Selmer corank (equation (1.1) there), so the twists\nof rank at least $2$ have density $0$. The corresponding statement for the analytic rank is\nopen. -/",
+        "category_attr": "@[category research solved, AMS 11 14]",
+        "source_path": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+        "line_range": "L215-L218"
+      },
+      "statement_en": "theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr : 2 ≤ r) :\n    atTop.Tendsto\n      (fun H ↦ ({d ∈ twistIndexLE H | E.twistRank d = r}.ncard / (twistIndexLE H).ncard : ℝ))\n      (𝓝 0)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "a3ad65260cb3ae309ea99771fe978d16e053d20be238551fbdf358de9e4b9572",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=a3ad65260cb3ae309ea99771fe978d16e053d20be238551fbdf358de9e4b9572）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "33f9af2ca574749506c6fd61d86a14af7454c50f43f010f7d5c5c7813f073ac5",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0009",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "SerreMultiplicityConjectures.intersectionMultiplicity_eq_zero_of_lt",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean#L96-L98",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+        "line_range": "L96-L98",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem intersectionMultiplicity_eq_zero_of_lt (h : IsFiniteLength R (M ⊗[R] N))\n    (hdim : Module.supportDim R M + Module.supportDim R N < ringKrullDim R) :\n    intersectionMultiplicity R M N = 0",
+        "docstring": "/--\n**Vanishing.** Let $R$ be a regular local ring and let $M$, $N$ be finitely generated\n$R$-modules such that $M \\otimes_R N$ has finite length. If $\\dim M + \\dim N < \\dim R$, then\n$\\chi(M, N) = 0$. Conjectured by Serre and proved by Roberts [Ro85] and, independently, by\nGillet and Soulé [GS87].\n-/",
+        "category_attr": "@[category research solved, AMS 13 14]",
+        "source_path": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+        "line_range": "L96-L98"
+      },
+      "statement_en": "theorem intersectionMultiplicity_eq_zero_of_lt (h : IsFiniteLength R (M ⊗[R] N))\n    (hdim : Module.supportDim R M + Module.supportDim R N < ringKrullDim R) :\n    intersectionMultiplicity R M N = 0",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "6163108cbebcc0296f3a6649a3965e00899dff379be3d524be10b1f94966f1fa",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=6163108cbebcc0296f3a6649a3965e00899dff379be3d524be10b1f94966f1fa）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "f1dd75e52ee1977ea9a9a993c0601d6e3fe9ae38af7bd962d704213a2ad3bc1e",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0010",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos89.erdos_89.variants.n_dvd_log_n",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/89.lean#L60-L62",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/89.lean",
+        "line_range": "L60-L62",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
+        "docstring": "/--\nGuth and Katz [GuKa15] proved that there are always $\\gg \\frac{n}{\\log n}$\nmany distinct distances.\n-/",
+        "category_attr": "@[category research solved, AMS 52]",
+        "source_path": "FormalConjectures/ErdosProblems/89.lean",
+        "line_range": "L60-L62"
+      },
+      "statement_en": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "b7f083b2cd61b33415d961b45930c647b9c4f41fd8047d2967dde79c1563be9b",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=b7f083b2cd61b33415d961b45930c647b9c4f41fd8047d2967dde79c1563be9b）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "324d49795ec840b2daf86786a0dfb7decf856c73491ff1016c3ceb17f3c8098b",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0011",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_8.lean#L70-L72",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_8.lean",
+        "line_range": "L70-L72",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem problem_10_8.variants.exceptional_set_dimH_zero (p : ℕ) (hp : p.Prime) :\n    dimH {ξ : ℝ | Filter.atTop.liminf\n      (fun q : ℕ ↦ q * padicNorm p q * distToNearestInt (q * ξ)) ≠ 0} = 0",
+        "docstring": "/--\nThe exceptional set for Problem 10.8 has Hausdorff dimension zero (Einsiedler\nand Kleinbock [EK07].\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_8.lean",
+        "line_range": "L70-L72"
+      },
+      "statement_en": "theorem problem_10_8.variants.exceptional_set_dimH_zero (p : ℕ) (hp : p.Prime) :\n    dimH {ξ : ℝ | Filter.atTop.liminf\n      (fun q : ℕ ↦ q * padicNorm p q * distToNearestInt (q * ξ)) ≠ 0} = 0",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "0f11928e8f5918adaaf4f1f50c3767cdeada5196b2a70b0160d96f4e895652da",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring refers to 'Problem 10.8' without restating it; statement uses liminf/p-adic notation; semantic match needs human review",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=0f11928e8f5918adaaf4f1f50c3767cdeada5196b2a70b0160d96f4e895652da）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "db24202cd7e4138ac3ccfac11fb46f2e568ffad5a1bcc2b23fb6a277831bf986",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0012",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Bugeaud32.adamczewski_faverjon",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_32.lean#L71-L75",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_32.lean",
+        "line_range": "L71-L75",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem adamczewski_faverjon {r : ℕ} (b : Fin r → ℕ) (hb : ∀ i, 2 ≤ b i)\n    (hind : Nat.MultiplicativelyIndependentFamily b)\n    (ξ : Fin r → ℝ) (hauto : ∀ i, IsBroadlyAutomaticInBase (b i) (ξ i))\n    (hirr : ∀ i, Irrational (ξ i)) :\n    AlgebraicIndependent ℚ ξ",
+        "docstring": "/--\n**Adamczewski–Faverjon** [AF20, Conjecture A.3], proved there from Part (i) of Theorem 1.1.\nLet $b_1, \\dots, b_r$ be multiplicatively independent positive integers, and for every $i$ let\n$\\xi_i$ be a real number that is automatic in base $b_i$. Then $\\xi_1, \\dots, \\xi_r$ are\nalgebraically independent over $\\mathbb{Q}$, unless one of them is rational.\n\nTwo points of fidelity. The hypothesis is the *joint* multiplicative independence of\n$b_1, \\dots, b_r$ that [AF20] defines on p. 3 (no nonzero integer tuple $(n_i)$ has\n$\\prod_i b_i^{n_i} = 1$), not the weaker pairwise condition; it is what the proof feeds to\nPart (i) of Theorem 1.1, via the multiplicative independence of $1/b_1, \\dots, 1/b_r$.\nAutomaticity is the broad notion that the proof of Conjecture A.3 uses: the base-$b_i$ digits\nof $\\xi_i$ are $k$-automatic for some $k \\ge 2$, which need not be $b_i$.\n-/",
+        "category_attr": "@[expose] public section @[category research solved, AMS 11 68]",
+        "source_path": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_32.lean",
+        "line_range": "L71-L75"
+      },
+      "statement_en": "theorem adamczewski_faverjon {r : ℕ} (b : Fin r → ℕ) (hb : ∀ i, 2 ≤ b i)\n    (hind : Nat.MultiplicativelyIndependentFamily b)\n    (ξ : Fin r → ℝ) (hauto : ∀ i, IsBroadlyAutomaticInBase (b i) (ξ i))\n    (hirr : ∀ i, Irrational (ξ i)) :\n    AlgebraicIndependent ℚ ξ",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "8bd308d0c72c5ee043937a6a1260798f781298bf3e71d1d35871d0a77afa1c22",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=8bd308d0c72c5ee043937a6a1260798f781298bf3e71d1d35871d0a77afa1c22）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "244ad840cc6bdfcd44d00a615aaced1cb4ff91bc85ac474735782a20ce1db9bf",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0013",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "ZagierMZV.zagier_upper_bound",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Paper/ZagierMZV.lean#L107-L108",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Paper/ZagierMZV.lean",
+        "line_range": "L107-L108",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem zagier_upper_bound :\n    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) ≤ zagierDim n",
+        "docstring": "/--\n**Upper bound** [Te02, DG05]\n\nThe dimension of the $\\mathbb{Q}$-vector space of MZVs of weight $n$ is at most $d_n$.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Paper/ZagierMZV.lean",
+        "line_range": "L107-L108"
+      },
+      "statement_en": "theorem zagier_upper_bound :\n    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) ≤ zagierDim n",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "56fc1ab03f9f1905efd13fa4d54b9157b5ed43f3197c0d4ad90bace016bc7bc3",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=56fc1ab03f9f1905efd13fa4d54b9157b5ed43f3197c0d4ad90bace016bc7bc3）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "a34685e7fef85cbff63ff8eb89bc651a0800071c971968cf809ba11da02ef2bc",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0014",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "DeGiorgi.DeGiorgi_ge_nine",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Paper/DeGiorgi.lean#L101-L101",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Paper/DeGiorgi.lean",
+        "line_range": "L101-L101",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem DeGiorgi_ge_nine (hn : n ≥ 9) : ¬(DeGiorgi_conclusion n)",
+        "docstring": "/--\nIn dimension $n ≥ 9$, the conclusion of De Giorgi's conjecture does not hold.\n-/",
+        "category_attr": "@[category research solved, AMS 35]",
+        "source_path": "FormalConjectures/Paper/DeGiorgi.lean",
+        "line_range": "L101-L101"
+      },
+      "statement_en": "theorem DeGiorgi_ge_nine (hn : n ≥ 9) : ¬(DeGiorgi_conclusion n)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "eee42b6f13dacde0ca57ad859cbacfd57d3e791a0db2a7e4b034a57f94ba64cc",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=eee42b6f13dacde0ca57ad859cbacfd57d3e791a0db2a7e4b034a57f94ba64cc）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "f01fa79b2c2716636f4911d5948197e345c03007188207bb2fe21195ae4f8491",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0015",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos325.erdos_325.variants.wooley",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/325.lean#L65-L67",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/325.lean",
+        "line_range": "L65-L67",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_325.variants.wooley :\n    (fun x : ℕ => (x : ℝ) ^ (0.91709477 : ℝ)) =O[atTop]\n      (fun x => (cardIsSumThreePowerBelow 3 x : ℝ))",
+        "docstring": "/--\nFor $k = 3$, the best known is due to Wooley [Wo15], who proved\n$f_{3, 3}(x) \\gg x^{0.91709477}$.\n\n[Wo15] Wooley, Trevor D., Sums of three cubes, II. Acta Arith. (2015), 73-100.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/325.lean",
+        "line_range": "L65-L67"
+      },
+      "statement_en": "theorem erdos_325.variants.wooley :\n    (fun x : ℕ => (x : ℝ) ^ (0.91709477 : ℝ)) =O[atTop]\n      (fun x => (cardIsSumThreePowerBelow 3 x : ℝ))",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "c1f2106888cb0c905f418d437dd04fd476852c3126b1e7d2cdb6ed68ce65fa5c",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=c1f2106888cb0c905f418d437dd04fd476852c3126b1e7d2cdb6ed68ce65fa5c）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "b75d18a9a3f32a33d8aa39bbe734c8ff42b16832a2d23f87c8d0ad99fd241503",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0016",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos507.erdos_507.variants.upper_cpz24",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/507.lean#L145-L147",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/507.lean",
+        "line_range": "L145-L147",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_507.variants.upper_cpz24 :\n    ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧\n    α ≪ (fun n ↦ upperBarrier n * (n : ℝ) ^ o n)",
+        "docstring": "/--\nCurrent best upper bound [CPZ24]: $\\alpha(n) \\ll n^{-7/6 + o(1)}$.\n-/",
+        "category_attr": "@[category research solved, AMS 51]",
+        "source_path": "FormalConjectures/ErdosProblems/507.lean",
+        "line_range": "L145-L147"
+      },
+      "statement_en": "theorem erdos_507.variants.upper_cpz24 :\n    ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧\n    α ≪ (fun n ↦ upperBarrier n * (n : ℝ) ^ o n)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "df6640002d0594ff433936f157354e6c42da08f1ad6bc76a124ab38b6c1b6347",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring uses the paper notation α(n) while the Lean statement uses upperBarrier/α; symbol correspondence not restated in the docstring",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=df6640002d0594ff433936f157354e6c42da08f1ad6bc76a124ab38b6c1b6347）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "61130d6692dd08b727b07de70675a7dbbc84b682aaeedb5f45394b14665246ca",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0017",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos65.erdos_65.variants.liu_montgomery",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/65.lean#L92-L98",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/65.lean",
+        "line_range": "L92-L98",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_65.variants.liu_montgomery :\n    ∀ ε > (0 : ℝ), ∀ᶠ k : ℝ in Filter.atTop,\n      ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),\n        0 < n →\n        Fintype.card V = n →\n        (G.edgeSet.ncard : ℝ) = k * n →\n        (∑ᶠ a ∈ G.cycleLengths, (1 : ℝ) / a) ≥ (1 / 2 - ε) * Real.log k",
+        "docstring": "/--\nLiu and Montgomery [LiMo20, Corollary 1.2] have proved the asymptotically sharp lower bound of\n$\\geq (\\tfrac{1}{2}-o(1))\\log k$.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/ErdosProblems/65.lean",
+        "line_range": "L92-L98"
+      },
+      "statement_en": "theorem erdos_65.variants.liu_montgomery :\n    ∀ ε > (0 : ℝ), ∀ᶠ k : ℝ in Filter.atTop,\n      ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),\n        0 < n →\n        Fintype.card V = n →\n        (G.edgeSet.ncard : ℝ) = k * n →\n        (∑ᶠ a ∈ G.cycleLengths, (1 : ℝ) / a) ≥ (1 / 2 - ε) * Real.log k",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "fdb6bc618aa4b95d64273bacaa48af6799a5ed39e23001faa7e8e277e4c67cd6",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=fdb6bc618aa4b95d64273bacaa48af6799a5ed39e23001faa7e8e277e4c67cd6）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "4d8b2b857844698b9f59602c6e6e3bc6715d361a98f676541046492eb8192677",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0018",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "GromovPolynomialGrowth.GromovPolynomialGrowthTheorem",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/GromovPolynomialGrowth.lean#L61-L62",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/GromovPolynomialGrowth.lean",
+        "line_range": "L61-L62",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem GromovPolynomialGrowthTheorem [Group.FG G] :\n    HasPolynomialGrowth G ↔ Group.IsVirtuallyNilpotent G",
+        "docstring": "/-- **Gromov's Polynomial Growth Theorem** : A finitely generated group has\n    polynomial growth if and only if it is virtually nilpotent. -/",
+        "category_attr": "@[category research solved, AMS 20]",
+        "source_path": "FormalConjectures/Wikipedia/GromovPolynomialGrowth.lean",
+        "line_range": "L61-L62"
+      },
+      "statement_en": "theorem GromovPolynomialGrowthTheorem [Group.FG G] :\n    HasPolynomialGrowth G ↔ Group.IsVirtuallyNilpotent G",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "df7dfa7394151650c9cdb39bc0f7a6e32980b55db6514f78ef4e47c6326bf34a",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=df7dfa7394151650c9cdb39bc0f7a6e32980b55db6514f78ef4e47c6326bf34a）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "c0c2c2b230ef965db185a1d4279c112b29d437eef91491e301ee261f7a209a1b",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0019",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos687.erdos_687.variants.fgkmt",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/687.lean#L218-L220",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/687.lean",
+        "line_range": "L218-L220",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_687.variants.fgkmt :\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x * Real.log (Real.log (Real.log x)) /\n      Real.log (Real.log x)) =O[atTop] (fun x : ℕ ↦ (Y x : ℝ))",
+        "docstring": "/--\nFord, Green, Konyagin, Maynard and Tao [FGKMT18] proved\n$$Y(x) \\gg \\frac{x \\log x \\log\\log\\log x}{\\log\\log x}.$$\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/687.lean",
+        "line_range": "L218-L220"
+      },
+      "statement_en": "theorem erdos_687.variants.fgkmt :\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x * Real.log (Real.log (Real.log x)) /\n      Real.log (Real.log x)) =O[atTop] (fun x : ℕ ↦ (Y x : ℝ))",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "418ba5c1b94df31a9bf94a5d6461d94a3f48c8b9bd344fde2c049468894af0ce",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=418ba5c1b94df31a9bf94a5d6461d94a3f48c8b9bd344fde2c049468894af0ce）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "3c4ed4bb134be62602e60d53b6984fdd5d738bf6d683f32aba159f6d58831e16",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0020",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Other/SymbolLengthMilnorKTheory.lean#L217-L218",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+        "line_range": "L217-L218",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem symbol_length_problem.variants.zero_mem_of_lt (m n p : ℕ) (hmn : m < n) (hp : p.Prime) :\n    0 ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) p n",
+        "docstring": "/--\n$K^M_n(\\mathbb{C}(x_1, \\dots, x_m))/p = 0$ for $n > m$: the field has cohomological dimension $m$\n[Serre1997, Ch. II, §4.2], so $H^n(\\mathbb{C}(x_1, \\dots, x_m), \\mu_p^{\\otimes n}) = 0$, and\n$K^M_n/p \\cong H^n(-, \\mu_p^{\\otimes n})$ by the norm residue isomorphism theorem [Voevodsky2011].\n-/",
+        "category_attr": "@[category research solved, AMS 12 19]",
+        "source_path": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+        "line_range": "L217-L218"
+      },
+      "statement_en": "theorem symbol_length_problem.variants.zero_mem_of_lt (m n p : ℕ) (hmn : m < n) (hp : p.Prime) :\n    0 ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) p n",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "26d8c63d3de25b6b96e103a4ea671c115548432d0cd26145181e5a4e88a3e23a",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=26d8c63d3de25b6b96e103a4ea671c115548432d0cd26145181e5a4e88a3e23a）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "025fa978f7c6bcc559ec94f5b4ec21488f54969d9ac3c007a55a80d56fa5402a",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0021",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos723.erdos_723.variants.leq_11",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/723.lean#L54-L55",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/723.lean",
+        "line_range": "L54-L55",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fintype L] :\n    ∀ pp : ProjectivePlane P L, pp.order ≤ 11 → IsPrimePow pp.order",
+        "docstring": "/--\nThis conjecture has been proved for $n \\leq 11$.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/ErdosProblems/723.lean",
+        "line_range": "L54-L55"
+      },
+      "statement_en": "theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fintype L] :\n    ∀ pp : ProjectivePlane P L, pp.order ≤ 11 → IsPrimePow pp.order",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "c39a1271c3cd0c67dcce8a772429bb31fbe5989cdf64b7a4e8009db7a478ac20",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring says 'This conjecture has been proved for n <= 11' without naming the conjecture; target content must be read from file context",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=c39a1271c3cd0c67dcce8a772429bb31fbe5989cdf64b7a4e8009db7a478ac20）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "06273f417c3220dfe4701ff9013248becf4202409eeb87e63b2569cc93864f9a",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0022",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "KaplanskyUInvariant.u_invariant_values.variants.two_pow_add_one",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Paper/KaplanskyUInvariant.lean#L198-L199",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+        "line_range": "L198-L199",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem u_invariant_values.variants.two_pow_add_one (r : ℕ) (hr : 3 ≤ r) :\n    IsUInvariant (2 ^ r + 1)",
+        "docstring": "/-- **Vishik's theorem** [Vishik2009, Corollary 5.2]: for every $r \\ge 3$ there is a field of\n$u$-invariant $2^r + 1$. -/",
+        "category_attr": "@[category research solved, AMS 11 12]",
+        "source_path": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+        "line_range": "L198-L199"
+      },
+      "statement_en": "theorem u_invariant_values.variants.two_pow_add_one (r : ℕ) (hr : 3 ≤ r) :\n    IsUInvariant (2 ^ r + 1)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "0211007f48247f9f73e5b528af99a81c04b8c224cc3e5716c6bb11436c27dae4",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=0211007f48247f9f73e5b528af99a81c04b8c224cc3e5716c6bb11436c27dae4）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "b2e950114e88e87fcaf397974c36c6b4f783b9ce7ef98a371f106ffe7b1b6895",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0023",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Kourovka.«1.74».kourovka_1_74.variants.tarski_monster",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Kourovka/1_74.lean#L83-L86",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Kourovka/1_74.lean",
+        "line_range": "L83-L86",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem kourovka_1_74.variants.tarski_monster :\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),\n      IsTarskiMonster G ∧ IsTopologicalGroup G ∧ T2Space G ∧\n      ¬ DiscreteTopology G",
+        "docstring": "/--\nThere exists a Tarski monster group that admits a non-discrete Hausdorff group\ntopology. This follows from Theorem 1.4 of Klyachko, Olshanskii and Osin, which\ngives a topologizable Tarski monster of every sufficiently large odd exponent $n$;\ntaking $n$ to be a prime $p$ makes every non-trivial proper subgroup cyclic of\norder $p$. Any such group is a minimal topological group.\n-/",
+        "category_attr": "@[category research solved, question, AMS 20 22]",
+        "source_path": "FormalConjectures/Kourovka/1_74.lean",
+        "line_range": "L83-L86"
+      },
+      "statement_en": "theorem kourovka_1_74.variants.tarski_monster :\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),\n      IsTarskiMonster G ∧ IsTopologicalGroup G ∧ T2Space G ∧\n      ¬ DiscreteTopology G",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "21e9a434f4c4eb309a12e55b0aec8678c8ebaeafe8d5758674a02338b400d849",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=21e9a434f4c4eb309a12e55b0aec8678c8ebaeafe8d5758674a02338b400d849）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "5bca1f694c63e027c2362b7aa86fa4f8fbe1680830a2356b9b5a032df1858f3f",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0024",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "LocalUniformization.local_uniformization_of_trdeg_le_three",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/LocalUniformization.lean#L153-L156",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/LocalUniformization.lean",
+        "line_range": "L153-L156",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem local_uniformization_of_trdeg_le_three (k F : Type*) [Field k] [Field F] [Algebra k F]\n    [Algebra.EssFiniteType k F] (𝒪 : ValuationSubring F)\n    (hk : ∀ x : k, algebraMap k F x ∈ 𝒪) (hF : Algebra.trdeg k F ≤ 3) :\n    𝒪.HasLocalUniformization k",
+        "docstring": "/--\nLocal uniformization holds in transcendence degree at most three over any field. In\ncharacteristic zero this is [Zar1940]. In positive characteristic, surfaces are [Abh1956];\nthreefolds over an algebraically closed field of characteristic $p > 5$ are [Abh1966],\nsimplified in [Cut2009]; and the remaining characteristics $2, 3, 5$ are [CP2008] and [CP2009],\nfor quasi-projective threefolds over a field $k$ with $[k : k^p] < \\infty$. It follows in the\ngenerality stated here from [CP2019], Theorem 1.1, which resolves the singularities of every\nreduced separated Noetherian quasi-excellent scheme of dimension at most three in any\ncharacteristic: the centre of $\\mathcal{O}$ on a resolution of a proper model of $F \\mid k$ is a\nregular point.\n-/",
+        "category_attr": "@[category research solved, AMS 12 13 14]",
+        "source_path": "FormalConjectures/Wikipedia/LocalUniformization.lean",
+        "line_range": "L153-L156"
+      },
+      "statement_en": "theorem local_uniformization_of_trdeg_le_three (k F : Type*) [Field k] [Field F] [Algebra k F]\n    [Algebra.EssFiniteType k F] (𝒪 : ValuationSubring F)\n    (hk : ∀ x : k, algebraMap k F x ∈ 𝒪) (hF : Algebra.trdeg k F ≤ 3) :\n    𝒪.HasLocalUniformization k",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "5ec78fee196d3dbe9a9b9509e02922ce1fec1bf2d9f9998cb56f0a0b82b46123",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=5ec78fee196d3dbe9a9b9509e02922ce1fec1bf2d9f9998cb56f0a0b82b46123）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "4f9cd15674d7cebac92557f1592baf8762f24085c624bb9d5a45bcaf101686e3",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0025",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean#L112-L114",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean",
+        "line_range": "L112-L114",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem isDecidable_completeTheory_realExp_of_realSchanuelConjecture\n    (h : RealSchanuelConjecture) :\n    (Language.orderedExpField.completeTheory ℝ).IsDecidable",
+        "docstring": "/--\n**Macintyre–Wilkie.** If the real version of Schanuel's conjecture holds, then the first-order\ntheory of the real exponential field is decidable.\n-/",
+        "category_attr": "@[category research solved, AMS 3 11 12]",
+        "source_path": "FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean",
+        "line_range": "L112-L114"
+      },
+      "statement_en": "theorem isDecidable_completeTheory_realExp_of_realSchanuelConjecture\n    (h : RealSchanuelConjecture) :\n    (Language.orderedExpField.completeTheory ℝ).IsDecidable",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "7c40ee87dee86b0b6f3895088246ceb26bf675e60904eebe3ac645afd9d59258",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=7c40ee87dee86b0b6f3895088246ceb26bf675e60904eebe3ac645afd9d59258）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "c1146a6d01d2878d6d0d366404b43a32c60746cfcbfa5723aca7f9c57cb8603f",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0026",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos1057.erdos_1057.variants.agp_lower_bound",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/1057.lean#L97-L98",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/1057.lean",
+        "line_range": "L97-L98",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_1057.variants.agp_lower_bound :\n    ∀ᶠ x in atTop, carmichaelCounting x > x ^ (2 / 7 : ℝ)",
+        "docstring": "/--\nAlford, Granville, and Pomerance [AGP94] proved that $C(x)>x^{2/7}$ for large $x$.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/1057.lean",
+        "line_range": "L97-L98"
+      },
+      "statement_en": "theorem erdos_1057.variants.agp_lower_bound :\n    ∀ᶠ x in atTop, carmichaelCounting x > x ^ (2 / 7 : ℝ)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "adef8751cd72db64d3d58645ac9c303d314a4b0ab9fa56a33fbaecf92acbf0b3",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=adef8751cd72db64d3d58645ac9c303d314a4b0ab9fa56a33fbaecf92acbf0b3）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "bd5f42cfe8965180f7685c8ba02bd9609b21b52c5fe5d9a8ef0613b5bfd007d9",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0027",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Kakeya.kakeya_3d",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/Kakeya.lean#L106-L106",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/Kakeya.lean",
+        "line_range": "L106-L106",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem kakeya_3d : KakeyaSetConjectureDim 3",
+        "docstring": "/--\nThe three-dimensional case, proved by Wang, Zahl [WaZa25].\n\n[WaZa25] Wang, H. and Zahl, J., _Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions_. arXiv preprint, arXiv:2502.17655, 2025.\n-/",
+        "category_attr": "@[category research solved, AMS 42]",
+        "source_path": "FormalConjectures/Wikipedia/Kakeya.lean",
+        "line_range": "L106-L106"
+      },
+      "statement_en": "theorem kakeya_3d : KakeyaSetConjectureDim 3",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "cb6f02bf2361112467612643143f90ca705b2f8a1eb4a3087404ba37c8b9ba7d",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=cb6f02bf2361112467612643143f90ca705b2f8a1eb4a3087404ba37c8b9ba7d）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "e06d35716cd94dba0184cc75fdbb78a509a5bc7a26e9760465c5d154fd41a2c8",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0028",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos114.erdos_114.variants.large_n",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/114.lean#L63-L64",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/114.lean",
+        "line_range": "L63-L64",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_114.variants.large_n : ∀ᶠ n in atTop, ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n    lemniscateLength p ≤ lemniscateLength (X ^ n - 1)",
+        "docstring": "/--\nTao [Ta25] proved that $z^n - 1$ maximises the length of the lemniscate for all sufficiently\nlarge $n$.\n-/",
+        "category_attr": "@[category research solved, AMS 28 30]",
+        "source_path": "FormalConjectures/ErdosProblems/114.lean",
+        "line_range": "L63-L64"
+      },
+      "statement_en": "theorem erdos_114.variants.large_n : ∀ᶠ n in atTop, ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n    lemniscateLength p ≤ lemniscateLength (X ^ n - 1)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "3df0dd69fe01576aa140349f148952f03c196112eed08617ebd0f775543aed49",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=3df0dd69fe01576aa140349f148952f03c196112eed08617ebd0f775543aed49）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "223799035ae9a8a7d041b6207de89feeb669d06bc400f4d4dc8f58d6223f0748",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0029",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "CongruentNumber.Tunnell_even",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/CongruentNumber.lean#L111-L112",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+        "line_range": "L111-L112",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :\n    congruentNumber n → 2 * (C n).ncard = (D n).ncard",
+        "docstring": "/-- Tunnell's theorem (necessary condition) for even squarefree congruent numbers. -/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+        "line_range": "L111-L112"
+      },
+      "statement_en": "theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :\n    congruentNumber n → 2 * (C n).ncard = (D n).ncard",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "5b6975c337317b3410b9e842426a0862eabeff0e1f5d17943a7c9b3463dd79e3",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=5b6975c337317b3410b9e842426a0862eabeff0e1f5d17943a7c9b3463dd79e3）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "22c6741c3dfc95356f5c7cf04bd4e257f263b02fe92a94860c190a2b9857a877",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0030",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "PerfectNumbers.odd_perfect_number.lower_bound",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/PerfectNumbers.lean#L94-L95",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/PerfectNumbers.lean",
+        "line_range": "L94-L95",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem odd_perfect_number.lower_bound (n : ℕ) (hn : Odd n) (hp : Perfect n) :\n    n > 10^1500 ∧ (n.primeFactorsList).length ≥ 101",
+        "docstring": "/--\nA known result: If an odd perfect number exists, it must be greater than $10^{1500}$\nand must have at least 101 prime factors (including multiplicities).\n\n*Reference:* Pascal Ochem, Michaël Rao (2012).\n\"Odd perfect numbers are greater than 10^1500\"\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/PerfectNumbers.lean",
+        "line_range": "L94-L95"
+      },
+      "statement_en": "theorem odd_perfect_number.lower_bound (n : ℕ) (hn : Odd n) (hp : Perfect n) :\n    n > 10^1500 ∧ (n.primeFactorsList).length ≥ 101",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "2f18366b0d7e5d6e524da630ce200c6c3b1d258a4ccf316458ccbf1f53e03c88",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=2f18366b0d7e5d6e524da630ce200c6c3b1d258a4ccf316458ccbf1f53e03c88）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "a025126fb86c5c68acc327966818068693cdae1b61806d3e2cd521c2ec5e6580",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0031",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos5.erdos_5.variants.merikoski_measure",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/5.lean#L189-L190",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/5.lean",
+        "line_range": "L189-L190",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_5.variants.merikoski_measure : ∀ T > (0 : ℝ),\n    ENNReal.ofReal (T / 3) ≤ volume (limitPointSet ∩ Icc 0 T)",
+        "docstring": "/--\nThe $1/3$ claim itself [Me20, Corollary 2]: $\\lambda([0,T]\\cap S)\\geq T/3$ for all $T>0$.\n\nUnlike the $1/8$ of [BFM16], this bound holds uniformly in $T$ with no error term.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/5.lean",
+        "line_range": "L189-L190"
+      },
+      "statement_en": "theorem erdos_5.variants.merikoski_measure : ∀ T > (0 : ℝ),\n    ENNReal.ofReal (T / 3) ≤ volume (limitPointSet ∩ Icc 0 T)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "36943e4ce21df5e8244ad7977fc3ac2329fabb35f4a4949d6150b885ed6a60bf",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=36943e4ce21df5e8244ad7977fc3ac2329fabb35f4a4949d6150b885ed6a60bf）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "6cfe96ed6070dfaa31bc98b78f1791a45c5a518c26e57e03d427a642db8f7a24",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0032",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "HopfAlgebraCohomology.cohomology_finite_of_isCocomm",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean#L120-L121",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean",
+        "line_range": "L120-L121",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem cohomology_finite_of_isCocomm [Coalgebra.IsCocomm k A] (M : ModuleCat.{u} A)\n    [FiniteDimensional k M] : Module.Finite (cohomologyRing k A) (cohomology k A M)",
+        "docstring": "/-- **Friedlander–Suslin.** If $A$ is a finite-dimensional cocommutative Hopf algebra over a\nfield $k$ and $M$ is a finite-dimensional $A$-module, then $H^*(A, M)$ is a finitely generated\nmodule over $H^*(A, k)$. -/",
+        "category_attr": "@[category research solved, AMS 14 16 18]",
+        "source_path": "FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean",
+        "line_range": "L120-L121"
+      },
+      "statement_en": "theorem cohomology_finite_of_isCocomm [Coalgebra.IsCocomm k A] (M : ModuleCat.{u} A)\n    [FiniteDimensional k M] : Module.Finite (cohomologyRing k A) (cohomology k A M)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "3f5a549197b53b25af78f70e7752380edcb18e1f87b12c553eb8b546af46674b",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=3f5a549197b53b25af78f70e7752380edcb18e1f87b12c553eb8b546af46674b）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "80fe2c20d5410632d3aa04dcd93f530be657fe8b3a5f779b9382eceb8f14fc41",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0033",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Green9.green_9_i",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/GreensOpenProblems/9.lean#L47-L48",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/GreensOpenProblems/9.lean",
+        "line_range": "L47-L48",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem green_9_i :\n    (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ)",
+        "docstring": "/--\nProblem 9 (i): is $r_3(N) \\ll N(\\log N)^{-10}$?\n\nSolved in [BlSi20].\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/GreensOpenProblems/9.lean",
+        "line_range": "L47-L48"
+      },
+      "statement_en": "theorem green_9_i :\n    (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "c04ae254ca3218771ca2764ca367b0c8fa724ffbf963f114e69ecaca54a2c2c5",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=c04ae254ca3218771ca2764ca367b0c8fa724ffbf963f114e69ecaca54a2c2c5）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "8bc073148556f0dd855b02f0a30b8559e622ba02ec4a317ef1ca1cf9b8057000",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0034",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Arxiv.«2001.02665».kotzig_conjecture_large",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean#L72-L78",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean",
+        "line_range": "L72-L78",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem kotzig_conjecture_large :\n    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),\n      T.IsTree → T.edgeSet.ncard = n →\n      ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)),\n        (∀ i v, f i v = f 0 v + i) ∧\n        Pairwise (fun i j => Disjoint (T.map (f i)).edgeSet (T.map (f j)).edgeSet) ∧\n        ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1)))",
+        "docstring": "/--\nFor all sufficiently large $n$, the complete graph $K_{2n+1}$ decomposes into\n$2n+1$ edge-disjoint copies of any tree $T$ with $n$ edges via cyclic shifts of a single\nembedding.\n\nThe $2n+1$ copies are $f_0, f_1, \\dots, f_{2n}$ where $f_i(v) = f_0(v) + i$ for all vertices\n$v$ — that is, each copy is obtained by adding $i \\pmod{2n+1}$ to every vertex of the\nbase copy. This is strictly stronger than `ringel_conjecture_large`.\n\nKotzig conjectured this holds for all $n$; see `Paper/KotzigConjecture.lean`. Montgomery,\nPokrovskiy, and Sudakov prove it for all sufficiently large $n$.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/Arxiv/2001.02665/RingelConjecture.lean",
+        "line_range": "L72-L78"
+      },
+      "statement_en": "theorem kotzig_conjecture_large :\n    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),\n      T.IsTree → T.edgeSet.ncard = n →\n      ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)),\n        (∀ i v, f i v = f 0 v + i) ∧\n        Pairwise (fun i j => Disjoint (T.map (f i)).edgeSet (T.map (f j)).edgeSet) ∧\n        ⨆ i, T.map (f i) = (⊤ : SimpleGraph (Fin (2 * n + 1)))",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "5fb4e945d7c7bfec5f83d4cd323eaaba88c7ae9bb4da5b34db94f4a4e6e3923d",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=5fb4e945d7c7bfec5f83d4cd323eaaba88c7ae9bb4da5b34db94f4a4e6e3923d）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "2dbb3096e6c6e971c29bcf0867e8790cdf425010fbdcf10bc3660eda9a5bdb9d",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0035",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos940.erdos_940.variants.three_powerful",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/940.lean#L88-L89",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/940.lean",
+        "line_range": "L88-L89",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
+        "docstring": "/--\nHeath-Brown [He88] has proved that all large numbers are the sum of at most three\n$2$-powerful numbers.\n\nThis is the case $r = 2$ of `Erdos1107.erdos_1107`, which asks the same question with $r + 1$\nsummands, and it is stated there as `Erdos1107.erdos_1107.variants.two`.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/940.lean",
+        "line_range": "L88-L89"
+      },
+      "statement_en": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "5f20b0aad15407d2a136ef7f35e2cbe1a05a7cbfafa7807d60b9a2412ea6b428",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=5f20b0aad15407d2a136ef7f35e2cbe1a05a7cbfafa7807d60b9a2412ea6b428）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "bbb0717b0db413a623e3060894e344a2b0e1cd681a2618acf23a5ba3ee131764",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0036",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "ClassNumberProblem.class_number_problem.variants.imaginary",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/ClassNumberProblem.lean#L50-L52",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/ClassNumberProblem.lean",
+        "line_range": "L50-L52",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem class_number_problem.variants.imaginary :\n    { d : ℤ | Squarefree d ∧ d < 0 ∧ IsClassNumberOne d } =\n    {-1, -2, -3, -7, -11, -19, -43, -67, -163}",
+        "docstring": "/--\n**Stark–Heegner theorem** : For any squarefree integer `d < 0`, the class number of the imaginary\nquadratic field Q(√d) is one if and only if `d ∈ {-1, -2, -3, -7, -11, -19, -43, -67, -163}`.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/ClassNumberProblem.lean",
+        "line_range": "L50-L52"
+      },
+      "statement_en": "theorem class_number_problem.variants.imaginary :\n    { d : ℤ | Squarefree d ∧ d < 0 ∧ IsClassNumberOne d } =\n    {-1, -2, -3, -7, -11, -19, -43, -67, -163}",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "0b130db822dfd9246c1c037aa6a73ee40dd74c17079ad9630f5eede2732a1543",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=0b130db822dfd9246c1c037aa6a73ee40dd74c17079ad9630f5eede2732a1543）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "043741c458c03ffc674074f978c143fa4db52cc4f6cc6e94a27701f545b634a8",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0037",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "ElliottHalberstamConjecture.elliott_halberstam.variants.friedlander_granville",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean#L73-L75",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean",
+        "line_range": "L73-L75",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem elliott_halberstam.variants.friedlander_granville :\n    ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n      ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A",
+        "docstring": "/--\nThe Elliott–Halberstam conjecture fails at the endpoint $\\theta = 1$, as shown by\nFriedlander and Granville [FG89].\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean",
+        "line_range": "L73-L75"
+      },
+      "statement_en": "theorem elliott_halberstam.variants.friedlander_granville :\n    ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n      ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "2ed7848242fb46f9b7b05ac8a30767e47eb109d99703b0b8fb57cec703975c18",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=2ed7848242fb46f9b7b05ac8a30767e47eb109d99703b0b8fb57cec703975c18）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "451b5972968be91dda82f640d87bccb2dfcaaff47a02ead380284d84ebd38e93",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0038",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos813.erdos_813.variants.bucic_sudakov",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/813.lean#L131-L132",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/813.lean",
+        "line_range": "L131-L132",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_813.variants.bucic_sudakov :\n    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (5 / 12 - ε : ℝ) ≤ (h n : ℝ)",
+        "docstring": "/--\nBucić and Sudakov [BuSu23] proved that $h(n) \\gg n^{5/12-o(1)}$. Their result is stated for\ngraphs in which every $7$ vertices contain an independent set of size $3$; it applies to $h$\nby taking complements.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/ErdosProblems/813.lean",
+        "line_range": "L131-L132"
+      },
+      "statement_en": "theorem erdos_813.variants.bucic_sudakov :\n    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (5 / 12 - ε : ℝ) ≤ (h n : ℝ)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "6b443de5bb4d6f8509f0d58daebe951beb0271309d25f8147a21edb24bf9b4de",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=6b443de5bb4d6f8509f0d58daebe951beb0271309d25f8147a21edb24bf9b4de）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "da0d625aab77469f2600039b31c5e7832c45d0f4c9eada14f969fa750847e802",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0039",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "RamseyNumbers.ramsey_number_five_five_upper_bound",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/RamseyNumbers.lean#L117-L118",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+        "line_range": "L117-L118",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem ramsey_number_five_five_upper_bound :\n    IsGraphRamsey 46 5 5",
+        "docstring": "/--\nUpper bound $R(5,5) \\le 46$, i.e. every graph on $46$ vertices contains a $5$-clique or an\nindependent set of size $5$.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+        "line_range": "L117-L118"
+      },
+      "statement_en": "theorem ramsey_number_five_five_upper_bound :\n    IsGraphRamsey 46 5 5",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "c14857dc05cb165c0819554fb525fd2317811e56aa5790c0940a863439c27132",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=c14857dc05cb165c0819554fb525fd2317811e56aa5790c0940a863439c27132）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "449040355065bfe304c5767e5f0105b4d54263499390cef98eafe143498742e4",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0040",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos985.erdos_985.variants.two_three_five_primitive_root",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/985.lean#L56-L61",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/985.lean",
+        "line_range": "L56-L61",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_985.variants.two_three_five_primitive_root :\n    Set.Infinite\n      {p : ℕ | p.Prime ∧\n      (orderOf (2 : ZMod p) = p - 1 ∨\n       orderOf (3 : ZMod p) = p - 1 ∨\n       orderOf (5 : ZMod p) = p - 1)}",
+        "docstring": "/--\nHeath-Brown proved that at least one of 2, 3, or 5 is a primitive root for infinitely many primes $p$.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/ErdosProblems/985.lean",
+        "line_range": "L56-L61"
+      },
+      "statement_en": "theorem erdos_985.variants.two_three_five_primitive_root :\n    Set.Infinite\n      {p : ℕ | p.Prime ∧\n      (orderOf (2 : ZMod p) = p - 1 ∨\n       orderOf (3 : ZMod p) = p - 1 ∨\n       orderOf (5 : ZMod p) = p - 1)}",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "00f409e27b8e6e04d26e19f64b44bdea6e269255c1562582d2efa591d371b5d2",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=00f409e27b8e6e04d26e19f64b44bdea6e269255c1562582d2efa591d371b5d2）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "a99b1b8e89fb1fbf7455d01a7e4a3584a99e3856f7c92e52f45e53e0df11ef53",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0041",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Green41.minCopies_set_nonempty",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/GreensOpenProblems/41.lean#L58-L59",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/GreensOpenProblems/41.lean",
+        "line_range": "L58-L59",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem minCopies_set_nonempty (ε : ℝ) (hε : 0 < ε) :\n    (coveringCopies ε).Nonempty",
+        "docstring": "/--\n[Ma15] proved that for any $\\varepsilon > 0$, finitely many rotations of the pyjama set of width\n$\\varepsilon$ cover the plane. This implies that the set we are taking the infimum over in `minCopies`\nis non-empty.\n-/",
+        "category_attr": "@[category research solved, AMS 51 52]",
+        "source_path": "FormalConjectures/GreensOpenProblems/41.lean",
+        "line_range": "L58-L59"
+      },
+      "statement_en": "theorem minCopies_set_nonempty (ε : ℝ) (hε : 0 < ε) :\n    (coveringCopies ε).Nonempty",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "f7e75966104b43aa724ca518c6fcf025d6b2dec9ab5e1519dd3965de39d095f4",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring says 'such an S' and refers to the infimum set in minCopies; the quantified condition is not restated in the docstring",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=f7e75966104b43aa724ca518c6fcf025d6b2dec9ab5e1519dd3965de39d095f4）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "bf46b50062e1caa9fcfb94c23259e5775608f8702f0ae1ec18f643b90fc18a4e",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0042",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Erdos604.erdos_604.variants.katz_tardos",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/604.lean#L117-L120",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/ErdosProblems/604.lean",
+        "line_range": "L117-L120",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem erdos_604.variants.katz_tardos :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n      (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤\n        (pinnedDistinctDistances n : ℝ)",
+        "docstring": "/--\nKatz and Tardos [KaTa04] proved that some point of $A$ has $\\gg n^{c-o(1)}$ distinct distances to\nthe other points of $A$, where\n$$c=\\frac{48-14e}{55-16e}=0.864137\\cdots.$$\n-/",
+        "category_attr": "@[category research solved, AMS 52]",
+        "source_path": "FormalConjectures/ErdosProblems/604.lean",
+        "line_range": "L117-L120"
+      },
+      "statement_en": "theorem erdos_604.variants.katz_tardos :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n      (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤\n        (pinnedDistinctDistances n : ℝ)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "72bbd04854f95a5815f6e049d0bde9e69aac8afe6995235996dc29273d08f017",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=72bbd04854f95a5815f6e049d0bde9e69aac8afe6995235996dc29273d08f017）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "4082c9a8b5d06c687e4a1a96f124df0fca26f359673ccf4407e835afeda72d82",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0043",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Green4.large_green_4",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/GreensOpenProblems/4.lean#L55-L56",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/GreensOpenProblems/4.lean",
+        "line_range": "L55-L56",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem large_green_4 : ∀ᶠ n in .atTop,\n    ∀ S, MaximalFor (ProdFree (M",
+        "docstring": "/-- In the case of large n, the problem was solved in\n[On the largest product-free subsets of the alternating groups](https://arxiv.org/pdf/2205.15191).\nSpecifically, this theorem formalizes the statement of theorem 1.1 in the mentioned paper\n-/",
+        "category_attr": "@[category research solved, AMS 20]",
+        "source_path": "FormalConjectures/GreensOpenProblems/4.lean",
+        "line_range": "L55-L56"
+      },
+      "statement_en": "theorem large_green_4 : ∀ᶠ n in .atTop,\n    ∀ S, MaximalFor (ProdFree (M",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "fb16c32e23488b469713a5300f9d6c69fa5305939acb5f5425ca44718fe41f45",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring only cites Theorem 1.1 of an external paper and says this formalises it; the statement itself is omitted from the docstring",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=fb16c32e23488b469713a5300f9d6c69fa5305939acb5f5425ca44718fe41f45）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "cff5e047bbcec0a748e79fae71287e3d7027b8661056ae05fea278d319d9c8aa",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0044",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/InverseGalois.lean#L92-L94",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/InverseGalois.lean",
+        "line_range": "L92-L94",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem inverse_galois_problem.variants.complex_rational_functions\n    {G : Type*} [Fintype G] [Group G] :\n    IsRealizable (RatFunc ℂ) G",
+        "docstring": "/--\nEvery finite group is realisable over the field of rational functions\nwith complex coefficients.\n-/",
+        "category_attr": "@[category research solved, AMS 12]",
+        "source_path": "FormalConjectures/Wikipedia/InverseGalois.lean",
+        "line_range": "L92-L94"
+      },
+      "statement_en": "theorem inverse_galois_problem.variants.complex_rational_functions\n    {G : Type*} [Fintype G] [Group G] :\n    IsRealizable (RatFunc ℂ) G",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "fc6b2a809f9be565bba20061f8756b3beafcce881e27ff8f7c89ed4d51d6ab56",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=fc6b2a809f9be565bba20061f8756b3beafcce881e27ff8f7c89ed4d51d6ab56）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "12f524f0b5fe668d30e89365c4aba189b03a950918d6bb240962824614991c1d",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0045",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Margulis.huang_shi_theorem_1_2",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Arxiv/2504.17644/Margulis.lean#L97-L102",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+        "line_range": "L97-L102",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem huang_shi_theorem_1_2\n    (hchar : ringChar F ∈ ({3, 5, 7, 11} : Finset ℕ)) :\n    ∃ z : SL(4, F⸨X⸩) ⧸ (  Matrix.SpecialLinearGroup.map\n    (polyToLaurent F)).range,\n      IsCompact (closure (MulAction.orbit (diagonalSubgroup (Fin 4) (F⸨X⸩)) z)) ∧\n      ¬ IsClosed (MulAction.orbit (diagonalSubgroup (Fin 4) (F⸨X⸩)) z)",
+        "docstring": "/-- **Huang–Shi, Theorem 1.2**\n\nLet `F` be a finite field of characteristic `p ∈ {3, 5, 7, 11}`, and set\n`K = F((t⁻¹))`, `A = F[t]`. Here `K` is modelled by the Laurent series field `F⸨X⸩` with\n`X = t⁻¹`, so that `A` is embedded via `t ↦ X⁻¹`. Let\n\n* `D` be the diagonal subgroup of `SL₄(K)`,\n* `Γ = SL₄(A)` the lattice subgroup embedded into `SL₄(K)` via the natural inclusion `A →+* K`.\n\nThen there exists `z : SL₄(K)/Γ` such that the `D`-orbit of `z` has compact\nclosure but is not closed.\n-/",
+        "category_attr": "@[category research solved, AMS 11 15 22]",
+        "source_path": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+        "line_range": "L97-L102"
+      },
+      "statement_en": "theorem huang_shi_theorem_1_2\n    (hchar : ringChar F ∈ ({3, 5, 7, 11} : Finset ℕ)) :\n    ∃ z : SL(4, F⸨X⸩) ⧸ (  Matrix.SpecialLinearGroup.map\n    (polyToLaurent F)).range,\n      IsCompact (closure (MulAction.orbit (diagonalSubgroup (Fin 4) (F⸨X⸩)) z)) ∧\n      ¬ IsClosed (MulAction.orbit (diagonalSubgroup (Fin 4) (F⸨X⸩)) z)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "623b98f8e247418d19fa2ad6a1fbda9ec72a5f7854fe67049fbbce6541c4dc30",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=623b98f8e247418d19fa2ad6a1fbda9ec72a5f7854fe67049fbbce6541c4dc30）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "063e81ee61f6795c5f71722370c4010d12d42e81ae12215c09f37147bbaf1386",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0046",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "DiophantineTuple.noIntegralDiophantineFiveTuple",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/DiophantineTuple.lean#L141-L141",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+        "line_range": "L141-L141",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem noIntegralDiophantineFiveTuple : NoIntegralDiophantineFiveTuple",
+        "docstring": "/--\nThe Diophantine 5-tuple theorem: there does not exist an integral Diophantine 5-tuple. [HTZ19]\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+        "line_range": "L141-L141"
+      },
+      "statement_en": "theorem noIntegralDiophantineFiveTuple : NoIntegralDiophantineFiveTuple",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "16293cee755e81f0ab752f4c9f283268e791c32070045839686d950bfd767eba",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=16293cee755e81f0ab752f4c9f283268e791c32070045839686d950bfd767eba）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "53fa6bf0f10890929b64d4dbe70c26b5fd4f86335231f9c8f9ae75e1bda746ed",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0047",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "ShelahSpencerZeroOneLaw.zeroOne_irrational",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean#L60-L67",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean",
+        "line_range": "L60-L67",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem zeroOne_irrational\n   (α : ℝ) (hα : 0 < α ∧ α < 1) (hirr : Irrational α) (φ : Language.graph.Sentence) :\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Realize Language.graph (Fin n) G.structure φ}) atTop (𝓝 0) ∨\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Realize Language.graph (Fin n) G.structure φ}) atTop (𝓝 1)",
+        "docstring": "/-- If $0 < \\alpha < 1$ is irrational, then for every first-order sentence $\\varphi$ in the\nlanguage of graphs, the probability that $G(n, n^{-\\alpha})$ satisfies $\\varphi$ tends to either\nzero or one as $n \\to \\infty$. -/",
+        "category_attr": "@[category research solved, AMS 3 5]",
+        "source_path": "FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean",
+        "line_range": "L60-L67"
+      },
+      "statement_en": "theorem zeroOne_irrational\n   (α : ℝ) (hα : 0 < α ∧ α < 1) (hirr : Irrational α) (φ : Language.graph.Sentence) :\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Realize Language.graph (Fin n) G.structure φ}) atTop (𝓝 0) ∨\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Realize Language.graph (Fin n) G.structure φ}) atTop (𝓝 1)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "908e2727c3e898d8d612cae93e51fe5771ea07cb947bec92ca9284b0c5cb7652",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=908e2727c3e898d8d612cae93e51fe5771ea07cb947bec92ca9284b0c5cb7652）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "5995b12044dc949b110d109a50bb71ccbd2e158d8be08d909619fa9efcaca83f",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0048",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean#L126-L133",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean",
+        "line_range": "L126-L133",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem bondy_conjecture.variants.large_explicit :\n    ∀ k : ℕ, 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n      5 * k ^ 2 + 7 * k ≤ Fintype.card V → IsKConnected G k →\n      ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n      ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →\n      ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →\n        P.support.length + 1 ≤ k",
+        "docstring": "/--\n**Theorem 1.1 (Ma-Ning-Zhao, 2026), explicit threshold.** Bondy's conjecture holds when\n$n \\geq 5k^2 + 7k$. This value of $n_k$ is given after Theorem 1.1 and in its reduction\nfrom Theorem 2.2.\n-/",
+        "category_attr": "@[category research solved, AMS 5]",
+        "source_path": "FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean",
+        "line_range": "L126-L133"
+      },
+      "statement_en": "theorem bondy_conjecture.variants.large_explicit :\n    ∀ k : ℕ, 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n      5 * k ^ 2 + 7 * k ≤ Fintype.card V → IsKConnected G k →\n      ((Fintype.card V : ℝ) + k * (k - 1)) / (k + 1) ≤ G.minDegree →\n      ∀ (a : V) (C : G.Walk a a), C.IsCycle → C.length = G.circumference →\n      ∀ (u v : offWalk C) (P : (G.induce (offWalk C)).Walk u v), P.IsPath →\n        P.support.length + 1 ≤ k",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "1afd9180c963f2bebfc0696a84c86def8f1287e2eec03f0777cead16c268da85",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring names Bondy's conjecture and gives the threshold n >= 5k^2+7k, but the full statement's extra hypotheses are not restated",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=1afd9180c963f2bebfc0696a84c86def8f1287e2eec03f0777cead16c268da85）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "e4c076091f97055b2c93ad43d36572b15a32205d7af18e65d0a842df80f00345",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0049",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "Green2.green_2_lower_bound_sanders",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/GreensOpenProblems/2.lean#L67-L69",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/GreensOpenProblems/2.lean",
+        "line_range": "L67-L69",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem green_2_lower_bound_sanders :\n    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℤ, A.card = n →\n      maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c)",
+        "docstring": "/--\nFrom [Sa21] it is known that there is always such an S with $|S| \\gt (\\log |A|)^{1+c}$.\n-/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/GreensOpenProblems/2.lean",
+        "line_range": "L67-L69"
+      },
+      "statement_en": "theorem green_2_lower_bound_sanders :\n    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℤ, A.card = n →\n      maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c)",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "d7fd12f88d0b4ccede02a7719fd18fc8eb24d0aa263c25439bb1da39df2bbeb5",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "human-required",
+      "fidelity_note": "docstring says 'there is always such an S' without restating the subset property; target content depends on surrounding definitions",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=d7fd12f88d0b4ccede02a7719fd18fc8eb24d0aa263c25439bb1da39df2bbeb5）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "3b64643e8a19b96e384d0b00a1dd1ce9de91b30ef1a1c0f9cfcec10a39ccec9d",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    },
+    {
+      "card_id": "EXT-FC-0050",
+      "kind": "external",
+      "state": "ARTIFACT_OPEN",
+      "acceptance_mode": "lean_build",
+      "order_stage": "S2",
+      "s2_only": true,
+      "stage_progress": "S1-UPSTREAM",
+      "origin": {
+        "source": "Google DeepMind Formal Conjectures",
+        "source_id": "CarmichaelTotient.carchimaelTotient_bound",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/CarmichaelTotient.lean#L66-L67",
+        "retrieved_at": "2026-12-19T14:45:44+08:00",
+        "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+        "source_path": "FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+        "line_range": "L66-L67",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+      },
+      "source_text_verbatim": {
+        "lean_statement": "theorem carchimaelTotient_bound {n : ℕ} (hn : 0 < n) (hn' : n < 10 ^ (10 ^ 10)) :\n    CarmichaelTotientFor n",
+        "docstring": "/-- In Theorem 6 in [F1998], Kevin Ford proves that the smallest counterexample to\nCarmichael's totient function conjecture must be $≥ 10 ^ (10 ^ 10)$ -/",
+        "category_attr": "@[category research solved, AMS 11]",
+        "source_path": "FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+        "line_range": "L66-L67"
+      },
+      "statement_en": "theorem carchimaelTotient_bound {n : ℕ} (hn : 0 < n) (hn' : n < 10 ^ (10 ^ 10)) :\n    CarmichaelTotientFor n",
+      "statement_mode": "verbatim_upstream_signature",
+      "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+      "statement_sha256": "8941b89946161a76ec1f02233b0d64aef3e6eacc09d87897b0695d09c620ec7d",
+      "claim_status": "deepmind_research_solved_no_formal_proof",
+      "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+      "fidelity": "strict",
+      "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+      "milestones": [
+        {
+          "stage": "S1",
+          "name": "statement (supplied upstream)",
+          "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=8941b89946161a76ec1f02233b0d64aef3e6eacc09d87897b0695d09c620ec7d）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+          "sha256": "b9c7eacb3dd0f769b9fa55b578823f7d66a8b6044d340e598f983e24afd9d419",
+          "effort_min": 0,
+          "upstream_satisfied": true
+        },
+        {
+          "stage": "S2",
+          "name": "proof",
+          "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+          "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+          "effort_min": 90
+        }
+      ],
+      "parent_slot": null,
+      "closure_admissible": false,
+      "missing": [
+        "S2 proof not submitted (statement supplied upstream at pinned commit)"
+      ]
+    }
+  ]
+}

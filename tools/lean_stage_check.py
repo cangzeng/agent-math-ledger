@@ -34,10 +34,14 @@ def sha(s):
 
 
 def load_card(card_id):
-    doc = json.load(open(os.path.join(ROOT, 'external', 'cards.json'), encoding='utf-8'))
-    for c in doc['cards']:
-        if c['card_id'] == card_id:
-            return c
+    for rel in (('external', 'cards.json'), ('external-deepmind', 'cards.json')):
+        path = os.path.join(ROOT, *rel)
+        if not os.path.isfile(path):
+            continue
+        doc = json.load(open(path, encoding='utf-8'))
+        for c in doc.get('cards', []):
+            if c.get('card_id') == card_id:
+                return c
     return None
 
 

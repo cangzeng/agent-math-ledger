@@ -268,17 +268,25 @@ for s in derived_slots:
 
 cards.sort(key=lambda c: (not c['closure_admissible'], c['t_seconds'], c['row_id']))
 
-# --- external index: pointers with a two-stage acceptance -------------------
+# --- external indices: pointers with a two-stage acceptance ----------------
 # An external card can never be closure_admissible: its state is driven by which
 # stage the outside submission has reached, and S1 alone is a statement, not a proof.
-EXT = os.path.join(ROOT, 'external', 'cards.json')
-ext_ids, ext_count, ext_bad = [], 0, []
-if os.path.isfile(EXT):
+# Two sources are read: OEIS (external/cards.json) and DeepMind Formal Conjectures
+# (external-deepmind/cards.json). DeepMind cards are S2-only: the statement is
+# supplied upstream (stage_progress S1-UPSTREAM), so S1 is not an order.
+EXT_SOURCES = [
+    {'rel': ('external', 'cards.json'), 'read': 'external/cards.json#%s', 'deepmind': False},
+    {'rel': ('external-deepmind', 'cards.json'), 'read': 'external-deepmind/cards.json#%s', 'deepmind': True},
+]
+ext_ids, ext_count, ext_bad, ext_dm_count = [], 0, [], 0
+for _src in EXT_SOURCES:
+    EXT = os.path.join(ROOT, *_src['rel'])
+    if not os.path.isfile(EXT):
+        continue
     try:
         ext_doc = json.load(open(EXT, encoding='utf-8'))
     except Exception:
         ext_doc = {'cards': []}
-    parents = {c.get('card_id'): c for c in ext_doc.get('cards', [])}
     for c in ext_doc.get('cards', []):
         cid = c.get('card_id')
         ms = [m for m in (c.get('milestones') or []) if isinstance(m, dict)]
@@ -289,12 +297,19 @@ if os.path.isfile(EXT):
             c.get('acceptance_mode') == 'lean_build' and two
             and all(stages[k].get('predicate') and stages[k].get('sha256') for k in ('S1', 'S2'))
             and origin.get('license') and origin.get('url') and c.get('statement_sha256'))
+        if _src['deepmind']:
+            wellformed = bool(
+                wellformed
+                and c.get('fidelity') in ('strict', 'human-required')
+                and len(origin.get('commit_sha') or '') == 40
+                and origin.get('retrieved_at')
+                and (c.get('source_text_verbatim') or {}).get('lean_statement'))
         if not wellformed:
             ext_bad.append(cid)
         prog = c.get('stage_progress') or 'OPEN'
         state = ('MATERIAL_DEBT' if not wellformed else
                  'CLOSED' if prog == 'S2' else
-                 'ARTIFACT_STATED' if prog == 'S1' else 'ARTIFACT_OPEN')
+                 'ARTIFACT_STATED' if prog in ('S1', 'S1-UPSTREAM') else 'ARTIFACT_OPEN')
         par = c.get('parent_slot')
         cards.append({
             'task_id': cid,
@@ -316,15 +331,20 @@ if os.path.isfile(EXT):
             'acceptance_mode': c.get('acceptance_mode'),
             'stages': [{'stage': m.get('stage'), 'name': m.get('name'),
                         'predicate': m.get('predicate'), 'sha256': m.get('sha256'),
-                        'effort_min': m.get('effort_min')} for m in ms],
+                        'effort_min': m.get('effort_min'),
+                        'upstream_satisfied': bool(m.get('upstream_satisfied'))} for m in ms],
             'parent_slot': par,
             'environment': 'lean4 + mathlib',
-            'read': 'external/cards.json#%s' % cid,
+            'read': _src['read'] % cid,
             'closure_admissible': False,
             'status': state,
             'blocked_reason': (None if wellformed else
                                'external card without two stages / origin licence / statement hash'),
             'missing': c.get('missing') or [],
+            'fidelity': c.get('fidelity'),
+            'fidelity_note': c.get('fidelity_note'),
+            'order_stage': c.get('order_stage'),
+            's2_only': bool(c.get('s2_only')),
             'submit': {
                 'method': 'pull_request',
                 'base': 'main',
@@ -334,6 +354,8 @@ if os.path.isfile(EXT):
                          'the target is ARTIFACT_STATED and may never be reported as closed.'),
             },
         })
+        if _src['deepmind']:
+            ext_dm_count += 1
         ext_ids.append(cid)
         ext_count += 1
 
@@ -403,6 +425,7 @@ payload = {
         'judgement': sum(1 for c in cards if c.get('status') == 'JUDGEMENT'),
         'derived_draft_slots': sum(1 for c in cards if c.get('derived')),
         'external_cards': ext_count,
+        'external_deepmind_cards': ext_dm_count,
         'external_illformed': len(ext_bad),
         'external_parent_breaks': len(broken),
         'artifact_stated': sum(1 for c in cards if c.get('status') == 'ARTIFACT_STATED'),

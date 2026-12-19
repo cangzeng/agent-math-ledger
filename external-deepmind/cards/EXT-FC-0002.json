@@ -1,0 +1,70 @@
+{
+  "card_id": "EXT-FC-0002",
+  "kind": "external",
+  "state": "ARTIFACT_OPEN",
+  "acceptance_mode": "lean_build",
+  "order_stage": "S2",
+  "s2_only": true,
+  "stage_progress": "S1-UPSTREAM",
+  "origin": {
+    "source": "Google DeepMind Formal Conjectures",
+    "source_id": "SatoTateConjecture.satoTate_conjecture",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Wikipedia/SatoTateConjecture.lean#L169-L177",
+    "retrieved_at": "2026-12-19T14:45:44+08:00",
+    "revision": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+    "commit_sha": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+    "source_path": "FormalConjectures/Wikipedia/SatoTateConjecture.lean",
+    "line_range": "L169-L177",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures"
+  },
+  "source_text_verbatim": {
+    "lean_statement": "theorem satoTate_conjecture\n    (E : WeierstrassCurve ℚ) [E.IsElliptic] (hCM : ¬ HasCM E)\n    (a b : ℝ) (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (primeCountInInterval E a b N : ℝ) /\n          ((Nat.primesBelow N).card : ℝ))\n      Filter.atTop\n      (nhds (satoTateMeasure a b))",
+    "docstring": "/-- **The Sato–Tate conjecture**: for a non-CM elliptic curve $E$ over $\\mathbb{Q}$ and\n$-1 \\le a \\le b \\le 1$, the proportion of primes $p < N$ whose normalized coefficient\nbelongs to $[a,b]$ tends to\n$$\n\\frac{2}{\\pi}\\int_a^b \\sqrt{1-x^2}\\,dx\n$$\nas $N \\to \\infty$.\n\nThe finitely many primes where the supplied equation fails to have integral\ncoefficients and nonsingular reduction do not affect this limit.\n\nEstablished through the work of Clozel–Harris–Taylor [CHT08], Taylor [Tay08],\nHarris–Shepherd-Barron–Taylor [HST10], and\nBarnet-Lamb–Geraghty–Harris–Taylor [BGHT11]. -/",
+    "category_attr": "@[category research solved, AMS 11 14]",
+    "source_path": "FormalConjectures/Wikipedia/SatoTateConjecture.lean",
+    "line_range": "L169-L177"
+  },
+  "statement_en": "theorem satoTate_conjecture\n    (E : WeierstrassCurve ℚ) [E.IsElliptic] (hCM : ¬ HasCM E)\n    (a b : ℝ) (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (primeCountInInterval E a b N : ℝ) /\n          ((Nat.primesBelow N).card : ℝ))\n      Filter.atTop\n      (nhds (satoTateMeasure a b))",
+  "statement_mode": "verbatim_upstream_signature",
+  "statement_mode_note": "Copied verbatim from the pinned upstream file; no rewrite. Source statement is supplied upstream, so only S2 is an order.",
+  "statement_sha256": "e479104dbd0f2c5c5915113afb97c0b6f9e72b31fdb9d0f52daa613a97d44937",
+  "claim_status": "deepmind_research_solved_no_formal_proof",
+  "claim_status_note": "Upstream marks this declaration @[category research solved] and carries no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, nothing more.",
+  "fidelity": "strict",
+  "fidelity_note": "docstring quotes an explicit mathematical statement and the Lean signature was checked against it at intake; verbatim source only, no rewrite",
+  "milestones": [
+    {
+      "stage": "S1",
+      "name": "statement (supplied upstream)",
+      "predicate": "S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，本卡逐字保存于 source_text_verbatim.lean_statement（sha256=e479104dbd0f2c5c5915113afb97c0b6f9e72b31fdb9d0f52daa613a97d44937）。提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。",
+      "sha256": "73d8a8b8155d3db127a09f47653b1f8426b4310d7bca90a6d60ae3cb536fe153",
+      "effort_min": 0,
+      "upstream_satisfied": true
+    },
+    {
+      "stage": "S2",
+      "name": "proof",
+      "predicate": "提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。",
+      "sha256": "6aea64fcf3d32f6dd4bea76fb36bd66ffeb7e5d665eb933315ecc6ea46f952d7",
+      "effort_min": 90
+    }
+  ],
+  "parent_slot": null,
+  "closure_admissible": false,
+  "missing": [
+    "S2 proof not submitted (statement supplied upstream at pinned commit)"
+  ],
+  "_index": {
+    "licence": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures",
+      "note": "The upstream LICENSE file is the Apache License, Version 2.0; the upstream README ('Licensing') states all software is Apache-2.0 and all other materials are CC-BY-4.0."
+    },
+    "generated_at": "2026-12-19T14:45:44+08:00",
+    "derived_only": true,
+    "note": "Derived from external-deepmind/cards.json. Do not edit here; edit the extract and rebuild."
+  }
+}

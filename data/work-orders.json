@@ -1,21 +1,21 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-17T06:45:41.743433+00:00",
+  "generated_at": "2026-12-19T06:50:27.500827+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "counts": {
-    "orders": 163,
+    "orders": 208,
     "by_kind": {
       "C-run-once": 1,
       "E-external-S1": 51,
-      "A-provenance": 12,
-      "B-artifact": 46,
-      "E-external-S2": 51,
+      "A-provenance": 8,
+      "B-artifact": 45,
+      "E-external-S2": 101,
       "C-ratify-queue": 1,
       "F-standing": 1
     },
-    "total_effort_hours": 174.8
+    "total_effort_hours": 245.8
   },
   "acceptance_gate": "python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal",
   "orders": [
@@ -698,19 +698,6 @@
     {
       "id": "WO-053",
       "kind": "A-provenance",
-      "task_id": "ROW-2026-0011/ALIGN-0005",
-      "row_id": "ROW-2026-0011",
-      "slot_id": "ALIGN-0005",
-      "state": "ADMISSIBLE",
-      "statement": "Verify the English rendering of ROW-2026-0005 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RESULT: ALL CHECKS PASS'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-054",
-      "kind": "A-provenance",
       "task_id": "ROW-2026-0012/T3-hunt-P12",
       "row_id": "ROW-2026-0012",
       "slot_id": "T3-hunt-P12",
@@ -722,7 +709,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-055",
+      "id": "WO-054",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0013/T3-hunt-P13",
       "row_id": "ROW-2026-0013",
@@ -735,33 +722,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-056",
-      "kind": "A-provenance",
-      "task_id": "ROW-2026-0014/META-L0",
-      "row_id": "ROW-2026-0014",
-      "slot_id": "META-L0",
-      "state": "ADMISSIBLE",
-      "statement": "Upgrade the L0 anchors of the six legacy rows from machine-local paths to public commit-pinned corpus anchors.",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RESULT: ALL ANCHORS PUBLIC'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-057",
-      "kind": "A-provenance",
-      "task_id": "ROW-2026-0016/ALIGN-0001",
-      "row_id": "ROW-2026-0016",
-      "slot_id": "ALIGN-0001",
-      "state": "ADMISSIBLE",
-      "statement": "Verify the English rendering of ROW-2026-0001 against its verbatim Chinese anchor and exclude two most plausible mistranslations.",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RESULT: ALL CHECKS PASS'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-058",
+      "id": "WO-055",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0017/T3-hunt-P17",
       "row_id": "ROW-2026-0017",
@@ -774,7 +735,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-059",
+      "id": "WO-056",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0024/DERIVED-01",
       "row_id": "ROW-2026-0024",
@@ -787,7 +748,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-060",
+      "id": "WO-057",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0091/DERIVED-01",
       "row_id": "ROW-2026-0091",
@@ -800,7 +761,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-061",
+      "id": "WO-058",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0128/DERIVED-01",
       "row_id": "ROW-2026-0128",
@@ -813,20 +774,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-062",
-      "kind": "A-provenance",
-      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
-      "row_id": "ROW-2026-0132",
-      "slot_id": "Pi-witness-jacobian",
-      "state": "ADMISSIBLE",
-      "statement": "Claimed: the Jacobian conjecture fails in dimension 3. Levent Alpoge posted on X (2026-07-20) a cubic polynomial map with det J identically -2 and a fiber collision. The register has recomputed this w",
-      "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + w'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
-      "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
-      "effort_min": 30
-    },
-    {
-      "id": "WO-063",
+      "id": "WO-059",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0134/DERIVED-01",
       "row_id": "ROW-2026-0134",
@@ -839,7 +787,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-064",
+      "id": "WO-060",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0148/DERIVED-01",
       "row_id": "ROW-2026-0148",
@@ -852,7 +800,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-065",
+      "id": "WO-061",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0218/A1-artifact",
       "row_id": "ROW-2026-0218",
@@ -865,7 +813,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-066",
+      "id": "WO-062",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0221/A1-artifact",
       "row_id": "ROW-2026-0221",
@@ -878,7 +826,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-067",
+      "id": "WO-063",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0235/A1-artifact",
       "row_id": "ROW-2026-0235",
@@ -891,7 +839,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-068",
+      "id": "WO-064",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0227/A1-artifact",
       "row_id": "ROW-2026-0227",
@@ -904,7 +852,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-069",
+      "id": "WO-065",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0228/A1-artifact",
       "row_id": "ROW-2026-0228",
@@ -917,7 +865,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-070",
+      "id": "WO-066",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0231/A1-artifact",
       "row_id": "ROW-2026-0231",
@@ -930,7 +878,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-071",
+      "id": "WO-067",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0219/A1-artifact",
       "row_id": "ROW-2026-0219",
@@ -943,7 +891,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-072",
+      "id": "WO-068",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0220/A1-artifact",
       "row_id": "ROW-2026-0220",
@@ -956,7 +904,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-073",
+      "id": "WO-069",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0223/A1-artifact",
       "row_id": "ROW-2026-0223",
@@ -969,20 +917,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-074",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0243/A1-artifact",
-      "row_id": "ROW-2026-0243",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "For monotone contracting operators F1, F2 on a finite lattice that do not commute, does the difference between gfp(F1∘F2) and gfp(F1∧F2) (the \"loss of order\") admit a concise structural description, a",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): witness pair + enumeration/check script with pinned output (or a written proof)",
-      "accept": "the acceptance predicate must hold: artifacts: a reproducible check on the witness plus a written argument establishing the structural claim; or a theorem ruling out the strict gap. Acce ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-075",
+      "id": "WO-070",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0245/A1-artifact",
       "row_id": "ROW-2026-0245",
@@ -995,7 +930,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-076",
+      "id": "WO-071",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0249/A1-artifact",
       "row_id": "ROW-2026-0249",
@@ -1008,7 +943,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-077",
+      "id": "WO-072",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0250/A1-artifact",
       "row_id": "ROW-2026-0250",
@@ -1021,98 +956,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-078",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0251/A1-artifact",
-      "row_id": "ROW-2026-0251",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "If the query type is interval intersection without a specified side, is the tight value of M+ still Θ(log N)? This is the natural complement of the query type simplified away in Section 4.4 (F3).",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: A proof that the tight value of M+ with interval-intersection queries is Θ(log N), or a proof that it differs, with matching upper and lower bounds fo ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-079",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0252/A1-artifact",
-      "row_id": "ROW-2026-0252",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "Replacing N in the bound by the number of tail terms requires a tail count; what is the explicit tail count (or a proved bound for it)?",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: An explicit tail count for the truncated modular S-matrix data (or a proved formula/bound for the number of tail terms), together with the resulting r ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-080",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0253/A1-artifact",
-      "row_id": "ROW-2026-0253",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "Using the spectral spacing to gain a factor (1 − e^{−κδ})^{-1} requires an equidistant or nearly equidistant spectrum; which spectra or models satisfy this condition?",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: A proof that the modular S-matrix spectrum is equidistant or nearly equidistant for a specified family (or an explicit counterexample spectrum), toget ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-081",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0254/A1-artifact",
-      "row_id": "ROW-2026-0254",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "The explicit value of κ for a general Wess–Zumino–Witten model requires a model-by-model computation; what is the explicit value or formula for a named model?",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: An explicit value or formula for κ for a specified general Wess–Zumino–Witten model, derived from its modular S-matrix data, and a reproducible check  ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-082",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0255/A1-artifact",
-      "row_id": "ROW-2026-0255",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "The asymptotics of Δ*(n, ε) in the family case requires an explicit formula for S_{00}^{(n)}; what is the resulting asymptotic formula or matching bounds?",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: An explicit formula for S_{00}^{(n)} and the resulting asymptotic expansion of Δ*(n, ε) in the family case, or a matching upper and lower bound; accep ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-083",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0256/A1-artifact",
-      "row_id": "ROW-2026-0256",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "What is the attainable maximum number of subset-sum-separated vectors at d ≥ 4 and B = 1? The paper has not enumerated it; the d = 4 case already has 80 non-zero vectors.",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: An exact value or proved tight bound for the maximum number of subset-sum-separated vectors at d ≥ 4, B = 1, with a reproducible exhaustive search or  ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-084",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0257/A1-artifact",
-      "row_id": "ROW-2026-0257",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "What sufficient condition for subset-sum separation goes beyond the box count by using the structural information that the box count discards, and what refinement does it give?",
-      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "accept": "the acceptance predicate must hold: A sufficient condition for subset-sum separation that uses structural information beyond coordinate box bounds, with a proof that the condition is suf ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 60
-    },
-    {
-      "id": "WO-085",
+      "id": "WO-073",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0258/A1-artifact",
       "row_id": "ROW-2026-0258",
@@ -1125,7 +969,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-086",
+      "id": "WO-074",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0259/A1-artifact",
       "row_id": "ROW-2026-0259",
@@ -1138,7 +982,111 @@
       "effort_min": 60
     },
     {
-      "id": "WO-087",
+      "id": "WO-075",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0260/A1-artifact",
+      "row_id": "ROW-2026-0260",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: Either an explicit non-diagonal operator (matrix or kernel) is supplied with a reproducible finite instance whose eigenvalues match the closure measur ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-076",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0261/A1-artifact",
+      "row_id": "ROW-2026-0261",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Is hypothesis H true for the frequency-grid test family of an actual sieve? Equivalently, is the Type I family of an actual sieve invariant under parity inversion, and can a finite family of test vect",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A named actual sieve with its frequency family written explicitly, plus either a proof of Gamma-invariance/closure or an explicit vector and frequency ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-077",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0262/A1-artifact",
+      "row_id": "ROW-2026-0262",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Can the superadditivity defect of the extremal functional be bounded below by a structural quantity measuring the overlap of the two constraint families?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A formal overlap parameter for two constraint families, a proved lower bound on C+(beta+beta') - C+(beta) - C+(beta') in terms of it, and a family of  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-078",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0263/A1-artifact",
+      "row_id": "ROW-2026-0263",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Is P2 true for the truncated von Mangoldt sequence?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof of the stated bilinear estimate for the truncated von Mangoldt sequence with an explicit constant, or a concrete counterexample/configuration  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-079",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0265/A1-artifact",
+      "row_id": "ROW-2026-0265",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Can the local-gap lower bound of Theorem 4(c) be sharpened to a formula in terms of the two active sets when K >= 3?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A closed formula for the active-set defect bound valid for K >= 3 with proof of attainment or sharpness, or a counterexample showing the bound is not  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-080",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0266/A1-artifact",
+      "row_id": "ROW-2026-0266",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "For a logical family with several classes and a coupling constraint, is the superadditivity defect bounded below by a quantity determined only by the fractional parts, or can coupling produce a defect",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof of a fractional-part lower bound under coupling, or an explicit coupled family showing the defect ratio approaches -1 arbitrarily closely. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-081",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0267/A1-artifact",
+      "row_id": "ROW-2026-0267",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Is there a version of Theorem 7 for correspondences that are neither upper nor lower semicontinuous but satisfy a one-sided Lipschitz condition in the Hausdorff metric?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A metric formulation with an explicit Hausdorff modulus and proof, or a counterexample pair of correspondences satisfying the one-sided Lipschitz cond ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-082",
+      "kind": "B-artifact",
+      "task_id": "ROW-2026-0268/A1-artifact",
+      "row_id": "ROW-2026-0268",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Does the minimal-concave-majorant description of Theorem 5(d) survive for monotone Boolean constraints that are not of block-cardinality type?",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "accept": "the acceptance predicate must hold: A proof for a named class of monotone Boolean constraints identifying the replacement for the product structure, or an explicit constraint family wher ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-083",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0217/A1-artifact",
       "row_id": "ROW-2026-0217",
@@ -1151,7 +1099,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-088",
+      "id": "WO-084",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0222/A1-artifact",
       "row_id": "ROW-2026-0222",
@@ -1164,7 +1112,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-089",
+      "id": "WO-085",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0225/A1-artifact",
       "row_id": "ROW-2026-0225",
@@ -1177,7 +1125,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-090",
+      "id": "WO-086",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0226/A1-artifact",
       "row_id": "ROW-2026-0226",
@@ -1190,7 +1138,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-091",
+      "id": "WO-087",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0214/A1-artifact",
       "row_id": "ROW-2026-0214",
@@ -1203,7 +1151,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-092",
+      "id": "WO-088",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0215/A1-artifact",
       "row_id": "ROW-2026-0215",
@@ -1216,7 +1164,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-093",
+      "id": "WO-089",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0216/A1-artifact",
       "row_id": "ROW-2026-0216",
@@ -1229,7 +1177,657 @@
       "effort_min": 90
     },
     {
+      "id": "WO-090",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0001",
+      "row_id": "EXT-FC-0001",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem poincare_conjecture.variants.smooth_known_cases (n : ℕ) (hn : n ∈ SmoothTrueValues) :\n    SmoothConjectureFor n",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=4f7c264e0276ab43...); source: PoincareConjecture.poincare_conjecture.variants.smooth_known_cases (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-091",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0002",
+      "row_id": "EXT-FC-0002",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem satoTate_conjecture\n    (E : WeierstrassCurve ℚ) [E.IsElliptic] (hCM : ¬ HasCM E)\n    (a b : ℝ) (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :\n    Filter.Tendsto\n      (fun N : ℕ ↦\n        (primeC",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=e479104dbd0f2c5c...); source: SatoTateConjecture.satoTate_conjecture (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0002 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-092",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0003",
+      "row_id": "EXT-FC-0003",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem exists_hasAnalyticContinuation_rat (E : WeierstrassCurve ℚ) [E.IsElliptic] :\n    ∃ L, HasAnalyticContinuation E L",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=d1be1b62da263c8d...); source: HasseWeil.exists_hasAnalyticContinuation_rat (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0003 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-093",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0004",
+      "row_id": "EXT-FC-0004",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem resolution_of_singularities_of_topologicalKrullDim_le_three (k : Type u) [Field k]\n    [PerfectField k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k)) [IsIntegral X]\n    [LocallyOfFiniteType sX] [Qu",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=39d7b3a84593e347...); source: AlgebraicGeometry.resolution_of_singularities_of_topologicalKrullDim_le_three (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0004 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
       "id": "WO-094",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0005",
+      "row_id": "EXT-FC-0005",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem fermat_catalan.variants.darmon_granville\n    (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k)\n    (H : (1 / m : ℝ) + 1 / n + 1 / k < 1) :\n    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=895ac6f6d6e5d3ce...); source: FermatCatalanConjecture.fermat_catalan.variants.darmon_granville (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0005 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-095",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0006",
+      "row_id": "EXT-FC-0006",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem hilbert_smith_conjecture.variants.dimension_three {X : Type*}\n    [TopologicalSpace X] [T2Space X] [ConnectedSpace X]\n    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]\n    [IsTopologicalGroup G]",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=9aebcd37def81aef...); source: Hilbert5.hilbert_smith_conjecture.variants.dimension_three (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0006 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-096",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0007",
+      "row_id": "EXT-FC-0007",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem exists_isBalancedBigCohenMacaulay :\n    ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module R W), IsBalancedBigCohenMacaulay R W",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=e99b56d45fd6dc0b...); source: SmallCohenMacaulayModules.exists_isBalancedBigCohenMacaulay (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0007 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-097",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0008",
+      "row_id": "EXT-FC-0008",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem goldfeld_conjecture.variants.two_le (E : RatEllipticCurve) (r : ℕ) (hr : 2 ≤ r) :\n    atTop.Tendsto\n      (fun H ↦ ({d ∈ twistIndexLE H | E.twistRank d = r}.ncard / (twistIndexLE H).ncard : ℝ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=a3ad65260cb3ae30...); source: EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0008 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-098",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0009",
+      "row_id": "EXT-FC-0009",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem intersectionMultiplicity_eq_zero_of_lt (h : IsFiniteLength R (M ⊗[R] N))\n    (hdim : Module.supportDim R M + Module.supportDim R N < ringKrullDim R) :\n    intersectionMultiplicity R M N = 0",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=6163108cbebcc029...); source: SerreMultiplicityConjectures.intersectionMultiplicity_eq_zero_of_lt (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0009 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-099",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0010",
+      "row_id": "EXT-FC-0010",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b7f083b2cd61b334...); source: Erdos89.erdos_89.variants.n_dvd_log_n (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0010 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-100",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0011",
+      "row_id": "EXT-FC-0011",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem problem_10_8.variants.exceptional_set_dimH_zero (p : ℕ) (hp : p.Prime) :\n    dimH {ξ : ℝ | Filter.atTop.liminf\n      (fun q : ℕ ↦ q * padicNorm p q * distToNearestInt (q * ξ)) ≠ 0} = 0",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0f11928e8f5918ad...); source: Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0011 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-101",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0012",
+      "row_id": "EXT-FC-0012",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem adamczewski_faverjon {r : ℕ} (b : Fin r → ℕ) (hb : ∀ i, 2 ≤ b i)\n    (hind : Nat.MultiplicativelyIndependentFamily b)\n    (ξ : Fin r → ℝ) (hauto : ∀ i, IsBroadlyAutomaticInBase (b i) (ξ i))\n  ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=8bd308d0c72c5ee0...); source: Bugeaud32.adamczewski_faverjon (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0012 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-102",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0013",
+      "row_id": "EXT-FC-0013",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem zagier_upper_bound :\n    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) ≤ zagierDim n",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=56fc1ab03f9f1905...); source: ZagierMZV.zagier_upper_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0013 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-103",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0014",
+      "row_id": "EXT-FC-0014",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem DeGiorgi_ge_nine (hn : n ≥ 9) : ¬(DeGiorgi_conclusion n)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=eee42b6f13dacde0...); source: DeGiorgi.DeGiorgi_ge_nine (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0014 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-104",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0015",
+      "row_id": "EXT-FC-0015",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_325.variants.wooley :\n    (fun x : ℕ => (x : ℝ) ^ (0.91709477 : ℝ)) =O[atTop]\n      (fun x => (cardIsSumThreePowerBelow 3 x : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c1f2106888cb0c90...); source: Erdos325.erdos_325.variants.wooley (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0015 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-105",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0016",
+      "row_id": "EXT-FC-0016",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_507.variants.upper_cpz24 :\n    ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧\n    α ≪ (fun n ↦ upperBarrier n * (n : ℝ) ^ o n)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=df6640002d0594ff...); source: Erdos507.erdos_507.variants.upper_cpz24 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0016 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-106",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0017",
+      "row_id": "EXT-FC-0017",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_65.variants.liu_montgomery :\n    ∀ ε > (0 : ℝ), ∀ᶠ k : ℝ in Filter.atTop,\n      ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),\n        0 < n →\n        Fintype.card V = n →\n       ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fdb6bc618aa4b95d...); source: Erdos65.erdos_65.variants.liu_montgomery (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0017 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-107",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0018",
+      "row_id": "EXT-FC-0018",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem GromovPolynomialGrowthTheorem [Group.FG G] :\n    HasPolynomialGrowth G ↔ Group.IsVirtuallyNilpotent G",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=df7dfa7394151650...); source: GromovPolynomialGrowth.GromovPolynomialGrowthTheorem (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0018 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-108",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0019",
+      "row_id": "EXT-FC-0019",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_687.variants.fgkmt :\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x * Real.log (Real.log (Real.log x)) /\n      Real.log (Real.log x)) =O[atTop] (fun x : ℕ ↦ (Y x : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=418ba5c1b94df31a...); source: Erdos687.erdos_687.variants.fgkmt (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0019 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-109",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0020",
+      "row_id": "EXT-FC-0020",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem symbol_length_problem.variants.zero_mem_of_lt (m n p : ℕ) (hmn : m < n) (hp : p.Prime) :\n    0 ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) p n",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=26d8c63d3de25b6b...); source: SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0020 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-110",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0021",
+      "row_id": "EXT-FC-0021",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fintype L] :\n    ∀ pp : ProjectivePlane P L, pp.order ≤ 11 → IsPrimePow pp.order",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c39a1271c3cd0c67...); source: Erdos723.erdos_723.variants.leq_11 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0021 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-111",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0022",
+      "row_id": "EXT-FC-0022",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem u_invariant_values.variants.two_pow_add_one (r : ℕ) (hr : 3 ≤ r) :\n    IsUInvariant (2 ^ r + 1)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0211007f48247f9f...); source: KaplanskyUInvariant.u_invariant_values.variants.two_pow_add_one (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0022 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-112",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0023",
+      "row_id": "EXT-FC-0023",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem kourovka_1_74.variants.tarski_monster :\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),\n      IsTarskiMonster G ∧ IsTopologicalGroup G ∧ T2Space G ∧\n      ¬ DiscreteTopology G",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=21e9a434f4c4eb30...); source: Kourovka.«1.74».kourovka_1_74.variants.tarski_monster (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0023 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-113",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0024",
+      "row_id": "EXT-FC-0024",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem local_uniformization_of_trdeg_le_three (k F : Type*) [Field k] [Field F] [Algebra k F]\n    [Algebra.EssFiniteType k F] (𝒪 : ValuationSubring F)\n    (hk : ∀ x : k, algebraMap k F x ∈ 𝒪) (hF : A",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5ec78fee196d3dbe...); source: LocalUniformization.local_uniformization_of_trdeg_le_three (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0024 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-114",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0025",
+      "row_id": "EXT-FC-0025",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem isDecidable_completeTheory_realExp_of_realSchanuelConjecture\n    (h : RealSchanuelConjecture) :\n    (Language.orderedExpField.completeTheory ℝ).IsDecidable",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=7c40ee87dee86b0b...); source: TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0025 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-115",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0026",
+      "row_id": "EXT-FC-0026",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_1057.variants.agp_lower_bound :\n    ∀ᶠ x in atTop, carmichaelCounting x > x ^ (2 / 7 : ℝ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=adef8751cd72db64...); source: Erdos1057.erdos_1057.variants.agp_lower_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0026 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-116",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0027",
+      "row_id": "EXT-FC-0027",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem kakeya_3d : KakeyaSetConjectureDim 3",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=cb6f02bf23611124...); source: Kakeya.kakeya_3d (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0027 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-117",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0028",
+      "row_id": "EXT-FC-0028",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_114.variants.large_n : ∀ᶠ n in atTop, ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n    lemniscateLength p ≤ lemniscateLength (X ^ n - 1)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=3df0dd69fe01576a...); source: Erdos114.erdos_114.variants.large_n (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0028 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-118",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0029",
+      "row_id": "EXT-FC-0029",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :\n    congruentNumber n → 2 * (C n).ncard = (D n).ncard",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5b6975c337317b34...); source: CongruentNumber.Tunnell_even (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0029 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-119",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0030",
+      "row_id": "EXT-FC-0030",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem odd_perfect_number.lower_bound (n : ℕ) (hn : Odd n) (hp : Perfect n) :\n    n > 10^1500 ∧ (n.primeFactorsList).length ≥ 101",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=2f18366b0d7e5d6e...); source: PerfectNumbers.odd_perfect_number.lower_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0030 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-120",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0031",
+      "row_id": "EXT-FC-0031",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_5.variants.merikoski_measure : ∀ T > (0 : ℝ),\n    ENNReal.ofReal (T / 3) ≤ volume (limitPointSet ∩ Icc 0 T)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=36943e4ce21df5e8...); source: Erdos5.erdos_5.variants.merikoski_measure (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0031 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-121",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0032",
+      "row_id": "EXT-FC-0032",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem cohomology_finite_of_isCocomm [Coalgebra.IsCocomm k A] (M : ModuleCat.{u} A)\n    [FiniteDimensional k M] : Module.Finite (cohomologyRing k A) (cohomology k A M)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=3f5a549197b53b25...); source: HopfAlgebraCohomology.cohomology_finite_of_isCocomm (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0032 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-122",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0033",
+      "row_id": "EXT-FC-0033",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_9_i :\n    (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c04ae254ca321877...); source: Green9.green_9_i (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0033 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-123",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0034",
+      "row_id": "EXT-FC-0034",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem kotzig_conjecture_large :\n    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ {V : Type} [Finite V] (T : SimpleGraph V),\n      T.IsTree → T.edgeSet.ncard = n →\n      ∃ f : Fin (2 * n + 1) → (V ↪ Fin (2 * n + 1)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5fb4e945d7c7bfec...); source: Arxiv.«2001.02665».kotzig_conjecture_large (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0034 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-124",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0035",
+      "row_id": "EXT-FC-0035",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5f20b0aad15407d2...); source: Erdos940.erdos_940.variants.three_powerful (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0035 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-125",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0036",
+      "row_id": "EXT-FC-0036",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem class_number_problem.variants.imaginary :\n    { d : ℤ | Squarefree d ∧ d < 0 ∧ IsClassNumberOne d } =\n    {-1, -2, -3, -7, -11, -19, -43, -67, -163}",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0b130db822dfd924...); source: ClassNumberProblem.class_number_problem.variants.imaginary (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0036 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-126",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0037",
+      "row_id": "EXT-FC-0037",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem elliott_halberstam.variants.friedlander_granville :\n    ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n      ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=2ed7848242fb46f9...); source: ElliottHalberstamConjecture.elliott_halberstam.variants.friedlander_granville (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0037 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-127",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0038",
+      "row_id": "EXT-FC-0038",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_813.variants.bucic_sudakov :\n    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (5 / 12 - ε : ℝ) ≤ (h n : ℝ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=6b443de5bb4d6f85...); source: Erdos813.erdos_813.variants.bucic_sudakov (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0038 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-128",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0039",
+      "row_id": "EXT-FC-0039",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem ramsey_number_five_five_upper_bound :\n    IsGraphRamsey 46 5 5",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c14857dc05cb165c...); source: RamseyNumbers.ramsey_number_five_five_upper_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0039 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-129",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0040",
+      "row_id": "EXT-FC-0040",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_985.variants.two_three_five_primitive_root :\n    Set.Infinite\n      {p : ℕ | p.Prime ∧\n      (orderOf (2 : ZMod p) = p - 1 ∨\n       orderOf (3 : ZMod p) = p - 1 ∨\n       orderOf (5 : ZMo",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=00f409e27b8e6e04...); source: Erdos985.erdos_985.variants.two_three_five_primitive_root (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0040 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-130",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0041",
+      "row_id": "EXT-FC-0041",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem minCopies_set_nonempty (ε : ℝ) (hε : 0 < ε) :\n    (coveringCopies ε).Nonempty",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f7e75966104b43aa...); source: Green41.minCopies_set_nonempty (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0041 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-131",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0042",
+      "row_id": "EXT-FC-0042",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_604.variants.katz_tardos :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n      (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤\n        (pinnedDistinctDistances n : ℝ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=72bbd04854f95a58...); source: Erdos604.erdos_604.variants.katz_tardos (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0042 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-132",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0043",
+      "row_id": "EXT-FC-0043",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem large_green_4 : ∀ᶠ n in .atTop,\n    ∀ S, MaximalFor (ProdFree (M",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fb16c32e23488b46...); source: Green4.large_green_4 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0043 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-133",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0044",
+      "row_id": "EXT-FC-0044",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem inverse_galois_problem.variants.complex_rational_functions\n    {G : Type*} [Fintype G] [Group G] :\n    IsRealizable (RatFunc ℂ) G",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fc6b2a809f9be565...); source: InverseGalois.inverse_galois_problem.variants.complex_rational_functions (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0044 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-134",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0045",
+      "row_id": "EXT-FC-0045",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem huang_shi_theorem_1_2\n    (hchar : ringChar F ∈ ({3, 5, 7, 11} : Finset ℕ)) :\n    ∃ z : SL(4, F⸨X⸩) ⧸ (  Matrix.SpecialLinearGroup.map\n    (polyToLaurent F)).range,\n      IsCompact (closure (M",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=623b98f8e247418d...); source: Margulis.huang_shi_theorem_1_2 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0045 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-135",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0046",
+      "row_id": "EXT-FC-0046",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem noIntegralDiophantineFiveTuple : NoIntegralDiophantineFiveTuple",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=16293cee755e81f0...); source: DiophantineTuple.noIntegralDiophantineFiveTuple (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0046 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-136",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0047",
+      "row_id": "EXT-FC-0047",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem zeroOne_irrational\n   (α : ℝ) (hα : 0 < α ∧ α < 1) (hirr : Irrational α) (φ : Language.graph.Sentence) :\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Rea",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=908e2727c3e898d8...); source: ShelahSpencerZeroOneLaw.zeroOne_irrational (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0047 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-137",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0048",
+      "row_id": "EXT-FC-0048",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem bondy_conjecture.variants.large_explicit :\n    ∀ k : ℕ, 1 ≤ k → ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n      5 * k ^ 2 + 7 * k ≤ Fintype.card ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=1afd9180c963f2be...); source: Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0048 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-138",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0049",
+      "row_id": "EXT-FC-0049",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_2_lower_bound_sanders :\n    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℤ, A.card = n →\n      maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=d7fd12f88d0b4cce...); source: Green2.green_2_lower_bound_sanders (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0049 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-139",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0050",
+      "row_id": "EXT-FC-0050",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem carchimaelTotient_bound {n : ℕ} (hn : 0 < n) (hn' : n < 10 ^ (10 ^ 10)) :\n    CarmichaelTotientFor n",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=8941b89946161a76...); source: CarmichaelTotient.carchimaelTotient_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0050 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-140",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0001",
       "row_id": "EXT-OEIS-0001",
@@ -1242,7 +1840,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-095",
+      "id": "WO-141",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0002",
       "row_id": "EXT-OEIS-0002",
@@ -1255,7 +1853,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-096",
+      "id": "WO-142",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0003",
       "row_id": "EXT-OEIS-0003",
@@ -1268,7 +1866,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-097",
+      "id": "WO-143",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0004",
       "row_id": "EXT-OEIS-0004",
@@ -1281,7 +1879,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-098",
+      "id": "WO-144",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0005",
       "row_id": "EXT-OEIS-0005",
@@ -1294,7 +1892,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-099",
+      "id": "WO-145",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0006",
       "row_id": "EXT-OEIS-0006",
@@ -1307,7 +1905,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-100",
+      "id": "WO-146",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0007",
       "row_id": "EXT-OEIS-0007",
@@ -1320,7 +1918,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-101",
+      "id": "WO-147",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0008",
       "row_id": "EXT-OEIS-0008",
@@ -1333,7 +1931,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-102",
+      "id": "WO-148",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0009",
       "row_id": "EXT-OEIS-0009",
@@ -1346,7 +1944,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-103",
+      "id": "WO-149",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0010",
       "row_id": "EXT-OEIS-0010",
@@ -1359,7 +1957,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-104",
+      "id": "WO-150",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0011",
       "row_id": "EXT-OEIS-0011",
@@ -1372,7 +1970,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-105",
+      "id": "WO-151",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0012",
       "row_id": "EXT-OEIS-0012",
@@ -1385,7 +1983,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-106",
+      "id": "WO-152",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0013",
       "row_id": "EXT-OEIS-0013",
@@ -1398,7 +1996,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-107",
+      "id": "WO-153",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0014",
       "row_id": "EXT-OEIS-0014",
@@ -1411,7 +2009,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-108",
+      "id": "WO-154",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0015",
       "row_id": "EXT-OEIS-0015",
@@ -1424,7 +2022,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-109",
+      "id": "WO-155",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0016",
       "row_id": "EXT-OEIS-0016",
@@ -1437,7 +2035,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-110",
+      "id": "WO-156",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0017",
       "row_id": "EXT-OEIS-0017",
@@ -1450,7 +2048,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-111",
+      "id": "WO-157",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0018",
       "row_id": "EXT-OEIS-0018",
@@ -1463,7 +2061,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-112",
+      "id": "WO-158",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0019",
       "row_id": "EXT-OEIS-0019",
@@ -1476,7 +2074,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-113",
+      "id": "WO-159",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0020",
       "row_id": "EXT-OEIS-0020",
@@ -1489,7 +2087,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-114",
+      "id": "WO-160",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0021",
       "row_id": "EXT-OEIS-0021",
@@ -1502,7 +2100,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-115",
+      "id": "WO-161",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0022",
       "row_id": "EXT-OEIS-0022",
@@ -1515,7 +2113,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-116",
+      "id": "WO-162",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0023",
       "row_id": "EXT-OEIS-0023",
@@ -1528,7 +2126,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-117",
+      "id": "WO-163",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0024",
       "row_id": "EXT-OEIS-0024",
@@ -1541,7 +2139,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-118",
+      "id": "WO-164",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0025",
       "row_id": "EXT-OEIS-0025",
@@ -1554,7 +2152,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-119",
+      "id": "WO-165",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0026",
       "row_id": "EXT-OEIS-0026",
@@ -1567,7 +2165,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-120",
+      "id": "WO-166",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0027",
       "row_id": "EXT-OEIS-0027",
@@ -1580,7 +2178,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-121",
+      "id": "WO-167",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0028",
       "row_id": "EXT-OEIS-0028",
@@ -1593,7 +2191,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-122",
+      "id": "WO-168",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0029",
       "row_id": "EXT-OEIS-0029",
@@ -1606,7 +2204,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-123",
+      "id": "WO-169",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0030",
       "row_id": "EXT-OEIS-0030",
@@ -1619,7 +2217,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-124",
+      "id": "WO-170",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0031",
       "row_id": "EXT-OEIS-0031",
@@ -1632,7 +2230,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-125",
+      "id": "WO-171",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0032",
       "row_id": "EXT-OEIS-0032",
@@ -1645,7 +2243,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-126",
+      "id": "WO-172",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0033",
       "row_id": "EXT-OEIS-0033",
@@ -1658,7 +2256,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-127",
+      "id": "WO-173",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0034",
       "row_id": "EXT-OEIS-0034",
@@ -1671,7 +2269,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-128",
+      "id": "WO-174",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0035",
       "row_id": "EXT-OEIS-0035",
@@ -1684,7 +2282,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-129",
+      "id": "WO-175",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0036",
       "row_id": "EXT-OEIS-0036",
@@ -1697,7 +2295,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-130",
+      "id": "WO-176",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0037",
       "row_id": "EXT-OEIS-0037",
@@ -1710,7 +2308,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-131",
+      "id": "WO-177",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0038",
       "row_id": "EXT-OEIS-0038",
@@ -1723,7 +2321,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-132",
+      "id": "WO-178",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0039",
       "row_id": "EXT-OEIS-0039",
@@ -1736,7 +2334,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-133",
+      "id": "WO-179",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0040",
       "row_id": "EXT-OEIS-0040",
@@ -1749,7 +2347,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-134",
+      "id": "WO-180",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0041",
       "row_id": "EXT-OEIS-0041",
@@ -1762,7 +2360,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-135",
+      "id": "WO-181",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0042",
       "row_id": "EXT-OEIS-0042",
@@ -1775,7 +2373,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-136",
+      "id": "WO-182",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0043",
       "row_id": "EXT-OEIS-0043",
@@ -1788,7 +2386,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-137",
+      "id": "WO-183",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0044",
       "row_id": "EXT-OEIS-0044",
@@ -1801,7 +2399,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-138",
+      "id": "WO-184",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0045",
       "row_id": "EXT-OEIS-0045",
@@ -1814,7 +2412,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-139",
+      "id": "WO-185",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0046",
       "row_id": "EXT-OEIS-0046",
@@ -1827,7 +2425,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-140",
+      "id": "WO-186",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0047",
       "row_id": "EXT-OEIS-0047",
@@ -1840,7 +2438,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-141",
+      "id": "WO-187",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0048",
       "row_id": "EXT-OEIS-0048",
@@ -1853,7 +2451,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-142",
+      "id": "WO-188",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0049",
       "row_id": "EXT-OEIS-0049",
@@ -1866,7 +2464,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-143",
+      "id": "WO-189",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0050",
       "row_id": "EXT-OEIS-0050",
@@ -1879,7 +2477,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-144",
+      "id": "WO-190",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0224/A1-artifact",
       "row_id": "ROW-2026-0224",
@@ -1892,7 +2490,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-145",
+      "id": "WO-191",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0229/A1-artifact",
       "row_id": "ROW-2026-0229",
@@ -1905,7 +2503,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-146",
+      "id": "WO-192",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0230/A1-artifact",
       "row_id": "ROW-2026-0230",
@@ -1918,7 +2516,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-147",
+      "id": "WO-193",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0232/A1-artifact",
       "row_id": "ROW-2026-0232",
@@ -1931,7 +2529,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-148",
+      "id": "WO-194",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0233/A1-artifact",
       "row_id": "ROW-2026-0233",
@@ -1944,7 +2542,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-149",
+      "id": "WO-195",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0234/A1-artifact",
       "row_id": "ROW-2026-0234",
@@ -1957,7 +2555,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-150",
+      "id": "WO-196",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0236/A1-artifact",
       "row_id": "ROW-2026-0236",
@@ -1970,7 +2568,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-151",
+      "id": "WO-197",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0237/A1-artifact",
       "row_id": "ROW-2026-0237",
@@ -1983,7 +2581,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-152",
+      "id": "WO-198",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0238/A1-artifact",
       "row_id": "ROW-2026-0238",
@@ -1996,7 +2594,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-153",
+      "id": "WO-199",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0239/A1-artifact",
       "row_id": "ROW-2026-0239",
@@ -2009,7 +2607,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-154",
+      "id": "WO-200",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0240/A1-artifact",
       "row_id": "ROW-2026-0240",
@@ -2022,7 +2620,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-155",
+      "id": "WO-201",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0241/A1-artifact",
       "row_id": "ROW-2026-0241",
@@ -2035,7 +2633,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-156",
+      "id": "WO-202",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0242/A1-artifact",
       "row_id": "ROW-2026-0242",
@@ -2048,20 +2646,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-157",
-      "kind": "B-artifact",
-      "task_id": "ROW-2026-0244/A1-artifact",
-      "row_id": "ROW-2026-0244",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "Is the lattice of minimal separators of a directed control network always graded (all maximal chains between any two elements have equal length)? Machine checks on all legal networks with n ≤ 6 found ",
-      "do": "Produce the declared artifact (proof_artifact): verified counterexample network + script output, or a written proof",
-      "accept": "the acceptance predicate must hold: a written proof of gradedness for all directed control networks with every cited theorem located, or an explicit non-graded control network with all m ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 120
-    },
-    {
-      "id": "WO-158",
+      "id": "WO-203",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0246/A1-artifact",
       "row_id": "ROW-2026-0246",
@@ -2074,7 +2659,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-159",
+      "id": "WO-204",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0247/A1-artifact",
       "row_id": "ROW-2026-0247",
@@ -2087,7 +2672,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-160",
+      "id": "WO-205",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0248/A1-artifact",
       "row_id": "ROW-2026-0248",
@@ -2100,7 +2685,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-161",
+      "id": "WO-206",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0108-L1",
       "row_id": "EXT-OEIS-0108-L1",
@@ -2113,7 +2698,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-162",
+      "id": "WO-207",
       "kind": "C-ratify-queue",
       "task_id": null,
       "row_id": null,

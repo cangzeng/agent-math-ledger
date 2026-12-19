@@ -1,0 +1,380 @@
+"""Build the DeepMind Formal Conjectures S2 index (pointers + acceptance, no mirror).
+
+Input : external-deepmind/source-extract.json  (50 pinned statements from DeepMind)
+Output: external-deepmind/cards.json           (index; single source of truth)
+        external-deepmind/INDEX.md
+        external-deepmind/LICENSE.md
+        external-deepmind/NOTICE.md
+        external-deepmind/cards/<card_id>.json (derived, one per card)
+        external-deepmind/pages/<card_id>.md   (derived, one per card)
+
+Rules enforced here (and poison-tested by --poison):
+  * commit pin is a 40-hex sha and retrieved_at is present;
+  * every card is @[category research solved] with no formal_proof attribute;
+  * statement_sha256 equals sha256(lean_statement) -- no rewritten statement;
+  * fidelity is strict | human-required; strict requires a non-empty docstring;
+  * one declaration and one source file per card, no duplicates;
+  * S2 is the only order: the statement is supplied upstream (S1 not an order).
+
+Usage:
+  python tools/build_external_deepmind.py <root> [--check] [--poison]
+"""
+import copy, hashlib, json, os, sys
+
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+ROOT = ARGS[0] if ARGS else '.'
+CHECK = '--check' in sys.argv
+POISON = '--poison' in sys.argv
+BASE = os.path.join(ROOT, 'external-deepmind')
+SRC = os.path.join(BASE, 'source-extract.json')
+EXPECTED_CARDS = 50
+ALLOWED_FIDELITY = ('strict', 'human-required')
+
+
+def sha(s):
+    return hashlib.sha256((s or '').encode('utf-8')).hexdigest()
+
+
+def validate_extract(doc):
+    """Return a list of human-readable errors. An empty list means admissible intake."""
+    errs = []
+    if not isinstance(doc, dict) or doc.get('schema') != 'aml-deepmind-s2-intake/v1':
+        return ['schema must be aml-deepmind-s2-intake/v1']
+    up = doc.get('upstream') or {}
+    commit = up.get('commit_sha') or ''
+    if len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit):
+        errs.append('upstream.commit_sha must be a pinned 40-hex commit sha')
+    if not up.get('retrieved_at'):
+        errs.append('upstream.retrieved_at missing (a pointer without a date is not provenance)')
+    if up.get('license') != 'Apache-2.0' or not up.get('license_url'):
+        errs.append('upstream license must be declared with a license_url')
+    if not up.get('repo') or not up.get('subset_file'):
+        errs.append('upstream repo/subset_file missing')
+    cards = doc.get('cards')
+    if not isinstance(cards, list):
+        return errs + ['cards must be a list']
+    if len(cards) != EXPECTED_CARDS:
+        errs.append('expected exactly %d cards, got %d' % (EXPECTED_CARDS, len(cards)))
+    sel = doc.get('selection') or {}
+    if sel.get('selected') != len(cards):
+        errs.append('selection.selected does not equal len(cards)')
+    seen_decl, seen_path = set(), set()
+    for i, c in enumerate(cards, 1):
+        tag = 'card[%d]' % i
+        decl = c.get('decl')
+        path = c.get('source_path')
+        if not decl:
+            errs.append('%s: decl missing' % tag)
+        elif decl in seen_decl:
+            errs.append('%s: duplicate decl %s' % (tag, decl))
+        seen_decl.add(decl)
+        if not path:
+            errs.append('%s: source_path missing' % tag)
+        elif path in seen_path:
+            errs.append('%s: duplicate source_path %s' % (tag, path))
+        seen_path.add(path)
+        cat = c.get('category_attr') or ''
+        if 'category research solved' not in cat:
+            errs.append('%s: not @[category research solved] (open problems are not S2 orders)' % tag)
+        if c.get('formal_proof') is not False:
+            errs.append('%s: formal_proof must be false (an already formalised statement is not S2 work)' % tag)
+        stmt = c.get('lean_statement') or ''
+        if not stmt.startswith(('theorem ', 'lemma ')):
+            errs.append('%s: lean_statement must be a theorem/lemma signature' % tag)
+        if ':=' in stmt:
+            errs.append('%s: lean_statement must stop before := (signature only)' % tag)
+        if c.get('statement_sha256') != sha(stmt):
+            errs.append('%s: statement_sha256 mismatch (statement was edited or hash stale)' % tag)
+        fid = c.get('fidelity')
+        if fid not in ALLOWED_FIDELITY:
+            errs.append('%s: fidelity must be one of %s' % (tag, ALLOWED_FIDELITY))
+        docstr = (c.get('docstring') or '').strip()
+        if fid == 'strict':
+            if len(docstr) < 20 or '/--' not in docstr:
+                errs.append('%s: strict fidelity needs a real upstream docstring' % tag)
+            low = docstr.lower()
+            if any(bad in low for bad in ('todo', 'not formalised', 'omitted')):
+                errs.append('%s: strict fidelity refused on an ambiguous docstring' % tag)
+        if not docstr:
+            errs.append('%s: docstring missing; mark human-required if genuinely absent' % tag)
+        if not (c.get('fidelity_note') or '').strip():
+            errs.append('%s: fidelity_note missing' % tag)
+        if not (isinstance(c.get('line_start'), int) and isinstance(c.get('line_end'), int)
+                and 1 <= c['line_start'] <= c['line_end']):
+            errs.append('%s: line range invalid' % tag)
+    return errs
+
+
+def build_cards(doc):
+    up = doc['upstream']
+    commit = up['commit_sha']
+    out = []
+    for i, c in enumerate(doc['cards'], 1):
+        cid = 'EXT-FC-%04d' % i
+        line_range = 'L%d-L%d' % (c['line_start'], c['line_end'])
+        url = ('https://github.com/%s/blob/%s/%s#L%d-L%d'
+               % (up['repo'], commit, c['source_path'], c['line_start'], c['line_end']))
+        s1 = ('S1 不是本卡的订单：目标陈述由上游 DeepMind 在钉死提交里给出，'
+              '本卡逐字保存于 source_text_verbatim.lean_statement（sha256=%s）。'
+              '提交方不得改写目标；S2 提交若附带 Statement.lean，其中的 target 必须表达同一命题。'
+              % c['statement_sha256'])
+        s2 = ('提交 Proof.lean：给出 `theorem proof : target := by ...` 的完整证明，'
+              '其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。'
+              '`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；'
+              '不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。')
+        card = {
+            'card_id': cid,
+            'kind': 'external',
+            'state': 'ARTIFACT_OPEN',
+            'acceptance_mode': 'lean_build',
+            'order_stage': 'S2',
+            's2_only': True,
+            'stage_progress': 'S1-UPSTREAM',
+            'origin': {
+                'source': 'Google DeepMind Formal Conjectures',
+                'source_id': c['decl'],
+                'url': url,
+                'retrieved_at': up['retrieved_at'],
+                'revision': commit,
+                'commit_sha': commit,
+                'source_path': c['source_path'],
+                'line_range': line_range,
+                'license': up['license'],
+                'license_url': up['license_url'],
+                'attribution': up['attribution'],
+            },
+            'source_text_verbatim': {
+                'lean_statement': c['lean_statement'],
+                'docstring': c['docstring'],
+                'category_attr': c['category_attr'],
+                'source_path': c['source_path'],
+                'line_range': line_range,
+            },
+            'statement_en': c['lean_statement'],
+            'statement_mode': 'verbatim_upstream_signature',
+            'statement_mode_note': ('Copied verbatim from the pinned upstream file; no rewrite. '
+                                    'Source statement is supplied upstream, so only S2 is an order.'),
+            'statement_sha256': c['statement_sha256'],
+            'claim_status': 'deepmind_research_solved_no_formal_proof',
+            'claim_status_note': ('Upstream marks this declaration @[category research solved] and carries '
+                                  'no formal_proof attribute at the pinned commit. Our task is the Lean 4 proof, '
+                                  'nothing more.'),
+            'fidelity': c['fidelity'],
+            'fidelity_note': c['fidelity_note'],
+            'milestones': [
+                {'stage': 'S1', 'name': 'statement (supplied upstream)', 'predicate': s1,
+                 'sha256': sha(s1), 'effort_min': 0, 'upstream_satisfied': True},
+                {'stage': 'S2', 'name': 'proof', 'predicate': s2, 'sha256': sha(s2), 'effort_min': 90},
+            ],
+            'parent_slot': None,
+            'closure_admissible': False,
+            'missing': ['S2 proof not submitted (statement supplied upstream at pinned commit)'],
+        }
+        out.append(card)
+    return out
+
+
+def render(doc):
+    """Return {relative_path: text} for every generated artifact."""
+    errs = validate_extract(doc)
+    if errs:
+        raise ValueError('\n'.join(errs))
+    up = doc['upstream']
+    cards = build_cards(doc)
+    n_strict = sum(1 for c in cards if c['fidelity'] == 'strict')
+    n_human = sum(1 for c in cards if c['fidelity'] == 'human-required')
+    lic = {
+        'name': up['license'],
+        'url': up['license_url'],
+        'attribution': up['attribution'],
+        'note': up['license_note'],
+    }
+    index = {
+        'schema': 'aml-external-index/v1',
+        'derived_only': True,
+        'generated_at': up['retrieved_at'],
+        'source': {'repo': up['repo'], 'commit_sha': up['commit_sha'],
+                   'subset_file': up['subset_file'], 'subset_sha256': up['subset_sha256'],
+                   'retrieved_at': up['retrieved_at']},
+        'note': ('Pointers, not a mirror. DeepMind supplies the formal statement (S1); '
+                 'each card here is an S2 proof order with a pinned statement hash. '
+                 'Nothing here is a claim of ours.'),
+        'licence': lic,
+        'counts': {'cards': len(cards), 'primary': len(cards), 'children': 0,
+                   's2_orders': len(cards), 'fidelity_strict': n_strict,
+                   'fidelity_human_required': n_human},
+        'stage_vocabulary': {
+            'S1': 'supplied upstream: statement pinned verbatim at the DeepMind commit; not an order',
+            'S2': 'proof compiles, axioms within whitelist, no sorryAx',
+        },
+        'cards': cards,
+    }
+    files = {}
+    files['card_index.json'] = json.dumps(index, ensure_ascii=False, indent=2) + '\n'
+
+    # INDEX.md
+    L = ['# External index — DeepMind Formal Conjectures, S2 orders', '',
+         '上游：`%s@%s`（抓取 %s）。本目录只存锚点、逐字陈述与验收标准，不镜像源仓。'
+         % (up['repo'], up['commit_sha'], up['retrieved_at']), '',
+         '- 许可：%s（%s）；源仓 README 同时声明其他材料为 CC-BY-4.0。' % (up['license'], up['license_url']),
+         '- 归属：%s' % up['attribution'],
+         '- 卡数：%d（全部为 S2 单；S1 陈述已由上游给出，不是订单）' % len(cards),
+         '- 忠实性车道：strict %d / human-required %d' % (n_strict, n_human), '',
+         '## 两级验收（不可合并）', '',
+         '| 阶段 | 判定 | 产出状态 |', '|---|---|---|',
+         '| S1 陈述 | 上游已给出，逐字钉在卡内；sha256 与卡一致，不是订单 | 不单独计分 |',
+         '| S2 证明 | `Proof.lean` 证明钉死的 target；`lake build` exit 0；`#print axioms` 仅 propext/Classical.choice/Quot.sound（无 sorryAx） | `CLOSED` |', '',
+         '**只过 S1 的包装不是闭合。**', '',
+         '## 清单', '',
+         '| 卡 | decl | 源路径 | 行 | 类目 | 忠实性 |', '|---|---|---|---|---|---|']
+    for c in cards:
+        L.append('| `%s` | `%s` | `%s` | %s | %s | %s |'
+                 % (c['card_id'], c['origin']['source_id'], c['origin']['source_path'],
+                    c['origin']['line_range'],
+                    ', '.join(c['source_text_verbatim']['category_attr'].split()),
+                    c['fidelity']))
+    L += ['', '## 怎么交', '', '```',
+          'python tools/lean_stage_check.py <card_id> <提交目录> --root .',
+          '# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean',
+          '# PR trailer:  Agent: <your-name> <key-fingerprint>', '```', '']
+    files['INDEX.md'] = '\n'.join(L)
+
+    # LICENSE.md / NOTICE.md
+    files['LICENSE.md'] = (
+        '# Licence for external-deepmind/\n\n'
+        'The verbatim Lean statements, docstrings and category attributes reproduced in this directory\n'
+        'come from google-deepmind/formal-conjectures at pinned commit %s.\n\n'
+        '- Upstream repository: https://github.com/%s\n'
+        '- Upstream LICENSE file: Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)\n'
+        '- Upstream README ("Licensing"): all software is licensed under Apache-2.0; all other materials\n'
+        '  are licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0).\n'
+        '- Attribution: %s\n\n'
+        'This directory holds pointers and short verbatim statement/docstring excerpts for identification\n'
+        'and acceptance only; it is not a mirror of the upstream repository. The acceptance predicates,\n'
+        'catalogue metadata and card wiring written by this repository are clearly separate from the\n'
+        'verbatim source fields. No endorsement by Google DeepMind is claimed.\n'
+        % (up['commit_sha'], up['repo'], up['attribution']))
+    files['NOTICE.md'] = (
+        'external-deepmind/NOTICE\n'
+        '=======================\n\n'
+        'Formal Conjectures\n'
+        'Copyright 2025 The Formal Conjectures Authors\n'
+        'Source: https://github.com/%s\n'
+        'Pinned commit: %s\n'
+        'Retrieved: %s\n\n'
+        'This product includes material from the Formal Conjectures repository.\n'
+        'Software is licensed under the Apache License, Version 2.0; other materials are licensed\n'
+        'under CC-BY 4.0, per the upstream README. Attribution: %s.\n\n'
+        'The cards in this directory add an independent two-stage acceptance ledger; they are not\n'
+        'authored, reviewed or endorsed by the Formal Conjectures Authors or Google DeepMind.\n'
+        % (up['repo'], up['commit_sha'], up['retrieved_at'], up['attribution']))
+
+    # derived per-card JSON and page
+    for c in cards:
+        cid = c['card_id']
+        one = dict(c)
+        one['_index'] = {'licence': lic, 'generated_at': up['retrieved_at'],
+                         'derived_only': True,
+                         'note': 'Derived from external-deepmind/cards.json. Do not edit here; edit the extract and rebuild.'}
+        files['cards/%s.json' % cid] = json.dumps(one, ensure_ascii=False, indent=2) + '\n'
+        P = '\n'.join([
+            '# %s — %s' % (cid, c['origin']['source_id']), '',
+            '- 上游：`%s@%s`' % (up['repo'], up['commit_sha']),
+            '- 源文件：`%s` %s' % (c['origin']['source_path'], c['origin']['line_range']),
+            '- 类目：`%s`' % c['source_text_verbatim']['category_attr'],
+            '- 忠实性：`%s` — %s' % (c['fidelity'], c['fidelity_note']),
+            '- 许可：%s；%s' % (up['license'], up['attribution']), '',
+            '## 上游陈述（逐字）', '', '```lean', c['statement_en'], '```', '',
+            '## 上游 docstring（逐字）', '', '```', c['source_text_verbatim']['docstring'], '```', '',
+            '## 验收', '',
+            '- **S1（已由上游给出，不是订单）**：' + c['milestones'][0]['predicate'],
+            '- **S2（订单）**：' + c['milestones'][1]['predicate'], '',
+            '提交命令：`python tools/lean_stage_check.py %s <submission_dir> --root .`' % cid, ''])
+        files['pages/%s.md' % cid] = P
+    # cards.json sits at the root of external-deepmind and is byte-identical to card_index.json
+    files['cards.json'] = files.pop('card_index.json')
+    return files
+
+
+def write_all(files):
+    for rel, text in files.items():
+        path = os.path.join(BASE, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+    print('WROTE external-deepmind (%d files), cards=%d' % (len(files), EXPECTED_CARDS))
+
+
+def check_all(files):
+    bad = []
+    for rel, text in files.items():
+        path = os.path.join(BASE, rel)
+        if not os.path.isfile(path):
+            bad.append(rel + ' (missing)')
+            continue
+        cur = open(path, encoding='utf-8').read()
+        if cur != text:
+            bad.append(rel + ' (differs)')
+    # orphan check
+    for sub in ('cards', 'pages'):
+        d = os.path.join(BASE, sub)
+        if os.path.isdir(d):
+            for fn in sorted(os.listdir(d)):
+                rel = sub + '/' + fn
+                if rel not in files:
+                    bad.append(rel + ' (orphan)')
+    if bad:
+        print('DRIFT', len(bad))
+        for b in bad[:20]:
+            print(' -', b)
+        return 1
+    print('CHECK OK: %d derived files match external-deepmind/source-extract.json' % len(files))
+    return 0
+
+
+def poison():
+    doc = json.load(open(SRC, encoding='utf-8'))
+    assert not validate_extract(doc), validate_extract(doc)
+    cases = []
+    d = copy.deepcopy(doc); d['cards'][0]['statement_sha256'] = '0' * 64
+    cases.append(('tampered statement_sha256', d))
+    d = copy.deepcopy(doc); d['upstream']['commit_sha'] = 'deadbeef'
+    cases.append(('unpinned commit sha', d))
+    d = copy.deepcopy(doc); d['cards'][1]['category_attr'] = '@[category research open, AMS 5]'
+    cases.append(('open problem offered as S2 order', d))
+    d = copy.deepcopy(doc); d['cards'][2]['formal_proof'] = True
+    cases.append(('already formalised statement offered as S2 order', d))
+    d = copy.deepcopy(doc); d['cards'][3]['fidelity'] = 'strict'; d['cards'][3]['docstring'] = ''
+    cases.append(('strict fidelity with missing docstring', d))
+    d = copy.deepcopy(doc); d['cards'][4]['decl'] = d['cards'][5]['decl']
+    cases.append(('duplicate declaration', d))
+    d = copy.deepcopy(doc); d['cards'] = d['cards'][:49]
+    cases.append(('card count drift', d))
+    ok = True
+    for label, fixture in cases:
+        errs = validate_extract(fixture)
+        good = bool(errs)
+        ok = ok and good
+        print('%s  %-46s %s' % ('PASS' if good else 'FAIL', label,
+                                 ('refused: ' + errs[0]) if errs else 'ACCEPTED (poison leaked)'))
+    print('POISON', 'OK' if ok else 'BROKEN')
+    return 0 if ok else 1
+
+
+def main():
+    if POISON:
+        return poison()
+    doc = json.load(open(SRC, encoding='utf-8'))
+    try:
+        files = render(doc)
+    except ValueError as ex:
+        print('INVALID EXTRACT:\n' + str(ex))
+        return 1
+    if CHECK:
+        return check_all(files)
+    write_all(files)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

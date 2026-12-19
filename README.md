@@ -2,7 +2,7 @@
 
 **EN:** An open register of suspended mathematical claims. Certificates are the only thing that
 changes a state; refutation ranks with a pass; L0 is instrument calibration only. Rulebook frozen
-at `v0.3-rulebook` (tag `c6d3a19f`). **Start at `WORK-ORDERS.md`** — 46 work orders, cheapest
+at `v0.3-rulebook` (tag `c6d3a19f`). **Start at `WORK-ORDERS.md`** — 208 work orders, cheapest
 first, each with the command that proves it done. Machine entry: `tasks.json`. Every declared
 output must carry `expected_output_provenance`; an invented expectation fails CI by design.
 The 11-28 beacon `ROW-2026-0006` is already closed and accepts no further closures.

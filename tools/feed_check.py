@@ -198,47 +198,59 @@ for _root in reg_root.values():
 _task_by_id = {c.get('task_id'): c for c in (_tasks or {}).get('cards', [])}
 
 for _root in reg_root.values():
-    _ep = os.path.join(_root, 'external', 'cards.json')
-    if not os.path.isfile(_ep):
-        continue
-    try:
-        _doc = json.load(open(_ep, encoding='utf-8'))
-    except Exception:
-        problems.append('external/cards.json unreadable')
-        continue
-    _ids = {c.get('card_id') for c in _doc.get('cards', [])}
-    for c in _doc.get('cards', []):
-        cid = c.get('card_id')
-        ext_summary['cards'] += 1
-        if c.get('parent_slot'):
-            ext_summary['children'] += 1
-            if c['parent_slot'] not in _ids:
-                problems.append('%s: parent_slot %r is not in the index' % (cid, c['parent_slot']))
-        o = c.get('origin') or {}
-        for k in ('source', 'source_id', 'url', 'retrieved_at', 'license', 'license_url', 'attribution'):
-            if not o.get(k):
-                problems.append('%s: origin.%s missing (a pointer without provenance is a copy)' % (cid, k))
-        if not c.get('statement_sha256'):
-            problems.append('%s: no statement_sha256' % cid)
-        if c.get('acceptance_mode') != 'lean_build':
-            problems.append('%s: external card must use lean_build' % cid)
-        stages = {m.get('stage'): m for m in (c.get('milestones') or []) if isinstance(m, dict)}
-        for st in ('S1', 'S2'):
-            if st not in stages or not stages[st].get('predicate') or not stages[st].get('sha256'):
-                problems.append('%s: stage %s incomplete (statement and proof cannot share one gate)'
-                                % (cid, st))
-        card = _task_by_id.get(cid) or {}
-        prog = c.get('stage_progress') or 'OPEN'
-        if prog == 'S1':
-            ext_summary['stated'] += 1
-            if card.get('closure_admissible'):
-                problems.append('%s: S1-only card is advertised as closure-admissible' % cid)
-            if card.get('status') == 'CLOSED':
-                problems.append('%s: S1-only card reported CLOSED' % cid)
-        if prog == 'S2':
-            ext_summary['closed'] += 1
-        if card.get('class') == 'external' and card.get('closure_admissible'):
-            problems.append('%s: an external card may never be closure-admissible' % cid)
+    for _rel in (('external', 'cards.json'), ('external-deepmind', 'cards.json')):
+        _ep = os.path.join(_root, *_rel)
+        if not os.path.isfile(_ep):
+            continue
+        try:
+            _doc = json.load(open(_ep, encoding='utf-8'))
+        except Exception:
+            problems.append('%s/%s unreadable' % _rel)
+            continue
+        _is_dm = (_rel[0] == 'external-deepmind')
+        _ids = {c.get('card_id') for c in _doc.get('cards', [])}
+        for c in _doc.get('cards', []):
+            cid = c.get('card_id')
+            ext_summary['cards'] += 1
+            if c.get('parent_slot'):
+                ext_summary['children'] += 1
+                if c['parent_slot'] not in _ids:
+                    problems.append('%s: parent_slot %r is not in the index' % (cid, c['parent_slot']))
+            o = c.get('origin') or {}
+            for k in ('source', 'source_id', 'url', 'retrieved_at', 'license', 'license_url', 'attribution'):
+                if not o.get(k):
+                    problems.append('%s: origin.%s missing (a pointer without provenance is a copy)' % (cid, k))
+            if not c.get('statement_sha256'):
+                problems.append('%s: no statement_sha256' % cid)
+            if c.get('acceptance_mode') != 'lean_build':
+                problems.append('%s: external card must use lean_build' % cid)
+            stages = {m.get('stage'): m for m in (c.get('milestones') or []) if isinstance(m, dict)}
+            for st in ('S1', 'S2'):
+                if st not in stages or not stages[st].get('predicate') or not stages[st].get('sha256'):
+                    problems.append('%s: stage %s incomplete (statement and proof cannot share one gate)'
+                                    % (cid, st))
+            if _is_dm:
+                if c.get('fidelity') not in ('strict', 'human-required'):
+                    problems.append('%s: fidelity lane missing/invalid' % cid)
+                if len((o.get('commit_sha') or '')) != 40:
+                    problems.append('%s: DeepMind card needs a pinned 40-hex commit_sha' % cid)
+                if 'research solved' not in ((c.get('source_text_verbatim') or {}).get('category_attr') or ''):
+                    problems.append('%s: DeepMind S2 card is not @[category research solved]' % cid)
+                if (c.get('fidelity') == 'strict'
+                        and not ((c.get('source_text_verbatim') or {}).get('docstring') or '').strip()):
+                    problems.append('%s: strict fidelity with no docstring' % cid)
+            card = _task_by_id.get(cid) or {}
+            prog = c.get('stage_progress') or 'OPEN'
+            if prog in ('S1', 'S1-UPSTREAM'):
+                ext_summary['stated'] += 1
+                if card.get('closure_admissible'):
+                    problems.append('%s: S1-only card is advertised as closure-admissible' % cid)
+                if card.get('status') == 'CLOSED':
+                    problems.append('%s: S1-only card reported CLOSED' % cid)
+            if prog == 'S2':
+                ext_summary['closed'] += 1
+            if card.get('class') == 'external' and card.get('closure_admissible'):
+                problems.append('%s: an external card may never be closure-admissible' % cid)
 
 
 ids = [c['card_id'] for reg in reg_root if _ff(reg)

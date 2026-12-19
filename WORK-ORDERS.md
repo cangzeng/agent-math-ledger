@@ -1,6 +1,6 @@
 # Work orders
 
-Derived from `tasks.json` by `tools/work_orders.py`. **163 orders, 174.8 hours total.** Cheapest first. Every order states what proves it done, and what is forbidden.
+Derived from `tasks.json` by `tools/work_orders.py`. **208 orders, 245.8 hours total.** Cheapest first. Every order states what proves it done, and what is forbidden.
 
 Gate that every order must leave green:
 
@@ -24,42 +24,38 @@ Rules that are not negotiable (they are the reason this file exists):
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-162 | `None` | 0 min | the queue length in data/work-orders.json drops, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal |
+| WO-207 | `None` | 0 min | the queue length in data/work-orders.json drops, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal |
 
-## A. Upgrade provenance: weak -> strict (12)
-
-| # | card | effort | what proves it done |
-|---|---|---|---|
-| WO-053 | `ROW-2026-0011/ALIGN-0005` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-054 | `ROW-2026-0012/T3-hunt-P12` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-055 | `ROW-2026-0013/T3-hunt-P13` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-056 | `ROW-2026-0014/META-L0` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-057 | `ROW-2026-0016/ALIGN-0001` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-058 | `ROW-2026-0017/T3-hunt-P17` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-059 | `ROW-2026-0024/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-060 | `ROW-2026-0091/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-061 | `ROW-2026-0128/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-062 | `ROW-2026-0132/Pi-witness-jacobian` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-063 | `ROW-2026-0134/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-064 | `ROW-2026-0148/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-
-## B. Artifact orders: answer unknown, acceptance declared (46)
+## A. Upgrade provenance: weak -> strict (8)
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-065 | `ROW-2026-0218/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
-| WO-066 | `ROW-2026-0221/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
-| WO-067 | `ROW-2026-0235/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
-| WO-068 | `ROW-2026-0227/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
-| WO-069 | `ROW-2026-0228/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
-| WO-070 | `ROW-2026-0231/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
-| WO-071 | `ROW-2026-0219/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
-| WO-072 | `ROW-2026-0220/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
-| WO-073 | `ROW-2026-0223/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
-| WO-074 | `ROW-2026-0243/A1-artifact` | 60 min | the acceptance predicate must hold: artifacts: a reproducible check on the witness plus a written argument establishing the structural claim; or a the |
-| WO-075 | `ROW-2026-0245/A1-artifact` | 60 min | the acceptance predicate must hold: either a written proof that M(n) = 1 + g(n−2) for all n, or an explicit control network with exactly counted µ(N)  |
-| WO-076 | `ROW-2026-0249/A1-artifact` | 60 min | the acceptance predicate must hold: A proof determining the average-case tight query complexity of each of the three interfaces O, M and M+ under the  |
-| … | 34 more | | full list: `data/work-orders.json` |
+| WO-053 | `ROW-2026-0012/T3-hunt-P12` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-054 | `ROW-2026-0013/T3-hunt-P13` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-055 | `ROW-2026-0017/T3-hunt-P17` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-056 | `ROW-2026-0024/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-057 | `ROW-2026-0091/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-058 | `ROW-2026-0128/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-059 | `ROW-2026-0134/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-060 | `ROW-2026-0148/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+
+## B. Artifact orders: answer unknown, acceptance declared (45)
+
+| # | card | effort | what proves it done |
+|---|---|---|---|
+| WO-061 | `ROW-2026-0218/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
+| WO-062 | `ROW-2026-0221/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
+| WO-063 | `ROW-2026-0235/A1-artifact` | 30 min | the acceptance predicate must hold: the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and |
+| WO-064 | `ROW-2026-0227/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
+| WO-065 | `ROW-2026-0228/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
+| WO-066 | `ROW-2026-0231/A1-artifact` | 40 min | a PR containing the reading plus acceptance_check_output; a registrar rules on it. It never enters the runnable denominator. |
+| WO-067 | `ROW-2026-0219/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
+| WO-068 | `ROW-2026-0220/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
+| WO-069 | `ROW-2026-0223/A1-artifact` | 45 min | the acceptance predicate must hold: the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source c |
+| WO-070 | `ROW-2026-0245/A1-artifact` | 60 min | the acceptance predicate must hold: either a written proof that M(n) = 1 + g(n−2) for all n, or an explicit control network with exactly counted µ(N)  |
+| WO-071 | `ROW-2026-0249/A1-artifact` | 60 min | the acceptance predicate must hold: A proof determining the average-case tight query complexity of each of the three interfaces O, M and M+ under the  |
+| WO-072 | `ROW-2026-0250/A1-artifact` | 60 min | the acceptance predicate must hold: A proof of the optimal identification scheme from finite observation inside a bounded-parameter analytic family, w |
+| … | 33 more | | full list: `data/work-orders.json` |
 
 ## E. External index, S1: state the target (no proof yet) (51)
 
@@ -79,23 +75,23 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-013 | `EXT-OEIS-0012` | 25 min | python tools/lean_stage_check.py EXT-OEIS-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
 | … | 39 more | | full list: `data/work-orders.json` |
 
-## E. External index, S2: prove it (S1 alone is not closure) (51)
+## E. External index, S2: prove it (S1 alone is not closure) (101)
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-094 | `EXT-OEIS-0001` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-095 | `EXT-OEIS-0002` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-096 | `EXT-OEIS-0003` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-097 | `EXT-OEIS-0004` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-098 | `EXT-OEIS-0005` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-099 | `EXT-OEIS-0006` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-100 | `EXT-OEIS-0007` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-101 | `EXT-OEIS-0008` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-102 | `EXT-OEIS-0009` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-103 | `EXT-OEIS-0010` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-104 | `EXT-OEIS-0011` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-105 | `EXT-OEIS-0012` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
-| … | 39 more | | full list: `data/work-orders.json` |
+| WO-090 | `EXT-FC-0001` | 90 min | python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-091 | `EXT-FC-0002` | 90 min | python tools/lean_stage_check.py EXT-FC-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-092 | `EXT-FC-0003` | 90 min | python tools/lean_stage_check.py EXT-FC-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-093 | `EXT-FC-0004` | 90 min | python tools/lean_stage_check.py EXT-FC-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-094 | `EXT-FC-0005` | 90 min | python tools/lean_stage_check.py EXT-FC-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-095 | `EXT-FC-0006` | 90 min | python tools/lean_stage_check.py EXT-FC-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-096 | `EXT-FC-0007` | 90 min | python tools/lean_stage_check.py EXT-FC-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-097 | `EXT-FC-0008` | 90 min | python tools/lean_stage_check.py EXT-FC-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-098 | `EXT-FC-0009` | 90 min | python tools/lean_stage_check.py EXT-FC-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-099 | `EXT-FC-0010` | 90 min | python tools/lean_stage_check.py EXT-FC-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-100 | `EXT-FC-0011` | 90 min | python tools/lean_stage_check.py EXT-FC-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-101 | `EXT-FC-0012` | 90 min | python tools/lean_stage_check.py EXT-FC-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
+| … | 89 more | | full list: `data/work-orders.json` |
 
 ## F. Standing order, frozen until trigger (E-quantum-SLH-1)
 

@@ -111,6 +111,8 @@ for c in cards:
         if not s:
             continue
         if st == 'S1':
+            if c.get('s2_only') or s.get('upstream_satisfied'):
+                continue   # statement supplied upstream: S1 is not an order
             do = ('State the target in Lean 4: Statement.lean with `def target : Prop := ...` and '
                   '`#check target`; origin.json carrying statement_sha256=%s and the matching '
                   'lean_target_sha256. Source: %s (%s).'
@@ -119,9 +121,16 @@ for c in cards:
             forb = ('Do not submit a proof file to claim S1, and do not soften the statement: '
                     'origin.json pins the text, the checker compares the hash.')
         else:
-            do = ('Prove it: Proof.lean with `theorem proof : target := by ...`, `lake build` '
-                  'exit 0, `#print axioms proof` inside the Lean core three. Source: %s.'
-                  % origin.get('source_id'))
+            if c.get('s2_only'):
+                do = ('Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, '
+                      '`lake build` exit 0, `#print axioms proof` inside the Lean core three. '
+                      'Statement supplied upstream (statement_sha256=%s); source: %s (%s).'
+                      % ((c.get('statement_sha256') or '')[:16] + '...', origin.get('source_id'),
+                         origin.get('source')))
+            else:
+                do = ('Prove it: Proof.lean with `theorem proof : target := by ...`, `lake build` '
+                      'exit 0, `#print axioms proof` inside the Lean core three. Source: %s.'
+                      % origin.get('source_id'))
             forb = ('An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the '
                     'statement is not proving it, and `lake build` passing on a statement-only '
                     'file is exactly the hole this stage closes.')
