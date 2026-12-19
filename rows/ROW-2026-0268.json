@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0268/A1-artifact",
+        "settlement": "minimal concave majorant theorem for monotone packing constraints via independent Bernoulli rounding; product structure replaced by random rounding and affine-majorant envelope; non-block triangle witness with integrality gap",
+        "claim": "For A in R_{>=0}^{m x N}, c in R_{>=0}^N, C(beta)={a in {0,1}^N: A a<=beta}, C_fr(beta)={x in [0,1]^N: A x<=beta}, g(beta)=max_{C(beta)} c.a and g_fr(beta)=max_{C_fr(beta)} c.x, g_fr is the minimal concave majorant of g on R_{>=0}^m. Proof: any affine majorant l=alpha+w.beta of the bounded monotone g has w>=0; independent Bernoulli(x) rounding a gives E[Aa]=Ax<=beta, c.a<=g(Aa), so l(beta)>=l(E[Aa])=E[l(Aa)]>=E[g(Aa)]>=c.x; inf over l and sup over x gives h>=g_fr, while g_fr is a concave majorant. Neither product structure nor integrality of c is used. The triangle system rows {12},{23},{13} at beta=(1,1,1), c=(1,1,1) is not block-cardinality: g=1, g_fr=3/2 (integrality gap 1/2), yet rounding expectation is exactly 3/2 and g_fr remains the minimal concave majorant.",
+        "proof": "docs/PROOF-ROW-2026-0268-PACKING-MAJORANT-2026-12-19.md",
+        "proof_kind": "affine-majorant envelope + independent Bernoulli rounding inequality + exact finite verification including non-block integrality-gap witness",
+        "checker": "checker/packing_majorant_0268.py",
+        "script_sha256": "8a22df32a9e4d6cfef2029df50fdc4eb0dc1e2c92346afd8a6fe12e0ddbafb9a",
+        "pinned_command": "python checker/packing_majorant_0268.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: MINIMAL_CONCAVE_MAJORANT_SURVIVES_PACKING_CONSTRAINTS",
+        "stdout_sha256": "7340b04e7c0597317c77f635ae0532da01dd7c8f755b98ddf672f96854277e5b",
+        "stdout": "THEOREM class: A in Z_{>=0}^{m x N}, C(beta)={a in {0,1}^N: A a<=beta}, C_fr uses x in [0,1]^N\nTHEOREM rounding: independent Bernoulli(x) has E[Aa]=Ax<=beta and c.a<=g(Aa), so E[g(Aa)]>=c.x\nCOROLLARY: g_fr(beta)=max_{C_fr(beta)} c.x is the minimal concave majorant of g(beta)=max_{C(beta)} c.a\nTRIANGLE_NONPRODUCT rows={12,23,13} beta=(1,1,1) c=(1,1,1)\nTRIANGLE_BUDGET integer_opt=1 fractional_opt=3/2 integrality_gap=1/2 x_opt=(1/2,1/2,1/2)\nTRIANGLE_ROUNDING expected_budget=(1,1,1) expected_g=3/2 equals_fractional=True\nWEIGHTED_INSTANCE rows=[[2,3,1],[1,2,3],[3,1,2]] beta=(5/3,5/3,5/3) integer_opt=0 fractional_opt=5/6 rounding_E=5/6\nINSTANCES checked=41 nonproduct=68 failures=0\nRESULT: MINIMAL_CONCAVE_MAJORANT_SURVIVES_PACKING_CONSTRAINTS\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-19T04:15:00Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: minimal-concave-majorant survives for all non-negative linear packing monotone constraints via independent Bernoulli rounding; product replaced by randomised rounding + affine envelope; non-block triangle witness g=1 vs g_fr=3/2; checker exit 0, RESULT: MINIMAL_CONCAVE_MAJORANT_SURVIVES_PACKING_CONSTRAINTS",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Prove or refute the minimal-concave-majorant description of Theorem 5(d) for a named class of monotone Boolean constraints outside block-cardinality type, identifying the replacement for the product structure.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A proof for a named class of monotone Boolean constraints identifying the replacement for the product structure, or an explicit constraint family where the minimal-concave-majorant description fails.",
       "acceptance_sha256": "284584be0fa21001f535bcbc24d54e2c811af892acbda07a7614706b3eb44394",
-      "material_debt": true,
-      "missing": [
-        "no named class outside block-cardinality type",
-        "no replacement for the product structure",
-        "no proof or explicit counterexample family"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-09; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-19T04:15:00Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: g_fr is the minimal concave majorant of g for non-negative linear packing (monotone Boolean) constraints; proof by independent Bernoulli rounding and affine-majorant envelope; non-block triangle integrality-gap witness checked. checker/packing_majorant_0268.py exit 0; stdout sha256 7340b04e7c0597317c77f635ae0532da01dd7c8f755b98ddf672f96854277e5b.",
+      "source": "docs/PROOF-ROW-2026-0268-PACKING-MAJORANT-2026-12-19.md"
+    },
+    {
+      "timestamp": "2026-12-19T04:15:00Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of QBS-09: minimal-concave-majorant description survives for monotone packing constraints outside block-cardinality type; product structure replaced by independent Bernoulli rounding.",
+      "source": "docs/PROOF-ROW-2026-0268-PACKING-MAJORANT-2026-12-19.md"
     }
   ]
 }
