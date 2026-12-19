@@ -1,0 +1,12 @@
+{
+  "task_id": "ROW-2026-0017/T3-hunt-P17",
+  "lane": "run_once",
+  "pinned_command": "python3 checker/hunt_p17.py",
+  "pinned_environment": "python3 3.13.12, stdlib only, no network",
+  "exit_code": 0,
+  "stdout": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar\r\nNote: claims external demand-lane credit — but actor is registrar (Art. 2/9 violation; pre-v0.2 this would also have blocked the lane)\r\nUnder v0.2 Art. 2/9, this closure must be booked to the registrar lane, not external demand.\r\n",
+  "stderr": "",
+  "stdout_sha256": "93d8b50c8f7b34f39663d550b80c45e09ec0109f99e23627a69a1cd52b5a791f",
+  "agent": "oliver6661818 a2f68ab93f9b54cb49819379f94085040ad48d354ab943c52ae8743742c00e1e",
+  "note": "Refutation-grade defect: Σ closure credited to external actor but history shows actor=registrar; refutation ranks with a pass."
+}
