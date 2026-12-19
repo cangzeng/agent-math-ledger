@@ -1875,7 +1875,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK trunc-b-mc1 cases",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "9efa61720720abb4600cfb1edf6f932f5c2becdfa9fd75a8594c47824445c731"
       },
       "refutation_shape": [
@@ -1918,7 +1918,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK trunc-b-mc2 scales",
-        "seconds": 0.2,
+        "seconds": 0.1,
         "trace_sha256": "5808fc6a286b7c478575bced0eec1da5e6eb5616d832950c4176e294f872a809"
       },
       "refutation_shape": [
@@ -1961,7 +1961,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK tc1-weights nodes",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "433d7614f7e619c2c3c6f44b90a4a228bb94f680bb9f6502ba7d006e53bb0df9"
       },
       "refutation_shape": [
@@ -2004,7 +2004,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK tc1-closure subsets",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "c46948e8f141748a398a0dfcf406f4ae35abb67c0354522e62fa68e1967311a3"
       },
       "refutation_shape": [
@@ -2047,7 +2047,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-quantum-electrical checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "3ee671a8104fcbfe7c083443ed06d1527b830c65e9dfb6457d702db23c74589b"
       },
       "refutation_shape": [
@@ -2090,7 +2090,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-radiation-thermal checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "d5b39b2d703d2a4f30415b8d9394043b99375b8000a1035ed35bacafd1de102b"
       },
       "refutation_shape": [
@@ -2133,7 +2133,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-energy-unit-conversions checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "c6ed8c0d1d3ec93b2deebcbff7bc7e62fb5ab829e4995e77abf140303fa2c947"
       },
       "refutation_shape": [
@@ -2176,7 +2176,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-frequency-wavelength checks",
-        "seconds": 0.2,
+        "seconds": 0.1,
         "trace_sha256": "e07b178775d588e90205dde61463a415b7ef40816a4b0e2123389dbc496fdf8d"
       },
       "refutation_shape": [
@@ -2219,7 +2219,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-measured-alpha-vacuum checks",
-        "seconds": 0.2,
+        "seconds": 0.1,
         "trace_sha256": "731ff4503742f0e25a25808fcc16d93c3d080c5d502a22d45718272c24166a14"
       },
       "refutation_shape": [
@@ -2262,7 +2262,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-measured-atom-recoil checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "68291bc372022a1e58e0f6f533c1798f60865329ca62fcbb87ccbaf23b366154"
       },
       "refutation_shape": [
@@ -2305,7 +2305,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK cccbdb-rot-water-formaldehyde checks",
-        "seconds": 0.2,
+        "seconds": 0.1,
         "trace_sha256": "b77bbee2d5a96ce3be0b25cddf8c551878d26e2ee6b104f2157acf0fa0cf3a3d"
       },
       "refutation_shape": [
@@ -2348,7 +2348,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK cccbdb-rot-methanol-acetone checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "9180fd3e7fea7178208a1b28c16e6d8cdc074be2d97bf2bb2b9b72e824a3bbdb"
       },
       "refutation_shape": [
@@ -2391,7 +2391,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK cccbdb-rot-benzene-methane checks",
-        "seconds": 0.3,
+        "seconds": 0.1,
         "trace_sha256": "2fa4b10046ce15fe3e0c8d490dce3c30e66f07db1a9302c06910cb19884792de"
       },
       "refutation_shape": [
@@ -2413,7 +2413,93 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "PHY-0061/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0061",
+      "title": "QM9 frozen prefix slice (gdb_1..gdb_48) thermochemistry and HOMO-LUMO gap recomputation",
+      "statement_en": "For each of 48 molecules (gdb_1..gdb_48) in a frozen 96-row prefix slice of the DeepChem QM9 CSV, two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298 + RT with RT = k_B*298.15/E_h = 0.0009441848676445... Hartree, and gap = LUMO - HOMO. A check is accepted iff the residual is within the sum of half-ULP rounding uncertainties propagated from the printed literals. QM9 computed level: B3LYP/6-31G(2df,p); values are computed, not experimental, and no uncertainty column exists.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "published QM9 decimals without an uncertainty column treated as half-ULP rounded literals; accepted iff |computed - published| <= u_computed + u_published, where u_published = half a unit in the target's last printed decimal place and u_computed is the same half-ULP uncertainty propagated through the expression (RT exact from SI k_B, T=298.15 K and CODATA 2022 E_h; E_h relative uncertainty 1.1e-12 negligible against the 1e-6 Hartree printed rounding band)",
+      "direction_rule": "agreement iff every registered QM9 printed-decimal identity is reproduced within the half-ULP rounding band; no exact-equality or truncation-prefix acceptance",
+      "cut_grid": "96 checks (48 molecules x 2 identities: H298-U298=RT and gap=LUMO-HOMO) of frozen QM9 prefix slice, group qm9-thermo-gap-gdb-1-to-48",
+      "backend": "python-decimal-rounding-band",
+      "n_supplied": 1,
+      "command": "python checker/test_qm9_thermo_gap_gdb_1_to_48.py --pinned-env v01",
+      "expected_output": "OK qm9-thermo-gap-gdb-1-to-48 checks=96 measured_ok=96",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK qm9-thermo-gap-gdb-1-to-48 checks",
+        "seconds": 0.1,
+        "trace_sha256": "e362a025f43aec3010bcc528ffd84941eeee0fcdb6cca47ff6b97118863198bc"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen QM9 prefix slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited QM9 printed values, changed theory-level attribution, or a residual outside the half-ULP propagated rounding band => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0061.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0062/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0062",
+      "title": "QM9 frozen prefix slice (gdb_49..gdb_96) thermochemistry and HOMO-LUMO gap recomputation",
+      "statement_en": "For each of 48 molecules (gdb_49..gdb_96) in a frozen 96-row prefix slice of the DeepChem QM9 CSV, two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298 + RT with RT = k_B*298.15/E_h = 0.0009441848676445... Hartree, and gap = LUMO - HOMO. A check is accepted iff the residual is within the sum of half-ULP rounding uncertainties propagated from the printed literals. QM9 computed level: B3LYP/6-31G(2df,p); values are computed, not experimental, and no uncertainty column exists.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "published QM9 decimals without an uncertainty column treated as half-ULP rounded literals; accepted iff |computed - published| <= u_computed + u_published, where u_published = half a unit in the target's last printed decimal place and u_computed is the same half-ULP uncertainty propagated through the expression (RT exact from SI k_B, T=298.15 K and CODATA 2022 E_h; E_h relative uncertainty 1.1e-12 negligible against the 1e-6 Hartree printed rounding band)",
+      "direction_rule": "agreement iff every registered QM9 printed-decimal identity is reproduced within the half-ULP rounding band; no exact-equality or truncation-prefix acceptance",
+      "cut_grid": "96 checks (48 molecules x 2 identities: H298-U298=RT and gap=LUMO-HOMO) of frozen QM9 prefix slice, group qm9-thermo-gap-gdb-49-to-96",
+      "backend": "python-decimal-rounding-band",
+      "n_supplied": 1,
+      "command": "python checker/test_qm9_thermo_gap_gdb_49_to_96.py --pinned-env v01",
+      "expected_output": "OK qm9-thermo-gap-gdb-49-to-96 checks=96 measured_ok=96",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK qm9-thermo-gap-gdb-49-to-96 checks",
+        "seconds": 0.1,
+        "trace_sha256": "676c94999b09ebe2c1fbff397ccd4705df492e2e88617961a488caea5f676bcc"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen QM9 prefix slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited QM9 printed values, changed theory-level attribution, or a residual outside the half-ULP propagated rounding band => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0062.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 60
+  "count": 62
 }
