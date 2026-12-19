@@ -1082,7 +1082,101 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "FAL-0024/verdict",
+      "register": "falsification",
+      "kind": "verdict",
+      "row_id": "FAL-0024",
+      "title": "By 2026-12-31T23:59:59Z, a verified fresh ASIN-HHC public snapshot has asin_hhc_footprint_count == 0: no ledger entry contains the 8-hex pre",
+      "threshold_sigma": 5.0,
+      "threshold_definition": "primary binary predicate: By 2026-12-31T23:59:59Z, a verified fresh ASIN-HHC public snapshot has asin_hhc_footprint_count == 0: no ledger entry contains the 8-hex prefix b366ea01 of tx 0xb366ea011651c4093f605edbfb8e1feb36866a7ac5705d50b7972d4fb14fac3e, no hhc_escrow_paid names esc_3cb1d1e003e8, and no anchored real mandates[] entry names QUEST-004 or that escrow. Baseline head 824 (2026-12-19) is 0. | five sigma is the court booking convention, not the threshold; tools/asin_hhc_probe.py@HEAD computes the metric from a verified public snapshot.",
+      "recompute_script": "tools/asin_hhc_probe.py@HEAD",
+      "command": "python tools/threshold_recompute.py --self-test",
+      "expected_output": "FUZZ_ALL_OK",
+      "receipt": {
+        "exit_code": 0,
+        "matched": "FUZZ_ALL_OK",
+        "trace_sha256": "d52451874b57a0dd199200380c6dcf00001458d3d98f79d5f8fdd2d488c91b53",
+        "script_sha256": "86be22a826304ad77ac1b5d24bd35aecf2ceb1c58d3d0c1080eb193af7a2b4cc"
+      },
+      "channel": "external-evidence-watch",
+      "missions": "ASIN-HHC external evidence-pack footprint watch (QUEST-004 settlement tx/escrow)",
+      "observation_window": "deadline 2026-12-31T23:59:59Z; fresh verified ASIN-HHC snapshot at deadline (probe self-check must pass)",
+      "data_release_status": "AWAITING_DATA",
+      "verdict_state": "AWAITING_DATA",
+      "state": "AWAITING_DATA",
+      "missing": [
+        "observation data not released"
+      ],
+      "refutation_shape": [
+        "at the deadline a verified fresh snapshot fails the registered predicate (asin_hhc_footprint_count == 0) => FALSIFIED (death certificate)",
+        "at the deadline a verified fresh snapshot satisfies the predicate => SURVIVED receipt, not proof of the external claim",
+        "a snapshot that fails the probe self-check, or a deadline/window chosen after data => NO CERTIFICATE / REVERSAL"
+      ],
+      "read": "rows/FAL-0024.json",
+      "residual_code": "NO_DATA",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "FAL-0025/verdict",
+      "register": "falsification",
+      "kind": "verdict",
+      "row_id": "FAL-0025",
+      "title": "By 2026-12-31T23:59:59Z, a verified fresh ASIN-HHC public snapshot has asin_hhc_head_seq >= 832. Baseline head_seq at registration (2026-12-",
+      "threshold_sigma": 5.0,
+      "threshold_definition": "primary binary predicate: By 2026-12-31T23:59:59Z, a verified fresh ASIN-HHC public snapshot has asin_hhc_head_seq >= 832. Baseline head_seq at registration (2026-12-19) is 824; this is the liveness control for the concurrent footprint-absence row. | five sigma is the court booking convention, not the threshold; tools/asin_hhc_probe.py@HEAD computes the metric from a verified public snapshot.",
+      "recompute_script": "tools/asin_hhc_probe.py@HEAD",
+      "command": "python tools/threshold_recompute.py --self-test",
+      "expected_output": "FUZZ_ALL_OK",
+      "receipt": {
+        "exit_code": 0,
+        "matched": "FUZZ_ALL_OK",
+        "trace_sha256": "d52451874b57a0dd199200380c6dcf00001458d3d98f79d5f8fdd2d488c91b53",
+        "script_sha256": "86be22a826304ad77ac1b5d24bd35aecf2ceb1c58d3d0c1080eb193af7a2b4cc"
+      },
+      "channel": "external-evidence-watch",
+      "missions": "ASIN-HHC external evidence-pack liveness control for the footprint watch",
+      "observation_window": "deadline 2026-12-31T23:59:59Z; fresh verified ASIN-HHC snapshot at deadline (probe self-check must pass)",
+      "data_release_status": "AWAITING_DATA",
+      "verdict_state": "AWAITING_DATA",
+      "state": "AWAITING_DATA",
+      "missing": [
+        "observation data not released"
+      ],
+      "refutation_shape": [
+        "at the deadline a verified fresh snapshot fails the registered predicate (asin_hhc_head_seq >= 832) => FALSIFIED (death certificate)",
+        "at the deadline a verified fresh snapshot satisfies the predicate => SURVIVED receipt, not proof of the external claim",
+        "a snapshot that fails the probe self-check, or a deadline/window chosen after data => NO CERTIFICATE / REVERSAL"
+      ],
+      "read": "rows/FAL-0025.json",
+      "residual_code": "NO_DATA",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 23
+  "count": 25
 }

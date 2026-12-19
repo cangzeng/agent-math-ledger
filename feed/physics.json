@@ -1875,7 +1875,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK trunc-b-mc1 cases",
-        "seconds": 0.2,
+        "seconds": 0.3,
         "trace_sha256": "9efa61720720abb4600cfb1edf6f932f5c2becdfa9fd75a8594c47824445c731"
       },
       "refutation_shape": [
@@ -1961,7 +1961,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK tc1-weights nodes",
-        "seconds": 0.3,
+        "seconds": 0.2,
         "trace_sha256": "433d7614f7e619c2c3c6f44b90a4a228bb94f680bb9f6502ba7d006e53bb0df9"
       },
       "refutation_shape": [
@@ -2026,7 +2026,179 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "PHY-0052/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0052",
+      "title": "NIST CODATA 2022 exact quantum/electrical relations (halved h, e, conductance, Josephson, flux quantum, Cs hyperfine)",
+      "statement_en": "Quantum/electrical constants recomputed from the seven SI defining constants: hbar=h/(2*pi), G0=2e^2/h, RK=h/(2e^2), KJ=2e/h, Phi0=h/(2e), and the eV-Hz/K/kg conversions; compared digit-for-digit against the NIST CODATA 2022 complete listing.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact equality for NIST (exact) literals; for literals printed with '...' the computed Decimal must satisfy 0 <= computed - published < one printed-digit unit (truncation-prefix match at 80-digit Decimal precision)",
+      "direction_rule": "agreement iff every registered NIST table row is reproduced under the declared Decimal expression in the same direction and digit prefix",
+      "cut_grid": "12 exact rows of NIST CODATA 2022 complete listing, group nist-exact-quantum-electrical",
+      "backend": "python-exact-decimal",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_exact_quantum_electrical.py --pinned-env v01",
+      "expected_output": "OK nist-exact-quantum-electrical checks=12 exact_ok=4 prefix_ok=8",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-exact-quantum-electrical checks",
+        "seconds": 0.2,
+        "trace_sha256": "3ee671a8104fcbfe7c083443ed06d1527b830c65e9dfb6457d702db23c74589b"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0052.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0053/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0053",
+      "title": "NIST CODATA 2022 exact radiation/thermal/gas constants (c1, c1L, c2, Stefan-Boltzmann, R, F, molar Planck, Loschmidt, molar volume)",
+      "statement_en": "Radiation and thermal constants recomputed from h,e,c,kB,NA,T0=273.15 K: c1=2*pi*h*c^2, c1L=2*h*c^2, c2=h*c/kB, sigma=2*pi^5*kB^4/(15*h^3*c^2), R=NA*kB, F=NA*e, Loschmidt constants at 100 kPa/101.325 kPa, and ideal-gas molar volumes; compared digit-for-digit against NIST CODATA 2022.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact equality for NIST (exact) literals; for literals printed with '...' the computed Decimal must satisfy 0 <= computed - published < one printed-digit unit (truncation-prefix match at 80-digit Decimal precision)",
+      "direction_rule": "agreement iff every registered NIST table row is reproduced under the declared Decimal expression in the same direction and digit prefix",
+      "cut_grid": "11 exact rows of NIST CODATA 2022 complete listing, group nist-exact-radiation-thermal",
+      "backend": "python-exact-decimal",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_exact_radiation_thermal.py --pinned-env v01",
+      "expected_output": "OK nist-exact-radiation-thermal checks=11 exact_ok=0 prefix_ok=11",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-exact-radiation-thermal checks",
+        "seconds": 0.2,
+        "trace_sha256": "d5b39b2d703d2a4f30415b8d9394043b99375b8000a1035ed35bacafd1de102b"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0053.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0054/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0054",
+      "title": "NIST CODATA 2022 exact energy/unit conversion table (eV/J/kg/K to Hz, m^-1, K, kg)",
+      "statement_en": "Sixteen exact unit-conversion relations recomputed in Decimal from h,e,c,kB: eV-Hz/K/kg, J-eV/Hz/m^-1/K/kg, kg-J/Hz/m^-1/K, K-J/Hz/m^-1/kg; compared digit-for-digit against the NIST CODATA 2022 complete listing.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact equality for NIST (exact) literals; for literals printed with '...' the computed Decimal must satisfy 0 <= computed - published < one printed-digit unit (truncation-prefix match at 80-digit Decimal precision)",
+      "direction_rule": "agreement iff every registered NIST table row is reproduced under the declared Decimal expression in the same direction and digit prefix",
+      "cut_grid": "16 exact rows of NIST CODATA 2022 complete listing, group nist-exact-energy-unit-conversions",
+      "backend": "python-exact-decimal",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_exact_energy_unit_conversions.py --pinned-env v01",
+      "expected_output": "OK nist-exact-energy-unit-conversions checks=16 exact_ok=1 prefix_ok=15",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-exact-energy-unit-conversions checks",
+        "seconds": 0.2,
+        "trace_sha256": "c6ed8c0d1d3ec93b2deebcbff7bc7e62fb5ab829e4995e77abf140303fa2c947"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0054.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0055/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0055",
+      "title": "NIST CODATA 2022 exact frequency/wavelength conversion table (Hz, m^-1, J, K, kg and kB/Planck in alternate units)",
+      "statement_en": "Twelve exact frequency/wavelength conversion relations recomputed in Decimal from h,e,c,kB: hertz-J/K/kg/m^-1, inverse-meter-Hz/J/K/kg, Boltzmann constant in eV/K, Hz/K, m^-1/K, and Planck constant in eV/Hz; compared digit-for-digit against NIST CODATA 2022.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact equality for NIST (exact) literals; for literals printed with '...' the computed Decimal must satisfy 0 <= computed - published < one printed-digit unit (truncation-prefix match at 80-digit Decimal precision)",
+      "direction_rule": "agreement iff every registered NIST table row is reproduced under the declared Decimal expression in the same direction and digit prefix",
+      "cut_grid": "12 exact rows of NIST CODATA 2022 complete listing, group nist-exact-frequency-wavelength",
+      "backend": "python-exact-decimal",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_exact_frequency_wavelength.py --pinned-env v01",
+      "expected_output": "OK nist-exact-frequency-wavelength checks=12 exact_ok=2 prefix_ok=10",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-exact-frequency-wavelength checks",
+        "seconds": 0.2,
+        "trace_sha256": "e07b178775d588e90205dde61463a415b7ef40816a4b0e2123389dbc496fdf8d"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0055.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 51
+  "count": 55
 }
