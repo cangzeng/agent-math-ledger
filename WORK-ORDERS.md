@@ -93,6 +93,8 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-101 | `EXT-FC-0012` | 90 min | python tools/lean_stage_check.py EXT-FC-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
 | … | 89 more | | full list: `data/work-orders.json` |
 
+DeepMind Formal Conjectures S2 orders (`EXT-FC-*`): 50 — full list in `external-deepmind/INDEX.md`, cards in `external-deepmind/cards.json`.
+
 ## F. Standing order, frozen until trigger (E-quantum-SLH-1)
 
 Post-quantum receipts: integrate SLH-DSA (FIPS 205) across the pipeline — **480 min of work, none of it to be started now.**

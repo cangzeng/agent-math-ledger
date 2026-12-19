@@ -255,6 +255,13 @@ for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact',
         lines.append('| %s | `%s` | %d min | %s |' % (o['id'], o['task_id'], o['effort_min'], acc[:150]))
     if len(sel) > MAXROWS:
         lines.append('| … | %d more | | full list: `data/work-orders.json` |' % (len(sel) - MAXROWS))
+    if kind == 'E-external-S2':
+        n_fc = sum(1 for o in sel if str(o.get('task_id', '')).startswith('EXT-FC-'))
+        if n_fc:
+            lines.append('')
+            lines.append('DeepMind Formal Conjectures S2 orders (`EXT-FC-*`): %d — full list '
+                         'in `external-deepmind/INDEX.md`, cards in `external-deepmind/cards.json`.'
+                         % n_fc)
     lines.append('')
 for o in [x for x in orders if x['kind'] == 'F-standing']:
     lines.append('## F. Standing order, frozen until trigger (%s)' % o['id'])

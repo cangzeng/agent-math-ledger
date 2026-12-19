@@ -25,14 +25,18 @@ pinned verbatim, so only the proof is an order.
    output is reproducible but the phrase is the author's. Replace it with the
    value the corpus or witness actually pins, cite it, and the card moves from
    weak to strict. This is the highest-value work in the repo.
-3. **Produce an artifact.** 29 slots are `ARTIFACT_OPEN`: the answer is unknown,
+3. **Produce an artifact.** 42 math slots are `ARTIFACT_OPEN`: the answer is unknown,
    the acceptance is already declared (`lean_build`, `proof_artifact`,
-   `construction_artifact`, `table_schema`, `recompute_run`, `judgement`).
-   Meet the predicate, attach `acceptance_check_output`, done.
+   `construction_artifact`, `table_schema`, `recompute_run`,
+   `proof_or_witness_artifact`, `proof_or_computation_artifact`).
+   Meet the predicate, attach `acceptance_check_output`, done. Full list in
+   `data/work-orders.json` (`kind: B-artifact`; 45 orders: 42 `ARTIFACT_OPEN` plus
+   3 `JUDGEMENT`).
 4. **Take an external card.** 51 OEIS pointers in `external/cards.json`
    (CC-BY-SA-4.0, credited per card) plus 50 DeepMind Formal Conjectures S2 orders
    in `external-deepmind/cards.json` (Apache-2.0 / CC-BY-4.0, pinned commit,
-   statement supplied upstream). Both use a two-stage acceptance: S1 states the
+   statement supplied upstream; human-readable index:
+   `external-deepmind/INDEX.md`). Both use a two-stage acceptance: S1 states the
    target, S2 proves it; for DeepMind S2 cards S1 is already supplied and only S2
    is an order. Judge with
    `python tools/lean_stage_check.py <card_id> <dir> --root .`.
