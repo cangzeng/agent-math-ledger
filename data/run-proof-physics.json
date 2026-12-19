@@ -1,9 +1,10 @@
 {
  "entries": {
   "PHY-0001/measure": {
+   "chain_note": null,
    "command_as_declared": "python checker/test_fano_direction.py --pinned-env v01",
-   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe\" checker/test_fano_direction.py --pinned-env v01",
-   "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\scan-agent-physics-ledger\\agent-physics-ledger-main",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_fano_direction.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
    "exit_code": 0,
    "failure_reason": null,
@@ -16,34 +17,162 @@
     "matched_expected_phrase": "OK fano-symmetry points"
    },
    "row_id": "PHY-0001",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "PHY-0001/measure"
   },
   "PHY-0002/measure": {
+   "chain_note": null,
    "command_as_declared": "python checker/test_mixed_court_admission.py --pinned-env v01",
-   "command_as_run": "python checker/test_mixed_court_admission.py --pinned-env v01",
-   "cwd": "D:\\Doubao工作区\\2026-12-09\\agent-math-ledger-施工包\\scan-agent-physics-ledger\\agent-physics-ledger-main",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_mixed_court_admission.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
    "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
    "exit_code": 0,
    "failure_reason": null,
-   "interpreter_note": "host python 3.13.16; no python3 alias",
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
    "last_line": "OK mixed-court-admission instances=64 false_accept=0 false_reject=0",
    "matched_expected_phrase": "OK mixed-court-admission instances",
-   "output_sha256": "8fee7972405d6c092debfdcae0e9ef23fdb7f7dd5032683ff0303b14a8159498",
+   "output_sha256": "e82f1494fb6034acc3a14ec1a44e1715d876da57fe2c7ed0b135dd6019e4e4bb",
    "replay": {
     "exit_code": 0,
     "matched_expected_phrase": "OK mixed-court-admission instances"
    },
    "row_id": "PHY-0002",
-   "seconds": 0.5,
+   "seconds": 0.3,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "PHY-0002/measure"
+  },
+  "PHY-0003/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_independent_entropy.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_independent_entropy.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "trace_sha256=ea8cb3b9b536d738f7dc80cc10624d919ecb84a4266dabd9498b1ca88ad4ddd1",
+   "matched_expected_phrase": "OK independent-entropy points",
+   "output_sha256": "d9acc72d8035c12658a660f86c9525f65c5b5c181337598879478edb14743f99",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK independent-entropy points"
+   },
+   "row_id": "PHY-0003",
+   "seconds": 9.5,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0003/measure"
+  },
+  "PHY-0048/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_trunc_b_mc1.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_trunc_b_mc1.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK trunc-b-mc1 cases=5 nstar=3,5,9,17,33 excess_ok=5",
+   "matched_expected_phrase": "OK trunc-b-mc1 cases",
+   "output_sha256": "9efa61720720abb4600cfb1edf6f932f5c2becdfa9fd75a8594c47824445c731",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK trunc-b-mc1 cases"
+   },
+   "row_id": "PHY-0048",
+   "seconds": 0.2,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0048/measure"
+  },
+  "PHY-0049/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_trunc_b_mc2.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_trunc_b_mc2.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK trunc-b-mc2 scales=4 cap=3.14,314.16,31415.93,3141592.65 density_ok=4",
+   "matched_expected_phrase": "OK trunc-b-mc2 scales",
+   "output_sha256": "5808fc6a286b7c478575bced0eec1da5e6eb5616d832950c4176e294f872a809",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK trunc-b-mc2 scales"
+   },
+   "row_id": "PHY-0049",
+   "seconds": 0.2,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0049/measure"
+  },
+  "PHY-0050/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_tc1_weights.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_tc1_weights.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK tc1-weights nodes=12 edges=11 cone_pass=11 naive_pass=10 cone_min=e4:+0.1133 naive_reject=e10:-0.4463",
+   "matched_expected_phrase": "OK tc1-weights nodes",
+   "output_sha256": "433d7614f7e619c2c3c6f44b90a4a228bb94f680bb9f6502ba7d006e53bb0df9",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK tc1-weights nodes"
+   },
+   "row_id": "PHY-0050",
+   "seconds": 0.3,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0050/measure"
+  },
+  "PHY-0051/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_tc1_closure_homology.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_tc1_closure_homology.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK tc1-closure subsets=4096 sizes=1,7,23,55,106,170,262,336,448,512,640,512,1024 ledger=9.5582 beta1=4 flag_beta1=2",
+   "matched_expected_phrase": "OK tc1-closure subsets",
+   "output_sha256": "c46948e8f141748a398a0dfcf406f4ae35abb67c0354522e62fa68e1967311a3",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK tc1-closure subsets"
+   },
+   "row_id": "PHY-0051",
+   "seconds": 0.3,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0051/measure"
   }
+ },
+ "env_digest": {
+  "digest": "3dcf41668dd0bbf4",
+  "parts": [
+   "py=3.13.16",
+   "impl=CPython",
+   "plat=Windows-11-10.0.26300-SP0",
+   "machine=AMD64",
+   "numpy=2.5.5",
+   "sympy=1.14.0",
+   "scipy=absent"
+  ]
  },
  "host": "win32",
  "note": "one row per card claiming ADMISSIBLE; exit 0 and a matched phrase from the declared expected_output are the two conditions make_tasks accepts",

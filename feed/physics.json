@@ -59,29 +59,17 @@
       "width_class": null
     },
     {
-      "card_id": "PHY-0003/measure",
+      "card_id": "PHY-0003/closed",
       "register": "physics",
       "kind": "measurement",
       "row_id": "PHY-0003",
       "title": "Independent-implementation agreement on a pinned binary entropy schedule",
       "statement_en": "Two implementations with no shared arithmetic path, evaluated on the frozen binary entropy schedule h2(p) for p in a registered finite rational grid, agree within the registered tolerance; disagreement is an implementation-layer leak (Judgment 0 section 4.3 second layer).",
-      "frozen_window": "2026-12-05T00:00:00Z/2026-12-12T00:00:00Z",
-      "tolerance_band": "2^-57 absolute on the interval enclosure each path returns; agreement = the two enclosures intersect. Each path truncates its series at 2^-58, so the band is a consequence of the truncation, not a number fitted to a reading",
-      "direction_rule": "agreement = the two rational interval enclosures intersect at each frozen grid point",
-      "cut_grid": "p = k/1000 for k=1..999 (all rational points)",
-      "backend": "python-fraction-vs-integer-log-rational",
-      "n_supplied": 2,
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
       "command": null,
-      "expected_output": null,
-      "state": "MATERIAL_DEBT",
-      "missing": [
-        "no recorded clean-clone run in data/run-proof-physics.json"
-      ],
-      "receipt": null,
-      "refutation_shape": [
-        "any p on the frozen rational grid where the two implementations differ beyond tolerance => FALSIFIED",
-        "a source retraction of the independent-implementation discipline => overturn via new certificate"
-      ],
+      "missing": [],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/PHY-0003.json",
       "residual_code": null,
       "premise_account": {
@@ -1866,7 +1854,179 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "PHY-0048/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0048",
+      "title": "Finite-capacity cutoff arithmetic n*=C+1 and excess 2^C (Truncation B, machine check one)",
+      "statement_en": "For finite capacity C bits, the first indistinguishable level satisfies n*=C+1 and the state-number excess is 2^C; at C in {2,4,8,16,32}: n* = 3,5,9,17,33 and excess = 4,16,256,65536,4294967296.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact integer equality on all five C values (no tolerance)",
+      "direction_rule": "agreement iff computed (n*, excess) equals the registered table for every C in {2,4,8,16,32}",
+      "cut_grid": "C in {2,4,8,16,32}, five finite cases",
+      "backend": "python-exact-integer",
+      "n_supplied": 1,
+      "command": "python checker/test_trunc_b_mc1.py --pinned-env v01",
+      "expected_output": "OK trunc-b-mc1 cases=5 nstar=3,5,9,17,33 excess_ok=5",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK trunc-b-mc1 cases",
+        "seconds": 0.2,
+        "trace_sha256": "9efa61720720abb4600cfb1edf6f932f5c2becdfa9fd75a8594c47824445c731"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0048.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0049/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0049",
+      "title": "Area-type capacity bound pi*R^2 and density 3/(4R) at four scales (Truncation B, machine check two)",
+      "statement_en": "For an area-type capacity upper bound proportional to R^2 and volume proportional to R^3, registered readings at R in {1,10,100,1000} are capacity 3.14, 314.16, 31415.93, 3141592.65 and information density 0.750000, 0.075000, 0.007500, 0.000750, strictly decreasing and bounded.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "round-to-2dp capacity and round-to-6dp density exact on four registered scales",
+      "direction_rule": "agreement iff capacity rounded to 2 decimals and density rounded to 6 decimals equal the registered readings and density is strictly decreasing",
+      "cut_grid": "R in {1,10,100,1000}",
+      "backend": "python-float-2dp-6dp",
+      "n_supplied": 1,
+      "command": "python checker/test_trunc_b_mc2.py --pinned-env v01",
+      "expected_output": "OK trunc-b-mc2 scales=4 cap=3.14,314.16,31415.93,3141592.65 density_ok=4",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK trunc-b-mc2 scales",
+        "seconds": 0.2,
+        "trace_sha256": "5808fc6a286b7c478575bced0eec1da5e6eb5616d832950c4176e294f872a809"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0049.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0050/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0050",
+      "title": "Two weight schemes and edge-wise residual table for the 12-node 11-hyperedge running example (Cartography 1, Tables 1-2)",
+      "statement_en": "On the running example (12 nodes, 11 hyperedges), cone weights Nv=|cone(v)|+1 pass all 11 hyperedges with minimum residual +0.1133 at e4; naive incidence weights Nv=2+incidences pass 10 and reject e10 with residual -0.4463, with e4 and e9 on the zero boundary 0.0000.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "weights and residuals match registered 4-decimal readings within 5.5e-5",
+      "direction_rule": "agreement iff all 12 node weights under both schemes and all 11 residuals match the tables within band; pass counts are 11/11 and 10/11",
+      "cut_grid": "12 nodes and 11 hyperedges of the running example Tex; two schemes",
+      "backend": "python-float-4dp",
+      "n_supplied": 1,
+      "command": "python checker/test_tc1_weights.py --pinned-env v01",
+      "expected_output": "OK tc1-weights nodes=12 edges=11 cone_pass=11 naive_pass=10 cone_min=e4:+0.1133 naive_reject=e10:-0.4463",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK tc1-weights nodes",
+        "seconds": 0.3,
+        "trace_sha256": "433d7614f7e619c2c3c6f44b90a4a228bb94f680bb9f6502ba7d006e53bb0df9"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0050.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0051/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0051",
+      "title": "Closure-size distribution, ledger identity, and GF(2) beta1 readings (Cartography 1, Appendix A.4-A.5)",
+      "statement_en": "On the 12-node running example: the 4096 subsets have closure-size distribution 1,7,23,55,106,170,262,336,448,512,640,512,1024; the two-path global ledger equals 9.5582 (error <1e-9); the hyperedge-filled complex has n1=19, n2=4, rank d1=11, rank d2=4, beta1=4; the flag complex has n2=6, rank d2=6, beta1=2.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "exact equality on closure distribution, ranks and beta1; ledger equality absolute error < 1e-9",
+      "direction_rule": "agreement iff all four registered readings (closure sizes, ledger value 9.5582, beta1=4, flag beta1=2) match exactly within 5.5e-5 for the 4-decimal ledger",
+      "cut_grid": "all 4096 subsets of the 12 nodes; hyperedge-filled and flag 2-simplices as defined in Appendix A.5",
+      "backend": "python-exact-combinatorial-gf2",
+      "n_supplied": 1,
+      "command": "python checker/test_tc1_closure_homology.py --pinned-env v01",
+      "expected_output": "OK tc1-closure subsets=4096 sizes=1,7,23,55,106,170,262,336,448,512,640,512,1024 ledger=9.5582 beta1=4 flag_beta1=2",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK tc1-closure subsets",
+        "seconds": 0.3,
+        "trace_sha256": "c46948e8f141748a398a0dfcf406f4ae35abb67c0354522e62fa68e1967311a3"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
+        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0051.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 47
+  "count": 51
 }
