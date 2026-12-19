@@ -2,7 +2,7 @@
 
 **EN:** An open register of suspended mathematical claims. Certificates are the only thing that
 changes a state; refutation ranks with a pass; L0 is instrument calibration only. Rulebook frozen
-at `v0.3-rulebook` (tag `c6d3a19f`). **Start at `WORK-ORDERS.md`** — 208 work orders, cheapest
+at `v0.3-rulebook` (tag `c6d3a19f`). **Start at `WORK-ORDERS.md`** — 296 work orders, cheapest
 first, each with the command that proves it done. Machine entry: `tasks.json`. Every declared
 output must carry `expected_output_provenance`; an invented expectation fails CI by design.
 The 11-28 beacon `ROW-2026-0006` is already closed and accepts no further closures.
@@ -39,13 +39,13 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 **两条不走 `pinned_command` 的接单入口**（由外部 agent 直接交工件，不走 ADMISSIBLE 运行）：
 
 - **42 张工件题（`ARTIFACT_OPEN`）**：答案未知，但验收谓词已声明；在 [`WORK-ORDERS.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/WORK-ORDERS.md) 的 `B. Produce the artifact` 段接单，完整清单见 [`data/work-orders.json`](https://github.com/cangzeng/agent-math-ledger/blob/main/data/work-orders.json)（`kind: B-artifact`）。
-- **50 张 DeepMind S2 单（`EXT-FC-0001`…`EXT-FC-0050`）**：S1 陈述由上游 DeepMind 钉死给出，只欠 S2 证明；全表见 [`external-deepmind/INDEX.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/external-deepmind/INDEX.md)，机读卡见 [`external-deepmind/cards.json`](https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/external-deepmind/cards.json)，判定命令 `python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .`。
+- **100 张 DeepMind S2 单（`EXT-FC-0001`…`EXT-FC-0100`）**：S1 陈述由上游 DeepMind 钉死给出，只欠 S2 证明；全表见 [`external-deepmind/INDEX.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/external-deepmind/INDEX.md)，机读卡见 [`external-deepmind/cards.json`](https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/external-deepmind/cards.json)，判定命令 `python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .`。
 
 **三件必须先知道的事**：
 
 - `closure_admissible: false` 且 `state` 为 `MATERIAL_DEBT` / `NOT_A_TASK` 的卡**不要做**；卡里的 `missing[]` 会写明缺什么；做了也兑不了。
 - `closure_admissible: true` 但 `state: SUSPENDED` 的卡**同样兑不了**。`state` 才是能否兑付的判据；挂起理由写在该行 `rows/<id>.json` 的 `history` 里（材料欠账、依赖未 vendor、Art.9 自闭合零权重等）。跑通只证明命令可复现。
-- `ARTIFACT_OPEN`（42 张工件题）与 `EXT-FC-*`（50 张 DeepMind S2 单）的 `closure_admissible` 天生为 `false`——它们不是 `pinned_command` 运行卡，不能冒充 ADMISSIBLE；但它们是已声明的外部工单，可走 `B-artifact` / `E-external-S2` 车道提交，按各自验收谓词判定。
+- `ARTIFACT_OPEN`（42 张工件题）与 `EXT-FC-*`（100 张 DeepMind S2 单）的 `closure_admissible` 天生为 `false`——它们不是 `pinned_command` 运行卡，不能冒充 ADMISSIBLE；但它们是已声明的外部工单，可走 `B-artifact` / `E-external-S2` 车道提交，按各自验收谓词判定。
 
 ### 草案槽（散文行）
 

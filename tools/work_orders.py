@@ -13,6 +13,18 @@ from collections import Counter
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 tasks = json.load(open(os.path.join(ROOT, 'tasks.json'), encoding='utf-8'))
 cards = tasks['cards']
+PHYS_FEED = None
+if '--physics' in sys.argv:
+    i = sys.argv.index('--physics')
+    if i + 1 < len(sys.argv):
+        PHYS_FEED = sys.argv[i + 1]
+if not PHYS_FEED:
+    cand = os.path.join(ROOT, '..', 'agent-physics-ledger', 'feed', 'agent-physics.json')
+    if os.path.isfile(cand):
+        PHYS_FEED = cand
+phys_cards = []
+if PHYS_FEED and os.path.isfile(PHYS_FEED):
+    phys_cards = json.load(open(PHYS_FEED, encoding='utf-8')).get('cards', [])
 
 EFFORT = {'lean_build': 90, 'proof_artifact': 120, 'construction_artifact': 75,
           'table_schema': 45, 'recompute_run': 30, 'judgement': 40}
@@ -31,7 +43,7 @@ def add(kind, c, do, accept, forbidden, effort):
         'row_id': c.get('row_id'),
         'slot_id': c.get('slot_id'),
         'state': c.get('status') or c.get('state'),
-        'statement': (c.get('statement_en') or c.get('statement_zh') or '')[:200],
+        'statement': (c.get('statement_en') or c.get('statement_zh') or c.get('statement') or '')[:200],
         'do': do,
         'accept': accept,
         'forbidden': forbidden,
@@ -70,6 +82,43 @@ for c in cards:
             'A quote must occur verbatim in the cited file; paraphrases are refused by the checker. '
             'Never widen the expectation to whatever the script prints today.',
             30)
+
+# --- R: every ADMISSIBLE card is runnable and carries a visible run order ---
+for c in cards:
+    if c.get('status') != 'ADMISSIBLE':
+        continue
+    add('R-runnable', c,
+        'Run the pinned command on a clean checkout: %s . If it exits 0 and prints the declared '
+        'phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure '
+        'verbatim and leave the card alone.' % (c.get('pinned_command') or '<pinned command>'),
+        'exit 0 and output contains %r; receipt format: python tools/run_proof.py <clean-root>'
+        % ((c.get('expected_output') or '')[:160]),
+        'Do not edit expected_output, the checker, or the frozen inputs to make the run pass; '
+        'an edited receipt is a failed submission.',
+        15)
+
+for c in phys_cards:
+    if c.get('state') != 'ADMISSIBLE':
+        continue
+    pc = {
+        'task_id': c.get('card_id'),
+        'row_id': c.get('row_id'),
+        'state': c.get('state'),
+        'statement': c.get('statement_en') or c.get('statement'),
+        'pinned_command': c.get('command'),
+        'expected_output': c.get('expected_output'),
+        'register': 'physics',
+        'read': c.get('read'),
+    }
+    add('R-runnable', pc,
+        'From ../agent-physics-ledger run the pinned command on a clean checkout: %s . Submit '
+        'exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.'
+        % (c.get('command') or '<pinned command>'),
+        'exit 0 and output contains %r; checker source: %s'
+        % ((c.get('expected_output') or '')[:160], c.get('read') or 'rows/'),
+        'Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty '
+        'columns to make the run pass; a run cannot substitute for a certificate.',
+        15)
 
 # --- B: artifact slots (answer unknown, acceptance declared) ----------------
 for c in cards:
@@ -211,7 +260,8 @@ with open(os.path.join(ROOT, 'data', 'work-orders.json'), 'w', encoding='utf-8',
     json.dump(doc, f, ensure_ascii=False, indent=2)
     f.write('\n')
 
-TITLES = {'C-run-once': 'C. One honest run from ADMISSIBLE',
+TITLES = {'R-runnable': 'R. Runnable cards: run the pinned command and submit the receipt',
+          'C-run-once': 'C. One honest run from ADMISSIBLE',
           'C-ratify-queue': 'C. Draft queue: registrar property, not agent work',
           'A-provenance': 'A. Upgrade provenance: weak -> strict',
           'B-artifact': 'B. Artifact orders: answer unknown, acceptance declared',
@@ -241,7 +291,7 @@ lines.append('2. A quote is checked verbatim against the cited file, and the exp
 lines.append('3. If the command does not print the declared value, the finding is "the command is '
              'wrong" or "the claim is wrong" — never "redefine the target".')
 lines.append('')
-for kind in ('C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact',
+for kind in ('R-runnable', 'C-run-once', 'C-ratify-queue', 'A-provenance', 'B-artifact',
              'E-external-S1', 'E-external-S2'):
     sel = [o for o in orders if o['kind'] == kind]
     if not sel:

@@ -1,21 +1,22 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-19T07:35:20.313629+00:00",
+  "generated_at": "2026-12-19T09:35:50.167100+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "counts": {
-    "orders": 208,
+    "orders": 296,
     "by_kind": {
       "C-run-once": 1,
+      "R-runnable": 38,
       "E-external-S1": 51,
       "A-provenance": 8,
       "B-artifact": 45,
-      "E-external-S2": 101,
+      "E-external-S2": 151,
       "C-ratify-queue": 1,
       "F-standing": 1
     },
-    "total_effort_hours": 245.8
+    "total_effort_hours": 330.2
   },
   "acceptance_gate": "python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal",
   "orders": [
@@ -34,6 +35,500 @@
     },
     {
       "id": "WO-002",
+      "kind": "R-runnable",
+      "task_id": "PHY-0048/measure",
+      "row_id": "PHY-0048",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For finite capacity C bits, the first indistinguishable level satisfies n*=C+1 and the state-number excess is 2^C; at C in {2,4,8,16,32}: n* = 3,5,9,17,33 and excess = 4,16,256,65536,4294967296.",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_trunc_b_mc1.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK trunc-b-mc1 cases=5 nstar=3,5,9,17,33 excess_ok=5'; checker source: rows/PHY-0048.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-003",
+      "kind": "R-runnable",
+      "task_id": "PHY-0049/measure",
+      "row_id": "PHY-0049",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For an area-type capacity upper bound proportional to R^2 and volume proportional to R^3, registered readings at R in {1,10,100,1000} are capacity 3.14, 314.16, 31415.93, 3141592.65 and information de",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_trunc_b_mc2.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK trunc-b-mc2 scales=4 cap=3.14,314.16,31415.93,3141592.65 density_ok=4'; checker source: rows/PHY-0049.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-004",
+      "kind": "R-runnable",
+      "task_id": "PHY-0050/measure",
+      "row_id": "PHY-0050",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "On the running example (12 nodes, 11 hyperedges), cone weights Nv=|cone(v)|+1 pass all 11 hyperedges with minimum residual +0.1133 at e4; naive incidence weights Nv=2+incidences pass 10 and reject e10",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_tc1_weights.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK tc1-weights nodes=12 edges=11 cone_pass=11 naive_pass=10 cone_min=e4:+0.1133 naive_reject=e10:-0.4463'; checker source: rows/PHY-0050.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-005",
+      "kind": "R-runnable",
+      "task_id": "PHY-0051/measure",
+      "row_id": "PHY-0051",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "On the 12-node running example: the 4096 subsets have closure-size distribution 1,7,23,55,106,170,262,336,448,512,640,512,1024; the two-path global ledger equals 9.5582 (error <1e-9); the hyperedge-fi",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_tc1_closure_homology.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK tc1-closure subsets=4096 sizes=1,7,23,55,106,170,262,336,448,512,640,512,1024 ledger=9.5582 beta1=4 flag_beta1=2'; checker source: rows/PHY-0051.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-006",
+      "kind": "R-runnable",
+      "task_id": "PHY-0052/measure",
+      "row_id": "PHY-0052",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Quantum/electrical constants recomputed from the seven SI defining constants: hbar=h/(2*pi), G0=2e^2/h, RK=h/(2e^2), KJ=2e/h, Phi0=h/(2e), and the eV-Hz/K/kg conversions; compared digit-for-digit agai",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_exact_quantum_electrical.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-exact-quantum-electrical checks=12 exact_ok=4 prefix_ok=8'; checker source: rows/PHY-0052.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-007",
+      "kind": "R-runnable",
+      "task_id": "PHY-0053/measure",
+      "row_id": "PHY-0053",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Radiation and thermal constants recomputed from h,e,c,kB,NA,T0=273.15 K: c1=2*pi*h*c^2, c1L=2*h*c^2, c2=h*c/kB, sigma=2*pi^5*kB^4/(15*h^3*c^2), R=NA*kB, F=NA*e, Loschmidt constants at 100 kPa/101.325 ",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_exact_radiation_thermal.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-exact-radiation-thermal checks=11 exact_ok=0 prefix_ok=11'; checker source: rows/PHY-0053.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-008",
+      "kind": "R-runnable",
+      "task_id": "PHY-0054/measure",
+      "row_id": "PHY-0054",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Sixteen exact unit-conversion relations recomputed in Decimal from h,e,c,kB: eV-Hz/K/kg, J-eV/Hz/m^-1/K/kg, kg-J/Hz/m^-1/K, K-J/Hz/m^-1/kg; compared digit-for-digit against the NIST CODATA 2022 comple",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_exact_energy_unit_conversions.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-exact-energy-unit-conversions checks=16 exact_ok=1 prefix_ok=15'; checker source: rows/PHY-0054.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-009",
+      "kind": "R-runnable",
+      "task_id": "PHY-0055/measure",
+      "row_id": "PHY-0055",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Twelve exact frequency/wavelength conversion relations recomputed in Decimal from h,e,c,kB: hertz-J/K/kg/m^-1, inverse-meter-Hz/J/K/kg, Boltzmann constant in eV/K, Hz/K, m^-1/K, and Planck constant in",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_exact_frequency_wavelength.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-exact-frequency-wavelength checks=12 exact_ok=2 prefix_ok=10'; checker source: rows/PHY-0055.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-010",
+      "kind": "R-runnable",
+      "task_id": "PHY-0056/measure",
+      "row_id": "PHY-0056",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Four uncertainty-aware recomputations of the 2022 CODATA measured relations: epsilon0 = e^2/(2 alpha h c), mu0 = 2 alpha h/(e^2 c), epsilon0 = 1/(mu0 c^2), mu0 = 1/(epsilon0 c^2); accepted iff the res",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_measured_alpha_vacuum.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-measured-alpha-vacuum checks=4 measured_ok=4'; checker source: rows/PHY-0056.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-011",
+      "kind": "R-runnable",
+      "task_id": "PHY-0057/measure",
+      "row_id": "PHY-0057",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "Two uncertainty-aware recomputations of the 2022 CODATA measured relations: Bohr radius a0 = h/(2 pi alpha m_e c), Rydberg constant R_inf = alpha^2 m_e c/(2 h); accepted iff residual lies within the s",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_measured_atom_recoil.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK nist-measured-atom-recoil checks=2 measured_ok=2'; checker source: rows/PHY-0057.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-012",
+      "kind": "R-runnable",
+      "task_id": "PHY-0058/measure",
+      "row_id": "PHY-0058",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules, four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experimental rotational constants and produc",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_water_formaldehyde.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-water-formaldehyde checks=8 measured_ok=8'; checker source: rows/PHY-0058.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-013",
+      "kind": "R-runnable",
+      "task_id": "PHY-0059/measure",
+      "row_id": "PHY-0059",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules, four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experimental rotational constants and produc",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_methanol_acetone.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-methanol-acetone checks=8 measured_ok=8'; checker source: rows/PHY-0059.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-014",
+      "kind": "R-runnable",
+      "task_id": "PHY-0060/measure",
+      "row_id": "PHY-0060",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules, four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experimental rotational constants and produc",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_benzene_methane.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-benzene-methane checks=8 measured_ok=8'; checker source: rows/PHY-0060.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-015",
+      "kind": "R-runnable",
+      "task_id": "PHY-0061/measure",
+      "row_id": "PHY-0061",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of 48 molecules (gdb_1..gdb_48) in a frozen 96-row prefix slice of the DeepChem QM9 CSV, two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298 + RT with RT = k_B*298.",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_qm9_thermo_gap_gdb_1_to_48.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK qm9-thermo-gap-gdb-1-to-48 checks=96 measured_ok=96'; checker source: rows/PHY-0061.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-016",
+      "kind": "R-runnable",
+      "task_id": "PHY-0062/measure",
+      "row_id": "PHY-0062",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of 48 molecules (gdb_49..gdb_96) in a frozen 96-row prefix slice of the DeepChem QM9 CSV, two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298 + RT with RT = k_B*298",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_qm9_thermo_gap_gdb_49_to_96.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK qm9-thermo-gap-gdb-49-to-96 checks=96 measured_ok=96'; checker source: rows/PHY-0062.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-017",
+      "kind": "R-runnable",
+      "task_id": "PHY-0063/measure",
+      "row_id": "PHY-0063",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3CH2OH (Ethanol), NH3 (Ammonia)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experime",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_ethanol_ammonia.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-ethanol-ammonia checks=8 measured_ok=8'; checker source: rows/PHY-0063.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-018",
+      "kind": "R-runnable",
+      "task_id": "PHY-0064/measure",
+      "row_id": "PHY-0064",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (C2H6 (Ethane), C2H4 (Ethylene)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experimenta",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_ethane_ethylene.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-ethane-ethylene checks=8 measured_ok=8'; checker source: rows/PHY-0064.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-019",
+      "kind": "R-runnable",
+      "task_id": "PHY-0065/measure",
+      "row_id": "PHY-0065",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (C3H8 (Propane), CH2CHCH3 (Propene)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB experim",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_propane_propene.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-propane-propene checks=8 measured_ok=8'; checker source: rows/PHY-0065.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-020",
+      "kind": "R-runnable",
+      "task_id": "PHY-0066/measure",
+      "row_id": "PHY-0066",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3OCH3 (Dimethyl ether), CH3CHO (Acetaldehyde)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen C",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_dimethyl_ether_acetaldehyde.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-dimethyl-ether-acetaldehyde checks=8 measured_ok=8'; checker source: rows/PHY-0066.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-021",
+      "kind": "R-runnable",
+      "task_id": "PHY-0067/measure",
+      "row_id": "PHY-0067",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3NH2 (methyl amine), HCOOH (Formic acid)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBDB",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_methylamine_formic_acid.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-methylamine-formic-acid checks=8 measured_ok=8'; checker source: rows/PHY-0067.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-022",
+      "kind": "R-runnable",
+      "task_id": "PHY-0068/measure",
+      "row_id": "PHY-0068",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of 48 molecules (gdb_97..gdb_144) in a frozen slice of the DeepChem QM9 CSV (HTTP range 0-50000, selected ids), two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298 ",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_qm9_thermo_gap_gdb_97_to_144.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK qm9-thermo-gap-gdb-97-to-144 checks=96 measured_ok=96'; checker source: rows/PHY-0068.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-023",
+      "kind": "R-runnable",
+      "task_id": "PHY-0069/measure",
+      "row_id": "PHY-0069",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of 48 molecules (gdb_145..gdb_192) in a frozen slice of the DeepChem QM9 CSV (HTTP range 0-50000, selected ids), two printed-decimal identities are recomputed in 80-digit Decimal: H298 = U298",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_qm9_thermo_gap_gdb_145_to_192.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK qm9-thermo-gap-gdb-145-to-192 checks=96 measured_ok=96'; checker source: rows/PHY-0069.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-024",
+      "kind": "R-runnable",
+      "task_id": "PHY-0070/measure",
+      "row_id": "PHY-0070",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3CH(CH3)CH3 (Isobutane), C3H6 (Cyclopropane)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CC",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_isobutane_cyclopropane.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-isobutane-cyclopropane checks=8 measured_ok=8'; checker source: rows/PHY-0070.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-025",
+      "kind": "R-runnable",
+      "task_id": "PHY-0071/measure",
+      "row_id": "PHY-0071",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (C2H4O (Ethylene oxide), CH3COOH (Acetic acid)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCC",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_ethylene_oxide_acetic_acid.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-ethylene-oxide-acetic-acid checks=8 measured_ok=8'; checker source: rows/PHY-0071.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-026",
+      "kind": "R-runnable",
+      "task_id": "PHY-0072/measure",
+      "row_id": "PHY-0072",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3OCHO (methyl formate), CH3NHCH3 (Dimethylamine)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the froze",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_methyl_formate_dimethylamine.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-methyl-formate-dimethylamine checks=8 measured_ok=8'; checker source: rows/PHY-0072.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-027",
+      "kind": "R-runnable",
+      "task_id": "PHY-0073/measure",
+      "row_id": "PHY-0073",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3NO2 (Methane, nitro-), CH2Cl2 (Methylene chloride)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the fr",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_nitromethane_dichloromethane.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-nitromethane-dichloromethane checks=8 measured_ok=8'; checker source: rows/PHY-0073.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-028",
+      "kind": "R-runnable",
+      "task_id": "PHY-0074/measure",
+      "row_id": "PHY-0074",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3CCH (propyne), CH3CH2Cl (Ethyl chloride)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCBD",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_propyne_ethyl_chloride.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-propyne-ethyl-chloride checks=8 measured_ok=8'; checker source: rows/PHY-0074.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-029",
+      "kind": "R-runnable",
+      "task_id": "PHY-0075/measure",
+      "row_id": "PHY-0075",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For each of two molecules (CH3CH2NH2 (Ethylamine), CH3CN (Acetonitrile)), four identities A=K3/(B*C*I), B=K3/(A*C*I), C=K3/(A*B*I), I=K3/(A*B*C) are recomputed in 80-digit Decimal from the frozen CCCB",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_cccbdb_rot_ethylamine_acetonitrile.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK cccbdb-rot-ethylamine-acetonitrile checks=8 measured_ok=8'; checker source: rows/PHY-0075.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-030",
+      "kind": "R-runnable",
+      "task_id": "PHY-0076/measure",
+      "row_id": "PHY-0076",
+      "slot_id": null,
+      "state": "ADMISSIBLE",
+      "statement": "For the pendulum system x' = v, v' = -sin(x) with initial box (x(0), v(0)) in [2,3] x [2,3] (the smallest interval vector containing the line segment x'(0) = 5 - x(0)), a degree-12 Taylor interval int",
+      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_capd_pendulum_s2.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
+      "accept": "exit 0 and output contains 'OK capd-pendulum-s2 checks=2 contained=2 s2_x=[4.846172,10.624846] s2_v=[0.634196,4.818377]'; checker source: rows/PHY-0076.json",
+      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-031",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0012/T3-hunt-P12",
+      "row_id": "ROW-2026-0012",
+      "slot_id": "T3-hunt-P12",
+      "state": "ADMISSIBLE",
+      "statement": "Hunt the planted defective Lucas-Lehmer trace: locate the interior value that was altered.",
+      "do": "Run the pinned command on a clean checkout: python3 checker/hunt_p12.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'DEFECT FOUND: interior value altered'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-032",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0013/T3-hunt-P13",
+      "row_id": "ROW-2026-0013",
+      "slot_id": "T3-hunt-P13",
+      "state": "ADMISSIBLE",
+      "statement": "Hunt the planted budget-tuple defect: identify which Art. 4 instantiation is missing.",
+      "do": "Run the pinned command on a clean checkout: python3 checker/hunt_p13.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'DEFECT FOUND: budget tuple missing field(s): [k]'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-033",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0017/T3-hunt-P17",
+      "row_id": "ROW-2026-0017",
+      "slot_id": "T3-hunt-P17",
+      "state": "ADMISSIBLE",
+      "statement": "Hunt the planted lane-poisoning defect: identify the forged external closure actor in P17.",
+      "do": "Run the pinned command on a clean checkout: python3 checker/hunt_p17.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-034",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0024/DERIVED-01",
+      "row_id": "ROW-2026-0024",
+      "slot_id": "DERIVED-01",
+      "state": "ADMISSIBLE",
+      "statement": "",
+      "do": "Run the pinned command on a clean checkout: python tools/refute.py ROW-2026-0024 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-035",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0091/DERIVED-01",
+      "row_id": "ROW-2026-0091",
+      "slot_id": "DERIVED-01",
+      "state": "ADMISSIBLE",
+      "statement": "",
+      "do": "Run the pinned command on a clean checkout: python3 tools/refute.py ROW-2026-0091 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-036",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0128/DERIVED-01",
+      "row_id": "ROW-2026-0128",
+      "slot_id": "DERIVED-01",
+      "state": "ADMISSIBLE",
+      "statement": "",
+      "do": "Run the pinned command on a clean checkout: python3 tools/refute.py ROW-2026-0128 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-037",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "row_id": "ROW-2026-0132",
+      "slot_id": "Pi-witness-jacobian",
+      "state": "ADMISSIBLE",
+      "statement": "Claimed: the Jacobian conjecture fails in dimension 3. Levent Alpoge posted on X (2026-07-20) a cubic polynomial map with det J identically -2 and a fiber collision. The register has recomputed this w",
+      "do": "Run the pinned command on a clean checkout: python3 checker/exhaustive_0132.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + witness_sha256'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-038",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0134/DERIVED-01",
+      "row_id": "ROW-2026-0134",
+      "slot_id": "DERIVED-01",
+      "state": "ADMISSIBLE",
+      "statement": "",
+      "do": "Run the pinned command on a clean checkout: python3 tools/refute.py ROW-2026-0134 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-039",
+      "kind": "R-runnable",
+      "task_id": "ROW-2026-0148/DERIVED-01",
+      "row_id": "ROW-2026-0148",
+      "slot_id": "DERIVED-01",
+      "state": "ADMISSIBLE",
+      "statement": "",
+      "do": "Run the pinned command on a clean checkout: python3 tools/refute.py ROW-2026-0148 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-040",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0001",
       "row_id": "EXT-OEIS-0001",
@@ -46,7 +541,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-003",
+      "id": "WO-041",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0002",
       "row_id": "EXT-OEIS-0002",
@@ -59,7 +554,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-004",
+      "id": "WO-042",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0003",
       "row_id": "EXT-OEIS-0003",
@@ -72,7 +567,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-005",
+      "id": "WO-043",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0004",
       "row_id": "EXT-OEIS-0004",
@@ -85,7 +580,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-006",
+      "id": "WO-044",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0005",
       "row_id": "EXT-OEIS-0005",
@@ -98,7 +593,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-007",
+      "id": "WO-045",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0006",
       "row_id": "EXT-OEIS-0006",
@@ -111,7 +606,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-008",
+      "id": "WO-046",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0007",
       "row_id": "EXT-OEIS-0007",
@@ -124,7 +619,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-009",
+      "id": "WO-047",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0008",
       "row_id": "EXT-OEIS-0008",
@@ -137,7 +632,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-010",
+      "id": "WO-048",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0009",
       "row_id": "EXT-OEIS-0009",
@@ -150,7 +645,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-011",
+      "id": "WO-049",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0010",
       "row_id": "EXT-OEIS-0010",
@@ -163,7 +658,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-012",
+      "id": "WO-050",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0011",
       "row_id": "EXT-OEIS-0011",
@@ -176,7 +671,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-013",
+      "id": "WO-051",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0012",
       "row_id": "EXT-OEIS-0012",
@@ -189,7 +684,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-014",
+      "id": "WO-052",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0013",
       "row_id": "EXT-OEIS-0013",
@@ -202,7 +697,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-015",
+      "id": "WO-053",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0014",
       "row_id": "EXT-OEIS-0014",
@@ -215,7 +710,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-016",
+      "id": "WO-054",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0015",
       "row_id": "EXT-OEIS-0015",
@@ -228,7 +723,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-017",
+      "id": "WO-055",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0016",
       "row_id": "EXT-OEIS-0016",
@@ -241,7 +736,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-018",
+      "id": "WO-056",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0017",
       "row_id": "EXT-OEIS-0017",
@@ -254,7 +749,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-019",
+      "id": "WO-057",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0018",
       "row_id": "EXT-OEIS-0018",
@@ -267,7 +762,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-020",
+      "id": "WO-058",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0019",
       "row_id": "EXT-OEIS-0019",
@@ -280,7 +775,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-021",
+      "id": "WO-059",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0020",
       "row_id": "EXT-OEIS-0020",
@@ -293,7 +788,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-022",
+      "id": "WO-060",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0021",
       "row_id": "EXT-OEIS-0021",
@@ -306,7 +801,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-023",
+      "id": "WO-061",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0022",
       "row_id": "EXT-OEIS-0022",
@@ -319,7 +814,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-024",
+      "id": "WO-062",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0023",
       "row_id": "EXT-OEIS-0023",
@@ -332,7 +827,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-025",
+      "id": "WO-063",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0024",
       "row_id": "EXT-OEIS-0024",
@@ -345,7 +840,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-026",
+      "id": "WO-064",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0025",
       "row_id": "EXT-OEIS-0025",
@@ -358,7 +853,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-027",
+      "id": "WO-065",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0026",
       "row_id": "EXT-OEIS-0026",
@@ -371,7 +866,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-028",
+      "id": "WO-066",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0027",
       "row_id": "EXT-OEIS-0027",
@@ -384,7 +879,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-029",
+      "id": "WO-067",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0028",
       "row_id": "EXT-OEIS-0028",
@@ -397,7 +892,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-030",
+      "id": "WO-068",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0029",
       "row_id": "EXT-OEIS-0029",
@@ -410,7 +905,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-031",
+      "id": "WO-069",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0030",
       "row_id": "EXT-OEIS-0030",
@@ -423,7 +918,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-032",
+      "id": "WO-070",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0031",
       "row_id": "EXT-OEIS-0031",
@@ -436,7 +931,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-033",
+      "id": "WO-071",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0032",
       "row_id": "EXT-OEIS-0032",
@@ -449,7 +944,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-034",
+      "id": "WO-072",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0033",
       "row_id": "EXT-OEIS-0033",
@@ -462,7 +957,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-035",
+      "id": "WO-073",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0034",
       "row_id": "EXT-OEIS-0034",
@@ -475,7 +970,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-036",
+      "id": "WO-074",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0035",
       "row_id": "EXT-OEIS-0035",
@@ -488,7 +983,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-037",
+      "id": "WO-075",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0036",
       "row_id": "EXT-OEIS-0036",
@@ -501,7 +996,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-038",
+      "id": "WO-076",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0037",
       "row_id": "EXT-OEIS-0037",
@@ -514,7 +1009,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-039",
+      "id": "WO-077",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0038",
       "row_id": "EXT-OEIS-0038",
@@ -527,7 +1022,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-040",
+      "id": "WO-078",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0039",
       "row_id": "EXT-OEIS-0039",
@@ -540,7 +1035,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-041",
+      "id": "WO-079",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0040",
       "row_id": "EXT-OEIS-0040",
@@ -553,7 +1048,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-042",
+      "id": "WO-080",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0041",
       "row_id": "EXT-OEIS-0041",
@@ -566,7 +1061,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-043",
+      "id": "WO-081",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0042",
       "row_id": "EXT-OEIS-0042",
@@ -579,7 +1074,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-044",
+      "id": "WO-082",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0043",
       "row_id": "EXT-OEIS-0043",
@@ -592,7 +1087,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-045",
+      "id": "WO-083",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0044",
       "row_id": "EXT-OEIS-0044",
@@ -605,7 +1100,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-046",
+      "id": "WO-084",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0045",
       "row_id": "EXT-OEIS-0045",
@@ -618,7 +1113,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-047",
+      "id": "WO-085",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0046",
       "row_id": "EXT-OEIS-0046",
@@ -631,7 +1126,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-048",
+      "id": "WO-086",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0047",
       "row_id": "EXT-OEIS-0047",
@@ -644,7 +1139,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-049",
+      "id": "WO-087",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0048",
       "row_id": "EXT-OEIS-0048",
@@ -657,7 +1152,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-050",
+      "id": "WO-088",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0049",
       "row_id": "EXT-OEIS-0049",
@@ -670,7 +1165,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-051",
+      "id": "WO-089",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0050",
       "row_id": "EXT-OEIS-0050",
@@ -683,7 +1178,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-052",
+      "id": "WO-090",
       "kind": "E-external-S1",
       "task_id": "EXT-OEIS-0108-L1",
       "row_id": "EXT-OEIS-0108-L1",
@@ -696,7 +1191,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-053",
+      "id": "WO-091",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0012/T3-hunt-P12",
       "row_id": "ROW-2026-0012",
@@ -709,7 +1204,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-054",
+      "id": "WO-092",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0013/T3-hunt-P13",
       "row_id": "ROW-2026-0013",
@@ -722,7 +1217,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-055",
+      "id": "WO-093",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0017/T3-hunt-P17",
       "row_id": "ROW-2026-0017",
@@ -735,7 +1230,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-056",
+      "id": "WO-094",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0024/DERIVED-01",
       "row_id": "ROW-2026-0024",
@@ -748,7 +1243,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-057",
+      "id": "WO-095",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0091/DERIVED-01",
       "row_id": "ROW-2026-0091",
@@ -761,7 +1256,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-058",
+      "id": "WO-096",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0128/DERIVED-01",
       "row_id": "ROW-2026-0128",
@@ -774,7 +1269,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-059",
+      "id": "WO-097",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0134/DERIVED-01",
       "row_id": "ROW-2026-0134",
@@ -787,7 +1282,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-060",
+      "id": "WO-098",
       "kind": "A-provenance",
       "task_id": "ROW-2026-0148/DERIVED-01",
       "row_id": "ROW-2026-0148",
@@ -800,7 +1295,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-061",
+      "id": "WO-099",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0218/A1-artifact",
       "row_id": "ROW-2026-0218",
@@ -813,7 +1308,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-062",
+      "id": "WO-100",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0221/A1-artifact",
       "row_id": "ROW-2026-0221",
@@ -826,7 +1321,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-063",
+      "id": "WO-101",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0235/A1-artifact",
       "row_id": "ROW-2026-0235",
@@ -839,7 +1334,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-064",
+      "id": "WO-102",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0227/A1-artifact",
       "row_id": "ROW-2026-0227",
@@ -852,7 +1347,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-065",
+      "id": "WO-103",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0228/A1-artifact",
       "row_id": "ROW-2026-0228",
@@ -865,7 +1360,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-066",
+      "id": "WO-104",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0231/A1-artifact",
       "row_id": "ROW-2026-0231",
@@ -878,7 +1373,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-067",
+      "id": "WO-105",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0219/A1-artifact",
       "row_id": "ROW-2026-0219",
@@ -891,7 +1386,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-068",
+      "id": "WO-106",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0220/A1-artifact",
       "row_id": "ROW-2026-0220",
@@ -904,7 +1399,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-069",
+      "id": "WO-107",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0223/A1-artifact",
       "row_id": "ROW-2026-0223",
@@ -917,7 +1412,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-070",
+      "id": "WO-108",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0245/A1-artifact",
       "row_id": "ROW-2026-0245",
@@ -930,7 +1425,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-071",
+      "id": "WO-109",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0249/A1-artifact",
       "row_id": "ROW-2026-0249",
@@ -943,7 +1438,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-072",
+      "id": "WO-110",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0250/A1-artifact",
       "row_id": "ROW-2026-0250",
@@ -956,7 +1451,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-073",
+      "id": "WO-111",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0258/A1-artifact",
       "row_id": "ROW-2026-0258",
@@ -969,7 +1464,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-074",
+      "id": "WO-112",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0259/A1-artifact",
       "row_id": "ROW-2026-0259",
@@ -982,7 +1477,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-075",
+      "id": "WO-113",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0260/A1-artifact",
       "row_id": "ROW-2026-0260",
@@ -995,7 +1490,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-076",
+      "id": "WO-114",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0261/A1-artifact",
       "row_id": "ROW-2026-0261",
@@ -1008,7 +1503,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-077",
+      "id": "WO-115",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0262/A1-artifact",
       "row_id": "ROW-2026-0262",
@@ -1021,7 +1516,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-078",
+      "id": "WO-116",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0263/A1-artifact",
       "row_id": "ROW-2026-0263",
@@ -1034,7 +1529,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-079",
+      "id": "WO-117",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0265/A1-artifact",
       "row_id": "ROW-2026-0265",
@@ -1047,7 +1542,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-080",
+      "id": "WO-118",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0266/A1-artifact",
       "row_id": "ROW-2026-0266",
@@ -1060,7 +1555,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-081",
+      "id": "WO-119",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0267/A1-artifact",
       "row_id": "ROW-2026-0267",
@@ -1073,7 +1568,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-082",
+      "id": "WO-120",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0268/A1-artifact",
       "row_id": "ROW-2026-0268",
@@ -1086,7 +1581,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-083",
+      "id": "WO-121",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0217/A1-artifact",
       "row_id": "ROW-2026-0217",
@@ -1099,7 +1594,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-084",
+      "id": "WO-122",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0222/A1-artifact",
       "row_id": "ROW-2026-0222",
@@ -1112,7 +1607,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-085",
+      "id": "WO-123",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0225/A1-artifact",
       "row_id": "ROW-2026-0225",
@@ -1125,7 +1620,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-086",
+      "id": "WO-124",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0226/A1-artifact",
       "row_id": "ROW-2026-0226",
@@ -1138,7 +1633,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-087",
+      "id": "WO-125",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0214/A1-artifact",
       "row_id": "ROW-2026-0214",
@@ -1151,7 +1646,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-088",
+      "id": "WO-126",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0215/A1-artifact",
       "row_id": "ROW-2026-0215",
@@ -1164,7 +1659,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-089",
+      "id": "WO-127",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0216/A1-artifact",
       "row_id": "ROW-2026-0216",
@@ -1177,7 +1672,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-090",
+      "id": "WO-128",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0001",
       "row_id": "EXT-FC-0001",
@@ -1190,7 +1685,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-091",
+      "id": "WO-129",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0002",
       "row_id": "EXT-FC-0002",
@@ -1203,7 +1698,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-092",
+      "id": "WO-130",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0003",
       "row_id": "EXT-FC-0003",
@@ -1216,7 +1711,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-093",
+      "id": "WO-131",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0004",
       "row_id": "EXT-FC-0004",
@@ -1229,7 +1724,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-094",
+      "id": "WO-132",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0005",
       "row_id": "EXT-FC-0005",
@@ -1242,7 +1737,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-095",
+      "id": "WO-133",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0006",
       "row_id": "EXT-FC-0006",
@@ -1255,7 +1750,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-096",
+      "id": "WO-134",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0007",
       "row_id": "EXT-FC-0007",
@@ -1268,7 +1763,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-097",
+      "id": "WO-135",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0008",
       "row_id": "EXT-FC-0008",
@@ -1281,7 +1776,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-098",
+      "id": "WO-136",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0009",
       "row_id": "EXT-FC-0009",
@@ -1294,7 +1789,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-099",
+      "id": "WO-137",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0010",
       "row_id": "EXT-FC-0010",
@@ -1307,7 +1802,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-100",
+      "id": "WO-138",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0011",
       "row_id": "EXT-FC-0011",
@@ -1320,7 +1815,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-101",
+      "id": "WO-139",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0012",
       "row_id": "EXT-FC-0012",
@@ -1333,7 +1828,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-102",
+      "id": "WO-140",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0013",
       "row_id": "EXT-FC-0013",
@@ -1346,7 +1841,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-103",
+      "id": "WO-141",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0014",
       "row_id": "EXT-FC-0014",
@@ -1359,7 +1854,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-104",
+      "id": "WO-142",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0015",
       "row_id": "EXT-FC-0015",
@@ -1372,7 +1867,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-105",
+      "id": "WO-143",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0016",
       "row_id": "EXT-FC-0016",
@@ -1385,7 +1880,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-106",
+      "id": "WO-144",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0017",
       "row_id": "EXT-FC-0017",
@@ -1398,7 +1893,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-107",
+      "id": "WO-145",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0018",
       "row_id": "EXT-FC-0018",
@@ -1411,7 +1906,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-108",
+      "id": "WO-146",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0019",
       "row_id": "EXT-FC-0019",
@@ -1424,7 +1919,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-109",
+      "id": "WO-147",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0020",
       "row_id": "EXT-FC-0020",
@@ -1437,7 +1932,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-110",
+      "id": "WO-148",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0021",
       "row_id": "EXT-FC-0021",
@@ -1450,7 +1945,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-111",
+      "id": "WO-149",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0022",
       "row_id": "EXT-FC-0022",
@@ -1463,7 +1958,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-112",
+      "id": "WO-150",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0023",
       "row_id": "EXT-FC-0023",
@@ -1476,7 +1971,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-113",
+      "id": "WO-151",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0024",
       "row_id": "EXT-FC-0024",
@@ -1489,7 +1984,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-114",
+      "id": "WO-152",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0025",
       "row_id": "EXT-FC-0025",
@@ -1502,7 +1997,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-115",
+      "id": "WO-153",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0026",
       "row_id": "EXT-FC-0026",
@@ -1515,7 +2010,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-116",
+      "id": "WO-154",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0027",
       "row_id": "EXT-FC-0027",
@@ -1528,7 +2023,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-117",
+      "id": "WO-155",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0028",
       "row_id": "EXT-FC-0028",
@@ -1541,7 +2036,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-118",
+      "id": "WO-156",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0029",
       "row_id": "EXT-FC-0029",
@@ -1554,7 +2049,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-119",
+      "id": "WO-157",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0030",
       "row_id": "EXT-FC-0030",
@@ -1567,7 +2062,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-120",
+      "id": "WO-158",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0031",
       "row_id": "EXT-FC-0031",
@@ -1580,7 +2075,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-121",
+      "id": "WO-159",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0032",
       "row_id": "EXT-FC-0032",
@@ -1593,7 +2088,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-122",
+      "id": "WO-160",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0033",
       "row_id": "EXT-FC-0033",
@@ -1606,7 +2101,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-123",
+      "id": "WO-161",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0034",
       "row_id": "EXT-FC-0034",
@@ -1619,7 +2114,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-124",
+      "id": "WO-162",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0035",
       "row_id": "EXT-FC-0035",
@@ -1632,7 +2127,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-125",
+      "id": "WO-163",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0036",
       "row_id": "EXT-FC-0036",
@@ -1645,7 +2140,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-126",
+      "id": "WO-164",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0037",
       "row_id": "EXT-FC-0037",
@@ -1658,7 +2153,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-127",
+      "id": "WO-165",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0038",
       "row_id": "EXT-FC-0038",
@@ -1671,7 +2166,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-128",
+      "id": "WO-166",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0039",
       "row_id": "EXT-FC-0039",
@@ -1684,7 +2179,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-129",
+      "id": "WO-167",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0040",
       "row_id": "EXT-FC-0040",
@@ -1697,7 +2192,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-130",
+      "id": "WO-168",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0041",
       "row_id": "EXT-FC-0041",
@@ -1710,7 +2205,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-131",
+      "id": "WO-169",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0042",
       "row_id": "EXT-FC-0042",
@@ -1723,7 +2218,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-132",
+      "id": "WO-170",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0043",
       "row_id": "EXT-FC-0043",
@@ -1736,7 +2231,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-133",
+      "id": "WO-171",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0044",
       "row_id": "EXT-FC-0044",
@@ -1749,7 +2244,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-134",
+      "id": "WO-172",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0045",
       "row_id": "EXT-FC-0045",
@@ -1762,7 +2257,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-135",
+      "id": "WO-173",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0046",
       "row_id": "EXT-FC-0046",
@@ -1775,7 +2270,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-136",
+      "id": "WO-174",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0047",
       "row_id": "EXT-FC-0047",
@@ -1788,7 +2283,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-137",
+      "id": "WO-175",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0048",
       "row_id": "EXT-FC-0048",
@@ -1801,7 +2296,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-138",
+      "id": "WO-176",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0049",
       "row_id": "EXT-FC-0049",
@@ -1814,7 +2309,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-139",
+      "id": "WO-177",
       "kind": "E-external-S2",
       "task_id": "EXT-FC-0050",
       "row_id": "EXT-FC-0050",
@@ -1827,7 +2322,657 @@
       "effort_min": 90
     },
     {
-      "id": "WO-140",
+      "id": "WO-178",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0051",
+      "row_id": "EXT-FC-0051",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem ramanujan_petersson : ∀ p : ℕ, Prime p → abs (τ p) ≤ 2 * (p : ℝ) ^ ((11 : ℝ) / 2)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=65efc2c435405b0e...); source: RamanujanTau.ramanujan_petersson (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0051 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-179",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0052",
+      "row_id": "EXT-FC-0052",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top :\n    (∀ (G : Type) [Group G] [Group.IsHyperbolic G], Group.ResiduallyFinite G) ↔\n      ∀ (G : Type) [Group G] [Group.IsHyperbolic G] ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=1f8d8aff0d5ac84b...); source: HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0052 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-180",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0053",
+      "row_id": "EXT-FC-0053",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem kourovka_8_8a :\n    ∃ (G : Type) (_ : Group G), ¬ IsCyclic G ∧ Group.FG G ∧\n      ∃ a : G, ∀ g : G, ∃ n : ℤ, IsConj g (a ^ n)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=49a4e1cd41cebaae...); source: Kourovka.«8.8».kourovka_8_8a (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0053 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-181",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0054",
+      "row_id": "EXT-FC-0054",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem eisenbud_green_harris.variants.caviglia_deStefani {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)\n    (hd : Monotone d) (hgrow : ∀ i : Fin c, 2 ≤ (i : ℕ) → ∑ j ∈ Finset.Iio i, (d j - 1) ≤ d i)\n    (I : I",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=380e2852f810fc4c...); source: EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0054 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-182",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0055",
+      "row_id": "EXT-FC-0055",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem dixmier_conjecture.variants.poisson_implication (n : ℕ)\n    (h : ∀ (L : Type) [Field L] [CharZero L], PoissonConjectureFor L n)\n    (L : Type) [Field L] [CharZero L] : DixmierConjectureFor L n",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=33737d5b0b02aeab...); source: Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0055 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-183",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0056",
+      "row_id": "EXT-FC-0056",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem no_k_in_line_big {k : ℕ} (N : ℕ) (h : 10 ^ 37 < k) (hN : k ≤ N) :\n    NoKInLineFor k N",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=7f1a80cb80a26b37...); source: Green72.no_k_in_line_big (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0056 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-184",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0057",
+      "row_id": "EXT-FC-0057",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem conjecture (n : ℕ) :\n    frac (n + 1) = (b (n + 1) : ℚ) / (b n : ℚ)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b73cab19b7097228...); source: OeisA109074.conjecture (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0057 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-185",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0058",
+      "row_id": "EXT-FC-0058",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem noether_problem.variants.forty_seven :\n    ∃ (K L ι : Type)\n    (_ :  Field K) (_ : Field L) (_ : Fintype ι) (_ : Algebra K L)\n    (_ : IsRationalExtension K L ι),\n    Fintype.card ι = 47 ∧ ¬ ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f52e2744b7742157...); source: NoetherProblem.noether_problem.variants.forty_seven (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0058 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-186",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0059",
+      "row_id": "EXT-FC-0059",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem maximalLength_le_isBigO : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop,\n    (F n : ℝ) ≤ (n : ℝ) ^ 2 / Real.exp (c * (Real.iteratedLog n : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=097ae95e98b6f834...); source: Arxiv.«1609.08688».maximalLength_le_isBigO (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0059 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-187",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0060",
+      "row_id": "EXT-FC-0060",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem landauConstant_upper_bound :\n    landauConstant ≤ Real.Gamma (1 / 3) * Real.Gamma (5 / 6) / Real.Gamma (1 / 6)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=4c10c2e23d5ac9b0...); source: Bloch.landauConstant_upper_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0060 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-188",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0061",
+      "row_id": "EXT-FC-0061",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_26.variants.yu25 :\n    ∀ n : ℕ,\n    ∀ A : Fin 4 → Set (𝔽₃ n), (∀ i, IsCube (A i)) →\n      ∑ i, A i = univ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=92e552f86f8ce96b...); source: Green26.green_26.variants.yu25 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0061 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-189",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0062",
+      "row_id": "EXT-FC-0062",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_27.variants.lower_be23 :\n  ∃ ω : ℕ → ℝ, Tendsto ω primesAtTop atTop ∧\n    ∀ᶠ p in primesAtTop,\n      ω p * Real.log (p : ℝ) ≤ m p",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c11dc500f5b24e94...); source: Green27.green_27.variants.lower_be23 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0062 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-190",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0063",
+      "row_id": "EXT-FC-0063",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem lam_litt.variants.eisenstein (f : PowerSeries ℚ) (hAlg : IsAlgebraic (Polynomial ℚ) f) :\n    ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=edf320c5ebcd5526...); source: LamLitt.lam_litt.variants.eisenstein (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0063 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-191",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0064",
+      "row_id": "EXT-FC-0064",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem mahler_conjecture.variants.flatto_lagarias_pollington (p q : ℕ) (hq : 1 < q)\n    (hpq : p.Coprime q) (hpq' : q < p) : 1 / p ≤ Ω (p / q)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b71fab36954a0ed0...); source: Mahler32.mahler_conjecture.variants.flatto_lagarias_pollington (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0064 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-192",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0065",
+      "row_id": "EXT-FC-0065",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R] [IsReduced R]\n    (A : Type*) [CommRing A] [HopfAlgebra R A] [Module.Finite R A] [Module.Projective R A]\n    (hn : Module",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=44eaa0f6d099b447...); source: FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0065 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-193",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0066",
+      "row_id": "EXT-FC-0066",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem gourevitch_series_identity :\n    ∑' n : ℕ, ((1 + 14 * n + 76 * n ^ 2 + 168 * n ^ 3) / (2 ^ (20 * n)) : ℝ)\n      * Nat.centralBinom n ^ 7 = 32 / (Real.pi ^ 3)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=bd258850326965e3...); source: Gourevitch.gourevitch_series_identity (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-194",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0067",
+      "row_id": "EXT-FC-0067",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem conjClassSizes_iff_sym_three_solvable\n    (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G]\n    (h : HasDistinctConjClassSizes (G",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=ef609ed4443b0219...); source: ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0067 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-195",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0068",
+      "row_id": "EXT-FC-0068",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_82_upper_bound :\n    ∃ C > 0, ∀ n ≥ 1, ∃ A : Finset ℤ, A.card = n ∧\n      ({θ : ℝ | θ ∈ Ico 0 1 ∧ ∑ a ∈ A, cos (2 * π * a * θ) = 0} : Set ℝ).ncard ≤\n      (⌊C * (n * Real.log n) ^ (2 / 3",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=8dfcef6333ddf60a...); source: Green82.green_82_upper_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0068 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-196",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0069",
+      "row_id": "EXT-FC-0069",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem boshernitzan (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hunb : ¬ BddAbove (Set.range r))\n    (hsub : Tendsto (fun n => r (n + 1) / r n) atTop (nhds 1)) :\n    dimH {ξ : ℝ | ¬ Dense (Set.range fun n => (↑",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=842b4b7ee97b2dc7...); source: Bugeaud06.boshernitzan (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0069 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-197",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0070",
+      "row_id": "EXT-FC-0070",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_29.variant :\n    ∀ K : ℝ, 1 ≤ K →\n      ∃ c : ℝ, 0 < c ∧ -- Allow c to depend on K.\n        ∀ {G : Type*} [Group G] [DecidableEq G] (A : Finset G),\n          IsApproximateSubgroup K (A :",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=67eee0223140f5a7...); source: Green29.green_29.variant (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0070 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-198",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0071",
+      "row_id": "EXT-FC-0071",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_31.variants.upper_cho25 :\n    ∃ C : ℝ, ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (0.98183 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ) + C",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=d6174544a77d75d6...); source: Green31.green_31.variants.upper_cho25 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0071 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-199",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0072",
+      "row_id": "EXT-FC-0072",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem CH.existsWeaklyFirstCountableCompactNotFirstCountable\n    [Fact (ℵ₁ = 𝔠)] :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      WeaklyFirstCountableTopology X ∧ CompactSpace X ∧ T2Space X ∧\n     ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=ae3f72aabc88098d...); source: WeaklyFirstCountable.CH.existsWeaklyFirstCountableCompactNotFirstCountable (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0072 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-200",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0073",
+      "row_id": "EXT-FC-0073",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem green_51.upper_ap :\n    ∀ (α : ℝ), 0 < α → α < 1/2 → ∀ (ε : ℝ), 0 < ε →\n      ∃ c > 0, ∀ᶠ (N : ℕ) in atTop,\n        guaranteedMaxAPLength N α ≤ exp (c * log (N : ℝ) ^ (2/3 + ε : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=23261a0af22b0ae8...); source: Green51.green_51.upper_ap (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0073 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-201",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0074",
+      "row_id": "EXT-FC-0074",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem ame_3_exists {d : ℕ} (hd : 2 ≤ d) : ExistsAME 3 d",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0bc5f6d5071cb29f...); source: OpenQuantumProblem35.ame_3_exists (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0074 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-202",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0075",
+      "row_id": "EXT-FC-0075",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_399.variants.cambie {n x y : ℕ} :\n    x.Coprime y → 1 < x * y → n ! ≠ x ^ 4 + y ^ 4",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=21b28e2c15293f57...); source: Erdos399.erdos_399.variants.cambie (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0075 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-203",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0076",
+      "row_id": "EXT-FC-0076",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem exists_t_for_k_disjoint_segments (k : ℕ) :\n    ∃ t ∈ Ioo 0 1,\n      let S",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=2330517c395c2046...); source: Erdos349.exists_t_for_k_disjoint_segments (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0076 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-204",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0077",
+      "row_id": "EXT-FC-0077",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_686.variants.four_three :\n    ¬ ∃ᵉ (n : ℕ) (m ≥ n + 3),\n      (4 : ℚ) = (∏ i ∈ Finset.Icc 1 3, (m + i)) / (∏ i ∈ Finset.Icc 1 3, (n + i))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=104e45d60565351f...); source: Erdos686.erdos_686.variants.four_three (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0077 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-205",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0078",
+      "row_id": "EXT-FC-0078",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem conjecture16 (G : SimpleGraph α) (h : G.Connected) :\n    letI maxL",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fbdd4867ca9edfda...); source: WrittenOnTheWallII.GraphConjecture16.conjecture16 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0078 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-206",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0079",
+      "row_id": "EXT-FC-0079",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_697.parts.i {α : ℝ} (hα : α < 1 / log (2 : ℝ)) : Tendsto (δ · α) atTop (𝓝 0)",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=806d2801d9734a81...); source: Erdos697.erdos_697.parts.i (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0079 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-207",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0080",
+      "row_id": "EXT-FC-0080",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_968.variants.sum_abs_diff_isTheta_log_sq :\n    (fun x : ℕ =>\n        ∑ n < Nat.primeCounting' x, |u (n + 1) - u n|) =Θ[atTop]\n      fun x : ℕ => log x ^ 2",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=939df157e5ef89e1...); source: Erdos968.erdos_968.variants.sum_abs_diff_isTheta_log_sq (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0080 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-208",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0081",
+      "row_id": "EXT-FC-0081",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_513.variants.lower_bound : maxTermConstant > 1 / 2",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fc259834e7f53c7c...); source: Erdos513.erdos_513.variants.lower_bound (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0081 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-209",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0082",
+      "row_id": "EXT-FC-0082",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_617.variants.r_eq_4 (r : ℕ) (hr : r ≥ 3) {V : Type} [Fintype V] [DecidableEq V]\n    (hV : Fintype.card V = 4^2 + 1) (coloring : Sym2 V → Fin 4) :\n    ∃ (S : Finset V) (k : Fin 4),\n      ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=cfe20eec23867c93...); source: Erdos617.erdos_617.variants.r_eq_4 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0082 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-210",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0083",
+      "row_id": "EXT-FC-0083",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_1038.parts.ii : 2 * 2 ^ (1 / 2 : ℝ) =\n    ⨆ f : {f : Polynomial ℝ // f.Monic ∧\n    (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},\n    volume {x | |f.1.eval x| < 1}",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=dd0fc1f182a16ed2...); source: Erdos1038.erdos_1038.parts.ii (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0083 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-211",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0084",
+      "row_id": "EXT-FC-0084",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_920.variants.k_eq_3 :\n    (fun n ↦ (f 3 n : ℝ)) =Θ[atTop] (fun n ↦ ((n : ℝ) / log n) ^ (1 / 2 : ℝ))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f5caf03ae58ecd43...); source: Erdos920.erdos_920.variants.k_eq_3 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0084 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-212",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0085",
+      "row_id": "EXT-FC-0085",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_1067.variants.infinite_edge_connectivity :\n    ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →\n      ∃ (H : G.Subgraph), H.coe.chromaticCardinal = ℵ_ 1 ∧ InfinitelyEdgeCon",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5c6fc3c9fcc81f76...); source: Erdos1067.erdos_1067.variants.infinite_edge_connectivity (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0085 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-213",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0086",
+      "row_id": "EXT-FC-0086",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_50_schoenberg : ∃ f : ℝ → ℝ, IsDistributionOfPhiRatio f",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=14ccef104e969878...); source: Erdos50.erdos_50_schoenberg (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0086 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-214",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0087",
+      "row_id": "EXT-FC-0087",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_442.variants.tao :\n    ∃ (A : Set ℕ) (f : ℝ → ℝ) (C: ℝ) (hC : 0 < C) (hf : f =o[atTop] (1 : ℝ → ℝ)),\n      ∀ᶠ (x : ℝ) in atTop,\n        ∑ n ∈ (A ∩ Icc 1 ⌊x⌋₊ : Set ℕ), (1 : ℝ) / n =\n    ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=393b02921d03a9c9...); source: Erdos442.erdos_442.variants.tao (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0087 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-215",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0088",
+      "row_id": "EXT-FC-0088",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_1142.variants.mientka_weitzenkamp :\n    { n : ℕ | n ≤ 2 ^ 44 ∧ Erdos1142Prop n } = {4, 7, 15, 21, 45, 75, 105}",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=18a2669888aa8e5f...); source: Erdos1142.erdos_1142.variants.mientka_weitzenkamp (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0088 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-216",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0089",
+      "row_id": "EXT-FC-0089",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_494.variants.product :\n    ∃ (A B : Finset ℂ), 3 < A.card ∧ A.card = B.card ∧ (0 : ℂ) ∉ A ∧ (0 : ℂ) ∉ B ∧\n      prodMultiset A 3 = prodMultiset B 3 ∧ A ≠ B",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fbd1083283fc22cd...); source: Erdos494.erdos_494.variants.product (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-217",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0090",
+      "row_id": "EXT-FC-0090",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem erdos_865.variants.k2 (N : ℕ) :\n    ∀ A ⊆ Icc 1 (2 * N), A.card ≥ N + 2 →\n    ∃ a ∈ A, ∃ b ∈ A, a ≠ b ∧ a + b ∈ A",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=06646a36f3515b71...); source: Erdos865.erdos_865.variants.k2 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0090 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-218",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0091",
+      "row_id": "EXT-FC-0091",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem HadamardConjecture.variants.first_cases : 668 ≤ hadamardConstant",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=272b2f2f911156d4...); source: Hadamard.HadamardConjecture.variants.first_cases (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0091 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-219",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0092",
+      "row_id": "EXT-FC-0092",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem isGenericRank_of_gt_critical {m₁ m₂ m₃ : ℕ} (h₁ : 1 ≤ m₁) (h₁₂ : m₁ ≤ m₂) (h₂₃ : m₂ ≤ m₃)\n    (h : (m₁ - 1) * (m₂ - 1) < m₃) :\n    IsGenericRank [m₁, m₂, m₃] (min m₃ (m₁ * m₂))",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f6cd17873550212f...); source: Arxiv.«0805.3777».isGenericRank_of_gt_critical (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0092 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-220",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0093",
+      "row_id": "EXT-FC-0093",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem problem_11.parts.ii {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [IsProbabilityMeasure μ] (T : X ≃ᵐ X) (hT : MeasurePreserving T μ μ)\n    (f g : X → ℂ) (hf : MemLp f ⊤ μ) (hg : MemLp g ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0a329b790c109e0f...); source: Arxiv.«1103.3808».problem_11.parts.ii (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0093 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-221",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0094",
+      "row_id": "EXT-FC-0094",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem barker_conjecture (a : List ℤ) (ha : IsBarkerSequence a) : a.length ≤ 13",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=93b5f583b33c5a6f...); source: Arxiv.«2104.00502».barker_conjecture (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0094 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-222",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0095",
+      "row_id": "EXT-FC-0095",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem zariski_cancellation_problem.variants.dim_one\n    {k : Type*} [Field k] : IsCancellative k k[X]",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=1e78498c638fb786...); source: Arxiv.«2208.14736».zariski_cancellation_problem.variants.dim_one (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0095 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-223",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0096",
+      "row_id": "EXT-FC-0096",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem isSpectral_right_of_product_one_dimensional :\n    ∀ (m : ℕ), 0 < m → spectralProductImpliesRightSpectral 1 m",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f30587f02d3d4854...); source: SpectralSetProduct.isSpectral_right_of_product_one_dimensional (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0096 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-224",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0097",
+      "row_id": "EXT-FC-0097",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem periodic_tiling_conjecture :\n    ¬ ∀ (d : ℕ) (F : Finset (Fin d → ℤ)), (∃ A, Tiles F A) →\n      ∃ A, Tiles F A ∧ FullyPeriodic A",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=07a5b559caad679d...); source: Arxiv.«2211.15847».periodic_tiling_conjecture (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0097 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-225",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0098",
+      "row_id": "EXT-FC-0098",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem conjecture_1_4 :\n    ¬ ∀ p q : ℕ, 2 <= p → 2 <= q → MultiplicativelyIndependent p q →\n      ∀ μ : ProbabilityMeasure 𝕋,\n        MeasureTheory.IsAtomLess μ.1 → MeasurePreserving (Tn p) μ μ →\n  ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0bd2e408fc0d73f9...); source: Arxiv.id2303_01089.conjecture_1_4 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0098 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-226",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0099",
+      "row_id": "EXT-FC-0099",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem rainbow_turan_density_tree_algebraic (k : ℕ) (hk : 0 < k) {W : Type} [Finite W]\n    (T : SimpleGraph W) (hT : T.IsTree) : RainbowTuranDensityAlgebraic k T",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=99e6ffd9bab95c43...); source: Arxiv.«2312.15956».rainbow_turan_density_tree_algebraic (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0099 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-227",
+      "kind": "E-external-S2",
+      "task_id": "EXT-FC-0100",
+      "row_id": "EXT-FC-0100",
+      "slot_id": "LEAN",
+      "state": "ARTIFACT_STATED",
+      "statement": "theorem tx_graffiti_conjecture_1 (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (_hConn : G.Connected)\n    (_hDeg : 2 ≤ G.maxDegree) :\n    (G.annihilationNumber + ",
+      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=8ab39bbc1deefc15...); source: Arxiv.«2507.17780».tx_graffiti_conjecture_1 (Google DeepMind Formal Conjectures).",
+      "accept": "python tools/lean_stage_check.py EXT-FC-0100 <submission_dir> --root .  # exit 0 only on CLOSED",
+      "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
+      "effort_min": 90
+    },
+    {
+      "id": "WO-228",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0001",
       "row_id": "EXT-OEIS-0001",
@@ -1840,7 +2985,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-141",
+      "id": "WO-229",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0002",
       "row_id": "EXT-OEIS-0002",
@@ -1853,7 +2998,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-142",
+      "id": "WO-230",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0003",
       "row_id": "EXT-OEIS-0003",
@@ -1866,7 +3011,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-143",
+      "id": "WO-231",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0004",
       "row_id": "EXT-OEIS-0004",
@@ -1879,7 +3024,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-144",
+      "id": "WO-232",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0005",
       "row_id": "EXT-OEIS-0005",
@@ -1892,7 +3037,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-145",
+      "id": "WO-233",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0006",
       "row_id": "EXT-OEIS-0006",
@@ -1905,7 +3050,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-146",
+      "id": "WO-234",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0007",
       "row_id": "EXT-OEIS-0007",
@@ -1918,7 +3063,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-147",
+      "id": "WO-235",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0008",
       "row_id": "EXT-OEIS-0008",
@@ -1931,7 +3076,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-148",
+      "id": "WO-236",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0009",
       "row_id": "EXT-OEIS-0009",
@@ -1944,7 +3089,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-149",
+      "id": "WO-237",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0010",
       "row_id": "EXT-OEIS-0010",
@@ -1957,7 +3102,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-150",
+      "id": "WO-238",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0011",
       "row_id": "EXT-OEIS-0011",
@@ -1970,7 +3115,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-151",
+      "id": "WO-239",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0012",
       "row_id": "EXT-OEIS-0012",
@@ -1983,7 +3128,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-152",
+      "id": "WO-240",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0013",
       "row_id": "EXT-OEIS-0013",
@@ -1996,7 +3141,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-153",
+      "id": "WO-241",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0014",
       "row_id": "EXT-OEIS-0014",
@@ -2009,7 +3154,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-154",
+      "id": "WO-242",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0015",
       "row_id": "EXT-OEIS-0015",
@@ -2022,7 +3167,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-155",
+      "id": "WO-243",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0016",
       "row_id": "EXT-OEIS-0016",
@@ -2035,7 +3180,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-156",
+      "id": "WO-244",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0017",
       "row_id": "EXT-OEIS-0017",
@@ -2048,7 +3193,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-157",
+      "id": "WO-245",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0018",
       "row_id": "EXT-OEIS-0018",
@@ -2061,7 +3206,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-158",
+      "id": "WO-246",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0019",
       "row_id": "EXT-OEIS-0019",
@@ -2074,7 +3219,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-159",
+      "id": "WO-247",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0020",
       "row_id": "EXT-OEIS-0020",
@@ -2087,7 +3232,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-160",
+      "id": "WO-248",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0021",
       "row_id": "EXT-OEIS-0021",
@@ -2100,7 +3245,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-161",
+      "id": "WO-249",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0022",
       "row_id": "EXT-OEIS-0022",
@@ -2113,7 +3258,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-162",
+      "id": "WO-250",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0023",
       "row_id": "EXT-OEIS-0023",
@@ -2126,7 +3271,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-163",
+      "id": "WO-251",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0024",
       "row_id": "EXT-OEIS-0024",
@@ -2139,7 +3284,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-164",
+      "id": "WO-252",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0025",
       "row_id": "EXT-OEIS-0025",
@@ -2152,7 +3297,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-165",
+      "id": "WO-253",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0026",
       "row_id": "EXT-OEIS-0026",
@@ -2165,7 +3310,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-166",
+      "id": "WO-254",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0027",
       "row_id": "EXT-OEIS-0027",
@@ -2178,7 +3323,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-167",
+      "id": "WO-255",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0028",
       "row_id": "EXT-OEIS-0028",
@@ -2191,7 +3336,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-168",
+      "id": "WO-256",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0029",
       "row_id": "EXT-OEIS-0029",
@@ -2204,7 +3349,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-169",
+      "id": "WO-257",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0030",
       "row_id": "EXT-OEIS-0030",
@@ -2217,7 +3362,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-170",
+      "id": "WO-258",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0031",
       "row_id": "EXT-OEIS-0031",
@@ -2230,7 +3375,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-171",
+      "id": "WO-259",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0032",
       "row_id": "EXT-OEIS-0032",
@@ -2243,7 +3388,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-172",
+      "id": "WO-260",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0033",
       "row_id": "EXT-OEIS-0033",
@@ -2256,7 +3401,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-173",
+      "id": "WO-261",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0034",
       "row_id": "EXT-OEIS-0034",
@@ -2269,7 +3414,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-174",
+      "id": "WO-262",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0035",
       "row_id": "EXT-OEIS-0035",
@@ -2282,7 +3427,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-175",
+      "id": "WO-263",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0036",
       "row_id": "EXT-OEIS-0036",
@@ -2295,7 +3440,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-176",
+      "id": "WO-264",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0037",
       "row_id": "EXT-OEIS-0037",
@@ -2308,7 +3453,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-177",
+      "id": "WO-265",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0038",
       "row_id": "EXT-OEIS-0038",
@@ -2321,7 +3466,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-178",
+      "id": "WO-266",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0039",
       "row_id": "EXT-OEIS-0039",
@@ -2334,7 +3479,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-179",
+      "id": "WO-267",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0040",
       "row_id": "EXT-OEIS-0040",
@@ -2347,7 +3492,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-180",
+      "id": "WO-268",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0041",
       "row_id": "EXT-OEIS-0041",
@@ -2360,7 +3505,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-181",
+      "id": "WO-269",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0042",
       "row_id": "EXT-OEIS-0042",
@@ -2373,7 +3518,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-182",
+      "id": "WO-270",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0043",
       "row_id": "EXT-OEIS-0043",
@@ -2386,7 +3531,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-183",
+      "id": "WO-271",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0044",
       "row_id": "EXT-OEIS-0044",
@@ -2399,7 +3544,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-184",
+      "id": "WO-272",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0045",
       "row_id": "EXT-OEIS-0045",
@@ -2412,7 +3557,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-185",
+      "id": "WO-273",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0046",
       "row_id": "EXT-OEIS-0046",
@@ -2425,7 +3570,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-186",
+      "id": "WO-274",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0047",
       "row_id": "EXT-OEIS-0047",
@@ -2438,7 +3583,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-187",
+      "id": "WO-275",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0048",
       "row_id": "EXT-OEIS-0048",
@@ -2451,7 +3596,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-188",
+      "id": "WO-276",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0049",
       "row_id": "EXT-OEIS-0049",
@@ -2464,7 +3609,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-189",
+      "id": "WO-277",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0050",
       "row_id": "EXT-OEIS-0050",
@@ -2477,7 +3622,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-190",
+      "id": "WO-278",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0224/A1-artifact",
       "row_id": "ROW-2026-0224",
@@ -2490,7 +3635,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-191",
+      "id": "WO-279",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0229/A1-artifact",
       "row_id": "ROW-2026-0229",
@@ -2503,7 +3648,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-192",
+      "id": "WO-280",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0230/A1-artifact",
       "row_id": "ROW-2026-0230",
@@ -2516,7 +3661,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-193",
+      "id": "WO-281",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0232/A1-artifact",
       "row_id": "ROW-2026-0232",
@@ -2529,7 +3674,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-194",
+      "id": "WO-282",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0233/A1-artifact",
       "row_id": "ROW-2026-0233",
@@ -2542,7 +3687,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-195",
+      "id": "WO-283",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0234/A1-artifact",
       "row_id": "ROW-2026-0234",
@@ -2555,7 +3700,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-196",
+      "id": "WO-284",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0236/A1-artifact",
       "row_id": "ROW-2026-0236",
@@ -2568,7 +3713,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-197",
+      "id": "WO-285",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0237/A1-artifact",
       "row_id": "ROW-2026-0237",
@@ -2581,7 +3726,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-198",
+      "id": "WO-286",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0238/A1-artifact",
       "row_id": "ROW-2026-0238",
@@ -2594,7 +3739,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-199",
+      "id": "WO-287",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0239/A1-artifact",
       "row_id": "ROW-2026-0239",
@@ -2607,7 +3752,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-200",
+      "id": "WO-288",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0240/A1-artifact",
       "row_id": "ROW-2026-0240",
@@ -2620,7 +3765,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-201",
+      "id": "WO-289",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0241/A1-artifact",
       "row_id": "ROW-2026-0241",
@@ -2633,7 +3778,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-202",
+      "id": "WO-290",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0242/A1-artifact",
       "row_id": "ROW-2026-0242",
@@ -2646,7 +3791,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-203",
+      "id": "WO-291",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0246/A1-artifact",
       "row_id": "ROW-2026-0246",
@@ -2659,7 +3804,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-204",
+      "id": "WO-292",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0247/A1-artifact",
       "row_id": "ROW-2026-0247",
@@ -2672,7 +3817,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-205",
+      "id": "WO-293",
       "kind": "B-artifact",
       "task_id": "ROW-2026-0248/A1-artifact",
       "row_id": "ROW-2026-0248",
@@ -2685,7 +3830,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-206",
+      "id": "WO-294",
       "kind": "E-external-S2",
       "task_id": "EXT-OEIS-0108-L1",
       "row_id": "EXT-OEIS-0108-L1",
@@ -2698,7 +3843,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-207",
+      "id": "WO-295",
       "kind": "C-ratify-queue",
       "task_id": null,
       "row_id": null,

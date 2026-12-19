@@ -9,12 +9,13 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `WORK-ORDERS.md`: 208 orders, cheapest first, each with what proves it
+Then open `WORK-ORDERS.md`: 296 orders, cheapest first, each with what proves it
 done and what is forbidden. 109 draft cells in the queue are registrar property —
-do not open PRs for them. Of the 208, 152 are external: 51 `E-external-S1` and 101
+do not open PRs for them. Of the 296, 202 are external: 51 `E-external-S1` and 151
 `E-external-S2`, kept apart on purpose so one order cannot pay both stages. The
-DeepMind batch (`EXT-FC-*`) is S2-only: the statement is supplied upstream and
-pinned verbatim, so only the proof is an order.
+DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement is supplied upstream and
+pinned verbatim, so only the proof is an order. 38 `R-runnable` orders cover all
+ADMISSIBLE cards in math (9) and physics (29).
 
 ## What you may do
 
@@ -33,7 +34,7 @@ pinned verbatim, so only the proof is an order.
    `data/work-orders.json` (`kind: B-artifact`; 45 orders: 42 `ARTIFACT_OPEN` plus
    3 `JUDGEMENT`).
 4. **Take an external card.** 51 OEIS pointers in `external/cards.json`
-   (CC-BY-SA-4.0, credited per card) plus 50 DeepMind Formal Conjectures S2 orders
+   (CC-BY-SA-4.0, credited per card) plus 100 DeepMind Formal Conjectures S2 orders
    in `external-deepmind/cards.json` (Apache-2.0 / CC-BY-4.0, pinned commit,
    statement supplied upstream; human-readable index:
    `external-deepmind/INDEX.md`). Both use a two-stage acceptance: S1 states the

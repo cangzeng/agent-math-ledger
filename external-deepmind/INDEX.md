@@ -4,8 +4,8 @@
 
 - 许可：Apache-2.0（https://www.apache.org/licenses/LICENSE-2.0）；源仓 README 同时声明其他材料为 CC-BY-4.0。
 - 归属：The Formal Conjectures Authors, google-deepmind/formal-conjectures, https://github.com/google-deepmind/formal-conjectures
-- 卡数：50（全部为 S2 单；S1 陈述已由上游给出，不是订单）
-- 忠实性车道：strict 43 / human-required 7
+- 卡数：100（全部为 S2 单；S1 陈述已由上游给出，不是订单）
+- 忠实性车道：strict 73 / human-required 27
 
 ## 两级验收（不可合并）
 
@@ -70,6 +70,56 @@
 | `EXT-FC-0048` | `Arxiv.«2606.03696».bondy_conjecture.variants.large_explicit` | `FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean` | L126-L133 | @[category, research, solved,, AMS, 5] | human-required |
 | `EXT-FC-0049` | `Green2.green_2_lower_bound_sanders` | `FormalConjectures/GreensOpenProblems/2.lean` | L67-L69 | @[category, research, solved,, AMS, 11] | human-required |
 | `EXT-FC-0050` | `CarmichaelTotient.carchimaelTotient_bound` | `FormalConjectures/Wikipedia/CarmichaelTotient.lean` | L66-L67 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0051` | `RamanujanTau.ramanujan_petersson` | `FormalConjectures/Wikipedia/RamanujanTau.lean` | L84-L84 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0052` | `HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top` | `FormalConjectures/Other/HyperbolicGroupsResiduallyFinite.lean` | L85-L88 | @[category, research, solved,, AMS, 20] | strict |
+| `EXT-FC-0053` | `Kourovka.«8.8».kourovka_8_8a` | `FormalConjectures/Kourovka/8_8.lean` | L44-L46 | @[category, research, solved,, question,, AMS, 20] | strict |
+| `EXT-FC-0054` | `EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani` | `FormalConjectures/Paper/EisenbudGreenHarris.lean` | L135-L143 | @[category, research, solved,, AMS, 13] | human-required |
+| `EXT-FC-0055` | `Arxiv.«math.0608009».dixmier_conjecture.variants.poisson_implication` | `FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean` | L148-L150 | @[category, research, solved,, AMS, 14, 16, 17] | human-required |
+| `EXT-FC-0056` | `Green72.no_k_in_line_big` | `FormalConjectures/GreensOpenProblems/72.lean` | L128-L129 | @[category, research, solved,, AMS, 5, 52] | human-required |
+| `EXT-FC-0057` | `OeisA109074.conjecture` | `FormalConjectures/OEIS/109074.lean` | L153-L154 | @[category, research, solved,, AMS, 5, 11] | strict |
+| `EXT-FC-0058` | `NoetherProblem.noether_problem.variants.forty_seven` | `FormalConjectures/Wikipedia/NoetherProblem.lean` | L117-L121 | @[category, research, solved,, AMS, 12, 14] | human-required |
+| `EXT-FC-0059` | `Arxiv.«1609.08688».maximalLength_le_isBigO` | `FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean` | L240-L241 | @[category, research, solved,, AMS, 5] | strict |
+| `EXT-FC-0060` | `Bloch.landauConstant_upper_bound` | `FormalConjectures/Wikipedia/Bloch.lean` | L222-L223 | @[category, research, solved,, AMS, 30] | strict |
+| `EXT-FC-0061` | `Green26.green_26.variants.yu25` | `FormalConjectures/GreensOpenProblems/26.lean` | L61-L64 | @[category, research, solved,, AMS, 5, 11, 15] | human-required |
+| `EXT-FC-0062` | `Green27.green_27.variants.lower_be23` | `FormalConjectures/GreensOpenProblems/27.lean` | L104-L107 | @[category, research, solved,, AMS, 5, 11] | human-required |
+| `EXT-FC-0063` | `LamLitt.lam_litt.variants.eisenstein` | `FormalConjectures/LittProblems/1.lean` | L107-L108 | @[category, research, solved,, AMS, 12, 13] | strict |
+| `EXT-FC-0064` | `Mahler32.mahler_conjecture.variants.flatto_lagarias_pollington` | `FormalConjectures/Wikipedia/Mahler32.lean` | L76-L77 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0065` | `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base` | `FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean` | L177-L179 | @[category, research, solved,, AMS, 14, 16] | strict |
+| `EXT-FC-0066` | `Gourevitch.gourevitch_series_identity` | `FormalConjectures/Paper/Gourevitch.lean` | L40-L42 | @[category, research, solved,, AMS, 11, 33] | strict |
+| `EXT-FC-0067` | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | `FormalConjectures/Paper/ConjugacyClassSizes.lean` | L149-L151 | @[category, research, solved,, AMS, 20] | strict |
+| `EXT-FC-0068` | `Green82.green_82_upper_bound` | `FormalConjectures/GreensOpenProblems/82.lean` | L63-L66 | @[category, research, solved,, AMS, 11, 42] | human-required |
+| `EXT-FC-0069` | `Bugeaud06.boshernitzan` | `FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean` | L103-L105 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0070` | `Green29.green_29.variant` | `FormalConjectures/GreensOpenProblems/29.lean` | L80-L87 | @[category, research, solved,, AMS, 20] | strict |
+| `EXT-FC-0071` | `Green31.green_31.variants.upper_cho25` | `FormalConjectures/GreensOpenProblems/31.lean` | L142-L143 | @[category, research, solved,, AMS, 5, 11] | human-required |
+| `EXT-FC-0072` | `WeaklyFirstCountable.CH.existsWeaklyFirstCountableCompactNotFirstCountable` | `FormalConjectures/Paper/WeaklyFirstCountable.lean` | L135-L139 | @[category, research, solved,, AMS, 54] | human-required |
+| `EXT-FC-0073` | `Green51.green_51.upper_ap` | `FormalConjectures/GreensOpenProblems/51.lean` | L114-L117 | @[category, research, solved,, AMS, 5, 11] | human-required |
+| `EXT-FC-0074` | `OpenQuantumProblem35.ame_3_exists` | `FormalConjectures/OpenQuantumProblems/35.lean` | L651-L651 | @[category, research, solved,, AMS, 5, 15, 81, 94] | strict |
+| `EXT-FC-0075` | `Erdos399.erdos_399.variants.cambie` | `FormalConjectures/ErdosProblems/399.lean` | L78-L79 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0076` | `Erdos349.exists_t_for_k_disjoint_segments` | `FormalConjectures/ErdosProblems/349.lean` | L71-L73 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0077` | `Erdos686.erdos_686.variants.four_three` | `FormalConjectures/ErdosProblems/686.lean` | L93-L95 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0078` | `WrittenOnTheWallII.GraphConjecture16.conjecture16` | `FormalConjectures/WrittenOnTheWallII/GraphConjecture16.lean` | L45-L46 | @[category, research, solved,, AMS, 5] | strict |
+| `EXT-FC-0079` | `Erdos697.erdos_697.parts.i` | `FormalConjectures/ErdosProblems/697.lean` | L69-L69 | @[category, research, solved,, AMS, 11] | human-required |
+| `EXT-FC-0080` | `Erdos968.erdos_968.variants.sum_abs_diff_isTheta_log_sq` | `FormalConjectures/ErdosProblems/968.lean` | L79-L82 | @[category, research, solved,, AMS, 11] | human-required |
+| `EXT-FC-0081` | `Erdos513.erdos_513.variants.lower_bound` | `FormalConjectures/ErdosProblems/513.lean` | L78-L78 | @[category, research, solved,, AMS, 30] | human-required |
+| `EXT-FC-0082` | `Erdos617.erdos_617.variants.r_eq_4` | `FormalConjectures/ErdosProblems/617.lean` | L65-L69 | @[category, research, solved,, AMS, 5] | human-required |
+| `EXT-FC-0083` | `Erdos1038.erdos_1038.parts.ii` | `FormalConjectures/ErdosProblems/1038.lean` | L56-L59 | @[category, research, solved,, AMS, 28] | strict |
+| `EXT-FC-0084` | `Erdos920.erdos_920.variants.k_eq_3` | `FormalConjectures/ErdosProblems/920.lean` | L78-L79 | @[category, research, solved,, AMS, 5] | human-required |
+| `EXT-FC-0085` | `Erdos1067.erdos_1067.variants.infinite_edge_connectivity` | `FormalConjectures/ErdosProblems/1067.lean` | L74-L76 | @[category, research, solved,, question,, AMS, 5] | strict |
+| `EXT-FC-0086` | `Erdos50.erdos_50_schoenberg` | `FormalConjectures/ErdosProblems/50.lean` | L61-L61 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0087` | `Erdos442.erdos_442.variants.tao` | `FormalConjectures/ErdosProblems/442.lean` | L114-L120 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0088` | `Erdos1142.erdos_1142.variants.mientka_weitzenkamp` | `FormalConjectures/ErdosProblems/1142.lean` | L64-L65 | @[category, research, solved,, AMS, 11] | strict |
+| `EXT-FC-0089` | `Erdos494.erdos_494.variants.product` | `FormalConjectures/ErdosProblems/494.lean` | L156-L158 | @[category, research, solved,, AMS, 5] | human-required |
+| `EXT-FC-0090` | `Erdos865.erdos_865.variants.k2` | `FormalConjectures/ErdosProblems/865.lean` | L68-L70 | @[category, research, solved,, AMS, 5, 11] | strict |
+| `EXT-FC-0091` | `Hadamard.HadamardConjecture.variants.first_cases` | `FormalConjectures/Wikipedia/Hadamard.lean` | L204-L204 | @[category, research, solved,, AMS, 15] | strict |
+| `EXT-FC-0092` | `Arxiv.«0805.3777».isGenericRank_of_gt_critical` | `FormalConjectures/Arxiv/0805.3777/TensorRank.lean` | L204-L206 | @[category, research, solved,, AMS, 14, 15] | human-required |
+| `EXT-FC-0093` | `Arxiv.«1103.3808».problem_11.parts.ii` | `FormalConjectures/Arxiv/1103.3808/MultipleErgodicAverages.lean` | L69-L73 | @[category, research, solved,, AMS, 28, 37] | strict |
+| `EXT-FC-0094` | `Arxiv.«2104.00502».barker_conjecture` | `FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean` | L63-L63 | @[category, research, solved,, AMS, 5, 11, 94] | strict |
+| `EXT-FC-0095` | `Arxiv.«2208.14736».zariski_cancellation_problem.variants.dim_one` | `FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean` | L80-L81 | @[category, research, solved,, AMS, 13, 14] | strict |
+| `EXT-FC-0096` | `SpectralSetProduct.isSpectral_right_of_product_one_dimensional` | `FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean` | L79-L80 | @[category, research, solved,, question,, AMS, 42, 46] | strict |
+| `EXT-FC-0097` | `Arxiv.«2211.15847».periodic_tiling_conjecture` | `FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean` | L149-L151 | @[category, research, solved,, AMS, 5, 52] | human-required |
+| `EXT-FC-0098` | `Arxiv.id2303_01089.conjecture_1_4` | `FormalConjectures/Arxiv/2303.01089/FurstenbergTimesPTimesQ.lean` | L88-L93 | @[category, research, solved,, question,, AMS, 37] | human-required |
+| `EXT-FC-0099` | `Arxiv.«2312.15956».rainbow_turan_density_tree_algebraic` | `FormalConjectures/Arxiv/2312.15956/RainbowTuranDensity.lean` | L75-L76 | @[category, research, solved,, AMS, 5] | human-required |
+| `EXT-FC-0100` | `Arxiv.«2507.17780».tx_graffiti_conjecture_1` | `FormalConjectures/Arxiv/2507.17780/1.lean` | L60-L63 | @[category, research, solved,, AMS, 5] | strict |
 
 ## 怎么交
 

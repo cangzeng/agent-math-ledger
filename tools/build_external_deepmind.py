@@ -1,6 +1,6 @@
 """Build the DeepMind Formal Conjectures S2 index (pointers + acceptance, no mirror).
 
-Input : external-deepmind/source-extract.json  (50 pinned statements from DeepMind)
+Input : external-deepmind/source-extract.json  (100 pinned statements from DeepMind)
 Output: external-deepmind/cards.json           (index; single source of truth)
         external-deepmind/INDEX.md
         external-deepmind/LICENSE.md
@@ -27,7 +27,7 @@ CHECK = '--check' in sys.argv
 POISON = '--poison' in sys.argv
 BASE = os.path.join(ROOT, 'external-deepmind')
 SRC = os.path.join(BASE, 'source-extract.json')
-EXPECTED_CARDS = 50
+EXPECTED_CARDS = 100
 ALLOWED_FIDELITY = ('strict', 'human-required')
 
 
