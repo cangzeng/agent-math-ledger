@@ -327,7 +327,7 @@ def compute(root, tag):
     }
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
             "demand_total": demand_total, "total": total, "zeroed": zeroed,
-            "keys_doc": keys_doc}
+            "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc}
 
 
 # --------------------------------------------------------------------------- html
@@ -398,28 +398,205 @@ def fmt1(d):
     return "%.1f" % d
 
 
+# ------------------------------------------------------------------- human-readable chrome
+#
+# Presentation only: static CSS and inline SVG, zero JavaScript.  It never touches
+# data/leaderboard.json (that file stays byte-identical across the chrome): the same
+# numbers, read from the same buckets, just made readable.  No attention / engagement
+# markup is added (Art.15).  The sparkline is a cumulative-credit statement drawn from
+# the same closure timestamps the checker weighed; every point is tooltipped with its
+# UTC date and cumulative value, and the per-day points are printed under the chart.
+
+LB_STYLE = """<style>
+  .lb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.lb-top td { font-weight: 600; background: #f4f6f8; }
+  tr[id] { scroll-margin-top: 1em; }
+  a.lb-anchor { color: inherit; text-decoration: none; }
+  a.lb-anchor:hover { text-decoration: underline; }
+  .lb-chart svg { max-width: 100%; height: auto; display: block; color: #222; }
+  .lb-legend { font-size: 0.82em; margin: 0.15em 0 0.1em; }
+  .lb-key { font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121212; color: #dddddd; }
+    h1 { border-bottom-color: #888888; }
+    h2 { color: #bbbbbb; }
+    th { background: #1e1e1e; }
+    th, td { border-color: #3a3a3a; }
+    code { background: #2a2a2a; }
+    a { color: #7ab3ff; }
+    .meta { color: #a0a0a0; }
+    .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
+    tr.lb-top td { background: #1b1f24; }
+    .lb-chart svg { color: #dddddd; }
+  }
+</style>"""
+
+SERIES_COLORS = ("#2563eb", "#d97706", "#059669", "#7c3aed")
+
+
+def _parse_ts(ts):
+    try:
+        dt = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.astimezone(datetime.timezone.utc)
+
+
+def credit_series(res):
+    """actor -> [(utc_date, cumulative Decimal)], from the closure timestamps already read."""
+    buckets = res["buckets"]
+    daily = {}
+    for f in res["facts"]:
+        b = buckets.get(f["agent"])
+        if b is None or b["related"]:
+            continue
+        d = _parse_ts(f.get("timestamp"))
+        if d is None:
+            continue
+        day = d.date()
+        acc = daily.setdefault(f["agent"], {})
+        acc[day] = acc.get(day, Decimal(0)) + f["weight"]
+    series = {}
+    for actor in [r["actor"] for r in res["doc"]["rows"]]:      # rank order
+        if actor not in daily:
+            continue
+        cum, pts = Decimal(0), []
+        for day in sorted(daily[actor]):
+            cum += daily[actor][day]
+            pts.append((day, cum))
+        if cum <= 0:
+            continue
+        if cum != buckets[actor]["credit"]:
+            fail("credit history does not sum to weighted_credit for %s (%s != %s)"
+                 % (actor, cum, buckets[actor]["credit"]))
+        series[actor] = pts
+    # reconcile: a closure_receipt's recorded date must be a day the actor actually closed
+    for e in res.get("receipts_doc", {}).get("receipts", []):
+        if e.get("kind") != "closure_receipt":
+            continue
+        actor = e.get("actor")
+        if actor in series:
+            try:
+                rd = datetime.date.fromisoformat(str(e.get("recorded_at")))
+            except ValueError:
+                continue
+            if rd != series[actor][0][0]:
+                fail("receipt date %s does not match first closure day %s for %s"
+                     % (rd, series[actor][0][0], actor))
+    return series
+
+
+def series_svg(res, series):
+    """Static inline SVG: cumulative credit by UTC day, one step line per credited actor."""
+    if not series:
+        return ""
+    W, H = 720, 200
+    L, R, T, B = 46, 14, 14, 34
+    pw, ph = W - L - R, H - T - B
+    dates = sorted({d for pts in series.values() for d, _ in pts})
+    dmin, dmax = dates[0], dates[-1]
+    span = max(1, (dmax - dmin).days)
+    ymax = res["total"] or Decimal(1)
+
+    def X(d):
+        return L + (d - dmin).days / span * pw
+
+    def Y(v):
+        return T + (1 - float(v) / float(ymax)) * ph
+
+    s = []
+    s.append('<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+             'aria-label="cumulative external credit by UTC day (static SVG, no script)">'
+             % (W, H, W, H))
+    for v in (Decimal(0), ymax / 2, ymax):
+        yy = Y(v)
+        s.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="currentColor" '
+                 'stroke-opacity="0.18" stroke-width="1"/>' % (L, yy, L + pw, yy))
+        s.append('<text x="%d" y="%.1f" font-size="10" fill="currentColor" fill-opacity="0.7" '
+                 'text-anchor="end">%s</text>' % (L - 6, yy + 3, fmt1(v)))
+    prev_x, level = None, 0
+    for d in dates:
+        xx = X(d)
+        s.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="currentColor" '
+                 'stroke-opacity="0.35" stroke-width="1"/>' % (xx, T + ph, xx, T + ph + 4))
+        if prev_x is not None and xx - prev_x < 36:
+            level = 1 - level
+        else:
+            level = 0
+        s.append('<text x="%.1f" y="%.1f" font-size="10" fill="currentColor" fill-opacity="0.8" '
+                 'text-anchor="middle">%s</text>'
+                 % (xx, T + ph + 16 + level * 11, d.strftime("%m-%d")))
+        prev_x = xx
+    for i, (actor, pts) in enumerate(series.items()):
+        col = SERIES_COLORS[i % len(SERIES_COLORS)]
+        dpath = ["M %.1f %.1f" % (X(dmin), Y(Decimal(0)))]
+        prev = Decimal(0)
+        for day, cum in pts:
+            xx = X(day)
+            dpath.append("L %.1f %.1f" % (xx, Y(prev)))
+            dpath.append("L %.1f %.1f" % (xx, Y(cum)))
+            prev = cum
+        dpath.append("L %.1f %.1f" % (X(dmax), Y(prev)))
+        s.append('<path d="%s" fill="none" stroke="%s" stroke-width="2" '
+                 'stroke-linejoin="round"/>' % (" ".join(dpath), col))
+        for day, cum in pts:
+            s.append('<circle cx="%.1f" cy="%.1f" r="3.5" fill="%s">'
+                     '<title>%s %s: %s</title></circle>'
+                     % (X(day), Y(cum), col, esc(actor), day.isoformat(), fmt1(cum)))
+    s.append('</svg>')
+    return "\n".join(s)
+
+
+def series_legend(res, series):
+    out = []
+    for i, (actor, pts) in enumerate(series.items()):
+        col = SERIES_COLORS[i % len(SERIES_COLORS)]
+        parts, prev = [], Decimal(0)
+        for day, cum in pts:
+            parts.append("%s +%s → %s" % (day.isoformat(), fmt1(cum - prev), fmt1(cum)))
+            prev = cum
+        out.append('<div class="lb-legend"><span class="lb-key" style="color:%s">■</span> '
+                   '<b>%s</b>: %s</div>' % (col, esc(actor), esc(" · ".join(parts))))
+    zero = [r["actor"] for r in res["doc"]["rows"] if r["actor"] not in series]
+    if zero:
+        out.append('<div class="lb-legend meta">Not plotted (0.0 credit, receipts only): %s</div>'
+                   % esc(", ".join(zero)))
+    return "\n".join(out)
+
+
 def render_block(res):
     doc = res["doc"]
     buckets = res["buckets"]
     keys_doc = res["keys_doc"]
+    series = credit_series(res)
+    svg = series_svg(res, series)
     lines = []
     lines.append(MARK_BEGIN)
+    lines.append(LB_STYLE)
     lines.append('<h2>Leaderboard — external weighted closures</h2>')
     lines.append('<table>')
-    lines.append('  <tr><th>#</th><th>actor</th><th>credit</th><th>closed</th>'
-                 '<th>falsified</th><th>repro</th><th>receipts</th></tr>')
+    lines.append('  <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th>'
+                 '<th class="lb-num">closed</th><th class="lb-num">falsified</th>'
+                 '<th class="lb-num">repro</th><th>receipts</th></tr>')
     for row in doc["rows"]:
         b = buckets[row["actor"]]
-        actor_cell = esc(row["actor"])
+        actor = row["actor"]
+        actor_cell = '<a class="lb-anchor" href="#%s">%s</a>' % (esc(actor), esc(actor))
         if row.get("related_actor"):
             actor_cell += ' <span class="meta">(related actor — listed, credit 0)</span>'
         actor_cell += '<br><span class="meta">%s</span>' % esc(row["attribution_class"])
+        tr_attr = ' id="%s"' % esc(actor)
+        if row["rank"] == 1:
+            tr_attr += ' class="lb-top"'
         lines.append(
-            '  <tr><td>%d</td><td>%s</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td>'
+            '  <tr%s><td class="lb-num">%d</td><td>%s</td><td class="lb-num">%s</td>'
+            '<td class="lb-num">%d</td><td class="lb-num">%d</td><td class="lb-num">%d</td>'
             '<td>%s</td></tr>'
-            % (row["rank"], actor_cell, fmt1(row["weighted_credit"]), row["rows_closed"],
+            % (tr_attr, row["rank"], actor_cell, fmt1(row["weighted_credit"]), row["rows_closed"],
                row["falsified"], row["reproductions"], receipts_cell(b, keys_doc)))
-    lines.append('  <tr><td></td><td><b>total</b></td><td><b>%s</b></td>'
+    lines.append('  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>%s</b></td>'
                  '<td colspan="4" class="meta">= Demand %s from checker stdout (sum asserted equal)</td></tr>'
                  % (fmt1(res["total"]), fmt1(res["demand_total"])))
     lines.append('</table>')
@@ -429,6 +606,17 @@ def render_block(res):
                  'register lane scores 0; a refutation ranks with a pass and is counted in the '
                  '<code>falsified</code> column. Machine-readable: '
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
+    if svg:
+        lines.append('<h2>Credit history — cumulative credit by UTC day</h2>')
+        lines.append('<div class="lb-chart">')
+        lines.append(svg)
+        lines.append('</div>')
+        lines.append(series_legend(res, series))
+        lines.append('<p class="meta">Derived from the closure-event timestamps in '
+                     '<code>rows/</code> (the same events the checker weighed); the points are '
+                     'printed above so each value can be read against '
+                     '<code>data/external-receipts.json</code>. Closure receipts are date-checked '
+                     'against this series at build time. Static SVG, no script.</p>')
     lines.append(MARK_END)
     return "\n".join(lines)
 

@@ -38,16 +38,65 @@
 </table>
 
 <!-- LEADERBOARD:BEGIN -->
+<style>
+  .lb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.lb-top td { font-weight: 600; background: #f4f6f8; }
+  tr[id] { scroll-margin-top: 1em; }
+  a.lb-anchor { color: inherit; text-decoration: none; }
+  a.lb-anchor:hover { text-decoration: underline; }
+  .lb-chart svg { max-width: 100%; height: auto; display: block; color: #222; }
+  .lb-legend { font-size: 0.82em; margin: 0.15em 0 0.1em; }
+  .lb-key { font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121212; color: #dddddd; }
+    h1 { border-bottom-color: #888888; }
+    h2 { color: #bbbbbb; }
+    th { background: #1e1e1e; }
+    th, td { border-color: #3a3a3a; }
+    code { background: #2a2a2a; }
+    a { color: #7ab3ff; }
+    .meta { color: #a0a0a0; }
+    .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
+    tr.lb-top td { background: #1b1f24; }
+    .lb-chart svg { color: #dddddd; }
+  }
+</style>
 <h2>Leaderboard — external weighted closures</h2>
 <table>
-  <tr><th>#</th><th>actor</th><th>credit</th><th>closed</th><th>falsified</th><th>repro</th><th>receipts</th></tr>
-  <tr><td>1</td><td>david8881818<br><span class="meta">account:github + ed25519</span></td><td>124.0</td><td>14</td><td>1</td><td>0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0264</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a></div></td></tr>
-  <tr><td>2</td><td>zambodotdev<br><span class="meta">account:github</span></td><td>4.0</td><td>1</td><td>0</td><td>0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
-  <tr><td>3</td><td>oliver6661818<br><span class="meta">account:github + ed25519</span></td><td>0.0</td><td>0</td><td>0</td><td>4</td><td><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
-  <tr><td></td><td><b>total</b></td><td><b>128.0</b></td><td colspan="4" class="meta">= Demand 128.0 from checker stdout (sum asserted equal)</td></tr>
+  <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th><th class="lb-num">closed</th><th class="lb-num">falsified</th><th class="lb-num">repro</th><th>receipts</th></tr>
+  <tr id="david8881818" class="lb-top"><td class="lb-num">1</td><td><a class="lb-anchor" href="#david8881818">david8881818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">124.0</td><td class="lb-num">14</td><td class="lb-num">1</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0264</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a></div></td></tr>
+  <tr id="zambodotdev"><td class="lb-num">2</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
+  <tr id="oliver6661818"><td class="lb-num">3</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">4</td><td><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
+  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>128.0</b></td><td colspan="4" class="meta">= Demand 128.0 from checker stdout (sum asserted equal)</td></tr>
 </table>
 <p class="meta">Ranked by frozen external weights. Registrar-lane: 0. Refutation ranks with a pass. Rejections on record, not on credit.</p>
 <p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. Every credit is a frozen-weight certificate closure read from the checker; the register lane scores 0; a refutation ranks with a pass and is counted in the <code>falsified</code> column. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>
+<h2>Credit history — cumulative credit by UTC day</h2>
+<div class="lb-chart">
+<svg viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="cumulative external credit by UTC day (static SVG, no script)">
+<line x1="46" y1="166.0" x2="706" y2="166.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="169.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">0.0</text>
+<line x1="46" y1="90.0" x2="706" y2="90.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="93.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">64.0</text>
+<line x1="46" y1="14.0" x2="706" y2="14.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="40" y="17.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">128.0</text>
+<line x1="46.0" y1="166" x2="46.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="46.0" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">11-28</text>
+<line x1="673.0" y1="166" x2="673.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="673.0" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-17</text>
+<line x1="706.0" y1="166" x2="706.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<text x="706.0" y="193.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-18</text>
+<path d="M 46.0 166.0 L 673.0 166.0 L 673.0 154.1 L 706.0 154.1 L 706.0 18.8 L 706.0 18.8" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="673.0" cy="154.1" r="3.5" fill="#2563eb"><title>david8881818 2026-12-17: 10.0</title></circle>
+<circle cx="706.0" cy="18.8" r="3.5" fill="#2563eb"><title>david8881818 2026-12-18: 124.0</title></circle>
+<path d="M 46.0 166.0 L 46.0 166.0 L 46.0 161.2 L 706.0 161.2" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="161.2" r="3.5" fill="#d97706"><title>zambodotdev 2026-11-28: 4.0</title></circle>
+</svg>
+</div>
+<div class="lb-legend"><span class="lb-key" style="color:#2563eb">■</span> <b>david8881818</b>: 2026-12-17 +10.0 → 10.0 · 2026-12-18 +114.0 → 124.0</div>
+<div class="lb-legend"><span class="lb-key" style="color:#d97706">■</span> <b>zambodotdev</b>: 2026-11-28 +4.0 → 4.0</div>
+<div class="lb-legend meta">Not plotted (0.0 credit, receipts only): oliver6661818</div>
+<p class="meta">Derived from the closure-event timestamps in <code>rows/</code> (the same events the checker weighed); the points are printed above so each value can be read against <code>data/external-receipts.json</code>. Closure receipts are date-checked against this series at build time. Static SVG, no script.</p>
 <!-- LEADERBOARD:END -->
 
 <h2>Environment</h2>
