@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0267/A1-artifact",
+        "settlement": "one-sided Hausdorff-Lipschitz modulus theorem for max F plus sharp counterexamples; explicit modulus omega_F(L|db|) / tau L|db|",
+        "claim": "Let C(beta) be nonempty compact subsets of a compact metric space, e(C,D)=sup_{a in C}dist(a,D), G(beta)=max_{a in C(beta)}F(a), and F have modulus omega_F (tau-Lipschitz special case). If e(C(beta),C(beta0))<=L(beta-beta0) for beta>=beta0, then G(beta)<=G(beta0)+omega_F(L(beta-beta0)), i.e. G<=G0+tau L(beta-beta0). If also e(C(beta0),C(beta))<=L(beta-beta0), then |G(beta)-G(beta0)|<=omega_F(L(beta-beta0)) (<=tau L(beta-beta0)). One-sided right Lipschitz can hold while C fails both upper and lower semicontinuity and G jumps from the left (C(beta)={1} for beta<0, {0} at 0, {beta} for beta>0, F=x); upper excess 0 on both sides can still give a downward jump if lower excess is uncontrolled (C(0)={0,1}, C(beta)={0}).",
+        "proof": "docs/PROOF-ROW-2026-0267-ONE-SIDED-HAUSDORFF-MODULUS-2026-12-19.md",
+        "proof_kind": "asymmetric Hausdorff excess inequalities + explicit modulus + finite exact checks and counterexamples",
+        "checker": "checker/one_sided_lipschitz_modulus_0267.py",
+        "script_sha256": "f245cb37dc3c56c2b27c73d7ae00f9a4dd394dc25ff7958f4c91953b3e3ce328",
+        "pinned_command": "python checker/one_sided_lipschitz_modulus_0267.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: ONE_SIDED_HAUSDORFF_LIPSCHITZ_MODULUS",
+        "stdout_sha256": "15102c6de6a2ddf40730b9f716186d853173b747952d5f6677cbb7285e6e7f82",
+        "stdout": "THEOREM upper modulus: e(C(beta),C(beta0))<=L|db| => G(beta)<=G(beta0)+tau*L|db| for tau-Lipschitz F\r\nTHEOREM full modulus: also e(C(beta0),C(beta))<=L|db| => |G(beta)-G(beta0)|<=tau*L|db|\r\nFINITE_SET_CHECK upper_cases=673 upper_failures=0 full_cases=453 full_failures=0\r\nLIPSCHITZ_TAU2_CHECK cases=673 failures=0\r\nTIGHT_EXAMPLE e=3/2 delta=1/2 L=3 G_gap=3/2 bound=3/2 tight=True\r\nCOUNTEREXAMPLE_RIGHT_ONE_SIDED eps=1/4 e_right=1/4 right_ok=True left_G_jump=1 C0=(Fraction(0, 1),) C_left=(Fraction(1, 1),)\r\nCOUNTEREXAMPLE_BOTH_SEMICONT_FAIL us_fail=True ls_fail=True right_upper_lipschitz=L1\r\nCOUNTEREXAMPLE_UPPER_ONLY e_upper=0 e_lower=1 G0=1 G_other=0 downward_jump=1\r\nRESULT: ONE_SIDED_HAUSDORFF_LIPSCHITZ_MODULUS\r\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-19T03:27:00Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: asymmetric Hausdorff excess e gives one-sided modulus G(beta)<=G(beta0)+omega_F(L|db|); with reverse excess |G-G0|<=omega_F(L|db|), tau-Lipschitz => tau L|db|; counterexamples show one-sided data cannot yield two-sided conclusion; checker exit 0, RESULT: ONE_SIDED_HAUSDORFF_LIPSCHITZ_MODULUS",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Formulate and prove a version of Theorem 7 for correspondences satisfying a one-sided Hausdorff Lipschitz condition, with explicit modulus, or give a counterexample pair where the extremal-value jump conclusion fails.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A metric formulation with an explicit Hausdorff modulus and proof, or a counterexample pair of correspondences satisfying the one-sided Lipschitz condition for which the extremal-value jump conclusion fails.",
       "acceptance_sha256": "bf4814a368047e6d6d1cb7092c0566b37ed5890c2fefb3e382aeb5b86d68ce1a",
-      "material_debt": true,
-      "missing": [
-        "no Hausdorff-modulus formulation",
-        "no proof of the one-sided Lipschitz version",
-        "no counterexample pair with failed jump"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-08; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-19T03:27:00Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: upper one-sided Hausdorff excess gives explicit one-sided modulus; adding reverse excess gives two-sided modulus tau L|db|; right-sided counterexample fails both semicontinuities and jumps, upper-only counterexample jumps downward. checker/one_sided_lipschitz_modulus_0267.py exit 0; stdout sha256 15102c6de6a2ddf40730b9f716186d853173b747952d5f6677cbb7285e6e7f82.",
+      "source": "docs/PROOF-ROW-2026-0267-ONE-SIDED-HAUSDORFF-MODULUS-2026-12-19.md"
+    },
+    {
+      "timestamp": "2026-12-19T03:27:00Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of QBS-08: one-sided Hausdorff-Lipschitz version of Theorem 7 with explicit modulus and sharp counterexamples.",
+      "source": "docs/PROOF-ROW-2026-0267-ONE-SIDED-HAUSDORFF-MODULUS-2026-12-19.md"
     }
   ]
 }
