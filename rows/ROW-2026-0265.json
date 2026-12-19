@@ -35,13 +35,34 @@
     "translation_debt": "English source PDF; the zh text is the registrar rendering"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Pi",
+        "class": "Pi",
+        "auto_verifiable_tier": 0,
+        "task_id": "ROW-2026-0265/A1-artifact",
+        "settlement": "active-set refinement of Theorem 4(c): exact decomposition D=min_j slacks sum; sharpened bound L=min(alpha,gamma,delta+delta') >= min(delta,delta'); sharpness for all K>=3; strict K=4 witness",
+        "claim": "Let g(beta)=min_k <w_k,beta>, A=A(beta), B=A(beta'), s_beta(j)=<w_j,beta>-g(beta), delta(beta)=min_{j notin A} s_beta(j). For finite W subset R^m_{>=0} and beta,beta'>0 with A intersect B empty, D=g(beta+beta')-g(beta)-g(beta') satisfies the exact slack decomposition D=min_j(s_beta(j)+s_beta'(j)) and the active-set closed lower bound L=min{alpha,gamma,delta(beta)+delta(beta')}, where alpha=min_{a in A}s_beta'(a) and gamma=min_{b in B}s_beta(b). Thus D>=L>=min{delta(beta),delta(beta')}, strictly sharpening Theorem 4(c). L is attained for every K>=3 by an explicit 2D family, and the paper's Example 3.4 attains it; a K=4 family shows D>L with D-L unbounded, so the exact formula needs the outside term m_C=min_{j notin A union B}(s_beta(j)+s_beta'(j)).",
+        "proof": "docs/PROOF-ROW-2026-0265-ACTIVE-SET-LOCAL-GAP-REFINEMENT-2026-12-19.md",
+        "proof_kind": "slack decomposition + active-set/disjoint partition + exact rational exhaustive and parametric witnesses",
+        "checker": "checker/local_gap_active_sets_0265.py",
+        "script_sha256": "db0974c1f8e73a2220bb262a8ea5765d30670f7baf46f5626ce13061f90f29a6",
+        "pinned_command": "python checker/local_gap_active_sets_0265.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+        "exit_code": 0,
+        "verdict_line": "RESULT: ACTIVE_SET_REFINED_LOCAL_GAP_BOUND",
+        "stdout_sha256": "ffa1f72827b787788f053debcaddead2af13a7bda94ed5bd92014851d7372252",
+        "stdout": "THEOREM exact: D = min_j (s_beta(j) + s_beta'(j)) for g(beta)=min_k <w_k,beta>\r\nTHEOREM refined: D >= min(alpha, gamma, delta(beta)+delta(beta')) >= min(delta(beta), delta(beta'))\r\n  alpha = min_{a in A(beta)} s_beta'(a); gamma = min_{b in A(beta')} s_beta(b)\r\nENUM_CHECK cases=781 disjoint_cases=191 strict_cases=1 identity_failures=0 bound_failures=0\r\nK2_REDUCTION_CHECK pairs=14 mismatches=0\r\nSHARPNESS_FAMILY_CHECK K=3..100 all_equality=True\r\nSTRICT_K4_EXAMPLE D=3 alpha=3 gamma=3 delta=1 delta_prime=1 refined_bound=2 old_bound=1 outside_min=6\r\nSTRICT_FAMILY_CHECK M=3..100 D=M_refined_bound=2_old_bound=1 all_ok=True gap_unbounded=True\r\nRESULT: ACTIVE_SET_REFINED_LOCAL_GAP_BOUND\r\n",
+        "issuer": "david8881818",
+        "reproduced_at": "2026-12-19T03:11:44Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-E.md@1815541f; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "closed: exact slack formula D=min_j(s_beta+s_beta'); active-set refinement D>=L=min(alpha,gamma,delta+delta')>=min(delta,delta'); sharpness for all K>=3; strict K=4 family D=3>L=2; checker exit 0, RESULT: ACTIVE_SET_REFINED_LOCAL_GAP_BOUND",
       "L3": "none"
     }
   },
@@ -49,18 +70,14 @@
     {
       "id": "A1-artifact",
       "class": "artifact",
-      "status": "open",
+      "status": "closed",
       "task": "Find a closed formula in terms of the two active sets that sharpens the local-gap lower bound of Theorem 4(c) for all K >= 3, and prove sharpness or produce a counterexample to the proposed shape.",
       "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
       "acceptance_mode": "proof_or_witness_artifact",
       "acceptance_predicate": "A closed formula for the active-set defect bound valid for K >= 3 with proof of attainment or sharpness, or a counterexample showing the bound is not attained in the proposed shape.",
       "acceptance_sha256": "60745a4298a57e48a8c8bc9c12170a20676036908901b7600f4e2e8561bdf437",
-      "material_debt": true,
-      "missing": [
-        "no closed formula for the active sets",
-        "no proof valid for all K >= 3",
-        "no attainment/sharpness or counterexample analysis"
-      ],
+      "material_debt": false,
+      "missing": [],
       "definition_refs": [
         {
           "source": "boundary-sieve-corpus/attachments/text/ATT-E.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
@@ -84,6 +101,25 @@
       "event": "registered",
       "actor": "registrar",
       "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-06; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-19T03:11:44Z",
+      "event": "certificate_closure",
+      "actor": "external",
+      "agent": "david8881818",
+      "certificate_type": "Pi",
+      "note": "A1-artifact settled: D>=min(alpha,gamma,delta(beta)+delta(beta'))>=min(delta,delta'), exact slack decomposition plus sharpness for K>=3 and strict K=4 witness. checker/local_gap_active_sets_0265.py exit 0; stdout sha256 ffa1f72827b787788f053debcaddead2af13a7bda94ed5bd92014851d7372252.",
+      "source": "docs/PROOF-ROW-2026-0265-ACTIVE-SET-LOCAL-GAP-REFINEMENT-2026-12-19.md"
+    },
+    {
+      "timestamp": "2026-12-19T03:11:44Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "External Pi closure of QBS-06: closed active-set formula sharpening the local-gap lower bound of Theorem 4(c).",
+      "source": "docs/PROOF-ROW-2026-0265-ACTIVE-SET-LOCAL-GAP-REFINEMENT-2026-12-19.md"
     }
   ]
 }
