@@ -20,6 +20,7 @@ on:
       # iteration meter (step 14) never executed at all.
       - '.github/**'
       - 'docs/**'
+      - 'index.html'
   push:
     branches: [main]
     paths:
@@ -31,6 +32,7 @@ on:
       - 'data/**'
       - '.github/**'
       - 'docs/**'
+      - 'index.html'
 
 jobs:
   gate:
@@ -121,6 +123,17 @@ jobs:
 
       - name: External pages complete (no thin page, no orphan)
         run: python tools/check_external_pages.py .
+
+      # 7b. Leaderboard: a derived view of the demand account (it owns no data).
+      #     Rebuild from the checker's stdout and require no diff against the
+      #     committed data/leaderboard.json and index.html block. Then run the
+      #     related-actor poison fixture: a closure injected for a related actor
+      #     must show up listed at 0 credit, with the board total unchanged.
+      - name: Leaderboard rebuild clean (view of the demand account)
+        run: |
+          SHA=$(git rev-parse 'v0.3-rulebook^{commit}')
+          python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --check
+          python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --poison
 
       # 8. Vacuity: a checker that never opens its premises is not a close.
       #    Poison cases test "the expected value is wrong"; this tests "the

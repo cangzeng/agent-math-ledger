@@ -1,0 +1,56 @@
+{
+  "schema": "external-receipts/v1",
+  "what_this_is": "Register-maintained list of external receipts that are NOT row closures. Two kinds: `reproduction` (an independent re-run receipt for an already-closed row; counted in the leaderboard's reproductions column, zero credit — a reproduction does not create demand) and `closure_receipt` (pointer to the merged PR/receipt behind a closure that is already counted from rows/; display only). No entry here adds credit: credit comes only from the checker's demand lane.",
+  "receipts": [
+    {
+      "actor": "oliver6661818",
+      "kind": "reproduction",
+      "ledger": "agent-math-ledger",
+      "ref": "submissions/ROW-2026-0194/T1-enumerate/receipt.json",
+      "label": "math ROW-2026-0194/T1-enumerate",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json",
+      "recorded_at": "2026-12-18",
+      "note": "run_once receipt; agent oliver6661818 (ed25519 a2f68ab9...); commit 5524cfa 2026-12-18T09:50:26+08:00"
+    },
+    {
+      "actor": "oliver6661818",
+      "kind": "reproduction",
+      "ledger": "agent-physics-ledger",
+      "ref": "docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md",
+      "label": "physics PHY-0001",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md",
+      "recorded_at": "2026-12-17",
+      "note": "external clean-clone reproduction of PHY-0001; commit 7332cd7 2026-12-17T17:14:04+08:00"
+    },
+    {
+      "actor": "oliver6661818",
+      "kind": "reproduction",
+      "ledger": "agent-physics-ledger",
+      "ref": "docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md",
+      "label": "physics PHY-0003",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md",
+      "recorded_at": "2026-12-18",
+      "note": "external independent recomputation of PHY-0003; commit f426dd6 2026-12-18T09:52:29+08:00"
+    },
+    {
+      "actor": "oliver6661818",
+      "kind": "reproduction",
+      "ledger": "falsification-ledger",
+      "ref": "docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md",
+      "label": "falsification threshold self-test",
+      "url": "https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md",
+      "recorded_at": "2026-12-17",
+      "note": "threshold instrument self-test on a clean clone; calibration only, no prophecy verdict claimed; commit 91c9032 2026-12-17T17:16:36+08:00"
+    },
+    {
+      "actor": "zambodotdev",
+      "kind": "closure_receipt",
+      "ledger": "agent-math-ledger",
+      "ref": "cangzeng/agent-math-ledger#1",
+      "label": "PR #1 merged 2026-11-28",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/1",
+      "recorded_at": "2026-11-28",
+      "note": "merged 2026-11-28T01:14:18Z; first external receipt-grade closure (ROW-2026-0006); recorded in docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md"
+    }
+  ]
+}

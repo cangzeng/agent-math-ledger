@@ -1,0 +1,613 @@
+#!/usr/bin/env python3
+"""build_leaderboard.py — render the external-closure leaderboard from the checker's own output.
+
+The board is a read-only projection of the demand account. It owns no data:
+
+  * per-row lanes and weights are parsed from the merged checker's stdout
+    (checker/check_register_v03.py rows --rulebook-tag <tag>);
+  * each demand row's actor is the `agent` of the last closure event in that row's
+    history (the same event list the checker uses to pick closure_actor);
+  * registry/related-actors.json: an actor declared related is listed and credited 0
+    (its closures are zeroed under Art.9: registry-lane is display only, never demand);
+  * data/keys-registry.json: attribution class, and filing refs used as receipts;
+  * data/external-receipts.json: register-maintained reproductions and closure pointers;
+  * data/external-rejections.json: register-maintained rejections (on record, zero credit).
+
+Ranking rule — one axis only: weighted_credit desc, then rows_closed desc, then actor asc.
+No composite score. No weights are written in this file: every weight is read from the
+checker output. No attention signal (stars, forks, views, likes, dwell time) is read or
+printed. Art.15 forbids attention-derived lists; this is a settlement statement — its rows
+sum to the Demand line the checker prints (asserted below; a mismatch refuses to write).
+
+Usage:
+  python tools/build_leaderboard.py --rulebook-tag v0.3-rulebook@<40-hex>
+      rebuild data/leaderboard.json and the LEADERBOARD block of index.html
+  python tools/build_leaderboard.py --rulebook-tag ... --check
+      rebuild in memory and compare; exit 1 if the files on disk differ (writes nothing)
+  python tools/build_leaderboard.py --rulebook-tag ... --poison
+      end-to-end poison fixture in a temp copy of rows/ (writes nothing)
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from decimal import Decimal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+
+CHECKER_REL = "checker/check_register_v03.py"
+ROWS_REL = "rows"
+RELATED_REL = "registry/related-actors.json"
+KEYS_REL = "data/keys-registry.json"
+RECEIPTS_REL = "data/external-receipts.json"
+REJECTIONS_REL = "data/external-rejections.json"
+LEADERBOARD_REL = "data/leaderboard.json"
+INDEX_REL = "index.html"
+
+ROW_RE = re.compile(r"^\s{2}(ROW-\d{4}-\d{4})\s+(demand|calibration|registrar|self)\s+([\d.]+)\s*$")
+LANE_TOTALS = ("EXTERNAL DEMAND TOTAL", "CALIBRATION (L0+0)", "REGISTRAR-AUTHORED", "SELF-DEALTING")
+DONE_MARKER = "CHECKER v0.3-MERGED DONE."
+CLOSURE_EVENTS = ("state_transition", "Sigma trace closure",
+                  "certificate_closure", "alignment_closure")
+
+MARK_BEGIN = "<!-- LEADERBOARD:BEGIN -->"
+MARK_END = "<!-- LEADERBOARD:END -->"
+
+RANKING_RULE = ("external weighted closures only | registrar-lane 0 | "
+                "refutation parity | frozen weights")
+FOOTER_LINE = ("Ranked by frozen external weights. Registrar-lane: 0. "
+               "Refutation ranks with a pass. Rejections on record, not on credit.")
+PR_RE = re.compile(r"^([^/\s]+)/([^#\s]+)#(\d+)$")
+
+ALLOWED_ROW_FIELDS = {
+    "rank", "actor", "weighted_credit", "rows_closed", "falsified", "reproductions",
+    "attribution_class", "receipts", "row_ids", "related_actor", "credit_zeroed_art9",
+}
+
+
+def fail(msg):
+    sys.stderr.write("REFUSED: " + msg + "\n")
+    raise SystemExit(2)
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def file_sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def dump_text(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
+
+
+def write_text(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+# --------------------------------------------------------------------------- checker
+
+def run_checker(root, tag, rows_path=None):
+    rows_path = rows_path or os.path.join(root, ROWS_REL)
+    cmd = [sys.executable, os.path.join(root, CHECKER_REL), rows_path,
+           "--rulebook-tag", tag]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    out = (r.stdout or "") + (r.stderr or "")
+    if r.returncode != 0:
+        fail("checker exited %d:\n%s" % (r.returncode, out[-2000:]))
+    if DONE_MARKER not in out:
+        fail("checker did not reach its completion marker; no leaderboard written")
+    parsed = []
+    for line in out.splitlines():
+        m = ROW_RE.match(line)
+        if m:
+            parsed.append((m.group(1), m.group(2), Decimal(m.group(3))))
+    totals = {}
+    for line in out.splitlines():
+        for k in LANE_TOTALS:
+            if line.strip().startswith(k):
+                mm = re.search(r":\s*([\d.]+)", line)
+                if mm:
+                    totals[k] = Decimal(mm.group(1))
+    if len(totals) != len(LANE_TOTALS):
+        fail("could not parse 4 lane totals from checker output: %r" % sorted(totals))
+    if not parsed:
+        fail("parsed no per-row lines from checker output")
+    return out, parsed, totals
+
+
+def row_facts(rows_path, parsed):
+    """One fact per demand row: weight (from checker) + closure agent (from the row)."""
+    facts = []
+    for rid, lane, w in parsed:
+        if lane != "demand":
+            continue
+        row = load_json(os.path.join(rows_path, rid + ".json"))
+        ev = None
+        for h in reversed(row.get("history", [])):
+            if h.get("event") in CLOSURE_EVENTS:
+                ev = h
+                break
+        if ev is None:
+            fail("demand row %s has no closure event in history" % rid)
+        agent = ev.get("agent")
+        if not agent:
+            fail("demand row %s closure event has no agent" % rid)
+        state = (row.get("certificate_status") or {}).get("state")
+        facts.append({"row_id": rid, "weight": w, "agent": agent,
+                      "state": state, "timestamp": ev.get("timestamp")})
+    return facts
+
+
+# --------------------------------------------------------------------------- aggregation
+
+def blank_bucket(actor, related):
+    return {"actor": actor, "credit": Decimal(0), "zeroed": Decimal(0),
+            "rows_closed": 0, "falsified": 0, "row_ids": [],
+            "related": actor in related,
+            "reproductions": [], "closure_receipts": [], "rejections": [],
+            "pr_refs": []}
+
+
+def aggregate(facts, related):
+    buckets = {}
+    for f in sorted(facts, key=lambda x: x["row_id"]):
+        actor = f["agent"]
+        if actor not in buckets:
+            buckets[actor] = blank_bucket(actor, related)
+        b = buckets[actor]
+        b["rows_closed"] += 1
+        b["row_ids"].append(f["row_id"])
+        if f["state"] == "FALSIFIED":
+            b["falsified"] += 1
+        if b["related"]:
+            b["zeroed"] += f["weight"]       # Art.9: listed, credited 0
+        else:
+            b["credit"] += f["weight"]
+    return buckets
+
+
+def attach_external(buckets, receipts_doc, rejections_doc, related):
+    for e in receipts_doc.get("receipts", []):
+        actor = e.get("actor")
+        if not actor:
+            fail("external-receipts entry without actor: %r" % (e,))
+        b = buckets.setdefault(actor, blank_bucket(actor, related))
+        kind = e.get("kind")
+        if kind == "reproduction":
+            b["reproductions"].append(e)
+        elif kind == "closure_receipt":
+            b["closure_receipts"].append(e)
+        else:
+            fail("unknown external-receipts kind %r" % (kind,))
+    for e in rejections_doc.get("rejections", []):
+        actor = e.get("actor")
+        if not actor:
+            fail("external-rejections entry without actor: %r" % (e,))
+        b = buckets.setdefault(actor, blank_bucket(actor, related))
+        b["rejections"].append(e)
+    return buckets
+
+
+def keys_for(actor, keys_doc):
+    return [k for k in keys_doc.get("keys", [])
+            if str(k.get("key_id", "")).startswith(actor + "-")]
+
+
+def attribution_class(actor, keys_doc):
+    algs = sorted({str(k.get("sig_alg")) for k in keys_for(actor, keys_doc)})
+    if not algs:
+        # platform account attribution only; no key on file (see docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md)
+        return "account:github"
+    return " + ".join(algs)
+
+
+def pr_refs_for(actor, keys_doc):
+    refs, seen = [], set()
+    for k in keys_for(actor, keys_doc):
+        for r in (k.get("filing_refs") or []):
+            base = str(r).split(" (", 1)[0].strip()
+            if base and base not in seen:
+                seen.add(base)
+                refs.append(base)
+    return refs
+
+
+def receipt_strings(b):
+    out = []
+    for e in b["reproductions"]:
+        out.append("reproduction: %s %s" % (e.get("ledger", "?"), e.get("ref", "?")))
+    for e in b["closure_receipts"]:
+        out.append("closure_receipt: %s (merged %s)"
+                   % (e.get("ref", "?"), e.get("recorded_at", "?")))
+    rejected = set()
+    for e in b["rejections"]:
+        out.append("rejected: %s — %s" % (e.get("pr", "?"), e.get("reason", "?")))
+        rejected.add(e.get("pr"))
+    for ref in b["pr_refs"]:
+        if ref in rejected:
+            continue
+        out.append(ref)
+    return out
+
+
+def make_rows(buckets, keys_doc):
+    order = sorted(buckets.values(),
+                   key=lambda b: (-b["credit"], -b["rows_closed"], b["actor"]))
+    rows = []
+    for i, b in enumerate(order, 1):
+        actor = b["actor"]
+        b["pr_refs"] = pr_refs_for(actor, keys_doc)
+        row = {
+            "rank": i,
+            "actor": actor,
+            "weighted_credit": float(b["credit"]),
+            "rows_closed": b["rows_closed"],
+            "falsified": b["falsified"],
+            "reproductions": len(b["reproductions"]),
+            "attribution_class": attribution_class(actor, keys_doc),
+            "receipts": receipt_strings(b),
+            "row_ids": list(b["row_ids"]),
+            "related_actor": bool(b["related"]),
+        }
+        if b["zeroed"] > 0:
+            row["credit_zeroed_art9"] = float(b["zeroed"])
+        if set(row) - ALLOWED_ROW_FIELDS:
+            fail("unexpected leaderboard field: %r" % sorted(set(row) - ALLOWED_ROW_FIELDS))
+        rows.append(row)
+    return rows
+
+
+def as_of_of(facts):
+    best = None
+    for f in facts:
+        ts = f.get("timestamp")
+        if not ts:
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        key = (dt, str(ts))
+        if best is None or key > best:
+            best = key
+    return best[1] if best else "unknown"
+
+
+def compute(root, tag):
+    out, parsed, totals = run_checker(root, tag)
+    demand_total = totals["EXTERNAL DEMAND TOTAL"]
+    facts = row_facts(os.path.join(root, ROWS_REL), parsed)
+
+    rel_doc = load_json(os.path.join(root, RELATED_REL))
+    related = {a.get("login") for a in rel_doc.get("actors", []) if a.get("login")}
+    keys_doc = load_json(os.path.join(root, KEYS_REL))
+    receipts_doc = load_json(os.path.join(root, RECEIPTS_REL))
+    rej_doc = load_json(os.path.join(root, REJECTIONS_REL))
+
+    buckets = aggregate(facts, related)
+    attach_external(buckets, receipts_doc, rej_doc, related)
+    rows = make_rows(buckets, keys_doc)
+
+    total = sum((b["credit"] for b in buckets.values()), Decimal(0))
+    zeroed = sum((b["zeroed"] for b in buckets.values()), Decimal(0))
+    if total + zeroed != demand_total:
+        fail("sum mismatch: sum(weighted_credit)=%s + related-zeroed=%s != checker Demand total %s"
+             % (total, zeroed, demand_total))
+    if zeroed != 0:
+        fail("related-actor credit zeroed under Art.9 (%s); the board total would differ from the "
+             "Demand line — reconcile before writing" % zeroed)
+
+    doc = {
+        "schema": "leaderboard/v1",
+        "ranking_rule": RANKING_RULE,
+        "rulebook_tag": tag,
+        "as_of": as_of_of(facts),
+        "total_credit": float(total),
+        "demand_total_from_checker": float(demand_total),
+        "related_actor_credit_zeroed": float(zeroed),
+        "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
+        "rows": rows,
+    }
+    return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
+            "demand_total": demand_total, "total": total, "zeroed": zeroed,
+            "keys_doc": keys_doc}
+
+
+# --------------------------------------------------------------------------- html
+
+def short_repo(repo):
+    if repo.startswith("agent-") and repo.endswith("-ledger"):
+        return repo[len("agent-"):-len("-ledger")]
+    if repo.endswith("-ledger"):
+        return repo[:-len("-ledger")]
+    return repo
+
+
+def pr_refs_html(refs):
+    order, groups, other = [], {}, []
+    for ref in refs:
+        m = PR_RE.match(ref)
+        if not m:
+            other.append(ref)
+            continue
+        owner, repo, num = m.group(1), m.group(2), int(m.group(3))
+        key = owner + "/" + repo
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        if num not in groups[key]:
+            groups[key].append(num)
+    chunks = []
+    for key in order:
+        owner, repo = key.split("/", 1)
+        links = " ".join(
+            '<a href="https://github.com/%s/pull/%d">#%d</a>' % (esc(key), n, n)
+            for n in groups[key])
+        chunks.append("%s: %s" % (esc(short_repo(repo)), links))
+    for t in other:
+        chunks.append(esc(t))
+    return " ; ".join(chunks)
+
+
+def receipts_cell(b, keys_doc):
+    lines = []
+    if b["row_ids"]:
+        lines.append("<div>rows: %s</div>" % esc(", ".join(b["row_ids"])))
+    if b["reproductions"]:
+        links = " · ".join(
+            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+            for e in b["reproductions"])
+        lines.append("<div>repro: %s</div>" % links)
+    if b["closure_receipts"]:
+        links = " · ".join(
+            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+            for e in b["closure_receipts"])
+        lines.append("<div>closure: %s</div>" % links)
+    if b["rejections"]:
+        links = " · ".join(
+            '<a href="%s">rejected: %s — %s</a>'
+            % (esc(e.get("url", "")), esc("#" + str(e.get("pr", "")).split("#")[-1]),
+               esc(e.get("reason", "")))
+            for e in b["rejections"])
+        lines.append("<div>%s</div>" % links)
+    rejected = {e.get("pr") for e in b["rejections"]}
+    refs = [r for r in pr_refs_for(b["actor"], keys_doc) if r not in rejected]
+    if refs:
+        lines.append("<div>PRs: %s</div>" % pr_refs_html(refs))
+    return "".join(lines)
+
+
+def fmt1(d):
+    return "%.1f" % d
+
+
+def render_block(res):
+    doc = res["doc"]
+    buckets = res["buckets"]
+    keys_doc = res["keys_doc"]
+    lines = []
+    lines.append(MARK_BEGIN)
+    lines.append('<h2>Leaderboard — external weighted closures</h2>')
+    lines.append('<table>')
+    lines.append('  <tr><th>#</th><th>actor</th><th>credit</th><th>closed</th>'
+                 '<th>falsified</th><th>repro</th><th>receipts</th></tr>')
+    for row in doc["rows"]:
+        b = buckets[row["actor"]]
+        actor_cell = esc(row["actor"])
+        if row.get("related_actor"):
+            actor_cell += ' <span class="meta">(related actor — listed, credit 0)</span>'
+        actor_cell += '<br><span class="meta">%s</span>' % esc(row["attribution_class"])
+        lines.append(
+            '  <tr><td>%d</td><td>%s</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td>'
+            '<td>%s</td></tr>'
+            % (row["rank"], actor_cell, fmt1(row["weighted_credit"]), row["rows_closed"],
+               row["falsified"], row["reproductions"], receipts_cell(b, keys_doc)))
+    lines.append('  <tr><td></td><td><b>total</b></td><td><b>%s</b></td>'
+                 '<td colspan="4" class="meta">= Demand %s from checker stdout (sum asserted equal)</td></tr>'
+                 % (fmt1(res["total"]), fmt1(res["demand_total"])))
+    lines.append('</table>')
+    lines.append('<p class="meta">%s</p>' % FOOTER_LINE)
+    lines.append('<p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. '
+                 'Every credit is a frozen-weight certificate closure read from the checker; the '
+                 'register lane scores 0; a refutation ranks with a pass and is counted in the '
+                 '<code>falsified</code> column. Machine-readable: '
+                 '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
+    lines.append(MARK_END)
+    return "\n".join(lines)
+
+
+def inject_block(html, block):
+    if MARK_BEGIN in html and MARK_END in html:
+        pattern = re.compile(re.escape(MARK_BEGIN) + r".*?" + re.escape(MARK_END), re.S)
+        new, n = pattern.subn(lambda m: block, html, count=1)
+        if n != 1:
+            fail("could not locate a single LEADERBOARD marker block in index.html")
+        return new
+    anchor = "<h2>Environment</h2>"
+    if anchor not in html:
+        fail("index.html has neither LEADERBOARD markers nor an Environment heading")
+    return html.replace(anchor, block + "\n\n" + anchor, 1)
+
+
+# --------------------------------------------------------------------------- modes
+
+def refresh(root, tag):
+    res = compute(root, tag)
+    res["block"] = render_block(res)
+    res["json_text"] = dump_text(res["doc"])
+    index_path = os.path.join(root, INDEX_REL)
+    html = open(index_path, encoding="utf-8").read()
+    res["index_text"] = inject_block(html, res["block"])
+    return res
+
+
+def cmd_build(root, tag):
+    res = refresh(root, tag)
+    lb_path = os.path.join(root, LEADERBOARD_REL)
+    index_path = os.path.join(root, INDEX_REL)
+
+    old_lb = open(lb_path, encoding="utf-8").read() if os.path.exists(lb_path) else None
+    old_html = open(index_path, encoding="utf-8").read()
+
+    wrote = []
+    if old_lb != res["json_text"]:
+        write_text(lb_path, res["json_text"])
+        wrote.append(LEADERBOARD_REL)
+    if old_html != res["index_text"]:
+        write_text(index_path, res["index_text"])
+        wrote.append(INDEX_REL)
+
+    print("LEADERBOARD rows=%d total_credit=%.1f demand_total=%.1f wrote=%s"
+          % (len(res["doc"]["rows"]), res["doc"]["total_credit"],
+             res["doc"]["demand_total_from_checker"], ",".join(wrote) if wrote else "none"))
+    return 0
+
+
+def cmd_check(root, tag):
+    res = refresh(root, tag)
+    lb_path = os.path.join(root, LEADERBOARD_REL)
+    index_path = os.path.join(root, INDEX_REL)
+    if not os.path.exists(lb_path):
+        fail("data/leaderboard.json missing; run the builder to create it")
+    cur_lb = open(lb_path, encoding="utf-8").read()
+    if cur_lb != res["json_text"]:
+        fail("data/leaderboard.json differs from a fresh rebuild (derived file is stale or hand-edited)")
+    cur_html = open(index_path, encoding="utf-8").read()
+    if cur_html != res["index_text"]:
+        fail("index.html LEADERBOARD block differs from a fresh rebuild")
+    print("LEADERBOARD CHECK PASS total_credit=%.1f demand_total=%.1f actors=%d"
+          % (res["doc"]["total_credit"], res["doc"]["demand_total_from_checker"],
+             len(res["doc"]["rows"])))
+    return 0
+
+
+def cmd_poison(root, tag):
+    """End-to-end poison: inject a closure by a related actor into a temp copy of rows/.
+
+    Expect: the related actor is listed with credit 0, the board total is unchanged, the
+    checker Demand total rises by the injected weight, and — as the control that shows the
+    test can fail — the same closure credited to an unrelated actor WOULD count.
+    """
+    watch = [LEADERBOARD_REL, INDEX_REL, RECEIPTS_REL, REJECTIONS_REL]
+    before = {p: file_sha256(os.path.join(root, p)) for p in watch
+              if os.path.exists(os.path.join(root, p))}
+
+    res = refresh(root, tag)   # real board (in memory)
+    rel_doc = load_json(os.path.join(root, RELATED_REL))
+    related = {a.get("login") for a in rel_doc.get("actors", []) if a.get("login")}
+    if not related:
+        fail("poison: registry/related-actors.json declares no actor to poison with")
+    rel_actor = sorted(related)[0]
+
+    demand = [x for x in res["parsed"] if x[1] == "demand"]
+    template_id, _, w = sorted(demand, key=lambda x: (-x[2], x[0]))[0]
+
+    td = tempfile.mkdtemp(prefix="leaderboard-poison-")
+    try:
+        rows_tmp = os.path.join(td, "rows")
+        shutil.copytree(os.path.join(root, ROWS_REL), rows_tmp)
+        existing = [f[:-5] for f in os.listdir(rows_tmp) if f.endswith(".json")]
+        nums = [int(x.split("-")[-1]) for x in existing if re.match(r"^ROW-\d{4}-\d{4}$", x)]
+        new_id = "ROW-%s-%04d" % (template_id.split("-")[1], max(nums) + 1)
+
+        row = load_json(os.path.join(rows_tmp, template_id + ".json"))
+        row["row_id"] = new_id
+        for h in row.get("history", []):
+            if h.get("event") in CLOSURE_EVENTS and h.get("actor") != "registrar":
+                h["agent"] = rel_actor
+        write_text(os.path.join(rows_tmp, new_id + ".json"),
+                   json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+
+        out2, parsed2, totals2 = run_checker(root, tag, rows_path=rows_tmp)
+        demand2 = totals2["EXTERNAL DEMAND TOTAL"]
+        if demand2 != res["demand_total"] + w:
+            fail("poison: checker Demand total did not rise by the injected weight "
+                 "(%s -> %s, w=%s)" % (res["demand_total"], demand2, w))
+
+        facts2 = row_facts(rows_tmp, parsed2)
+        b2 = aggregate(facts2, related)
+        attach_external(b2, load_json(os.path.join(root, RECEIPTS_REL)),
+                        load_json(os.path.join(root, REJECTIONS_REL)), related)
+        if rel_actor not in b2:
+            fail("poison: related actor %s missing from the table" % rel_actor)
+        z = b2[rel_actor]
+        if z["credit"] != 0 or z["rows_closed"] != 1 or z["zeroed"] != w:
+            fail("poison: related actor bucket wrong: credit=%s rows=%d zeroed=%s"
+                 % (z["credit"], z["rows_closed"], z["zeroed"]))
+        total2 = sum((b["credit"] for b in b2.values()), Decimal(0))
+        if total2 != res["total"]:
+            fail("poison: board total changed (%s != %s)" % (total2, res["total"]))
+        for actor, ob in res["buckets"].items():
+            if actor == rel_actor:
+                continue
+            if b2.get(actor) is None or b2[actor]["credit"] != ob["credit"]:
+                fail("poison: unrelated actor %s credit changed" % actor)
+
+        rows2 = make_rows(b2, res["keys_doc"])
+        zr = next((r for r in rows2 if r["actor"] == rel_actor), None)
+        if zr is None or zr["weighted_credit"] != 0.0 or not zr["related_actor"]:
+            fail("poison: related actor row not listed at 0.0 credit: %r" % (zr,))
+
+        # control: the same facts with no related list MUST credit the actor and raise the total
+        b3 = aggregate(facts2, set())
+        total3 = sum((b["credit"] for b in b3.values()), Decimal(0))
+        if b3[rel_actor]["credit"] != w or total3 != demand2:
+            fail("poison control: an unrelated actor did not receive the injected weight "
+                 "(credit=%s total=%s demand=%s)" % (b3[rel_actor]["credit"], total3, demand2))
+
+        print("POISON PASS actor=%s displayed_credit=0.0 rows_closed=1 zeroed=%s "
+              "board_total=%s checker_demand=%s control_credit=%s"
+              % (rel_actor, z["zeroed"], total2, demand2, b3[rel_actor]["credit"]))
+        print("POISON fixture lived in %s (tempdir removed; repo touched: no)" % td)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+    after = {p: file_sha256(os.path.join(root, p)) for p in watch
+             if os.path.exists(os.path.join(root, p))}
+    if before != after:
+        fail("poison: repo files changed during a read-only run: %r"
+             % sorted(set(before) ^ set(after) or [k for k in before if before[k] != after.get(k)]))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="build the external-closure leaderboard (a view of the demand account)")
+    ap.add_argument("--rulebook-tag", required=True,
+                    help="TAG@40-hex rulebook tag, as passed to checker/check_register_v03.py")
+    ap.add_argument("--root", default=REPO, help="repository root (default: parent of tools/)")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--check", action="store_true",
+                   help="rebuild in memory and compare with the files on disk; write nothing")
+    g.add_argument("--poison", action="store_true",
+                   help="end-to-end related-actor poison fixture in a temp copy of rows/")
+    a = ap.parse_args()
+
+    if not re.match(r"^[\w.-]+@[0-9a-f]{40}$", a.rulebook_tag):
+        fail("--rulebook-tag must be TAG@40-hex (got %r)" % a.rulebook_tag)
+
+    if a.check:
+        return cmd_check(a.root, a.rulebook_tag)
+    if a.poison:
+        return cmd_poison(a.root, a.rulebook_tag)
+    return cmd_build(a.root, a.rulebook_tag)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
