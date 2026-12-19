@@ -17,7 +17,7 @@
     "matched_expected_phrase": "OK fano-symmetry points"
    },
    "row_id": "PHY-0001",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -40,7 +40,7 @@
     "matched_expected_phrase": "OK mixed-court-admission instances"
    },
    "row_id": "PHY-0002",
-   "seconds": 0.4,
+   "seconds": 0.3,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -63,7 +63,7 @@
     "matched_expected_phrase": "OK independent-entropy points"
    },
    "row_id": "PHY-0003",
-   "seconds": 10.6,
+   "seconds": 9.6,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -109,7 +109,7 @@
     "matched_expected_phrase": "OK trunc-b-mc2 scales"
    },
    "row_id": "PHY-0049",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -178,7 +178,7 @@
     "matched_expected_phrase": "OK nist-exact-quantum-electrical checks"
    },
    "row_id": "PHY-0052",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
@@ -247,11 +247,57 @@
     "matched_expected_phrase": "OK nist-exact-frequency-wavelength checks"
    },
    "row_id": "PHY-0055",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "slot_id": "measure",
    "stdout_volatile": false,
    "stdout_volatile_note": null,
    "task_id": "PHY-0055/measure"
+  },
+  "PHY-0056/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_nist_measured_alpha_vacuum.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_nist_measured_alpha_vacuum.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK nist-measured-alpha-vacuum checks=4 measured_ok=4",
+   "matched_expected_phrase": "OK nist-measured-alpha-vacuum checks",
+   "output_sha256": "731ff4503742f0e25a25808fcc16d93c3d080c5d502a22d45718272c24166a14",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK nist-measured-alpha-vacuum checks"
+   },
+   "row_id": "PHY-0056",
+   "seconds": 0.2,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0056/measure"
+  },
+  "PHY-0057/measure": {
+   "chain_note": null,
+   "command_as_declared": "python checker/test_nist_measured_atom_recoil.py --pinned-env v01",
+   "command_as_run": "\"C:\\Users\\cangz\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe\" checker/test_nist_measured_atom_recoil.py --pinned-env v01",
+   "cwd": "D:\\Doubao工作区\\2026-12-18\\boundary-sieve\\agent-physics-ledger",
+   "cwd_note": "clean local replica of the repo tree: no .git, no fetched corpus cache",
+   "exit_code": 0,
+   "failure_reason": null,
+   "interpreter_note": "declared python3; this host has no python3 alias, ran 3.13.16",
+   "last_line": "OK nist-measured-atom-recoil checks=2 measured_ok=2",
+   "matched_expected_phrase": "OK nist-measured-atom-recoil checks",
+   "output_sha256": "68291bc372022a1e58e0f6f533c1798f60865329ca62fcbb87ccbaf23b366154",
+   "replay": {
+    "exit_code": 0,
+    "matched_expected_phrase": "OK nist-measured-atom-recoil checks"
+   },
+   "row_id": "PHY-0057",
+   "seconds": 0.3,
+   "slot_id": "measure",
+   "stdout_volatile": false,
+   "stdout_volatile_note": null,
+   "task_id": "PHY-0057/measure"
   }
  },
  "env_digest": {

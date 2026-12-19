@@ -1918,7 +1918,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK trunc-b-mc2 scales",
-        "seconds": 0.2,
+        "seconds": 0.3,
         "trace_sha256": "5808fc6a286b7c478575bced0eec1da5e6eb5616d832950c4176e294f872a809"
       },
       "refutation_shape": [
@@ -2047,7 +2047,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-quantum-electrical checks",
-        "seconds": 0.2,
+        "seconds": 0.3,
         "trace_sha256": "3ee671a8104fcbfe7c083443ed06d1527b830c65e9dfb6457d702db23c74589b"
       },
       "refutation_shape": [
@@ -2176,7 +2176,7 @@
       "receipt": {
         "exit_code": 0,
         "matched": "OK nist-exact-frequency-wavelength checks",
-        "seconds": 0.2,
+        "seconds": 0.3,
         "trace_sha256": "e07b178775d588e90205dde61463a415b7ef40816a4b0e2123389dbc496fdf8d"
       },
       "refutation_shape": [
@@ -2198,7 +2198,93 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "PHY-0056/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0056",
+      "title": "NIST CODATA 2022 measured alpha-vacuum consistency (epsilon0, mu0, c, alpha cross-relations)",
+      "statement_en": "Four uncertainty-aware recomputations of the 2022 CODATA measured relations: epsilon0 = e^2/(2 alpha h c), mu0 = 2 alpha h/(e^2 c), epsilon0 = 1/(mu0 c^2), mu0 = 1/(epsilon0 c^2); accepted iff the residual lies within the sum of computed and published 1-sigma uncertainties.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "published 1-sigma standard uncertainties; computed value accepted iff |computed - published| <= u_computed + u_published, where u_computed is conservative absolute uncertainty propagated by Decimal dual numbers through the frozen expression (exact SI constants carry u=0; published uncertainties summed on +,-,*,/; |p|*relative for powers)",
+      "direction_rule": "agreement iff every registered measured NIST row is reproduced within the declared uncertainty band; no truncation-prefix acceptance in this lane",
+      "cut_grid": "4 measured-row checks of NIST CODATA 2022, group nist-measured-alpha-vacuum",
+      "backend": "python-decimal-dual-uncertainty",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_measured_alpha_vacuum.py --pinned-env v01",
+      "expected_output": "OK nist-measured-alpha-vacuum checks=4 measured_ok=4",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-measured-alpha-vacuum checks",
+        "seconds": 0.2,
+        "trace_sha256": "731ff4503742f0e25a25808fcc16d93c3d080c5d502a22d45718272c24166a14"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values, or a residual outside the summed uncertainty band => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0056.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "PHY-0057/measure",
+      "register": "physics",
+      "kind": "measurement",
+      "row_id": "PHY-0057",
+      "title": "NIST CODATA 2022 measured Bohr/Rydberg consistency (alpha, electron mass, h, c)",
+      "statement_en": "Two uncertainty-aware recomputations of the 2022 CODATA measured relations: Bohr radius a0 = h/(2 pi alpha m_e c), Rydberg constant R_inf = alpha^2 m_e c/(2 h); accepted iff residual lies within the sum of computed and published 1-sigma uncertainties.",
+      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
+      "tolerance_band": "published 1-sigma standard uncertainties; computed value accepted iff |computed - published| <= u_computed + u_published, where u_computed is conservative absolute uncertainty propagated by Decimal dual numbers through the frozen expression (exact SI constants carry u=0; published uncertainties summed on +,-,*,/; |p|*relative for powers)",
+      "direction_rule": "agreement iff every registered measured NIST row is reproduced within the declared uncertainty band; no truncation-prefix acceptance in this lane",
+      "cut_grid": "2 measured-row checks of NIST CODATA 2022, group nist-measured-atom-recoil",
+      "backend": "python-decimal-dual-uncertainty",
+      "n_supplied": 1,
+      "command": "python checker/test_nist_measured_atom_recoil.py --pinned-env v01",
+      "expected_output": "OK nist-measured-atom-recoil checks=2 measured_ok=2",
+      "state": "ADMISSIBLE",
+      "missing": [],
+      "receipt": {
+        "exit_code": 0,
+        "matched": "OK nist-measured-atom-recoil checks",
+        "seconds": 0.3,
+        "trace_sha256": "68291bc372022a1e58e0f6f533c1798f60865329ca62fcbb87ccbaf23b366154"
+      },
+      "refutation_shape": [
+        "re-running the pinned command on the same frozen NIST snapshot yields a different verdict line or exit != 0 => FALSIFIED",
+        "a later CODATA adjustment or source correction of the cited table values, or a residual outside the summed uncertainty band => new certificate path, never a silent edit"
+      ],
+      "read": "rows/PHY-0057.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 55
+  "count": 57
 }
