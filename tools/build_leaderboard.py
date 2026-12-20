@@ -830,6 +830,8 @@ def cmd_poison(root, tag):
         b2 = aggregate(facts2, related)
         attach_external(b2, load_json(os.path.join(root, RECEIPTS_REL)),
                         load_json(os.path.join(root, REJECTIONS_REL)), related)
+        # Keep the board's non-ROW lane fixed while injecting only the poison row.
+        apply_ext_fc(b2, res.get("ext_facts", []), related)
         if rel_actor not in b2:
             fail("poison: related actor %s missing from the table" % rel_actor)
         z = b2[rel_actor]
