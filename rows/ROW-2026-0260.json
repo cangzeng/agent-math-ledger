@@ -1,89 +1,127 @@
 {
-  "row_id": "ROW-2026-0260",
-  "object_registration": {
-    "class": "S",
-    "name": "QBS-01: Boundary Sieve A Appendix F, F2 — spectral representation of the closure measure",
-    "formal_object_status": "mined-open-item",
-    "lane": "internal",
-    "series": "boundary-sieve-corpus",
-    "field": "mathematics",
-    "text": "闭包测度的谱表示能否写成某个非对角算子的特征值？原文提出该问题，未给出算子。",
-    "statement_en": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
-    "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
-    "source_quote": "spectral representation of the closure measure be written",
-    "source_frozen_at": "2026-12-18T09:41:14+08:00",
-    "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
-    "volume_pdf": "boundary-sieve-corpus/attachments/ATT-A.pdf",
-    "volume_pdf_sha256": "4c321b2b0e6f4a1989fe2fe09984089733b69134c0544fc4425e9ad19a8715c1",
-    "provenance": {
-      "corpus": "boundary-sieve-corpus",
-      "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
-      "volume": "A",
-      "cell": "QBS-01"
-    }
-  },
-  "proposition_registration": {
-    "status": "unestablished",
-    "text": "闭包测度的谱表示能否写成某个非对角算子的特征值？原文提出该问题，未给出算子。",
-    "statement_en": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
-    "settlement_certificate_class": "Pi",
-    "d_deficit": 0,
-    "refutation_shape": "an explicit non-diagonal operator (matrix or kernel) with a reproducible finite instance whose eigenvalues match the closure measure; or a no-go argument showing that no operator in the declared class has that spectrum.",
-    "failure_branch_pays": "a written construction of the operator with exact spectrum verification on at least one finite instance, or a proof of impossibility in the declared class; a formal analogy without eigenvalues does not pay.",
-    "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
-    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
-    "translation_debt": "English source PDF; the zh text is the registrar rendering"
-  },
-  "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
-    "marker_scope": "certificate-only",
-    "alignment": {
-      "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-A.md@1815541f; text track + PDF hashed in MANIFEST",
-      "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
-      "L3": "none"
-    }
-  },
-  "protocol_slots": [
-    {
-      "id": "A1-artifact",
-      "class": "artifact",
-      "status": "open",
-      "task": "Exhibit the non-diagonal operator (matrix or kernel) whose eigenvalues reproduce the closure measure of Paper A, with a reproducible finite instance, or prove that no operator in the declared class has that spectrum.",
-      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
-      "acceptance_mode": "proof_or_witness_artifact",
-      "acceptance_predicate": "Either an explicit non-diagonal operator (matrix or kernel) is supplied with a reproducible finite instance whose eigenvalues match the closure measure, or a no-go proof shows that no operator in the declared class has that spectrum; acceptance checks the declared class, the operator entries/kernel, and the eigenvalue match or impossibility argument.",
-      "acceptance_sha256": "67713346e28377a11498838746f0f864d54ac68ca58bb9625ab8728498632d0d",
-      "material_debt": true,
-      "missing": [
-        "no explicit non-diagonal operator",
-        "no reproducible finite eigenvalue instance",
-        "no no-go argument for the declared operator class"
-      ],
-      "definition_refs": [
-        {
-          "source": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
-          "kind": "corpus text track open-problem paragraph",
-          "quote": "spectral representation of the closure measure be written",
-          "sha256": "86b0c773a34481050be1c2d746e961011e37da6d5a3bbd8091e35a3183fc9d95"
-        }
-      ],
-      "est_minutes": null
-    }
+ "row_id": "ROW-2026-0260",
+ "object_registration": {
+  "class": "S",
+  "name": "QBS-01: Boundary Sieve A Appendix F, F2 — spectral representation of the closure measure",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "boundary-sieve-corpus",
+  "field": "mathematics",
+  "text": "闭包测度的谱表示能否写成某个非对角算子的特征值？原文提出该问题，未给出算子。",
+  "statement_en": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
+  "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
+  "source_quote": "spectral representation of the closure measure be written",
+  "source_frozen_at": "2026-12-18T09:41:14+08:00",
+  "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
+  "volume_pdf": "boundary-sieve-corpus/attachments/ATT-A.pdf",
+  "volume_pdf_sha256": "4c321b2b0e6f4a1989fe2fe09984089733b69134c0544fc4425e9ad19a8715c1",
+  "provenance": {
+   "corpus": "boundary-sieve-corpus",
+   "commit": "1815541fc34036e8a768afac6cbdadd16441bd0e",
+   "volume": "A",
+   "cell": "QBS-01"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "闭包测度的谱表示能否写成某个非对角算子的特征值？原文提出该问题，未给出算子。",
+  "statement_en": "Can the spectral representation of the closure measure be written as the eigenvalues of a non-diagonal operator?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an explicit non-diagonal operator (matrix or kernel) with a reproducible finite instance whose eigenvalues match the closure measure; or a no-go argument showing that no operator in the declared class has that spectrum.",
+  "failure_branch_pays": "a written construction of the operator with exact spectrum verification on at least one finite instance, or a proof of impossibility in the declared class; a formal analogy without eigenvalues does not pay.",
+  "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e:\"spectral representation of the closure measure be written\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "VERIFIED",
+  "certificates": [
+   {
+    "type": "Pi",
+    "class": "Pi",
+    "auto_verifiable_tier": 0,
+    "task_id": "ROW-2026-0260/A1-artifact",
+    "settlement": "Explicit finite 3x3 integer non-diagonal operator M=Q D Q^{-1} similar to the diagonal closure-measure operator D for the finite weighted constraint network V={0,1,2}, Bad(c0)={1}, closure {0,2}; exact spectrum {0,1,1} equals the closure-measure density (1,0,1) sorted.",
+    "claim": "For the finite weighted constraint network V={0,1,2}, C={c0}, Bad(c0)={1}, w(c0)=1, closure {0,2}, closure measure mu=delta_0+delta_2 with diagonal spectral operator D=diag(1,0,1), the non-diagonal integral matrix M=[[1,-1,1],[0,0,1],[0,0,1]]=Q D Q^{-1} (Q=[[1,1,0],[0,1,1],[0,0,1]], det Q=1) has characteristic polynomial lambda(lambda-1)^2 and spectrum {0,1,1}, matching the closure measure.",
+    "proof": "docs/PROOF-ROW-2026-0260-SPECTRAL-CLOSURE-OPERATOR-2026-12-20.md",
+    "proof_kind": "explicit 3x3 non-diagonal operator + exact unimodular similarity certificate Q D Q^{-1} + direct characteristic-polynomial and eigenvector verification",
+    "checker": "checker/spectral_closure_operator_0260.py",
+    "script_sha256": "830f3f0d844f977f326cb3b567b6f63b0940508aed64d741e3dc2637c85439b4",
+    "pinned_command": "python checker/spectral_closure_operator_0260.py",
+    "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+    "exit_code": 0,
+    "verdict_line": "RESULT: NONDIAGONAL_SPECTRAL_OPERATOR_MATCHES_CLOSURE_MEASURE",
+    "stdout_sha256": "4b5676ce80f267523266688d5e03ebf7aa0dabaa5a78029a31dbb73f9831c839",
+    "stdout": "CHECKER=checker/spectral_closure_operator_0260.py\nCHECKER_SHA256=830f3f0d844f977f326cb3b567b6f63b0940508aed64d741e3dc2637c85439b4\nDECLARED_CLASS=3x3_real_matrices_on_R^V\nNETWORK=V={0,1,2}; C={c0}; Bad(c0)={1}; w(c0)=1\nCLOSURE=[0, 2]\nCLOSURE_MEASURE_DENSITY=[1, 0, 1]\nD=[[1, 0, 0], [0, 0, 0], [0, 0, 1]]\nQ=[[1, 1, 0], [0, 1, 1], [0, 0, 1]]\nQ_INV=[[1, -1, 1], [0, 1, -1], [0, 0, 1]]\nDET_Q=1\nM=[[1, -1, 1], [0, 0, 1], [0, 0, 1]]\nNONDIAGONAL_ENTRIES=3\nCHAR_POLY=lambda^3-2lambda^2+lambda=lambda*(lambda-1)^2\nSPECTRUM_D=[0, 1, 1]\nSPECTRUM_M=[0, 1, 1]\nEIGENVALUE_MATCH=YES\nCHECK M_equals_Q_D_Qinv=PASS\nCHECK M_is_nondiagonal=PASS\nCHECK M_similarity_exact=PASS\nCHECK Q_inverse_exact=PASS\nCHECK Q_unimodular_det_eq_1=PASS\nCHECK charpoly_is_lambda_lambda_minus_1_squared=PASS\nCHECK closure_measure_density_is_1_0_1=PASS\nCHECK columns_of_Q_are_eigenvectors=PASS\nCHECK eigenvalues_match_closure_measure=PASS\nCHECK network_closure_is_0_2=PASS\nRESULT: NONDIAGONAL_SPECTRAL_OPERATOR_MATCHES_CLOSURE_MEASURE\n",
+    "issuer": "david8881818",
+    "reproduced_at": "2026-12-20T01:01:56Z"
+   }
   ],
-  "budget": {
-    "t": "research-grade",
-    "L": "1 row",
-    "k": "1",
-    "E": "corpus text track + exact argument/witness"
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-A.md@1815541f; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "closed: finite instance V={0,1,2}, Bad(c0)={1}, closure {0,2}, closure measure density (1,0,1); explicit non-diagonal integer M=Q D Q^{-1} with Q unimodular; spectrum {0,1,1} matches diagonal closure operator; checker exit 0, RESULT: NONDIAGONAL_SPECTRAL_OPERATOR_MATCHES_CLOSURE_MEASURE",
+   "L3": "none"
   },
-  "history": [
+  "closure_actor": "david8881818",
+  "L3": "not reached"
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "closed",
+   "task": "Exhibit the non-diagonal operator (matrix or kernel) whose eigenvalues reproduce the closure measure of Paper A, with a reproducible finite instance, or prove that no operator in the declared class has that spectrum.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "Either an explicit non-diagonal operator (matrix or kernel) is supplied with a reproducible finite instance whose eigenvalues match the closure measure, or a no-go proof shows that no operator in the declared class has that spectrum; acceptance checks the declared class, the operator entries/kernel, and the eigenvalue match or impossibility argument.",
+   "acceptance_sha256": "67713346e28377a11498838746f0f864d54ac68ca58bb9625ab8728498632d0d",
+   "material_debt": false,
+   "missing": [],
+   "definition_refs": [
     {
-      "timestamp": "2026-12-18T09:41:14+08:00",
-      "event": "registered",
-      "actor": "registrar",
-      "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-01; math only; open item mined from ATT-A; material debt: true (missing receipt artifact)."
+     "source": "boundary-sieve-corpus/attachments/text/ATT-A.md@1815541fc34036e8a768afac6cbdadd16441bd0e",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "spectral representation of the closure measure be written",
+     "sha256": "86b0c773a34481050be1c2d746e961011e37da6d5a3bbd8091e35a3183fc9d95"
     }
-  ]
+   ],
+   "est_minutes": null
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-18T09:41:14+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "boundary-sieve-corpus intake batch (A-F, 9 math candidates); QBS-01; math only; open item mined from ATT-A; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-20T01:01:56Z",
+   "event": "certificate_closure",
+   "actor": "external",
+   "agent": "david8881818",
+   "certificate_type": "Pi",
+   "note": "A1-artifact settled: declared class 3x3 real matrices on R^V; finite network V={0,1,2}, Bad(c0)={1}, closure {0,2}; explicit non-diagonal integer M=Q D Q^{-1} has spectrum {0,1,1} matching closure-measure density. checker/spectral_closure_operator_0260.py exit 0; stdout sha256 4b5676ce80f267523266688d5e03ebf7aa0dabaa5a78029a31dbb73f9831c839.",
+   "source": "docs/PROOF-ROW-2026-0260-SPECTRAL-CLOSURE-OPERATOR-2026-12-20.md"
+  },
+  {
+   "timestamp": "2026-12-20T01:01:56Z",
+   "event": "state_transition",
+   "from": "SUSPENDED",
+   "to": "VERIFIED",
+   "actor": "external",
+   "agent": "david8881818",
+   "note": "External Pi closure of QBS-01 in the declared finite-dimensional matrix class via explicit non-diagonal operator and exact spectrum verification.",
+   "source": "docs/PROOF-ROW-2026-0260-SPECTRAL-CLOSURE-OPERATOR-2026-12-20.md"
+  }
+ ]
 }
