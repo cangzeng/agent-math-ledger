@@ -1,0 +1,78 @@
+name: lean-verify
+
+# CI is the independent Lean compiler for EXT-FC S2 submissions.  A submitter
+# with no local toolchain can submit Statement.lean + Proof.lean; this job
+# stages the submission in a fresh Lake scaffold, fetches Mathlib's cache with
+# bounded retries, runs lake build and tools/lean_stage_check.py --lean, and
+# compares the resulting verdict with any judge.json committed in the PR.
+# Green is a machine gate only: merge authority stays with the registrar.
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-s2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install elan (Lean 4.34.1 toolchain pin)
+        run: |
+          if ! command -v lake >/dev/null 2>&1; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+              | sh -s -- -y --default-toolchain none
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          fi
+          echo "elan installer finished; lake will be visible in the next step"
+
+      - name: Cache Mathlib artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/mathlib
+            .lean-verify-work/*/.lake
+          key: lean-${{ runner.os }}-v4.34.1-${{ hashFiles('submissions/**/lake-manifest.json', 'submissions/**/lean-toolchain', 'submissions/**/lakefile.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-v4.34.1-
+
+      - name: Verify changed EXT-FC S2 submissions
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          echo "lean-verify base=$BASE head=$(git rev-parse HEAD)"
+          python3 tools/lean_verify_ci.py \
+            --root . --base "$BASE" --head HEAD \
+            --workdir .lean-verify-work --out-dir lean-verify-artifacts
+
+      - name: Upload Lean verdict and build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verify-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lean-verify-artifacts/
+          if-no-files-found: warn

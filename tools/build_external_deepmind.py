@@ -19,7 +19,7 @@ Rules enforced here (and poison-tested by --poison):
 Usage:
   python tools/build_external_deepmind.py <root> [--check] [--poison]
 """
-import copy, hashlib, json, os, sys
+import copy, hashlib, json, os, re, shutil, sys, tempfile
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 ROOT = ARGS[0] if ARGS else '.'
@@ -27,6 +27,7 @@ CHECK = '--check' in sys.argv
 POISON = '--poison' in sys.argv
 BASE = os.path.join(ROOT, 'external-deepmind')
 SRC = os.path.join(BASE, 'source-extract.json')
+SUBMISSIONS = os.path.join(ROOT, 'submissions')
 EXPECTED_CARDS = 100
 ALLOWED_FIDELITY = ('strict', 'human-required')
 
@@ -174,13 +175,167 @@ def build_cards(doc):
     return out
 
 
-def render(doc):
+def _read_json(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f), None
+    except OSError as ex:
+        return None, '%s unreadable: %s' % (path, ex)
+    except ValueError as ex:
+        return None, '%s invalid JSON: %s' % (path, ex)
+
+
+def _lean_target_from_statement(text):
+    """Recompute the declared target body hash without importing Lean.
+
+    Mirrors tools/lean_stage_check.py: a single `def <name> : Prop :=` and
+    `#check <name>`; the target body is everything after the definition marker
+    up to the first `#check`, stripped.  This is an independent second
+    calculation against judge.lean_target_sha256.
+    """
+    m = re.search(r'^\s*def\s+([A-Za-z_][A-Za-z0-9_\']*)\s*:\s*Prop\s*:=', text, re.M)
+    if not m:
+        return None, 'Statement.lean has no `def <name> : Prop :=`'
+    name = m.group(1)
+    if ('#check ' + name) not in text:
+        return None, 'Statement.lean has no `#check %s`' % name
+    if re.search(r'\bsorry\b|\baxiom\b|\badmit\b', text):
+        return None, 'Statement.lean contains sorry/axiom/admit'
+    body = text[m.end():].split('#check')[0]
+    return sha(body.strip()), None
+
+
+def load_overlays(root):
+    """Scan submissions/<CARD_ID>/ for S2 closure evidence.
+
+    Canonical receipt is judge.json.  The existing EXT-FC-0075 submission used
+    the judge's original filename acceptance_check_output.json (same schema),
+    so that legacy name is accepted when judge.json is absent.  Every record is
+    returned even if malformed; apply_overlays turns failures into an explicit
+    overlay_refusal on the card (never a silent keep-open).
+    """
+    subs = os.path.join(root, 'submissions')
+    out = {}
+    if not os.path.isdir(subs):
+        return out
+    for name in sorted(os.listdir(subs)):
+        if not name.startswith('EXT-FC-'):
+            continue
+        d = os.path.join(subs, name)
+        if not os.path.isdir(d):
+            continue
+        rec = {'dir': name, 'origin': None, 'judge': None, 'judge_file': None,
+               'errors': []}
+        origin_p = os.path.join(d, 'origin.json')
+        origin, err = _read_json(origin_p)
+        if err:
+            rec['errors'].append(err)
+        else:
+            rec['origin'] = origin
+        judge_p = os.path.join(d, 'judge.json')
+        judge_file = 'judge.json'
+        if not os.path.isfile(judge_p):
+            judge_p = os.path.join(d, 'acceptance_check_output.json')
+            judge_file = 'acceptance_check_output.json'
+        judge, err = _read_json(judge_p)
+        if err:
+            rec['errors'].append(err)
+        else:
+            rec['judge'] = judge
+            rec['judge_file'] = judge_file
+        rec['statement_path'] = os.path.join(d, 'Statement.lean')
+        out[name] = rec
+    return out
+
+
+def _overlay_decision(card, rec):
+    """Return (ok, reason, closure_record).  All conditions in the order spec."""
+    if rec.get('errors'):
+        return False, '; '.join(rec['errors']), None
+    origin = rec.get('origin')
+    judge = rec.get('judge')
+    if not isinstance(origin, dict):
+        return False, 'origin.json is not an object', None
+    if not isinstance(judge, dict):
+        return False, 'judge.json is not an object', None
+    if judge.get('state') != 'CLOSED':
+        return False, 'judge.state=%r != CLOSED' % (judge.get('state'),), None
+    if judge.get('closure_allowed') is not True:
+        return False, 'judge.closure_allowed is not true', None
+    if judge.get('verified_by') != 'lean':
+        return False, 'judge.verified_by=%r != lean (structure-only never closes)' % (
+            judge.get('verified_by'),), None
+    cid = card.get('card_id')
+    dirname = rec['dir']
+    if not (origin.get('card_id') == dirname == judge.get('card_id') == cid):
+        return False, ('card_id four-way mismatch: dir=%r origin=%r judge=%r card=%r'
+                       % (dirname, origin.get('card_id'), judge.get('card_id'), cid)), None
+    if origin.get('statement_sha256') != card.get('statement_sha256'):
+        return False, 'origin.statement_sha256 != card.statement_sha256 (statement rewritten)', None
+    st_path = rec.get('statement_path')
+    if not os.path.isfile(st_path):
+        return False, 'Statement.lean missing', None
+    try:
+        st_text = open(st_path, encoding='utf-8', errors='replace').read()
+    except OSError as ex:
+        return False, 'Statement.lean unreadable: %s' % ex, None
+    computed, err = _lean_target_from_statement(st_text)
+    if err:
+        return False, err, None
+    declared = judge.get('lean_target_sha256')
+    if not declared:
+        return False, 'judge.lean_target_sha256 missing (independent recomputation impossible)', None
+    if declared != computed:
+        return False, ('lean_target_sha256 mismatch: judge=%s recomputed=%s'
+                       % (declared, computed)), None
+    if origin.get('lean_target_sha256') and origin['lean_target_sha256'] != computed:
+        return False, 'origin.lean_target_sha256 != recomputed target body hash', None
+    closure = {
+        'verified_by': 'lean',
+        'judge_file': rec.get('judge_file'),
+        'submission': dirname,
+        'submitter': origin.get('submitter'),
+        'lean_target_sha256': computed,
+        'judged_at': judge.get('judged_at'),
+        'notes': list(judge.get('notes') or []),
+    }
+    return True, None, closure
+
+
+def apply_overlays(cards, overlays):
+    """Mutate cards: flip CLOSED only for fully verified overlays; never silent."""
+    by_id = {c.get('card_id'): c for c in cards}
+    for dirname in sorted(overlays or {}):
+        card = by_id.get(dirname)
+        if card is None:
+            continue
+        ok, reason, closure = _overlay_decision(card, overlays[dirname])
+        if ok:
+            card['state'] = 'CLOSED'
+            card['stage_progress'] = 'S2-CLOSED'
+            card['closure_admissible'] = True
+            card['missing'] = []
+            card['closure'] = closure
+            card.pop('overlay_refusal', None)
+        else:
+            card['state'] = 'ARTIFACT_OPEN'
+            card['stage_progress'] = 'S1-UPSTREAM'
+            card['closure_admissible'] = False
+            card['missing'] = ['S2 proof not submitted (statement supplied upstream at pinned commit)']
+            card['overlay_refusal'] = reason
+    return cards
+
+
+def render(doc, overlays=None):
     """Return {relative_path: text} for every generated artifact."""
     errs = validate_extract(doc)
     if errs:
         raise ValueError('\n'.join(errs))
     up = doc['upstream']
     cards = build_cards(doc)
+    if overlays is None:
+        overlays = load_overlays(ROOT)
+    apply_overlays(cards, overlays)
     n_strict = sum(1 for c in cards if c['fidelity'] == 'strict')
     n_human = sum(1 for c in cards if c['fidelity'] == 'human-required')
     lic = {
@@ -277,7 +432,7 @@ def render(doc):
                          'derived_only': True,
                          'note': 'Derived from external-deepmind/cards.json. Do not edit here; edit the extract and rebuild.'}
         files['cards/%s.json' % cid] = json.dumps(one, ensure_ascii=False, indent=2) + '\n'
-        P = '\n'.join([
+        lines = [
             '# %s — %s' % (cid, c['origin']['source_id']), '',
             '- 上游：`%s@%s`' % (up['repo'], up['commit_sha']),
             '- 源文件：`%s` %s' % (c['origin']['source_path'], c['origin']['line_range']),
@@ -289,7 +444,15 @@ def render(doc):
             '## 验收', '',
             '- **S1（已由上游给出，不是订单）**：' + c['milestones'][0]['predicate'],
             '- **S2（订单）**：' + c['milestones'][1]['predicate'], '',
-            '提交命令：`python tools/lean_stage_check.py %s <submission_dir> --root .`' % cid, ''])
+            '提交命令：`python tools/lean_stage_check.py %s <submission_dir> --root .`' % cid]
+        extra = []
+        if c.get('closure'):
+            cl = c['closure']
+            extra += ['', '**闭合状态**：`%s`（verified_by=%s，judge=%s，judged_at=%s）'
+                      % (c['state'], cl.get('verified_by'), cl.get('judge_file'), cl.get('judged_at'))]
+        elif c.get('overlay_refusal'):
+            extra += ['', '**overlay 拒绝原因**：%s' % c['overlay_refusal']]
+        P = '\n'.join(lines + extra + [''])
         files['pages/%s.md' % cid] = P
     # cards.json sits at the root of external-deepmind and is byte-identical to card_index.json
     files['cards.json'] = files.pop('card_index.json')
@@ -357,6 +520,78 @@ def poison():
         ok = ok and good
         print('%s  %-46s %s' % ('PASS' if good else 'FAIL', label,
                                  ('refused: ' + errs[0]) if errs else 'ACCEPTED (poison leaked)'))
+
+    # Overlay poison suite T1-T4 plus a positive control, in tempdir fixtures
+    # (never touching submissions/ on disk).
+    base_doc = copy.deepcopy(doc)
+    base_cards = build_cards(base_doc)
+    base_card = base_cards[0]
+    good_sha = sha('True')
+
+    def run_overlay(label, *, state='CLOSED', closure_allowed=True,
+                    verified_by='lean', judge_card='EXT-FC-0001',
+                    origin_card='EXT-FC-0001', origin_stmt_sha=None,
+                    statement='def target : Prop := True\n#check target\n',
+                    judge_target_sha=None, expect_closed=False):
+        td = tempfile.mkdtemp(prefix='extfc-overlay-poison-')
+        try:
+            sub = os.path.join(td, 'submissions', base_card['card_id'])
+            os.makedirs(sub)
+            origin = {
+                'card_id': origin_card,
+                'statement_sha256': origin_stmt_sha or base_card['statement_sha256'],
+                'lean_target_sha256': good_sha,
+                'submitter': 'david8881818',
+            }
+            judge = {
+                'card_id': judge_card,
+                'submission': 'EXT-FC-0001',
+                's1': {'pass': True, 'target': 'target'},
+                's2': {'pass': True},
+                'state': state,
+                'closure_allowed': closure_allowed,
+                'verified_by': verified_by,
+                'notes': [],
+                'lean_target_sha256': good_sha if judge_target_sha is None else judge_target_sha,
+                'judged_at': '2026-12-20T09:14:18+08:00',
+            }
+            with open(os.path.join(sub, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(origin, f, ensure_ascii=False, indent=2)
+                f.write('\n')
+            with open(os.path.join(sub, 'judge.json'), 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(judge, f, ensure_ascii=False, indent=2)
+                f.write('\n')
+            with open(os.path.join(sub, 'Statement.lean'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(statement)
+            cards = build_cards(copy.deepcopy(base_doc))
+            apply_overlays(cards, load_overlays(td))
+            got = cards[0]
+            closed = got.get('state') == 'CLOSED' and got.get('closure_admissible') is True
+            refused = bool(got.get('overlay_refusal'))
+            good = (closed and not refused) if expect_closed else (not closed and refused)
+            return good, got
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    overlay_cases = [
+        ('T1 forged judge verified_by=structure-only', dict(verified_by='structure-only'), False, 'verified_by'),
+        ('T2 overlay card_id mismatch', dict(judge_card='EXT-FC-0002'), False, 'card_id'),
+        ('T3 Statement target hash drift', dict(statement='def target : Prop := False\n#check target\n'), False, 'lean_target_sha256'),
+        ('T4 origin statement_sha256 rewritten', dict(origin_stmt_sha='0' * 64), False, 'statement_sha256'),
+    ]
+    for label, kw, expect_closed, needle in overlay_cases:
+        good, got = run_overlay(label, expect_closed=expect_closed, **kw)
+        ok = ok and good
+        why = got.get('state'), got.get('overlay_refusal')
+        print('%s  %-46s %s' % ('PASS' if good else 'FAIL', label,
+                                 'state=%s refusal=%s' % why))
+    good, got = run_overlay('positive control: valid lean overlay closes',
+                            expect_closed=True)
+    ok = ok and good
+    print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
+                             'positive control: valid lean overlay closes',
+                             'state=%s verified_by=%s' % (got.get('state'),
+                                                          (got.get('closure') or {}).get('verified_by'))))
     print('POISON', 'OK' if ok else 'BROKEN')
     return 0 if ok else 1
 

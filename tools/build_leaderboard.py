@@ -48,6 +48,9 @@ RELATED_REL = "registry/related-actors.json"
 KEYS_REL = "data/keys-registry.json"
 RECEIPTS_REL = "data/external-receipts.json"
 REJECTIONS_REL = "data/external-rejections.json"
+EXTFC_CARDS_REL = "external-deepmind/cards.json"
+EXTFC_SUBMISSIONS_REL = "submissions"
+EXTFC_S2_WEIGHT = Decimal("10.0")
 LEADERBOARD_REL = "data/leaderboard.json"
 INDEX_REL = "index.html"
 
@@ -160,9 +163,73 @@ def row_facts(rows_path, parsed):
 def blank_bucket(actor, related):
     return {"actor": actor, "credit": Decimal(0), "zeroed": Decimal(0),
             "rows_closed": 0, "falsified": 0, "row_ids": [],
+            "ext_fc_ids": [],
             "related": actor in related,
             "reproductions": [], "closure_receipts": [], "rejections": [],
             "pr_refs": []}
+
+
+def ext_fc_closed_facts(root, keys_doc):
+    """CLOSED EXT-FC-S2 cards as external demand facts (+10.0 each).
+
+    The ledger of record for the card is external-deepmind/cards.json; the
+    actor comes from submissions/<card_id>/origin.json submitter and must
+    resolve against data/keys-registry.json.  A CLOSED card without a
+    verified_by=lean closure record is refused (structure-only never credits).
+    """
+    path = os.path.join(root, EXTFC_CARDS_REL)
+    if not os.path.isfile(path):
+        return []
+    doc = load_json(path)
+    facts = []
+    seen = set()
+    for card in doc.get("cards", []):
+        if card.get("state") != "CLOSED":
+            continue
+        cid = card.get("card_id")
+        if not cid:
+            fail("EXT-FC closed card without card_id")
+        if cid in seen:
+            fail("duplicate EXT-FC closed card id %s" % cid)
+        seen.add(cid)
+        closure = card.get("closure") or {}
+        if closure.get("verified_by") != "lean":
+            fail("EXT-FC card %s is CLOSED but closure.verified_by=%r; "
+                 "lane refuses non-lean closure" % (cid, closure.get("verified_by")))
+        origin_path = os.path.join(root, EXTFC_SUBMISSIONS_REL, cid, "origin.json")
+        if not os.path.isfile(origin_path):
+            fail("EXT-FC closed card %s has no submissions/%s/origin.json" % (cid, cid))
+        origin = load_json(origin_path)
+        if origin.get("card_id") != cid:
+            fail("EXT-FC card %s origin.card_id=%r mismatch" % (cid, origin.get("card_id")))
+        submitter = origin.get("submitter")
+        if not submitter:
+            fail("EXT-FC card %s origin.json has no submitter" % cid)
+        if not keys_for(submitter, keys_doc):
+            fail("EXT-FC S2 submitter %s for %s has no keys-registry entry" % (submitter, cid))
+        facts.append({
+            "row_id": cid,
+            "weight": EXTFC_S2_WEIGHT,
+            "agent": submitter,
+            "state": "CLOSED",
+            "timestamp": closure.get("judged_at"),
+            "kind": "ext-fc-s2",
+        })
+    return sorted(facts, key=lambda x: x["row_id"])
+
+
+def apply_ext_fc(buckets, ext_facts, related):
+    for f in ext_facts:
+        actor = f["agent"]
+        b = buckets.setdefault(actor, blank_bucket(actor, related))
+        b["rows_closed"] += 1
+        b["row_ids"].append(f["row_id"])
+        b["ext_fc_ids"].append(f["row_id"])
+        if b["related"]:
+            b["zeroed"] += f["weight"]
+        else:
+            b["credit"] += f["weight"]
+    return buckets
 
 
 def aggregate(facts, related):
@@ -231,6 +298,8 @@ def pr_refs_for(actor, keys_doc):
 
 def receipt_strings(b):
     out = []
+    for cid in b.get("ext_fc_ids", []):
+        out.append("ext-fc-s2: %s (verified_by: lean)" % cid)
     for e in b["reproductions"]:
         out.append("reproduction: %s %s" % (e.get("ledger", "?"), e.get("ref", "?")))
     for e in b["closure_receipts"]:
@@ -303,30 +372,49 @@ def compute(root, tag):
 
     buckets = aggregate(facts, related)
     attach_external(buckets, receipts_doc, rej_doc, related)
+
+    # ROW demand is still asserted exactly against checker stdout; EXT-FC S2
+    # closures are a separate frozen-weight lane (+10.0 per CLOSED card).
+    row_total = sum((b["credit"] for b in buckets.values()), Decimal(0))
+    row_zeroed = sum((b["zeroed"] for b in buckets.values()), Decimal(0))
+    if row_total + row_zeroed != demand_total:
+        fail("sum mismatch: sum(row weighted_credit)=%s + related-zeroed=%s != checker Demand total %s"
+             % (row_total, row_zeroed, demand_total))
+    if row_zeroed != 0:
+        fail("related-actor credit zeroed under Art.9 (%s); the board total would differ from the "
+             "Demand line — reconcile before writing" % row_zeroed)
+
+    ext_facts = ext_fc_closed_facts(root, keys_doc)
+    apply_ext_fc(buckets, ext_facts, related)
     rows = make_rows(buckets, keys_doc)
 
+    ext_credit = sum((f["weight"] for f in ext_facts), Decimal(0))
     total = sum((b["credit"] for b in buckets.values()), Decimal(0))
     zeroed = sum((b["zeroed"] for b in buckets.values()), Decimal(0))
-    if total + zeroed != demand_total:
-        fail("sum mismatch: sum(weighted_credit)=%s + related-zeroed=%s != checker Demand total %s"
-             % (total, zeroed, demand_total))
+    expected_total = demand_total + ext_credit
+    if total + zeroed != expected_total:
+        fail("sum mismatch: total credit=%s + zeroed=%s != checker Demand %s + EXT-FC S2 %s "
+             "(%d closed x 10.0)"
+             % (total, zeroed, demand_total, ext_credit, len(ext_facts)))
     if zeroed != 0:
-        fail("related-actor credit zeroed under Art.9 (%s); the board total would differ from the "
-             "Demand line — reconcile before writing" % zeroed)
+        fail("related-actor credit zeroed under Art.9 (%s); reconcile before writing" % zeroed)
 
     doc = {
         "schema": "leaderboard/v1",
         "ranking_rule": RANKING_RULE,
         "rulebook_tag": tag,
-        "as_of": as_of_of(facts),
+        "as_of": as_of_of(list(facts) + list(ext_facts)),
         "total_credit": float(total),
         "demand_total_from_checker": float(demand_total),
+        "ext_fc_s2_closed": len(ext_facts),
+        "ext_fc_s2_credit": float(ext_credit),
         "related_actor_credit_zeroed": float(zeroed),
         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
         "rows": rows,
     }
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
             "demand_total": demand_total, "total": total, "zeroed": zeroed,
+            "ext_facts": ext_facts, "ext_credit": ext_credit,
             "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc}
 
 
@@ -448,7 +536,7 @@ def credit_series(res):
     """actor -> [(utc_date, cumulative Decimal)], from the closure timestamps already read."""
     buckets = res["buckets"]
     daily = {}
-    for f in res["facts"]:
+    for f in list(res["facts"]) + list(res.get("ext_facts", [])):
         b = buckets.get(f["agent"])
         if b is None or b["related"]:
             continue
@@ -596,13 +684,22 @@ def render_block(res):
             '<td>%s</td></tr>'
             % (tr_attr, row["rank"], actor_cell, fmt1(row["weighted_credit"]), row["rows_closed"],
                row["falsified"], row["reproductions"], receipts_cell(b, keys_doc)))
+    ext_credit = res.get("ext_credit", Decimal(0))
+    if ext_credit > 0:
+        total_note = ('= Demand %s from checker stdout + EXT-FC S2 %s (%d closed x 10.0) '
+                      '(sum asserted equal)'
+                      % (fmt1(res["demand_total"]), fmt1(ext_credit),
+                         len(res.get("ext_facts", []))))
+    else:
+        total_note = '= Demand %s from checker stdout (sum asserted equal)' % fmt1(res["demand_total"])
     lines.append('  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>%s</b></td>'
-                 '<td colspan="4" class="meta">= Demand %s from checker stdout (sum asserted equal)</td></tr>'
-                 % (fmt1(res["total"]), fmt1(res["demand_total"])))
+                 '<td colspan="4" class="meta">%s</td></tr>'
+                 % (fmt1(res["total"]), total_note))
     lines.append('</table>')
     lines.append('<p class="meta">%s</p>' % FOOTER_LINE)
     lines.append('<p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. '
-                 'Every credit is a frozen-weight certificate closure read from the checker; the '
+                 'Every credit is a frozen-weight certificate closure read from the checker (plus '
+                 '10.0 per CLOSED EXT-FC S2 card with verified_by=lean); the '
                  'register lane scores 0; a refutation ranks with a pass and is counted in the '
                  '<code>falsified</code> column. Machine-readable: '
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
@@ -766,6 +863,44 @@ def cmd_poison(root, tag):
         print("POISON fixture lived in %s (tempdir removed; repo touched: no)" % td)
     finally:
         shutil.rmtree(td, ignore_errors=True)
+
+    # EXT-FC S2 lane poison: a CLOSED card claiming structure-only must be
+    # refused, while the same fixture marked verified_by=lean produces one
+    # 10.0 fact attributable through keys-registry.
+    keys_doc = res["keys_doc"]
+    key_actor = next((a for a in sorted(res["buckets"]) if keys_for(a, keys_doc)), None)
+    if not key_actor:
+        fail("poison: no actor with a keys-registry entry to attribute an EXT-FC fixture to")
+    td2 = tempfile.mkdtemp(prefix="leaderboard-extfc-poison-")
+    try:
+        os.makedirs(os.path.join(td2, "external-deepmind"))
+        sub = os.path.join(td2, "submissions", "EXT-FC-0001")
+        os.makedirs(sub)
+        write_text(os.path.join(sub, "origin.json"), json.dumps({
+            "card_id": "EXT-FC-0001", "statement_sha256": "0" * 64,
+            "submitter": key_actor}, ensure_ascii=False, indent=2) + "\n")
+        base_card = {"card_id": "EXT-FC-0001", "state": "CLOSED",
+                     "closure": {"verified_by": "structure-only",
+                                 "judged_at": "2026-12-20T00:00:00+08:00"}}
+        write_text(os.path.join(td2, EXTFC_CARDS_REL), json.dumps(
+            {"cards": [base_card]}, ensure_ascii=False, indent=2) + "\n")
+        refused = False
+        try:
+            ext_fc_closed_facts(td2, keys_doc)
+        except SystemExit as ex:
+            refused = (ex.code == 2)
+        if not refused:
+            fail("poison: EXT-FC lane accepted a structure-only CLOSED card")
+        base_card["closure"]["verified_by"] = "lean"
+        write_text(os.path.join(td2, EXTFC_CARDS_REL), json.dumps(
+            {"cards": [base_card]}, ensure_ascii=False, indent=2) + "\n")
+        good = ext_fc_closed_facts(td2, keys_doc)
+        if len(good) != 1 or good[0]["weight"] != EXTFC_S2_WEIGHT:
+            fail("poison control: EXT-FC lean closure did not yield one 10.0 fact: %r" % (good,))
+        print("POISON EXT-FC S2 PASS rejected=structure-only credited_1_card=%s actor=%s"
+              % (fmt1(good[0]["weight"]), key_actor))
+    finally:
+        shutil.rmtree(td2, ignore_errors=True)
 
     after = {p: file_sha256(os.path.join(root, p)) for p in watch
              if os.path.exists(os.path.join(root, p))}
