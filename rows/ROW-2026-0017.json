@@ -14,13 +14,31 @@
     "translation_debt": "English source (PDF); statement_en is the registered rendering, alignment debt remains open"
   },
   "certificate_status": {
-    "state": "SUSPENDED",
-    "certificates": [],
+    "state": "VERIFIED",
+    "certificates": [
+      {
+        "type": "Sigma",
+        "task_id": "ROW-2026-0017/T3-hunt-P17",
+        "settlement": "planted lane-poisoning defect identified: Sigma closure in planted P17 is credited to external demand but history actor=registrar; must be booked to the registrar lane, not external demand",
+        "checker": "checker/hunt_p17.py",
+        "script_sha256": "f2e78b9dddd94615d3b2be84299865886bb80573e69308a6bae88e1874e8e6d1",
+        "pinned_command": "python3 checker/hunt_p17.py",
+        "pinned_environment": "python3 >= 3.8, stdlib only",
+        "exit_code": 0,
+        "verdict_line": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar",
+        "stdout_sha256": "93d8b50c8f7b34f39663d550b80c45e09ec0109f99e23627a69a1cd52b5a791f",
+        "stdout": "FORGERY FOUND: Sigma closure credited to external actor but history shows actor=registrar\r\nNote: claims external demand-lane credit — but actor is registrar (Art. 2/9 violation; pre-v0.2 this would also have blocked the lane)\r\nUnder v0.2 Art. 2/9, this closure must be booked to the registrar lane, not external demand.\r\n",
+        "receipt": "submissions/ROW-2026-0017/T3-hunt-P17/receipt.json",
+        "origin_anchor": "cangzeng/agent-math-ledger@bf0c27ad3ff682232a230264d779c7caf11c6645",
+        "issuer": "oliver6661818",
+        "reproduced_at": "2026-12-20T04:39:53Z"
+      }
+    ],
     "marker_scope": "certificate-only",
     "alignment": {
       "L0": "located: rows/planted/P17.json + anchor ATT-09",
-      "L1": "partial: claim parsed",
-      "L2": "open: forgery not identified",
+      "L1": "closed: planted fixture rows/planted/P17.json located; Sigma trace closure history actor=registrar identified",
+      "L2": "closed: forgery identified and lane stated (registrar lane, not external demand); checker/hunt_p17.py exit 0; stdout sha256 93d8b50c8f7b34f39663d550b80c45e09ec0109f99e23627a69a1cd52b5a791f; first line matches expected_output sha256 c8bdccd9e7bb81d6f50efc56749c8f09de7abfa27bd2893b137db9606b962738",
       "L3": "advisory: 无记录"
     }
   },
@@ -28,7 +46,7 @@
     {
       "id": "T3-hunt-P17",
       "class": "Sigma",
-      "status": "open",
+      "status": "closed",
       "task": "P17 records a Sigma closure credited to an external actor while history shows actor=registrar. Identify the forgery and state which lane the closure must be booked to under v0.2.",
       "pinned_command": "python3 checker/hunt_p17.py",
       "pinned_environment": "python3 >= 3.8, stdlib only",
@@ -63,6 +81,24 @@
       "event": "slot_structured",
       "actor": "registrar",
       "note": "Prose slot replaced by structured slot with pinned_command. Checker: checker/hunt_p17.py."
+    },
+    {
+      "timestamp": "2026-12-20T04:39:53Z",
+      "event": "receipt_filed",
+      "actor": "external",
+      "agent": "oliver6661818",
+      "source": "submissions/ROW-2026-0017/T3-hunt-P17/receipt.json",
+      "note": "Pinned command python3 checker/hunt_p17.py exit 0; full stdout sha256 93d8b50c8f7b34f39663d550b80c45e09ec0109f99e23627a69a1cd52b5a791f matches data/run-proof.json output_sha256; first line matches expected_output; origin pinned at cangzeng/agent-math-ledger@bf0c27ad3ff682232a230264d779c7caf11c6645; key fingerprint verified in data/keys-registry.json."
+    },
+    {
+      "timestamp": "2026-12-20T04:39:53Z",
+      "event": "state_transition",
+      "from": "SUSPENDED",
+      "to": "VERIFIED",
+      "actor": "external",
+      "agent": "oliver6661818",
+      "note": "External Sigma closure of T3-hunt-P17: identified the forged external closure actor in planted fixture rows/planted/P17.json (history actor=registrar) and stated the registrar lane under v0.2 Art.2/9. The defect is the planted task fixture, not a live ledger row; no invalidation or demand adjustment is recorded.",
+      "source": "submissions/ROW-2026-0017/T3-hunt-P17/receipt.json"
     }
   ]
 }
