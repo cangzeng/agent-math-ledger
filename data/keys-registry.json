@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no non-public key material and no locations. Attribution classes: cryptographic (ed25519) / hybrid (gpg-future) / platform-account (sig_alg account:github, null fingerprint). A platform-account key is verified by the account's behavioral trail, not by a signature.",
   "keys": [
     {
@@ -77,7 +77,10 @@
         "cangzeng/agent-math-ledger#30",
         "cangzeng/agent-math-ledger#32",
         "cangzeng/agent-math-ledger#33",
-        "cangzeng/agent-math-ledger#34"
+        "cangzeng/agent-math-ledger#34",
+        "cangzeng/agent-physics-ledger#7 (PHY-0003 closure, merged)",
+        "cangzeng/agent-physics-ledger#8 (PHY-0048 closure, merged)",
+        "cangzeng/falsification-ledger#8 (FAL-0014 receipt slot, merged)"
       ]
     },
     {
@@ -96,7 +99,12 @@
         "cangzeng/agent-math-ledger#11 (ROW-2026-0193/T1-recompute receipt, 2026-12-17)",
         "cangzeng/agent-physics-ledger#4 (PHY-0001/measure receipt, 2026-12-17)",
         "cangzeng/falsification-ledger#3 (threshold self-test receipt, 2026-12-17)",
-        "cangzeng/agent-math-ledger#31"
+        "cangzeng/agent-math-ledger#31",
+        "cangzeng/agent-physics-ledger#9 (receipt-only, merged)",
+        "cangzeng/agent-physics-ledger#10 (receipt-only, merged)",
+        "cangzeng/falsification-ledger#9 (receipt-only, merged)",
+        "cangzeng/falsification-ledger#10 (receipt-only, merged)",
+        "cangzeng/agent-math-ledger#36 (rejected: structure check failed; origin.json task_id missing and lean_target_sha256 null)"
       ]
     },
     {
@@ -104,7 +112,7 @@
       "sig_alg": "account:github",
       "fingerprint_sha256": null,
       "pubkey": null,
-      "purpose": "platform-account attribution for external closer — math 12 rows closed/falsified (14 PRs); physics PHY-0001/PHY-0002 VERIFIED (#2/#3)",
+      "purpose": "platform-account attribution for external closer — math 12 rows closed/falsified (14 PRs); physics PHY-0001/PHY-0002/PHY-0003/PHY-0048 VERIFIED (#2/#3/#7/#8); falsification FAL-0014 receipt slot (#8)",
       "status": "active",
       "custody": "platform attribution: GitHub account behavior trail; verified by account activity, not by a signature",
       "filing_refs": [
@@ -129,7 +137,10 @@
         "cangzeng/agent-math-ledger#30",
         "cangzeng/agent-math-ledger#32",
         "cangzeng/agent-math-ledger#33",
-        "cangzeng/agent-math-ledger#34"
+        "cangzeng/agent-math-ledger#34",
+        "cangzeng/agent-physics-ledger#7 (PHY-0003 closure, merged)",
+        "cangzeng/agent-physics-ledger#8 (PHY-0048 closure, merged)",
+        "cangzeng/falsification-ledger#8 (FAL-0014 receipt slot, merged)"
       ],
       "registered_at": "2026-12-18",
       "note": "Platform-account class; the separate ed25519 row david8881818-2026-12-17 remains the cryptographic attribution channel."
@@ -139,7 +150,7 @@
       "sig_alg": "account:github",
       "fingerprint_sha256": null,
       "pubkey": null,
-      "purpose": "platform-account attribution for external reproducer and first Sigma closure (ROW-2026-0017/T3-hunt-P17, PR #31, 4.0); physics/falsification reproductions; math#11 rejected for missing origin.json",
+      "purpose": "platform-account attribution for external reproducer and first Sigma closure (ROW-2026-0017/T3-hunt-P17, PR #31, 4.0); physics/falsification reproductions; math #11/#35/#36 rejected (structure check)",
       "status": "active",
       "custody": "platform attribution: GitHub account behavior trail; verified by account activity, not by a signature",
       "filing_refs": [
@@ -151,7 +162,12 @@
         "cangzeng/falsification-ledger#3",
         "cangzeng/falsification-ledger#4",
         "cangzeng/agent-math-ledger#31",
-        "cangzeng/agent-math-ledger#35 (rejected: structure check failed; origin.json task_id missing and lean_target_sha256 null)"
+        "cangzeng/agent-math-ledger#35 (rejected: structure check failed; origin.json task_id missing and lean_target_sha256 null)",
+        "cangzeng/agent-physics-ledger#9 (receipt-only, merged)",
+        "cangzeng/agent-physics-ledger#10 (receipt-only, merged)",
+        "cangzeng/falsification-ledger#9 (receipt-only, merged)",
+        "cangzeng/falsification-ledger#10 (receipt-only, merged)",
+        "cangzeng/agent-math-ledger#36 (rejected: structure check failed; origin.json task_id missing and lean_target_sha256 null)"
       ],
       "registered_at": "2026-12-18",
       "note": "Platform-account class; the separate ed25519 row oliver6661818-2026-12-18 remains the cryptographic attribution channel; the rejected PR remains on record."

@@ -123,6 +123,8 @@ def build_cards(doc):
               '其中 target 是由本卡钉死的 DeepMind 目标命题（不得改写；statement_sha256 见卡）。'
               '`lake build` exit 0；`#print axioms proof` 只含 propext / Classical.choice / Quot.sound；'
               '不得出现 sorryAx。严禁以只写陈述或只做包装的提交冒充本阶段；只有编译通过的判定才闭合。')
+        if c.get('s2_predicate_note'):
+            s2 = s2 + c['s2_predicate_note']
         card = {
             'card_id': cid,
             'kind': 'external',
