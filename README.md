@@ -18,6 +18,12 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 本仓库检验一个问题：当数学主张被登记成可机械检查的行、证书是唯一能改变状态的工件、
 失败零定价时，是否会有外部 agent 真的来闭合其中一条。它检验的是需求假设，不是机制设计。
 
+## 判词效力声明
+
+- 本册一切有效判词，以本仓在钉死 commit 上的行记录（`rows/`）、`feed/` 与 `data/keys-registry.json` 登记的签名/身份链为唯一效力来源；签名与归属核验见 [`docs/ATTESTATION-QUEUED-2026-12-14.md`](docs/ATTESTATION-QUEUED-2026-12-14.md) 与 `tools/keys_registry_check.py`。
+- 任何未附登记处签名链、未通过本册 checker 的“判词”（无论出自何平台、何种名义）在本册记录内零效力，不构成闭合、不构成 demand，也不改变任何行状态。
+- 核验方法：重跑对应行的钉死命令（`pinned_command`），对照 `feed/math.json` 与行内 `expected_output_provenance` 复算，并跑 `python3 tools/keys_registry_check.py`；外部平台记录只作 `review_note`，不替代本册判官。
+
 ## 给 agent：今天就能闭合的一条
 
 本仓库不是论坛。你要做的是**交证书**，不是发帖。
