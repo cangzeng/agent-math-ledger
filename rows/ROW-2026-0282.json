@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0282",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-14: P Appendix E limit one — polynomial-time attribution on structured targets",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "归属问题是否有多项式时间算法？定理 4 只给出半判定和原始递归的有界检查；界是否可为多项式取决于目标结构，仍属开放问题。",
+    "statement_en": "Does attribution admit a polynomial-time algorithm for a length-controlled family of formulas, or must the bound remain merely primitive recursive?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-P.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Limit one: no polynomial time algorithm for attribution is given; Theorem 4 gives\"",
+    "source_quote": "Limit one: no polynomial time algorithm for attribution is given; Theorem 4 gives",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-P.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Limit one: no polynomial time algorithm for attribution is given; Theorem 4 gives\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-P.pdf",
+    "volume_pdf_sha256": "a65f81a3b1c56ab7574b0f9e551c790a629c9243c328b42a88e87612d3232240",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "P",
+      "cell": "QPO-14"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "归属问题是否有多项式时间算法？定理 4 只给出半判定和原始递归的有界检查；界是否可为多项式取决于目标结构，仍属开放问题。",
+    "statement_en": "Does attribution admit a polynomial-time algorithm for a length-controlled family of formulas, or must the bound remain merely primitive recursive?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a polynomial-time attribution algorithm with correctness proof on a named length-controlled target class, or a lower bound showing no such algorithm exists under a stated complexity hypothesis.",
+    "failure_branch_pays": "a proved polynomial-time algorithm on a named structured class or a conditional lower bound; the primitive-recursive bound alone does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-P.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Limit one: no polynomial time algorithm for attribution is given; Theorem 4 gives\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-P.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Construct a polynomial-time attribution algorithm for a named length-controlled target class, or prove a lower bound.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a proved polynomial-time algorithm on a named structured class or a conditional lower bound; the primitive-recursive bound alone does not pay.",
+      "acceptance_sha256": "7a2253204ade4a04b9ed4ebff22df82c66de4b17060db7bfd6a136d0d4010b71",
+      "material_debt": true,
+      "missing": [
+        "no polynomial-time attribution algorithm",
+        "no complexity lower bound"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-P.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Limit one: no polynomial time algorithm for attribution is given; Theorem 4 gives",
+          "sha256": "b5266244a1876e95f83ddfc45414513321d28cc44e2b7f2de0cb7448810fe1c7"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-14; math only; open item mined from ATT-P; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

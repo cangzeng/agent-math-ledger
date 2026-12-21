@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0272",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-04: B Appendix G Q6 — separating formula for the two lines",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "第 5.2 节的两条线能否被某个公式分离？它们已在 Π0_2 句子上重合；问题是否存在更高量词复杂度的公式，一条线证明而另一条线不证明。",
+    "statement_en": "Can the two lines of Section 5.2 be separated by a formula of higher quantifier complexity, provable in one line and not in the other?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the two lines of Section 5.2 be separated by a formula?\"",
+    "source_quote": "Can the two lines of Section 5.2 be separated by a formula?",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the two lines of Section 5.2 be separated by a formula?\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-B.pdf",
+    "volume_pdf_sha256": "524cc23cf1ffcd8e3df5f57738aefc5c7eac5736dea672291f12cfc810b146ea",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "B",
+      "cell": "QPO-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "第 5.2 节的两条线能否被某个公式分离？它们已在 Π0_2 句子上重合；问题是否存在更高量词复杂度的公式，一条线证明而另一条线不证明。",
+    "statement_en": "Can the two lines of Section 5.2 be separated by a formula of higher quantifier complexity, provable in one line and not in the other?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a named higher-complexity formula with proofs of separation in both directions (provable in one line, unprovable in the other), or a theorem that the two lines prove exactly the same sentences at every quantifier complexity.",
+    "failure_branch_pays": "a concrete separating formula with both proof and unprovability evidence, or a general agreement theorem; naming Goodstein without formalising the separation does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the two lines of Section 5.2 be separated by a formula?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-B.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Find a formula of higher quantifier complexity that separates the two lines of Section 5.2, or prove that no such formula exists.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a concrete separating formula with both proof and unprovability evidence, or a general agreement theorem; naming Goodstein without formalising the separation does not pay.",
+      "acceptance_sha256": "d5b8eafdcf77ef9e5585281196322bbed4669a794401950450a2423b32459f75",
+      "material_debt": true,
+      "missing": [
+        "no formalised separating formula",
+        "no general agreement theorem"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Can the two lines of Section 5.2 be separated by a formula?",
+          "sha256": "dc1bac5b15acc1fbe12e764a20c2c4c919a0b9549f53dc9c0e114d99ed02ac9d"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-04; math only; open item mined from ATT-B; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

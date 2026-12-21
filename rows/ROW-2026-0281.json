@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0281",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-13: O §8.2 item two — exact complexity position of width finite",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "“宽度有限”的精确复杂度位置是什么？定理 C(b) 只给出 Σ0_2 上界，未证完全性；障碍在于递归矩阵无法逐坐标表达非递归集合的补。",
+    "statement_en": "What is the exact complexity of “width finite”: is it Sigma^0_2-complete, given the Sigma^0_2 upper bound of Theorem C(b)?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-O.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Item two, the exact position of “width finite”.\"",
+    "source_quote": "Item two, the exact position of “width finite”.",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-O.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Item two, the exact position of “width finite”.\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-O.pdf",
+    "volume_pdf_sha256": "2eb274793ead6599ad5a55bed15f1870109507a70a696e1369b319ba2766f346",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "O",
+      "cell": "QPO-13"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "“宽度有限”的精确复杂度位置是什么？定理 C(b) 只给出 Σ0_2 上界，未证完全性；障碍在于递归矩阵无法逐坐标表达非递归集合的补。",
+    "statement_en": "What is the exact complexity of “width finite”: is it Sigma^0_2-complete, given the Sigma^0_2 upper bound of Theorem C(b)?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a reduction showing Sigma^0_2-hardness (and hence completeness) of finite width, or a proof that finite width lies in a strict proper subclass of Sigma^0_2.",
+    "failure_branch_pays": "a verified many-one reduction from a Sigma^0_2-complete set or a strict upper-bound proof; a coding claim without reduction does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-O.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Item two, the exact position of “width finite”.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-O.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Determine the exact complexity position of the “width finite” predicate for witness classes.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a verified many-one reduction from a Sigma^0_2-complete set or a strict upper-bound proof; a coding claim without reduction does not pay.",
+      "acceptance_sha256": "7f16d0d8302fbeda069fb90a4501553d91fb10a1cab9338a1f0854fe604ce9ef",
+      "material_debt": true,
+      "missing": [
+        "no Sigma^0_2 hardness reduction",
+        "no strict upper-bound proof"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-O.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Item two, the exact position of “width finite”.",
+          "sha256": "bdc0362e93b55ff3696ef9294338f0c6cc938987304d17dae5619ed610d0ae8a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-13; math only; open item mined from ATT-O; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

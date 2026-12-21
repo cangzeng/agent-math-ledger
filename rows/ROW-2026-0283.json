@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0283",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-15: R §9.2 open account two — growth order of non-prefix-closed regular languages",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "非前缀闭正则语言的增长阶如何由自动机决定？Remark 7.5 把计数问题化为终止集问题，底层部分自动机的圈秩不再决定增长阶，因为终止可能在最后环遍历前截断链。",
+    "statement_en": "What is the growth order of non-prefix-closed regular languages when the cycle rank of the underlying partial automaton no longer fixes it because termination can cut a chain before its last cycle is traversed?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-R.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"growth order of non-prefix-closed regular languages, as recorded in\"",
+    "source_quote": "growth order of non-prefix-closed regular languages, as recorded in",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-R.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"growth order of non-prefix-closed regular languages, as recorded in\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-R.pdf",
+    "volume_pdf_sha256": "442f1aa426de00ab464254db032f5305f4949b324022ab5ed501fd5602442535",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "R",
+      "cell": "QPO-15"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "非前缀闭正则语言的增长阶如何由自动机决定？Remark 7.5 把计数问题化为终止集问题，底层部分自动机的圈秩不再决定增长阶，因为终止可能在最后环遍历前截断链。",
+    "statement_en": "What is the growth order of non-prefix-closed regular languages when the cycle rank of the underlying partial automaton no longer fixes it because termination can cut a chain before its last cycle is traversed?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proved growth-order classification for non-prefix-closed regular languages read from the terminal set and automaton structure, or an explicit automaton family with a proved growth order contradicting every proposed cycle-rank-only formula.",
+    "failure_branch_pays": "a classification theorem with proof or an explicit counterexample family to a named cycle-rank formula; a single regular-language example without proof does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-R.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"growth order of non-prefix-closed regular languages, as recorded in\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-R.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Classify the growth order of non-prefix-closed regular languages using the terminal set and automaton structure.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a classification theorem with proof or an explicit counterexample family to a named cycle-rank formula; a single regular-language example without proof does not pay.",
+      "acceptance_sha256": "0b4530ec600afc1216875f227e644d832d00fc87cbc2679dfd8a414d41a682a6",
+      "material_debt": true,
+      "missing": [
+        "no growth-order classification for non-prefix-closed languages",
+        "no counterexample family to cycle-rank formula"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-R.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "growth order of non-prefix-closed regular languages, as recorded in",
+          "sha256": "5d20d6847424f3e1d66a74a9c9b4619d5c8a3116108350aea36e0392b3d7495d"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-15; math only; open item mined from ATT-R; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

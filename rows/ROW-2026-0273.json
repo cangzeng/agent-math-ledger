@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0273",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-05: C Appendix G Q1 — principal type theorem with control",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "带控制算子的演算是否满足主类型定理（定理 B 意义下）？控制算子引入一个类型为模式的常量，目前不知道所得系统是否具有主类型。",
+    "statement_en": "Is there a principal type theorem for the calculus with control, in the sense of Theorem B?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a principal type theorem for the calculus with control?\"",
+    "source_quote": "Is there a principal type theorem for the calculus with control?",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a principal type theorem for the calculus with control?\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-C.pdf",
+    "volume_pdf_sha256": "382f2136e8837e348f3677a604133910371773233c999277062c74a0dbbadb51",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "C",
+      "cell": "QPO-05"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "带控制算子的演算是否满足主类型定理（定理 B 意义下）？控制算子引入一个类型为模式的常量，目前不知道所得系统是否具有主类型。",
+    "statement_en": "Is there a principal type theorem for the calculus with control, in the sense of Theorem B?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a principal type theorem with proof for the control calculus (every typable term has a principal type scheme), or an explicit typable term with two type derivations and a proof that no type is principal for it.",
+    "failure_branch_pays": "a proof of principal types for the control calculus, or an explicit term and two derivations with a no-principal-type proof; observing that the control constant is not an instance does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a principal type theorem for the calculus with control?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-C.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Prove or refute the principal type theorem for the calculus with control in the sense of Theorem B.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a proof of principal types for the control calculus, or an explicit term and two derivations with a no-principal-type proof; observing that the control constant is not an instance does not pay.",
+      "acceptance_sha256": "8a5fc1d6f92d4159831efdce9636d0fa485f43893159a4288b5cab926c8bc4e6",
+      "material_debt": true,
+      "missing": [
+        "no principal type theorem for the control calculus",
+        "no explicit counterexample term"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Is there a principal type theorem for the calculus with control?",
+          "sha256": "e17bd7b43ce672834a25c5c589281f6b8594ea0fd7eb4447553f6580f590546f"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-05; math only; open item mined from ATT-C; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

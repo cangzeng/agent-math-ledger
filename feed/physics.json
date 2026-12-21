@@ -1856,32 +1856,17 @@
       "width_class": null
     },
     {
-      "card_id": "PHY-0048/measure",
+      "card_id": "PHY-0048/closed",
       "register": "physics",
       "kind": "measurement",
       "row_id": "PHY-0048",
       "title": "Finite-capacity cutoff arithmetic n*=C+1 and excess 2^C (Truncation B, machine check one)",
       "statement_en": "For finite capacity C bits, the first indistinguishable level satisfies n*=C+1 and the state-number excess is 2^C; at C in {2,4,8,16,32}: n* = 3,5,9,17,33 and excess = 4,16,256,65536,4294967296.",
-      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
-      "tolerance_band": "exact integer equality on all five C values (no tolerance)",
-      "direction_rule": "agreement iff computed (n*, excess) equals the registered table for every C in {2,4,8,16,32}",
-      "cut_grid": "C in {2,4,8,16,32}, five finite cases",
-      "backend": "python-exact-integer",
-      "n_supplied": 1,
-      "command": "python checker/test_trunc_b_mc1.py --pinned-env v01",
-      "expected_output": "OK trunc-b-mc1 cases=5 nstar=3,5,9,17,33 excess_ok=5",
-      "state": "ADMISSIBLE",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
+      "command": null,
       "missing": [],
-      "receipt": {
-        "exit_code": 0,
-        "matched": "OK trunc-b-mc1 cases",
-        "seconds": 0.1,
-        "trace_sha256": "9efa61720720abb4600cfb1edf6f932f5c2becdfa9fd75a8594c47824445c731"
-      },
-      "refutation_shape": [
-        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
-        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
-      ],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/PHY-0048.json",
       "residual_code": null,
       "premise_account": {
@@ -1899,32 +1884,17 @@
       "width_class": null
     },
     {
-      "card_id": "PHY-0049/measure",
+      "card_id": "PHY-0049/closed",
       "register": "physics",
       "kind": "measurement",
       "row_id": "PHY-0049",
       "title": "Area-type capacity bound pi*R^2 and density 3/(4R) at four scales (Truncation B, machine check two)",
       "statement_en": "For an area-type capacity upper bound proportional to R^2 and volume proportional to R^3, registered readings at R in {1,10,100,1000} are capacity 3.14, 314.16, 31415.93, 3141592.65 and information density 0.750000, 0.075000, 0.007500, 0.000750, strictly decreasing and bounded.",
-      "frozen_window": "2026-12-19T00:00:00Z/2027-12-19T00:00:00Z",
-      "tolerance_band": "round-to-2dp capacity and round-to-6dp density exact on four registered scales",
-      "direction_rule": "agreement iff capacity rounded to 2 decimals and density rounded to 6 decimals equal the registered readings and density is strictly decreasing",
-      "cut_grid": "R in {1,10,100,1000}",
-      "backend": "python-float-2dp-6dp",
-      "n_supplied": 1,
-      "command": "python checker/test_trunc_b_mc2.py --pinned-env v01",
-      "expected_output": "OK trunc-b-mc2 scales=4 cap=3.14,314.16,31415.93,3141592.65 density_ok=4",
-      "state": "ADMISSIBLE",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
+      "command": null,
       "missing": [],
-      "receipt": {
-        "exit_code": 0,
-        "matched": "OK trunc-b-mc2 scales",
-        "seconds": 0.1,
-        "trace_sha256": "5808fc6a286b7c478575bced0eec1da5e6eb5616d832950c4176e294f872a809"
-      },
-      "refutation_shape": [
-        "re-running the pinned command on the same frozen slice yields a different verdict line or exit != 0 => FALSIFIED",
-        "a source correction of the cited corpus passage/numbers => new certificate path, never a silent edit"
-      ],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/PHY-0049.json",
       "residual_code": null,
       "premise_account": {

@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0270",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-02: A §K Q4 — monotone criterion over RCA0",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "判据能否无损地化为单调判据？附录 F 列表中的三条判据是单调的；在 RCA0 上是否每个判据都等价于某个单调判据，仍是开放问题。",
+    "statement_en": "Can the criterion be made monotone without loss: over RCA0, is every criterion equivalent to a monotone criterion?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the criterion be made monotone without loss?\"",
+    "source_quote": "Can the criterion be made monotone without loss?",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the criterion be made monotone without loss?\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-A.pdf",
+    "volume_pdf_sha256": "6a770acb0f1235c4b4c8044432311e48514a4b43cb57ff3e2382a3304bedb2d1",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "A",
+      "cell": "QPO-02"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "判据能否无损地化为单调判据？附录 F 列表中的三条判据是单调的；在 RCA0 上是否每个判据都等价于某个单调判据，仍是开放问题。",
+    "statement_en": "Can the criterion be made monotone without loss: over RCA0, is every criterion equivalent to a monotone criterion?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof over RCA0 that every criterion is equivalent to a monotone one, or an explicit criterion with a proof that no monotone criterion is equivalent to it over RCA0.",
+    "failure_branch_pays": "a proof of the monotone normal form over RCA0, or a concrete criterion and an RCA0 separation from every monotone candidate; an empirical monotonicity check does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the criterion be made monotone without loss?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-A.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Prove or refute the monotone normal-form claim over RCA0 for the criteria of Appendix F.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a proof of the monotone normal form over RCA0, or a concrete criterion and an RCA0 separation from every monotone candidate; an empirical monotonicity check does not pay.",
+      "acceptance_sha256": "416d0ac5b4bae8ba54a39961501829d90b37354d98da10a5abbb20da24f31aee",
+      "material_debt": true,
+      "missing": [
+        "no equivalence theorem over RCA0",
+        "no explicit non-monotonisable criterion"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Can the criterion be made monotone without loss?",
+          "sha256": "a5e80c0633e9fa7f13855a2f7fda6841d2dc2f94cade32c65813157dd329429a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-02; math only; open item mined from ATT-A; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

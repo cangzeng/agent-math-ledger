@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0280",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-12: F Appendix F Q4 — sharpness lower bound for translation cost",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "翻译开销的尖锐性是否有一个下界？文中只有上界，没有达到上界的例子。",
+    "statement_en": "Is there a lower bound witnessing the sharpness of the translation cost, matching the known upper bound?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost’s sharpness is open in the direction of a lower bound: the paper has an upper\"",
+    "source_quote": "The cost’s sharpness is open in the direction of a lower bound: the paper has an upper",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost’s sharpness is open in the direction of a lower bound: the paper has an upper\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-F.pdf",
+    "volume_pdf_sha256": "fb7cf24e5758a07fb81683d7c0c1614098efed6cfdee05a28bbcbed841202f2b",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "F",
+      "cell": "QPO-12"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "翻译开销的尖锐性是否有一个下界？文中只有上界，没有达到上界的例子。",
+    "statement_en": "Is there a lower bound witnessing the sharpness of the translation cost, matching the known upper bound?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of a lower bound matching the translation-cost upper bound on a named class, or a proof that the upper bound is not sharp with a strictly better bound.",
+    "failure_branch_pays": "a matching lower bound with proof on a named class or a strict improvement of the upper bound; a single example without asymptotics does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost’s sharpness is open in the direction of a lower bound: the paper has an upper\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-F.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Prove a matching lower bound for the translation cost or improve the upper bound on a named class.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a matching lower bound with proof on a named class or a strict improvement of the upper bound; a single example without asymptotics does not pay.",
+      "acceptance_sha256": "e2fece64ade515cab3b2907bba8ae7d2a51e6fb00dc2274dfc27a20ea167c737",
+      "material_debt": true,
+      "missing": [
+        "no matching lower bound",
+        "no strict upper-bound improvement"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The cost’s sharpness is open in the direction of a lower bound: the paper has an upper",
+          "sha256": "e196e9ce319314d35f1c5e2b5654a591bd732d3054ceda0624a689c7b7d6ea33"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-12; math only; open item mined from ATT-F; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

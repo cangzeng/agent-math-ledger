@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0278",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-10: E Appendix G Q4 — mechanical filter for a published equivalence",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "定理 3.1 的过滤器能否机械地应用于一个已发表的等价关系？过滤器条件是量词复杂度与某个保守类的比较；在已知情形中该比较是可判定的。",
+    "statement_en": "Can the filter of Theorem 3.1 be applied mechanically to a published equivalence by deciding the quantifier-complexity comparison with a conservative class?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-E.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the filter of Theorem 3.1 be applied mechanically to a published\"",
+    "source_quote": "Can the filter of Theorem 3.1 be applied mechanically to a published",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-E.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the filter of Theorem 3.1 be applied mechanically to a published\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-E.pdf",
+    "volume_pdf_sha256": "adbabb35a0f0c7d2cbaeab1102fa60fd7aa188728cd347446add026ebdce585b",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "E",
+      "cell": "QPO-10"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "定理 3.1 的过滤器能否机械地应用于一个已发表的等价关系？过滤器条件是量词复杂度与某个保守类的比较；在已知情形中该比较是可判定的。",
+    "statement_en": "Can the filter of Theorem 3.1 be applied mechanically to a published equivalence by deciding the quantifier-complexity comparison with a conservative class?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a decision procedure with proof that the filter condition is decidable on a named class of published equivalences, or a named equivalence whose filter status is proved undecidable.",
+    "failure_branch_pays": "a proved decision procedure on a named class or an undecidability result for a named equivalence; treating the known examples as general does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-E.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Can the filter of Theorem 3.1 be applied mechanically to a published\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-E.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether the filter of Theorem 3.1 can be applied mechanically to published equivalences, naming the class and the decision procedure.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a proved decision procedure on a named class or an undecidability result for a named equivalence; treating the known examples as general does not pay.",
+      "acceptance_sha256": "72bb8156a00be72d912cf568168001f614737ec0d93a52f6584f5b0f8836dda2",
+      "material_debt": true,
+      "missing": [
+        "no decision procedure for the filter condition",
+        "no undecidability instance"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-E.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Can the filter of Theorem 3.1 be applied mechanically to a published",
+          "sha256": "7f20f8861916a7969a1d75ffa27e8c34f4ec3063b224696745c57c922be07087"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-10; math only; open item mined from ATT-E; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

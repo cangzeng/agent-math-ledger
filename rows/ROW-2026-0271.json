@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0271",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-03: B Appendix G Q1 — giving object for every true Pi-0-1 sentence",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "每个真的 Π0_1 句子是否都有一个给出对象？即第 2.1 节的子句读法能否从可证句子延伸到真句子而保持类型纪律。",
+    "statement_en": "Is there a giving object for every true Pi^0_1 sentence, extending the clause reading from provable sentences to true ones without losing the type discipline?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a giving object for every true\"",
+    "source_quote": "Is there a giving object for every true",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a giving object for every true\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-B.pdf",
+    "volume_pdf_sha256": "524cc23cf1ffcd8e3df5f57738aefc5c7eac5736dea672291f12cfc810b146ea",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "B",
+      "cell": "QPO-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "每个真的 Π0_1 句子是否都有一个给出对象？即第 2.1 节的子句读法能否从可证句子延伸到真句子而保持类型纪律。",
+    "statement_en": "Is there a giving object for every true Pi^0_1 sentence, extending the clause reading from provable sentences to true ones without losing the type discipline?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicit construction assigning a giving object to every true Pi^0_1 sentence with a type-preservation proof, or a concrete true Pi^0_1 sentence with no possible giving object under the clause reading.",
+    "failure_branch_pays": "a construction plus type-preservation proof, or a no-go argument for a named true Pi^0_1 sentence; a translation that abandons the derivation-recursive clause reading does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is there a giving object for every true\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-B.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether the clause reading of Section 2.1 extends from provable sentences to every true Pi^0_1 sentence while preserving the type discipline.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a construction plus type-preservation proof, or a no-go argument for a named true Pi^0_1 sentence; a translation that abandons the derivation-recursive clause reading does not pay.",
+      "acceptance_sha256": "72b87611feaf792d876f8e4e1103330ebe5e620c7bfadf93996888f96ba290a0",
+      "material_debt": true,
+      "missing": [
+        "no construction beyond the derivation-recursive clause reading",
+        "no obstruction proof for a true unprovable Pi^0_1 sentence"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-B.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Is there a giving object for every true",
+          "sha256": "285f910bb9de9757048fd63364077dacbd8727df1a3468e2bc3c20018b81054a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-03; math only; open item mined from ATT-B; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

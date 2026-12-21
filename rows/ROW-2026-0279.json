@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0279",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-11: F Appendix F Q3 — cost of non-atomic translations",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "非原子翻译的开销是否有多项式界？附录 C 的指数失败尚不知道是否尖锐。",
+    "statement_en": "Is there a polynomial bound on the cost of non-atomic translations, or is the exponential failure of Appendix C sharp?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost for non-atomic translations is open in the direction of a polynomial bound:\"",
+    "source_quote": "The cost for non-atomic translations is open in the direction of a polynomial bound:",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost for non-atomic translations is open in the direction of a polynomial bound:\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-F.pdf",
+    "volume_pdf_sha256": "fb7cf24e5758a07fb81683d7c0c1614098efed6cfdee05a28bbcbed841202f2b",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "F",
+      "cell": "QPO-11"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "非原子翻译的开销是否有多项式界？附录 C 的指数失败尚不知道是否尖锐。",
+    "statement_en": "Is there a polynomial bound on the cost of non-atomic translations, or is the exponential failure of Appendix C sharp?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a polynomial bound with proof for a named class of non-atomic translations, or an explicit family of non-atomic translations whose cost grows exponentially past every polynomial bound.",
+    "failure_branch_pays": "a polynomial bound proof for a named class or an explicit exponential family; exhibiting one exponential translation does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"The cost for non-atomic translations is open in the direction of a polynomial bound:\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-F.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether non-atomic translation cost admits a polynomial bound or is exponentially sharp.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a polynomial bound proof for a named class or an explicit exponential family; exhibiting one exponential translation does not pay.",
+      "acceptance_sha256": "faa431ce1ffcac249367904fa4b5b7118f5a985a522caf7e8445d7f2f22d1cbb",
+      "material_debt": true,
+      "missing": [
+        "no polynomial bound for a named class",
+        "no sharpness family with lower bound"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-F.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The cost for non-atomic translations is open in the direction of a polynomial bound:",
+          "sha256": "a385dbcc5e392e68d760d2b3cfad467bc56fa5931898e4fa76ee77928e8289ef"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-11; math only; open item mined from ATT-F; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

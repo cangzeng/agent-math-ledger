@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0276",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-08: D Appendix G Q5 — finite counterexample for non-confluence",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "非合流系统中商结构的失败是否总可由有限反例检测，即能否给出同一次推演的两个正规形？",
+    "statement_en": "Is the failure of the quotient in a non-confluent system always detectable by a finite counterexample, in the sense that two normal forms of one derivation can be exhibited?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-D.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the failure of the quotient in a non-confluent system always detectable\"",
+    "source_quote": "Is the failure of the quotient in a non-confluent system always detectable",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-D.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the failure of the quotient in a non-confluent system always detectable\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-D.pdf",
+    "volume_pdf_sha256": "f095551724b8a379bda97587a0ba60e512a4631556b67362c1d32ced5006fe0c",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "D",
+      "cell": "QPO-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "非合流系统中商结构的失败是否总可由有限反例检测，即能否给出同一次推演的两个正规形？",
+    "statement_en": "Is the failure of the quotient in a non-confluent system always detectable by a finite counterexample, in the sense that two normal forms of one derivation can be exhibited?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof that every non-confluent system yields a finite derivation with two normal forms, or a concrete non-confluent system with a proof that no finite two-normal-form witness exists.",
+    "failure_branch_pays": "a general finite-witness theorem or an explicit non-confluent system with no finite counterexample; failure of unique normal form on an infinite reduction does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-D.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the failure of the quotient in a non-confluent system always detectable\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-D.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether non-confluence always yields a finite counterexample consisting of two normal forms of one derivation.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a general finite-witness theorem or an explicit non-confluent system with no finite counterexample; failure of unique normal form on an infinite reduction does not pay.",
+      "acceptance_sha256": "aec44d12534500a5e89f74d24f793bfe8514272769de1efc5eba9219a8b6a4b8",
+      "material_debt": true,
+      "missing": [
+        "no finite-witness detection theorem",
+        "no concrete non-confluent counterexample system"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-D.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Is the failure of the quotient in a non-confluent system always detectable",
+          "sha256": "b85a7810de8fcc0ea400668b579b636cc2e37e8f06ebdc7b12e2d4bccc470ae0"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-08; math only; open item mined from ATT-D; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

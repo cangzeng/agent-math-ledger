@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0269",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-01: A §K Q2 — uniform bound for the spectrum theorem",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "谱定理是否承认统一界：是否存在一个递归函数，把每个有界谱理论映到其谱大小的一个界？紧致性论证没有给出界，问题是对有界复杂度的理论是否存在这样的界。",
+    "statement_en": "Does the spectrum theorem admit a uniform bound, that is, is there a recursive function assigning to each theory with bounded spectrum a bound on its size, in particular for theories of bounded complexity?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Does the spectrum theorem admit a uniform bound, that is, is there a recursive\"",
+    "source_quote": "Does the spectrum theorem admit a uniform bound, that is, is there a recursive",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Does the spectrum theorem admit a uniform bound, that is, is there a recursive\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-A.pdf",
+    "volume_pdf_sha256": "6a770acb0f1235c4b4c8044432311e48514a4b43cb57ff3e2382a3304bedb2d1",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "A",
+      "cell": "QPO-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "谱定理是否承认统一界：是否存在一个递归函数，把每个有界谱理论映到其谱大小的一个界？紧致性论证没有给出界，问题是对有界复杂度的理论是否存在这样的界。",
+    "statement_en": "Does the spectrum theorem admit a uniform bound, that is, is there a recursive function assigning to each theory with bounded spectrum a bound on its size, in particular for theories of bounded complexity?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof constructing the recursive bounding function for a named class of bounded-spectrum theories, or an explicit sequence of bounded-spectrum theories whose spectrum size outgrows every recursive candidate bound.",
+    "failure_branch_pays": "a proof constructing the recursive bound for a named class, or an explicit bounded-spectrum family with no recursive uniform bound; an assertion that compactness gives a bound does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Does the spectrum theorem admit a uniform bound, that is, is there a recursive\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-A.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether the spectrum theorem admits a uniform recursive bound: construct the recursive bound for a named class of theories of bounded complexity, or prove no such recursive bound exists.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a proof constructing the recursive bound for a named class, or an explicit bounded-spectrum family with no recursive uniform bound; an assertion that compactness gives a bound does not pay.",
+      "acceptance_sha256": "36070e77c80d2370618808d8deceba5d981cf1bdb93db712dcc11bae4e2b266e",
+      "material_debt": true,
+      "missing": [
+        "no recursive uniform bound constructed or refuted",
+        "no named class of bounded-complexity theories separated out"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-A.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Does the spectrum theorem admit a uniform bound, that is, is there a recursive",
+          "sha256": "5b556b1d87b1ea81536f07ad53dc7614dcdd25a784958b15507f785605a03f54"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-01; math only; open item mined from ATT-A; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

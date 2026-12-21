@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0274",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-06: C Appendix G Q3 — completeness of the candidate interpretation for equality",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "候选解释对等式理论是否完备？该解释判定终止性，但不知道是否判定同型两项的 βη-等式；目前只知它对等式是可靠的。",
+    "statement_en": "Is the candidate interpretation complete for the equational theory, deciding beta-eta equality of two terms of the same type?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the candidate interpretation complete for the equational theory?\"",
+    "source_quote": "Is the candidate interpretation complete for the equational theory?",
+    "source_frozen_at": "2026-12-21T12:28:01+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the candidate interpretation complete for the equational theory?\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-C.pdf",
+    "volume_pdf_sha256": "382f2136e8837e348f3677a604133910371773233c999277062c74a0dbbadb51",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "9323c184fd1c5d42bdaec73251d1a038943f81fc",
+      "volume": "C",
+      "cell": "QPO-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "候选解释对等式理论是否完备？该解释判定终止性，但不知道是否判定同型两项的 βη-等式；目前只知它对等式是可靠的。",
+    "statement_en": "Is the candidate interpretation complete for the equational theory, deciding beta-eta equality of two terms of the same type?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof that two terms of the same type have equal interpretations iff they are beta-eta equal, or an explicit pair of same-type terms with equal interpretation and a proof of beta-eta inequivalence.",
+    "failure_branch_pays": "a completeness proof for the candidate interpretation, or an explicit same-type term pair separated from beta-eta equivalence; soundness alone does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc:\"Is the candidate interpretation complete for the equational theory?\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-C.md@9323c184; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Decide whether the candidate interpretation is complete for beta-eta equality of same-type terms.",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a completeness proof for the candidate interpretation, or an explicit same-type term pair separated from beta-eta equivalence; soundness alone does not pay.",
+      "acceptance_sha256": "7535ed84231400c0068e890109063b01c7c2cf888e567f370f27af7942b60a07",
+      "material_debt": true,
+      "missing": [
+        "no completeness proof for beta-eta equality",
+        "no explicit separating pair of terms"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-C.md@9323c184fd1c5d42bdaec73251d1a038943f81fc",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Is the candidate interpretation complete for the equational theory?",
+          "sha256": "fdcebdff81ba85821172cbdc290257b8f250e0b02cd589b416c38f21dac8e3b4"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-21T12:28:01+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (A-S, 16 math candidates); QPO-06; math only; open item mined from ATT-C; material debt: true (missing receipt artifact)."
+    }
+  ]
+}
