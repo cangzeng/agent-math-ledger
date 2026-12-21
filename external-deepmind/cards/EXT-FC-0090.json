@@ -1,11 +1,11 @@
 {
   "card_id": "EXT-FC-0090",
   "kind": "external",
-  "state": "ARTIFACT_OPEN",
+  "state": "CLOSED",
   "acceptance_mode": "lean_build",
   "order_stage": "S2",
   "s2_only": true,
-  "stage_progress": "S1-UPSTREAM",
+  "stage_progress": "S2-CLOSED",
   "origin": {
     "source": "Google DeepMind Formal Conjectures",
     "source_id": "Erdos865.erdos_865.variants.k2",
@@ -52,10 +52,19 @@
     }
   ],
   "parent_slot": null,
-  "closure_admissible": false,
-  "missing": [
-    "S2 proof not submitted (statement supplied upstream at pinned commit)"
-  ],
+  "closure_admissible": true,
+  "missing": [],
+  "closure": {
+    "verified_by": "lean",
+    "judge_file": "acceptance_check_output.json",
+    "submission": "EXT-FC-0090",
+    "submitter": "david8881818",
+    "lean_target_sha256": "1b4c0f5886831e675438cf8aca70f8924ed21cf5319b4a7181d69196964addcb",
+    "judged_at": "2026-12-21T11:17:30+08:00",
+    "notes": [
+      "axioms.txt checked; nothing outside the Lean core three"
+    ]
+  },
   "_index": {
     "licence": {
       "name": "Apache-2.0",
