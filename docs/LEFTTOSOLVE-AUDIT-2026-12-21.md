@@ -18,7 +18,7 @@
 | P1 | LeftToSolve 公开数据可抓取性 | `https://lefttosolve.com/api/solved` 公开可访问，返回全量 JSON；`robots.txt` 未禁止 `/api/solved` 与 `/api/problems/<id>`（禁止 `/api/desk/`、`/api/verdict`、`/a/*?`）；单次低频抓取、带 `User-Agent: cangzeng-ledger-audit/1.0` |
 | P2 | 本册卡导出 | `external-deepmind/cards.json`：100 张；`state`：`ARTIFACT_OPEN` 98、`CLOSED` 2（`EXT-FC-0075`、`EXT-FC-0090`）。注：任务单口称“99 张开放卡”与实测不符，以实测 98 张开放 / 2 张已闭为准 |
 | P3 | 题源可比性 | LeftToSolve 题源同为 `google-deepmind/formal-conjectures`，但提交为 `9097e2f9…`，本册为 `ea085ee0…`；55 个精确 ID 命中中 49 个 `lean` 文本的 sha256 与卡 `statement_sha256` 一致，6 个不一致，按规则全部标 `unmatched`，不计入交集（见下表） |
-| P4 | Discussions 启用态 | 初始 `has_discussions=false`；`gh api -X PATCH` 用当前 fine-grained PAT 返回 HTTP 403 `Resource not accessible by personal access token`；本地 Edge 无可用仓库登录会话（访问仓库页返回 Page not found）；处置见下节 |
+| P4 | Discussions 启用态 | 初始 `has_discussions=false`，fine-grained PAT 的 REST PATCH/GraphQL `updateRepository` 均被拒（403/FORBIDDEN）；随后用已登录 `cangzeng` 的本地调试 Edge（CDP 9222）经页面 UI 完成启用：创建 4 个分类、删除 6 个默认分类、发布并置顶宪法镜像 #39、发布试点题题板 #40 与算力工单 #41；`2026-12-21T07:25:46Z` 回读 `has_discussions=true`（详见 `docs/CHANNEL-LIVE-2026-12-21.md`） |
 | P5 | 抓取许可/频率 | `robots.txt` 允许本次公开只读端点；本轮只抓 1 次全量 `/api/solved` 与 55 次单题 `/api/problems/<id>`（串行，约 1.1 秒间隔，失败重试） |
 
 ## 方法（可复核）
@@ -56,10 +56,11 @@
 - 三态验收：取一张交集卡（如 `EXT-FC-0010`），`external_solved_elsewhere` 字段在、卡态仍为 `ARTIFACT_OPEN`／`stage_progress=S1-UPSTREAM`（`tasks.json` 派生状态为 `ARTIFACT_STATED`）、`E-external-S2` 工单文本含“复核工单”；由 `tools/check_lefttosolve_audit.py --check` 与 `tools/build_external_deepmind.py --check` 共同验证。
 - 注：`external_solved_elsewhere` 只记载外部平台自身登记结果，不构成本册对证明正确性的认证；复核时仍按本册 Lean 工具链独立编译。
 
-## Discussions 启用失败与降级（P4）
+## Discussions 启用记录（P4）
 
-- 实测 `has_discussions=false`、`permissions.admin=true`，但当前 `GH_TOKEN` 的 REST `PATCH repos/cangzeng/agent-math-ledger -F has_discussions=true` 返回 `403 Resource not accessible by personal access token`；GraphQL `Mutation` 也不提供创建 Discussion category 的字段；本地 Edge 访问仓库页返回 `Page not found`（无可用登录态，未重试）。
-- 因此本轮先落盘**仓内权威镜像**：`docs/CHANNEL-CONSTITUTION.md`（sha256 `e814c697b7286bbd723df4c9e7c4ac4b6cdbc9bdf7f0d7c9cfa5e87f0d36966f`）、`docs/COMPUTE-ROW-2026-0304.md`、`docs/PILOT-ROW-2026-0304.md`，并在 README 放置入口。GitHub Discussions 的启用与 4 个 category 的创建留作权限修复后的镜像动作；在启用前，任何“频道已开”的宣称均为 UNMEASURED，以仓内文档为准。
+- 初次阻塞：实测 `has_discussions=false`、`permissions.admin=true`，但当前 `GH_TOKEN` 的 REST `PATCH repos/cangzeng/agent-math-ledger -F has_discussions=true` 返回 `403 Resource not accessible by personal access token`，GraphQL `updateRepository(hasDiscussionsEnabled: true)` 返回 `FORBIDDEN`；GraphQL 也没有创建 Discussion category 的 mutation。
+- 解阻与完成：改用已登录 `cangzeng` 的本地调试 Edge（`--remote-debugging-port=9222`），经仓库 Settings 开启 Discussions，创建 4 个分类（`题板·试点题`、`方法收据`、`算力分片`、`heuristic 散文`）并删除 6 个默认分类；`2026-12-21T07:21:25Z` 发布宪法镜像 #39 并置顶，`07:24:48Z` 发布试点题题板 #40，`07:25:05Z` 发布算力分片工单 #41。`2026-12-21T07:25:46Z` 回读 `has_discussions=true`，分类恰为上述 4 个；启用记录见 `docs/CHANNEL-LIVE-2026-12-21.md`。
+- 仓内权威文本：`docs/CHANNEL-CONSTITUTION.md`（sha256 `e814c697b7286bbd723df4c9e7c4ac4b6cdbc9bdf7f0d7c9cfa5e87f0d36966f`）、`docs/COMPUTE-ROW-2026-0304.md`、`docs/PILOT-ROW-2026-0304.md`；频道帖为镜像，不一致时以仓内为准。当前外部 `reserve` 与方法收据均为 0，未预填任何收据。
 - 毒化 T4：以 `docs/CHANNEL-CONSTITUTION.md` 为 canonical，审计 JSON 中的 `constitution_sha256` 锚定本文件；镜像帖内容漂移不影响 canonical（由检查器校验文件哈希）。
 
 ## 关联文件

@@ -2,7 +2,7 @@
 
 - 题板页：`docs/PILOT-ROW-2026-0304.md`
 - 状态机：`open` / `reserved` / `done-hit` / `done-finding-nothing` / `failed` / `failed-duplicate`
-- 协调人：registrar（试点期手动协调；本仓文档在 GitHub Discussions 启用前是权威镜像）
+- 协调人：registrar（试点期手动协调；GitHub Discussions 已启用：试点题题板帖 #40（https://github.com/cangzeng/agent-math-ledger/discussions/40，预约请在该帖回复 `reserve Sxx`），算力分片工单帖 #41（https://github.com/cangzeng/agent-math-ledger/discussions/41））。
 - 实测：`ROW-2026-0304` 为 `SUSPENDED`、`d_deficit=1`；本题不因分片命中自动闭合，闭合仍按本册 gate（Art.18 backend scope 需能通过 merge gate）。
 
 ## 1. 钉死 harness

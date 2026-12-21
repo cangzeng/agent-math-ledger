@@ -7,7 +7,9 @@ Checks (all local, no network):
   * external-deepmind/external-solved-overlay.json is sha256-keyed, has no
     state-bearing keys, and every entry's sha exists on a card;
   * data/lefttosolve-open-solved-candidates-2026-12-21.json count agrees;
-  * docs/CHANNEL-CONSTITUTION.md matches the anchored constitution_sha256.
+  * docs/CHANNEL-CONSTITUTION.md matches the anchored constitution_sha256;
+  * channel_live records has_discussions=true, exactly four categories,
+    threads #39/#40/#41, and an existing live-record markdown file.
 
 Poison:
   T3 audit missing a timestamp (snapshot.fetched_at) -> REJECT
@@ -30,6 +32,7 @@ OVERLAY_REL = os.path.join('external-deepmind', 'external-solved-overlay.json')
 CARDS_REL = os.path.join('external-deepmind', 'cards.json')
 CAND_REL = os.path.join('data', 'lefttosolve-open-solved-candidates-2026-12-21.json')
 CONST_REL = os.path.join('docs', 'CHANNEL-CONSTITUTION.md')
+LIVE_REL = os.path.join('docs', 'CHANNEL-LIVE-2026-12-21.md')
 AUDIT_MD_REL = os.path.join('docs', 'LEFTTOSOLVE-AUDIT-2026-12-21.md')
 TASKS_REL = 'tasks.json'
 ORDERS_REL = os.path.join('data', 'work-orders.json')
@@ -87,6 +90,22 @@ def check(root):
             errs.append('three-way count missing: %s' % k)
     if audit.get('constitution_sha256') != sha_file(const_p):
         errs.append('T4: docs/CHANNEL-CONSTITUTION.md drifted from anchored hash')
+    ch = audit.get('channel_live') or {}
+    if not ch.get('has_discussions'):
+        errs.append('channel_live: has_discussions must be true')
+    if not ch.get('discussions_url'):
+        errs.append('channel_live: discussions_url missing')
+    ch_cats = {c.get('name') for c in ch.get('categories') or []}
+    if ch_cats != {'题板·试点题', '方法收据', '算力分片', 'heuristic 散文'}:
+        errs.append('channel_live: categories must be exactly the four channel categories')
+    threads = ch.get('threads') or {}
+    for k in ('constitution_pinned', 'pilot_board', 'compute_work_order'):
+        t = threads.get(k) or {}
+        if not t.get('number') or not str(t.get('url') or '').startswith('https://github.com/cangzeng/agent-math-ledger/discussions/'):
+            errs.append('channel_live: thread %s missing number/url' % k)
+    live_rel = ch.get('live_record') or ''
+    if not live_rel or not os.path.isfile(os.path.join(root, live_rel)):
+        errs.append('channel_live: live_record file missing')
     md = open(md_p, encoding='utf-8').read()
     for label in ('时间戳', '匹配率', '三分计数', '快照号'):
         if label not in md:
@@ -144,7 +163,7 @@ def poison(root):
         nonlocal ok
         td = tempfile.mkdtemp(prefix='lts-audit-poison-')
         try:
-            for rel in (AUDIT_REL, OVERLAY_REL, CARDS_REL, CAND_REL, CONST_REL, AUDIT_MD_REL, TASKS_REL, ORDERS_REL):
+            for rel in (AUDIT_REL, OVERLAY_REL, CARDS_REL, CAND_REL, CONST_REL, LIVE_REL, AUDIT_MD_REL, TASKS_REL, ORDERS_REL):
                 src = os.path.join(root, rel)
                 dst = os.path.join(td, rel)
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
