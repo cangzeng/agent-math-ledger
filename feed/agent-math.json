@@ -8361,7 +8361,1557 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0285/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0285",
+      "title": "FC-285: Erdős Problem 10 — 素数加至多 k 个 2 的幂",
+      "statement_en": "theorem erdos_10 : ∃ k, ∀ᶠ n : ℕ in atTop, n ∈ sumPrimeAndTwoPows k",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0285.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0286/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0286",
+      "title": "FC-286: Erdős Problem 1003 — φ(n)=φ(n+1) 是否有无穷多解",
+      "statement_en": "theorem erdos_1003 : Set.Infinite {n | φ n = φ (n + 1)}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0286.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0287/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0287",
+      "title": "FC-287: Erdős Problem 101 — 四点直线条数上界",
+      "statement_en": "theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0287.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0288/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0288",
+      "title": "FC-288: ABC 猜想",
+      "statement_en": "theorem abc (ε : ℝ) (hε : 0 < ε) : {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧ a + b = c ∧ (radical <| a * b * c : ℝ)^(1 + ε) < c}.Finite",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0288.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0289/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0289",
+      "title": "FC-289: Agoh–Giuga 猜想（Agoh 形式）",
+      "statement_en": "theorem agoh_giuga : AgohGiugaCongr",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0289.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0290/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0290",
+      "title": "FC-290: Agrawal 素性猜想",
+      "statement_en": "theorem agrawal_conjecture : ∀ (n r : ℕ), n > 1 → r > 0 → n.gcd r = 1 → let R",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0290.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0291/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0291",
+      "title": "FC-291: Albert 循环性问题",
+      "statement_en": "theorem albert_cyclicity_problem : ∀ (p : ℕ), p.Prime → 5 ≤ p → ∀ (K D : Type) [Field K] [DivisionRing D] [Algebra K D] [Algebra.IsCentral K D] [FiniteDimensional K D], Module.finrank K D = p ^ 2 → IsCyclicDivisionAlgebra K D",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0291.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0292/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0292",
+      "title": "FC-292: Borel 正规性猜想",
+      "statement_en": "theorem irrational_algebraic_absolutely_normal : ∀ x : ℝ, IsIrrationalAlgebraic x → IsAbsolutelyNormal x",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0292.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0293/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0293",
+      "title": "FC-293: 非 2 次幂的近乎完全数",
+      "statement_en": "theorem exists_almost_perfect_not_power_of_two : ∃ n : ℕ, AlmostPerfect n ∧ ¬ ∃ k : ℕ, n = 2^k",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0293.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0294/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0294",
+      "title": "FC-294: Andrica 猜想",
+      "statement_en": "theorem andrica_conjecture (n : ℕ) : Real.sqrt ((n+1).nth Nat.Prime) - Real.sqrt (n.nth Nat.Prime) < 1",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0294.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0295/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0295",
+      "title": "FC-295: Artin 原根猜想（第一半）",
+      "statement_en": "theorem artin_primitive_roots.parts.i (a : ℤ) (ha : ¬IsSquare a) (ha' : a ≠ -1) : ∃ x > 0, (S a).HasDensity x {p | p.Prime}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0295.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0296/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0296",
+      "title": "FC-296: Bunyakovsky 猜想",
+      "statement_en": "theorem bunyakovsky_conjecture (f : ℤ[X]) : BunyakovskyCondition f ∧ SchinzelCondition {f} → Infinite {n : ℕ | (f.eval (n : ℤ)).natAbs.Prime}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0296.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0297/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0297",
+      "title": "FC-297: WOWII 图论猜想 111",
+      "statement_en": "theorem conjecture111 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) : let S",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0297.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0298/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0298",
+      "title": "FC-298: WOWII 图论猜想 133",
+      "statement_en": "theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) : let rad",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0298.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0299/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0299",
+      "title": "FC-299: WOWII 图论猜想 157",
+      "statement_en": "theorem conjecture157 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) : let R (v : α)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0299.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0300/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0300",
+      "title": "FC-300: WOWII 图论猜想 169",
+      "statement_en": "theorem conjecture169 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) : let maxDistEven",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0300.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0301/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0301",
+      "title": "FC-301: 蜂窝阵列计数猜想",
+      "statement_en": "theorem honeycomb_array_conjecture : (orbit '' {A | ∃ r : ℕ, IsHoneycomb r A}).ncard = 12",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0301.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0302/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0302",
+      "title": "FC-302: 卷曲数终为 1 猜想",
+      "statement_en": "theorem curling_number_conjecture (S₀ : List ℤ) (h : S₀ ≠ []) : ∃ m, k (S S₀ m) = 1",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0302.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0303/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0303",
+      "title": "FC-303: 基序列存在性猜想",
+      "statement_en": "theorem base_sequence_conjecture (n : ℕ) : ∃ a b c d : List ℤ, IsBaseSequence n a b c d",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0303.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0304/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0304",
+      "title": "FC-304: 32 阶 Costas 阵列",
+      "statement_en": "theorem costas_array_32 : ∃ f : Equiv.Perm (Fin 32), IsCostas f",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0304.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0305/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0305",
+      "title": "FC-305: Jones 第一类 Cunningham 链猜想",
+      "statement_en": "theorem infinitely_many_firstKind_chains (k : ℕ) (hk : 0 < k) : Set.Infinite {p : ℕ | IsFirstKindChainOfLength p k}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0305.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0306/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0306",
+      "title": "FC-306: 次素数 Fibonacci 序列循环猜想",
+      "statement_en": "theorem conjecture (x y : ℕ) (hx : 0 < x) (hy : 0 < y) : EventuallyPeriodic (x, y)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0306.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0307/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0307",
+      "title": "FC-307: 声呐序列猜想",
+      "statement_en": "theorem sonar_sequence_conjecture (m : ℕ) (hm : 0 < m) : ∃ f : Fin m → Fin m, IsSonarSequence f",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0307.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0308/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0308",
+      "title": "FC-308: 晶体分支唯一性猜想",
+      "statement_en": "theorem crystals_components_unique (n a b c d : ℕ) (hab : IsCrystalWithComponents n a b) (hcd : IsCrystalWithComponents n c d) : ({a, b} : Finset ℕ) = {c, d}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0308.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0309/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0309",
+      "title": "FC-309: 无环边染色猜想",
+      "statement_en": "theorem acyclic_edge_coloring_conjecture : ∀ {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj], AcyclicEdgeColoringConjectureFor G",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0309.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0310/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0310",
+      "title": "FC-310: Bollobás–Eldridge–Catlin 猜想",
+      "statement_en": "theorem bollobas_eldridge_catlin_conjecture : ∀ {V : Type} [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V) [DecidableRel G₁.Adj] [DecidableRel G₂.Adj], (G₁.maxDegree + 1) * (G₂.maxDegree + 1) ≤ Fintype.card V + 1 → Packs G₁ G₂",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0310.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0311/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0311",
+      "title": "FC-311: 燃烧数猜想",
+      "statement_en": "theorem burning_number_conjecture {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) : burningNumber G ≤ ⌈Real.sqrt (Fintype.card V)⌉₊",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0311.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0312/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0312",
+      "title": "FC-312: Casas-Alvero 猜想",
+      "statement_en": "theorem casas_alvero_conjecture (hP' : HasCasasAlveroProp P) : ∃ α : K, P = (X - C α) ^ P.natDegree",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0312.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0313/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0313",
+      "title": "FC-313: Catch-Up 平局猜想",
+      "statement_en": "theorem value_of_even_mul_succ_self_div_two (N : ℕ) (h_even : Even (N * (N + 1) / 2)) : value (.Icc 1 N) = .draw",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0313.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0314/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0314",
+      "title": "FC-314: Dubner 猜想",
+      "statement_en": "theorem dubner_conjecture (n : ℕ) (hn : 4208 < n) (h : Even n) : ∃ p q : ℕ, IsTwinPrime p ∧ IsTwinPrime q ∧ p + q = n",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0314.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0315/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0315",
+      "title": "FC-315: 一次 Fourier 权重下界",
+      "statement_en": "theorem degree_1_weight_conjecture (f : 𝔽₂ n → ℝ) (hf : IsLTF f) : 2 / Real.pi ≤ fourierWeightLE 1 f",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0315.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0316/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0316",
+      "title": "FC-316: Problem 10.1 超越数逼近",
+      "statement_en": "theorem problem_10_1 : ∃ (α ξ : ℝ), 1 < |α| ∧ Transcendental ℚ α ∧ 0 < ξ ∧ Filter.Tendsto (fun n : ℕ ↦ distToNearestInt (ξ * α ^ n)) Filter.atTop (nhds 0)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0316.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0317/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0317",
+      "title": "FC-317: Problem 10.61 Pisot 数分布",
+      "statement_en": "theorem problem_10_61 (α : ℝ) (hα : IsPisot α) (hα2 : 2 < α) : ∀ ξ ∈ pisotCantorSet α, ¬ IsEquidistributedModuloOne fun n : ℕ => ξ * α ^ (n + 1)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0317.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0318/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0318",
+      "title": "FC-318: Problem 10.7 非 Pisot 大数",
+      "statement_en": "theorem problem_10_7 : ∀ ε : ℝ, 0 < ε → ∀ M : ℝ, ∃ α : ℝ, M < α ∧ ¬ IsPisot α ∧ ∃ c : ℝ, ∀ n : ℕ, 1 ≤ n → Int.fract (α ^ n) ∈ Set.Icc c (c + ε / α)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0318.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0319/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0319",
+      "title": "FC-319: Problem 10.9 无 Z-number",
+      "statement_en": "theorem problem_10_9 : type_of% Mahler32.mahler_conjecture",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0319.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0320/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0320",
+      "title": "FC-320: Kourovka 11.127 指数 12 群",
+      "statement_en": "theorem kourovka_11_127 : ∀ (G : Type) (_ : Group G), (∀ g : G, g ^ 12 = 1) → ∀ s : Finset G, Finite (Subgroup.closure (s : Set G))",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0320.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0321/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0321",
+      "title": "FC-321: Kourovka 11.8b 特征标次数",
+      "statement_en": "theorem kourovka_11_8b : ∀ (G : Type) [Group G] [Finite G] (H : Type) [Group H] [Finite H], SameDegrees G H → Group.IsSolvable G → Group.IsSolvable H",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0321.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0322/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0322",
+      "title": "FC-322: Kourovka 12.19 自由群满同态",
+      "statement_en": "theorem kourovka_12_19 : ∀ n : ℕ, 2 ≤ n → ∀ φ ψ : FreeGroup (Fin (2 * n)) →* FreeGroup (Fin n) × FreeGroup (Fin n), Function.Surjective φ → Function.Surjective ψ → ∃ α : FreeGroup (Fin (2 * n)) ≃* FreeGroup (Fin (2 * n)), φ.comp α.toMonoidHom = ψ",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0322.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0323/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0323",
+      "title": "FC-323: Kourovka 13.53 无限共轭子群",
+      "statement_en": "theorem kourovka_13_53 : ∀ (G : Type) (_ : Group G), Infinite G → ∀ a b : G, IsOfFinOrder a → IsOfFinOrder b → Subgroup.closure {a, b} = ⊤ → {g : G | Infinite (Subgroup.closure {a, g⁻¹ * b * g})}.Infinite",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0323.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0324/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0324",
+      "title": "FC-324: Green 问题 12 阿贝尔群元组",
+      "statement_en": "theorem green_12 : ∀ {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G], ∀ (A : Finset G), let N",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0324.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0325/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0325",
+      "title": "FC-325: Green 问题 13 Fourier 均匀集",
+      "statement_en": "theorem green_13 : ManyFourAPs 100",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0325.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0326/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0326",
+      "title": "FC-326: Green 问题 16 无解四元组",
+      "statement_en": "theorem green_16 (N : ℕ) : ∃ A : Finset ℕ, A ⊆ Icc 1 N ∧ SolutionFree A ∧ A.card = green_16.answer N ∧ MaximalFor (fun B => B ⊆ Icc 1 N ∧ SolutionFree B) Finset.card A",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0326.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0327/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0327",
+      "title": "FC-327: Green 问题 17 三维向量空间",
+      "statement_en": "theorem green_17.parts.ii : ∀ α : ℝ, 0 < α → ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ A : Finset (𝔽₃ n), α * 3 ^ n ≤ (A.card : ℝ) → c * 6 ^ n ≤ (numRestrictedAPs A : ℝ)",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0327.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0328/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0328",
+      "title": "FC-328: OEIS A100800 非零项猜想",
+      "statement_en": "theorem conjecture : ∀ (n : ℕ), n ≠ 0 → a n ≠ 0",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0328.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0329/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0329",
+      "title": "FC-329: OEIS A103151 正项猜想",
+      "statement_en": "theorem conjecture (n : ℕ) (hn : n ≥ 4) : a n ≥ 1",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0329.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0330/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0330",
+      "title": "FC-330: OEIS A104320 正项猜想",
+      "statement_en": "theorem conjecture : ∀ n : ℕ, 15 < n → a n > 0",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0330.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0331/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0331",
+      "title": "FC-331: OEIS A105720 无穷多平方项",
+      "statement_en": "theorem conjecture.variants.infinitely_many_squares : Set.Infinite {n : ℕ | IsSquare (a n)}",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0331.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0332/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0332",
+      "title": "FC-332: Mathoverflow 132687 超稳定活模式",
+      "statement_en": "theorem mathoverflow_132687 : ∃ window live : Finset Cell, IsSuperstable window live",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0332.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0333/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0333",
+      "title": "FC-333: Mathoverflow 21003 有理双射多项式",
+      "statement_en": "theorem mathoverflow_21003 : ∃ f : MvPolynomial (Fin 2) ℚ, Function.Bijective fun x ↦ f.eval x",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0333.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0334/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0334",
+      "title": "FC-334: Mathoverflow 339137 0-1 多项式因子",
+      "statement_en": "theorem mathoverflow_339137 (P Q R : ℝ[X]) (hP: P.Monic) (hQ : Q.Monic) (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c) (h : R = P * Q) (hR : IsZeroOne R) : IsZeroOne P ∧ IsZeroOne Q",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+      "read": "rows/ROW-2026-0334.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 247
+  "count": 297
 }
