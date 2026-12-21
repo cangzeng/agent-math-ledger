@@ -30,4 +30,4 @@ there are distinct $a,b\in A$ such that $a+b\in A$, which establishes the $k=2$ 
 
 提交命令：`python tools/lean_stage_check.py EXT-FC-0090 <submission_dir> --root .`
 
-**overlay 拒绝原因**：.\submissions\EXT-FC-0090\acceptance_check_output.json unreadable: [Errno 2] No such file or directory: '.\\submissions\\EXT-FC-0090\\acceptance_check_output.json'
+**闭合状态**：`CLOSED`（verified_by=lean，judge=acceptance_check_output.json，judged_at=2026-12-21T11:17:30+08:00）
