@@ -165,7 +165,7 @@ def blank_bucket(actor, related):
             "rows_closed": 0, "falsified": 0, "row_ids": [],
             "ext_fc_ids": [],
             "related": actor in related,
-            "reproductions": [], "closure_receipts": [], "rejections": [],
+            "reproductions": [], "closure_receipts": [], "method_receipts": [], "rejections": [],
             "pr_refs": []}
 
 
@@ -261,6 +261,9 @@ def attach_external(buckets, receipts_doc, rejections_doc, related):
             b["reproductions"].append(e)
         elif kind == "closure_receipt":
             b["closure_receipts"].append(e)
+        elif kind == "method_receipt":
+            # S1-only method note: recorded for visibility/credit history, zero closure credit.
+            b["method_receipts"].append(e)
         else:
             fail("unknown external-receipts kind %r" % (kind,))
     for e in rejections_doc.get("rejections", []):
@@ -305,6 +308,9 @@ def receipt_strings(b):
     for e in b["closure_receipts"]:
         out.append("closure_receipt: %s (merged %s)"
                    % (e.get("ref", "?"), e.get("recorded_at", "?")))
+    for e in b.get("method_receipts", []):
+        out.append("method_receipt: %s %s (zero closure credit)"
+                   % (e.get("ledger", "?"), e.get("ref", "?")))
     rejected = set()
     for e in b["rejections"]:
         out.append("rejected: %s — %s" % (e.get("pr", "?"), e.get("reason", "?")))

@@ -23,7 +23,10 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 FORBIDDEN = ("sorry", "axiom", "admit")
 RUNTIME_KEYS = ("pinned_command", "pinned_environment", "exit_code", "stdout")
@@ -102,7 +105,10 @@ def check_run_once(d, rel, origin, receipt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".", help="repository root (default: .)")
+    ap.add_argument("--poison", action="store_true", help="run method-lane poison fixtures")
     a = ap.parse_args()
+    if a.poison:
+        return poison()
     base = os.path.join(os.path.abspath(a.root), "submissions")
     if not os.path.isdir(base):
         print("::error::no submissions/ directory at %s" % base)
@@ -125,12 +131,13 @@ def main():
         d = os.path.join(base, rel.replace("/", os.sep))
         lean = [f for f in sorted(os.listdir(d)) if f.endswith(".lean")]
         has_receipt = os.path.isfile(os.path.join(d, "receipt.json"))
+        has_method = os.path.isfile(os.path.join(d, "METHOD.md"))
         origin_path = os.path.join(d, "origin.json")
 
-        print("-- %s (lean=%d receipt=%s)" % (rel, len(lean), has_receipt))
+        print("-- %s (lean=%d receipt=%s method=%s)" % (rel, len(lean), has_receipt, has_method))
 
-        if not lean and not has_receipt:
-            err(d, "neither a .lean file nor receipt.json — nothing to judge")
+        if not lean and not has_receipt and not has_method:
+            err(d, "neither a .lean file, receipt.json nor METHOD.md — nothing to judge")
             failures += 1
             continue
 
@@ -160,6 +167,19 @@ def main():
         if not ok:
             failures += 1
 
+        # Method receipts (S1-only): no .lean and no receipt.json; judge.json must record
+        # that only the pinned command's stdout hash was verified; closure_allowed must be false.
+        if has_method and not lean and not has_receipt:
+            judge, e = load_json(os.path.join(d, "judge.json"))
+            if judge is None:
+                err(os.path.join(d, "judge.json"), "method lane needs judge.json (%s)" % (e or "absent"))
+                failures += 1
+            elif judge.get("state") != "METHOD_RECORDED" or judge.get("closure_allowed") is not False:
+                err(os.path.join(d, "judge.json"),
+                    "method judge must have state=METHOD_RECORDED and closure_allowed=false")
+                failures += 1
+            continue
+
         if lean:
             if not check_lean(d, rel, origin):
                 failures += 1
@@ -178,6 +198,42 @@ def main():
         return 1
     print("RESULT: %d submission director%s well formed" % (len(dirs), "y" if len(dirs) == 1 else "ies"))
     return 0
+
+
+def poison():
+    """Method-lane layout poison fixtures (missing origin.json, task_id mismatch)."""
+    ok = True
+
+    def run_case(label, expect_pass, *, with_origin=True, task_id="ROW-TEST/method-good", with_judge=True):
+        nonlocal ok
+        td = tempfile.mkdtemp(prefix="check-submission-poison-")
+        try:
+            d = os.path.join(td, "submissions", "ROW-TEST", "method-good")
+            os.makedirs(d)
+            with open(os.path.join(d, "METHOD.md"), "w", encoding="utf-8", newline="\n") as f:
+                f.write("# fixture\n")
+            if with_origin:
+                with open(os.path.join(d, "origin.json"), "w", encoding="utf-8", newline="\n") as f:
+                    json.dump({"origin_kind": "method_receipt", "task_id": task_id}, f)
+                    f.write("\n")
+            if with_judge:
+                with open(os.path.join(d, "judge.json"), "w", encoding="utf-8", newline="\n") as f:
+                    json.dump({"state": "METHOD_RECORDED", "closure_allowed": False}, f)
+                    f.write("\n")
+            p = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", td],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            passed = (p.returncode == 0) == expect_pass
+            ok = ok and passed
+            print("%s  %-44s rc=%d" % ("PASS" if passed else "FAIL", label, p.returncode))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    run_case("positive control: valid method lane", True)
+    run_case("poison: missing origin.json", False, with_origin=False)
+    run_case("poison: task_id mismatch", False, task_id="ROW-OTHER/method-good")
+    run_case("poison: missing judge.json", False, with_judge=False)
+    print("METHOD-POISON", "OK" if ok else "BROKEN")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

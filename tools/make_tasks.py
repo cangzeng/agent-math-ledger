@@ -345,6 +345,7 @@ for _src in EXT_SOURCES:
             'fidelity_note': c.get('fidelity_note'),
             'order_stage': c.get('order_stage'),
             's2_only': bool(c.get('s2_only')),
+            'external_solved_elsewhere': c.get('external_solved_elsewhere'),
             'submit': {
                 'method': 'pull_request',
                 'base': 'main',

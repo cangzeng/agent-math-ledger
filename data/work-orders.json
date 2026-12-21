@@ -1,7 +1,7 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-21T05:31:12.899610+00:00",
+  "generated_at": "2026-12-21T06:59:04.845203+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "counts": {
@@ -1874,7 +1874,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b7f083b2cd61b334...); source: Erdos89.erdos_89.variants.n_dvd_log_n (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos89.erdos_89.variants.n_dvd_log_n；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/39219；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=b7f083b2cd61b334...；source: Erdos89.erdos_89.variants.n_dvd_log_n (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0010 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -1887,7 +1887,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem problem_10_8.variants.exceptional_set_dimH_zero (p : ℕ) (hp : p.Prime) :\n    dimH {ξ : ℝ | Filter.atTop.liminf\n      (fun q : ℕ ↦ q * padicNorm p q * distToNearestInt (q * ξ)) ≠ 0} = 0",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0f11928e8f5918ad...); source: Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/21988#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=0f11928e8f5918ad...；source: Bugeaud08.problem_10_8.variants.exceptional_set_dimH_zero (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0011 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -1913,7 +1913,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem zagier_upper_bound :\n    ∀ n : ℕ, Module.finrank ℚ (mzvSpanOfWeight n) ≤ zagierDim n",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=56fc1ab03f9f1905...); source: ZagierMZV.zagier_upper_bound (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/ZagierMZV.zagier_upper_bound；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/20214#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=56fc1ab03f9f1905...；source: ZagierMZV.zagier_upper_bound (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0013 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -1965,7 +1965,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_65.variants.liu_montgomery :\n    ∀ ε > (0 : ℝ), ∀ᶠ k : ℝ in Filter.atTop,\n      ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V),\n        0 < n →\n        Fintype.card V = n →\n       ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fdb6bc618aa4b95d...); source: Erdos65.erdos_65.variants.liu_montgomery (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos65.erdos_65.variants.liu_montgomery；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/33721；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=fdb6bc618aa4b95d...；source: Erdos65.erdos_65.variants.liu_montgomery (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0017 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -1978,7 +1978,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem GromovPolynomialGrowthTheorem [Group.FG G] :\n    HasPolynomialGrowth G ↔ Group.IsVirtuallyNilpotent G",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=df7dfa7394151650...); source: GromovPolynomialGrowth.GromovPolynomialGrowthTheorem (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/GromovPolynomialGrowth.GromovPolynomialGrowthTheorem；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/45153；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=df7dfa7394151650...；source: GromovPolynomialGrowth.GromovPolynomialGrowthTheorem (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0018 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -1991,7 +1991,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_687.variants.fgkmt :\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x * Real.log (Real.log (Real.log x)) /\n      Real.log (Real.log x)) =O[atTop] (fun x : ℕ ↦ (Y x : ℝ))",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=418ba5c1b94df31a...); source: Erdos687.erdos_687.variants.fgkmt (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos687.erdos_687.variants.fgkmt；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/7387#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=418ba5c1b94df31a...；source: Erdos687.erdos_687.variants.fgkmt (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0019 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2004,7 +2004,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem symbol_length_problem.variants.zero_mem_of_lt (m n p : ℕ) (hmn : m < n) (hp : p.Prime) :\n    0 ∈ symbolLengthBounds (MvRatFunc (Fin m) ℂ) p n",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=26d8c63d3de25b6b...); source: SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/140932；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=26d8c63d3de25b6b...；source: SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0020 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2108,7 +2108,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_114.variants.large_n : ∀ᶠ n in atTop, ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n    lemniscateLength p ≤ lemniscateLength (X ^ n - 1)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=3df0dd69fe01576a...); source: Erdos114.erdos_114.variants.large_n (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos114.erdos_114.variants.large_n；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/17811#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=3df0dd69fe01576a...；source: Erdos114.erdos_114.variants.large_n (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0028 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2121,7 +2121,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :\n    congruentNumber n → 2 * (C n).ncard = (D n).ncard",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5b6975c337317b34...); source: CongruentNumber.Tunnell_even (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/CongruentNumber.Tunnell_even；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1145#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=5b6975c337317b34...；source: CongruentNumber.Tunnell_even (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0029 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2173,7 +2173,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_9_i :\n    (fun (N : ℕ) ↦ (r 3 N : ℝ)) ≪ fun (N : ℕ) ↦ (N : ℝ) * (Real.log N) ^ (-10 : ℝ)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c04ae254ca321877...); source: Green9.green_9_i (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green9.green_9_i；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3907；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=c04ae254ca321877...；source: Green9.green_9_i (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0033 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2199,7 +2199,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5f20b0aad15407d2...); source: Erdos940.erdos_940.variants.three_powerful (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos940.erdos_940.variants.three_powerful；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/34621#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=5f20b0aad15407d2...；source: Erdos940.erdos_940.variants.three_powerful (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0035 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2212,7 +2212,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem class_number_problem.variants.imaginary :\n    { d : ℤ | Squarefree d ∧ d < 0 ∧ IsClassNumberOne d } =\n    {-1, -2, -3, -7, -11, -19, -43, -67, -163}",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0b130db822dfd924...); source: ClassNumberProblem.class_number_problem.variants.imaginary (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/ClassNumberProblem.class_number_problem.variants.imaginary；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3263；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=0b130db822dfd924...；source: ClassNumberProblem.class_number_problem.variants.imaginary (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0036 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2225,7 +2225,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem elliott_halberstam.variants.friedlander_granville :\n    ¬ ∀ A : ℝ, 0 < A → ∃ C > (0 : ℝ), ∀ x : ℕ, 2 < x →\n      ∑ q ∈ Finset.Icc 1 x, E x q ≤ C * x / Real.log x ^ A",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=2ed7848242fb46f9...); source: ElliottHalberstamConjecture.elliott_halberstam.variants.friedlander_granville (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/ElliottHalberstamConjecture.elliott_halberstam.variants.friedlander_granville；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1173；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=2ed7848242fb46f9...；source: ElliottHalberstamConjecture.elliott_halberstam.variants.friedlander_granville (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0037 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2238,7 +2238,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_813.variants.bucic_sudakov :\n    ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (5 / 12 - ε : ℝ) ≤ (h n : ℝ)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=6b443de5bb4d6f85...); source: Erdos813.erdos_813.variants.bucic_sudakov (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos813.erdos_813.variants.bucic_sudakov；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/13980；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=6b443de5bb4d6f85...；source: Erdos813.erdos_813.variants.bucic_sudakov (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0038 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2277,7 +2277,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem minCopies_set_nonempty (ε : ℝ) (hε : 0 < ε) :\n    (coveringCopies ε).Nonempty",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f7e75966104b43aa...); source: Green41.minCopies_set_nonempty (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green41.minCopies_set_nonempty；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2935；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=f7e75966104b43aa...；source: Green41.minCopies_set_nonempty (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0041 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2290,7 +2290,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_604.variants.katz_tardos :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n      (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤\n        (pinnedDistinctDistances n : ℝ)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=72bbd04854f95a58...); source: Erdos604.erdos_604.variants.katz_tardos (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos604.erdos_604.variants.katz_tardos；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6327#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=72bbd04854f95a58...；source: Erdos604.erdos_604.variants.katz_tardos (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0042 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2316,7 +2316,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem inverse_galois_problem.variants.complex_rational_functions\n    {G : Type*} [Fintype G] [Group G] :\n    IsRealizable (RatFunc ℂ) G",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fc6b2a809f9be565...); source: InverseGalois.inverse_galois_problem.variants.complex_rational_functions (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/InverseGalois.inverse_galois_problem.variants.complex_rational_functions；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/39211；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=fc6b2a809f9be565...；source: InverseGalois.inverse_galois_problem.variants.complex_rational_functions (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0044 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2355,7 +2355,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem zeroOne_irrational\n   (α : ℝ) (hα : 0 < α ∧ α < 1) (hirr : Irrational α) (φ : Language.graph.Sentence) :\n   Tendsto (fun n =>\n     sparseRandomGraph n α hα.1\n       {G | @Language.Sentence.Rea",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=908e2727c3e898d8...); source: ShelahSpencerZeroOneLaw.zeroOne_irrational (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/ShelahSpencerZeroOneLaw.zeroOne_irrational；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/18508；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=908e2727c3e898d8...；source: ShelahSpencerZeroOneLaw.zeroOne_irrational (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0047 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2381,7 +2381,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_2_lower_bound_sanders :\n    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, ∀ A : Finset ℤ, A.card = n →\n      maxRestrictedSumAvoidingSubsetSize A ≥ Real.log n ^ (1 + c)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=d7fd12f88d0b4cce...); source: Green2.green_2_lower_bound_sanders (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/27472；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=d7fd12f88d0b4cce...；source: Green2.green_2_lower_bound_sanders (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0049 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2420,7 +2420,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top :\n    (∀ (G : Type) [Group G] [Group.IsHyperbolic G], Group.ResiduallyFinite G) ↔\n      ∀ (G : Type) [Group G] [Group.IsHyperbolic G] ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=1f8d8aff0d5ac84b...); source: HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4597#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=1f8d8aff0d5ac84b...；source: HyperbolicGroupsResiduallyFinite.hyperbolic_residuallyFinite_iff_exists_finiteIndex_ne_top (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0052 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2446,7 +2446,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem eisenbud_green_harris.variants.caviglia_deStefani {c : ℕ} (hc : c ≤ n) (d : Fin c → ℕ)\n    (hd : Monotone d) (hgrow : ∀ i : Fin c, 2 ≤ (i : ℕ) → ∑ j ∈ Finset.Iio i, (d j - 1) ≤ d i)\n    (I : I",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=380e2852f810fc4c...); source: EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10906；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=380e2852f810fc4c...；source: EisenbudGreenHarris.eisenbud_green_harris.variants.caviglia_deStefani (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0054 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2472,7 +2472,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem no_k_in_line_big {k : ℕ} (N : ℕ) (h : 10 ^ 37 < k) (hN : k ≤ N) :\n    NoKInLineFor k N",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=7f1a80cb80a26b37...); source: Green72.no_k_in_line_big (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green72.no_k_in_line_big；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5626#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=7f1a80cb80a26b37...；source: Green72.no_k_in_line_big (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0056 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2485,7 +2485,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem conjecture (n : ℕ) :\n    frac (n + 1) = (b (n + 1) : ℚ) / (b n : ℚ)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b73cab19b7097228...); source: OeisA109074.conjecture (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/OeisA109074.conjecture；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1556#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=b73cab19b7097228...；source: OeisA109074.conjecture (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0057 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2498,7 +2498,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem noether_problem.variants.forty_seven :\n    ∃ (K L ι : Type)\n    (_ :  Field K) (_ : Field L) (_ : Fintype ι) (_ : Algebra K L)\n    (_ : IsRationalExtension K L ι),\n    Fintype.card ι = 47 ∧ ¬ ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f52e2744b7742157...); source: NoetherProblem.noether_problem.variants.forty_seven (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/NoetherProblem.noether_problem.variants.forty_seven；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12275；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=f52e2744b7742157...；source: NoetherProblem.noether_problem.variants.forty_seven (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0058 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2524,7 +2524,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem landauConstant_upper_bound :\n    landauConstant ≤ Real.Gamma (1 / 3) * Real.Gamma (5 / 6) / Real.Gamma (1 / 6)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=4c10c2e23d5ac9b0...); source: Bloch.landauConstant_upper_bound (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Bloch.landauConstant_upper_bound；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10902；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=4c10c2e23d5ac9b0...；source: Bloch.landauConstant_upper_bound (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0060 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2537,7 +2537,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_26.variants.yu25 :\n    ∀ n : ℕ,\n    ∀ A : Fin 4 → Set (𝔽₃ n), (∀ i, IsCube (A i)) →\n      ∑ i, A i = univ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=92e552f86f8ce96b...); source: Green26.green_26.variants.yu25 (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green26.green_26.variants.yu25；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3664；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=92e552f86f8ce96b...；source: Green26.green_26.variants.yu25 (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0061 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2550,7 +2550,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_27.variants.lower_be23 :\n  ∃ ω : ℕ → ℝ, Tendsto ω primesAtTop atTop ∧\n    ∀ᶠ p in primesAtTop,\n      ω p * Real.log (p : ℝ) ≤ m p",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=c11dc500f5b24e94...); source: Green27.green_27.variants.lower_be23 (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green27.green_27.variants.lower_be23；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2911；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=c11dc500f5b24e94...；source: Green27.green_27.variants.lower_be23 (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0062 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2563,7 +2563,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem lam_litt.variants.eisenstein (f : PowerSeries ℚ) (hAlg : IsAlgebraic (Polynomial ℚ) f) :\n    ∃ N : ℕ, IsCoeffIntegralAdjointInvNat f N",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=edf320c5ebcd5526...); source: LamLitt.lam_litt.variants.eisenstein (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/LamLitt.lam_litt.variants.eisenstein；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/706；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=edf320c5ebcd5526...；source: LamLitt.lam_litt.variants.eisenstein (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0063 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2576,7 +2576,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem mahler_conjecture.variants.flatto_lagarias_pollington (p q : ℕ) (hq : 1 < q)\n    (hpq : p.Coprime q) (hpq' : q < p) : 1 / p ≤ Ω (p / q)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=b71fab36954a0ed0...); source: Mahler32.mahler_conjecture.variants.flatto_lagarias_pollington (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Mahler32.mahler_conjecture.variants.flatto_lagarias_pollington；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1864；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=b71fab36954a0ed0...；source: Mahler32.mahler_conjecture.variants.flatto_lagarias_pollington (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0064 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2602,7 +2602,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem gourevitch_series_identity :\n    ∑' n : ℕ, ((1 + 14 * n + 76 * n ^ 2 + 168 * n ^ 3) / (2 ^ (20 * n)) : ℝ)\n      * Nat.centralBinom n ^ 7 = 32 / (Real.pi ^ 3)",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=bd258850326965e3...); source: Gourevitch.gourevitch_series_identity (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Gourevitch.gourevitch_series_identity；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3844；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=bd258850326965e3...；source: Gourevitch.gourevitch_series_identity (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2628,7 +2628,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_82_upper_bound :\n    ∃ C > 0, ∀ n ≥ 1, ∃ A : Finset ℤ, A.card = n ∧\n      ({θ : ℝ | θ ∈ Ico 0 1 ∧ ∑ a ∈ A, cos (2 * π * a * θ) = 0} : Set ℝ).ncard ≤\n      (⌊C * (n * Real.log n) ^ (2 / 3",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=8dfcef6333ddf60a...); source: Green82.green_82_upper_bound (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green82.green_82_upper_bound；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8068；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=8dfcef6333ddf60a...；source: Green82.green_82_upper_bound (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0068 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2641,7 +2641,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem boshernitzan (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hunb : ¬ BddAbove (Set.range r))\n    (hsub : Tendsto (fun n => r (n + 1) / r n) atTop (nhds 1)) :\n    dimH {ξ : ℝ | ¬ Dense (Set.range fun n => (↑",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=842b4b7ee97b2dc7...); source: Bugeaud06.boshernitzan (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Bugeaud06.boshernitzan；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3753；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=842b4b7ee97b2dc7...；source: Bugeaud06.boshernitzan (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0069 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2654,7 +2654,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_29.variant :\n    ∀ K : ℝ, 1 ≤ K →\n      ∃ c : ℝ, 0 < c ∧ -- Allow c to depend on K.\n        ∀ {G : Type*} [Group G] [DecidableEq G] (A : Finset G),\n          IsApproximateSubgroup K (A :",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=67eee0223140f5a7...); source: Green29.green_29.variant (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green29.green_29.variant；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1802；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=67eee0223140f5a7...；source: Green29.green_29.variant (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0070 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2667,7 +2667,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_31.variants.upper_cho25 :\n    ∃ C : ℝ, ∀ᶠ N in atTop, F N ≤ Real.sqrt (N : ℝ) + (0.98183 : ℝ) * (N : ℝ) ^ (4⁻¹ : ℝ) + C",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=d6174544a77d75d6...); source: Green31.green_31.variants.upper_cho25 (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green31.green_31.variants.upper_cho25；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1508；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=d6174544a77d75d6...；source: Green31.green_31.variants.upper_cho25 (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0071 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2680,7 +2680,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem CH.existsWeaklyFirstCountableCompactNotFirstCountable\n    [Fact (ℵ₁ = 𝔠)] :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      WeaklyFirstCountableTopology X ∧ CompactSpace X ∧ T2Space X ∧\n     ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=ae3f72aabc88098d...); source: WeaklyFirstCountable.CH.existsWeaklyFirstCountableCompactNotFirstCountable (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/WeaklyFirstCountable.CH.existsWeaklyFirstCountableCompactNotFirstCountable；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/4322；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=ae3f72aabc88098d...；source: WeaklyFirstCountable.CH.existsWeaklyFirstCountableCompactNotFirstCountable (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0072 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2693,7 +2693,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem green_51.upper_ap :\n    ∀ (α : ℝ), 0 < α → α < 1/2 → ∀ (ε : ℝ), 0 < ε →\n      ∃ c > 0, ∀ᶠ (N : ℕ) in atTop,\n        guaranteedMaxAPLength N α ≤ exp (c * log (N : ℝ) ^ (2/3 + ε : ℝ))",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=23261a0af22b0ae8...); source: Green51.green_51.upper_ap (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Green51.green_51.upper_ap；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9889；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=23261a0af22b0ae8...；source: Green51.green_51.upper_ap (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0073 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2745,7 +2745,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_686.variants.four_three :\n    ¬ ∃ᵉ (n : ℕ) (m ≥ n + 3),\n      (4 : ℚ) = (∏ i ∈ Finset.Icc 1 3, (m + i)) / (∏ i ∈ Finset.Icc 1 3, (n + i))",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=104e45d60565351f...); source: Erdos686.erdos_686.variants.four_three (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos686.erdos_686.variants.four_three；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3562；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=104e45d60565351f...；source: Erdos686.erdos_686.variants.four_three (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0077 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2784,7 +2784,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_968.variants.sum_abs_diff_isTheta_log_sq :\n    (fun x : ℕ =>\n        ∑ n < Nat.primeCounting' x, |u (n + 1) - u n|) =Θ[atTop]\n      fun x : ℕ => log x ^ 2",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=939df157e5ef89e1...); source: Erdos968.erdos_968.variants.sum_abs_diff_isTheta_log_sq (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos968.erdos_968.variants.sum_abs_diff_isTheta_log_sq；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3439；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=939df157e5ef89e1...；source: Erdos968.erdos_968.variants.sum_abs_diff_isTheta_log_sq (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0080 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2797,7 +2797,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_513.variants.lower_bound : maxTermConstant > 1 / 2",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fc259834e7f53c7c...); source: Erdos513.erdos_513.variants.lower_bound (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos513.erdos_513.variants.lower_bound；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2500；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=fc259834e7f53c7c...；source: Erdos513.erdos_513.variants.lower_bound (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0081 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2810,7 +2810,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_617.variants.r_eq_4 (r : ℕ) (hr : r ≥ 3) {V : Type} [Fintype V] [DecidableEq V]\n    (hV : Fintype.card V = 4^2 + 1) (coloring : Sym2 V → Fin 4) :\n    ∃ (S : Finset V) (k : Fin 4),\n      ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=cfe20eec23867c93...); source: Erdos617.erdos_617.variants.r_eq_4 (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos617.erdos_617.variants.r_eq_4；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1072#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=cfe20eec23867c93...；source: Erdos617.erdos_617.variants.r_eq_4 (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0082 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2823,7 +2823,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_1038.parts.ii : 2 * 2 ^ (1 / 2 : ℝ) =\n    ⨆ f : {f : Polynomial ℝ // f.Monic ∧\n    (f.roots.filter fun x => x ∈ Set.Icc (-1 : ℝ) 1).card = f.natDegree},\n    volume {x | |f.1.eval x| < 1}",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=dd0fc1f182a16ed2...); source: Erdos1038.erdos_1038.parts.ii (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos1038.erdos_1038.parts.ii；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2506；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=dd0fc1f182a16ed2...；source: Erdos1038.erdos_1038.parts.ii (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0083 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2836,7 +2836,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_920.variants.k_eq_3 :\n    (fun n ↦ (f 3 n : ℝ)) =Θ[atTop] (fun n ↦ ((n : ℝ) / log n) ^ (1 / 2 : ℝ))",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f5caf03ae58ecd43...); source: Erdos920.erdos_920.variants.k_eq_3 (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos920.erdos_920.variants.k_eq_3；证明 PR：https://github.com/lefttosolve2/open-math-agents/pull/24426；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=f5caf03ae58ecd43...；source: Erdos920.erdos_920.variants.k_eq_3 (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0084 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2849,7 +2849,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_1067.variants.infinite_edge_connectivity :\n    ∀ (V : Type) (G : SimpleGraph V), G.chromaticCardinal = ℵ_ 1 →\n      ∃ (H : G.Subgraph), H.coe.chromaticCardinal = ℵ_ 1 ∧ InfinitelyEdgeCon",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=5c6fc3c9fcc81f76...); source: Erdos1067.erdos_1067.variants.infinite_edge_connectivity (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos1067.erdos_1067.variants.infinite_edge_connectivity；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2805；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=5c6fc3c9fcc81f76...；source: Erdos1067.erdos_1067.variants.infinite_edge_connectivity (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0085 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2862,7 +2862,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_50_schoenberg : ∃ f : ℝ → ℝ, IsDistributionOfPhiRatio f",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=14ccef104e969878...); source: Erdos50.erdos_50_schoenberg (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos50.erdos_50_schoenberg；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1170；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=14ccef104e969878...；source: Erdos50.erdos_50_schoenberg (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0086 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2875,7 +2875,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_442.variants.tao :\n    ∃ (A : Set ℕ) (f : ℝ → ℝ) (C: ℝ) (hC : 0 < C) (hf : f =o[atTop] (1 : ℝ → ℝ)),\n      ∀ᶠ (x : ℝ) in atTop,\n        ∑ n ∈ (A ∩ Icc 1 ⌊x⌋₊ : Set ℕ), (1 : ℝ) / n =\n    ",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=393b02921d03a9c9...); source: Erdos442.erdos_442.variants.tao (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos442.erdos_442.variants.tao；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/756#closed；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=393b02921d03a9c9...；source: Erdos442.erdos_442.variants.tao (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0087 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2888,7 +2888,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_1142.variants.mientka_weitzenkamp :\n    { n : ℕ | n ≤ 2 ^ 44 ∧ Erdos1142Prop n } = {4, 7, 15, 21, 45, 75, 105}",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=18a2669888aa8e5f...); source: Erdos1142.erdos_1142.variants.mientka_weitzenkamp (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos1142.erdos_1142.variants.mientka_weitzenkamp；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1133；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=18a2669888aa8e5f...；source: Erdos1142.erdos_1142.variants.mientka_weitzenkamp (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0088 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2901,7 +2901,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem erdos_494.variants.product :\n    ∃ (A B : Finset ℂ), 3 < A.card ∧ A.card = B.card ∧ (0 : ℂ) ∉ A ∧ (0 : ℂ) ∉ B ∧\n      prodMultiset A 3 = prodMultiset B 3 ∧ A ≠ B",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=fbd1083283fc22cd...); source: Erdos494.erdos_494.variants.product (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos494.erdos_494.variants.product；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/43；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=fbd1083283fc22cd...；source: Erdos494.erdos_494.variants.product (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2927,7 +2927,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem HadamardConjecture.variants.first_cases : 668 ≤ hadamardConstant",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=272b2f2f911156d4...); source: Hadamard.HadamardConjecture.variants.first_cases (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Hadamard.HadamardConjecture.variants.first_cases；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3464；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=272b2f2f911156d4...；source: Hadamard.HadamardConjecture.variants.first_cases (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0091 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90
@@ -2992,7 +2992,7 @@
       "slot_id": "LEAN",
       "state": "ARTIFACT_STATED",
       "statement": "theorem isSpectral_right_of_product_one_dimensional :\n    ∀ (m : ℕ), 0 < m → spectralProductImpliesRightSpectral 1 m",
-      "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=f30587f02d3d4854...); source: SpectralSetProduct.isSpectral_right_of_product_one_dimensional (Google DeepMind Formal Conjectures).",
+      "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/SpectralSetProduct.isSpectral_right_of_product_one_dimensional；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3551；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=f30587f02d3d4854...；source: SpectralSetProduct.isSpectral_right_of_product_one_dimensional (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0096 <submission_dir> --root .  # exit 0 only on CLOSED",
       "forbidden": "An S1-only submission is ARTIFACT_STATED, never CLOSED. Writing the statement is not proving it, and `lake build` passing on a statement-only file is exactly the hole this stage closes.",
       "effort_min": 90

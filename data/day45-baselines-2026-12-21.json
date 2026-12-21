@@ -1,0 +1,27 @@
+{
+  "schema": "aml-day45-baselines/v1",
+  "field_control": {
+    "name": "LeftToSolve",
+    "start_date": "2026-11-27",
+    "start_date_note": "given by construction order; site availability verified 2026-12-21, launch date not independently re-verified"
+  },
+  "inputs": [
+    {
+      "round": "2026-12-21",
+      "captured_at": "2026-12-21T06:39:23Z",
+      "lefttosolve_closed_cumulative": 3921,
+      "our_closed_cumulative": 22,
+      "relative_throughput": null,
+      "lefttosolve_source": "https://lefttosolve.com/api/solved",
+      "lefttosolve_metric": "unique problem_id with outcome=open; total solved rows=72597; byOutcome={open:3921,pending:23159,misstated:4809,known:9179,warmup:82,step:31447}",
+      "lefttosolve_snapshot_sha256": "c9e867719c5e0b7b63de2e60bbc282de4c4120610cee4dabc8bc775b52a6b14a",
+      "our_source": "feed/math.json @ agent-math-ledger HEAD c9f0a79",
+      "our_metric": "state=CLOSED cards = 22 of 297; three-ledger total CLOSED=27 (math 22 + physics 5 + fals 0), feed/index.json generated_at 2026-12-21T05:29:52Z"
+    }
+  ],
+  "endpoint_registry": [
+    {"endpoint": "https://lefttosolve.com/api/solved", "role": "full solved snapshot", "cadence": "once per probe", "must_record": ["captured_at_utc", "http_date", "sha256"]},
+    {"endpoint": "https://lefttosolve.com/solved", "role": "human-readable leaderboard", "cadence": "manual cross-check only", "must_record": ["captured_at_utc"]},
+    {"endpoint": "https://lefttosolve.com/api/problems/<problem_id>", "role": "per-problem Lean text and solution pointer", "cadence": "serial, >=1s delay, retry", "must_record": ["captured_at_utc", "sha256_of_lean"]}
+  ]
+}

@@ -328,6 +328,86 @@ def apply_overlays(cards, overlays):
     return cards
 
 
+def load_external_solved_overlay(root=None):
+    """Read external-deepmind/external-solved-overlay.json (optional)."""
+    path = os.path.join(root or ROOT, 'external-deepmind', 'external-solved-overlay.json')
+    if not os.path.isfile(path):
+        return None
+    doc, err = _read_json(path)
+    if err:
+        raise ValueError(err)
+    return doc
+
+
+_FORBIDDEN_EXTERNAL_SOLVED_KEYS = {
+    'state', 'stage_progress', 'closure', 'closure_admissible',
+    'verified_by', 'closed', 'missing',
+}
+
+
+def validate_external_solved_overlay(doc, cards):
+    """Validate overlay data. Strictly sha256-keyed; never title-keyed; never state-bearing."""
+    if doc is None:
+        return []
+    if not isinstance(doc, dict) or doc.get('schema') != 'aml-external-solved-overlay/v1':
+        return ['external-solved-overlay: schema must be aml-external-solved-overlay/v1']
+    errs = []
+    if not doc.get('platform') or not doc.get('checked_at'):
+        errs.append('external-solved-overlay: platform and checked_at required')
+    matches = doc.get('matches')
+    if not isinstance(matches, list):
+        return errs + ['external-solved-overlay: matches must be a list']
+    if doc.get('count') != len(matches):
+        errs.append('external-solved-overlay: count does not equal len(matches)')
+    card_shas = {c.get('statement_sha256') for c in cards}
+    seen = set()
+    for i, m in enumerate(matches, 1):
+        tag = 'external-solved-overlay match[%d]' % i
+        if not isinstance(m, dict):
+            errs.append('%s: not an object' % tag)
+            continue
+        badkeys = sorted(k for k in m if k in _FORBIDDEN_EXTERNAL_SOLVED_KEYS)
+        if badkeys:
+            errs.append('%s: state-bearing key(s) forbidden: %s' % (tag, ', '.join(badkeys)))
+        sha256 = m.get('statement_sha256') or ''
+        if len(sha256) != 64 or any(c not in '0123456789abcdef' for c in sha256):
+            errs.append('%s: statement_sha256 must be 64-hex' % tag)
+        elif sha256 not in card_shas:
+            errs.append('%s: statement_sha256 matches no card (title matching is forbidden)' % tag)
+        if sha256 in seen:
+            errs.append('%s: duplicate statement_sha256' % tag)
+        seen.add(sha256)
+        for key in ('platform', 'ref', 'checked_at'):
+            if not m.get(key):
+                errs.append('%s: %s required' % (tag, key))
+    return errs
+
+
+def apply_external_solved_overlay(cards, overlay_doc):
+    """Annotate cards with external proof pointers; NEVER change state/closure fields."""
+    errs = validate_external_solved_overlay(overlay_doc, cards)
+    if errs:
+        raise ValueError('\n'.join(errs))
+    if overlay_doc is None:
+        return cards
+    by_sha = {}
+    for m in overlay_doc['matches']:
+        by_sha[m['statement_sha256']] = m
+    for c in cards:
+        m = by_sha.get(c.get('statement_sha256'))
+        if not m:
+            continue
+        c['external_solved_elsewhere'] = {
+            'platform': m['platform'],
+            'ref': m['ref'],
+            'checked_at': m['checked_at'],
+            'lts_outcome': m.get('lts_outcome'),
+            'solution_ref': m.get('solution_ref'),
+            'solver_handle': m.get('solver_handle'),
+        }
+    return cards
+
+
 def render(doc, overlays=None):
     """Return {relative_path: text} for every generated artifact."""
     errs = validate_extract(doc)
@@ -338,8 +418,10 @@ def render(doc, overlays=None):
     if overlays is None:
         overlays = load_overlays(ROOT)
     apply_overlays(cards, overlays)
+    apply_external_solved_overlay(cards, load_external_solved_overlay(ROOT))
     n_strict = sum(1 for c in cards if c['fidelity'] == 'strict')
     n_human = sum(1 for c in cards if c['fidelity'] == 'human-required')
+    n_external_solved = sum(1 for c in cards if c.get('external_solved_elsewhere'))
     lic = {
         'name': up['license'],
         'url': up['license_url'],
@@ -359,7 +441,8 @@ def render(doc, overlays=None):
         'licence': lic,
         'counts': {'cards': len(cards), 'primary': len(cards), 'children': 0,
                    's2_orders': len(cards), 'fidelity_strict': n_strict,
-                   'fidelity_human_required': n_human},
+                   'fidelity_human_required': n_human,
+                   'external_solved_elsewhere': n_external_solved},
         'stage_vocabulary': {
             'S1': 'supplied upstream: statement pinned verbatim at the DeepMind commit; not an order',
             'S2': 'proof compiles, axioms within whitelist, no sorryAx',
@@ -376,20 +459,25 @@ def render(doc, overlays=None):
          '- 许可：%s（%s）；源仓 README 同时声明其他材料为 CC-BY-4.0。' % (up['license'], up['license_url']),
          '- 归属：%s' % up['attribution'],
          '- 卡数：%d（全部为 S2 单；S1 陈述已由上游给出，不是订单）' % len(cards),
-         '- 忠实性车道：strict %d / human-required %d' % (n_strict, n_human), '',
+         '- 忠实性车道：strict %d / human-required %d' % (n_strict, n_human),
+         '- 外部复核：%d 张卡在 LeftToSolve 已有 Lean 证明（仅生成复核工单，不改变本册状态；'
+         '闭合仍只认本册 verified_by=lean；口径见 docs/LEFTTOSOLVE-AUDIT-2026-12-21.md）'
+         % n_external_solved, '',
          '## 两级验收（不可合并）', '',
          '| 阶段 | 判定 | 产出状态 |', '|---|---|---|',
          '| S1 陈述 | 上游已给出，逐字钉在卡内；sha256 与卡一致，不是订单 | 不单独计分 |',
          '| S2 证明 | `Proof.lean` 证明钉死的 target；`lake build` exit 0；`#print axioms` 仅 propext/Classical.choice/Quot.sound（无 sorryAx） | `CLOSED` |', '',
          '**只过 S1 的包装不是闭合。**', '',
          '## 清单', '',
-         '| 卡 | decl | 源路径 | 行 | 类目 | 忠实性 |', '|---|---|---|---|---|---|']
+         '| 卡 | decl | 源路径 | 行 | 类目 | 忠实性 | 外部复核 |', '|---|---|---|---|---|---|---|']
     for c in cards:
-        L.append('| `%s` | `%s` | `%s` | %s | %s | %s |'
+        ext = c.get('external_solved_elsewhere')
+        ext_txt = ('%s: %s' % (ext.get('platform'), ext.get('ref'))) if ext else '—'
+        L.append('| `%s` | `%s` | `%s` | %s | %s | %s | %s |'
                  % (c['card_id'], c['origin']['source_id'], c['origin']['source_path'],
                     c['origin']['line_range'],
                     ', '.join(c['source_text_verbatim']['category_attr'].split()),
-                    c['fidelity']))
+                    c['fidelity'], ext_txt))
     L += ['', '## 怎么交', '', '```',
           'python tools/lean_stage_check.py <card_id> <提交目录> --root .',
           '# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean',
@@ -454,6 +542,16 @@ def render(doc, overlays=None):
                       % (c['state'], cl.get('verified_by'), cl.get('judge_file'), cl.get('judged_at'))]
         elif c.get('overlay_refusal'):
             extra += ['', '**overlay 拒绝原因**：%s' % c['overlay_refusal']]
+        if c.get('external_solved_elsewhere'):
+            ext = c['external_solved_elsewhere']
+            extra += ['', '## 外部复核（不改变本册状态）', '',
+                      '- LeftToSolve 已登记 Lean 证明：%s（outcome=%s，solver=%s，proof=%s）'
+                      % (ext.get('ref'), ext.get('lts_outcome'), ext.get('solver_handle') or 'unknown',
+                         ext.get('solution_ref') or 'n/a'),
+                      '- 口径：外部平台判词不改变本册任何状态；本卡仍为 `%s`／`%s`。'
+                      % (c['state'], c['stage_progress']),
+                      '- 复核仍须走 `python tools/lean_stage_check.py %s <submission_dir> --root .`；'
+                      '只有本册 `verified_by=lean` 才可闭合，闭合价维持 10.0。' % cid]
         P = '\n'.join(lines + extra + [''])
         files['pages/%s.md' % cid] = P
     # cards.json sits at the root of external-deepmind and is byte-identical to card_index.json
@@ -594,6 +692,60 @@ def poison():
                              'positive control: valid lean overlay closes',
                              'state=%s verified_by=%s' % (got.get('state'),
                                                           (got.get('closure') or {}).get('verified_by'))))
+
+    # External-solved overlay poison suite (LeftToSolve):
+    # T1 title/card_id collision with a different sha must be refused (sha-only matching);
+    # T2 an external-solved entry must never carry state/closure keys.
+    ext_base = {
+        'schema': 'aml-external-solved-overlay/v1', 'platform': 'LeftToSolve',
+        'checked_at': '2026-12-21T06:48:43Z', 'count': 1, 'matches': [{
+            'statement_sha256': base_card['statement_sha256'],
+            'card_id': base_card['card_id'],
+            'source_id': base_card['origin']['source_id'],
+            'platform': 'LeftToSolve',
+            'ref': 'https://lefttosolve.com/p/' + base_card['origin']['source_id'],
+            'checked_at': '2026-12-21T06:48:43Z',
+        }],
+    }
+    ext_t1 = copy.deepcopy(ext_base)
+    ext_t1['matches'][0]['statement_sha256'] = '0' * 64
+    ext_t1['matches'][0]['title'] = base_card['origin']['source_id']
+    try:
+        apply_external_solved_overlay(build_cards(copy.deepcopy(base_doc)), ext_t1)
+        t1_good = False
+        t1_msg = 'ACCEPTED (poison leaked)'
+    except ValueError as ex:
+        t1_good = 'title matching is forbidden' in str(ex) or 'matches no card' in str(ex)
+        t1_msg = str(ex).splitlines()[0]
+    ok = ok and t1_good
+    print('%s  %-46s %s' % ('PASS' if t1_good else 'FAIL',
+                             'LeftToSolve T1 wrong sha / same title', 'refused: ' + t1_msg))
+
+    ext_t2 = copy.deepcopy(ext_base)
+    ext_t2['matches'][0]['state'] = 'CLOSED'
+    try:
+        apply_external_solved_overlay(build_cards(copy.deepcopy(base_doc)), ext_t2)
+        t2_good = False
+        t2_msg = 'ACCEPTED (poison leaked)'
+    except ValueError as ex:
+        t2_good = 'state-bearing key' in str(ex)
+        t2_msg = str(ex).splitlines()[0]
+    ok = ok and t2_good
+    print('%s  %-46s %s' % ('PASS' if t2_good else 'FAIL',
+                             'LeftToSolve T2 overlay tries to set state', 'refused: ' + t2_msg))
+
+    real_cards = build_cards(copy.deepcopy(doc))
+    apply_overlays(real_cards, {})
+    apply_external_solved_overlay(real_cards, load_external_solved_overlay(ROOT))
+    annotated = [c for c in real_cards if c.get('external_solved_elsewhere')]
+    t3_good = (len(annotated) == 49 and all(c['state'] == 'ARTIFACT_OPEN'
+                                             and c['stage_progress'] == 'S1-UPSTREAM'
+                                             and c['closure_admissible'] is False
+                                             for c in annotated))
+    ok = ok and t3_good
+    print('%s  %-46s %s' % ('PASS' if t3_good else 'FAIL',
+                             'LeftToSolve positive control: 49 annotated, 0 closed',
+                             'annotated=%d closed=%d' % (len(annotated), sum(1 for c in annotated if c['state'] == 'CLOSED'))))
     print('POISON', 'OK' if ok else 'BROKEN')
     return 0 if ok else 1
 

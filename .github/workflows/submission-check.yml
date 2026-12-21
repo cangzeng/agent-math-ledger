@@ -36,6 +36,9 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Method-lane poison fixtures
+        run: python3 tools/check_submission.py --poison
+
       - name: Mechanical checks
         run: python3 tools/check_submission.py
 

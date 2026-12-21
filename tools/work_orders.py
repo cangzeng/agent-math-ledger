@@ -176,6 +176,17 @@ for c in cards:
                       'Statement supplied upstream (statement_sha256=%s); source: %s (%s).'
                       % ((c.get('statement_sha256') or '')[:16] + '...', origin.get('source_id'),
                          origin.get('source')))
+                ext = c.get('external_solved_elsewhere')
+                if isinstance(ext, dict) and ext.get('platform'):
+                    do = ('复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 %s 已登记的 Lean 证明，'
+                          '并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，'
+                          '`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。'
+                          '外部条目：%s；证明 PR：%s；核验时刻：%s。'
+                          '外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；'
+                          '闭合价维持 10.0。原陈述：statement_sha256=%s；source: %s (%s)。'
+                          % (ext.get('platform'), ext.get('ref'), ext.get('solution_ref') or 'n/a',
+                             ext.get('checked_at'), (c.get('statement_sha256') or '')[:16] + '...',
+                             origin.get('source_id'), origin.get('source')))
             else:
                 do = ('Prove it: Proof.lean with `theorem proof : target := by ...`, `lake build` '
                       'exit 0, `#print axioms proof` inside the Lean core three. Source: %s.'

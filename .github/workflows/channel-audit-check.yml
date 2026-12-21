@@ -1,0 +1,50 @@
+name: channel-audit-check
+
+# Guard the LeftToSolve audit/overlay and channel constitution. An external
+# platform's verdict never flips a card state; the audit must keep its four
+# required fields and the canonical constitution must stay anchored.
+
+on:
+  pull_request:
+    paths:
+      - 'external-deepmind/**'
+      - 'docs/LEFTTOSOLVE-AUDIT-2026-12-21.md'
+      - 'docs/CHANNEL-CONSTITUTION.md'
+      - 'data/lefttosolve-open-solved-candidates-2026-12-21.json'
+      - 'tools/build_external_deepmind.py'
+      - 'tools/check_lefttosolve_audit.py'
+      - '.github/workflows/channel-audit-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'external-deepmind/**'
+      - 'docs/LEFTTOSOLVE-AUDIT-2026-12-21.md'
+      - 'docs/CHANNEL-CONSTITUTION.md'
+      - 'data/lefttosolve-open-solved-candidates-2026-12-21.json'
+      - 'tools/build_external_deepmind.py'
+      - 'tools/check_lefttosolve_audit.py'
+      - '.github/workflows/channel-audit-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: External-solved overlay poison (T1/T2)
+        run: python3 tools/build_external_deepmind.py . --poison
+
+      - name: Derived external-deepmind files match source
+        run: python3 tools/build_external_deepmind.py . --check
+
+      - name: LeftToSolve audit poison (T3/T4)
+        run: python3 tools/check_lefttosolve_audit.py --root . --poison
+
+      - name: LeftToSolve audit and constitution check
+        run: python3 tools/check_lefttosolve_audit.py --root . --check

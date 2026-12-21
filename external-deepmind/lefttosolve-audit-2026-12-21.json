@@ -1,0 +1,99 @@
+{
+  "schema": "aml-lefttosolve-audit/v1",
+  "platform": "LeftToSolve",
+  "source_url": "https://lefttosolve.com/",
+  "snapshot": {
+    "api_url": "https://lefttosolve.com/api/solved",
+    "fetched_at": "2026-12-21T06:39:23Z",
+    "http_date_header": "Mon, 21 Dec 2026 06:39:23 GMT",
+    "bytes": 30135934,
+    "rows": 72597,
+    "by_outcome": {
+      "open": 3921,
+      "pending": 23159,
+      "misstated": 4809,
+      "known": 9179,
+      "warmup": 82,
+      "step": 31447
+    },
+    "outcome_open_unique_problem_ids": 3921,
+    "lts_upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "our_upstream_commit": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a"
+  },
+  "checked_at": "2026-12-21T06:48:43Z",
+  "matching": {
+    "primary_key": "statement_sha256",
+    "aux_key": "card_id <- origin.source_id == LeftToSolve problem_id",
+    "title_matching": "forbidden",
+    "method": "exact source_id lookup in /api/solved, then per-problem /api/problems/<id> lean sha256 comparison"
+  },
+  "counts": {
+    "cards_total": 100,
+    "cards_open": 98,
+    "cards_closed": 2,
+    "exact_id_hits_in_api_solved": 55,
+    "intersection_verified": 49,
+    "intersection_outcome_known": 49,
+    "intersection_outcome_open": 0,
+    "unmatched_sha_mismatch": 6,
+    "ours_only_open": 49,
+    "lts_open_solved_unmatched": 3921,
+    "match_rate_open_cards": 0.5,
+    "match_rate_all_cards": 0.49,
+    "id_hit_sha_match_rate": 0.890909
+  },
+  "unmatched_sha_mismatch": [
+    {
+      "card_id": "EXT-FC-0043",
+      "source_id": "Green4.large_green_4",
+      "card_statement_sha256": "fb16c32e23488b469713a5300f9d6c69fa5305939acb5f5425ca44718fe41f45",
+      "lts_lean_sha256": "02f12b642e3569c17cba2ac47f72c6ce6ef1a7e6aa4255be0ad4abe374aa761b"
+    },
+    {
+      "card_id": "EXT-FC-0065",
+      "source_id": "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base",
+      "card_statement_sha256": "44eaa0f6d099b4472654432f645c63d8b0e0d5c464b1ab5bbeaa24a07255c81f",
+      "lts_lean_sha256": "20e97f9328e644c135ec1110e15aa48a35a6cc795f1ede3ee1eefed4dfcacc59"
+    },
+    {
+      "card_id": "EXT-FC-0067",
+      "source_id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+      "card_statement_sha256": "ef609ed4443b021945f028d5612a077332f93544ae6bf0de1edffa2d21e5bad1",
+      "lts_lean_sha256": "6474813aef3d6961e1620d35411d3b2f469544aaba4c0746ad80740b1fa9b864"
+    },
+    {
+      "card_id": "EXT-FC-0076",
+      "source_id": "Erdos349.exists_t_for_k_disjoint_segments",
+      "card_statement_sha256": "2330517c395c2046c56fbb85bca8ffa735662a1aa56d13aa276df22bd3f36f7f",
+      "lts_lean_sha256": "00602c5fb32e6bff406b1565d72e6f62e9d2771b86fbc840d843001f5bca76fa"
+    },
+    {
+      "card_id": "EXT-FC-0078",
+      "source_id": "WrittenOnTheWallII.GraphConjecture16.conjecture16",
+      "card_statement_sha256": "fbdd4867ca9edfdaeb65dfce968f84bd6e5fba1f333c6309fee9b2ffeaef5981",
+      "lts_lean_sha256": "38ec02a65e05fc3d26425c959d91b4801af29339f3fcf615c812217dccade87f"
+    },
+    {
+      "card_id": "EXT-FC-0098",
+      "source_id": "Arxiv.id2303_01089.conjecture_1_4",
+      "card_statement_sha256": "0bd2e408fc0d73f9bfa4df9e70b7ca918a0241884895c31fe333c0aa30a61a57",
+      "lts_lean_sha256": "609022852d4a3b7354570906dc627f827146a260f92586bf923c46d34f777ad8"
+    }
+  ],
+  "three_way": {
+    "intersection_external_proof_available": 49,
+    "ours_only_open": 49,
+    "lts_only_open_solved_candidates": 3921,
+    "already_closed_internal": 2
+  },
+  "overlay_file": "external-deepmind/external-solved-overlay.json",
+  "candidates_file": "data/lefttosolve-open-solved-candidates-2026-12-21.json",
+  "constitution_file": "docs/CHANNEL-CONSTITUTION.md",
+  "constitution_sha256": "e814c697b7286bbd723df4c9e7c4ac4b6cdbc9bdf7f0d7c9cfa5e87f0d36966f",
+  "poison_suite": {
+    "T1": "title/card_id collision with wrong sha refused; unmatched not counted",
+    "T2": "external-solved overlay state-bearing keys refused; never flips state",
+    "T3": "audit doc must carry timestamp/match_rate/three_way_counts/snapshot_id",
+    "T4": "channel constitution canonical hash anchored"
+  }
+}

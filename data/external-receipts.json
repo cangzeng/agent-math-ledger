@@ -1,6 +1,6 @@
 {
   "schema": "external-receipts/v1",
-  "what_this_is": "Register-maintained list of external receipts that are NOT row closures. Two kinds: `reproduction` (an independent re-run receipt for an already-closed row; counted in the leaderboard's reproductions column, zero credit — a reproduction does not create demand) and `closure_receipt` (pointer to the merged PR/receipt behind a closure that is already counted from rows/; display only). No entry here adds credit: credit comes only from the checker's demand lane.",
+  "what_this_is": "Register-maintained list of external receipts that are NOT row closures. Three kinds: `reproduction` (an independent re-run receipt for an already-closed row; counted in the leaderboard's reproductions column, zero credit — a reproduction does not create demand), `closure_receipt` (pointer to the merged PR/receipt behind a closure that is already counted from rows/; display only), and `method_receipt` (S1-only method note verified by tools/method_gate.py; visibility/history only, zero closure credit, never closes a row). No entry here adds credit: credit comes only from the checker's demand lane.",
   "receipts": [
     {
       "actor": "oliver6661818",
