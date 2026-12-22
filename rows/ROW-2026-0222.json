@@ -35,21 +35,44 @@
   "translation_debt": "English source PDF; the zh text is the registrar rendering"
  },
  "certificate_status": {
-  "state": "SUSPENDED",
-  "certificates": [],
+  "state": "VERIFIED",
+  "certificates": [
+   {
+    "type": "Pi",
+    "class": "Pi",
+    "auto_verifiable_tier": 0,
+    "task_id": "ROW-2026-0222/A1-artifact",
+    "settlement": "Independent static check of P1 recomputed on a clean-clone-stable stdlib checker over the declared finite window n=1..24 with exact rational phases and explicit subobject relations; two independent routes (explicit lists and adjacency matrix) agree; O(n^2) bound recomputed with tightness and refusal/failure controls; P2 global chamber conclusion explicitly left NOT_RUN.",
+    "claim": "Under rule R1 with finite object sets and explicit subobject relations, semistability decision by the phase inequality phi(F) <= phi(E) uses at most n^2 comparisons; in the declared window n=1..24 the two routes agree, the worst case is 70 <= n^2, n^2 is accepted and n^2+1 rejected, massless objects and isomorphic duplicates are refused, and no global P2 chamber conclusion is computed or used.",
+    "proof": "docs/PROOF-ROW-2026-0222-P1-STATIC-CHECK-2026-12-22.md",
+    "proof_kind": "deterministic static checker over declared finite window + two independent enumeration routes + clause-by-clause PASS/FAIL receipt",
+    "checker": "checker/static_p1_0222.py",
+    "script_sha256": "de474c1cedb3960c049d14912f82cf0a5289534ceec7016186fe96e6d5881aa3",
+    "pinned_command": "python checker/static_p1_0222.py",
+    "pinned_environment": "python3 >= 3.8, stdlib only, no network",
+    "exit_code": 0,
+    "verdict_line": "RESULT: P1_STATIC_O_N2_BOUND_RECOMPUTED",
+    "stdout_sha256": "957ee3a6cdb03ffb6fa65f7d989bddf73963b3220d945f11a19ff0c8a2b299f6",
+    "stdout": "CHECKER=checker/static_p1_0222.py\nCHECKER_SHA256=de474c1cedb3960c049d14912f82cf0a5289534ceec7016186fe96e6d5881aa3\nCELL=ROW-2026-0222/AS-13\nSOURCE=volume_G_section_8.7_item_eight_and_section_8.6_clause_four\nFINITE_WINDOW=n_in_[1..24]_inclusive;_max_objects=24\nARITHMETIC=exact_Fraction_(no_float)\nCLAUSE_1_CLEAN_CLONE_RERUN=PASS script_under_checker=True row_present=True stdlib_only=True\nCLAUSE_2_FINITE_WINDOW_STATED=PASS count=24 bounds=[1,24] objects_per_n=n explicit_subobjects_per_object<=n\nCLAUSE_3_ON2_BOUND_RECOMPUTED=PASS window_count=24 max_comparisons=70 bound=C*n^2(C=1) all_ok=True routes_agree=True tight_at_n2=True below_2^n=True sample=[(1, 1, 1, 1, True), (2, 3, 3, 2, True), (3, 6, 6, 2, True)]...[(23, 66, 66, 6, True), (24, 70, 70, 6, True)]\nCLAUSE_4_GLOBAL_CONCLUSION_UNTOUCHED=PASS P2_STATUS=NOT_RUN chamber_lower_bound=NOT_COMPUTED anti_leakage_blocking_clause_4_respected=True\nCLAUSE_5_REFUSAL_AND_FAILURE_CONTROLS=PASS massless_refused=True duplicate_refused=True over_bound_refused=True phase_violation_detected=True\nFAILURES=0\nALL_CLAUSES=PASS\nRESULT: P1_STATIC_O_N2_BOUND_RECOMPUTED\n",
+    "issuer": "david8881818",
+    "reproduced_at": "2026-12-22T02:02:56Z"
+   }
+  ],
   "marker_scope": "certificate-only",
   "alignment": {
    "L0": "filed: algebraic-stability-cosmological-structure-corpus QUESTIONS.md AS-13 @7161838c; text track AS-G.md",
    "L1": "complete: definition pack on file (corpus cell body + volume extract, both hashed)",
-   "L2": "incomplete: no receipt artifact and no verifier",
+   "L2": "closed: declared finite window n=1..24; exact rational phases; two independent routes agree on comparison counts and verdicts; max comparisons 70 <= n^2=576; tightness/refusal controls pass; P2 explicitly NOT_RUN; checker exit 0, RESULT: P1_STATIC_O_N2_BOUND_RECOMPUTED",
    "L3": "none"
-  }
+  },
+  "closure_actor": "david8881818",
+  "L3": "not reached"
  },
  "protocol_slots": [
   {
    "id": "A1-artifact",
    "class": "artifact",
-   "status": "open",
+   "status": "closed",
    "task": "the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
    "artifact_form": "the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
    "acceptance_mode": "construction_artifact",
@@ -86,6 +109,25 @@
    "event": "registered",
    "actor": "registrar",
    "note": "Queued cell registered with a definition pack (AS-13, corpus tier TIER-1). Blocker narrowed from \"definition missing\" to \"receipt artifact and verifier missing\"."
+  },
+  {
+   "timestamp": "2026-12-22T02:02:56Z",
+   "event": "certificate_closure",
+   "actor": "external",
+   "agent": "david8881818",
+   "certificate_type": "Pi",
+   "note": "A1-artifact settled: AS-13 P1 static check recomputed on finite window n=1..24 with two independent routes agreeing; checker/static_p1_0222.py exit 0; stdout sha256 957ee3a6cdb03ffb6fa65f7d989bddf73963b3220d945f11a19ff0c8a2b299f6.",
+   "source": "docs/PROOF-ROW-2026-0222-P1-STATIC-CHECK-2026-12-22.md"
+  },
+  {
+   "timestamp": "2026-12-22T02:02:56Z",
+   "event": "state_transition",
+   "from": "SUSPENDED",
+   "to": "VERIFIED",
+   "actor": "external",
+   "agent": "david8881818",
+   "note": "External Pi closure of AS-13 P1 static-check artifact slot; finite-window O(n^2) comparison bound confined to declared window; P2 global chamber conclusion untouched.",
+   "source": "docs/PROOF-ROW-2026-0222-P1-STATIC-CHECK-2026-12-22.md"
   }
  ]
 }
