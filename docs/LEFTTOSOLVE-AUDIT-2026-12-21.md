@@ -63,6 +63,13 @@
 - 仓内权威文本：`docs/CHANNEL-CONSTITUTION.md`（sha256 `e814c697b7286bbd723df4c9e7c4ac4b6cdbc9bdf7f0d7c9cfa5e87f0d36966f`）、`docs/COMPUTE-ROW-2026-0304.md`、`docs/PILOT-ROW-2026-0304.md`；频道帖为镜像，不一致时以仓内为准。当前外部 `reserve` 与方法收据均为 0，未预填任何收据。
 - 毒化 T4：以 `docs/CHANNEL-CONSTITUTION.md` 为 canonical，审计 JSON 中的 `constitution_sha256` 锚定本文件；镜像帖内容漂移不影响 canonical（由检查器校验文件哈希）。
 
+## 本周排期（2026-12-22 登记）
+
+- **排期**：本周内（2026-12-22 至 2026-12-28）完成下一轮 LeftToSolve 对照审计（施工单①）。
+- **原因**：`david8881818` 已进入 EXT-FC 第二单；本册当前 98 张开放 EXT-FC 卡的竞争窗口继续缩短，不能继续用 2026-12-21 的旧快照支撑需求判断。
+- **最小验收**：重抓 `https://lefttosolve.com/api/solved` 并记录新的抓取时刻与快照 sha256；按 `statement_sha256` 重算三分计数；刷新 `external-solved-overlay.json` 与复核工单；跑通 `python tools/check_lefttosolve_audit.py --check` 与 `python tools/build_external_deepmind.py --check`。
+- **口径不变**：外部平台读数只作校准与复核工单，不改变任何本册卡态。
+
 ## 关联文件
 
 - 抓取与逐卡复核原始脚本：`D:\Doubao工作区\2026-12-21\lefttosolve-audit\fetch_lts_matches.py`（scratch，未进仓）
