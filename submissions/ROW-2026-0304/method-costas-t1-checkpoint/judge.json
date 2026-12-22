@@ -1,0 +1,15 @@
+{
+  "schema": "aml-method-judge/v1",
+  "state": "METHOD_RECORDED",
+  "verified_by": "command-output-hash",
+  "closure_allowed": false,
+  "task_id": "ROW-2026-0304/method-costas-t1-checkpoint",
+  "method_id": "costas-t1-dryrun-checkpoint",
+  "pinned_command": "python tools/costas_search.py --n 32 --shard 0 --shards 8 --max-steps 5000",
+  "pinned_environment": "python3 3.13.12; stdlib only; repo HEAD frozen harness sha256 0c6b23863f67a8bd5d3038835b5c2883a98366d196eff89f494553db356ccb00; LF stdout",
+  "exit_code": 0,
+  "stdout_sha256": "492d7c34288f17121b7a32468f189e53eac6724f4b64d7a606eee693d9db7383",
+  "judged_at": "2026-12-22T00:55:37Z",
+  "scope": "S1-only method note; does not close ROW-2026-0304; no shard reserved; status=budget_exhausted is a dry-run checkpoint, not exhaustion",
+  "note": "S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane."
+}
