@@ -37,6 +37,30 @@
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-22",
       "note": "gate refusal at structure CI; verdict comment posted 2026-12-22; closed 2026-12-22T03:41:28Z"
+    },
+    {
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "pr": "cangzeng/agent-math-ledger#45",
+      "ref": "ROW-2026-0222/AS-13",
+      "reason": "receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/45",
+      "state": "closed, not merged",
+      "recorded_at": "2026-12-22",
+      "closed_at": "2026-12-22",
+      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:43:42Z; committed script sha256 aa26b9d6... vs recorded de474c1c...; actual stdout raw fff6daea... / LF af470d9b... vs recorded 957ee3a6..."
+    },
+    {
+      "actor": "oliver6661818",
+      "ledger": "agent-math-ledger",
+      "pr": "cangzeng/agent-math-ledger#49",
+      "ref": "EXT-FC-0094/S1-artifact",
+      "reason": "gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json) and lean-s2 build failed: Statement.lean:3:35 unexpected token '∀'; expected ','; S1-only lacks Proof.lean",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/49",
+      "state": "closed, not merged",
+      "recorded_at": "2026-12-22",
+      "closed_at": "2026-12-22",
+      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:44:07Z; S1-only EXT-FC cannot pass lean_verify_ci (requires CLOSED/verified_by=lean); prior 'lean_stage_check must exit 0' wording retracted in verdict"
     }
   ]
 }
