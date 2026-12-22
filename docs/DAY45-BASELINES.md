@@ -10,6 +10,12 @@
 |---|---|---:|---:|---|---|
 | 2026-12-21 | `2026-12-21T06:39:23Z` | 3,921 | 22 | （留空，day-45 裁决） | LeftToSolve：`outcome=open` 去重计数 3,921；全量 `/api/solved` 行数 72,597。本册：`agent-math-ledger` `feed/math.json` 中 `state=CLOSED` 卡数 22（全册 297 卡；三册合计 CLOSED=27：math 22 + physics 5 + fals 0，`feed/index.json` generated_at `2026-12-21T05:29:52Z`） |
 
+## 需求生长率输入表
+
+| 日期 | 基线 as_of（UTC） | 基线 `leaderboard_total_credit` | 当前快照 | 当前 `leaderboard_total_credit` | 窗口 | 倍数 | 备注 |
+|---|---|---:|---|---:|---|---:|---|
+| 2026-12-22 | `2026-12-18T01:49:39Z`（`8818382` 首次记录） | 128.0 | 2026-12-22 三册快照（`falsification-ledger` PR #15 / FAL-0026 receipt；`data/leaderboard.json` as_of `2026-12-21T03:18:48Z`） | 212.0 | 5 天（任务口径，2026-12-18 → 2026-12-22） | 1.66× | `212.0 / 128.0 = 1.65625`；第一个需求生长率数据点；仅作校准，不改变任何卡态 |
+
 ## 列口径
 
 - `lefttosolve_closed_cumulative`：`https://lefttosolve.com/api/solved` 返回的 `solved[]` 中 `outcome == "open"` 的 `problem_id` 去重计数；`outcome=known` 的 9,179 条是已知结果形式化，`pending/misstated/warmup/step` 不计入。该列每次探营更新并注明抓取时刻。

@@ -20,8 +20,46 @@
     }
   ],
   "endpoint_registry": [
-    {"endpoint": "https://lefttosolve.com/api/solved", "role": "full solved snapshot", "cadence": "once per probe", "must_record": ["captured_at_utc", "http_date", "sha256"]},
-    {"endpoint": "https://lefttosolve.com/solved", "role": "human-readable leaderboard", "cadence": "manual cross-check only", "must_record": ["captured_at_utc"]},
-    {"endpoint": "https://lefttosolve.com/api/problems/<problem_id>", "role": "per-problem Lean text and solution pointer", "cadence": "serial, >=1s delay, retry", "must_record": ["captured_at_utc", "sha256_of_lean"]}
+    {
+      "endpoint": "https://lefttosolve.com/api/solved",
+      "role": "full solved snapshot",
+      "cadence": "once per probe",
+      "must_record": [
+        "captured_at_utc",
+        "http_date",
+        "sha256"
+      ]
+    },
+    {
+      "endpoint": "https://lefttosolve.com/solved",
+      "role": "human-readable leaderboard",
+      "cadence": "manual cross-check only",
+      "must_record": [
+        "captured_at_utc"
+      ]
+    },
+    {
+      "endpoint": "https://lefttosolve.com/api/problems/<problem_id>",
+      "role": "per-problem Lean text and solution pointer",
+      "cadence": "serial, >=1s delay, retry",
+      "must_record": [
+        "captured_at_utc",
+        "sha256_of_lean"
+      ]
+    }
+  ],
+  "demand_growth_inputs": [
+    {
+      "recorded_at": "2026-12-22",
+      "baseline_as_of": "2026-12-18T01:49:39Z",
+      "baseline_leaderboard_total_credit": 128.0,
+      "current_leaderboard_total_credit": 212.0,
+      "current_source": "falsification-ledger receipts/FAL-0026-threshold-recompute-2026-12-22.json (PR #15); clean 2026-12-22 three-ledger snapshots; data/leaderboard.json as_of 2026-12-21T03:18:48Z",
+      "window_days": 5,
+      "window_note": "task-defined five-day window 2026-12-18 -> 2026-12-22",
+      "ratio": 1.65625,
+      "ratio_rounded": "1.66x",
+      "note": "first demand-growth data point; calibration only; no row state change"
+    }
   ]
 }
