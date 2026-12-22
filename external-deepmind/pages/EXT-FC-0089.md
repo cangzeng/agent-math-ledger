@@ -28,8 +28,10 @@ of size greater than $3$ (by Steinerberger). -/
 
 提交命令：`python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .`
 
+**闭合状态**：`CLOSED`（verified_by=lean，judge=acceptance_check_output.json，judged_at=2026-12-22T10:07:53+08:00）
+
 ## 外部复核（不改变本册状态）
 
 - LeftToSolve 已登记 Lean 证明：https://lefttosolve.com/p/Erdos494.erdos_494.variants.product（outcome=known，solver=Genbox，proof=https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/43）
-- 口径：外部平台判词不改变本册任何状态；本卡仍为 `ARTIFACT_OPEN`／`S1-UPSTREAM`。
+- 口径：外部平台判词不改变本册任何状态；本卡仍为 `CLOSED`／`S2-CLOSED`。
 - 复核仍须走 `python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .`；只有本册 `verified_by=lean` 才可闭合，闭合价维持 10.0。

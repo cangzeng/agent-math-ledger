@@ -1,11 +1,11 @@
 {
   "card_id": "EXT-FC-0089",
   "kind": "external",
-  "state": "ARTIFACT_OPEN",
+  "state": "CLOSED",
   "acceptance_mode": "lean_build",
   "order_stage": "S2",
   "s2_only": true,
-  "stage_progress": "S1-UPSTREAM",
+  "stage_progress": "S2-CLOSED",
   "origin": {
     "source": "Google DeepMind Formal Conjectures",
     "source_id": "Erdos494.erdos_494.variants.product",
@@ -52,10 +52,19 @@
     }
   ],
   "parent_slot": null,
-  "closure_admissible": false,
-  "missing": [
-    "S2 proof not submitted (statement supplied upstream at pinned commit)"
-  ],
+  "closure_admissible": true,
+  "missing": [],
+  "closure": {
+    "verified_by": "lean",
+    "judge_file": "acceptance_check_output.json",
+    "submission": "EXT-FC-0089",
+    "submitter": "david8881818",
+    "lean_target_sha256": "5fc12922b026db92a346d2c78c447686185aec5dfcbe1fdc2b893de0d5e18ff0",
+    "judged_at": "2026-12-22T10:07:53+08:00",
+    "notes": [
+      "axioms.txt checked; nothing outside the Lean core three"
+    ]
+  },
   "external_solved_elsewhere": {
     "platform": "LeftToSolve",
     "ref": "https://lefttosolve.com/p/Erdos494.erdos_494.variants.product",
