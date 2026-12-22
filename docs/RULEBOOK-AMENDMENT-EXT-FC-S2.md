@@ -13,9 +13,7 @@ external DeepMind Formal Conjectures lane.
    hash, and independently recomputed target-body hash) earns **10.0** demand credit
    per card. This is the same band as a research-grade machine-checked closure: S2
    is a compiled verdict, not a promise or a statement.
-2. An S1-only artifact (`ARTIFACT_STATED`) earns **0.0** and is receipt-only. A CLOSED
-   card whose closure record is not `verified_by: lean` is refused by the lane; it
-   never enters demand.
+2. An S1-only artifact (`ARTIFACT_STATED`) earns **0.0** and is receipt-only. A compliant S1-only submission may land in the repository as an `ARTIFACT_STATED` overlay with `closure_allowed=false`, `verified_by=structure-only`, and `stage_progress=S1-STATED`; it never closes a card and never enters demand. A `CLOSED` card whose closure record is not `verified_by: lean` is refused by the lane; it never enters demand.
 3. Actor attribution is read from `submissions/<card_id>/origin.json`'s `submitter`
    and must resolve against `data/keys-registry.json`. Related actors remain listed
    with credit zeroed under Art. 9.

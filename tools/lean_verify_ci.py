@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Run the CI-side Lean S2 verdict for changed EXT-FC submissions.
+"""Run the CI-side Lean verdict for changed EXT-FC submissions (dual-track).
 
 Invoked by .github/workflows/lean-verify.yml.  The submitter's machine no
 longer needs a Lean toolchain: CI builds the submitted Statement/Proof in a
 fresh Lake scaffold, fetches Mathlib's cache with bounded retries, runs the
 same tools/lean_stage_check.py judge with --lean, and compares the CI verdict
 against any judge.json already committed in the submission.
+
+Accepted tracks:
+  * CLOSED: Proof.lean compiled, state=CLOSED, verified_by=lean,
+    closure_allowed=true (closure track, 10.0 credit);
+  * ARTIFACT_STATED: statement-only S1 artifact, state=ARTIFACT_STATED,
+    closure_allowed=false, verified_by=structure-only, s1.pass=true,
+    s2.pass=false; requires a committed judge.json (zero-credit receipt,
+    no closure).
 
 A red run is a refusal, never a merge.  A green run is a machine gate; merge
 authority remains with the registrar.
@@ -34,6 +42,18 @@ lean_lib Statement where
 @[default_target]
 lean_lib Proof where
   roots := #[`Proof]
+'''
+DEFAULT_LAKEFILE_STATEMENT = '''import Lake
+open Lake DSL
+
+package s2_ci
+
+require mathlib from git
+  "https://github.com/leanprover-community/mathlib4" @ "v4.34.1"
+
+@[default_target]
+lean_lib Statement where
+  roots := #[`Statement]
 '''
 CARD_RE = re.compile(r'^EXT-FC-\d{4}$')
 KEEP_FIELDS = ('card_id', 's1', 's2', 'state', 'closure_allowed', 'verified_by',
@@ -124,8 +144,10 @@ def stage_card(root, card_id, workdir):
         with open(os.path.join(work, 'lean-toolchain'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(DEFAULT_TOOLCHAIN + '\n')
     if not os.path.isfile(os.path.join(work, 'lakefile.lean')):
+        template = (DEFAULT_LAKEFILE if os.path.isfile(os.path.join(work, 'Proof.lean'))
+                    else DEFAULT_LAKEFILE_STATEMENT)
         with open(os.path.join(work, 'lakefile.lean'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(DEFAULT_LAKEFILE)
+            f.write(template)
     return work
 
 
@@ -158,7 +180,51 @@ def fetch_cache_with_retries(work, log_path):
 
 
 def comparable(judge):
-    return {k: judge.get(k) for k in KEEP_FIELDS}
+    out = {k: judge.get(k) for k in KEEP_FIELDS}
+    # judge() always initializes notes=[]; older committed judge.json files may omit it.
+    out['notes'] = judge.get('notes') or []
+    return out
+
+
+def classify_judge(judge):
+    """Dual-track CI acceptance: CLOSED needs Lean; ARTIFACT_STATED is a zero-credit receipt."""
+    state = judge.get('state')
+    if state == 'CLOSED':
+        if judge.get('verified_by') != 'lean' or judge.get('closure_allowed') is not True:
+            return None, ('judge refused: state=CLOSED but verified_by=%r closure_allowed=%r'
+                          % (judge.get('verified_by'), judge.get('closure_allowed')))
+        return 'CLOSED', 'CLOSED verified_by=lean'
+    if state == 'ARTIFACT_STATED':
+        s1 = judge.get('s1') or {}
+        s2 = judge.get('s2') or {}
+        if (judge.get('closure_allowed') is not False
+                or judge.get('verified_by') != 'structure-only'
+                or s1.get('pass') is not True or s2.get('pass') is not False):
+            return None, ('judge refused: state=ARTIFACT_STATED but closure_allowed=%r '
+                          'verified_by=%r s1.pass=%r s2.pass=%r'
+                          % (judge.get('closure_allowed'), judge.get('verified_by'),
+                             s1.get('pass'), s2.get('pass')))
+        return 'ARTIFACT_STATED', 'ARTIFACT_STATED (S1 only, no closure)'
+    return None, ('judge refused: state=%r verified_by=%r closure_allowed=%r %s'
+                  % (judge.get('state'), judge.get('verified_by'),
+                     judge.get('closure_allowed'),
+                     (judge.get('s1') or {}).get('why')
+                     or (judge.get('s2') or {}).get('why') or ''))
+
+
+def check_agreement(root, card_id, judge, require_existing=False):
+    """Compare committed judge fields with the CI verdict; return (ok, reason)."""
+    ename, existing = existing_judge(root, card_id)
+    if ename is None:
+        if require_existing:
+            return False, 'committed judge.json missing (required for ARTIFACT_STATED)'
+        return True, None
+    if '_parse_error' in existing:
+        return False, 'existing %s invalid: %s' % (ename, existing['_parse_error'])
+    if comparable(existing) != comparable(judge):
+        return False, ('committed %s differs from ci judge on verdict fields: '
+                       'existing=%r ci=%r' % (ename, comparable(existing), comparable(judge)))
+    return True, None
 
 
 def existing_judge(root, card_id):
@@ -229,27 +295,18 @@ def verify_card(root, card_id, workdir, out_dir):
             result['reason'] = 'ci-judge.json invalid: %s' % ex
     if judge is None:
         result['reason'] = 'lean_stage_check produced no judge receipt (exit %d)' % rc
-    elif judge.get('state') != 'CLOSED' or judge.get('verified_by') != 'lean' \
-            or judge.get('closure_allowed') is not True:
-        result['reason'] = ('judge refused: state=%r verified_by=%r closure_allowed=%r %s'
-                            % (judge.get('state'), judge.get('verified_by'),
-                               judge.get('closure_allowed'),
-                               (judge.get('s1') or {}).get('why')
-                               or (judge.get('s2') or {}).get('why') or ''))
     else:
-        # Compare committed verdict (if any) with CI verdict on the fields that
-        # constitute the verdict; judged_at and local submission path differ by
-        # construction.  Any verdict-field divergence is red.
-        ename, existing = existing_judge(root, card_id)
-        if ename and '_parse_error' in existing:
-            result['reason'] = 'existing %s invalid: %s' % (ename, existing['_parse_error'])
-        elif ename and comparable(existing) != comparable(judge):
-            result['reason'] = ('committed %s differs from ci judge on verdict fields: '
-                                'existing=%r ci=%r' % (ename, comparable(existing),
-                                                       comparable(judge)))
+        track, reason = classify_judge(judge)
+        if track is None:
+            result['reason'] = reason
         else:
-            result['ok'] = True
-            result['reason'] = 'CLOSED verified_by=lean'
+            agreed, why = check_agreement(root, card_id, judge,
+                                          require_existing=(track == 'ARTIFACT_STATED'))
+            if not agreed:
+                result['reason'] = why
+            else:
+                result['ok'] = True
+                result['reason'] = reason
     json.dump(result, open(os.path.join(card_out, 'verdict.json'), 'w',
                            encoding='utf-8'), ensure_ascii=False, indent=2)
     return result

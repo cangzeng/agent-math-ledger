@@ -309,7 +309,7 @@ for _src in EXT_SOURCES:
         prog = c.get('stage_progress') or 'OPEN'
         state = ('MATERIAL_DEBT' if not wellformed else
                  'CLOSED' if (c.get('state') == 'CLOSED' or prog in ('S2', 'S2-CLOSED')) else
-                 'ARTIFACT_STATED' if prog in ('S1', 'S1-UPSTREAM') else 'ARTIFACT_OPEN')
+                 'ARTIFACT_STATED' if prog in ('S1', 'S1-UPSTREAM', 'S1-STATED') else 'ARTIFACT_OPEN')
         par = c.get('parent_slot')
         cards.append({
             'task_id': cid,

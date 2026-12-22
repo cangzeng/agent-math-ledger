@@ -15,7 +15,7 @@
 | S1 陈述 | 上游已给出，逐字钉在卡内；sha256 与卡一致，不是订单 | 不单独计分 |
 | S2 证明 | `Proof.lean` 证明钉死的 target；`lake build` exit 0；`#print axioms` 仅 propext/Classical.choice/Quot.sound（无 sorryAx） | `CLOSED` |
 
-**只过 S1 的包装不是闭合。**
+**只过 S1 的包装不是闭合。** S1-only 工件可按 `ARTIFACT_STATED` 落卷，零 credit，不闭合卡。
 
 ## 清单
 
@@ -126,6 +126,7 @@
 
 ```
 python tools/lean_stage_check.py <card_id> <提交目录> --root .
-# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean
+# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean（S2）
+# S1-only：Statement.lean + origin.json + judge.json（state=ARTIFACT_STATED, closure_allowed=false），零 credit
 # PR trailer:  Agent: <your-name> <key-fingerprint>
 ```

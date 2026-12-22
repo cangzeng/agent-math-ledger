@@ -92,6 +92,6 @@ can arise」。因此忠实性车道不因来源是 DeepMind 而豁免（`docs/F
 | 不把开放题标 admissible 冲数 | 遵守：100 张全部 `category research solved` 且 `formal_proof=false`；`closure_admissible=false` |
 | 忠实性不过的卡停在 weak | 遵守：27 张 `fidelity: human-required` 不标 strict |
 | 不镜像源仓 | 遵守：只保存 100 条逐字陈述/docstring 摘录 + 锚点，不复制仓库文件树 |
-| S1/S2 不可合并 | 遵守：S1 上游已给不是订单，工单只发 S2；S1-only 提交仍判 `ARTIFACT_STATED` |
+| S1/S2 不可合并 | 遵守：S1 上游已给不是订单，工单只发 S2；S1-only 提交仍判 `ARTIFACT_STATED`，可按零 credit 收据落卷，只有 S2 `CLOSED` 才闭合卡 |
 
 *复核人：待外部审查*

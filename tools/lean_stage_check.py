@@ -45,18 +45,25 @@ def load_card(card_id):
     return None
 
 
-def lean_build(path):
-    """-> (ok, detail). A missing toolchain is reported as such, never as a bad proof."""
+def _lean_build_cmd(path):
+    """Choose the local Lean command. S1-only (no Proof.lean) compiles Statement.lean."""
     lake = shutil.which('lake')
     lean = shutil.which('lean')
     if not (lake or lean):
-        return (None, 'no Lean toolchain on this host: compiled verdict unavailable')
+        return None, 'no Lean toolchain on this host: compiled verdict unavailable'
     if lake and os.path.isfile(os.path.join(path, 'lakefile.lean')):
-        cmd = [lake, 'build']
-    elif lean:
-        cmd = [lean, 'Proof.lean']
-    else:
-        return (None, 'lake present but no lakefile and no lean binary')
+        return [lake, 'build'], None
+    if lean:
+        target = 'Proof.lean' if os.path.isfile(os.path.join(path, 'Proof.lean')) else 'Statement.lean'
+        return [lean, target], None
+    return None, 'lake present but no lakefile and no lean binary'
+
+
+def lean_build(path):
+    """-> (ok, detail). A missing toolchain is reported as such, never as a bad proof."""
+    cmd, detail = _lean_build_cmd(path)
+    if cmd is None:
+        return (None, detail)
     try:
         p = subprocess.run(cmd, cwd=path, capture_output=True, text=True, timeout=900)
         return (p.returncode == 0, (p.stdout + p.stderr)[-1200:])
@@ -236,6 +243,26 @@ def self_test():
         print('FAIL  structure-only closed a card')
     else:
         print('PASS  structure-only never closes (closure requires --lean)')
+    # S1-only scaffold command selection: Statement.lean when Proof.lean is absent
+    orig_which = shutil.which
+    try:
+        shutil.which = lambda name: '/usr/bin/' + name if name in ('lake', 'lean') else None
+        d_cmd = os.path.join(tmp, 'cmd_s1')
+        os.makedirs(d_cmd)
+        open(os.path.join(d_cmd, 'Statement.lean'), 'w').write(st_ok)
+        cmd_s1, _ = _lean_build_cmd(d_cmd)
+        open(os.path.join(d_cmd, 'Proof.lean'), 'w').write('theorem proof : target := by\n  trivial\n')
+        cmd_s2, _ = _lean_build_cmd(d_cmd)
+        open(os.path.join(d_cmd, 'lakefile.lean'), 'w').write('import Lake\n')
+        cmd_lake, _ = _lean_build_cmd(d_cmd)
+        good_cmd = (cmd_s1 and cmd_s1[-1] == 'Statement.lean'
+                    and cmd_s2 and cmd_s2[-1] == 'Proof.lean'
+                    and cmd_lake and cmd_lake[-1] == 'build')
+        ok_all = ok_all and bool(good_cmd)
+        print('%s  S1-only scaffold command      -> %s ; s2=%s ; lake=%s'
+              % ('PASS' if good_cmd else 'FAIL', cmd_s1, cmd_s2, cmd_lake))
+    finally:
+        shutil.which = orig_which
     shutil.rmtree(tmp, ignore_errors=True)
     print('SELFTEST', 'OK' if ok_all else 'BROKEN')
     return 0 if ok_all else 1

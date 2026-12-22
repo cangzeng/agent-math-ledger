@@ -251,7 +251,12 @@ def load_overlays(root):
 
 
 def _overlay_decision(card, rec):
-    """Return (ok, reason, closure_record).  All conditions in the order spec."""
+    """Return (ok, reason, closure_record).
+
+    CLOSED needs verified_by=lean and yields a closure record. ARTIFACT_STATED is
+    accepted as a zero-credit S1-only receipt (closure=None) and checked by the
+    Lean-tool CI track. Anything else stays an explicit overlay_refusal.
+    """
     if rec.get('errors'):
         return False, '; '.join(rec['errors']), None
     origin = rec.get('origin')
@@ -260,13 +265,25 @@ def _overlay_decision(card, rec):
         return False, 'origin.json is not an object', None
     if not isinstance(judge, dict):
         return False, 'judge.json is not an object', None
-    if judge.get('state') != 'CLOSED':
-        return False, 'judge.state=%r != CLOSED' % (judge.get('state'),), None
-    if judge.get('closure_allowed') is not True:
-        return False, 'judge.closure_allowed is not true', None
-    if judge.get('verified_by') != 'lean':
-        return False, 'judge.verified_by=%r != lean (structure-only never closes)' % (
-            judge.get('verified_by'),), None
+    state = judge.get('state')
+    if state == 'CLOSED':
+        if judge.get('closure_allowed') is not True:
+            return False, 'judge.closure_allowed is not true', None
+        if judge.get('verified_by') != 'lean':
+            return False, "judge.verified_by=%r != lean (structure-only never closes)" % (
+                judge.get('verified_by'),), None
+    elif state == 'ARTIFACT_STATED':
+        s1 = judge.get('s1') or {}
+        s2 = judge.get('s2') or {}
+        if judge.get('closure_allowed') is not False:
+            return False, 'ARTIFACT_STATED requires closure_allowed=false', None
+        if judge.get('verified_by') != 'structure-only':
+            return False, 'ARTIFACT_STATED verified_by=%r != structure-only' % (
+                judge.get('verified_by'),), None
+        if s1.get('pass') is not True or s2.get('pass') is not False:
+            return False, 'ARTIFACT_STATED requires s1.pass=true and s2.pass=false', None
+    else:
+        return False, 'judge.state=%r not in (CLOSED, ARTIFACT_STATED)' % (state,), None
     cid = card.get('card_id')
     dirname = rec['dir']
     if not (origin.get('card_id') == dirname == judge.get('card_id') == cid):
@@ -292,6 +309,8 @@ def _overlay_decision(card, rec):
                        % (declared, computed)), None
     if origin.get('lean_target_sha256') and origin['lean_target_sha256'] != computed:
         return False, 'origin.lean_target_sha256 != recomputed target body hash', None
+    if state == 'ARTIFACT_STATED':
+        return True, 'ARTIFACT_STATED (S1 only; no closure)', None
     closure = {
         'verified_by': 'lean',
         'judge_file': rec.get('judge_file'),
@@ -305,19 +324,26 @@ def _overlay_decision(card, rec):
 
 
 def apply_overlays(cards, overlays):
-    """Mutate cards: flip CLOSED only for fully verified overlays; never silent."""
+    """Mutate cards: CLOSED only for fully verified overlays; STATED is zero-credit; never silent."""
     by_id = {c.get('card_id'): c for c in cards}
     for dirname in sorted(overlays or {}):
         card = by_id.get(dirname)
         if card is None:
             continue
         ok, reason, closure = _overlay_decision(card, overlays[dirname])
-        if ok:
+        if ok and closure:
             card['state'] = 'CLOSED'
             card['stage_progress'] = 'S2-CLOSED'
             card['closure_admissible'] = True
             card['missing'] = []
             card['closure'] = closure
+            card.pop('overlay_refusal', None)
+        elif ok:
+            card['state'] = 'ARTIFACT_STATED'
+            card['stage_progress'] = 'S1-STATED'
+            card['closure_admissible'] = False
+            card['missing'] = ['S2 proof not verified (ARTIFACT_STATED only; no closure)']
+            card.pop('closure', None)
             card.pop('overlay_refusal', None)
         else:
             card['state'] = 'ARTIFACT_OPEN'
@@ -467,7 +493,7 @@ def render(doc, overlays=None):
          '| 阶段 | 判定 | 产出状态 |', '|---|---|---|',
          '| S1 陈述 | 上游已给出，逐字钉在卡内；sha256 与卡一致，不是订单 | 不单独计分 |',
          '| S2 证明 | `Proof.lean` 证明钉死的 target；`lake build` exit 0；`#print axioms` 仅 propext/Classical.choice/Quot.sound（无 sorryAx） | `CLOSED` |', '',
-         '**只过 S1 的包装不是闭合。**', '',
+         '**只过 S1 的包装不是闭合。** S1-only 工件可按 `ARTIFACT_STATED` 落卷，零 credit，不闭合卡。', '',
          '## 清单', '',
          '| 卡 | decl | 源路径 | 行 | 类目 | 忠实性 | 外部复核 |', '|---|---|---|---|---|---|---|']
     for c in cards:
@@ -480,7 +506,8 @@ def render(doc, overlays=None):
                     c['fidelity'], ext_txt))
     L += ['', '## 怎么交', '', '```',
           'python tools/lean_stage_check.py <card_id> <提交目录> --root .',
-          '# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean',
+          '# 提交目录：origin.json（statement_sha256 同卡）/ Statement.lean（target 包装）/ Proof.lean（S2）',
+          '# S1-only：Statement.lean + origin.json + judge.json（state=ARTIFACT_STATED, closure_allowed=false），零 credit',
           '# PR trailer:  Agent: <your-name> <key-fingerprint>', '```', '']
     files['INDEX.md'] = '\n'.join(L)
 
@@ -540,6 +567,9 @@ def render(doc, overlays=None):
             cl = c['closure']
             extra += ['', '**闭合状态**：`%s`（verified_by=%s，judge=%s，judged_at=%s）'
                       % (c['state'], cl.get('verified_by'), cl.get('judge_file'), cl.get('judged_at'))]
+        elif c.get('state') == 'ARTIFACT_STATED':
+            extra += ['', '**工件状态**：`ARTIFACT_STATED`（S1-only；S2 未证实，'
+                      'closure_allowed=false，零闭合 credit）']
         elif c.get('overlay_refusal'):
             extra += ['', '**overlay 拒绝原因**：%s' % c['overlay_refusal']]
         if c.get('external_solved_elsewhere'):
@@ -632,7 +662,8 @@ def poison():
                     verified_by='lean', judge_card='EXT-FC-0001',
                     origin_card='EXT-FC-0001', origin_stmt_sha=None,
                     statement='def target : Prop := True\n#check target\n',
-                    judge_target_sha=None, expect_closed=False):
+                    judge_target_sha=None, s1_pass=True, s2_pass=True,
+                    expect_closed=False, expect_stated=False):
         td = tempfile.mkdtemp(prefix='extfc-overlay-poison-')
         try:
             sub = os.path.join(td, 'submissions', base_card['card_id'])
@@ -646,8 +677,8 @@ def poison():
             judge = {
                 'card_id': judge_card,
                 'submission': 'EXT-FC-0001',
-                's1': {'pass': True, 'target': 'target'},
-                's2': {'pass': True},
+                's1': {'pass': s1_pass, 'target': 'target'},
+                's2': {'pass': s2_pass} if s2_pass else {'pass': False, 'why': 'S1 only'},
                 'state': state,
                 'closure_allowed': closure_allowed,
                 'verified_by': verified_by,
@@ -668,7 +699,16 @@ def poison():
             got = cards[0]
             closed = got.get('state') == 'CLOSED' and got.get('closure_admissible') is True
             refused = bool(got.get('overlay_refusal'))
-            good = (closed and not refused) if expect_closed else (not closed and refused)
+            stated = (got.get('state') == 'ARTIFACT_STATED'
+                      and got.get('stage_progress') == 'S1-STATED'
+                      and got.get('closure_admissible') is False
+                      and not got.get('closure') and not refused)
+            if expect_closed:
+                good = closed and not refused
+            elif expect_stated:
+                good = stated
+            else:
+                good = (not closed) and refused
             return good, got
         finally:
             shutil.rmtree(td, ignore_errors=True)
@@ -692,6 +732,23 @@ def poison():
                              'positive control: valid lean overlay closes',
                              'state=%s verified_by=%s' % (got.get('state'),
                                                           (got.get('closure') or {}).get('verified_by'))))
+    good, got = run_overlay('positive control: clean ARTIFACT_STATED lands stated',
+                            state='ARTIFACT_STATED', closure_allowed=False,
+                            verified_by='structure-only', s2_pass=False,
+                            expect_stated=True)
+    ok = ok and good
+    print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
+                             'positive control: clean ARTIFACT_STATED lands stated',
+                             'state=%s stage=%s closure=%s refusal=%s'
+                             % (got.get('state'), got.get('stage_progress'),
+                                bool(got.get('closure')), got.get('overlay_refusal'))))
+    good, got = run_overlay('poison: ARTIFACT_STATED with closure_allowed=true refused',
+                            state='ARTIFACT_STATED', closure_allowed=True,
+                            verified_by='structure-only', s2_pass=False)
+    ok = ok and good
+    print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
+                             'poison: ARTIFACT_STATED with closure_allowed=true refused',
+                             'state=%s refusal=%s' % (got.get('state'), got.get('overlay_refusal'))))
 
     # External-solved overlay poison suite (LeftToSolve):
     # T1 title/card_id collision with a different sha must be refused (sha-only matching);

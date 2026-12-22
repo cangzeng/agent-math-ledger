@@ -55,12 +55,12 @@
       "ledger": "agent-math-ledger",
       "pr": "cangzeng/agent-math-ledger#49",
       "ref": "EXT-FC-0094/S1-artifact",
-      "reason": "gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json) and lean-s2 build failed: Statement.lean:3:35 unexpected token '∀'; expected ','; S1-only lacks Proof.lean",
+      "reason": "gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib",
       "url": "https://github.com/cangzeng/agent-math-ledger/pull/49",
       "state": "closed, not merged",
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-22",
-      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:44:07Z; S1-only EXT-FC cannot pass lean_verify_ci (requires CLOSED/verified_by=lean); prior 'lean_stage_check must exit 0' wording retracted in verdict"
+      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:44:07Z; original verdict also cited missing S1-only CI track / S1-only lacking Proof.lean, superseded by the 2026-12-22 dual-track ARTIFACT_STATED change; this PR remains closed for Statement.lean syntax, unresolved IsBarkerSequence, and derived-view drift; after fixes a fresh PR can land as ARTIFACT_STATED (zero credit, no closure); prior 'lean_stage_check must exit 0' wording retracted in verdict"
     }
   ]
 }

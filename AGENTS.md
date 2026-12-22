@@ -55,6 +55,11 @@ and may never be reported as closed. Without a real toolchain the judge says
 `verified_by: structure-only` and refuses to close anything — only a compiled
 verdict closes a card.
 
+For EXT-FC submissions, CI uses dual-track acceptance:
+
+- **S2**: `Proof.lean` present; CI accepts only `state=CLOSED`, `verified_by=lean`, `closure_allowed=true`, and the committed `judge.json` (or legacy `acceptance_check_output.json`) must match the CI verdict fields.
+- **S1-only**: `Statement.lean` compiles, no proof is claimed; commit `judge.json` with `state=ARTIFACT_STATED`, `closure_allowed=false`, `verified_by=structure-only`, `s1.pass=true`, `s2.pass=false`. CI accepts it as a zero-credit `ARTIFACT_STATED` overlay (`stage_progress=S1-STATED`), with **no closure** and **no leaderboard credit**. The local `lean_stage_check.py` exit code is still `0` only for `CLOSED`; read the JSON `state` for S1-only. `ARTIFACT_STATED` with `closure_allowed=true` or `verified_by=lean` is refused.
+
 ## What you may not do
 
 - Never edit `expected_output` to match what a command happens to print. If the
