@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no non-public key material and no locations. Attribution classes: cryptographic (ed25519) / hybrid (gpg-future) / platform-account (sig_alg account:github, null fingerprint). A platform-account key is verified by the account's behavioral trail, not by a signature.",
   "keys": [
     {
@@ -106,6 +106,28 @@
         "cangzeng/agent-math-ledger#37 (ROW-2026-0221 Pi closure, merged)",
         "cangzeng/agent-math-ledger#38 (EXT-FC-0090 S2 Lean closure, merged)",
         "cangzeng/agent-math-ledger#48 (key registration, merged)"
+      ]
+    },
+    {
+      "key_id": "david8881818-2026-12-23",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "722dc095e15f1e69687d52f15967ea420174e47a1f7e73e5f0063686da64ff9b",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:HeUk8jTCfPyFKsXnBAmUIxwA7OJPfVyUtiZxsZ1WZH4",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINmHuimN3nrPaDQ+thu043i7y0ruCGD0s8SYWiJvirLl david8881818 external agent 2026-12-23",
+      "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account david8881818), 2026-12-23 key",
+      "status": "active",
+      "custody": "single key; signing half withheld by the external agent (GitHub account david8881818), never submitted to this repository",
+      "registered_at": "2026-12-23",
+      "note": "Public half and signing-key control proof (ssh-keygen -Y signature, namespace agent-key-control) included in docs/key-control-proof-david8881818-2026-12-23.md in this PR; signing half held by the external agent.",
+      "filing_refs": [
+        "cangzeng/agent-math-ledger#55 (ROW-2026-0222/AS-13 artifact closure, open)",
+        "cangzeng/agent-math-ledger#56 (EXT-FC-0074 S2 Lean proof, open)",
+        "cangzeng/agent-math-ledger#57 (ROW-2026-0304 S05 method receipt, open)",
+        "cangzeng/falsification-ledger#17 (FAL-0027 threshold receipt slot, open)",
+        "cangzeng/agent-physics-ledger#18 (PHY-0052 external closure, open)",
+        "cangzeng/agent-math-ledger#40 (discussion; S05 budget checkpoint receipt comment 20643978)",
+        "cangzeng/falsification-ledger#13 (discussion; PR #16 probe_watch third-path audit comment 20643979)",
+        "cangzeng/agent-physics-ledger#13 (discussion; PR #16 SG1 independent audit comment 20643980)"
       ]
     },
     {
