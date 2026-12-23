@@ -30,8 +30,8 @@ def validate_api_files(files):
     for f in files:
         name = f.get('filename') or ''
         status = f.get('status')
-        if status not in ('added', 'modified'):
-            return False, 'disallowed PR file status %r for %s' % (status, name), []
+        if status != 'added':
+            return False, 'disallowed PR file status %r for %s (only new method-* directories)' % (status, name), []
         if f.get('previous_filename') or f.get('rename_from') or f.get('rename_to'):
             return False, 'rename metadata present for %s' % name, []
         if not ALLOWED_RE.match(name):
@@ -103,6 +103,7 @@ def selftest():
     assert ok and paths == [good['filename']]
     for bad in (
         [{'filename': 'rows/ROW-2026-0001.json', 'status': 'modified'}],
+        [{'filename': good['filename'], 'status': 'modified'}],
         [{'filename': good['filename'], 'status': 'removed'}],
         [{'filename': good['filename'], 'status': 'added', 'previous_filename': 'x'}],
         [],
@@ -212,6 +213,12 @@ def process(repo, token, run_id, head_sha, conclusion, event, artifact_dir):
     for rel in rels:
         h = hashes.get(rel, '?')
         info_lines.append('- `%s` 复跑 `stdout_sha256=%s`' % (rel, h))
+
+    status, pr_now = gh.api_request(repo, token, 'GET', '/repos/%s/pulls/%d' % (repo, number))
+    if (status != 200 or not isinstance(pr_now, dict) or pr_now.get('state') != 'open'
+            or (pr_now.get('head') or {}).get('sha') != head_sha):
+        print('skip: PR state or head changed before merge')
+        return 0
     commit_title = '%s (#%d)' % (pr.get('title') or 'method receipt', number)
     commit_message = ('自动收单：三门全绿，登记官零接触。\n\n' + '\n'.join(info_lines) +
                       '\n\n路径白名单、tree mode、structure/pre-gate/method-gate 均已复验。')

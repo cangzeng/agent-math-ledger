@@ -55,8 +55,8 @@ def validate_changes(changes):
     paths = []
     rels = []
     for status, path in changes:
-        if status not in ('A', 'M'):
-            return False, 'disallowed change status %r for %s' % (status, path), [], []
+        if status != 'A':
+            return False, 'disallowed change status %r for %s (auto-merge only adds new method-* directories)' % (status, path), [], []
         if not ALLOWED_RE.match(path):
             return False, 'path outside method-receipt whitelist: %s' % path, [], []
         paths.append(path)
@@ -159,9 +159,9 @@ def selftest():
     ok, _r, paths, rels = validate_changes([('A', good)])
     assert ok and rels == ['ROW-2026-0304/method-costas-t1-checkpoint']
     ext = 'submissions/EXT-FC-0077/method-demo/judge.json'
-    ok, _r, _p, rels = validate_changes([('M', ext)])
+    ok, _r, _p, rels = validate_changes([('A', ext)])
     assert ok and rels == ['EXT-FC-0077/method-demo']
-    for bad in ([('D', good)], [('R', good)], [('A', 'rows/ROW-2026-0001.json')],
+    for bad in ([('D', good)], [('R', good)], [('M', good)], [('A', 'rows/ROW-2026-0001.json')],
                 [('A', 'submissions/ROW-2026-0304/plain/METHOD.md')],
                 [('A', 'submissions/ROW-2026-0304/method-x/sub/extra.md')],
                 [('A', 'submissions/ROW-2026-0304/method-x/../evil.md')]):
