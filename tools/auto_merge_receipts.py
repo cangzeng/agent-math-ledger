@@ -5,6 +5,12 @@ Triggered by workflow_run after the secretless method-gate workflow. Runs on
 the trusted default branch; never checks out or executes PR code. Re-verifies
 the PR file list, head tree modes, and required check-runs through the GitHub
 API before squash-merging with a fine-grained token.
+
+The merge itself uses GraphQL mergePullRequest with expectedHeadOid. The REST
+PUT /pulls/{n}/merge endpoint returns HTTP 403 for fork PRs with a fine-grained
+PAT scoped to the base repository (and with GITHUB_TOKEN), even when
+contents=write is accepted; GraphQL mergePullRequest succeeds with the same
+token and retains the head-SHA guard.
 """
 import argparse
 import json
@@ -21,6 +27,47 @@ ALLOWED_RE = re.compile(
     r'^submissions/(?:ROW-\d{4}-\d{4}|EXT-FC-\d{4})/method-[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+$')
 REQUIRED_CHECKS = ('structure', 'pre-gate', 'method-gate')
 FAIL_CONCLUSIONS = {'failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure'}
+
+MERGE_MUTATION = """
+mutation($input: MergePullRequestInput!) {
+  mergePullRequest(input: $input) {
+    pullRequest { merged mergedAt url }
+  }
+}
+"""
+
+
+def parse_merge_result(data):
+    if not isinstance(data, dict):
+        return False, 'GraphQL returned a non-object response'
+    errors = data.get('errors')
+    if isinstance(errors, list) and errors:
+        msgs = [str(e.get('message', e)) if isinstance(e, dict) else str(e) for e in errors]
+        return False, '; '.join(msgs)
+    merged = (((data.get('data') or {}).get('mergePullRequest') or {})
+              .get('pullRequest') or {})
+    if merged.get('merged') is True:
+        return True, ''
+    return False, 'GraphQL merge did not confirm merged=true'
+
+
+def merge_pr(repo, token, number, node_id, head_sha, commit_title, commit_message):
+    if not node_id:
+        return False, 'PR node_id missing'
+    variables = {'input': {
+        'pullRequestId': node_id,
+        'mergeMethod': 'SQUASH',
+        'commitHeadline': commit_title,
+        'commitBody': commit_message,
+        'expectedHeadOid': head_sha,
+    }}
+    status, data = gh.api_request(
+        repo, token, 'POST', 'https://api.github.com/graphql',
+        {'query': MERGE_MUTATION, 'variables': variables})
+    if status != 200:
+        msg = data.get('message') if isinstance(data, dict) else str(data)
+        return False, 'HTTP %s: %s' % (status, msg)
+    return parse_merge_result(data)
 
 
 def validate_api_files(files):
@@ -124,6 +171,13 @@ def selftest():
     assert not validate_tree(entries, [good['filename']])[0]
     entries[good['filename']] = {'mode': '160000', 'type': 'commit'}
     assert not validate_tree(entries, [good['filename']])[0]
+    assert parse_merge_result(
+        {'data': {'mergePullRequest': {'pullRequest': {'merged': True}}}})[0]
+    assert not parse_merge_result(
+        {'data': {'mergePullRequest': {'pullRequest': {'merged': False}}}})[0]
+    assert not parse_merge_result(
+        {'errors': [{'message': 'Head branch was modified'}]})[0]
+    assert not parse_merge_result(None)[0]
     print('SELFTEST OK')
 
 
@@ -222,16 +276,12 @@ def process(repo, token, run_id, head_sha, conclusion, event, artifact_dir):
     commit_title = '%s (#%d)' % (pr.get('title') or 'method receipt', number)
     commit_message = ('自动收单：三门全绿，登记官零接触。\n\n' + '\n'.join(info_lines) +
                       '\n\n路径白名单、tree mode、structure/pre-gate/method-gate 均已复验。')
-    status, data = gh.api_request(
-        repo, token, 'PUT', '/repos/%s/pulls/%d/merge' % (repo, number),
-        {'merge_method': 'squash', 'sha': head_sha,
-         'commit_title': commit_title, 'commit_message': commit_message})
-    if status != 200:
-        msg = data.get('message') if isinstance(data, dict) else str(data)
+    ok, why = merge_pr(repo, token, number, pr.get('node_id'), head_sha,
+                       commit_title, commit_message)
+    if not ok:
         comment_and_label(repo, token, number,
-                          '自动收单合并接口失败（HTTP %s：%s），未合并，已转 `human-queue`。'
-                          % (status, msg))
-        print('merge failed HTTP %s: %s' % (status, msg))
+                          '自动收单合并接口失败（%s），未合并，已转 `human-queue`。' % why)
+        print('merge failed %s' % why)
         return 1
     gh.add_comment(repo, token, number,
                    '自动收单：三门全绿，登记官零接触。\n\n' + '\n'.join(info_lines))

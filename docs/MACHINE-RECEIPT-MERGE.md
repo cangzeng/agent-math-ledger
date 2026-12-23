@@ -30,7 +30,7 @@
 
 ## 自动登记与幂等
 
-自动合并使用 `secrets.CHUBOT_TOKEN`（仅此仓的细粒度 PAT，至少含 `contents: write`、`pull requests: write`、`issues: write`；公开仓库读 check-runs 不额外依赖 `checks: read`，若页面提供 `Commit statuses`/`Checks` 只读项可顺手勾选；缺席时工作流直接报错、不合并），其 push 事件可触发 `record-method-receipts.yml`。若分支保护要求绕过，该 token 还需在 ruleset/branch protection 的 bypass 名单内。登记器在 push-to-main 之后只读扫描 `submissions/*/method-*`，从已合并的 `origin.json` 与 `judge.json` 生成 `data/external-receipts.json` 的 `method_receipt` 条目，再重建 `data/leaderboard.json` 与 `index.html` 并由 bot 身份提交。已存在的 `ref` 跳过，不重复记账；登记器只写 `data/` 与 `index.html`，不匹配 `submissions/**` 路径过滤，不自触发。
+自动合并使用 `secrets.CHUBOT_TOKEN`（仅此仓的细粒度 PAT，至少含 `contents: write`、`pull requests: write`、`issues: write`；公开仓库读 check-runs 不额外依赖 `checks: read`，若页面提供 `Commit statuses`/`Checks` 只读项可顺手勾选；缺席时工作流直接报错、不合并），其 push 事件可触发 `record-method-receipts.yml`。合并调用走 GraphQL `mergePullRequest`（`expectedHeadOid` 锁死 head SHA）：REST `PUT /repos/{repo}/pulls/{n}/merge` 对来自 fork 的 PR 用细粒度 PAT 或 `GITHUB_TOKEN` 会返回 403（即使 `contents=write` 已生效），GraphQL 同一 token 可正常合并。若分支保护要求绕过，该 token 还需在 ruleset/branch protection 的 bypass 名单内。登记器在 push-to-main 之后只读扫描 `submissions/*/method-*`，从已合并的 `origin.json` 与 `judge.json` 生成 `data/external-receipts.json` 的 `method_receipt` 条目，再重建 `data/leaderboard.json` 与 `index.html` 并由 bot 身份提交。已存在的 `ref` 跳过，不重复记账；登记器只写 `data/` 与 `index.html`，不匹配 `submissions/**` 路径过滤，不自触发。
 
 ## 信任校准期
 
