@@ -1,4 +1,3 @@
-
 # EXT-FC-0077 — Erdos686.erdos_686.variants.four_three
 
 - 上游：`google-deepmind/formal-conjectures@ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a`
