@@ -13,7 +13,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe GITHUB_TOKEN merge and dispatch
+      - name: Probe GITHUB_TOKEN merge non-fork PR 65
         env:
           TOKEN: ${{ github.token }}
         run: |
@@ -31,7 +31,8 @@ jobs:
               try:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       text = r.read().decode(errors="replace")
-                      print(name + ": HTTP " + str(r.status) + " " + text[:300])
+                      print(name + ": HTTP " + str(r.status) + " " + text[:400])
+                      return r.status, text
               except urllib.error.HTTPError as e:
                   text = e.read().decode(errors="replace")
                   print(name + ": HTTP " + str(e.code))
@@ -39,8 +40,11 @@ jobs:
                       if e.headers.get(k):
                           print("  " + k + ": " + e.headers.get(k))
                   print("  body: " + text[:500])
+                  return e.code, text
               except Exception as e:
                   print(name + ": ERR " + type(e).__name__ + ": " + str(e))
-          call("merge", "PUT", "https://api.github.com/repos/cangzeng/agent-math-ledger/pulls/62/merge", {"merge_method": "squash", "sha": "bf1f314e7b6bc0018539fe8a46813eea78825b3c", "commit_title": "ROW-2026-0304: S06 1e9-step checkpoint method receipt (#62)", "commit_message": "自动收单：三门全绿，登记官零接触。"})
-          call("dispatch_record", "POST", "https://api.github.com/repos/cangzeng/agent-math-ledger/actions/workflows/record-method-receipts.yml/dispatches", {"ref": "main"})
+                  return 0, ""
+          st, text = call("get65", "GET", "https://api.github.com/repos/cangzeng/agent-math-ledger/pulls/65")
+          sha = json.loads(text)["head"]["sha"] if st == 200 else "ffa2870"
+          call("merge65", "PUT", "https://api.github.com/repos/cangzeng/agent-math-ledger/pulls/65/merge", {"merge_method": "squash", "sha": sha, "commit_title": "ops: probe non-fork merge (#65)", "commit_message": "test"})
           PY
