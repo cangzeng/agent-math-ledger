@@ -1,0 +1,54 @@
+name: pre-gate-close
+
+# Privileged workflow_run closer. Runs on the default branch, never checks out
+# PR code, never runs PR scripts. Reads the secretless pre-gate artifact and
+# only comments/closes when the artifact is an explicit REFUSED verdict and all
+# changed files are confined to submissions/. Everything else goes to
+# human-queue without closing the PR.
+
+on:
+  workflow_run:
+    workflows: ["lean-verify"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  close-form-refusals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download pre-gate verdict artifact
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pre-gate-result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: artifact
+
+      - name: Close only explicit form refusals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          python3 tools/pre_gate_close.py \
+            --repo "$REPO" --run-id "$RUN_ID" --head-sha "$HEAD_SHA" \
+            --event "$EVENT" --conclusion "$CONCLUSION" --artifact-dir artifact

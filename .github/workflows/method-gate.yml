@@ -1,0 +1,52 @@
+name: method-gate
+
+# Secretless machine gate for method-receipt PRs. It validates the path
+# whitelist before running check_submission.py and method_gate.py --run, then
+# uploads a JSON verdict artifact. No secrets, no write token. The privileged
+# read-only merger in auto-merge-receipts.yml consumes the artifact via
+# workflow_run and never executes PR code.
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: method-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  method-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Re-run check_submission and method_gate
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tools/method_gate_ci.py \
+            --root . \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head HEAD \
+            --head-sha "${{ github.event.pull_request.head.sha }}" \
+            --out method-gate-result.json \
+            --timeout 1500 | tee method-gate.log
+
+      - name: Upload method-gate verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: method-gate-result
+          path: method-gate-result.json
+          if-no-files-found: warn

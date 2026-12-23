@@ -1,0 +1,68 @@
+name: auto-merge-receipts
+
+# Privileged read-only merger. Triggered by workflow_run after the secretless
+# method-gate workflow finishes. This job runs on the default branch, never
+# checks out or executes PR code, and re-verifies PR files/tree/checks via API
+# before squash-merging with CHUBOT_TOKEN (needed so the resulting push to main
+# triggers record-method-receipts.yml).
+
+on:
+  workflow_run:
+    workflows: ["method-gate"]
+    types: [completed]
+
+permissions:
+  actions: read
+  checks: read
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: auto-merge-receipts-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Require fine-grained auto-merge token
+        env:
+          CHUBOT_TOKEN: ${{ secrets.CHUBOT_TOKEN }}
+        run: |
+          if [ -z "$CHUBOT_TOKEN" ]; then
+            echo "::error::CHUBOT_TOKEN secret is missing; auto-merge is disabled (no merge attempted)."
+            exit 1
+          fi
+
+      - name: Download method-gate verdict artifact
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: method-gate-result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: artifact
+
+      - name: Verify and auto-merge receipt PR
+        env:
+          GH_TOKEN: ${{ secrets.CHUBOT_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          EVENT: ${{ github.event.workflow_run.event }}
+        run: |
+          python3 tools/auto_merge_receipts.py \
+            --repo "$REPO" --run-id "$RUN_ID" --head-sha "$HEAD_SHA" \
+            --conclusion "$CONCLUSION" --event "$EVENT" --artifact-dir artifact

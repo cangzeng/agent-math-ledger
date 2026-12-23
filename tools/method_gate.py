@@ -31,6 +31,28 @@ JUDGE_SCHEMA = 'aml-method-judge/v1'
 FENCE_RE = re.compile(r'```method-receipt\s*\n(.*?)\n```', re.S)
 REQUIRED = ('pinned_command', 'pinned_environment', 'expected_exit_code',
             'expected_stdout_sha256', 'scope')
+CANONICAL_JUDGE_FIELDS = (
+    'schema', 'state', 'verified_by', 'closure_allowed', 'task_id', 'method_id',
+    'pinned_command', 'pinned_environment', 'exit_code', 'stdout_sha256',
+    'scope', 'note',
+)
+
+
+def canonical_judge(doc):
+    """Return only fields that must be reproducible across judge runs.
+
+    judged_at is intentionally excluded: it is the wall-clock time of the run.
+    """
+    if not isinstance(doc, dict):
+        return {}
+    return {key: doc.get(key) for key in CANONICAL_JUDGE_FIELDS}
+
+
+def judge_diffs(committed, fresh):
+    """List canonical field names whose committed and fresh values differ."""
+    a = canonical_judge(committed)
+    b = canonical_judge(fresh)
+    return [key for key in CANONICAL_JUDGE_FIELDS if a.get(key) != b.get(key)]
 
 
 def read_method_block(md_path):

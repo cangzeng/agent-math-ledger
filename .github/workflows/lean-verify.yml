@@ -6,6 +6,12 @@ name: lean-verify
 # bounded retries, runs lake build and tools/lean_stage_check.py --lean, and
 # compares the resulting verdict with any judge.json committed in the PR.
 # Green is a machine gate only: merge authority stays with the registrar.
+#
+# Layered gate: the secretless pre-gate job runs check_submission.py first and
+# publishes a JSON artifact.  The expensive lean-s2 job is skipped unless
+# pre-gate passed and the PR actually changes an EXT-FC card overlay (method-*
+# receipts under EXT-FC do not unlock Lean).  A separate workflow_run closer on
+# the default branch reads the artifact; this workflow holds no write token.
 
 on:
   pull_request:
@@ -25,7 +31,59 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pre-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lean_needed: ${{ steps.gate.outputs.lean_needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run form gate (secretless)
+        id: gate
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            DIFF_HEAD="HEAD"
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BASE="${{ github.event.before }}"
+            DIFF_HEAD="${{ github.sha }}"
+            HEAD_SHA="${{ github.sha }}"
+          else
+            BASE=""
+            DIFF_HEAD="HEAD"
+            HEAD_SHA="${{ github.sha }}"
+          fi
+          set +e
+          python3 tools/pre_gate_ci.py \
+            --root . --out pre-gate-result.json \
+            --base "$BASE" --head "$DIFF_HEAD" \
+            --event "${{ github.event_name }}" --head-sha "$HEAD_SHA" \
+            > pre-gate.log 2>&1
+          rc=$?
+          cat pre-gate.log
+          python3 -c "import json; d=json.load(open('pre-gate-result.json', encoding='utf-8')); print('lean_needed=%s' % ('true' if d.get('lean_needed') else 'false'))" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Upload pre-gate verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pre-gate-result
+          path: pre-gate-result.json
+          if-no-files-found: warn
+
   lean-s2:
+    needs: pre-gate
+    if: ${{ needs.pre-gate.result == 'success' && needs.pre-gate.outputs.lean_needed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
