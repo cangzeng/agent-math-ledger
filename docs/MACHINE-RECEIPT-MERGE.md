@@ -22,6 +22,8 @@
 2. **机器门**：`method_gate.py --run` 在无凭据 runner 复跑；`shell=True` 只允许在无凭据作业中执行 PR 代码。
 3. **合并/登记门**：特权合并器由 `workflow_run` 触发，不 checkout、不执行任何 PR 代码，只经 API 读取无凭据作业的结论并复验路径/tree/检查状态后调用合并接口。
 
+机器门只对触及 `submissions/*/method-*/**` 的 PR 运行；普通 S1/S2 单不进入自动合并队列，由既有 Lean/人审通道处理。
+
 `judge.json` 比对使用显式 canonical 字段集：`schema, state, verified_by, closure_allowed, task_id, method_id, pinned_command, pinned_environment, exit_code, stdout_sha256, scope, note`。`judged_at` 是运行时间，不参与比对。
 
 **长跑豁免**：钉死命令复跑预计超过 30 分钟的收据单退出自动队列；机器门 job 设 30 分钟硬超时，命令级超时为 1500 秒，超时转 `human-queue`，不使用步数估算。
