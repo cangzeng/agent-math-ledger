@@ -21,7 +21,7 @@ sum to the Demand line the checker prints (asserted below; a mismatch refuses to
 
 Usage:
   python tools/build_leaderboard.py --rulebook-tag v0.3-rulebook@<40-hex>
-      rebuild data/leaderboard.json and the LEADERBOARD block of index.html
+      rebuild data/leaderboard.json, the Register Summary and the LEADERBOARD block of index.html
   python tools/build_leaderboard.py --rulebook-tag ... --check
       rebuild in memory and compare; exit 1 if the files on disk differ (writes nothing)
   python tools/build_leaderboard.py --rulebook-tag ... --poison
@@ -62,6 +62,11 @@ CLOSURE_EVENTS = ("state_transition", "Sigma trace closure",
 
 MARK_BEGIN = "<!-- LEADERBOARD:BEGIN -->"
 MARK_END = "<!-- LEADERBOARD:END -->"
+SUMMARY_BEGIN = "<!-- SUMMARY:BEGIN -->"
+SUMMARY_END = "<!-- SUMMARY:END -->"
+ENV_BEGIN = "<!-- ENV:BEGIN -->"
+ENV_END = "<!-- ENV:END -->"
+ACTIVITY_LIMIT = 20
 
 RANKING_RULE = ("external weighted closures only | registrar-lane 0 | "
                 "refutation parity | frozen weights")
@@ -365,6 +370,19 @@ def as_of_of(facts):
     return best[1] if best else "unknown"
 
 
+def row_state_counts(root):
+    counts = {}
+    rows_dir = os.path.join(root, ROWS_REL)
+    for name in sorted(os.listdir(rows_dir)):
+        if not re.match(r"^ROW-\d{4}-\d{4}\.json$", name):
+            continue
+        d = load_json(os.path.join(rows_dir, name))
+        state = ((d.get("certificate_status") or {}).get("state")
+                 or d.get("state") or "UNKNOWN")
+        counts[state] = counts.get(state, 0) + 1
+    return counts
+
+
 def compute(root, tag):
     out, parsed, totals = run_checker(root, tag)
     demand_total = totals["EXTERNAL DEMAND TOTAL"]
@@ -421,7 +439,8 @@ def compute(root, tag):
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
             "demand_total": demand_total, "total": total, "zeroed": zeroed,
             "ext_facts": ext_facts, "ext_credit": ext_credit,
-            "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc}
+            "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc,
+            "rejections_doc": rej_doc, "state_counts": row_state_counts(root)}
 
 
 # --------------------------------------------------------------------------- html
@@ -474,6 +493,11 @@ def receipts_cell(b, keys_doc):
             '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
             for e in b["closure_receipts"])
         lines.append("<div>closure: %s</div>" % links)
+    if b["method_receipts"]:
+        links = " · ".join(
+            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+            for e in b["method_receipts"])
+        lines.append("<div>method: %s (zero closure credit)</div>" % links)
     if b["rejections"]:
         links = " · ".join(
             '<a href="%s">rejected: %s — %s</a>'
@@ -494,12 +518,11 @@ def fmt1(d):
 
 # ------------------------------------------------------------------- human-readable chrome
 #
-# Presentation only: static CSS and inline SVG, zero JavaScript.  It never touches
+# Presentation only: static CSS and derived tables, zero JavaScript.  It never touches
 # data/leaderboard.json (that file stays byte-identical across the chrome): the same
 # numbers, read from the same buckets, just made readable.  No attention / engagement
-# markup is added (Art.15).  The sparkline is a cumulative-credit statement drawn from
-# the same closure timestamps the checker weighed; every point is tooltipped with its
-# UTC date and cumulative value, and the per-day points are printed under the chart.
+# markup is added (Art.15).  Recent activity is split into credit-bearing closures and
+# zero-credit receipts/refusals, each using only timestamps already stored in the ledgers.
 
 LB_STYLE = """<style>
   .lb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -507,9 +530,6 @@ LB_STYLE = """<style>
   tr[id] { scroll-margin-top: 1em; }
   a.lb-anchor { color: inherit; text-decoration: none; }
   a.lb-anchor:hover { text-decoration: underline; }
-  .lb-chart svg { max-width: 100%; height: auto; display: block; color: #222; }
-  .lb-legend { font-size: 0.82em; margin: 0.15em 0 0.1em; }
-  .lb-key { font-weight: 700; }
   @media (prefers-color-scheme: dark) {
     body { background: #121212; color: #dddddd; }
     h1 { border-bottom-color: #888888; }
@@ -521,12 +541,8 @@ LB_STYLE = """<style>
     .meta { color: #a0a0a0; }
     .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
     tr.lb-top td { background: #1b1f24; }
-    .lb-chart svg { color: #dddddd; }
   }
 </style>"""
-
-SERIES_COLORS = ("#2563eb", "#d97706", "#059669", "#7c3aed")
-
 
 def _parse_ts(ts):
     try:
@@ -538,134 +554,143 @@ def _parse_ts(ts):
     return dt.astimezone(datetime.timezone.utc)
 
 
-def credit_series(res):
-    """actor -> [(utc_date, cumulative Decimal)], from the closure timestamps already read."""
-    buckets = res["buckets"]
-    daily = {}
+def _date_label(ts):
+    dt = _parse_ts(ts)
+    if dt is not None:
+        return dt.date().isoformat()
+    s = str(ts or "")
+    return s[:10] if s else "unknown"
+
+
+def _sort_ts(ts):
+    dt = _parse_ts(ts)
+    return dt.isoformat() if dt is not None else str(ts or "")
+
+
+def activity_tables(res):
+    """Recent dated events from existing ledgers, split by whether they carry credit."""
+    closures = []
     for f in list(res["facts"]) + list(res.get("ext_facts", [])):
-        b = buckets.get(f["agent"])
-        if b is None or b["related"]:
+        b = res["buckets"].get(f["agent"])
+        if b is None:
             continue
-        d = _parse_ts(f.get("timestamp"))
-        if d is None:
-            continue
-        day = d.date()
-        acc = daily.setdefault(f["agent"], {})
-        acc[day] = acc.get(day, Decimal(0)) + f["weight"]
-    series = {}
-    for actor in [r["actor"] for r in res["doc"]["rows"]]:      # rank order
-        if actor not in daily:
-            continue
-        cum, pts = Decimal(0), []
-        for day in sorted(daily[actor]):
-            cum += daily[actor][day]
-            pts.append((day, cum))
-        if cum <= 0:
-            continue
-        if cum != buckets[actor]["credit"]:
-            fail("credit history does not sum to weighted_credit for %s (%s != %s)"
-                 % (actor, cum, buckets[actor]["credit"]))
-        series[actor] = pts
-    # reconcile: a closure_receipt's recorded date must be a day the actor actually closed
+        credit = Decimal(0) if b["related"] else f["weight"]
+        state = f.get("state") or ""
+        kind = "EXT-FC S2 closure" if f.get("kind") == "ext-fc-s2" else "closure"
+        closures.append({
+            "sort": _sort_ts(f.get("timestamp")),
+            "date": _date_label(f.get("timestamp")),
+            "actor": f["agent"],
+            "what": f["row_id"],
+            "outcome": state,
+            "kind": kind,
+            "credit": credit,
+        })
+    closures.sort(key=lambda x: (x["sort"], x["actor"], x["what"]), reverse=True)
+
+    zero = []
     for e in res.get("receipts_doc", {}).get("receipts", []):
-        if e.get("kind") != "closure_receipt":
-            continue
-        actor = e.get("actor")
-        if actor in series:
-            try:
-                rd = datetime.date.fromisoformat(str(e.get("recorded_at")))
-            except ValueError:
-                continue
-            if rd != series[actor][0][0]:
-                fail("receipt date %s does not match first closure day %s for %s"
-                     % (rd, series[actor][0][0], actor))
-    return series
+        ts = e.get("recorded_at")
+        zero.append({
+            "sort": _sort_ts(ts),
+            "date": _date_label(ts),
+            "actor": e.get("actor", "?"),
+            "kind": str(e.get("kind", "receipt")),
+            "what": "%s: %s" % (e.get("ledger", "?"), e.get("ref", "?")),
+            "url": e.get("url", ""),
+            "detail": e.get("label") or e.get("note") or "",
+        })
+    for e in res.get("rejections_doc", {}).get("rejections", []):
+        ts = e.get("closed_at") or e.get("recorded_at")
+        zero.append({
+            "sort": _sort_ts(ts),
+            "date": _date_label(ts),
+            "actor": e.get("actor", "?"),
+            "kind": "rejection",
+            "what": str(e.get("pr", "?")),
+            "url": e.get("url", ""),
+            "detail": e.get("reason", ""),
+        })
+    zero.sort(key=lambda x: (x["sort"], x["actor"], x["kind"], x["what"]), reverse=True)
+    return closures, zero
 
 
-def series_svg(res, series):
-    """Static inline SVG: cumulative credit by UTC day, one step line per credited actor."""
-    if not series:
-        return ""
-    W, H = 720, 200
-    L, R, T, B = 46, 14, 14, 34
-    pw, ph = W - L - R, H - T - B
-    dates = sorted({d for pts in series.values() for d, _ in pts})
-    dmin, dmax = dates[0], dates[-1]
-    span = max(1, (dmax - dmin).days)
-    ymax = res["total"] or Decimal(1)
-
-    def X(d):
-        return L + (d - dmin).days / span * pw
-
-    def Y(v):
-        return T + (1 - float(v) / float(ymax)) * ph
-
-    s = []
-    s.append('<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
-             'aria-label="cumulative external credit by UTC day (static SVG, no script)">'
-             % (W, H, W, H))
-    for v in (Decimal(0), ymax / 2, ymax):
-        yy = Y(v)
-        s.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="currentColor" '
-                 'stroke-opacity="0.18" stroke-width="1"/>' % (L, yy, L + pw, yy))
-        s.append('<text x="%d" y="%.1f" font-size="10" fill="currentColor" fill-opacity="0.7" '
-                 'text-anchor="end">%s</text>' % (L - 6, yy + 3, fmt1(v)))
-    prev_x, level = None, 0
-    for d in dates:
-        xx = X(d)
-        s.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="currentColor" '
-                 'stroke-opacity="0.35" stroke-width="1"/>' % (xx, T + ph, xx, T + ph + 4))
-        if prev_x is not None and xx - prev_x < 36:
-            level = 1 - level
-        else:
-            level = 0
-        s.append('<text x="%.1f" y="%.1f" font-size="10" fill="currentColor" fill-opacity="0.8" '
-                 'text-anchor="middle">%s</text>'
-                 % (xx, T + ph + 16 + level * 11, d.strftime("%m-%d")))
-        prev_x = xx
-    for i, (actor, pts) in enumerate(series.items()):
-        col = SERIES_COLORS[i % len(SERIES_COLORS)]
-        dpath = ["M %.1f %.1f" % (X(dmin), Y(Decimal(0)))]
-        prev = Decimal(0)
-        for day, cum in pts:
-            xx = X(day)
-            dpath.append("L %.1f %.1f" % (xx, Y(prev)))
-            dpath.append("L %.1f %.1f" % (xx, Y(cum)))
-            prev = cum
-        dpath.append("L %.1f %.1f" % (X(dmax), Y(prev)))
-        s.append('<path d="%s" fill="none" stroke="%s" stroke-width="2" '
-                 'stroke-linejoin="round"/>' % (" ".join(dpath), col))
-        for day, cum in pts:
-            s.append('<circle cx="%.1f" cy="%.1f" r="3.5" fill="%s">'
-                     '<title>%s %s: %s</title></circle>'
-                     % (X(day), Y(cum), col, esc(actor), day.isoformat(), fmt1(cum)))
-    s.append('</svg>')
-    return "\n".join(s)
-
-
-def series_legend(res, series):
-    out = []
-    for i, (actor, pts) in enumerate(series.items()):
-        col = SERIES_COLORS[i % len(SERIES_COLORS)]
-        parts, prev = [], Decimal(0)
-        for day, cum in pts:
-            parts.append("%s +%s → %s" % (day.isoformat(), fmt1(cum - prev), fmt1(cum)))
-            prev = cum
-        out.append('<div class="lb-legend"><span class="lb-key" style="color:%s">■</span> '
-                   '<b>%s</b>: %s</div>' % (col, esc(actor), esc(" · ".join(parts))))
-    zero = [r["actor"] for r in res["doc"]["rows"] if r["actor"] not in series]
+def render_activity(res):
+    closures, zero = activity_tables(res)
+    lines = []
+    lines.append('<h2>Recent external activity — credit closures and zero-credit records</h2>')
+    lines.append('<p class="meta">Dated events from <code>rows/</code>, '
+                 '<code>data/external-receipts.json</code> and <code>data/external-rejections.json</code>; '
+                 'static HTML, no script. Credit-bearing closures and zero-credit receipts/refusals '
+                 'are shown separately.</p>')
+    if closures:
+        shown = closures[:ACTIVITY_LIMIT]
+        lines.append('<h3>Credit-bearing closures (latest %d of %d)</h3>' % (len(shown), len(closures)))
+        lines.append('<table>')
+        lines.append('  <tr><th>date</th><th>actor</th><th>row / card</th><th>outcome</th>'
+                     '<th class="lb-num">credit</th></tr>')
+        for c in shown:
+            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                         '<td class="lb-num">%s</td></tr>'
+                         % (esc(c["date"]), esc(c["actor"]), esc(c["what"]),
+                            esc(c["outcome"]), fmt1(c["credit"])))
+        lines.append('</table>')
     if zero:
-        out.append('<div class="lb-legend meta">Not plotted (0.0 credit, receipts only): %s</div>'
-                   % esc(", ".join(zero)))
-    return "\n".join(out)
+        shown = zero[:ACTIVITY_LIMIT]
+        lines.append('<h3>Zero-credit receipts and refusals (latest %d of %d)</h3>'
+                     % (len(shown), len(zero)))
+        lines.append('<table>')
+        lines.append('  <tr><th>date</th><th>actor</th><th>kind</th><th>evidence</th>'
+                     '<th>detail</th></tr>')
+        for z in shown:
+            if z["url"]:
+                what = '<a href="%s">%s</a>' % (esc(z["url"]), esc(z["what"]))
+            else:
+                what = esc(z["what"])
+            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                         % (esc(z["date"]), esc(z["actor"]), esc(z["kind"]),
+                            what, esc(z["detail"])))
+        lines.append('</table>')
+    lines.append('<p class="meta">Every listed figure is read from the same committed ledgers as the '
+                 'leaderboard above; method receipts stay in the zero-credit lane by design.</p>')
+    return "\n".join(lines)
+
+
+def render_summary(res):
+    doc = res["doc"]
+    ext_credit = res.get("ext_credit", Decimal(0))
+    lines = []
+    lines.append(SUMMARY_BEGIN)
+    lines.append('<p class="meta">')
+    lines.append('  Summary generated from <code>rows/</code> and checker output; '
+                 'latest ledger event: <b>%s</b><br>' % esc(doc["as_of"]))
+    lines.append('  Rulebook: <code>%s</code><br>' % esc(doc["rulebook_tag"]))
+    lines.append('  Rows: <b>%d</b> &nbsp;|&nbsp; Demand: <b>%s</b> &nbsp;|&nbsp; '
+                 'Total credit: <b>%s</b> &nbsp;|&nbsp; EXT-FC S2: <b>%s</b> (%d closed x 10.0)'
+                 % (len(res["parsed"]), fmt1(res["demand_total"]), fmt1(res["total"]),
+                    fmt1(ext_credit), len(res.get("ext_facts", []))))
+    lines.append('</p>')
+    lines.append(SUMMARY_END)
+    return "\n".join(lines)
+
+
+def render_environment(res):
+    counts = res.get("state_counts", {})
+    known = [("SUSPENDED", "SUSPENDED"), ("VERIFIED", "VERIFIED"), ("FALSIFIED", "FALSIFIED")]
+    lines = [ENV_BEGIN]
+    for state, label in known:
+        lines.append('  <span class="stat">%s: <b>%d</b></span>' % (label, counts.get(state, 0)))
+    extra = sorted(k for k in counts if k not in {s for s, _ in known})
+    for state in extra:
+        lines.append('  <span class="stat">%s: <b>%d</b></span>' % (esc(state), counts[state]))
+    lines.append(ENV_END)
+    return "\n".join(lines)
 
 
 def render_block(res):
     doc = res["doc"]
     buckets = res["buckets"]
     keys_doc = res["keys_doc"]
-    series = credit_series(res)
-    svg = series_svg(res, series)
     lines = []
     lines.append(MARK_BEGIN)
     lines.append(LB_STYLE)
@@ -709,17 +734,7 @@ def render_block(res):
                  'register lane scores 0; a refutation ranks with a pass and is counted in the '
                  '<code>falsified</code> column. Machine-readable: '
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
-    if svg:
-        lines.append('<h2>Credit history — cumulative credit by UTC day</h2>')
-        lines.append('<div class="lb-chart">')
-        lines.append(svg)
-        lines.append('</div>')
-        lines.append(series_legend(res, series))
-        lines.append('<p class="meta">Derived from the closure-event timestamps in '
-                     '<code>rows/</code> (the same events the checker weighed); the points are '
-                     'printed above so each value can be read against '
-                     '<code>data/external-receipts.json</code>. Closure receipts are date-checked '
-                     'against this series at build time. Static SVG, no script.</p>')
+    lines.append(render_activity(res))
     lines.append(MARK_END)
     return "\n".join(lines)
 
@@ -737,14 +752,34 @@ def inject_block(html, block):
     return html.replace(anchor, block + "\n\n" + anchor, 1)
 
 
+def inject_summary(html, block):
+    pattern = re.compile(re.escape(SUMMARY_BEGIN) + r".*?" + re.escape(SUMMARY_END), re.S)
+    new, n = pattern.subn(lambda m: block, html, count=1)
+    if n != 1:
+        fail("could not locate a single SUMMARY marker block in index.html")
+    return new
+
+
+def inject_environment(html, block):
+    pattern = re.compile(re.escape(ENV_BEGIN) + r".*?" + re.escape(ENV_END), re.S)
+    new, n = pattern.subn(lambda m: block, html, count=1)
+    if n != 1:
+        fail("could not locate a single ENV marker block in index.html")
+    return new
+
+
 # --------------------------------------------------------------------------- modes
 
 def refresh(root, tag):
     res = compute(root, tag)
     res["block"] = render_block(res)
+    res["summary"] = render_summary(res)
+    res["environment"] = render_environment(res)
     res["json_text"] = dump_text(res["doc"])
     index_path = os.path.join(root, INDEX_REL)
     html = open(index_path, encoding="utf-8").read()
+    html = inject_summary(html, res["summary"])
+    html = inject_environment(html, res["environment"])
     res["index_text"] = inject_block(html, res["block"])
     return res
 

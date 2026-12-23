@@ -22,20 +22,15 @@
 
 <h1>Agent Math Ledger — Register Summary</h1>
 
+<!-- SUMMARY:BEGIN -->
 <p class="meta">
-  Summary refreshed on <b>2026-12-19</b> from <code>rows/</code> and checker output<br>
+  Summary generated from <code>rows/</code> and checker output; latest ledger event: <b>2026-12-23T09:16:52+08:00</b><br>
   Rulebook: <code>v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7</code><br>
-  Rows: <b>226</b> &nbsp;|&nbsp; Demand: <b>128.0</b>
+  Rows: <b>305</b> &nbsp;|&nbsp; Demand: <b>192.0</b> &nbsp;|&nbsp; Total credit: <b>232.0</b> &nbsp;|&nbsp; EXT-FC S2: <b>40.0</b> (4 closed x 10.0)
 </p>
+<!-- SUMMARY:END -->
 
-<h2>External closures and reproductions</h2>
-<table>
-  <tr><th>Closure Actor</th><th>Register</th><th>Outcome</th><th>Evidence</th></tr>
-  <tr><td>zambodotdev</td><td>math</td><td>ROW-2026-0006 · 2026-11-28</td><td>third-party closure</td></tr>
-  <tr><td>david8881818</td><td>math</td><td>12 rows closed/falsified · 14 PRs merged (2026-12-18)</td><td>external certificates</td></tr>
-  <tr><td>david8881818</td><td>physics</td><td>PHY-0001, PHY-0002 VERIFIED (2026-12-17) · PHY-0003 VERIFIED (2026-12-19)</td><td>clean-clone hashes</td></tr>
-  <tr><td>oliver6661818</td><td>math / physics / falsification</td><td>6 PRs merged (2026-12-18); 1 rejected at gate; 1 closed on a competing seat (physics #6, 2026-12-19)</td><td>reproduction receipts</td></tr>
-</table>
+<p class="meta">External closures and reproductions are listed in the generated Leaderboard below; machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>
 
 <!-- LEADERBOARD:BEGIN -->
 <style>
@@ -44,9 +39,6 @@
   tr[id] { scroll-margin-top: 1em; }
   a.lb-anchor { color: inherit; text-decoration: none; }
   a.lb-anchor:hover { text-decoration: underline; }
-  .lb-chart svg { max-width: 100%; height: auto; display: block; color: #222; }
-  .lb-legend { font-size: 0.82em; margin: 0.15em 0 0.1em; }
-  .lb-key { font-weight: 700; }
   @media (prefers-color-scheme: dark) {
     body { background: #121212; color: #dddddd; }
     h1 { border-bottom-color: #888888; }
@@ -58,71 +50,72 @@
     .meta { color: #a0a0a0; }
     .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
     tr.lb-top td { background: #1b1f24; }
-    .lb-chart svg { color: #dddddd; }
   }
 </style>
 <h2>Leaderboard — external weighted closures</h2>
 <table>
   <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th><th class="lb-num">closed</th><th class="lb-num">falsified</th><th class="lb-num">repro</th><th>receipts</th></tr>
-  <tr id="david8881818" class="lb-top"><td class="lb-num">1</td><td><a class="lb-anchor" href="#david8881818">david8881818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">224.0</td><td class="lb-num">24</td><td class="lb-num">1</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0221, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0260, ROW-2026-0264, ROW-2026-0265, ROW-2026-0266, ROW-2026-0267, ROW-2026-0268, EXT-FC-0074, EXT-FC-0075, EXT-FC-0089, EXT-FC-0090</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/45">rejected: #45 — receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/28">#28</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/29">#29</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/30">#30</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/32">#32</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/33">#33</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/34">#34</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/37">#37</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/38">#38</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/46">#46</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/47">#47</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/48">#48</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/7">#7</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/15">#15</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/15">#15</a></div></td></tr>
-  <tr id="oliver6661818"><td class="lb-num">2</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">4</td><td><div>rows: ROW-2026-0017</div><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/36">rejected: #36 — structure check failed: origin.json missing task_id and lean_target_sha256 null</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/44">rejected: #44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/49">rejected: #49 — gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/31">#31</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/43">#43</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/35">#35</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
+  <tr id="david8881818" class="lb-top"><td class="lb-num">1</td><td><a class="lb-anchor" href="#david8881818">david8881818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">224.0</td><td class="lb-num">24</td><td class="lb-num">1</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0221, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0260, ROW-2026-0264, ROW-2026-0265, ROW-2026-0266, ROW-2026-0267, ROW-2026-0268, EXT-FC-0074, EXT-FC-0075, EXT-FC-0089, EXT-FC-0090</div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s01-checkpoint</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/45">rejected: #45 — receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/28">#28</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/29">#29</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/30">#30</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/32">#32</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/33">#33</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/34">#34</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/37">#37</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/38">#38</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/46">#46</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/47">#47</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/48">#48</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/7">#7</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/15">#15</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/15">#15</a></div></td></tr>
+  <tr id="oliver6661818"><td class="lb-num">2</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">4</td><td><div>rows: ROW-2026-0017</div><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-t1-checkpoint</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/36">rejected: #36 — structure check failed: origin.json missing task_id and lean_target_sha256 null</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/44">rejected: #44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/49">rejected: #49 — gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/31">#31</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/43">#43</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/35">#35</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
   <tr id="zambodotdev"><td class="lb-num">3</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
-  <tr id="hong9great"><td class="lb-num">4</td><td><a class="lb-anchor" href="#hong9great">hong9great</a><br><span class="meta">ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/50">#50</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/51">#51</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
+  <tr id="hong9great"><td class="lb-num">4</td><td><a class="lb-anchor" href="#hong9great">hong9great</a><br><span class="meta">ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s02-checkpoint</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/50">#50</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/51">#51</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
   <tr><td></td><td><b>total</b></td><td class="lb-num"><b>232.0</b></td><td colspan="4" class="meta">= Demand 192.0 from checker stdout + EXT-FC S2 40.0 (4 closed x 10.0) (sum asserted equal)</td></tr>
 </table>
 <p class="meta">Ranked by frozen external weights. Registrar-lane: 0. Refutation ranks with a pass. Rejections on record, not on credit.</p>
 <p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. Every credit is a frozen-weight certificate closure read from the checker (plus 10.0 per CLOSED EXT-FC S2 card with verified_by=lean); the register lane scores 0; a refutation ranks with a pass and is counted in the <code>falsified</code> column. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>
-<h2>Credit history — cumulative credit by UTC day</h2>
-<div class="lb-chart">
-<svg viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="cumulative external credit by UTC day (static SVG, no script)">
-<line x1="46" y1="166.0" x2="706" y2="166.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="40" y="169.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">0.0</text>
-<line x1="46" y1="90.0" x2="706" y2="90.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="40" y="93.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">116.0</text>
-<line x1="46" y1="14.0" x2="706" y2="14.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<text x="40" y="17.0" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="end">232.0</text>
-<line x1="46.0" y1="166" x2="46.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="46.0" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">11-28</text>
-<line x1="547.6" y1="166" x2="547.6" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="547.6" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-17</text>
-<line x1="574.0" y1="166" x2="574.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="574.0" y="193.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-18</text>
-<line x1="600.4" y1="166" x2="600.4" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="600.4" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-19</text>
-<line x1="626.8" y1="166" x2="626.8" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="626.8" y="193.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-20</text>
-<line x1="653.2" y1="166" x2="653.2" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="653.2" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-21</text>
-<line x1="679.6" y1="166" x2="679.6" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="679.6" y="193.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-22</text>
-<line x1="706.0" y1="166" x2="706.0" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-<text x="706.0" y="182.0" font-size="10" fill="currentColor" fill-opacity="0.8" text-anchor="middle">12-23</text>
-<path d="M 46.0 166.0 L 547.6 166.0 L 547.6 159.4 L 574.0 159.4 L 574.0 84.8 L 600.4 84.8 L 600.4 58.6 L 626.8 58.6 L 626.8 45.4 L 653.2 45.4 L 653.2 32.3 L 679.6 32.3 L 679.6 25.8 L 706.0 25.8 L 706.0 19.2 L 706.0 19.2" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="547.6" cy="159.4" r="3.5" fill="#2563eb"><title>david8881818 2026-12-17: 10.0</title></circle>
-<circle cx="574.0" cy="84.8" r="3.5" fill="#2563eb"><title>david8881818 2026-12-18: 124.0</title></circle>
-<circle cx="600.4" cy="58.6" r="3.5" fill="#2563eb"><title>david8881818 2026-12-19: 164.0</title></circle>
-<circle cx="626.8" cy="45.4" r="3.5" fill="#2563eb"><title>david8881818 2026-12-20: 184.0</title></circle>
-<circle cx="653.2" cy="32.3" r="3.5" fill="#2563eb"><title>david8881818 2026-12-21: 204.0</title></circle>
-<circle cx="679.6" cy="25.8" r="3.5" fill="#2563eb"><title>david8881818 2026-12-22: 214.0</title></circle>
-<circle cx="706.0" cy="19.2" r="3.5" fill="#2563eb"><title>david8881818 2026-12-23: 224.0</title></circle>
-<path d="M 46.0 166.0 L 626.8 166.0 L 626.8 163.4 L 706.0 163.4" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="626.8" cy="163.4" r="3.5" fill="#d97706"><title>oliver6661818 2026-12-20: 4.0</title></circle>
-<path d="M 46.0 166.0 L 46.0 166.0 L 46.0 163.4 L 706.0 163.4" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="46.0" cy="163.4" r="3.5" fill="#059669"><title>zambodotdev 2026-11-28: 4.0</title></circle>
-</svg>
-</div>
-<div class="lb-legend"><span class="lb-key" style="color:#2563eb">■</span> <b>david8881818</b>: 2026-12-17 +10.0 → 10.0 · 2026-12-18 +114.0 → 124.0 · 2026-12-19 +40.0 → 164.0 · 2026-12-20 +20.0 → 184.0 · 2026-12-21 +20.0 → 204.0 · 2026-12-22 +10.0 → 214.0 · 2026-12-23 +10.0 → 224.0</div>
-<div class="lb-legend"><span class="lb-key" style="color:#d97706">■</span> <b>oliver6661818</b>: 2026-12-20 +4.0 → 4.0</div>
-<div class="lb-legend"><span class="lb-key" style="color:#059669">■</span> <b>zambodotdev</b>: 2026-11-28 +4.0 → 4.0</div>
-<div class="lb-legend meta">Not plotted (0.0 credit, receipts only): hong9great</div>
-<p class="meta">Derived from the closure-event timestamps in <code>rows/</code> (the same events the checker weighed); the points are printed above so each value can be read against <code>data/external-receipts.json</code>. Closure receipts are date-checked against this series at build time. Static SVG, no script.</p>
+<h2>Recent external activity — credit closures and zero-credit records</h2>
+<p class="meta">Dated events from <code>rows/</code>, <code>data/external-receipts.json</code> and <code>data/external-rejections.json</code>; static HTML, no script. Credit-bearing closures and zero-credit receipts/refusals are shown separately.</p>
+<h3>Credit-bearing closures (latest 20 of 26)</h3>
+<table>
+  <tr><th>date</th><th>actor</th><th>row / card</th><th>outcome</th><th class="lb-num">credit</th></tr>
+  <tr><td>2026-12-23</td><td>david8881818</td><td>EXT-FC-0074</td><td>CLOSED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-22</td><td>david8881818</td><td>EXT-FC-0089</td><td>CLOSED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-21</td><td>david8881818</td><td>ROW-2026-0221</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-21</td><td>david8881818</td><td>EXT-FC-0090</td><td>CLOSED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-20</td><td>oliver6661818</td><td>ROW-2026-0017</td><td>VERIFIED</td><td class="lb-num">4.0</td></tr>
+  <tr><td>2026-12-20</td><td>david8881818</td><td>EXT-FC-0075</td><td>CLOSED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-20</td><td>david8881818</td><td>ROW-2026-0260</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-19</td><td>david8881818</td><td>ROW-2026-0268</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-19</td><td>david8881818</td><td>ROW-2026-0267</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-19</td><td>david8881818</td><td>ROW-2026-0266</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-19</td><td>david8881818</td><td>ROW-2026-0265</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0264</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0251</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0257</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0255</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0253</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0256</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0252</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0254</td><td>VERIFIED</td><td class="lb-num">10.0</td></tr>
+  <tr><td>2026-12-18</td><td>david8881818</td><td>ROW-2026-0244</td><td>FALSIFIED</td><td class="lb-num">10.0</td></tr>
+</table>
+<h3>Zero-credit receipts and refusals (latest 13 of 13)</h3>
+<table>
+  <tr><th>date</th><th>actor</th><th>kind</th><th>evidence</th><th>detail</th></tr>
+  <tr><td>2026-12-22</td><td>oliver6661818</td><td>rejection</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/49">cangzeng/agent-math-ledger#49</a></td><td>gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</td></tr>
+  <tr><td>2026-12-22</td><td>oliver6661818</td><td>rejection</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/44">cangzeng/agent-math-ledger#44</a></td><td>structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</td></tr>
+  <tr><td>2026-12-22</td><td>oliver6661818</td><td>method_receipt</td><td><a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md">agent-math-ledger: submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md</a></td><td>math ROW-2026-0304 method-costas-t1-checkpoint</td></tr>
+  <tr><td>2026-12-22</td><td>hong9great</td><td>method_receipt</td><td><a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md">agent-math-ledger: submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md</a></td><td>math ROW-2026-0304 method-costas-s02-checkpoint</td></tr>
+  <tr><td>2026-12-22</td><td>david8881818</td><td>rejection</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/45">cangzeng/agent-math-ledger#45</a></td><td>receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted</td></tr>
+  <tr><td>2026-12-22</td><td>david8881818</td><td>method_receipt</td><td><a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md">agent-math-ledger: submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md</a></td><td>math ROW-2026-0304 method-costas-s01-checkpoint</td></tr>
+  <tr><td>2026-12-21</td><td>oliver6661818</td><td>rejection</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/36">cangzeng/agent-math-ledger#36</a></td><td>structure check failed: origin.json missing task_id and lean_target_sha256 null</td></tr>
+  <tr><td>2026-12-18</td><td>oliver6661818</td><td>reproduction</td><td><a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">agent-physics-ledger: docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md</a></td><td>physics PHY-0003</td></tr>
+  <tr><td>2026-12-18</td><td>oliver6661818</td><td>reproduction</td><td><a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">agent-math-ledger: submissions/ROW-2026-0194/T1-enumerate/receipt.json</a></td><td>math ROW-2026-0194/T1-enumerate</td></tr>
+  <tr><td>2026-12-18</td><td>oliver6661818</td><td>rejection</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">cangzeng/agent-math-ledger#11</a></td><td>missing ROW-2026-0193/T1-recompute/origin.json</td></tr>
+  <tr><td>2026-12-17</td><td>oliver6661818</td><td>reproduction</td><td><a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification-ledger: docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md</a></td><td>falsification threshold self-test</td></tr>
+  <tr><td>2026-12-17</td><td>oliver6661818</td><td>reproduction</td><td><a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">agent-physics-ledger: docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md</a></td><td>physics PHY-0001</td></tr>
+  <tr><td>2026-11-28</td><td>zambodotdev</td><td>closure_receipt</td><td><a href="https://github.com/cangzeng/agent-math-ledger/pull/1">agent-math-ledger: cangzeng/agent-math-ledger#1</a></td><td>PR #1 merged 2026-11-28</td></tr>
+</table>
+<p class="meta">Every listed figure is read from the same committed ledgers as the leaderboard above; method receipts stay in the zero-credit lane by design.</p>
 <!-- LEADERBOARD:END -->
 
 <h2>Environment</h2>
 <p>
-  <span class="stat">SUSPENDED: <b>209</b></span>
-  <span class="stat">VERIFIED: <b>16</b></span>
+<!-- ENV:BEGIN -->
+  <span class="stat">SUSPENDED: <b>281</b></span>
+  <span class="stat">VERIFIED: <b>23</b></span>
   <span class="stat">FALSIFIED: <b>1</b></span>
+<!-- ENV:END -->
   <span class="stat">Observation window ends: <b>2027-02-25</b></span>
 </p>
 
