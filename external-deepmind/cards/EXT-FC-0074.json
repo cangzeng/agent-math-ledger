@@ -1,11 +1,11 @@
 {
   "card_id": "EXT-FC-0074",
   "kind": "external",
-  "state": "ARTIFACT_OPEN",
+  "state": "CLOSED",
   "acceptance_mode": "lean_build",
   "order_stage": "S2",
   "s2_only": true,
-  "stage_progress": "S1-UPSTREAM",
+  "stage_progress": "S2-CLOSED",
   "origin": {
     "source": "Google DeepMind Formal Conjectures",
     "source_id": "OpenQuantumProblem35.ame_3_exists",
@@ -52,10 +52,19 @@
     }
   ],
   "parent_slot": null,
-  "closure_admissible": false,
-  "missing": [
-    "S2 proof not submitted (statement supplied upstream at pinned commit)"
-  ],
+  "closure_admissible": true,
+  "missing": [],
+  "closure": {
+    "verified_by": "lean",
+    "judge_file": "acceptance_check_output.json",
+    "submission": "EXT-FC-0074",
+    "submitter": "david8881818",
+    "lean_target_sha256": "c305f29117d2edd4b84f2a5309822e65cc922fe66515837a26e7d0579c9614ce",
+    "judged_at": "2026-12-23T09:16:52+08:00",
+    "notes": [
+      "axioms.txt checked; nothing outside the Lean core three"
+    ]
+  },
   "_index": {
     "licence": {
       "name": "Apache-2.0",
