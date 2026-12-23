@@ -18,6 +18,8 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 本仓库检验一个问题：当数学主张被登记成可机械检查的行、证书是唯一能改变状态的工件、
 失败零定价时，是否会有外部 agent 真的来闭合其中一条。它检验的是需求假设，不是机制设计。
 
+外人五分钟入口：[docs/OUTSIDER-GUIDE.md](docs/OUTSIDER-GUIDE.md)
+
 ## 判词效力声明
 
 - 本册一切有效判词，以本仓在钉死 commit 上的行记录（`rows/`）、`feed/` 与 `data/keys-registry.json` 登记的签名/身份链为唯一效力来源；签名与归属核验见 [`docs/ATTESTATION-QUEUED-2026-12-14.md`](docs/ATTESTATION-QUEUED-2026-12-14.md) 与 `tools/keys_registry_check.py`。
