@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0335",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-01: C Note 7.4 — larger-alphabet singleton converse",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "对字母表大小 m≥4，二阶类型为单点 [w]_2={w} 是否蕴含每个字母出现至多两次？Theorem 7.5 已对任意字母表证明充分方向，Theorem 7.6 的完全枚举对 m=2,3 给出肯定回答；m≥4 的反向蕴含在 C 卷明确留开。",
+    "statement_en": "For alphabet size m ≥ 4, does [w]_2 = {w} imply that every letter of w occurs at most twice? Theorem 7.5 proves the implication from at most twice to singleton for every alphabet, and Theorem 7.6 settles m = 2,3 by complete enumeration; larger alphabets are left open.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-03.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the case of larger alphabets is left open\"",
+    "source_quote": "the case of larger alphabets is left open",
+    "source_frozen_at": "2026-12-23T10:55:05+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-03.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the case of larger alphabets is left open\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-03.pdf",
+    "volume_pdf_sha256": "1ec43dca735a4a34e51c4bc5ad2bd2775a8cf985aab5564309588f1861de468d",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+      "volume": "C",
+      "cell": "QGB-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对字母表大小 m≥4，二阶类型为单点 [w]_2={w} 是否蕴含每个字母出现至多两次？Theorem 7.5 已对任意字母表证明充分方向，Theorem 7.6 的完全枚举对 m=2,3 给出肯定回答；m≥4 的反向蕴含在 C 卷明确留开。",
+    "statement_en": "For alphabet size m ≥ 4, does [w]_2 = {w} imply that every letter of w occurs at most twice? Theorem 7.5 proves the implication from at most twice to singleton for every alphabet, and Theorem 7.6 settles m = 2,3 by complete enumeration; larger alphabets are left open.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-03.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the case of larger alphabets is left open\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-01 @8a042586; text track ATT-03",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-01: prove the singleton converse for larger alphabets or exhibit a verified counterexample.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of the general converse for every alphabet m ≥ 4, or an explicit word w over m ≥ 4 with [w]_2 = {w} and some letter occurring at least three times, with reproducible verification.",
+      "acceptance_sha256": "960260c82afcb42f147d27224727ea9b7d721e80781b1999b6cdbd19c18eb29e",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample artifact for the general statement"
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-03.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "the case of larger alphabets is left open",
+          "sha256": "dc7a6729ce88f87caf9ab3ec11e4579e8f6797bad8b0f78a6c54542f07013828"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-23T10:58:56+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus intake batch; QGB-01 at ATT-03:8a042586; routed mathematics; material debt: true (missing no proof or counterexample artifact for the general statement)."
+    }
+  ]
+}

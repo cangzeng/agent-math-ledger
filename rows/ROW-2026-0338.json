@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0338",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-04: E open problems — boundary of the decidable island",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "E 卷 §3.5 证明 Horn 类上 zero deficit 属于 P；Horn 与全 CNF 之间还有 2-CNF、可重命名 Horn、q-Horn 等可判定类，但各类的边界在哪里、判定复杂度如何，E 卷明确未处理。",
+    "statement_en": "Section 3.5 proves that zero deficit is in P on the Horn class; between Horn and all CNF there are further decidable classes such as 2-CNF, renamable Horn and q-Horn formulas, and where the boundary of each lies and what its decision complexity is are not treated.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the maximal extent of the decidable island\"",
+    "source_quote": "the maximal extent of the decidable island",
+    "source_frozen_at": "2026-12-23T10:55:05+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the maximal extent of the decidable island\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-05.pdf",
+    "volume_pdf_sha256": "5b1aac5771c9debb6f7c019834204ed3159f50c4604f8df3817b8d1ffc6788a4",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+      "volume": "E",
+      "cell": "QGB-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "E 卷 §3.5 证明 Horn 类上 zero deficit 属于 P；Horn 与全 CNF 之间还有 2-CNF、可重命名 Horn、q-Horn 等可判定类，但各类的边界在哪里、判定复杂度如何，E 卷明确未处理。",
+    "statement_en": "Section 3.5 proves that zero deficit is in P on the Horn class; between Horn and all CNF there are further decidable classes such as 2-CNF, renamable Horn and q-Horn formulas, and where the boundary of each lies and what its decision complexity is are not treated.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"the maximal extent of the decidable island\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-04 @8a042586; text track ATT-05",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-04: determine the boundary and decision complexity of a class between Horn and CNF.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A precise boundary or decision-complexity theorem for at least one decidable class strictly between Horn and all CNF, or a separation/no-go proof for a stated class.",
+      "acceptance_sha256": "8950e0298028480afc8eea416e459e8b53065faf3b101b9eb7185dd0e845fec8",
+      "material_debt": true,
+      "missing": [
+        "no boundary or complexity theorem artifact"
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "the maximal extent of the decidable island",
+          "sha256": "824b7b3729ea05ab28d7505a0c696c4b2d661db8012ca551d267bc51f4a369d2"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-23T10:58:56+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus intake batch; QGB-04 at ATT-05:8a042586; routed mathematics; material debt: true (missing no boundary or complexity theorem artifact)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0337",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-03: E open problems — first moment vs true threshold",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "一阶矩给出的不可满足充分条件约为 m > n·2^k ln 2，而随机 k-公式的经验阈值远低于此；如何用二阶矩或更锐利的局部引理缩小差距，E 卷声明其计数框架不提供。",
+    "statement_en": "The first-moment sufficient condition for unsatisfiability is about m > n·2^k ln 2, while empirical thresholds for random k-clause formulas are far lower; closing the gap needs a second moment or a sharper local lemma, which the counting framework does not provide.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"first moment bound and the true threshold\"",
+    "source_quote": "first moment bound and the true threshold",
+    "source_frozen_at": "2026-12-23T10:55:05+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"first moment bound and the true threshold\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-05.pdf",
+    "volume_pdf_sha256": "5b1aac5771c9debb6f7c019834204ed3159f50c4604f8df3817b8d1ffc6788a4",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+      "volume": "E",
+      "cell": "QGB-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "一阶矩给出的不可满足充分条件约为 m > n·2^k ln 2，而随机 k-公式的经验阈值远低于此；如何用二阶矩或更锐利的局部引理缩小差距，E 卷声明其计数框架不提供。",
+    "statement_en": "The first-moment sufficient condition for unsatisfiability is about m > n·2^k ln 2, while empirical thresholds for random k-clause formulas are far lower; closing the gap needs a second moment or a sharper local lemma, which the counting framework does not provide.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"first moment bound and the true threshold\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-03 @8a042586; text track ATT-05",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-03: prove a sharper threshold bound or exhibit a verified counterexample.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof closing or quantitatively narrowing the gap between the first-moment bound and the true threshold, with explicit constants, or a verified disproof of a stated bound.",
+      "acceptance_sha256": "a2e03a36886c85ce92dff7c505d7fd6bb120936b20f5d8e3bac1579e994c0188",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample artifact for the gap"
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-05.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "first moment bound and the true threshold",
+          "sha256": "e5f94881a35ad7b5a47d75ba519ff7c1f0e793a5086162f570e30d44e5121027"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-23T10:58:56+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus intake batch; QGB-03 at ATT-05:8a042586; routed mathematics; material debt: true (missing no proof or counterexample artifact for the gap)."
+    }
+  ]
+}

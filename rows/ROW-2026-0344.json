@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0344",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-10: J §N N.7 — algorithmising Theorem 3 / counting characterisation",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "判定给定偏序是否 rigid 可在多项式时间内完成（计算自同构群）；但把 Theorem 3 从“存在不变线性扩张 iff rigid”推进到“对称弱序的轨道分裂为 k 个层集”的计数刻画，J 卷未做。",
+    "statement_en": "Deciding whether a given partial order is rigid can be done in polynomial time; extending Theorem 3 from “an invariant linear extension exists iff rigid” to a counting characterisation of “a symmetric weak order whose orbits split into k level sets” is not done.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-10.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"N.7 Open problem two (algorithmising Theorem 3)\"",
+    "source_quote": "N.7 Open problem two (algorithmising Theorem 3)",
+    "source_frozen_at": "2026-12-23T10:55:05+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-10.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"N.7 Open problem two (algorithmising Theorem 3)\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-10.pdf",
+    "volume_pdf_sha256": "d4b65265a5348e1185549e517105f31568bca93672f73894100ae2d8b4b3c8d5",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+      "volume": "J",
+      "cell": "QGB-10"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "判定给定偏序是否 rigid 可在多项式时间内完成（计算自同构群）；但把 Theorem 3 从“存在不变线性扩张 iff rigid”推进到“对称弱序的轨道分裂为 k 个层集”的计数刻画，J 卷未做。",
+    "statement_en": "Deciding whether a given partial order is rigid can be done in polynomial time; extending Theorem 3 from “an invariant linear extension exists iff rigid” to a counting characterisation of “a symmetric weak order whose orbits split into k level sets” is not done.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-10.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd:\"N.7 Open problem two (algorithmising Theorem 3)\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-10 @8a042586; text track ATT-10",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-10: algorithmise Theorem 3 and give a counting characterization.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An algorithm or counting characterization of symmetric weak orders whose orbits split into k level sets, with proof and complexity statement.",
+      "acceptance_sha256": "f304f2ed38ea9f856d0abf3ac575dddbad5adb2223c3ac141b1222260dbe1e6f",
+      "material_debt": true,
+      "missing": [
+        "no algorithm/counting characterization artifact"
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-10.md@8a042586a846c2b1cdb5664eecfde2660c9b4afd",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "N.7 Open problem two (algorithmising Theorem 3)",
+          "sha256": "a1aa30e01b1ab51d6bc3391106466399ae53a68aeb4d30e4ef5775133771020f"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-23T10:58:56+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus intake batch; QGB-10 at ATT-10:8a042586; routed mathematics; material debt: true (missing no algorithm/counting characterization artifact)."
+    }
+  ]
+}
