@@ -18,7 +18,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import method_gate as mg
 
 SCHEMA = 'aml-method-gate/v1'
 ALLOWED_RE = re.compile(
@@ -111,8 +110,21 @@ def run_check_submission(root):
     return 'HUMAN_QUEUE', 'unexpected check_submission.py exit %d' % p.returncode, out
 
 
+_MG = None
+
+
+def _load_method_gate():
+    """Import PR-side method_gate only after whitelist validation has passed."""
+    global _MG
+    if _MG is None:
+        import method_gate as loaded
+        _MG = loaded
+    return _MG
+
+
 def verify_one(root, rel, timeout):
     """Return (verdict, messages, info)."""
+    mg = _load_method_gate()
     origin_p = os.path.join(root, 'submissions', rel.replace('/', os.sep), 'origin.json')
     judge_p = os.path.join(root, 'submissions', rel.replace('/', os.sep), 'judge.json')
     if not os.path.isfile(origin_p):
@@ -155,6 +167,7 @@ def verify_one(root, rel, timeout):
 
 
 def selftest():
+    mg = _load_method_gate()
     good = 'submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md'
     ok, _r, paths, rels = validate_changes([('A', good)])
     assert ok and rels == ['ROW-2026-0304/method-costas-t1-checkpoint']
