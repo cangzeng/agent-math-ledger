@@ -93,7 +93,7 @@ def width(up):
     lt = lt_masks(up)
     best = 1
     for s in range(1, 1 << n):
-        c = s.bit_count()
+        c = bin(s).count("1")
         if c <= best:
             continue
         ok = True
