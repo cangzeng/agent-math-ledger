@@ -45,12 +45,9 @@ def api_request(repo, token, method, path, data=None, timeout=30):
         return ex.code, parsed
 
 
-def resolve_open_pr(repo, token, head_sha, base_branch=None):
-    status, data = api_request(repo, token, 'GET', '/repos/%s/commits/%s/pulls' % (repo, head_sha))
-    if status != 200 or not isinstance(data, list):
-        return None
-    candidates = []
-    for pr in data:
+def _pick_pr(candidates, head_sha, base_branch=None):
+    picked = []
+    for pr in candidates:
         if not isinstance(pr, dict):
             continue
         if pr.get('state') != 'open':
@@ -59,11 +56,33 @@ def resolve_open_pr(repo, token, head_sha, base_branch=None):
             continue
         if base_branch and (pr.get('base') or {}).get('ref') != base_branch:
             continue
-        candidates.append(pr)
-    if not candidates:
+        picked.append(pr)
+    if not picked:
         return None
-    candidates.sort(key=lambda x: x.get('number', 0))
-    return candidates[0]
+    picked.sort(key=lambda x: x.get('number', 0))
+    return picked[0]
+
+
+def resolve_open_pr(repo, token, head_sha, base_branch=None):
+    # Fork head commits often are not reachable through the base repo's
+    # commits/{sha}/pulls endpoint; fall back to listing open PRs and matching
+    # the head SHA directly.
+    status, data = api_request(repo, token, 'GET', '/repos/%s/commits/%s/pulls' % (repo, head_sha))
+    if status == 200 and isinstance(data, list):
+        pr = _pick_pr(data, head_sha, base_branch)
+        if pr:
+            return pr
+    all_open = []
+    for page in range(1, 6):
+        status, data = api_request(
+            repo, token, 'GET',
+            '/repos/%s/pulls?state=open&per_page=100&page=%d' % (repo, page))
+        if status != 200 or not isinstance(data, list):
+            return None
+        all_open.extend(data)
+        if len(data) < 100:
+            break
+    return _pick_pr(all_open, head_sha, base_branch)
 
 
 def list_pr_files(repo, token, number):
