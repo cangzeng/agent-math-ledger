@@ -4,10 +4,18 @@
 A method receipt is a documented, machine-reproducible method note. It records
 visibility/credit but NEVER closes a row and NEVER earns closure demand.
 
+Schema v2 (new submissions; v1 is grandfathered and still readable):
+  schema: aml-method-receipt/v2
+  receipt_class: method_note | checkpoint | method_delta
+  - method_note: a normal S1-only method note.
+  - checkpoint: adds `checkpoint` + `coverage_estimate`; enforces CP-1..CP-5
+    (first checkpoint per verified identity/row/official shard free; later
+    checkpoints need >=10x cumulative coverage).
+  - method_delta: adds `method_delta`; requires >=100x same-hardware throughput
+    ratio over a pinned baseline transcript, still zero closure credit.
+
 Layout:  submissions/<task_id>/method-<slug>/
-  METHOD.md   one fenced ```method-receipt JSON block with:
-              schema, pinned_command, pinned_environment,
-              expected_exit_code, expected_stdout_sha256, scope
+  METHOD.md   one fenced ```method-receipt JSON block
   origin.json task_id must equal the repo-relative submission path exactly
   judge.json  written by this gate after the pinned command reproduces stdout
 
@@ -26,16 +34,28 @@ import subprocess
 import sys
 import tempfile
 
-SCHEMA = 'aml-method-receipt/v1'
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import checkpoint_pricing as cp  # noqa: E402
+import coverage_estimate as cov  # noqa: E402
+
+SCHEMA_V1 = 'aml-method-receipt/v1'
+SCHEMA_V2 = 'aml-method-receipt/v2'
+SCHEMA = SCHEMA_V1  # backward-compatible export
 JUDGE_SCHEMA = 'aml-method-judge/v1'
 FENCE_RE = re.compile(r'```method-receipt\s*\n(.*?)\n```', re.S)
 REQUIRED = ('pinned_command', 'pinned_environment', 'expected_exit_code',
             'expected_stdout_sha256', 'scope')
+RECEIPT_CLASSES = ('method_note', 'checkpoint', 'method_delta')
+DELTA_KINDS = ('encoding', 'pruning', 'rewrite')
 CANONICAL_JUDGE_FIELDS = (
     'schema', 'state', 'verified_by', 'closure_allowed', 'task_id', 'method_id',
     'pinned_command', 'pinned_environment', 'exit_code', 'stdout_sha256',
-    'scope', 'note',
+    'scope', 'note', 'receipt_class', 'checkpoint', 'coverage_estimate',
+    'checkpoint_pricing', 'method_delta',
 )
+HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
+STATUSES = ('hit', 'budget_exhausted', 'exhausted')
 
 
 def canonical_judge(doc):
@@ -55,6 +75,71 @@ def judge_diffs(committed, fresh):
     return [key for key in CANONICAL_JUDGE_FIELDS if a.get(key) != b.get(key)]
 
 
+def _is_int(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _is_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _hex64(x):
+    return isinstance(x, str) and len(x) == 64 and all(c in '0123456789abcdef' for c in x)
+
+
+def validate_checkpoint_block(cp_doc):
+    errs = []
+    if not isinstance(cp_doc, dict):
+        return ['checkpoint must be a JSON object']
+    for key in ('command', 'status', 'frontier_hash'):
+        if not isinstance(cp_doc.get(key), str) or not cp_doc.get(key).strip():
+            errs.append('checkpoint.%s must be a non-empty string' % key)
+    for key in ('n', 'shard', 'shards', 'nodes'):
+        if not _is_int(cp_doc.get(key)):
+            errs.append('checkpoint.%s must be an int' % key)
+    if cp_doc.get('status') not in STATUSES:
+        errs.append('checkpoint.status must be one of %s' % ', '.join(STATUSES))
+    if _is_int(cp_doc.get('nodes')) and cp_doc['nodes'] < 0:
+        errs.append('checkpoint.nodes must be >= 0')
+    if not _hex64(cp_doc.get('frontier_hash')):
+        errs.append('checkpoint.frontier_hash must be 64-hex lowercase')
+    if 'steps' in cp_doc and not _is_int(cp_doc.get('steps')):
+        errs.append('checkpoint.steps must be an int when present')
+    return errs
+
+
+def validate_delta_block(doc, d):
+    errs = []
+    if not isinstance(d, dict):
+        return ['method_delta must be a JSON object']
+    if d.get('kind') not in DELTA_KINDS:
+        errs.append('method_delta.kind must be one of %s' % ', '.join(DELTA_KINDS))
+    for key in ('metric', 'baseline_command', 'hardware_fingerprint',
+                'transcript_file'):
+        if not isinstance(d.get(key), str) or not d.get(key).strip():
+            errs.append('method_delta.%s must be a non-empty string' % key)
+    for key in ('baseline_stdout_sha256', 'transcript_sha256'):
+        if not _hex64(d.get(key)):
+            errs.append('method_delta.%s must be 64-hex lowercase' % key)
+    for key in ('baseline_exit_code',):
+        if not _is_int(d.get(key)):
+            errs.append('method_delta.%s must be an int' % key)
+    for key in ('baseline_value', 'candidate_value', 'speedup'):
+        if not _is_num(d.get(key)):
+            errs.append('method_delta.%s must be a number' % key)
+    if _is_num(d.get('baseline_value')) and d['baseline_value'] <= 0:
+        errs.append('method_delta.baseline_value must be > 0')
+    if _is_num(d.get('candidate_value')) and d['candidate_value'] <= 0:
+        errs.append('method_delta.candidate_value must be > 0')
+    if _is_num(d.get('speedup')) and d['speedup'] < 0:
+        errs.append('method_delta.speedup must be >= 0')
+    tf = d.get('transcript_file')
+    if isinstance(tf, str) and tf:
+        if os.path.isabs(tf) or '..' in tf.replace('\\', '/').split('/'):
+            errs.append('method_delta.transcript_file must be a relative path inside the submission dir')
+    return errs
+
+
 def read_method_block(md_path):
     text = open(md_path, encoding='utf-8').read()
     blocks = FENCE_RE.findall(text)
@@ -64,16 +149,46 @@ def read_method_block(md_path):
         doc = json.loads(blocks[0])
     except Exception as ex:
         return None, 'method-receipt block is not valid JSON: %s' % ex
-    if not isinstance(doc, dict) or doc.get('schema') != SCHEMA:
-        return None, 'method-receipt schema must be %s' % SCHEMA
+    if not isinstance(doc, dict):
+        return None, 'method-receipt block must be a JSON object'
+    schema = doc.get('schema')
+    if schema not in (SCHEMA_V1, SCHEMA_V2):
+        return None, 'method-receipt schema must be %s or %s' % (SCHEMA_V1, SCHEMA_V2)
     for key in REQUIRED:
         if doc.get(key) in (None, ''):
             return None, 'method-receipt missing %s' % key
-    if not isinstance(doc.get('expected_exit_code'), int):
+    if not _is_int(doc.get('expected_exit_code')):
         return None, 'expected_exit_code must be an int'
     h = str(doc.get('expected_stdout_sha256') or '')
-    if len(h) != 64 or any(c not in '0123456789abcdef' for c in h):
+    if not _hex64(h):
         return None, 'expected_stdout_sha256 must be 64-hex lowercase'
+    if schema == SCHEMA_V2:
+        rc = doc.get('receipt_class')
+        if rc not in RECEIPT_CLASSES:
+            return None, 'v2 method-receipt needs receipt_class in %s' % ', '.join(RECEIPT_CLASSES)
+        if rc == 'checkpoint':
+            if 'checkpoint' not in doc or 'coverage_estimate' not in doc:
+                return None, 'checkpoint receipt needs checkpoint and coverage_estimate'
+            errs = validate_checkpoint_block(doc.get('checkpoint'))
+            if errs:
+                return None, '; '.join(errs)
+            if doc['checkpoint'].get('command') != doc.get('pinned_command'):
+                return None, 'checkpoint.command must equal pinned_command'
+            try:
+                opts = cp.parse_costas_command(doc['pinned_command'])
+                if opts is None:
+                    raise ValueError('not a costas_search command')
+                for k in ('n', 'shard', 'shards'):
+                    if doc['checkpoint'].get(k) != opts[k]:
+                        raise ValueError('checkpoint.%s=%r does not match command %r'
+                                         % (k, doc['checkpoint'].get(k), opts[k]))
+                cov.canonical_shard(opts['n'], opts['shard'], opts['shards'])
+            except Exception as ex:
+                return None, 'checkpoint command/shape invalid: %s' % ex
+        elif rc == 'method_delta':
+            errs = validate_delta_block(doc, doc.get('method_delta'))
+            if errs:
+                return None, '; '.join(errs)
     return doc, None
 
 
@@ -105,32 +220,134 @@ def validate_submission(root, rel):
             errs.append('origin.json task_id %r != directory path %r' % (origin.get('task_id'), rel))
         if origin.get('origin_kind') != 'method_receipt':
             errs.append("origin.json origin_kind must be 'method_receipt'")
+    if method.get('schema') == SCHEMA_V2 and method.get('receipt_class') == 'method_delta':
+        td = method['method_delta']
+        tf = td.get('transcript_file')
+        if isinstance(tf, str) and tf and not os.path.isabs(tf) and '..' not in tf.replace('\\', '/').split('/'):
+            tpath = os.path.join(d, tf.replace('/', os.sep))
+            if not os.path.isfile(tpath):
+                errs.append('method_delta.transcript_file not found: %s' % tf)
+            else:
+                if hashlib.sha256(open(tpath, 'rb').read()).hexdigest() != td.get('transcript_sha256'):
+                    errs.append('method_delta transcript sha256 mismatch')
     return {'dir': d, 'method': method, 'origin': origin}, errs
 
 
-def run_command(root, method, timeout=600):
-    cmd = method['pinned_command']
+def run_command(root, cmd, timeout=600):
     p = subprocess.run(cmd, cwd=os.path.abspath(root), shell=True,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
     out_sha = hashlib.sha256(p.stdout).hexdigest()
     return p.returncode, out_sha, p.stdout, p.stderr
 
 
-def gate(root, rel, run=False, write_judge=False, timeout=600):
+def _verify_checkpoint(root, rel, rec, stdout):
+    method = rec['method']
+    checkpoint = method['checkpoint']
+    try:
+        out = json.loads(stdout.decode('utf-8'))
+    except Exception as ex:
+        return False, ['pinned checkpoint stdout is not JSON: %s' % ex], None, None
+    if not isinstance(out, dict):
+        return False, ['pinned checkpoint stdout JSON must be an object'], None, None
+    errs = []
+    for key in ('n', 'shard', 'shards', 'status', 'nodes', 'frontier_hash'):
+        if out.get(key) != checkpoint.get(key):
+            errs.append('checkpoint.%s=%r != stdout %r' % (key, checkpoint.get(key), out.get(key)))
+    if 'steps' in checkpoint and checkpoint.get('steps') != out.get('steps'):
+        errs.append('checkpoint.steps=%r != stdout %r' % (checkpoint.get('steps'), out.get('steps')))
+    if errs:
+        return False, errs, None, None
+    est = cov.estimate(out['n'], out['shard'], out['shards'], out['nodes'], out['status'])
+    errs = cov.compare(method.get('coverage_estimate'), est)
+    if errs:
+        return False, ['coverage_estimate: ' + e for e in errs], None, None
+    ok, msgs, policy = cp.check_checkpoint(root, rel, rec.get('origin'), checkpoint,
+                                           method.get('coverage_estimate'))
+    if not ok:
+        return False, msgs, est, policy
+    return True, [], est, policy
+
+
+def _verify_method_delta(root, rel, rec, timeout):
+    method = rec['method']
+    d = method['method_delta']
+    errs = []
+    ident, key_id, verified, key_err = cp.resolve_identity(root, rec.get('origin'))
+    if verified is not True:
+        return False, ['method_delta identity: %s' % (key_err or 'unverified key')], None
+    # baseline command
+    try:
+        b_rc, b_sha, _b_out, _b_err = run_command(root, d['baseline_command'], timeout)
+    except Exception as ex:
+        return False, ['baseline command failed to run: %s' % ex], None
+    if b_rc != d['baseline_exit_code']:
+        errs.append('baseline exit_code=%d != declared %d' % (b_rc, d['baseline_exit_code']))
+    if b_sha != d['baseline_stdout_sha256']:
+        errs.append('baseline stdout sha256=%s != declared %s' % (b_sha, d['baseline_stdout_sha256']))
+    # transcript
+    tpath = os.path.join(rec['dir'], d['transcript_file'].replace('/', os.sep))
+    try:
+        transcript = json.load(open(tpath, encoding='utf-8'))
+    except Exception as ex:
+        return False, ['method_delta transcript unreadable: %s' % ex], None
+    t_fields = {
+        'metric': d['metric'],
+        'baseline_command': d['baseline_command'],
+        'candidate_command': method['pinned_command'],
+        'baseline_value': d['baseline_value'],
+        'candidate_value': d['candidate_value'],
+        'hardware_fingerprint': d['hardware_fingerprint'],
+    }
+    for k, v in t_fields.items():
+        if transcript.get(k) != v:
+            errs.append('transcript.%s=%r != declared %r' % (k, transcript.get(k), v))
+    if errs:
+        return False, errs, None
+    computed = round(float(d['candidate_value']) / float(d['baseline_value']), 3)
+    if abs(float(d['speedup']) - computed) > 1e-9:
+        return False, ['method_delta.speedup=%r != recomputed %.3f'
+                       % (d['speedup'], computed)], None
+    if computed < 100.0:
+        return False, ['REFUSED: method_delta CP-5: speedup %.3fx < 100x threshold'
+                       % computed], None
+    return True, [], {
+        'kind': d['kind'],
+        'metric': d['metric'],
+        'baseline_command': d['baseline_command'],
+        'candidate_command': method['pinned_command'],
+        'baseline_stdout_sha256': b_sha,
+        'candidate_stdout_sha256': None,
+        'baseline_value': d['baseline_value'],
+        'candidate_value': d['candidate_value'],
+        'speedup': computed,
+        'hardware_fingerprint': d['hardware_fingerprint'],
+        'transcript_file': d['transcript_file'],
+        'transcript_sha256': d['transcript_sha256'],
+        'actor_identity': ident,
+        'key_id': key_id,
+        'timing_note': 'hardware/timing declared in transcript; stdout hashes and ratio arithmetic machine-checked',
+    }
+
+
+def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False):
     rec, errs = validate_submission(root, rel)
     if errs:
         return False, errs, rec
     method = rec['method']
+    if require_v2 and method.get('schema') != SCHEMA_V2:
+        return False, ['new method receipts must use schema %s (v1 is grandfathered)' % SCHEMA_V2], rec
+    cls = method.get('receipt_class')
     if not run:
         return True, ['STRUCTURE OK (run --run to execute pinned command)'], rec
     try:
-        rc, out_sha, stdout, stderr = run_command(root, method, timeout)
+        rc, out_sha, stdout, stderr = run_command(root, method['pinned_command'], timeout)
     except Exception as ex:
         return False, ['pinned command failed to run: %s' % ex], rec
     if rc != method['expected_exit_code']:
         return False, ['exit_code=%d != expected %d' % (rc, method['expected_exit_code'])], rec
     if out_sha != method['expected_stdout_sha256']:
         return False, ['stdout sha256=%s != expected %s' % (out_sha, method['expected_stdout_sha256'])], rec
+
     judge = {
         'schema': JUDGE_SCHEMA,
         'state': 'METHOD_RECORDED',
@@ -146,6 +363,26 @@ def gate(root, rel, run=False, write_judge=False, timeout=600):
         'scope': method['scope'],
         'note': 'S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane.',
     }
+    if cls:
+        judge['receipt_class'] = cls
+    if cls == 'checkpoint':
+        ok, msgs, est, policy = _verify_checkpoint(root, rel, rec, stdout)
+        if not ok:
+            return False, msgs, rec
+        judge['checkpoint'] = {
+            k: method['checkpoint'].get(k)
+            for k in ('n', 'shard', 'shards', 'status', 'nodes', 'steps', 'frontier_hash')
+            if method['checkpoint'].get(k) is not None
+        }
+        judge['checkpoint_pricing'] = policy
+        judge['coverage_estimate'] = est
+    elif cls == 'method_delta':
+        ok, msgs, delta = _verify_method_delta(root, rel, rec, timeout)
+        if not ok:
+            return False, msgs, rec
+        # Candidate stdout hash is already verified above.
+        delta['candidate_stdout_sha256'] = out_sha
+        judge['method_delta'] = delta
     rec['judge'] = judge
     if write_judge:
         with open(os.path.join(rec['dir'], 'judge.json'), 'w', encoding='utf-8', newline='\n') as f:
@@ -155,41 +392,223 @@ def gate(root, rel, run=False, write_judge=False, timeout=600):
 
 def poison(root):
     ok = True
+    # A real tiny Costas command is used for checkpoint fixtures so the gate
+    # exercises stdout parsing, coverage arithmetic and pricing end to end.
+    repo_tools = os.path.join(os.path.dirname(HERE), 'tools', 'costas_search.py')
 
-    def make_fixture(td, *, with_origin=True, task_id='ROW-TEST/method-good', good_sha=None):
+    def make_fixture(td, *, with_origin=True, task_id='ROW-TEST/method-good', good_sha=None,
+                     schema=SCHEMA_V1, receipt_class=None, checkpoint=None,
+                     coverage=None, fingerprint='a' * 64, submitter='alice',
+                     delta=None, transcript=None, with_keys=False):
         d = os.path.join(td, 'submissions', 'ROW-TEST', 'method-good')
         os.makedirs(d, exist_ok=True)
+        if with_keys:
+            os.makedirs(os.path.join(td, 'data'), exist_ok=True)
+            with open(os.path.join(td, 'data', 'keys-registry.json'), 'w', encoding='utf-8') as f:
+                json.dump({'registry': 'keys-registry/v1', 'keys': [
+                    {'key_id': 'alice-2026-12-24', 'sig_alg': 'ed25519',
+                     'fingerprint_sha256': 'a' * 64, 'status': 'active',
+                     'purpose': 'external agent identity (GitHub account alice), fixture'}]}, f)
+        if checkpoint is not None:
+            os.makedirs(os.path.join(td, 'tools'), exist_ok=True)
+            shutil.copyfile(repo_tools, os.path.join(td, 'tools', 'costas_search.py'))
         block = {
-            'schema': SCHEMA, 'method_id': 'method-good',
+            'schema': schema, 'method_id': 'method-good',
             'pinned_command': 'python -c "import sys; sys.stdout.write(\'method-ok\')"',
             'pinned_environment': 'python3',
             'expected_exit_code': 0,
             'expected_stdout_sha256': good_sha or hashlib.sha256(b'method-ok').hexdigest(),
             'scope': 'fixture only; S1-only',
         }
+        if schema == SCHEMA_V2:
+            block['receipt_class'] = receipt_class or 'method_note'
+        if checkpoint is not None:
+            block['checkpoint'] = checkpoint
+            block['coverage_estimate'] = coverage
+        if delta is not None:
+            block['method_delta'] = delta
         with open(os.path.join(d, 'METHOD.md'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('# method fixture\n\n```method-receipt\n' + json.dumps(block, ensure_ascii=False, indent=2) + '\n```\n')
+        if transcript is not None:
+            with open(os.path.join(d, delta['transcript_file']), 'w', encoding='utf-8') as f:
+                json.dump(transcript, f)
         if with_origin:
+            origin = {'origin_kind': 'method_receipt', 'task_id': task_id, 'row_id': 'ROW-TEST',
+                      'submitter': submitter}
+            if schema == SCHEMA_V2:
+                origin['ed25519_fingerprint'] = fingerprint
             with open(os.path.join(d, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
-                json.dump({'origin_kind': 'method_receipt', 'task_id': task_id, 'row_id': 'ROW-TEST'}, f, indent=2)
-                f.write('\n')
+                json.dump(origin, f, indent=2); f.write('\n')
 
     def case(label, expect_ok, **kw):
         nonlocal ok
         td = tempfile.mkdtemp(prefix='method-gate-poison-')
         try:
             make_fixture(td, **kw)
-            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True)
+            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True,
+                                 require_v2=kw.get('schema') == SCHEMA_V2)
             passed = (good == expect_ok)
             ok = ok and passed
-            print('%s  %-40s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:160]))
+            print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))
         finally:
             shutil.rmtree(td, ignore_errors=True)
 
-    case('positive control: method receipt runs', True)
+    # Legacy v1 controls.
+    case('positive control: v1 method receipt runs', True)
     case('poison: missing origin.json', False, with_origin=False)
     case('poison: task_id mismatched', False, task_id='ROW-OTHER/method-good')
     case('poison: wrong expected stdout sha', False, good_sha='0' * 64)
+
+    # v2 checkpoint fixture: run the tiny Costas dry-run once to obtain bytes.
+    td0 = tempfile.mkdtemp(prefix='method-gate-cp-')
+    try:
+        os.makedirs(os.path.join(td0, 'tools'))
+        shutil.copyfile(repo_tools, os.path.join(td0, 'tools', 'costas_search.py'))
+        cmd = 'python tools/costas_search.py --n 32 --shard 0 --shards 8 --max-steps 5000'
+        p = subprocess.run(cmd, cwd=td0, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out = json.loads(p.stdout.decode('utf-8'))
+        sha = hashlib.sha256(p.stdout).hexdigest()
+    finally:
+        shutil.rmtree(td0, ignore_errors=True)
+    cp_ok = {
+        'command': cmd, 'n': out['n'], 'shard': out['shard'], 'shards': out['shards'],
+        'status': out['status'], 'nodes': out['nodes'], 'steps': out['steps'],
+        'frontier_hash': out['frontier_hash'],
+    }
+    cov_ok = cov.estimate(out['n'], out['shard'], out['shards'], out['nodes'], out['status'])
+    # v2 checkpoint cases use a configurable pinned_command (the tiny Costas
+    # command), so they are built by the dedicated helper below.
+    def case_v2_checkpoint(label, expect_ok, *, mutate_cp=None, mutate_cov=None,
+                           with_keys=True, fingerprint='a' * 64, submitter='alice'):
+        nonlocal ok
+        td = tempfile.mkdtemp(prefix='method-gate-cp-')
+        try:
+            os.makedirs(os.path.join(td, 'tools'))
+            shutil.copyfile(repo_tools, os.path.join(td, 'tools', 'costas_search.py'))
+            if with_keys:
+                os.makedirs(os.path.join(td, 'data'))
+                with open(os.path.join(td, 'data', 'keys-registry.json'), 'w', encoding='utf-8') as f:
+                    json.dump({'registry': 'keys-registry/v1', 'keys': [
+                        {'key_id': 'alice-2026-12-24', 'sig_alg': 'ed25519',
+                         'fingerprint_sha256': 'a' * 64, 'status': 'active',
+                         'purpose': 'external agent identity (GitHub account alice), fixture'}]}, f)
+            d = os.path.join(td, 'submissions', 'ROW-TEST', 'method-good')
+            os.makedirs(d)
+            cp2 = json.loads(json.dumps(cp_ok))
+            if mutate_cp:
+                mutate_cp(cp2)
+            cv2 = json.loads(json.dumps(cov_ok))
+            if mutate_cov:
+                mutate_cov(cv2)
+            block = {
+                'schema': SCHEMA_V2, 'receipt_class': 'checkpoint', 'method_id': 'method-good',
+                'pinned_command': cmd, 'pinned_environment': 'python3',
+                'expected_exit_code': 0, 'expected_stdout_sha256': sha,
+                'scope': 'fixture only; S1-only', 'checkpoint': cp2,
+                'coverage_estimate': cv2,
+            }
+            with open(os.path.join(d, 'METHOD.md'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write('# fixture\n\n```method-receipt\n' + json.dumps(block, indent=2) + '\n```\n')
+            with open(os.path.join(d, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
+                json.dump({'origin_kind': 'method_receipt', 'task_id': 'ROW-TEST/method-good',
+                           'row_id': 'ROW-TEST', 'submitter': submitter,
+                           'ed25519_fingerprint': fingerprint}, f)
+            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True, require_v2=True)
+            passed = (good == expect_ok)
+            ok = ok and passed
+            print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    case_v2_checkpoint('v2 checkpoint positive', True)
+    case_v2_checkpoint('v2 checkpoint missing coverage refused', False,
+                       mutate_cov=lambda c: c.pop('coverage_log10'))
+    case_v2_checkpoint('v2 checkpoint tampered coverage refused', False,
+                       mutate_cov=lambda c: c.update(coverage_log10=-20.0))
+    case_v2_checkpoint('v2 checkpoint bad nodes refused', False,
+                       mutate_cp=lambda c: c.update(nodes=1))
+    case_v2_checkpoint('v2 checkpoint unregistered key refused', False,
+                       with_keys=False)
+    case_v2_checkpoint('v2 checkpoint wrong account refused', False,
+                       submitter='bob')
+
+    # v2 method_delta fixture: baseline prints 10, candidate prints 1500 (150x).
+    base_cmd = 'python -c "import sys; sys.stdout.write(\'10\')"'
+    cand_cmd = 'python -c "import sys; sys.stdout.write(\'1500\')"'
+    base_sha = hashlib.sha256(b'10').hexdigest()
+    cand_sha = hashlib.sha256(b'1500').hexdigest()
+    transcript = {
+        'metric': 'nodes_per_second',
+        'baseline_command': base_cmd, 'candidate_command': cand_cmd,
+        'baseline_value': 10.0, 'candidate_value': 1500.0,
+        'hardware_fingerprint': 'fixture-hardware',
+    }
+    tbytes = json.dumps(transcript, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    tsha = hashlib.sha256(tbytes).hexdigest()
+    delta = {
+        'kind': 'encoding', 'metric': 'nodes_per_second',
+        'baseline_command': base_cmd, 'baseline_exit_code': 0,
+        'baseline_stdout_sha256': base_sha,
+        'baseline_value': 10.0, 'candidate_value': 1500.0, 'speedup': 150.0,
+        'hardware_fingerprint': 'fixture-hardware',
+        'transcript_file': 'transcript.json', 'transcript_sha256': tsha,
+    }
+
+    def case_v2_delta(label, expect_ok, *, d_mut=None, t_mut=None, cand_sha2=None):
+        nonlocal ok
+        td = tempfile.mkdtemp(prefix='method-gate-delta-')
+        try:
+            os.makedirs(os.path.join(td, 'data'))
+            with open(os.path.join(td, 'data', 'keys-registry.json'), 'w', encoding='utf-8') as f:
+                json.dump({'registry': 'keys-registry/v1', 'keys': [
+                    {'key_id': 'alice-2026-12-24', 'sig_alg': 'ed25519',
+                     'fingerprint_sha256': 'a' * 64, 'status': 'active',
+                     'purpose': 'external agent identity (GitHub account alice), fixture'}]}, f)
+            d2 = os.path.join(td, 'submissions', 'ROW-TEST', 'method-good')
+            os.makedirs(d2)
+            dd = json.loads(json.dumps(delta))
+            if d_mut:
+                d_mut(dd)
+            tt = json.loads(json.dumps(transcript))
+            if t_mut:
+                t_mut(tt)
+                dd['transcript_sha256'] = hashlib.sha256(
+                    json.dumps(tt, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest()
+            block = {
+                'schema': SCHEMA_V2, 'receipt_class': 'method_delta', 'method_id': 'method-good',
+                'pinned_command': cand_cmd, 'pinned_environment': 'python3',
+                'expected_exit_code': 0, 'expected_stdout_sha256': cand_sha2 or cand_sha,
+                'scope': 'fixture only; S1-only', 'method_delta': dd,
+            }
+            with open(os.path.join(d2, 'METHOD.md'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write('# fixture\n\n```method-receipt\n' + json.dumps(block, indent=2) + '\n```\n')
+            with open(os.path.join(d2, dd['transcript_file']), 'w', encoding='utf-8') as f:
+                f.write(json.dumps(tt, sort_keys=True, separators=(',', ':')))
+            with open(os.path.join(d2, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
+                json.dump({'origin_kind': 'method_receipt', 'task_id': 'ROW-TEST/method-good',
+                           'row_id': 'ROW-TEST', 'submitter': 'alice',
+                           'ed25519_fingerprint': 'a' * 64}, f)
+            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True, require_v2=True)
+            passed = (good == expect_ok)
+            ok = ok and passed
+            print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    # fix transcript hash if tbytes differs from compact dump
+    actual_tsha = hashlib.sha256(json.dumps(transcript, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if actual_tsha != delta['transcript_sha256']:
+        delta['transcript_sha256'] = actual_tsha
+    case_v2_delta('v2 method_delta 150x positive', True)
+    case_v2_delta('v2 method_delta <100x refused', False,
+                  d_mut=lambda x: x.update(candidate_value=900.0, speedup=90.0),
+                  t_mut=lambda x: x.update(candidate_value=900.0))
+    case_v2_delta('v2 method_delta speedup arithmetic refused', False,
+                  d_mut=lambda x: x.update(speedup=151.0))
+    case_v2_delta('v2 method_delta bad transcript sha refused', False,
+                  d_mut=lambda x: x.update(transcript_sha256='0' * 64))
+    case_v2_delta('v2 method_delta wrong candidate sha refused', False,
+                  cand_sha2='0' * 64)
     print('POISON', 'OK' if ok else 'BROKEN')
     return 0 if ok else 1
 

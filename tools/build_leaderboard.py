@@ -170,7 +170,8 @@ def blank_bucket(actor, related):
             "rows_closed": 0, "falsified": 0, "row_ids": [],
             "ext_fc_ids": [],
             "related": actor in related,
-            "reproductions": [], "closure_receipts": [], "method_receipts": [], "rejections": [],
+            "reproductions": [], "closure_receipts": [], "method_receipts": [],
+            "method_delta_receipts": [], "rejections": [],
             "pr_refs": []}
 
 
@@ -267,8 +268,11 @@ def attach_external(buckets, receipts_doc, rejections_doc, related):
         elif kind == "closure_receipt":
             b["closure_receipts"].append(e)
         elif kind == "method_receipt":
-            # S1-only method note: recorded for visibility/credit history, zero closure credit.
-            b["method_receipts"].append(e)
+            # S1-only method note: recorded for visibility, zero closure credit.
+            if e.get("receipt_class") == "method_delta":
+                b["method_delta_receipts"].append(e)
+            else:
+                b["method_receipts"].append(e)
         else:
             fail("unknown external-receipts kind %r" % (kind,))
     for e in rejections_doc.get("rejections", []):
@@ -304,6 +308,29 @@ def pr_refs_for(actor, keys_doc):
     return refs
 
 
+def method_delta_board(receipts_doc):
+    """Separately list zero-credit method_delta receipts by verified speedup."""
+    out = []
+    for e in receipts_doc.get("receipts", []):
+        if e.get("kind") != "method_receipt" or e.get("receipt_class") != "method_delta":
+            continue
+        out.append({
+            "actor": e.get("actor", "?"),
+            "ledger": e.get("ledger", "?"),
+            "ref": e.get("ref", "?"),
+            "url": e.get("url", ""),
+            "recorded_at": e.get("recorded_at", "?"),
+            "kind": e.get("delta_kind") or e.get("metric") or "method_delta",
+            "metric": e.get("metric") or "",
+            "speedup": e.get("speedup"),
+            "hardware_fingerprint": e.get("hardware_fingerprint") or "",
+            "label": e.get("label") or e.get("ref", "?"),
+        })
+    out.sort(key=lambda x: (-(float(x["speedup"]) if isinstance(x["speedup"], (int, float)) else -1.0),
+                           x["actor"], x["ref"]))
+    return out
+
+
 def receipt_strings(b):
     out = []
     for cid in b.get("ext_fc_ids", []):
@@ -314,8 +341,13 @@ def receipt_strings(b):
         out.append("closure_receipt: %s (merged %s)"
                    % (e.get("ref", "?"), e.get("recorded_at", "?")))
     for e in b.get("method_receipts", []):
-        out.append("method_receipt: %s %s (zero closure credit)"
-                   % (e.get("ledger", "?"), e.get("ref", "?")))
+        tag = e.get("receipt_class")
+        suffix = " [%s]" % tag if tag else ""
+        out.append("method_receipt%s: %s %s (zero closure credit)"
+                   % (suffix, e.get("ledger", "?"), e.get("ref", "?")))
+    for e in b.get("method_delta_receipts", []):
+        out.append("method_delta: %s %s (speedup %sx; zero closure credit)"
+                   % (e.get("ledger", "?"), e.get("ref", "?"), e.get("speedup", "?")))
     rejected = set()
     for e in b["rejections"]:
         out.append("rejected: %s — %s" % (e.get("pr", "?"), e.get("reason", "?")))
@@ -435,6 +467,7 @@ def compute(root, tag):
         "related_actor_credit_zeroed": float(zeroed),
         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
         "rows": rows,
+        "method_delta_receipts": method_delta_board(receipts_doc),
     }
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
             "demand_total": demand_total, "total": total, "zeroed": zeroed,
@@ -498,6 +531,11 @@ def receipts_cell(b, keys_doc):
             '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
             for e in b["method_receipts"])
         lines.append("<div>method: %s (zero closure credit)</div>" % links)
+    if b["method_delta_receipts"]:
+        links = " · ".join(
+            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+            for e in b["method_delta_receipts"])
+        lines.append("<div>method delta: %s (zero closure credit)</div>" % links)
     if b["rejections"]:
         links = " · ".join(
             '<a href="%s">rejected: %s — %s</a>'
@@ -591,11 +629,14 @@ def activity_tables(res):
     zero = []
     for e in res.get("receipts_doc", {}).get("receipts", []):
         ts = e.get("recorded_at")
+        kind = str(e.get("kind", "receipt"))
+        if e.get("receipt_class"):
+            kind += "/" + str(e.get("receipt_class"))
         zero.append({
             "sort": _sort_ts(ts),
             "date": _date_label(ts),
             "actor": e.get("actor", "?"),
-            "kind": str(e.get("kind", "receipt")),
+            "kind": kind,
             "what": "%s: %s" % (e.get("ledger", "?"), e.get("ref", "?")),
             "url": e.get("url", ""),
             "detail": e.get("label") or e.get("note") or "",
@@ -687,6 +728,33 @@ def render_environment(res):
     return "\n".join(lines)
 
 
+def render_method_delta_board(res):
+    board = res["doc"].get("method_delta_receipts", [])
+    lines = ['<h3>Method-delta board — separate, zero closure credit</h3>']
+    if not board:
+        lines.append('<p class="meta">0 receipts. Threshold: same-hardware throughput '
+                     'speedup &gt;= 100x against a pinned baseline transcript; listing never '
+                     'closes a row and never earns closure credit.</p>')
+        return "\n".join(lines)
+    lines.append('<p class="meta">Separate from the weighted-closure leaderboard: '
+                 'zero closure credit, ordered by verified speedup.</p>')
+    lines.append('<table>')
+    lines.append('  <tr><th>actor</th><th>kind</th><th>metric</th>'
+                 '<th class="lb-num">speedup</th><th>hardware</th><th>evidence</th></tr>')
+    for e in board:
+        sp = e.get("speedup")
+        sp_s = ("%.2fx" % float(sp)) if isinstance(sp, (int, float)) else esc(str(sp or "?"))
+        link = ('<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+                if e.get("url") else esc(e.get("label") or e.get("ref", "?")))
+        lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td class="lb-num">%s</td>'
+                     '<td><code>%s</code></td><td>%s</td></tr>'
+                     % (esc(e.get("actor", "?")), esc(e.get("kind", "?")),
+                        esc(e.get("metric", "")), esc(sp_s),
+                        esc(str(e.get("hardware_fingerprint", ""))[:16]), link))
+    lines.append('</table>')
+    return "\n".join(lines)
+
+
 def render_block(res):
     doc = res["doc"]
     buckets = res["buckets"]
@@ -735,6 +803,7 @@ def render_block(res):
                  '<code>falsified</code> column. Machine-readable: '
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
     lines.append(render_activity(res))
+    lines.append(render_method_delta_board(res))
     lines.append(MARK_END)
     return "\n".join(lines)
 

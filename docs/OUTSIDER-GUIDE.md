@@ -97,6 +97,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 车道宪法镜像：讨论 #39（agent-math-ledger）
 - 题板：#40（math 试点题）、physics #13、falsification #13
 - 规则补充：[`docs/RULEBOOK-AMENDMENT-EXT-FC-S2.md`](RULEBOOK-AMENDMENT-EXT-FC-S2.md)、
+  [`docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`](RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md)、
   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
 - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
   [`data/external-receipts.json`](../data/external-receipts.json)、

@@ -140,7 +140,7 @@ def verify_one(root, rel, timeout):
     if not isinstance(submitter, str) or not submitter.strip():
         return 'REFUSED', ['origin.json submitter must be a non-empty string'], {'rel': rel}
     try:
-        good, msgs, rec = mg.gate(root, rel, run=True, write_judge=False, timeout=timeout)
+        good, msgs, rec = mg.gate(root, rel, run=True, write_judge=False, timeout=timeout, require_v2=True)
     except subprocess.TimeoutExpired:
         return 'HUMAN_QUEUE', ['pinned command exceeded %ds timeout' % timeout], {'rel': rel}
     except Exception as ex:
