@@ -31,6 +31,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -719,6 +720,14 @@ def _api_get(path, token):
 def _pr_payload(repo, pr_summary, token):
     number = pr_summary["number"]
     detail = _api_get("/repos/%s/pulls/%s" % (repo, number), token)
+    # GitHub computes mergeability lazily; a cold read can return null twice
+    # in a row and then flip from UNKNOWN to MERGEABLE/CONFLICTING.  Wait for
+    # the cached verdict so snapshots do not churn on a transient null.
+    for _ in range(4):
+        if detail.get("mergeable") is not None:
+            break
+        time.sleep(1.5)
+        detail = _api_get("/repos/%s/pulls/%s" % (repo, number), token)
     files_doc = _api_get("/repos/%s/pulls/%s/files?per_page=100" % (repo, number), token)
     head_sha = ((detail.get("head") or {}).get("sha")) or pr_summary.get("head", {}).get("sha") or ""
     checks = []
