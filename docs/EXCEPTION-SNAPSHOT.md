@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-24T08:38:20Z`
-> pinned input sha256: `96a67ef42aea27645766469b05416c6bd48a82ba05e928a6e404f60a56ee5913`
+> as_of: `2026-12-24T16:32:01Z`
+> pinned input sha256: `e93e5b9203cf92f3f1593629ba7a789c5936af2c6952c4a0c722fe3393913415`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -13,8 +13,8 @@
 | 指标 | 数量 |
 |---|---|
 | 开放 PR 合计 | 4 |
-| R1 可合并外部收据 | 3 |
-| R2 检查/规则阻塞 | 1 |
+| R1 可合并外部收据 | 2 |
+| R2 检查/规则阻塞 | 2 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
@@ -37,9 +37,9 @@
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
 | R2 检查/规则阻塞 | math #75 `ROW-2026-0304: S03 1e9-step megacheckpoint method receipt` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
+| R2 检查/规则阻塞 | math #77 `ROW-2026-0304: T1 starter checkpoint method receipt (tinitbig, first submission)` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
 | R1 可合并外部收据 | physics #26 `PHY-0057/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #27 `PHY-0059/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | falsification #24 `FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（1 件）
 

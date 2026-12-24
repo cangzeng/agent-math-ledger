@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-24T08:38:20Z",
+  "captured_at": "2026-12-24T16:32:01Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "a8906d85a29b951b00d9e55ab7273ab3c90a028d",
-      "head_committed_at": "2026-12-24T08:36:40Z",
+      "head_sha": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
+      "head_committed_at": "2026-12-24T14:04:55Z",
       "open_prs": [
         {
           "number": 75,
@@ -20,7 +20,7 @@
           "merge_state": "UNSTABLE",
           "head_sha": "35930aecf75a71c133f67e38d5227130171a769b",
           "created_at": "2026-12-24T07:26:05Z",
-          "updated_at": "2026-12-24T07:28:22Z",
+          "updated_at": "2026-12-24T14:06:38Z",
           "labels": [
             "human-queue"
           ],
@@ -29,6 +29,50 @@
             "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
             "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
             "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+          ],
+          "checks": [
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "method-gate",
+              "status": "COMPLETED",
+              "conclusion": "FAILURE"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 77,
+          "title": "ROW-2026-0304: T1 starter checkpoint method receipt (tinitbig, first submission)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/77",
+          "author": "tinitbig",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "UNSTABLE",
+          "head_sha": "259821c1ce564c3bfdf8e93557278d8f9dac718c",
+          "created_at": "2026-12-24T13:34:42Z",
+          "updated_at": "2026-12-24T14:08:16Z",
+          "labels": [
+            "human-queue"
+          ],
+          "files": [
+            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
+            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/checkpoint-T1.json",
+            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/judge.json",
+            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/origin.json"
           ],
           "checks": [
             {
@@ -84,7 +128,7 @@
           "merge_state": "CLEAN",
           "head_sha": "62c58bc58a0c5089734e27e28ebb49df15d84385",
           "created_at": "2026-12-24T06:54:37Z",
-          "updated_at": "2026-12-24T06:54:37Z",
+          "updated_at": "2026-12-24T14:06:46Z",
           "labels": [],
           "files": [
             "docs/RECEIPT-PHY-0057-EXTERNAL-2026-12-24-hong9great.md"
@@ -102,7 +146,7 @@
           "merge_state": "CLEAN",
           "head_sha": "7ac0a2d8c00f1b78a2b26e1ec0363e238d8ca928",
           "created_at": "2026-12-24T06:54:49Z",
-          "updated_at": "2026-12-24T06:54:49Z",
+          "updated_at": "2026-12-24T14:06:50Z",
           "labels": [],
           "files": [
             "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
@@ -115,36 +159,17 @@
     "falsification": {
       "repo": "cangzeng/falsification-ledger",
       "default_branch": "main",
-      "head_sha": "b8d4fe547ebc164a8778cfb879ca0f3032e307de",
-      "head_committed_at": "2026-12-24T05:11:40Z",
-      "open_prs": [
-        {
-          "number": 24,
-          "title": "FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)",
-          "url": "https://github.com/cangzeng/falsification-ledger/pull/24",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "f374b1c5a231f7d2c7864343e50d2edcc270e54e",
-          "created_at": "2026-12-24T06:51:11Z",
-          "updated_at": "2026-12-24T06:51:11Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-FAL-ASIN-HHC-DAY2-2026-12-24-hong9great.md"
-          ],
-          "checks": []
-        }
-      ],
+      "head_sha": "6c99d57004ceb95d81a857accbcc9744eadc2fb5",
+      "head_committed_at": "2026-12-24T14:07:16Z",
+      "open_prs": [],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "a8906d85a29b951b00d9e55ab7273ab3c90a028d",
+    "head_sha": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
     "rows_count": 356,
-    "rows_digest": "a2ac716c6215bd81eb07aa5e4fd9b3c1e642ffc24b243d13cde2a03bb5e526e9",
+    "rows_digest": "6365de303c02a1e2ea1722d9aeaf9e4199fb76e14e26214a5854f35196d14eda",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",

@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-24T08:38:20Z",
+  "as_of": "2026-12-24T16:32:01Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "96a67ef42aea27645766469b05416c6bd48a82ba05e928a6e404f60a56ee5913",
+    "pinned_input_sha256": "e93e5b9203cf92f3f1593629ba7a789c5936af2c6952c4a0c722fe3393913415",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
@@ -12,8 +12,8 @@
   "counts": {
     "open_pr_total": 4,
     "open_pr_by_class": {
-      "R1": 3,
-      "R2": 1,
+      "R1": 2,
+      "R2": 2,
       "R3": 0,
       "R4": 0,
       "R5": 0,
@@ -94,6 +94,59 @@
       "pending_checks": []
     },
     {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 77,
+      "title": "ROW-2026-0304: T1 starter checkpoint method receipt (tinitbig, first submission)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/77",
+      "author": "tinitbig",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "UNSTABLE",
+      "head_sha": "259821c1ce564c3bfdf8e93557278d8f9dac718c",
+      "labels": [
+        "human-queue"
+      ],
+      "files": [
+        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
+        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/checkpoint-T1.json",
+        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/judge.json",
+        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/origin.json"
+      ],
+      "checks": [
+        {
+          "name": "lean-s2",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "method-gate",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "pre-gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "structure",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
+      "class_id": "R2",
+      "class_label": "检查/规则阻塞",
+      "blocker": "失败检查：method-gate: FAILURE",
+      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
+      "cost": "1 次作者改写 + 1 次 CI 复跑",
+      "failed_checks": [
+        "method-gate: FAILURE"
+      ],
+      "pending_checks": []
+    },
+    {
       "repo_key": "physics",
       "repo": "cangzeng/agent-physics-ledger",
       "number": 26,
@@ -132,31 +185,6 @@
       "labels": [],
       "files": [
         "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
-      ],
-      "checks": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "falsification",
-      "repo": "cangzeng/falsification-ledger",
-      "number": 24,
-      "title": "FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)",
-      "url": "https://github.com/cangzeng/falsification-ledger/pull/24",
-      "author": "hong9great",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "f374b1c5a231f7d2c7864343e50d2edcc270e54e",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-FAL-ASIN-HHC-DAY2-2026-12-24-hong9great.md"
       ],
       "checks": [],
       "checks_text": "无 check",
