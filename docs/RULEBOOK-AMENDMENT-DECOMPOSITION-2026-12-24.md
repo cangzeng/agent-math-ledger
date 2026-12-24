@@ -17,6 +17,15 @@ PROPOSED  --machine C1..C7 green-->  VALIDATED  --registrar merge into COMPUTE d
 - `OFFICIAL`：仅当 registrar 把新分片表并入对应 `docs/COMPUTE-<row_id>.md` 后成立。**VALIDATED 不是 OFFICIAL**：不改变 row 状态，不产生 demand/credit，不可被预约，不可挂 checkpoint；judge 固定写 `reservable=false`、`checkpoint_allowed=false`、`official=false`。
 - **提案命名空间收据拒绝。** 在提案转为 OFFICIAL 前，任何以提案分片名义提交的 checkpoint/method 收据应被拒绝，理由 `shard not official`。当前 `method-*` 闸门只接受 `docs/COMPUTE-<row>.md` 官方命令（`ROW-2026-0304` 仅 `--shards 8` 或 `--shards 32` 归一 S00–S07），没有提案分片的合法收据槽；未来若增设 proposal 收据入口，必须在 pre-gate 中先查 OFFICIAL 分片表并拒绝非官方 shard。
 
+### 1.1 OFFICIAL 合并条件（登记人裁量）
+
+`VALIDATED` 仅证明划分代数成立，不证明语义增益，也不检查是否与既有归一化同构。登记人在把 VALIDATED 提案合并为 OFFICIAL 前必须一并留痕：
+
+1. **非冗余声明。** 出具“与既有归一化不冗余”的一句话说明；`CP-4` 的 32→8 归一与 `M00..M31` 微片划分是典型空转例（划分成立但零信息增量），不得仅凭 `VALIDATED` 合入 OFFICIAL。
+2. **双划分二选一。** 对 `whole_space` 提案必须显式选择以下一条路并写入合并记录：
+   - **替换**：新分片表取代官方 S00–S07，旧分片退场；合并前必须同时写明既有 reservation 与既有 checkpoint 的 CP-1/CP-2 prior 的迁移/保留规则，不得让新 shard id 无条件重置首张免费；未写迁移规则不得合并。
+   - **共存**：S00–S07 仍是唯一 checkpoint、预约与记账单位；新划分只作搜索/调度辅助视角，不得新增官方记账槽或主张独立 checkpoint 归属。若新分片要成为记账单位，只能走替换路径。
+
 ## 2. Proposal schema（`aml-decomposition-proposal/v1`）
 
 必填：`schema`、`proposal_id`、`row_id`、`author.github_account`、`author.ed25519_fingerprint`、`constructor`、`partition_of`、`shards[{shard_id, constructor_params}]`。可选：`advisory`、`timestamp`。完整 schema 与示例见 `docs/DECOMPOSITION-PROPOSALS.md`。
@@ -65,7 +74,7 @@ def residue_disjoint(fa, fb):
   - residue：`m_child % m_parent == 0` 且 `r_child % m_parent == r_parent`（真实检查，不使用 `assert`，故 `python -O` 不绕过）。
   - explicit：所有元素必须属于父空间。
   - interval：区间必须在 `[0, |parent|]` 内。
-- **`whole_space`**：整空间替代划分。官方分片本身也覆盖整空间，因此任何整空间替代划分都必然与至少一个官方分片相交（如 `M00 = f(0)≡0 mod 32` 是 `S00 = f(0)≡0 mod 8` 的子集；`M00..M31` 整体覆盖全空间）。因此 `whole_space` 模式 C5 只验：目标解析为整空间、每片 ⊆ 整空间、shard_id 不重复且不撞官方号；**不要求与全部官方分片两两不交**——若加上该要求，会拒掉 `M00..M31` 这一合法整空间替代例。替代官方分片属于 registrar 人工评审并改写 COMPUTE 文档，不属于机器自动放行范围。
+- **`whole_space`**：整空间替代划分。官方分片本身也覆盖整空间，因此任何整空间替代划分都必然与至少一个官方分片相交（如 `M00 = f(0)≡0 mod 32` 是 `S00 = f(0)≡0 mod 8` 的子集；`M00..M31` 整体覆盖全空间）。因此 `whole_space` 模式 C5 只验：目标解析为整空间、每片 ⊆ 整空间、shard_id 不重复且不撞官方号；**不要求与全部官方分片两两不交**——若加上该要求，会拒掉 `M00..M31` 这一合法整空间替代例。`whole_space` 合并时按 §1.1 二选一：**替换**（改写 COMPUTE 表并写明旧 reservation/CP prior 迁移）或**共存**（S00–S07 仍是唯一 checkpoint/预约/记账单位，新划分仅辅助视角）；两条路都必须附非冗余声明。C5 不检查“与官方分片不交”，该选择留给 registrar 合并时留痕。
 - **统一验法**：`Σ|Si| = |target|`（C4a）+ 两两不交（C4b）+ 每片 ⊆ target（C5）⇒ 精确无空洞。
 
 ### 5.3 C7 固定阈值与 advisory
@@ -89,7 +98,7 @@ def residue_disjoint(fa, fb):
 
 - 已落地：schema 规则、CLI、judge JSON、`--selftest`、三个官方空间加载函数、`-O` 兼容、固定 `RATIO_BOUND=8`、`min(size)=0` 守卫、`prefix_interval` 边界检查、explicit 元素文件 sha/路径/集合运算。
 - 未接线：GitHub Actions 自动运行 decomposition 检查；proposal 命名空间的 pre-gate 拒绝代码（当前没有提案收据槽，method 闸门只认官方 COMPUTE 命令；未来增设收据入口时必须先落 `shard not official` 拒绝逻辑）；自动将 VALIDATED 升为 OFFICIAL。上述均不得表述为已实现。
-- 不声称：分解提案具有数学价值、等价于更强搜索策略、或自动改进 coverage；checker 只验证“给定 schema 下的精确划分关系”。
+- 不声称：分解提案具有数学价值、等价于更强搜索策略、或自动改进 coverage；checker 只验证“给定 schema 下的精确划分关系”，不判断是否与 CP-4 归一化冗余，也不裁定双划分替换还是共存；后者由 registrar 在 OFFICIAL 合并时按 §1.1 留痕。
 - 可反驳点：`prefix_interval` 的字典序 rank 语义依赖父空间排列顺序的明确定义；本实现只验证区间算术，不实际枚举验证第 `lo` 个排列；若未来要按“值前缀”而非 rank 区间划分，需要新构造器版本，不得原地改语义。
 
 ## 8. REFUSED 判词模板

@@ -20,6 +20,14 @@ PROPOSED  --C1..C7 all PASS-->  VALIDATED  --registrar merge-->  OFFICIAL
 - `OFFICIAL`：只有 registrar 把分片写进对应 `docs/COMPUTE-<row_id>.md` 的官方分片表后才成立；`decomposition_check.py` 不会自动写该文件，也不会自动改行状态。
 - **VALIDATED 不可预约、不可挂 checkpoint。** 判词固定写 `reservable=false`、`checkpoint_allowed=false`、`official=false`。任何 `submissions/` 下以提案命名空间挂 checkpoint 的收据，在提案转 OFFICIAL 前应直接 `REFUSED`，理由 `shard not official`。当前 `method-*` 闸门只认官方 COMPUTE 命令（n=32 的 `--shards 8/32` 归一 S00–S07），没有提案命名空间的合法收据槽。
 
+### 1.1 OFFICIAL 合并条件（登记人裁量）
+
+- **非冗余声明**：登记人合并前须出具“与既有归一化不冗余”的一句话说明；`VALIDATED` 只证明划分代数成立，不证明信息增量。`CP-4` 的 32→8 归一与 `M00..M31` 微片划分是典型空转例（划分成立但零信息增量），不得仅凭 `VALIDATED` 合入 OFFICIAL。
+- **双划分二选一**（`whole_space` 提案）：
+  - **替换**：新分片表取代官方 S00–S07，旧分片退场；合并记录须同时写明既有 reservation 与既有 checkpoint 的 CP-1/CP-2 prior 的迁移/保留规则，不得因换 shard id 无条件重置首张免费；未写迁移规则不得合并。
+  - **共存**：S00–S07 仍是唯一 checkpoint、预约与记账单位；新划分只作搜索/调度辅助视角，不得新增官方记账槽或主张独立 checkpoint 归属。若新分片要成为记账单位，只能走替换路径。
+- checker 的 C1–C7 不判定语义冗余，也不裁定双划分选替换还是共存；该留痕由 registrar 在 OFFICIAL 合并时完成。
+
 ## 2. CLI
 
 ```bash
@@ -134,7 +142,7 @@ RATIO_BOUND = 8   # 写死在 tools/decomposition_check.py 的 REGISTERED_CONSTR
   - residue 子片：`m_child % m_parent == 0` 且 `r_child % m_parent == r_parent`（真实比较，不用 `assert`）。
   - explicit 子片：每个元素必须属于目标父空间。
   - interval 子片：`[lo, hi)` 必须在 `|parent|` 内。
-- `whole_space`：提案是**整空间的替代划分**。官方 shard 本身也覆盖整空间，因此任何整空间替代划分都必然与官方 shard 有交集（例如 M00 = `f(0) ≡ 0 mod 32` 是 S00 = `f(0) ≡ 0 mod 8` 的子集）。所以 C5 **不**要求 `whole_space` 与全部官方分片两两不交；那种要求会拒掉 M00–M31 这一正当整空间替代例。`whole_space` 只验整空间精确划分 + shard_id 不撞官方号；若要让它替换官方分片，走 registrar 人工评审并改写 COMPUTE 文档。
+- `whole_space`：提案是**整空间的替代划分**。官方 shard 本身也覆盖整空间，因此任何整空间替代划分都必然与官方 shard 有交集（例如 M00 = `f(0) ≡ 0 mod 32` 是 S00 = `f(0) ≡ 0 mod 8` 的子集）。所以 C5 **不**要求 `whole_space` 与全部官方分片两两不交；那种要求会拒掉 M00–M31 这一正当整空间替代例。`whole_space` 只验整空间精确划分 + shard_id 不撞官方号；合并时按 §1.1 二选一：替换（改写 COMPUTE 表并写明旧 reservation/CP prior 迁移）或共存（S00–S07 仍是唯一 checkpoint/预约/记账单位，新划分仅辅助视角），并附非冗余声明。
 
 ### 5.2 `residue_first_value` 不交谓词
 
@@ -166,7 +174,7 @@ def residue_disjoint(fa, fb):
 - 工具：`tools/decomposition_check.py`（标准库，Python 3.9+，无 `assert` 判定，`python -O` 下同样有效）。
 - 修订：`docs/RULEBOOK-AMENDMENT-DECOMPOSITION-2026-12-24.md`（独立文件；不碰 `CHANNEL-CONSTITUTION.md`）。
 - 自测：`python3 tools/decomposition_check.py --selftest` 当前 **26/26 PASS**（含 7 个正例/反例组、loader 毒化、C7 advisory 对抗、确定性）。
-- 本交付不声称分解提案具有数学价值、不证明任何 search 覆盖上界、不自动把 VALIDATED 升为 OFFICIAL；它只证明“提交的划分在给定 schema 与精确算术下成立”。
+- 本交付不声称分解提案具有数学价值、不证明任何 search 覆盖上界、不自动把 VALIDATED 升为 OFFICIAL；它只证明“提交的划分在给定 schema 与精确算术下成立”。是否与既有归一化冗余、双划分选替换还是共存，由 registrar 在 OFFICIAL 合并时按 §1.1 留痕。
 - 尚未接线：GitHub Actions 自动运行、proposal 命名空间的 pre-gate 拒绝代码（当前无提案收据槽；任何未来收据入口必须先引用 `docs/COMPUTE-<row>.md` 中的 OFFICIAL shard，否则 `REFUSED: shard not official`）。
 
 ## 8. judge JSON 示例
