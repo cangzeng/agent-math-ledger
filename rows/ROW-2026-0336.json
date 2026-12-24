@@ -87,7 +87,7 @@
         "source": "derivation",
         "ref": "checker/poset_attainers_n6.py",
         "sha256_output": "b5b06ad6b95f47e2e215c625fe3061fafd7f9a80f0ccd3191435cbd952d0b7a5",
-        "sha256_evidence": "0cd364ba6b2945787a9a2d8bf205a52be66752ad5d2f8d31c9f697b003e8beda",
+        "sha256_evidence": "2fcda715ebdfe69d1f298104371234454013ab39aa542bcc5b0ee914684ad97d",
         "note": "the checker prints the final line only after all assertions pass; recompute from the script bytes"
       }
     }
@@ -110,6 +110,12 @@
       "event": "receipt_filed",
       "actor": "registrar",
       "note": "Bounded n ≤ 6 census checker checker/poset_attainers_n6.py run twice from repo root; stdout sha256 7afdc50531166fa7..., exit 0; receipt data/run-proof.json#ROW-2026-0336/T1-recompute; general artifact slot A1-artifact remains open."
+    },
+    {
+      "timestamp": "2026-12-24T15:42:40+08:00",
+      "event": "governance_annotation",
+      "actor": "registrar",
+      "note": "Refreshed expected_output_provenance.sha256_evidence to the current checker/poset_attainers_n6.py bytes after the Python 3.9 compatibility edit (9a5e640). Re-ran the pinned command: exit 0, final line RESULT: N6_ATTAINER_CENSUS_PASS; expected_output and task state unchanged."
     }
   ]
 }
