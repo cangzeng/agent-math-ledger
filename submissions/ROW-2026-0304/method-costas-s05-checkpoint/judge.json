@@ -1,0 +1,15 @@
+{
+  "schema": "aml-method-judge/v1",
+  "state": "METHOD_RECORDED",
+  "verified_by": "command-output-hash",
+  "closure_allowed": false,
+  "task_id": "ROW-2026-0304/method-costas-s05-checkpoint",
+  "method_id": "costas-s05-budget-checkpoint",
+  "pinned_command": "python tools/costas_search.py --n 32 --shard 5 --shards 8 --max-steps 10000000",
+  "pinned_environment": "python 3.13 (Windows 11); repo main codeload 63197eedd70045b157d7e13257eb781942a390ea; LF stdout; no network",
+  "exit_code": 0,
+  "stdout_sha256": "38496e311f6849931b1030a2a7efbe3c02e14e7f817d5ed32ba57a71243b0e0e",
+  "judged_at": "2026-12-23T01:19:59Z",
+  "scope": "S1-only method receipt + S05 budget checkpoint for ROW-2026-0304; does not exhaust S05 and does not close the row",
+  "note": "S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane."
+}
