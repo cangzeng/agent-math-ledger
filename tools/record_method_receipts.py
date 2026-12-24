@@ -75,12 +75,43 @@ def validate_method(root, rel):
         raise ValueError('%s: verified_by must be command-output-hash' % rel)
     if judge.get('task_id') != rel:
         raise ValueError('%s: judge task_id mismatch' % rel)
+    rc = judge.get('receipt_class')
+    if rc is not None and rc not in ('method_note', 'checkpoint', 'method_delta'):
+        raise ValueError('%s: unknown receipt_class %r' % (rel, rc))
+    if rc == 'checkpoint':
+        pr = judge.get('checkpoint_pricing') or {}
+        if pr.get('verdict') != 'PASS':
+            raise ValueError('%s: checkpoint_pricing verdict is not PASS' % rel)
+        est = judge.get('coverage_estimate') or {}
+        if not isinstance(est.get('coverage_log10'), (int, float)):
+            raise ValueError('%s: checkpoint missing coverage_log10' % rel)
+    if rc == 'method_delta':
+        md = judge.get('method_delta') or {}
+        sp = md.get('speedup')
+        if not isinstance(sp, (int, float)) or sp < 100:
+            raise ValueError('%s: method_delta speedup must be >= 100' % rel)
     h = str(judge.get('stdout_sha256') or '')
     if not HEX64_RE.match(h):
         raise ValueError('%s: stdout_sha256 must be 64-hex' % rel)
     judged_at = str(judge.get('judged_at') or '')
     m = DATE_RE.match(judged_at)
     recorded_at = m.group(1) if m else '1970-01-01'
+    note = ('auto-recorded from merged method receipt; method_gate METHOD_RECORDED '
+            'stdout_sha256=%s; closure_allowed=false; zero closure credit' % h)
+    if rc == 'checkpoint':
+        est = judge.get('coverage_estimate') or {}
+        pr = judge.get('checkpoint_pricing') or {}
+        note = ('auto-recorded from merged method receipt; checkpoint tier=%s '
+                'official_shard=%s coverage_log10=%s coverage_ratio_sci=%s; '
+                'stdout_sha256=%s; closure_allowed=false; zero closure credit'
+                % (pr.get('tier'), pr.get('official_shard'),
+                   est.get('coverage_log10'), est.get('coverage_ratio_sci'), h))
+    elif rc == 'method_delta':
+        md = judge.get('method_delta') or {}
+        note = ('auto-recorded from merged method receipt; method_delta kind=%s '
+                'metric=%s speedup=%sx; stdout_sha256=%s; closure_allowed=false; '
+                'zero closure credit'
+                % (md.get('kind'), md.get('metric'), md.get('speedup'), h))
     entry = {
         'actor': submitter.strip(),
         'kind': 'method_receipt',
@@ -89,9 +120,23 @@ def validate_method(root, rel):
         'label': 'math ' + rel.replace('/', ' ', 1),
         'url': 'https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/%s/METHOD.md' % rel,
         'recorded_at': recorded_at,
-        'note': ('auto-recorded from merged method receipt; method_gate METHOD_RECORDED '
-                 'stdout_sha256=%s; closure_allowed=false; zero closure credit' % h),
+        'note': note,
     }
+    if rc:
+        entry['receipt_class'] = rc
+    if rc == 'checkpoint':
+        est = judge.get('coverage_estimate') or {}
+        pr = judge.get('checkpoint_pricing') or {}
+        entry['coverage_log10'] = est.get('coverage_log10')
+        entry['coverage_ratio_sci'] = est.get('coverage_ratio_sci')
+        entry['checkpoint_tier'] = pr.get('tier')
+        entry['official_shard'] = pr.get('official_shard')
+    if rc == 'method_delta':
+        md = judge.get('method_delta') or {}
+        entry['delta_kind'] = md.get('kind')
+        entry['speedup'] = md.get('speedup')
+        entry['metric'] = md.get('metric')
+        entry['hardware_fingerprint'] = md.get('hardware_fingerprint')
     return entry
 
 
@@ -159,6 +204,30 @@ def selftest():
         assert len(doc['receipts']) == 1
         assert doc['receipts'][0]['ref'] == 'submissions/%s/METHOD.md' % rel
         assert doc['receipts'][0]['recorded_at'] == '2026-12-23'
+        # v2 method_delta entry carries the separately-listed fields.
+        rel2 = 'ROW-2026-0304/method-demo-delta'
+        d2 = os.path.join(tmp, 'submissions', rel2.replace('/', os.sep))
+        os.makedirs(d2)
+        with open(os.path.join(d2, 'METHOD.md'), 'w', encoding='utf-8') as f:
+            f.write('# demo delta\n')
+        with open(os.path.join(d2, 'origin.json'), 'w', encoding='utf-8') as f:
+            json.dump({'origin_kind': 'method_receipt', 'task_id': rel2,
+                       'submitter': 'alice'}, f)
+        with open(os.path.join(d2, 'judge.json'), 'w', encoding='utf-8') as f:
+            json.dump({'schema': 'aml-method-judge/v1', 'state': 'METHOD_RECORDED',
+                       'verified_by': 'command-output-hash', 'closure_allowed': False,
+                       'task_id': rel2, 'stdout_sha256': 'b' * 64,
+                       'judged_at': '2026-12-24T01:02:03Z',
+                       'receipt_class': 'method_delta',
+                       'method_delta': {'kind': 'encoding', 'metric': 'nodes_per_second',
+                                        'speedup': 150.0,
+                                        'hardware_fingerprint': 'fixture-hw'}}, f)
+        added_d, skipped_d, errors_d = record(tmp)
+        assert added_d == [rel2] and skipped_d == [rel] and not errors_d, (added_d, skipped_d, errors_d)
+        doc = load_json(os.path.join(tmp, RECEIPTS_REL))
+        e2 = doc['receipts'][1]
+        assert e2['receipt_class'] == 'method_delta' and e2['speedup'] == 150.0
+        assert e2['metric'] == 'nodes_per_second' and e2['delta_kind'] == 'encoding'
         os.remove(os.path.join(d, 'judge.json'))
         added3, skipped3, errors3 = record(tmp)
         # Directory without full required files is skipped by scan, not an error.

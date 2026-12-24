@@ -145,6 +145,17 @@ jobs:
           python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --check
           python tools/build_leaderboard.py --rulebook-tag "v0.3-rulebook@$SHA" --poison
 
+      # 7c. Checkpoint pricing (CP-1..CP-5): coverage estimator, first-free /
+      #     10x marginal gate, identity binding, microshard normalization, and
+      #     method_delta 100x lane must all pass positive + poison controls.
+      - name: Checkpoint pricing and method-delta gates (selftests)
+        run: |
+          python tools/coverage_estimate.py --selftest
+          python tools/checkpoint_pricing.py --selftest
+          python tools/method_gate.py --root . --poison
+          python tools/method_gate_ci.py --selftest
+          python tools/record_method_receipts.py --selftest
+
       # 8. Vacuity: a checker that never opens its premises is not a close.
       #    Poison cases test "the expected value is wrong"; this tests "the
       #    premise was never used". Complements, not substitutes.
