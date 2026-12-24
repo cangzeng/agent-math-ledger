@@ -41,7 +41,7 @@
     "alignment": {
       "L0": "filed: post-cybernetics-corpus/attachments/text/ATT-21.md@1af7d55a; text track + PDF hashed in MANIFEST",
       "L1": "partial: question, refutation shape and artifact slot stated",
-      "L2": "incomplete: no receipt artifact and no independent run",
+      "L2": "partial: exhaustive enumeration receipt for n<=7 (2,097,152 networks at n=7, two independent routes, byte-identical stdout); no proof for general n",
       "L3": "none"
     }
   },
@@ -57,9 +57,9 @@
       "acceptance_sha256": "bfd55b427b9ff00401adae442ab5bf55a509becfeec9bc7be7c0c2439d7980b6",
       "material_debt": true,
       "missing": [
-        "no proof of M(n)=1+g(n−2)",
-        "no counterexample construction beyond n=6",
-        "no enumeration script for n=7 (or range 7..18) with pinned output"
+        "no proof of M(n)=1+g(n-2) for general n",
+        "no counterexample at any n; the exhaustive search covers n<=7 only, so a counterexample must have n>=8",
+        "no enumeration receipt for n>=8 (2^28 networks at n=8 exceeds the current receipt budget)"
       ],
       "definition_refs": [
         {
@@ -69,7 +69,22 @@
           "sha256": "ddc3d0f75c0a5254eaeb6b4fea7a50965dfded957b8f14bc86697ccaa29fa0a2"
         }
       ],
-      "est_minutes": null
+      "est_minutes": null,
+      "receipts": [
+        {
+          "path": "submissions/ROW-2026-0245/A1-artifact",
+          "doc": "docs/PROOF-ROW-2026-0245-PC03-ENUMERATION-2026-12-24.md",
+          "kind": "bounded_exact_enumeration",
+          "range": "n=4..7 exhaustive over 2^C(n,2) labelled acyclic networks",
+          "pinned_command": "python checker/enumerate_coalitions_0245.py --nmax 7 --verify-pure",
+          "checker_sha256": "c34cc6383e07b57aa6819022ff014da093d7f8c839b52cb6591a07b32d8914c0",
+          "stdout_sha256": "564c7bbe8342e297c1f534770714c450101bfae581dec752d4ce03547747d598",
+          "verdict": "M(7)=1+g(5)=7 confirmed maximal over all 2,097,152 networks; any counterexample has n>=8",
+          "closure_allowed": false,
+          "issuer": "david8881818",
+          "ed25519_fingerprint": "722dc095e15f1e69687d52f15967ea420174e47a1f7e73e5f0063686da64ff9b"
+        }
+      ]
     }
   ],
   "budget": {
@@ -84,6 +99,14 @@
       "event": "registered",
       "actor": "registrar",
       "note": "post-cybernetics provenance batch; PC-03; math only; open item mined from ATT-21 (series L); material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-24T00:00:00Z",
+      "event": "artifact_receipt",
+      "actor": "external",
+      "agent": "david8881818",
+      "note": "Bounded exact enumeration receipt for the A1-artifact slot: M(n)=1+g(n-2) verified for n=4..7 over the full declared domain (n=7: 2,097,152 networks, max minimal cuts 6, mu=7, 80 maximisers); no counterexample, hence any counterexample has n>=8. Conjecture neither proved nor refuted: state stays SUSPENDED, slot stays open, closure_allowed=false.",
+      "source": "docs/PROOF-ROW-2026-0245-PC03-ENUMERATION-2026-12-24.md"
     }
   ]
 }

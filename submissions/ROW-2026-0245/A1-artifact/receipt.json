@@ -1,0 +1,17 @@
+{
+  "task_id": "ROW-2026-0245/A1-artifact",
+  "lane": "run_once",
+  "pinned_command": "python checker/enumerate_coalitions_0245.py --nmax 7 --verify-pure",
+  "pinned_environment": "python3 3.13.12 / numpy 2.3.3 (>=1.20), Windows x86-64, no network; stdlib-only independent route in --verify-pure",
+  "exit_code": 0,
+  "stdout": "ROW-2026-0245 / PC-03 exact minimal-coalition enumeration\nengine: numpy uint32 bitset enumeration; declared python3, numpy>=1.20, stdlib fallback in --verify-pure\nn=4 positions=6 networks=64 connected=47 max_cuts=2 mu=1+max_cuts=3 predicted=1+g(2)=3 match=True maximisers=1\n   cuts histogram: {\"0\": 32, \"1\": 14, \"2\": 1}\n   witness: edges=3 0->1 1->2 2->3\n   witness minimal separators (2): [[1], [2]]\nn=5 positions=10 networks=1024 connected=841 max_cuts=3 mu=1+max_cuts=4 predicted=1+g(3)=4 match=True maximisers=1\n   cuts histogram: {\"0\": 512, \"1\": 284, \"2\": 44, \"3\": 1}\n   witness: edges=4 0->1 1->2 2->3 3->4\n   witness minimal separators (3): [[1], [2], [3]]\nn=6 positions=15 networks=32768 connected=28999 max_cuts=4 mu=1+max_cuts=5 predicted=1+g(4)=5 match=True maximisers=17\n   cuts histogram: {\"0\": 16384, \"1\": 9952, \"2\": 2500, \"3\": 146, \"4\": 17}\n   witness: edges=5 0->1 1->2 2->3 3->4 4->5\n   witness minimal separators (4): [[1], [2], [3], [4]]\nn=7 positions=21 networks=2097152 connected=1947545 max_cuts=6 mu=1+max_cuts=7 predicted=1+g(5)=7 match=True maximisers=80\n   cuts histogram: {\"0\": 1048576, \"1\": 639184, \"2\": 230352, \"3\": 24016, \"4\": 5208, \"5\": 129, \"6\": 80}\n   witness: edges=7 0->1 0->3 1->2 2->6 3->4 4->5 5->6\n   witness minimal separators (6): [[1, 3], [2, 3], [1, 4], [2, 4], [1, 5], [2, 5]]\ncrosscheck: independent stdlib route (pure python sets) vs numpy bitset route\n  n=4 pure_max_cuts=2 numpy_max_cuts=2 agree=True pure_maximisers=1 numpy_maximisers=1\n  n=5 pure_max_cuts=3 numpy_max_cuts=3 agree=True pure_maximisers=1 numpy_maximisers=1\n  n=6 pure_max_cuts=4 numpy_max_cuts=4 agree=True pure_maximisers=17 numpy_maximisers=17\n  n=7 maximisers rechecked by pure route: 80 checked, 0 mismatched\n  n=7 random cross-sample: 3000 networks, 0 mismatched (seed 20261224)\nCROSSCHECK OK\nRESULT: PC03_EXACT_ENUMERATION_M_N_EQUALS_1_PLUS_G\n",
+  "stderr": "elapsed_sec=1.7\n",
+  "stdout_sha256": "564c7bbe8342e297c1f534770714c450101bfae581dec752d4ce03547747d598",
+  "checker_path": "checker/enumerate_coalitions_0245.py",
+  "checker_sha256": "c34cc6383e07b57aa6819022ff014da093d7f8c839b52cb6591a07b32d8914c0",
+  "declared_domain": "all 2**C(n,2) labelled acyclic networks on {0..n-1} with s=0, t=n-1, edges only i<j; exhaustive, no sampling; n=4..7",
+  "verdict_line": "RESULT: PC03_EXACT_ENUMERATION_M_N_EQUALS_1_PLUS_G",
+  "closure_allowed": false,
+  "closure_note": "bounded result only: M(n)=1+g(n-2) verified for n<=7 by exhaustive enumeration (n=7: 2,097,152 networks, 80 maximisers, none exceeding 1+g(5)=7). No proof for general n and no counterexample; a counterexample, if any, must have n>=8.",
+  "agent": "david8881818 722dc095e15f1e69687d52f15967ea420174e47a1f7e73e5f0063686da64ff9b"
+}
