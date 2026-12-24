@@ -172,6 +172,15 @@ jobs:
           python tools/dual_path_check.py --root . --selftest
           python tools/dual_path_check.py --root . --check
 
+      # 7e. Exception snapshot: a derived desktop report, never a state change.
+      #     --check proves the committed JSON/Markdown match the pinned input
+      #     and generator bytes without touching the network.  Live fetch lives
+      #     in exception-snapshot.yml; unclassified PR shapes fail closed there.
+      - name: Exception snapshot (derived, pinned input, offline check)
+        run: |
+          python tools/exception_snapshot.py --root . --selftest
+          python tools/exception_snapshot.py --root . --check
+
       # 8. Vacuity: a checker that never opens its premises is not a close.
       #    Poison cases test "the expected value is wrong"; this tests "the
       #    premise was never used". Complements, not substitutes.

@@ -1,0 +1,81 @@
+name: exception-snapshot
+
+# Why this exists: the exception table is a derived view of GitHub open PR/issue
+# state plus local proposals/backlog.  Hand-copied tables drift in one run; this
+# job refreshes the pinned input and rebuilds the derived files from it.
+#
+# Scope: desktop report only.  It never changes rows, gates, credit, demand,
+# reservations, or pricing.  Derived outputs are committed only when the
+# substantive snapshot changes; timestamp-only fetches leave the pinned file
+# untouched and print UNCHANGED.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'proposals/**'
+      - 'docs/BACKLOG.md'
+      - 'docs/OPEN-BOARD-*.md'
+      - 'rows/**'
+      - 'tools/exception_snapshot.py'
+
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+  checks: read
+
+concurrency:
+  group: exception-snapshot
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch pinned input and rebuild derived snapshot
+        env:
+          # Read-only API reads across the three ledgers.  CHUBOT_TOKEN is the
+          # existing cross-repo token; fall back to the default token when the
+          # secret is unavailable (the script retries public reads anonymously).
+          EXCEPTION_SNAPSHOT_TOKEN: ${{ secrets.CHUBOT_TOKEN || github.token }}
+        run: |
+          python3 tools/exception_snapshot.py --root . --fetch --write --write-if-changed
+          python3 tools/exception_snapshot.py --root . --check
+
+      - name: Show what moved
+        run: |
+          echo "### exception-snapshot" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$(git status --porcelain -- data/exception-snapshot-input.json data/exception-snapshot.json docs/EXCEPTION-SNAPSHOT.md)" ]; then
+            echo "exception snapshot unchanged — pinned status already agrees with live state (or only captured_at moved)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            git diff --stat -- data/exception-snapshot-input.json data/exception-snapshot.json docs/EXCEPTION-SNAPSHOT.md >> "$GITHUB_STEP_SUMMARY"
+            git diff --unified=0 -- docs/EXCEPTION-SNAPSHOT.md | head -80 >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git status --porcelain -- data/exception-snapshot-input.json data/exception-snapshot.json docs/EXCEPTION-SNAPSHOT.md
+
+      - name: Commit derived snapshot
+        run: |
+          if [ -z "$(git status --porcelain -- data/exception-snapshot-input.json data/exception-snapshot.json docs/EXCEPTION-SNAPSHOT.md)" ]; then
+            echo "nothing to commit; exception snapshot current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/exception-snapshot-input.json data/exception-snapshot.json docs/EXCEPTION-SNAPSHOT.md
+          git commit -m "derived: rebuild exception snapshot from pinned inputs"
+          git push

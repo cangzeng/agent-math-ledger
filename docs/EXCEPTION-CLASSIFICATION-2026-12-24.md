@@ -1,5 +1,7 @@
 # 例外集分类与治理债台账（2026-12-24 16:00 +08:00）
 
+> 历史快照：本页是 2026-12-24 16:00 的手写桌面报告件，保留为当时读数。当前派生读数见 [EXCEPTION-SNAPSHOT.md](EXCEPTION-SNAPSHOT.md)（由 `tools/exception_snapshot.py` 从 pinned 输入生成，请勿手改）。
+>
 > 桌面报告件（实测快照），不是门禁，不改变任何行状态、credit、demand、reservation 或定价。
 >
 > 快照基准：`cangzeng/agent-math-ledger` `main` 本地 HEAD `74bc119`；三册通过 `gh pr list --state open`、`gh issue list --state open`、`proposals/`、`docs/BACKLOG.md` 实读。旧评审文本中的“12 个 open PR”与本次实测不符：当前三册合计 **open PR = 4**；其差额来自已合并的历史队列项（见 §4），本页不沿用旧计数。

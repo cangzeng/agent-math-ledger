@@ -1,0 +1,320 @@
+{
+  "schema": "aml-exception-snapshot-input/v1",
+  "captured_at": "2026-12-24T08:35:00Z",
+  "captured_by": "tools/exception_snapshot.py --fetch",
+  "repos": {
+    "math": {
+      "repo": "cangzeng/agent-math-ledger",
+      "default_branch": "main",
+      "head_sha": "cc01dbad0cfa57c10b3a8b02dcb5f6ef206920ba",
+      "head_committed_at": "2026-12-24T08:01:07Z",
+      "open_prs": [
+        {
+          "number": 75,
+          "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "UNSTABLE",
+          "head_sha": "35930aecf75a71c133f67e38d5227130171a769b",
+          "created_at": "2026-12-24T07:26:05Z",
+          "updated_at": "2026-12-24T07:28:22Z",
+          "labels": [
+            "human-queue"
+          ],
+          "files": [
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+          ],
+          "checks": [
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "method-gate",
+              "status": "COMPLETED",
+              "conclusion": "FAILURE"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        }
+      ],
+      "open_issues": [
+        {
+          "number": 5,
+          "title": "day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/5",
+          "author": "ziqingsuper",
+          "created_at": "2026-12-12T12:14:59Z",
+          "updated_at": "2026-12-12T12:14:59Z",
+          "labels": [],
+          "body": "Audit anchor, not a work order. It changes no row, no feed, no state, and it grants nothing.\n\n- **date filed (local, UTC+8):** 2026-12-12\n- **channel:** Left to Solve, `lefttosolve.com`. Its only self-serve public surface is `/submit`; the site has no forum, no threads, no comment field (probed: `/community`, `/forum`, `/discuss`, `/requests` all 404).\n- **artifact:** proposal **P-0030**, *\"Is the list total chromatic number at most the total chromatic number plus one?\"*\n- **status at filing:** Waiting for review. Manual moderation decides; rejection is a possible outcome and would not be re-filed.\n- **proposer handle shown publicly:** `cangzeng`. The email the site collected is not shown publicly.\n- **what the proposal cites from this ledger:** `ROW-2026-0130` / `Pi-list-total5`, as an independent exhaustive verification of the 20-vertex instance — two engines (AC-3 backtracking, 214,433 nodes, 0 solutions; exact block factorisation, 4,096 cross-edge assignments, all dead), trace `5ff28672c7c3480ed8baba650de4e441caca86747176f445ff47c2cd984ebc57`.\n- **referral class for any inbound PR that names this channel:** `direct-to-register`. LTS closes proofs inside `lefttosolve2/open-math-agents` (`proofs/<id>.lean`), so no LTS-side referral field can reach this repository. A `referral: LeftToSolve` value is not observable here and must not be recorded as if it were.\n- **decision link:** `https://lefttosolve.com/submit/P-0030` — access key held outside the repository.\n\nLedger effect: none. `rows/`, `feed/` and `tasks.json` are untouched. This issue is a timestamp, nothing else.\n"
+        }
+      ]
+    },
+    "physics": {
+      "repo": "cangzeng/agent-physics-ledger",
+      "default_branch": "main",
+      "head_sha": "9c294dd912c36c23c91e6549e6cecb12d85c5811",
+      "head_committed_at": "2026-12-24T05:11:35Z",
+      "open_prs": [
+        {
+          "number": 26,
+          "title": "PHY-0057/measure: external clean-clone reproduction receipt (hong9great)",
+          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/26",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "62c58bc58a0c5089734e27e28ebb49df15d84385",
+          "created_at": "2026-12-24T06:54:37Z",
+          "updated_at": "2026-12-24T06:54:37Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-PHY-0057-EXTERNAL-2026-12-24-hong9great.md"
+          ],
+          "checks": []
+        },
+        {
+          "number": 27,
+          "title": "PHY-0059/measure: external clean-clone reproduction receipt (hong9great)",
+          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/27",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "7ac0a2d8c00f1b78a2b26e1ec0363e238d8ca928",
+          "created_at": "2026-12-24T06:54:49Z",
+          "updated_at": "2026-12-24T06:54:49Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
+          ],
+          "checks": []
+        }
+      ],
+      "open_issues": []
+    },
+    "falsification": {
+      "repo": "cangzeng/falsification-ledger",
+      "default_branch": "main",
+      "head_sha": "b8d4fe547ebc164a8778cfb879ca0f3032e307de",
+      "head_committed_at": "2026-12-24T05:11:40Z",
+      "open_prs": [
+        {
+          "number": 24,
+          "title": "FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)",
+          "url": "https://github.com/cangzeng/falsification-ledger/pull/24",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "f374b1c5a231f7d2c7864343e50d2edcc270e54e",
+          "created_at": "2026-12-24T06:51:11Z",
+          "updated_at": "2026-12-24T06:51:11Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-FAL-ASIN-HHC-DAY2-2026-12-24-hong9great.md"
+          ],
+          "checks": []
+        }
+      ],
+      "open_issues": []
+    }
+  },
+  "local": {
+    "repo": "cangzeng/agent-math-ledger",
+    "head_sha": "cc01dbad0cfa57c10b3a8b02dcb5f6ef206920ba",
+    "rows_count": 356,
+    "rows_digest": "a2ac716c6215bd81eb07aa5e4fd9b3c1e642ffc24b243d13cde2a03bb5e526e9",
+    "backlog": {
+      "path": "docs/BACKLOG.md",
+      "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
+      "items": [
+        {
+          "id": "B-1",
+          "title": "Portability of an agent's registration row",
+          "trigger_text": "Trigger to open work: an external actor completes a receipt-grade closure and the row's credit cannot be reproduced outside this machine, OR a survival decision explicitly",
+          "trigger_dates": [],
+          "external_trigger": true
+        },
+        {
+          "id": "B-2",
+          "title": "v0.4 candidate: pheromone + certificate-chain emergence",
+          "trigger_text": "Trigger: **2026-12-12**, reviewed in the same window as \"guard into CI\". Nothing in the",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        },
+        {
+          "id": "B-3",
+          "title": "watchdog 2: `row_gate` front-door CI guard",
+          "trigger_text": "Trigger: **2026-12-12**, same window as watchdog 1 and the v0.4 candidate. Until then: no repo",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        },
+        {
+          "id": "B-4",
+          "title": "v0.4 第一件: `Python exhaustive` backend registration (finite graphs only)",
+          "trigger_text": "(no date; external trigger)",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        },
+        {
+          "id": "B-5",
+          "title": "register-gate workflow: v0.1 → checker v0.3 + frozen tag",
+          "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12** with B-3. Not a v0.3 reading, not a claim of",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        },
+        {
+          "id": "B-6",
+          "title": "push → scoreboard rebuild + verify/poison gates",
+          "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12.**",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        },
+        {
+          "id": "B-7",
+          "title": "polling watchdog emits an event queue, never writes rows",
+          "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12.**",
+          "trigger_dates": [
+            "2026-12-12"
+          ],
+          "external_trigger": false
+        }
+      ]
+    },
+    "open_board": {
+      "path": "docs/OPEN-BOARD-2026-12-24.md",
+      "sha256": "4b3d48558fe1b8a046128681a5dfb0d8988c28a76adfe17fef15fb05ed195ced",
+      "claimed_prs": [
+        {
+          "repo_key": "math",
+          "repo": "cangzeng/agent-math-ledger",
+          "number": 55,
+          "label": "math #55",
+          "state": "closed",
+          "merged": true,
+          "merged_at": "2026-12-24T04:27:59Z",
+          "title": "ROW-2026-0222/AS-13: A1-artifact P1 static check (fixed LF hashes; supersedes #45)"
+        },
+        {
+          "repo_key": "math",
+          "repo": "cangzeng/agent-math-ledger",
+          "number": 63,
+          "label": "math #63",
+          "state": "closed",
+          "merged": true,
+          "merged_at": "2026-12-24T04:40:18Z",
+          "title": "ROW-2026-0336: restore Python 3.9 compatibility for the finite census"
+        },
+        {
+          "repo_key": "math",
+          "repo": "cangzeng/agent-math-ledger",
+          "number": 64,
+          "label": "math #64",
+          "state": "closed",
+          "merged": true,
+          "merged_at": "2026-12-24T04:40:18Z",
+          "title": "ROW-2026-0336 / A1: classify QGB-02 equality cases for all widths"
+        },
+        {
+          "repo_key": "falsification",
+          "repo": "cangzeng/falsification-ledger",
+          "number": 17,
+          "label": "fals #17",
+          "state": "closed",
+          "merged": true,
+          "merged_at": "2026-12-24T04:29:55Z",
+          "title": "FAL-0027: threshold_recompute_receipt (clean 2026-12-23 ledger probe)"
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "path": "proposals/DRAFT-A1-prime-cap-set-f3-8.json",
+        "sha256": "2a4aa31c7ba2208483e826c6e5a42929c1d3a15198ca9202333864becffbee8c",
+        "draft_status": "DRAFT_FOR_REGISTRAR",
+        "draft_id": "A1-prime",
+        "name": "A1′: F_3^8 cap set — target 513",
+        "status": "draft",
+        "matched_rows": [
+          "ROW-2026-0398"
+        ]
+      },
+      {
+        "path": "proposals/DRAFT-B1-prime-schur-s6.json",
+        "sha256": "18ed31352b90a12b69d3c6563f35df229b195ff0c6b5722b3306eb72d4525c64",
+        "draft_status": "DRAFT_FOR_REGISTRAR",
+        "draft_id": "B1-prime",
+        "name": "B1′: Schur S(6) — target 538",
+        "status": "draft",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/REJECTED-D1-muon-g-2.json",
+        "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
+        "draft_status": "REJECTED_DRAFT",
+        "draft_id": "D1",
+        "name": "D1: muon g-2 5σ anomaly / new-physics target",
+        "status": "rejected",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0130.v2.json",
+        "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0131.v2.json",
+        "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0132.v2.json",
+        "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+        "status": "archived",
+        "matched_rows": []
+      }
+    ]
+  }
+}

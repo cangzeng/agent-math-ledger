@@ -1,0 +1,433 @@
+{
+  "schema": "aml-exception-snapshot/v1",
+  "derived_only": true,
+  "as_of": "2026-12-24T08:35:00Z",
+  "inputs": {
+    "pinned_input": "data/exception-snapshot-input.json",
+    "pinned_input_sha256": "3e7580b2fb5b378d02633d593dcf42f5e8da450aae6dbb9d7b37ee6f0c3d3821",
+    "generator": "tools/exception_snapshot.py",
+    "generator_sha256": "d535c78c5595b223608e664ea447ff40696184b7f1b50b87de6596f8b81fb4c2"
+  },
+  "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
+  "counts": {
+    "open_pr_total": 4,
+    "open_pr_by_class": {
+      "R1": 3,
+      "R2": 1,
+      "R3": 0,
+      "R4": 0,
+      "R5": 0,
+      "R6": 0,
+      "R7": 0,
+      "R8": 0
+    },
+    "open_issue_total": 1,
+    "open_issue_by_class": {
+      "N1": 1
+    },
+    "proposal_total": 6,
+    "proposal_by_class": {
+      "D2": 1,
+      "D1": 1,
+      "X1": 1,
+      "A0": 3
+    },
+    "backlog_total": 7,
+    "backlog_dated": 6,
+    "backlog_overdue": 6,
+    "backlog_external": 1,
+    "open_board_claimed": 4,
+    "open_board_drift": 4
+  },
+  "open_prs": [
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 75,
+      "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
+      "author": "hong9great",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "UNSTABLE",
+      "head_sha": "35930aecf75a71c133f67e38d5227130171a769b",
+      "labels": [
+        "human-queue"
+      ],
+      "files": [
+        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
+        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
+        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
+        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+      ],
+      "checks": [
+        {
+          "name": "lean-s2",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "method-gate",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "pre-gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "structure",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
+      "class_id": "R2",
+      "class_label": "检查/规则阻塞",
+      "blocker": "失败检查：method-gate: FAILURE",
+      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
+      "cost": "1 次作者改写 + 1 次 CI 复跑",
+      "failed_checks": [
+        "method-gate: FAILURE"
+      ],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "physics",
+      "repo": "cangzeng/agent-physics-ledger",
+      "number": 26,
+      "title": "PHY-0057/measure: external clean-clone reproduction receipt (hong9great)",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/26",
+      "author": "hong9great",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "62c58bc58a0c5089734e27e28ebb49df15d84385",
+      "labels": [],
+      "files": [
+        "docs/RECEIPT-PHY-0057-EXTERNAL-2026-12-24-hong9great.md"
+      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "physics",
+      "repo": "cangzeng/agent-physics-ledger",
+      "number": 27,
+      "title": "PHY-0059/measure: external clean-clone reproduction receipt (hong9great)",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/27",
+      "author": "hong9great",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "7ac0a2d8c00f1b78a2b26e1ec0363e238d8ca928",
+      "labels": [],
+      "files": [
+        "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
+      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "falsification",
+      "repo": "cangzeng/falsification-ledger",
+      "number": 24,
+      "title": "FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)",
+      "url": "https://github.com/cangzeng/falsification-ledger/pull/24",
+      "author": "hong9great",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "f374b1c5a231f7d2c7864343e50d2edcc270e54e",
+      "labels": [],
+      "files": [
+        "docs/RECEIPT-FAL-ASIN-HHC-DAY2-2026-12-24-hong9great.md"
+      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    }
+  ],
+  "open_issues": [
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 5,
+      "title": "day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/5",
+      "author": "ziqingsuper",
+      "created_at": "2026-12-12T12:14:59Z",
+      "updated_at": "2026-12-12T12:14:59Z",
+      "class_id": "N1",
+      "class_label": "锚点 issue（Ledger effect: none）",
+      "blocker": "0 行状态影响",
+      "action": "可选：保留为时间戳，或按锚点关闭",
+      "cost": "0 行状态影响"
+    }
+  ],
+  "proposals": [
+    {
+      "path": "proposals/DRAFT-A1-prime-cap-set-f3-8.json",
+      "sha256": "2a4aa31c7ba2208483e826c6e5a42929c1d3a15198ca9202333864becffbee8c",
+      "draft_status": "DRAFT_FOR_REGISTRAR",
+      "draft_id": "A1-prime",
+      "name": "A1′: F_3^8 cap set — target 513",
+      "matched_rows": [
+        "ROW-2026-0398"
+      ],
+      "class_id": "D2",
+      "class_label": "已替代草稿",
+      "blocker": "正式行已存在：ROW-2026-0398",
+      "action": "标 retired / 移入归档（不改正式行）",
+      "cost": "1 次文件归档处置"
+    },
+    {
+      "path": "proposals/DRAFT-B1-prime-schur-s6.json",
+      "sha256": "18ed31352b90a12b69d3c6563f35df229b195ff0c6b5722b3306eb72d4525c64",
+      "draft_status": "DRAFT_FOR_REGISTRAR",
+      "draft_id": "B1-prime",
+      "name": "B1′: Schur S(6) — target 538",
+      "matched_rows": [],
+      "class_id": "D1",
+      "class_label": "待登记候选",
+      "blocker": "仍是 DRAFT，未写 rows/，无正式 row_id",
+      "action": "由 registrar 登记正式行后，才可进 program / 收据链路",
+      "cost": "1 次正式行登记；随后 checker 入 pre-gate"
+    },
+    {
+      "path": "proposals/REJECTED-D1-muon-g-2.json",
+      "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
+      "draft_status": "REJECTED_DRAFT",
+      "draft_id": "D1",
+      "name": "D1: muon g-2 5σ anomaly / new-physics target",
+      "matched_rows": [],
+      "class_id": "X1",
+      "class_label": "已否决留档",
+      "blocker": "不是债务",
+      "action": "保留留档",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0130.v2.json",
+      "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0131.v2.json",
+      "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0132.v2.json",
+      "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
+    }
+  ],
+  "backlog": {
+    "path": "docs/BACKLOG.md",
+    "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
+    "items": [
+      {
+        "id": "B-1",
+        "title": "Portability of an agent's registration row",
+        "trigger_dates": [],
+        "trigger_text": "Trigger to open work: an external actor completes a receipt-grade closure and the row's credit cannot be reproduced outside this machine, OR a survival decision explicitly",
+        "overdue": false,
+        "external_trigger": true
+      },
+      {
+        "id": "B-2",
+        "title": "v0.4 candidate: pheromone + certificate-chain emergence",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "Trigger: **2026-12-12**, reviewed in the same window as \"guard into CI\". Nothing in the",
+        "overdue": true,
+        "external_trigger": false
+      },
+      {
+        "id": "B-3",
+        "title": "watchdog 2: `row_gate` front-door CI guard",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "Trigger: **2026-12-12**, same window as watchdog 1 and the v0.4 candidate. Until then: no repo",
+        "overdue": true,
+        "external_trigger": false
+      },
+      {
+        "id": "B-4",
+        "title": "v0.4 第一件: `Python exhaustive` backend registration (finite graphs only)",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "(no date; external trigger)",
+        "overdue": true,
+        "external_trigger": false
+      },
+      {
+        "id": "B-5",
+        "title": "register-gate workflow: v0.1 → checker v0.3 + frozen tag",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12** with B-3. Not a v0.3 reading, not a claim of",
+        "overdue": true,
+        "external_trigger": false
+      },
+      {
+        "id": "B-6",
+        "title": "push → scoreboard rebuild + verify/poison gates",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12.**",
+        "overdue": true,
+        "external_trigger": false
+      },
+      {
+        "id": "B-7",
+        "title": "polling watchdog emits an event queue, never writes rows",
+        "trigger_dates": [
+          "2026-12-12"
+        ],
+        "trigger_text": "Status: **OPEN, not wired. Trigger 2026-12-12.**",
+        "overdue": true,
+        "external_trigger": false
+      }
+    ]
+  },
+  "open_board": {
+    "path": "docs/OPEN-BOARD-2026-12-24.md",
+    "sha256": "4b3d48558fe1b8a046128681a5dfb0d8988c28a76adfe17fef15fb05ed195ced",
+    "claimed_prs": [
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 55,
+        "label": "math #55",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:27:59Z",
+        "drift": true
+      },
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 63,
+        "label": "math #63",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:40:18Z",
+        "drift": true
+      },
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 64,
+        "label": "math #64",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:40:18Z",
+        "drift": true
+      },
+      {
+        "repo_key": "falsification",
+        "repo": "cangzeng/falsification-ledger",
+        "number": 17,
+        "label": "fals #17",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:29:55Z",
+        "drift": true
+      }
+    ],
+    "drift_refs": [
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 55,
+        "label": "math #55",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:27:59Z",
+        "drift": true
+      },
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 63,
+        "label": "math #63",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:40:18Z",
+        "drift": true
+      },
+      {
+        "repo_key": "math",
+        "repo": "cangzeng/agent-math-ledger",
+        "number": 64,
+        "label": "math #64",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:40:18Z",
+        "drift": true
+      },
+      {
+        "repo_key": "falsification",
+        "repo": "cangzeng/falsification-ledger",
+        "number": 17,
+        "label": "fals #17",
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-24T04:29:55Z",
+        "drift": true
+      }
+    ]
+  }
+}
