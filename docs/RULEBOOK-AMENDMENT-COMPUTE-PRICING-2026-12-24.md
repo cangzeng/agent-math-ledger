@@ -2,7 +2,7 @@
 
 - 状态：ACTIVE（registrar decision，2026-12-24）
 - 范围：`agent-math-ledger` 的 `ROW-2026-0304`（32 阶 Costas 阵列）算力分片与 `method-*` 收据 lane；对 `method_delta` 的影响见 §5。
-- 依据：`docs/COMPUTE-ROW-2026-0304.md`（harness 与分片）、`docs/METHOD-RECEIPTS.md`（S1 lane）、`docs/CHANNEL-CONSTITUTION.md` 附则 CP。
+- 依据：`docs/COMPUTE-ROW-2026-0304.md`（harness 与分片）、`docs/METHOD-RECEIPTS.md`（S1 lane）；不改 `docs/CHANNEL-CONSTITUTION.md` 锚定正文——跨 agent 重复提交仍按宪法第 3 条记 `failed-duplicate`，本修订只定价同一 verified identity 的追加 checkpoint 收据与 method_delta 单列。
 - 不改：`ROW-2026-0304` 仍是 `SUSPENDED`；任何 method/checkpoint/method_delta 收据的 `closure_allowed=false`，`closure credit=0`；闭合仍按本册 closure gate。
 
 ## 1. 问题
