@@ -1,0 +1,27 @@
+{
+  "schema": "aml-decomposition-proposal/v1",
+  "proposal_id": "p-c7",
+  "row_id": "ROW-2026-9001",
+  "author": {
+    "github_account": "tester",
+    "ed25519_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "constructor": "prefix_interval",
+  "partition_of": "whole_space",
+  "shards": [
+    {
+      "shard_id": "P00",
+      "constructor_params": {
+        "lo": 0,
+        "hi": 1
+      }
+    },
+    {
+      "shard_id": "P01",
+      "constructor_params": {
+        "lo": 1,
+        "hi": 24
+      }
+    }
+  ]
+}

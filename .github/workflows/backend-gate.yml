@@ -16,6 +16,8 @@ on:
       - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
+      - 'fixtures/**'
+      - 'receipts/**'
       # The workflow and the generated docs are part of the ledger too. Leaving them
       # out meant a green run could describe a tree nobody had run, and the new
       # iteration meter (step 14) never executed at all.
@@ -32,6 +34,8 @@ on:
       - 'external-deepmind/**'
       - 'tools/**'
       - 'data/**'
+      - 'fixtures/**'
+      - 'receipts/**'
       - '.github/**'
       - 'docs/**'
       - 'index.html'
@@ -155,6 +159,18 @@ jobs:
           python tools/method_gate.py --root . --poison
           python tools/method_gate_ci.py --selftest
           python tools/record_method_receipts.py --selftest
+
+      # 7d. Dual-path promotion rule: a judgment checker cannot be the sole
+      #     basis for terminal rights. The decomposition lane has a second
+      #     independent implementation and an 18-case receipt; programs and
+      #     method_gate remain SINGLE_PATH with terminal_rights=none.
+      - name: Dual-path promotion gate (selftests and registry check)
+        run: |
+          python tools/decomposition_check.py --selftest
+          python tools/decomposition_check_alt.py --selftest
+          python tools/programs_check.py --selftest
+          python tools/dual_path_check.py --root . --selftest
+          python tools/dual_path_check.py --root . --check
 
       # 8. Vacuity: a checker that never opens its premises is not a close.
       #    Poison cases test "the expected value is wrong"; this tests "the

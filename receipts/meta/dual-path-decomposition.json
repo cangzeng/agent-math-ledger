@@ -1,0 +1,316 @@
+{
+  "schema": "aml-dual-path-receipt/v1",
+  "lane": "decomposition",
+  "policy_ref": "docs/RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md",
+  "primary": {
+    "path": "tools/decomposition_check.py",
+    "sha256": "d7c4320dca81fd7f127aeac95ec8dc9f5494ea5c42b216816a7b0e3ae97f59fe"
+  },
+  "second": {
+    "path": "tools/decomposition_check_alt.py",
+    "sha256": "5424c70d3d72a3c9c5281803498d29a6e62a2e5160c6ea9cc8eee7e1b5d16658"
+  },
+  "independence": {
+    "same_file": false,
+    "same_sha256": false,
+    "imports_primary": [
+      "argparse",
+      "hashlib",
+      "itertools",
+      "json",
+      "math",
+      "os",
+      "re",
+      "shutil",
+      "sys",
+      "tempfile"
+    ],
+    "imports_second": [
+      "argparse",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "re",
+      "sys"
+    ],
+    "shared_non_stdlib_imports": [],
+    "source_similarity": 0.2128,
+    "source_similarity_limit": 0.9,
+    "algorithm_primary": "CRT least nonnegative solution tested against the finite first-value domain 0..n-1 for disjointness; finite enumeration for subset; descriptor algebra for sizes and sets.",
+    "algorithm_second": "Direct enumeration of first values in range(n) for disjointness and inclusion, finite-set logic for residue classes, and independent parsing/control flow."
+  },
+  "cases": [
+    {
+      "case_id": "positive_whole_space",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_whole_space.json",
+      "proposal_sha256": "ccf318ade30fc9f96262d32933d612611dd598c34b7023d0b0065e53392cfc25",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "e54b8aacbc734ad0ef97f937c0adca8cac4a1489dec142a30a3422ea915fcc4b",
+      "second_stdout_sha256": "e54b8aacbc734ad0ef97f937c0adca8cac4a1489dec142a30a3422ea915fcc4b",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "positive_refine_s00",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_refine_s00.json",
+      "proposal_sha256": "8e0572d91cc1b4ca3815f1f6d2dfa0722c6d145a09094445b6814bb1256d20d3",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "bf16641f025d07244969262591d8c1dc317e39f0c33a7785f1a0342f5e980946",
+      "second_stdout_sha256": "bf16641f025d07244969262591d8c1dc317e39f0c33a7785f1a0342f5e980946",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "positive_finite_n_disjoint",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_finite_n_disjoint.json",
+      "proposal_sha256": "2f9bafe3a78fe50da1da5c7e11391842393c4f386f6bf7e18d8e8254cbe0d1d7",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "deea5c11c6e69660ae9bd1359ba31e753bf84f2bc92915826d4f1bc000dd5ae5",
+      "second_stdout_sha256": "deea5c11c6e69660ae9bd1359ba31e753bf84f2bc92915826d4f1bc000dd5ae5",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "positive_finite_n_subset",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_finite_n_subset.json",
+      "proposal_sha256": "c2cc2684374b7b1f6bf98be3604f86305f9054d1106bff3d23bd55c30d88f736",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "88163b8db5e8068e44bc1f6857463a9d2f8d4766b4c888555d27eef710774668",
+      "second_stdout_sha256": "88163b8db5e8068e44bc1f6857463a9d2f8d4766b4c888555d27eef710774668",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "positive_prefix_interval",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_prefix_interval.json",
+      "proposal_sha256": "d110c3cc52f093f197465e0400046ebada52a07322ec32d0183f639f743f821f",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "3fc0e53c2390622491c4e68f136fddd3e0be9dae162419f3be9177f58e47d4c9",
+      "second_stdout_sha256": "3fc0e53c2390622491c4e68f136fddd3e0be9dae162419f3be9177f58e47d4c9",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "positive_explicit",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/positive_explicit.json",
+      "proposal_sha256": "03249e0379831054ebaee465b2c2c2e5e19edd41103026d2d306dcb62fea0283",
+      "exit_code_primary": 0,
+      "exit_code_second": 0,
+      "primary_stdout_sha256": "c39d9b23059f245af4af8ec3e3274b38639bc093a6e7c03c690c1e9265614030",
+      "second_stdout_sha256": "c39d9b23059f245af4af8ec3e3274b38639bc093a6e7c03c690c1e9265614030",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c0_schema",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c0_schema.json",
+      "proposal_sha256": "d36c9f4567af2a81b8e2e184788bdbcde1b75c51b4d0e3fbd5a3263dc24e82cd",
+      "exit_code_primary": 2,
+      "exit_code_second": 2,
+      "primary_stdout_sha256": "ee47cc1833a5bb46b5493176e83c82beb544736f528c28f14cf53fabe781d7fe",
+      "second_stdout_sha256": "ee47cc1833a5bb46b5493176e83c82beb544736f528c28f14cf53fabe781d7fe",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c1_fingerprint",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c1_fingerprint.json",
+      "proposal_sha256": "248bcf7383f8379e6b33752f8bb4b6860f82d2076984d9749800518c728793c3",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "c06ba06d41f73e5ff5e1d8134651b9a1f9e9f59b3b115430c2487f899666265a",
+      "second_stdout_sha256": "c06ba06d41f73e5ff5e1d8134651b9a1f9e9f59b3b115430c2487f899666265a",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c2_missing_row",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c2_missing_row.json",
+      "proposal_sha256": "10a5e692459f412c55bb264977941cc4f74340784652c4c46496794d204ff4d0",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "f2e1970a8690fe2602e1aeb725cfe9a16ab788e16120026e3bb9df5de1afc4a1",
+      "second_stdout_sha256": "f2e1970a8690fe2602e1aeb725cfe9a16ab788e16120026e3bb9df5de1afc4a1",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c3_constructor",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c3_constructor.json",
+      "proposal_sha256": "3dcbd2497cc49e91625e5db25f19dd8ab208b37f575cc5a544aeaf47f0127daa",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "9cbb6f05c96d944974aa68d0adbf140cd30b7fe84524e550f787165df9a5b2a2",
+      "second_stdout_sha256": "9cbb6f05c96d944974aa68d0adbf140cd30b7fe84524e550f787165df9a5b2a2",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c3_explicit_sha",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c3_explicit_sha.json",
+      "proposal_sha256": "cd19a0329d60ee66c9b1c71fb36ce3bbf17606af880b87c482941fab5087c202",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "0b85ba90ad3920e2b63695b2db7c6784c543da041809793845fac84e0068d2fb",
+      "second_stdout_sha256": "0b85ba90ad3920e2b63695b2db7c6784c543da041809793845fac84e0068d2fb",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c4a_short",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c4a_short.json",
+      "proposal_sha256": "a03e21883ae895a99ab38bc89adb22a259046ddd41385d05be84edabad66f723",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "d6421870ae8b08ec66587c01ecd72c160b43333098d9333685ae772c1425894b",
+      "second_stdout_sha256": "d6421870ae8b08ec66587c01ecd72c160b43333098d9333685ae772c1425894b",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c4b_overlap",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c4b_overlap.json",
+      "proposal_sha256": "5ca49386bf6581959f4da36b1af8d725822d5f22f595e6252e74de18db9692f2",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "0186a69a6f03e4d7fe8ff404a8e2506722f77ef59fd31743712f956427b3886f",
+      "second_stdout_sha256": "0186a69a6f03e4d7fe8ff404a8e2506722f77ef59fd31743712f956427b3886f",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c4b_explicit_overlap",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c4b_explicit_overlap.json",
+      "proposal_sha256": "6ccc0d2c835cef77dc71162624c5cbd9a3dc20551a59e8e8c5a82620428744df",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "bdab4ea2390b1821443fc09fbcc65450fb1caa6f7415889c79c8a734b41a9f3c",
+      "second_stdout_sha256": "bdab4ea2390b1821443fc09fbcc65450fb1caa6f7415889c79c8a734b41a9f3c",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c5_outside",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c5_outside.json",
+      "proposal_sha256": "ac320092d52fd7e50870b85910a30239ebc8835c967d07f190f3cd9c2a35626b",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "c756c0fcf0c521ca7232797ed9285dcc10b16ccc96cc8c9ccd0e3a984b3341ab",
+      "second_stdout_sha256": "c756c0fcf0c521ca7232797ed9285dcc10b16ccc96cc8c9ccd0e3a984b3341ab",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c5_collision",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c5_collision.json",
+      "proposal_sha256": "eb22acd513801281079190a05701c03b08e1849022ed9f3ead85c8be63ef3c39",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "6a46e20716a33190c4a5b67686a58bf18ca8b95692803c523315be62d7500a9a",
+      "second_stdout_sha256": "6a46e20716a33190c4a5b67686a58bf18ca8b95692803c523315be62d7500a9a",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c7_ratio",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c7_ratio.json",
+      "proposal_sha256": "2c96b2b9223e5393edc5089921404803b3181c7003219188d6ba1a3cf7647fce",
+      "exit_code_primary": 1,
+      "exit_code_second": 1,
+      "primary_stdout_sha256": "9ea079d4634785837d4018384cd74cce004c15aea2cf5c6e4d12e9ca399b8d31",
+      "second_stdout_sha256": "9ea079d4634785837d4018384cd74cce004c15aea2cf5c6e4d12e9ca399b8d31",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    },
+    {
+      "case_id": "negative_c0_json",
+      "root": "fixtures/dual-path/decomposition/agent-math-ledger",
+      "proposal": "fixtures/dual-path/decomposition/proposals/negative_c0_json.json",
+      "proposal_sha256": "23790cf84da5ce5aa8d3f1334fd03b9f55f822513916071a7b2c38e78a2cacef",
+      "exit_code_primary": 2,
+      "exit_code_second": 2,
+      "primary_stdout_sha256": "630b8bc8060993e99d24aac1dbfdca0ee9e3b149270dc40ec6b4d90f5dde25d2",
+      "second_stdout_sha256": "630b8bc8060993e99d24aac1dbfdca0ee9e3b149270dc40ec6b4d90f5dde25d2",
+      "agree": true,
+      "stderr_bytes": {
+        "primary": 0,
+        "second": 0
+      }
+    }
+  ],
+  "all_cases_agree": true
+}

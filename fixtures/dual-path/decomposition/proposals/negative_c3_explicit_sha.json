@@ -1,0 +1,29 @@
+{
+  "schema": "aml-decomposition-proposal/v1",
+  "proposal_id": "p-c3sha",
+  "row_id": "ROW-2026-9001",
+  "author": {
+    "github_account": "tester",
+    "ed25519_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "constructor": "explicit_enum",
+  "partition_of": "whole_space",
+  "shards": [
+    {
+      "shard_id": "E00",
+      "constructor_params": {
+        "elements_path": "proposals/elements/a.json",
+        "elements_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "count": 12
+      }
+    },
+    {
+      "shard_id": "E01",
+      "constructor_params": {
+        "elements_path": "proposals/elements/b.json",
+        "elements_sha256": "830585bc3ddce47464a6acd81edd82aae71e9345a889e4fb2387b68071d07335",
+        "count": 12
+      }
+    }
+  ]
+}

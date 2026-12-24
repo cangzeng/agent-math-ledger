@@ -51,6 +51,7 @@ import tempfile
 
 SCHEMA = 'aml-decomposition-proposal/v1'
 JUDGE_SCHEMA = 'aml-decomposition-judge/v1'
+DECISION_SCHEMA = 'aml-decomposition-decision/v1'
 RATIO_BOUND = 8
 ROW_RE = re.compile(r'^ROW-\d{4}-\d{4}$')
 PROPOSAL_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$')
@@ -171,12 +172,34 @@ def _space_subset(child, parent):
             return True
         if cf is None:
             return False
-        return (cf['mod'] % pf['mod'] == 0 and
-                cf['r'] % pf['mod'] == pf['r'])
+        # Finite-domain inclusion over first values.  Divisibility of moduli is
+        # sufficient only when the child class is non-empty and aligned; over
+        # S_n an empty or coincident finite residue class can still be a subset.
+        return all(v % cf['mod'] != cf['r'] or v % pf['mod'] == pf['r']
+                   for v in range(child['n']))
     if ct == 'explicit' and pt in ('permutations', 'explicit'):
         return all(_element_in_space(obj, parent)
                    for obj in child['elements'].values())
     return False
+
+
+def _crt_least_nonnegative(r_a, m_a, r_b, m_b):
+    """Least nonnegative solution of x = r_a (mod m_a), x = r_b (mod m_b).
+
+    Returns None when the two congruences are incompatible.  The solution is
+    exact; restricting it to [0, n) later is what makes the finite-n disjointness
+    predicate stronger than a bare gcd test when lcm(m_a, m_b) >= n.
+    """
+    g = math.gcd(m_a, m_b)
+    if (r_a - r_b) % g != 0:
+        return None
+    lcm = (m_a // g) * m_b
+    m_b_reduced = m_b // g
+    if m_b_reduced == 1:
+        return r_a % lcm
+    inv = pow(m_a // g, -1, m_b_reduced)
+    k = (((r_b - r_a) // g) * inv) % m_b_reduced
+    return (r_a + m_a * k) % lcm
 
 
 def _spaces_disjoint(a, b):
@@ -187,8 +210,8 @@ def _spaces_disjoint(a, b):
         fa, fb = a.get('first_residue'), b.get('first_residue')
         if fa is None or fb is None:
             return False
-        g = math.gcd(fa['mod'], fb['mod'])
-        return fa['r'] % g != fb['r'] % g
+        first = _crt_least_nonnegative(fa['r'], fa['mod'], fb['r'], fb['mod'])
+        return first is None or first >= a['n']
     if at == 'interval' and bt == 'interval':
         return a['hi'] <= b['lo'] or b['hi'] <= a['lo']
     if at == 'explicit' and bt == 'explicit':
@@ -494,6 +517,23 @@ def _judge(proposal_rel, proposal_sha, doc, state, failed_check, detail, checks)
     }
 
 
+def decision_view(judge):
+    """Canonical decision-only view for dual-path hash comparison.
+
+    The full judge carries prose detail strings; two independent implementations
+    cannot be required to phrase prose identically.  What they must agree on is
+    the machine decision: state, failed check, per-check status, and the pinned
+    proposal bytes.
+    """
+    return {
+        'schema': DECISION_SCHEMA,
+        'proposal_sha256': judge.get('proposal_sha256'),
+        'state': judge.get('state'),
+        'failed_check': judge.get('failed_check'),
+        'checks': judge.get('checks'),
+    }
+
+
 def _proposal_relpath(root, path):
     root_real = os.path.realpath(root)
     full = os.path.realpath(path)
@@ -755,6 +795,19 @@ def selftest():
                 for r in range(4)
             ]), 'VALIDATED', None, 0)
 
+        # Finite-n exactness: moduli 3 and 5 are compatible mod gcd=1, but their
+        # least CRT solution is 8 >= n=4; over S_4 the residue classes {1} and
+        # {3} are empty-intersection.  A bare gcd test would falsely call this
+        # overlap and refuse a valid partition.  The partition below is exact
+        # on first values {0,1,2,3}.
+        expect('positive: finite-n residue disjointness (mod 3 vs 5)', _base_proposal(
+            'p-finite-n-disjoint', 'residue_first_value', 'whole_space', [
+                {'shard_id': 'M31', 'constructor_params': {'modulus': 3, 'residue': 1}},
+                {'shard_id': 'M53', 'constructor_params': {'modulus': 5, 'residue': 3}},
+                {'shard_id': 'M40', 'constructor_params': {'modulus': 4, 'residue': 0}},
+                {'shard_id': 'M42', 'constructor_params': {'modulus': 4, 'residue': 2}},
+            ]), 'VALIDATED', None, 0)
+
         # C5: wrong refinement parent
         expect('C5: refine S00 with residues outside parent', _base_proposal(
             'p-c5-wrong', 'residue_first_value', 'refine:S00', [
@@ -945,6 +998,8 @@ def main(argv=None):
     ap.add_argument('--proposal')
     ap.add_argument('--out', help='write judge JSON to this path')
     ap.add_argument('--json', action='store_true', help='print judge JSON to stdout')
+    ap.add_argument('--decision-json', action='store_true',
+                    help='print canonical decision-only JSON (for dual-path comparison)')
     ap.add_argument('--selftest', action='store_true')
     args = ap.parse_args(argv)
     if args.selftest:
@@ -952,6 +1007,16 @@ def main(argv=None):
     if not args.proposal:
         ap.error('--proposal is required unless --selftest is given')
     judge, code = check_proposal(os.path.abspath(args.root), args.proposal)
+    if args.decision_json:
+        text = json.dumps(decision_view(judge), ensure_ascii=False, sort_keys=True,
+                          separators=(',', ':')) + '\n'
+        if args.out:
+            out_path = os.path.abspath(args.out)
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+            with open(out_path, 'w', encoding='utf-8', newline='\n') as fh:
+                fh.write(text)
+        sys.stdout.buffer.write(text.encode('utf-8'))
+        return code
     text = json.dumps(judge, ensure_ascii=False, indent=2) + '\n'
     if args.out:
         out_path = os.path.abspath(args.out)

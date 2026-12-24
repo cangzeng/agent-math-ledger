@@ -58,15 +58,20 @@ PROPOSED  --machine C1..C7 green-->  VALIDATED  --registrar merge into COMPUTE d
 
 ## 5. 关键判定规则
 
-### 5.1 余数类不交（通用谓词）
+### 5.1 余数类不交（有限 n 精确谓词）
 
 ```python
-def residue_disjoint(fa, fb):
+def residue_disjoint(fa, fb, n):
     g = math.gcd(fa["mod"], fb["mod"])
-    return fa["r"] % g != fb["r"] % g
+    if fa["r"] % g != fb["r"] % g:
+        return True
+    v0 = crt_least_nonnegative(fa["r"], fa["mod"], fb["r"], fb["mod"])
+    return v0 is None or v0 >= n
 ```
 
-互素时 `g=1`，两余数类必相交（CRT），故返回 `False`。删除“互素必不交”的反向分支。
+互素时 `g=1`，`r_a % g == r_b % g` 恒成立；此时还必须检查最小非负 CRT 解 `v0` 是否落在 `[0,n)`。只有 `v0 < n` 才表示两余数类在 `S_n` 上确有公共首值，因而相交；若 `v0 >= n`，两集合在 `S_n` 上反而为空交。例如 `n=4`：`(mod 3, r=1)` 的首值集是 `{1}`，`(mod 5, r=3)` 的首值集是 `{3}`，`g=1` 但最小 CRT 解是 `8>=4`，两集合不交。旧句“互素时两余数类必相交”只对无界首值成立，对有限 `S_n` 不成立。
+
+删除“互素必不交”的反向分支；同时保留 `r mod g != r' mod g` 作为**可靠的不交充分条件**（在整数上已矛盾）。有限 n 的完整证明见 `docs/RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md` §D-6。统一判定链：`Σ|Si| = |target|` + 两两不交 + 每片 ⊆ target ⇒ 无空洞。
 
 ### 5.2 C5 分模式
 
@@ -90,14 +95,14 @@ def residue_disjoint(fa, fb):
 
 ## 6. 验收
 
-- `python3 tools/decomposition_check.py --selftest`：26/26 PASS（含正例 `refine:S00`、`whole_space`、`prefix_interval`、`explicit_enum`；反例 C1/C2/C3/C4a/C4b/C5/C7/C0；loader 毒化；advisory 对抗；确定性）。
-- `python3 -O tools/decomposition_check.py --selftest`：26/26 PASS（无 `assert`，`-O` 不跳过判定）。
+- `python3 tools/decomposition_check.py --selftest`：27/27 PASS（含正例 `refine:S00`、`whole_space`、有限 n 余数不交、`prefix_interval`、`explicit_enum`；反例 C1/C2/C3/C4a/C4b/C5/C7/C0；loader 毒化；advisory 对抗；确定性）。
+- `python3 -O tools/decomposition_check.py --selftest`：27/27 PASS（无 `assert`，`-O` 不跳过判定）。
 - 手工对真实 `ROW-2026-0304` 的两组临时提案（未入库）分别实测 `refine:S00` 四微片与 `whole_space` 32 微片，均 `VALIDATED`；不存在 `proposals/` 下正式 decomposition 文件，避免在未获提交者签名前代替外部提交。
 
 ## 7. 诚实边界与未接线项
 
 - 已落地：schema 规则、CLI、judge JSON、`--selftest`、三个官方空间加载函数、`-O` 兼容、固定 `RATIO_BOUND=8`、`min(size)=0` 守卫、`prefix_interval` 边界检查、explicit 元素文件 sha/路径/集合运算。
-- 未接线：GitHub Actions 自动运行 decomposition 检查；proposal 命名空间的 pre-gate 拒绝代码（当前没有提案收据槽，method 闸门只认官方 COMPUTE 命令；未来增设收据入口时必须先落 `shard not official` 拒绝逻辑）；自动将 VALIDATED 升为 OFFICIAL。上述均不得表述为已实现。
+- 已接线：`backend-gate.yml` 运行 `decomposition_check.py --selftest`、`decomposition_check_alt.py --selftest`、`dual_path_check.py --check`。未接线：proposal 命名空间的 pre-gate 拒绝代码（当前没有提案收据槽，method 闸门只认官方 COMPUTE 命令；未来增设收据入口时必须先落 `shard not official` 拒绝逻辑）；自动将 VALIDATED 升为 OFFICIAL。上述未接线项不得表述为已实现。
 - 不声称：分解提案具有数学价值、等价于更强搜索策略、或自动改进 coverage；checker 只验证“给定 schema 下的精确划分关系”，不判断是否与 CP-4 归一化冗余，也不裁定双划分替换还是共存；后者由 registrar 在 OFFICIAL 合并时按 §1.1 留痕。
 - 可反驳点：`prefix_interval` 的字典序 rank 语义依赖父空间排列顺序的明确定义；本实现只验证区间算术，不实际枚举验证第 `lo` 个排列；若未来要按“值前缀”而非 rank 区间划分，需要新构造器版本，不得原地改语义。
 

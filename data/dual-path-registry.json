@@ -1,0 +1,57 @@
+{
+  "schema": "aml-dual-path-registry/v1",
+  "policy_ref": "docs/RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md",
+  "receipts_dir": "receipts/meta",
+  "lanes": [
+    {
+      "lane": "decomposition",
+      "class": "judgment",
+      "terminal_rights": "none",
+      "terminal_rights_note": "VALIDATED is not OFFICIAL; no closure/credit/reservation authority is granted by this lane.",
+      "checker": "tools/decomposition_check.py",
+      "dual_path": {
+        "status": "CERTIFIED",
+        "algorithm_primary": "CRT least nonnegative solution tested against the finite first-value domain 0..n-1 for disjointness; finite enumeration for subset; descriptor algebra for sizes and sets.",
+        "algorithm_second": "Direct enumeration of first values in range(n) for disjointness and inclusion, finite-set logic for residue classes, and independent parsing/control flow.",
+        "primary": {
+          "path": "tools/decomposition_check.py",
+          "args": ["--root", "{root}", "--proposal", "{proposal}", "--decision-json"]
+        },
+        "second": {
+          "path": "tools/decomposition_check_alt.py",
+          "args": ["--root", "{root}", "--proposal", "{proposal}", "--decision-json"]
+        },
+        "cases": "fixtures/dual-path/decomposition/cases.json",
+        "receipt": "receipts/meta/dual-path-decomposition.json"
+      }
+    },
+    {
+      "lane": "programs",
+      "class": "judgment",
+      "terminal_rights": "none",
+      "terminal_rights_note": "Program containers have zero settlement authority (P-5); no closure, credit, demand or OFFICIAL power.",
+      "checker": "tools/programs_check.py",
+      "dual_path": {
+        "status": "SINGLE_PATH",
+        "reason": "No independent second implementation registered yet; terminal_rights is none, so the lane may not be a finality gate."
+      }
+    },
+    {
+      "lane": "method_gate",
+      "class": "judgment",
+      "terminal_rights": "none",
+      "terminal_rights_note": "Method receipts are S1-only, closure_allowed=false, zero closure credit.",
+      "checker": "tools/method_gate.py",
+      "dual_path": {
+        "status": "SINGLE_PATH",
+        "reason": "No independent second implementation registered yet; terminal_rights is none, so the lane may not close any row."
+      }
+    }
+  ],
+  "exemptions": [
+    {
+      "class": "compute_rows",
+      "reason": "A pinned computation command defines the result by construction; reproducibility self-certifies the reading. Dual-path is required only for judgment-class checkers."
+    }
+  ]
+}

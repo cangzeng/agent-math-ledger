@@ -144,15 +144,18 @@ RATIO_BOUND = 8   # 写死在 tools/decomposition_check.py 的 REGISTERED_CONSTR
   - interval 子片：`[lo, hi)` 必须在 `|parent|` 内。
 - `whole_space`：提案是**整空间的替代划分**。官方 shard 本身也覆盖整空间，因此任何整空间替代划分都必然与官方 shard 有交集（例如 M00 = `f(0) ≡ 0 mod 32` 是 S00 = `f(0) ≡ 0 mod 8` 的子集）。所以 C5 **不**要求 `whole_space` 与全部官方分片两两不交；那种要求会拒掉 M00–M31 这一正当整空间替代例。`whole_space` 只验整空间精确划分 + shard_id 不撞官方号；合并时按 §1.1 二选一：替换（改写 COMPUTE 表并写明旧 reservation/CP prior 迁移）或共存（S00–S07 仍是唯一 checkpoint/预约/记账单位，新划分仅辅助视角），并附非冗余声明。
 
-### 5.2 `residue_first_value` 不交谓词
+### 5.2 `residue_first_value` 不交谓词（有限 n）
 
 ```python
-def residue_disjoint(fa, fb):
+def residue_disjoint(fa, fb, n):
     g = math.gcd(fa["mod"], fb["mod"])
-    return fa["r"] % g != fb["r"] % g
+    if fa["r"] % g != fb["r"] % g:
+        return True
+    v0 = crt_least_nonnegative(fa["r"], fa["mod"], fb["r"], fb["mod"])
+    return v0 is None or v0 >= n
 ```
 
-互素时 `g = 1`，上式恒为 `False`（必相交，CRT）；这修正了早期反向错误。统一判定链：`Σ|Si| = |target|` + 两两不交 + 每片 ⊆ target ⇒ 无空洞。
+`r mod g != r' mod g` 是整数层面的不交充分条件。若两余数模 `g` 同余，还必须看最小非负 CRT 解 `v0` 是否落在 `[0,n)`：`v0 < n` 时两空间确有公共首值（`(n-1)!` 个排列），否则在 `S_n` 上不交。例如 `n=4` 时 `(mod 3, r=1)` 为 `{1}`、`(mod 5, r=3)` 为 `{3}`，`g=1` 但 `v0=8>=4`，两集合不交。完整证明见 `docs/RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md` §D-6。统一判定链：`Σ|Si| = |target|` + 两两不交 + 每片 ⊆ target ⇒ 无空洞。
 
 ## 6. 官方空间加载器
 
@@ -173,9 +176,9 @@ def residue_disjoint(fa, fb):
 
 - 工具：`tools/decomposition_check.py`（标准库，Python 3.9+，无 `assert` 判定，`python -O` 下同样有效）。
 - 修订：`docs/RULEBOOK-AMENDMENT-DECOMPOSITION-2026-12-24.md`（独立文件；不碰 `CHANNEL-CONSTITUTION.md`）。
-- 自测：`python3 tools/decomposition_check.py --selftest` 当前 **26/26 PASS**（含 7 个正例/反例组、loader 毒化、C7 advisory 对抗、确定性）。
+- 自测：`python3 tools/decomposition_check.py --selftest` 当前 **27/27 PASS**（含正例/反例组、有限 n 余数不交、loader 毒化、C7 advisory 对抗、确定性）。
 - 本交付不声称分解提案具有数学价值、不证明任何 search 覆盖上界、不自动把 VALIDATED 升为 OFFICIAL；它只证明“提交的划分在给定 schema 与精确算术下成立”。是否与既有归一化冗余、双划分选替换还是共存，由 registrar 在 OFFICIAL 合并时按 §1.1 留痕。
-- 尚未接线：GitHub Actions 自动运行、proposal 命名空间的 pre-gate 拒绝代码（当前无提案收据槽；任何未来收据入口必须先引用 `docs/COMPUTE-<row>.md` 中的 OFFICIAL shard，否则 `REFUSED: shard not official`）。
+- 已接线：`backend-gate.yml` 运行主实现与第二实现的 selftest 及 `dual_path_check.py --check`。未接线：proposal 命名空间的 pre-gate 拒绝代码（当前无提案收据槽；任何未来收据入口必须先引用 `docs/COMPUTE-<row>.md` 中的 OFFICIAL shard，否则 `REFUSED: shard not official`）。
 
 ## 8. judge JSON 示例
 
