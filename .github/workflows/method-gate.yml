@@ -38,7 +38,7 @@ jobs:
           python3 tools/method_gate_ci.py \
             --root . \
             --base "${{ github.event.pull_request.base.sha }}" \
-            --head HEAD \
+            --head "${{ github.event.pull_request.head.sha }}" \
             --head-sha "${{ github.event.pull_request.head.sha }}" \
             --out method-gate-result.json \
             --timeout 1500 | tee method-gate.log
