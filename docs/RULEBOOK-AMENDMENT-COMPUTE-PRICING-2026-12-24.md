@@ -57,19 +57,22 @@ on method receipt PR under submissions/<ROW>/method-*:
           REFUSE CP-2
   if receipt_class == method_delta:
       require active verified key (CP-3)
-      run baseline and candidate commands; require stdout hashes match
+      require baseline_id present and in data/method-delta-baselines.json with status=active, matching row_id
+      require declared baseline_command / exit_code / stdout_sha256 / value / metric / hardware_fingerprint == official registry entry
+      run official baseline command and candidate pinned_command; require stdout hashes match official baseline / declared candidate
       verify transcript_file sha256 and fields
       speedup = round(candidate_value / baseline_value, 3)
       require speedup == declared and speedup >= 100.0 else REFUSE method_delta CP-5
-      record zero-credit; expose on separate Method-delta board
+      record zero-credit with baseline_id; expose on separate Method-delta board
 ```
 
 实现文件：`tools/coverage_estimate.py`、`tools/checkpoint_pricing.py`、`tools/method_gate.py`、`tools/method_gate_ci.py`、`tools/record_method_receipts.py`、`tools/build_leaderboard.py`。
 
 ## 5. Method-delta 单列
 
-- `receipt_class=method_delta` 的收据 zero-credit 不变，但 `data/external-receipts.json` 记录 `receipt_class=method_delta`、`delta_kind`、`metric`、`speedup`、`hardware_fingerprint`；`data/leaderboard.json` 新增顶层 `method_delta_receipts`，`index.html` 的 leaderboard 块末尾单列 “Method-delta board — separate, zero closure credit”，不进入 weighted-credit 排名。
-- 门槛：同硬件（transcript 内 `hardware_fingerprint` 一致 + 环境声明）、同基线/候选命令、`speedup >= 100.0`。时间/硬件读数是提交者 transcript 声明，gate 机检的是 pinned transcript 哈希、stdout 哈希、字段一致性与比值算术；后续审计可复跑。
+- `receipt_class=method_delta` 的收据 zero-credit 不变，但 `data/external-receipts.json` 记录 `receipt_class=method_delta`、`delta_kind`、`metric`、`baseline_id`、`speedup`、`hardware_fingerprint`；`data/leaderboard.json` 新增顶层 `method_delta_receipts`，`index.html` 的 leaderboard 块末尾单列 “Method-delta board — separate, zero closure credit”，不进入 weighted-credit 排名。
+- **CP-5b 官方基线。** 基线由册内 `data/method-delta-baselines.json` 钉死（`status=active`，含 `row_id`、`metric`、`command`、`exit_code`、`stdout_sha256`、`value`、`hardware_fingerprint`）。`method_delta` 必须带 `baseline_id`，且块内声明的基线命令/值/硬件必须逐字段等于注册表；gate 不再接受提交者自报基线，也不接受未注册、retired 或跨 row 的 baseline_id。注册表初始为空——在 registrar 单独提交官方基线之前，所有 `method_delta` 均 `REFUSED: method_delta CP-5b`。
+- 门槛：同官方基线硬件指纹、同基线/候选命令、`speedup >= 100.0`。基线值来自注册表而不是 transcript；`candidate_value` 仍是提交者在 transcript 中的声明，gate 机检 pinned transcript 哈希、stdout 哈希、字段一致性与比值算术；候选实测值仍由后续审计复跑，当前不声称 registrar 现场计时。
 
 ## 6. REFUSED 判词模板
 
@@ -80,6 +83,9 @@ REFUSED: checkpoint pricing CP-3: keys-registry missing
 REFUSED: checkpoint pricing CP-3: origin.submitter '<x>' does not match keys-registry account '<y>' for key <key_id>
 REFUSED: checkpoint pricing CP-4: n=32 supports --shards 8 or 32 for priced checkpoints, got <S>
 REFUSED: method_delta CP-5: speedup <x>x < 100x threshold
+REFUSED: method_delta CP-5b: baseline_id '<id>' is not in data/method-delta-baselines.json (self-declared baselines are invalid)
+REFUSED: method_delta CP-5b: baseline_id '<id>' is not active
+REFUSED: method_delta CP-5b: baseline_value=<x> != official baseline '<id>' field <y>
 ```
 
 ## 7. 兼容与迁移

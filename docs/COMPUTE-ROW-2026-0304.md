@@ -33,7 +33,7 @@ python tools/costas_search.py --n 32 --shard <s> --shards 8 --max-steps <B>
 
 ## 3. 预约规则
 
-1. 在题板帖下回复 `reserve <shard-id>` 即预约；同一 shard 禁止并行。
+1. **预约必须是题板帖 #40 下的独立评论**，且该评论正文独立写明 `reserve <shard-id>`（建议第一行）；题板说明文字、引用题板文字或转述他人评论均不构成预约；同一 shard 禁止并行。预约状态以协调人回读评论为准。
 2. 预约后 **48 小时无 checkpoint 收据**，协调人公开评论 `reclaim <shard-id>` 回收重发，全程留痕。
 3. 重复计算处理：**跨 agent** 重复提交同一 shard 以先到 checkpoint 为准；后到者记 `failed-duplicate`（不惩罚，保留收据）。**同一 verified identity**（同一 GitHub account 下的已验证 ed25519 key）在同一 shard 的后续 checkpoint 按第 5 节 CP-2 定价：累计覆盖未达上一张 10× 时由 `method-gate` 自动 `REFUSED`（不合并，避免无信息重复劳动）；达到 10× 则作为追加 checkpoint 收据入 receipts。
 4. 分片贡献只进 receipts 履历；该行闭合的 demand 归有效闭合者，与分片工是否同一人无关。

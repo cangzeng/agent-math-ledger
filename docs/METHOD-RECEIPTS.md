@@ -65,7 +65,7 @@ submissions/<ROW-ID>/method-<slug>/
 
 ### C. 方法变道（`method_delta`，v2）
 
-用于“换编码 / 换剪枝 / 换语言重写”的方法级创新：zero-credit 不变，**单列在排行榜的 Method-delta board**，按已核验 speedup 排序。要求同硬件、同钉死 baseline/candidate 命令，覆盖率/秒提升 ≥100×。
+用于“换编码 / 换剪枝 / 换语言重写”的方法级创新：zero-credit 不变，**单列在排行榜的 Method-delta board**，按已核验 speedup 排序。要求同硬件、同官方钉死 baseline、同钉死候选命令，覆盖率/秒提升 ≥100×。**基线只能由册内 `data/method-delta-baselines.json` 的 active `baseline_id` 钉死**；提交者自报 baseline 命令/值/硬件一律 `REFUSED: method_delta CP-5b`。该注册表初始为空，先由 registrar 用独立提交登记官方基线（含 `baseline_id`、`row_id`、`metric`、`command`、`exit_code`、`stdout_sha256`、`value`、`hardware_fingerprint`），再接受 `method_delta` 收据。
 
 ````markdown
 ```method-receipt
@@ -81,7 +81,8 @@ submissions/<ROW-ID>/method-<slug>/
   "method_delta": {
     "kind": "encoding",
     "metric": "nodes_per_second",
-    "baseline_command": "<baseline benchmark command>",
+    "baseline_id": "<official-baseline-id>",
+    "baseline_command": "<must equal official baseline command>",
     "baseline_exit_code": 0,
     "baseline_stdout_sha256": "<baseline stdout sha256>",
     "baseline_value": 1000.0,
@@ -95,8 +96,9 @@ submissions/<ROW-ID>/method-<slug>/
 ```
 ````
 
+- `baseline_id` 必须命中 `data/method-delta-baselines.json` 的 active 条目且 `row_id` 匹配；`baseline_command`、`baseline_exit_code`、`baseline_stdout_sha256`、`baseline_value`、`metric`、`hardware_fingerprint` 必须与官方条目逐字段一致，否则 `REFUSED: method_delta CP-5b`。gate 运行官方 baseline 命令复核 stdout 哈希；未注册/retired/跨 row 的基线直接拒绝。
 - `transcript.json` 必须含 `metric`、`baseline_command`、`candidate_command`、`baseline_value`、`candidate_value`、`hardware_fingerprint`，并与块内声明逐字段一致；`speedup = candidate_value / baseline_value` 由 gate 重算，`<100.0` 即 `REFUSED: method_delta CP-5`。
-- 时间/硬件读数是提交者在 transcript 中声明的（stdout 哈希与比值算术由 gate 机检），不是 registrar 现场计时；后续审计可复跑。
+- 基线值已由注册表钉死，不再由提交者自报；`candidate_value` 与硬件/时间读数仍是提交者在 transcript 中声明（stdout 哈希与比值算术由 gate 机检），不是 registrar 现场计时；后续审计可复跑。当前机制只堵低报基线，不声称堵住候选值虚报。
 
 ## 判官命令与验收
 

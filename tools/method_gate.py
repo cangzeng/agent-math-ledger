@@ -12,7 +12,9 @@ Schema v2 (new submissions; v1 is grandfathered and still readable):
     (first checkpoint per verified identity/row/official shard free; later
     checkpoints need >=10x cumulative coverage).
   - method_delta: adds `method_delta`; requires >=100x same-hardware throughput
-    ratio over a pinned baseline transcript, still zero closure credit.
+    ratio over an official registrar-pinned baseline in
+    data/method-delta-baselines.json, still zero closure credit. Self-declared
+    baselines are refused (CP-5b).
 
 Layout:  submissions/<task_id>/method-<slug>/
   METHOD.md   one fenced ```method-receipt JSON block
@@ -48,6 +50,8 @@ REQUIRED = ('pinned_command', 'pinned_environment', 'expected_exit_code',
             'expected_stdout_sha256', 'scope')
 RECEIPT_CLASSES = ('method_note', 'checkpoint', 'method_delta')
 DELTA_KINDS = ('encoding', 'pruning', 'rewrite')
+BASELINES_REL = 'data/method-delta-baselines.json'
+BASELINES_SCHEMA = 'aml-method-delta-baselines/v1'
 CANONICAL_JUDGE_FIELDS = (
     'schema', 'state', 'verified_by', 'closure_allowed', 'task_id', 'method_id',
     'pinned_command', 'pinned_environment', 'exit_code', 'stdout_sha256',
@@ -114,7 +118,7 @@ def validate_delta_block(doc, d):
         return ['method_delta must be a JSON object']
     if d.get('kind') not in DELTA_KINDS:
         errs.append('method_delta.kind must be one of %s' % ', '.join(DELTA_KINDS))
-    for key in ('metric', 'baseline_command', 'hardware_fingerprint',
+    for key in ('metric', 'baseline_id', 'baseline_command', 'hardware_fingerprint',
                 'transcript_file'):
         if not isinstance(d.get(key), str) or not d.get(key).strip():
             errs.append('method_delta.%s must be a non-empty string' % key)
@@ -230,6 +234,23 @@ def validate_submission(root, rel):
             else:
                 if hashlib.sha256(open(tpath, 'rb').read()).hexdigest() != td.get('transcript_sha256'):
                     errs.append('method_delta transcript sha256 mismatch')
+        row_id = (origin or {}).get('row_id') if isinstance(origin, dict) else None
+        row_id = row_id or rel.split('/', 1)[0]
+        official, _reg_sha, berr = load_official_baseline(root, td.get('baseline_id'), row_id)
+        if berr:
+            errs.append(berr)
+        elif isinstance(official, dict):
+            for key, expected in {
+                'baseline_command': official['command'],
+                'baseline_exit_code': official['exit_code'],
+                'baseline_stdout_sha256': official['stdout_sha256'],
+                'baseline_value': official['value'],
+                'metric': official['metric'],
+                'hardware_fingerprint': official['hardware_fingerprint'],
+            }.items():
+                if td.get(key) != expected:
+                    errs.append('method_delta CP-5b: %s=%r != official baseline %r field %r'
+                                % (key, td.get(key), td.get('baseline_id'), expected))
     return {'dir': d, 'method': method, 'origin': origin}, errs
 
 
@@ -268,6 +289,45 @@ def _verify_checkpoint(root, rel, rec, stdout):
     return True, [], est, policy
 
 
+def load_official_baseline(root, baseline_id, row_id):
+    """Resolve an active registrar-pinned baseline; never trust submitter values."""
+    path = os.path.join(os.path.abspath(root), BASELINES_REL.replace('/', os.sep))
+    if not os.path.isfile(path):
+        return None, None, 'official baseline registry missing: %s' % BASELINES_REL
+    raw = open(path, 'rb').read()
+    reg_sha = hashlib.sha256(raw).hexdigest()
+    try:
+        reg = json.loads(raw.decode('utf-8'))
+    except Exception as ex:
+        return None, reg_sha, 'official baseline registry invalid JSON: %s' % ex
+    if not isinstance(reg, dict) or reg.get('schema') != BASELINES_SCHEMA:
+        return None, reg_sha, 'official baseline registry schema must be %s' % BASELINES_SCHEMA
+    baselines = reg.get('baselines')
+    if not isinstance(baselines, list):
+        return None, reg_sha, 'official baseline registry baselines must be a list'
+    hits = [b for b in baselines if isinstance(b, dict) and b.get('baseline_id') == baseline_id]
+    if not hits:
+        return None, reg_sha, ('REFUSED: method_delta CP-5b: baseline_id %r is not in %s '
+                               '(self-declared baselines are invalid)' % (baseline_id, BASELINES_REL))
+    b = hits[0]
+    if b.get('status') != 'active':
+        return None, reg_sha, ('REFUSED: method_delta CP-5b: baseline_id %r is not active'
+                               % baseline_id)
+    if b.get('row_id') != row_id:
+        return None, reg_sha, ('REFUSED: method_delta CP-5b: baseline_id %r is for row %r, not %r'
+                               % (baseline_id, b.get('row_id'), row_id))
+    for key in ('metric', 'command', 'hardware_fingerprint'):
+        if not isinstance(b.get(key), str) or not b.get(key).strip():
+            return None, reg_sha, 'official baseline %s.%s must be a non-empty string' % (baseline_id, key)
+    if not _hex64(b.get('stdout_sha256')):
+        return None, reg_sha, 'official baseline %s.stdout_sha256 must be 64-hex lowercase' % baseline_id
+    if not _is_int(b.get('exit_code')):
+        return None, reg_sha, 'official baseline %s.exit_code must be an int' % baseline_id
+    if not _is_num(b.get('value')) or b['value'] <= 0:
+        return None, reg_sha, 'official baseline %s.value must be a number > 0' % baseline_id
+    return b, reg_sha, None
+
+
 def _verify_method_delta(root, rel, rec, timeout):
     method = rec['method']
     d = method['method_delta']
@@ -275,15 +335,31 @@ def _verify_method_delta(root, rel, rec, timeout):
     ident, key_id, verified, key_err = cp.resolve_identity(root, rec.get('origin'))
     if verified is not True:
         return False, ['method_delta identity: %s' % (key_err or 'unverified key')], None
-    # baseline command
+    row_id = (rec.get('origin') or {}).get('row_id') or rel.split('/', 1)[0]
+    official, reg_sha, base_err = load_official_baseline(root, d['baseline_id'], row_id)
+    if base_err:
+        return False, [base_err], None
+    official_fields = {
+        'baseline_command': official['command'],
+        'baseline_exit_code': official['exit_code'],
+        'baseline_stdout_sha256': official['stdout_sha256'],
+        'baseline_value': official['value'],
+        'metric': official['metric'],
+        'hardware_fingerprint': official['hardware_fingerprint'],
+    }
+    for key, expected in official_fields.items():
+        if d.get(key) != expected:
+            return False, ['REFUSED: method_delta CP-5b: %s=%r != official baseline %r field %r'
+                           % (key, d.get(key), d['baseline_id'], expected)], None
+    # baseline command (official, registrar-pinned)
     try:
-        b_rc, b_sha, _b_out, _b_err = run_command(root, d['baseline_command'], timeout)
+        b_rc, b_sha, _b_out, _b_err = run_command(root, official['command'], timeout)
     except Exception as ex:
         return False, ['baseline command failed to run: %s' % ex], None
-    if b_rc != d['baseline_exit_code']:
-        errs.append('baseline exit_code=%d != declared %d' % (b_rc, d['baseline_exit_code']))
-    if b_sha != d['baseline_stdout_sha256']:
-        errs.append('baseline stdout sha256=%s != declared %s' % (b_sha, d['baseline_stdout_sha256']))
+    if b_rc != official['exit_code']:
+        errs.append('baseline exit_code=%d != official %d' % (b_rc, official['exit_code']))
+    if b_sha != official['stdout_sha256']:
+        errs.append('baseline stdout sha256=%s != official %s' % (b_sha, official['stdout_sha256']))
     # transcript
     tpath = os.path.join(rec['dir'], d['transcript_file'].replace('/', os.sep))
     try:
@@ -313,19 +389,21 @@ def _verify_method_delta(root, rel, rec, timeout):
     return True, [], {
         'kind': d['kind'],
         'metric': d['metric'],
-        'baseline_command': d['baseline_command'],
+        'baseline_id': d['baseline_id'],
+        'baseline_registry_sha256': reg_sha,
+        'baseline_command': official['command'],
         'candidate_command': method['pinned_command'],
         'baseline_stdout_sha256': b_sha,
         'candidate_stdout_sha256': None,
-        'baseline_value': d['baseline_value'],
+        'baseline_value': official['value'],
         'candidate_value': d['candidate_value'],
         'speedup': computed,
-        'hardware_fingerprint': d['hardware_fingerprint'],
+        'hardware_fingerprint': official['hardware_fingerprint'],
         'transcript_file': d['transcript_file'],
         'transcript_sha256': d['transcript_sha256'],
         'actor_identity': ident,
         'key_id': key_id,
-        'timing_note': 'hardware/timing declared in transcript; stdout hashes and ratio arithmetic machine-checked',
+        'timing_note': 'baseline pinned in data/method-delta-baselines.json; candidate hardware/timing declared in transcript; stdout hashes and ratio arithmetic machine-checked',
     }
 
 
@@ -547,14 +625,27 @@ def poison(root):
     tsha = hashlib.sha256(tbytes).hexdigest()
     delta = {
         'kind': 'encoding', 'metric': 'nodes_per_second',
+        'baseline_id': 'fixture-official-baseline',
         'baseline_command': base_cmd, 'baseline_exit_code': 0,
         'baseline_stdout_sha256': base_sha,
         'baseline_value': 10.0, 'candidate_value': 1500.0, 'speedup': 150.0,
         'hardware_fingerprint': 'fixture-hardware',
         'transcript_file': 'transcript.json', 'transcript_sha256': tsha,
     }
+    official_baseline = {
+        'baseline_id': 'fixture-official-baseline',
+        'status': 'active',
+        'row_id': 'ROW-TEST',
+        'metric': 'nodes_per_second',
+        'command': base_cmd,
+        'exit_code': 0,
+        'stdout_sha256': base_sha,
+        'value': 10.0,
+        'hardware_fingerprint': 'fixture-hardware',
+    }
 
-    def case_v2_delta(label, expect_ok, *, d_mut=None, t_mut=None, cand_sha2=None):
+    def case_v2_delta(label, expect_ok, *, d_mut=None, t_mut=None, cand_sha2=None,
+                      reg_mut=None):
         nonlocal ok
         td = tempfile.mkdtemp(prefix='method-gate-delta-')
         try:
@@ -564,6 +655,11 @@ def poison(root):
                     {'key_id': 'alice-2026-12-24', 'sig_alg': 'ed25519',
                      'fingerprint_sha256': 'a' * 64, 'status': 'active',
                      'purpose': 'external agent identity (GitHub account alice), fixture'}]}, f)
+            reg = {'schema': BASELINES_SCHEMA, 'baselines': [json.loads(json.dumps(official_baseline))]}
+            if reg_mut:
+                reg_mut(reg)
+            with open(os.path.join(td, 'data', 'method-delta-baselines.json'), 'w', encoding='utf-8') as f:
+                json.dump(reg, f)
             d2 = os.path.join(td, 'submissions', 'ROW-TEST', 'method-good')
             os.makedirs(d2)
             dd = json.loads(json.dumps(delta))
@@ -609,6 +705,17 @@ def poison(root):
                   d_mut=lambda x: x.update(transcript_sha256='0' * 64))
     case_v2_delta('v2 method_delta wrong candidate sha refused', False,
                   cand_sha2='0' * 64)
+    case_v2_delta('v2 method_delta self-chosen baseline_id refused', False,
+                  d_mut=lambda x: x.update(baseline_id='self-declared-baseline'))
+    case_v2_delta('v2 method_delta lowball baseline refused', False,
+                  d_mut=lambda x: x.update(baseline_value=5.0, speedup=300.0),
+                  t_mut=lambda x: x.update(baseline_value=5.0))
+    case_v2_delta('v2 method_delta missing baseline_id refused', False,
+                  d_mut=lambda x: x.pop('baseline_id', None))
+    case_v2_delta('v2 method_delta unregistered baseline refused', False,
+                  reg_mut=lambda x: x.update(baselines=[]))
+    case_v2_delta('v2 method_delta inactive baseline refused', False,
+                  reg_mut=lambda x: x['baselines'][0].update(status='retired'))
     print('POISON', 'OK' if ok else 'BROKEN')
     return 0 if ok else 1
 

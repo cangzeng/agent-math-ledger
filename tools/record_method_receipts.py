@@ -87,6 +87,8 @@ def validate_method(root, rel):
             raise ValueError('%s: checkpoint missing coverage_log10' % rel)
     if rc == 'method_delta':
         md = judge.get('method_delta') or {}
+        if not md.get('baseline_id'):
+            raise ValueError('%s: method_delta missing official baseline_id' % rel)
         sp = md.get('speedup')
         if not isinstance(sp, (int, float)) or sp < 100:
             raise ValueError('%s: method_delta speedup must be >= 100' % rel)
@@ -109,9 +111,10 @@ def validate_method(root, rel):
     elif rc == 'method_delta':
         md = judge.get('method_delta') or {}
         note = ('auto-recorded from merged method receipt; method_delta kind=%s '
-                'metric=%s speedup=%sx; stdout_sha256=%s; closure_allowed=false; '
-                'zero closure credit'
-                % (md.get('kind'), md.get('metric'), md.get('speedup'), h))
+                'metric=%s baseline_id=%s speedup=%sx; stdout_sha256=%s; '
+                'closure_allowed=false; zero closure credit'
+                % (md.get('kind'), md.get('metric'), md.get('baseline_id'),
+                   md.get('speedup'), h))
     entry = {
         'actor': submitter.strip(),
         'kind': 'method_receipt',
@@ -134,6 +137,7 @@ def validate_method(root, rel):
     if rc == 'method_delta':
         md = judge.get('method_delta') or {}
         entry['delta_kind'] = md.get('kind')
+        entry['baseline_id'] = md.get('baseline_id')
         entry['speedup'] = md.get('speedup')
         entry['metric'] = md.get('metric')
         entry['hardware_fingerprint'] = md.get('hardware_fingerprint')
@@ -220,6 +224,7 @@ def selftest():
                        'judged_at': '2026-12-24T01:02:03Z',
                        'receipt_class': 'method_delta',
                        'method_delta': {'kind': 'encoding', 'metric': 'nodes_per_second',
+                                        'baseline_id': 'fixture-official-baseline',
                                         'speedup': 150.0,
                                         'hardware_fingerprint': 'fixture-hw'}}, f)
         added_d, skipped_d, errors_d = record(tmp)
@@ -228,6 +233,7 @@ def selftest():
         e2 = doc['receipts'][1]
         assert e2['receipt_class'] == 'method_delta' and e2['speedup'] == 150.0
         assert e2['metric'] == 'nodes_per_second' and e2['delta_kind'] == 'encoding'
+        assert e2['baseline_id'] == 'fixture-official-baseline'
         os.remove(os.path.join(d, 'judge.json'))
         added3, skipped3, errors3 = record(tmp)
         # Directory without full required files is skipped by scan, not an error.

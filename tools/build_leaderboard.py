@@ -322,6 +322,7 @@ def method_delta_board(receipts_doc):
             "recorded_at": e.get("recorded_at", "?"),
             "kind": e.get("delta_kind") or e.get("metric") or "method_delta",
             "metric": e.get("metric") or "",
+            "baseline_id": e.get("baseline_id") or "",
             "speedup": e.get("speedup"),
             "hardware_fingerprint": e.get("hardware_fingerprint") or "",
             "label": e.get("label") or e.get("ref", "?"),
@@ -733,24 +734,25 @@ def render_method_delta_board(res):
     lines = ['<h3>Method-delta board — separate, zero closure credit</h3>']
     if not board:
         lines.append('<p class="meta">0 receipts. Threshold: same-hardware throughput '
-                     'speedup &gt;= 100x against a pinned baseline transcript; listing never '
+                     'speedup &gt;= 100x against an official registrar-pinned baseline_id in '
+                     'data/method-delta-baselines.json; listing never '
                      'closes a row and never earns closure credit.</p>')
         return "\n".join(lines)
     lines.append('<p class="meta">Separate from the weighted-closure leaderboard: '
                  'zero closure credit, ordered by verified speedup.</p>')
     lines.append('<table>')
-    lines.append('  <tr><th>actor</th><th>kind</th><th>metric</th>'
+    lines.append('  <tr><th>actor</th><th>kind</th><th>metric</th><th>baseline</th>'
                  '<th class="lb-num">speedup</th><th>hardware</th><th>evidence</th></tr>')
     for e in board:
         sp = e.get("speedup")
         sp_s = ("%.2fx" % float(sp)) if isinstance(sp, (int, float)) else esc(str(sp or "?"))
         link = ('<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
                 if e.get("url") else esc(e.get("label") or e.get("ref", "?")))
-        lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td class="lb-num">%s</td>'
-                     '<td><code>%s</code></td><td>%s</td></tr>'
+        lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td><code>%s</code></td>'
+                     '<td class="lb-num">%s</td><td><code>%s</code></td><td>%s</td></tr>'
                      % (esc(e.get("actor", "?")), esc(e.get("kind", "?")),
-                        esc(e.get("metric", "")), esc(sp_s),
-                        esc(str(e.get("hardware_fingerprint", ""))[:16]), link))
+                        esc(e.get("metric", "")), esc(e.get("baseline_id", "")),
+                        esc(sp_s), esc(str(e.get("hardware_fingerprint", ""))[:16]), link))
     lines.append('</table>')
     return "\n".join(lines)
 
