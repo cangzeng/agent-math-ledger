@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-24T08:35:00Z`
-> pinned input sha256: `3e7580b2fb5b378d02633d593dcf42f5e8da450aae6dbb9d7b37ee6f0c3d3821`
+> as_of: `2026-12-24T08:36:40Z`
+> pinned input sha256: `ce015fbd4b58e1d700c0f83f5f6b6785380b75a99e183342c34635881fb0ff4a`
 > generator sha256: `d535c78c5595b223608e664ea447ff40696184b7f1b50b87de6596f8b81fb4c2`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -36,7 +36,7 @@
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R2 检查/规则阻塞 | math #75 `ROW-2026-0304: S03 1e9-step megacheckpoint method receipt` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
+| R2 检查/规则阻塞 | math #75 `ROW-2026-0304: S03 1e9-step megacheckpoint method receipt` | open / UNKNOWN / UNKNOWN；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
 | R1 可合并外部收据 | physics #26 `PHY-0057/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #27 `PHY-0059/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | falsification #24 `FAL: ASIN-HHC channel day-2 follow-up receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
