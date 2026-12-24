@@ -1,0 +1,35 @@
+{
+  "schema": "aml-program/v1",
+  "program_id": "PROG-2026-0001",
+  "title": "A1′：F_3^8 cap set 目标 513",
+  "status": "ACTIVE",
+  "target": {
+    "row_id": "ROW-2026-0398",
+    "ledger": "math",
+    "statement_sha256": "8f88897f1ccc22af82c327578a99ca142d297cb8d498d2d13ee20fd5e4333ad4"
+  },
+  "demand_rows": ["ROW-2026-0398"],
+  "prophecy_rows": [],
+  "compute_rows": [],
+  "decomposition_lane": "proposals/",
+  "arbiter": {
+    "fingerprint": null,
+    "appointed_at": null,
+    "term_days": 90,
+    "revocable": true
+  },
+  "milestones": [
+    {"gate": "SG1_witness_513_checker", "receipt_class": "checker CAP_SET_F3_8_PASS + unedited stdout sha256"},
+    {"gate": "SG2_independent_recompute", "receipt_class": "independent second implementation witness receipt"}
+  ],
+  "stop_loss": {
+    "review_every_days": 14,
+    "kill_if": [
+      {"metric": "method_receipts", "window_days": 30, "op": "<", "threshold": 1}
+    ]
+  },
+  "registrar": {
+    "registered_at": "2026-12-24T13:59:39+08:00",
+    "amendment_ref": "docs/RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md"
+  }
+}

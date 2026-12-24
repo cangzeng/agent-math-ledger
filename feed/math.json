@@ -6370,24 +6370,18 @@
       "width_class": null
     },
     {
-      "card_id": "ROW-2026-0222/A1-artifact",
+      "card_id": "ROW-2026-0222/closed",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0222",
-      "title": "AS-13 Independent static check of P1：- Source: volume G §8.7, register item eight; §8.6 blocking clause four. - Currently decidable: the ite",
-      "statement_en": "- Source: volume G §8.7, register item eight; §8.6 blocking clause four. - Currently decidable: the item is registered as \"to be recomputed\"; the finite-window O(n²) bound of P1 may not leak into the global chamber conclusion of P2. - Receipt: the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched. - Certificate class: Sigma. - Failure branch pays: a bound that does not reproduce at the stated window falsifies the finite-window claim; a bound that reproduces but is then used for the global conclusion violates the blocking clause and is a reporting defect even when the arithmetic is right.",
-      "class": "S",
-      "t_seconds": null,
+      "title": "AS-13",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
       "command": null,
-      "artifact_form": "the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
-      "acceptance_mode": "construction_artifact",
-      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
-      "acceptance_sha256": "674b2bbc6e3a5c35ea0a9546d540048df8a357ad6f3efe0a46b5b0408edd43e3",
-      "expected_output": null,
-      "state": "ARTIFACT_OPEN",
       "missing": [],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/ROW-2026-0222.json",
-      "residual_code": "NO_DEFINITION",
+      "residual_code": null,
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -6397,8 +6391,8 @@
         "eta_minutes": null
       },
       "strength_account": {
-        "class": "computable",
-        "based_on": "Batch 3: ARTIFACT_OPEN; card marks Currently decidable; static check rerun on a clean clone with the finite window and O(n^2) bound recomputed."
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
     },
@@ -11950,7 +11944,38 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0398/prose",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0398",
+      "title": "A1′: F_3^8 cap set — target 513",
+      "statement_en": "There exists a subset A of F_3^8 with |A| >= 513 containing no three distinct collinear points.",
+      "state": "MATERIAL_DEBT",
+      "missing": [
+        "structured protocol slot: present/missing is prose, no status field",
+        "pinned_command",
+        "expected_output"
+      ],
+      "surface": "task",
+      "refutation_shape": "A proof (or exhaustive certificate) that no cap of size >=513 exists in F_3^8; a failed witness search pays zero and does not refute existence.",
+      "read": "rows/ROW-2026-0398.json",
+      "residual_code": "NO_HARNESS",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 362
+  "count": 363
 }

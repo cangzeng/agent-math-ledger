@@ -416,6 +416,27 @@ def row_state_counts(root):
     return counts
 
 
+def load_program_refs(root):
+    """Reference-only program index: ids and paths, never state or settlement data."""
+    programs_dir = os.path.join(root, "programs")
+    entries = []
+    if os.path.isdir(programs_dir):
+        for name in sorted(os.listdir(programs_dir)):
+            if not name.endswith(".json"):
+                continue
+            path = os.path.join(programs_dir, name)
+            if not os.path.isfile(path):
+                continue
+            try:
+                data = load_json(path)
+            except SystemExit:
+                continue
+            if isinstance(data, dict) and isinstance(data.get("program_id"), str):
+                entries.append({"program_id": data["program_id"], "path": "programs/" + name})
+    entries.sort(key=lambda e: e["program_id"])
+    return entries
+
+
 def compute(root, tag):
     out, parsed, totals = run_checker(root, tag)
     demand_total = totals["EXTERNAL DEMAND TOTAL"]
@@ -469,6 +490,12 @@ def compute(root, tag):
         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
         "rows": rows,
         "method_delta_receipts": method_delta_board(receipts_doc),
+        "programs": {
+            "index": "docs/PROGRAMS.md",
+            "amendment": "docs/RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md",
+            "note": "reference only: zero closure, credit, demand, reservation, official-shard or CP-pricing authority; authoritative list is docs/PROGRAMS.md",
+            "entries": load_program_refs(root),
+        },
     }
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
             "demand_total": demand_total, "total": total, "zeroed": zeroed,
@@ -757,6 +784,27 @@ def render_method_delta_board(res):
     return "\n".join(lines)
 
 
+def render_programs_block(res):
+    programs = res["doc"].get("programs") or {}
+    entries = programs.get("entries") or []
+    lines = ['<h3>Programs — reference containers (zero settlement credit)</h3>']
+    if not entries:
+        lines.append('<p class="meta">0 program containers. Authoritative list: '
+                     '<a href="./docs/PROGRAMS.md">docs/PROGRAMS.md</a>.</p>')
+        return "\n".join(lines)
+    lines.append('<p class="meta">Reference only; program containers create no closure, credit, '
+                 'demand, reservation or official shard. Authoritative list: '
+                 '<a href="./docs/PROGRAMS.md">docs/PROGRAMS.md</a>.</p>')
+    lines.append('<table>')
+    lines.append('  <tr><th>program_id</th><th>file</th></tr>')
+    for entry in entries:
+        path = entry.get("path", "")
+        lines.append('  <tr><td><code>%s</code></td><td><a href="./%s">%s</a></td></tr>'
+                     % (esc(entry.get("program_id", "")), esc(path), esc(path)))
+    lines.append('</table>')
+    return "\n".join(lines)
+
+
 def render_block(res):
     doc = res["doc"]
     buckets = res["buckets"]
@@ -806,6 +854,7 @@ def render_block(res):
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
     lines.append(render_activity(res))
     lines.append(render_method_delta_board(res))
+    lines.append(render_programs_block(res))
     lines.append(MARK_END)
     return "\n".join(lines)
 

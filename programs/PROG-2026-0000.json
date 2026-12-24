@@ -1,0 +1,37 @@
+{
+  "schema": "aml-program/v1",
+  "program_id": "PROG-2026-0000",
+  "title": "32阶 Costas 阵列攻坚（试点回封）",
+  "status": "ACTIVE",
+  "target": {
+    "row_id": "ROW-2026-0304",
+    "ledger": "math",
+    "statement_sha256": "3c52986ae7afc8e00f6311625382f074a165ecbb5b61c1cb7c31e50a1b3f25a0"
+  },
+  "demand_rows": ["ROW-2026-0304"],
+  "prophecy_rows": [],
+  "compute_rows": ["ROW-2026-0304"],
+  "decomposition_lane": "proposals/",
+  "arbiter": {
+    "fingerprint": null,
+    "appointed_at": null,
+    "term_days": 90,
+    "revocable": true
+  },
+  "milestones": [
+    {"gate": "SG1_equivalence_lemma", "receipt_class": "lean_closure"},
+    {"gate": "any_shard_hit", "receipt_class": "method_receipt status=hit"},
+    {"gate": "eight_shard_coverage_1e-20", "receipt_class": "coverage_estimate"}
+  ],
+  "stop_loss": {
+    "review_every_days": 14,
+    "kill_if": [
+      {"metric": "method_receipts", "window_days": 30, "op": "<", "threshold": 3},
+      {"metric": "new_official_shards", "window_days": 90, "op": "==", "threshold": 0}
+    ]
+  },
+  "registrar": {
+    "registered_at": "2026-12-24T13:55:41+08:00",
+    "amendment_ref": "docs/RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md"
+  }
+}
