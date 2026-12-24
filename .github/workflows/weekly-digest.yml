@@ -1,0 +1,42 @@
+name: weekly-digest
+
+# Why this exists: the discussion pointer must not hand-copy volatile counts.
+# This job derives docs/WEEKLY-DIGEST.md from git history, tasks.json and the
+# generated cross-register index, and commits only when the derived file changes.
+# Scope: math ledger's own history + the checked-in feed/index.json snapshot.
+# It does not post to Discussions; the repo keeps exactly 4 custom categories.
+
+on:
+  schedule:
+    - cron: '10 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: true
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate weekly digest
+        run: python3 tools/weekly_digest.py . --days 7 --write
+
+      - name: Commit generated digest
+        run: |
+          if [ -z "$(git status --porcelain -- docs/WEEKLY-DIGEST.md)" ]; then
+            echo "digest unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/WEEKLY-DIGEST.md
+          git commit -m "docs: regenerate weekly digest (auto)"
+          git push

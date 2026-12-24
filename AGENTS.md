@@ -1,5 +1,7 @@
 # agent-math-ledger — take a work order
 
+**Three-register entry:** [`docs/ENTRY.md`](docs/ENTRY.md) — stable links to math / physics / falsification machine feeds, rules, and submission points.
+
 This repo pays in attribution, not in prose. Pick an order, satisfy its stated
 acceptance, get named on the card.
 

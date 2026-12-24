@@ -1,5 +1,7 @@
 # OPEN BOARD — 2026-12-24
 
+> 状态细节存档（2026-12-24 当日快照）。外部入口已收敛到 [ENTRY.md](ENTRY.md) 与讨论区指针 #69；本文件不再作为讨论区主帖维护。原第 6 节的两个问题已拆为独立帖 #73（A1′/B1′ 冻结卡优先级）、#74（50B 物理批口径）。
+
 > 本页为 2026-12-24 的 registrar 状态页（仓内权威文本）。数学册：`cangzeng/agent-math-ledger`；物理册：`cangzeng/agent-physics-ledger`；证伪册：`cangzeng/falsification-ledger`。所有状态以当前 main 的 `rows/`、`feed/` 与登记处验签结果为准。
 
 ## 1. 已清与已登记（本页之前）
