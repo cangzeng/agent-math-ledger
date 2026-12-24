@@ -1,0 +1,75 @@
+{
+  "draft_status": "DRAFT_FOR_REGISTRAR",
+  "draft_id": "A1-prime",
+  "target_row_id": "unassigned (next free after ROW-2026-0397 if accepted)",
+  "object_registration": {
+    "class": "Sigma",
+    "name": "A1′: F_3^8 cap set — target 513",
+    "formal_object_status": "proposed-open-problem",
+    "lane": "external-open-problem",
+    "field": "mathematics",
+    "text": "在有限向量空间 F_3^8 中构造大小至少 513 的 cap 集（任意三点不共线，等价于不存在三个不同点 x,y,z 使 x+y+z=0 mod 3）。",
+    "statement_en": "There exists a subset A of F_3^8 with |A| >= 513 containing no three distinct collinear points (no distinct x,y,z in A with x+y+z=0 over F_3).",
+    "pinned_baseline": {
+      "record_dimension": 8,
+      "record_size": 512,
+      "prior_record": 496,
+      "source": "https://www.nature.com/articles/s41586-023-06924-6",
+      "note": "FunSearch 的 512 是 F_3^8 的既有纪录，不是 n=9 门槛；496 是更早纪录。目标 513 只比已发表纪录高 1，登记前不得把 512 写成目标。"
+    },
+    "source_anchor": "https://www.nature.com/articles/s41586-023-06924-6 (FunSearch record 512 in F_3^8); target set by registrar draft, not a literature theorem",
+    "license": "N/A (target statement is registrar-authored; literature link only)"
+  },
+  "proposition_registration": {
+    "status": "proposed",
+    "text": "在 F_3^8 中存在至少 513 点的 cap 集。",
+    "statement_en": "There exists a subset A of F_3^8 with |A| >= 513 containing no three distinct collinear points.",
+    "settlement_certificate_class": "Sigma",
+    "acceptance_predicate": "A JSON witness {\"points\": [[0..2]*8, ...]} with >=513 points passes `python3 checker/cap_set_f3_8.py <witness.json>` and prints CAP_SET_F3_8_PASS; checker verifies coordinate range, uniqueness, and no distinct x+y+z=0 mod 3 triple.",
+    "refutation_shape": "A proof (or exhaustive certificate) that no cap of size >=513 exists in F_3^8; a failed witness search pays zero and does not refute existence.",
+    "failure_branch_pays": "零定价；失败搜索只产负信息收据，不扣分、不改状态。",
+    "backend_declaration": {
+      "backend": "python-stdlib + independent recomputation recommended",
+      "n_required": 0,
+      "n_supplied": 0,
+      "d_deficit": 0,
+      "checker": "checker/cap_set_f3_8.py",
+      "checker_sha256": "144314703def1ff05b8a0213ee06eadc9e76235ba3edfcb0ee49bb08de6600b3",
+      "gate_effect": "draft: Art.18 scope table entry to be confirmed by registrar before row creation"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "draft only; baseline source linked, no witness filed",
+      "L1": "proposed statement; not registered",
+      "L2": "checker selftest PASS on small cap; no 513 witness yet",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "target_size": 513,
+    "ambient_space": "F_3^8",
+    "witness_format": "JSON object with key points: list of 8-integer vectors in {0,1,2}",
+    "checker_command": "python3 checker/cap_set_f3_8.py <witness.json>",
+    "expected_output": "CAP_SET_F3_8_PASS size=<n> target=513 sha256=<hex>",
+    "checker_selftest": "python3 checker/cap_set_f3_8.py --selftest -> CAP_SET_F3_8_SELFTEST_PASS",
+    "checker_sha256": "144314703def1ff05b8a0213ee06eadc9e76235ba3edfcb0ee49bb08de6600b3"
+  },
+  "budget": {
+    "t": "open-ended",
+    "L": "1 row",
+    "k": "1",
+    "E": "stdlib Python cap-checker; optional independent second implementation"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-24T10:15:00+08:00",
+      "event": "drafted",
+      "actor": "main-agent",
+      "note": "A1′ revised draft per prior review: F_3^8 target 513, not 496/512; checker drafted and selftested."
+    }
+  ]
+}

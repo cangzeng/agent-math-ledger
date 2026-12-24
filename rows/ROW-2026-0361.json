@@ -1,0 +1,76 @@
+{
+  "row_id": "ROW-2026-0361",
+  "object_registration": {
+    "class": "Π",
+    "name": "FC-361: 平衡素数",
+    "formal_object_status": "mined-open-item",
+    "lane": "external",
+    "series": "deepmind-open-50b-2026-12-24",
+    "field": "mathematics",
+    "item": "FormalConjectures/Wikipedia/BalancedPrimes.lean",
+    "text": "是否存在无穷多 n 使 (p_n+p_{n+2})/2 为素数？",
+    "statement_en": "theorem balanced_primes : {n : ℕ | Prime ((Nat.nth Prime n + Nat.nth Prime (n + 2)) / 2)}.Infinite",
+    "source_anchor": "github.com/google-deepmind/formal-conjectures@5f2098d5aa4410777edbbc2d49b5b8671eec7835:FormalConjectures/Wikipedia/BalancedPrimes.lean#L36-L38",
+    "anchor_note": "pinned at main snapshot 5f2098d5aa4410777edbbc2d49b5b8671eec7835; decl balanced_primes carries @[category research open, question, AMS 11]; literal substring taken verbatim from the anchored line range; release tag bench-v1-lean4.27.0 registered in provenance only",
+    "category_attr": "@[category research open, question, AMS 11]",
+    "category_path": "Wikipedia",
+    "license": "Apache-2.0",
+    "provenance": "Problem statements sourced from google-deepmind/formal-conjectures@5f2098d5aa4410777edbbc2d49b5b8671eec7835, Apache-2.0"
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "是否存在无穷多 n 使 (p_n+p_{n+2})/2 为素数？",
+    "statement_en": "theorem balanced_primes : {n : ℕ | Prime ((Nat.nth Prime n + Nat.nth Prime (n + 2)) / 2)}.Infinite",
+    "settlement_certificate_class": "Sigma",
+    "certificate_class_note": "Σ = Sigma (checker v0.3 legal set is Pi/U/Sigma; task book notation Σ maps to Sigma)",
+    "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
+    "failure_branch_pays": "失败分支零定价，编译失败不扣分",
+    "backend_declaration": {
+      "amendment": "RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS (Art. 18)",
+      "backend": "Lean 4 (CIC)",
+      "n_required": 1,
+      "n_supplied": 0,
+      "d_deficit": 1,
+      "gate_effect": "Art.18.3: closure ACCEPTED iff n_required <= n_supplied; with n_supplied=0 every Lean closure is rejected at merge time until the scope-table entry rises",
+      "scope_table_source": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md Art.18.2 v0.1 — 'Lean 4 (CIC) | verification | 0', entry SUSPENDED pending empirical evidence"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "located: FormalConjectures/Wikipedia/BalancedPrimes.lean#L36-L38 at pinned snapshot 5f2098d5",
+      "L1": "partial: the formal statement is quoted verbatim; its informal fidelity is reviewed at the source repo, not re-derived here",
+      "L2": "open: no independent recomputation; d_deficit=1 pending lean backend provisioning",
+      "L3": "none"
+    },
+    "translation_debt": "statement_en is a literal substring of the source declaration; the Chinese text is the registrar's rendering and the literal substring is authoritative where they disagree"
+  },
+  "protocol_slots": {
+    "present": [
+      "源仓以 main commit 钉死，靶子不随 main 漂移；同时登记最新 release tag 的 SHA",
+      "字面陈述取自 @[category research open] 声明本体",
+      "license 归因逐行携带"
+    ],
+    "missing": [
+      "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+      "external verification",
+      "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+    ]
+  },
+  "budget": {
+    "t": "open-ended（源仓标记为 research open）",
+    "L": "1 row",
+    "k": "1",
+    "E": "leanprover/lean4:v4.36.0 + mathlib pinned by snapshot lake-manifest.json (blob 0abd83005cf5132a532f8f8b5b175c9e16d4a01c)"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-24T10:10:00+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "DEEPMIND-OBP-50B batch, third-party inventory intake. Statement not authored here: anchored at formal-conjectures@5f2098d5 FormalConjectures/Wikipedia/BalancedPrimes.lean#L36-L38. Sigma class, d_deficit=1 declared per Art.18 (Lean n_supplied=0). Snapshot refreshed to 5f2098d5; prior 50 rows not reused."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "draft_status": "DRAFT_FOR_REGISTRAR",
+  "draft_id": "B1-prime",
+  "target_row_id": "unassigned (next free after ROW-2026-0397 if accepted)",
+  "object_registration": {
+    "class": "Sigma",
+    "name": "B1′: Schur S(6) — target 538",
+    "formal_object_status": "proposed-open-problem",
+    "lane": "external-open-problem",
+    "field": "mathematics",
+    "text": "把 [1,538] 分成 6 个和自由集（每色类不含 x,y,z 同色且 x+y=z，允许 x=y）。",
+    "statement_en": "There exists a partition of {1,...,538} into 6 sum-free sets.",
+    "pinned_baseline": {
+      "version": "arXiv:2610.31362v1 (2026-10-22)",
+      "url": "https://arxiv.org/abs/2610.31362v1",
+      "max_colored_N": 537,
+      "target_N": 538,
+      "secondary_note": "OEIS A030126 internal notes mention a Chen–Zhu–Long refinement to 538; do not register 538 as a proven baseline without pinning that source. Row target is 538, i.e. one beyond the pinned [1,537] construction.",
+      "prior_warning": "旧基线 536 已过期；必须以 arXiv:2610.31362v1 的 [1,537] 为钉死基线。"
+    },
+    "source_anchor": "https://arxiv.org/abs/2610.31362v1 (six-colour sum-free partition of [1,537]); target 538 set by registrar draft",
+    "license": "N/A (target statement is registrar-authored; literature link only)"
+  },
+  "proposition_registration": {
+    "status": "proposed",
+    "text": "存在 [1,538] 的 6 色和自由分拆。",
+    "statement_en": "There exists a partition of {1,...,538} into 6 sum-free sets.",
+    "settlement_certificate_class": "Sigma",
+    "acceptance_predicate": "A JSON witness {\"n\": 538, \"colors\": [list x6]} passes `python3 checker/schur_s6.py <witness.json>` and prints SCHUR_S6_PASS; every integer 1..n appears exactly once and each color class is sum-free.",
+    "refutation_shape": "A proof (or exhaustive search certificate) that [1,538] is not 6-colourable; a failed construction pays zero.",
+    "failure_branch_pays": "零定价；失败构造不扣分。",
+    "backend_declaration": {
+      "backend": "python-stdlib + independent recomputation recommended",
+      "n_required": 0,
+      "n_supplied": 0,
+      "d_deficit": 0,
+      "checker": "checker/schur_s6.py",
+      "checker_sha256": "6c56fe2a7f970b05d4eaa33ddb8672327c0e55ca7f5e47c2148965c00feb99e5",
+      "gate_effect": "draft: Art.18 scope table entry to be confirmed by registrar before row creation"
+    }
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "draft only; pinned v1 baseline linked, no witness filed",
+      "L1": "proposed statement; not registered",
+      "L2": "checker selftest PASS on small 2-colour instance; no 538 witness yet",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": {
+    "target_n": 538,
+    "colors": 6,
+    "pinned_baseline": "arXiv:2610.31362v1 [1,537]",
+    "witness_format": "JSON object with n=538 and colors: six lists partitioning 1..538",
+    "checker_command": "python3 checker/schur_s6.py <witness.json>",
+    "expected_output": "SCHUR_S6_PASS n=538 colors=6 target=538 sha256=<hex>",
+    "checker_selftest": "python3 checker/schur_s6.py --selftest -> SCHUR_S6_SELFTEST_PASS",
+    "checker_sha256": "6c56fe2a7f970b05d4eaa33ddb8672327c0e55ca7f5e47c2148965c00feb99e5"
+  },
+  "budget": {
+    "t": "open-ended",
+    "L": "1 row",
+    "k": "1",
+    "E": "stdlib Python sum-free checker; optional independent second implementation"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-24T10:15:00+08:00",
+      "event": "drafted",
+      "actor": "main-agent",
+      "note": "B1′ revised draft: baseline pinned to arXiv:2610.31362v1 [1,537]; target N=538; old 536 baseline retired."
+    }
+  ]
+}
