@@ -16,7 +16,10 @@
       "max_colored_N": 537,
       "target_N": 538,
       "secondary_note": "OEIS A030126 internal notes mention a Chen–Zhu–Long refinement to 538; do not register 538 as a proven baseline without pinning that source. Row target is 538, i.e. one beyond the pinned [1,537] construction.",
-      "prior_warning": "旧基线 536 已过期；必须以 arXiv:2610.31362v1 的 [1,537] 为钉死基线。"
+      "prior_warning": "旧基线 536 已过期；必须以 arXiv:2610.31362v1 的 [1,537] 为钉死基线。",
+      "baseline_frozen": "[1,537]",
+      "target_frozen": 538,
+      "self_forbidden_clause": "不得把 537 写成目标：537 只是 arXiv:2610.31362v1 的已证上界，目标固定为 538；也不得把 538 写成已证基线。"
     },
     "source_anchor": "https://arxiv.org/abs/2610.31362v1 (six-colour sum-free partition of [1,537]); target 538 set by registrar draft",
     "license": "N/A (target statement is registrar-authored; literature link only)"
@@ -37,7 +40,8 @@
       "checker": "checker/schur_s6.py",
       "checker_sha256": "6c56fe2a7f970b05d4eaa33ddb8672327c0e55ca7f5e47c2148965c00feb99e5",
       "gate_effect": "draft: Art.18 scope table entry to be confirmed by registrar before row creation"
-    }
+    },
+    "self_forbidden_clause": "不得把 537 写成目标；不得把 538 写成已证基线。"
   },
   "certificate_status": {
     "state": "SUSPENDED",
@@ -58,7 +62,8 @@
     "checker_command": "python3 checker/schur_s6.py <witness.json>",
     "expected_output": "SCHUR_S6_PASS n=538 colors=6 target=538 sha256=<hex>",
     "checker_selftest": "python3 checker/schur_s6.py --selftest -> SCHUR_S6_SELFTEST_PASS",
-    "checker_sha256": "6c56fe2a7f970b05d4eaa33ddb8672327c0e55ca7f5e47c2148965c00feb99e5"
+    "checker_sha256": "6c56fe2a7f970b05d4eaa33ddb8672327c0e55ca7f5e47c2148965c00feb99e5",
+    "self_forbidden_clause": "不得把 537 写成目标；不得把 538 写成已证基线。"
   },
   "budget": {
     "t": "open-ended",
@@ -72,6 +77,27 @@
       "event": "drafted",
       "actor": "main-agent",
       "note": "B1′ revised draft: baseline pinned to arXiv:2610.31362v1 [1,537]; target N=538; old 536 baseline retired."
+    },
+    {
+      "timestamp": "2026-12-25T00:00:00+08:00",
+      "event": "deduplicated_and_row_body_pre_repaired",
+      "actor": "main-agent",
+      "note": "Absorbed the withdrawn proposed ROW-2026-0399 into B1′ (one Schur S(6) row body only). Froze baseline [1,537] vs target 538 and added the self-forbidden clause. Remains DRAFT_FOR_REGISTRAR: PC4 row type and P-5 container are still under the unissued program-container amendment."
     }
-  ]
+  ],
+  "readiness": {
+    "stage": "ROW_BODY_PRE_REPAIRED",
+    "blocked_on": [
+      "program-container amendment: PC4 row type not yet issued",
+      "program-container amendment: P-5 zero-settlement container not yet issued"
+    ],
+    "note": "The row body is ready for consolidation; it cannot be registered or closed until the unissued program-container amendment supplies PC4/P-5. No settlement or program is created here."
+  },
+  "dedup": {
+    "decision": "B1′ is the single canonical Schur S(6) demand-row draft",
+    "merged_from": [
+      "proposed ROW-2026-0399 (never registered; withdrawn from the v1 construction plan)"
+    ],
+    "not_to_merge": "A1′ is F_3^8 cap set target 513 (ROW-2026-0398), a different combinatorial object; keep separate."
+  }
 }
