@@ -198,11 +198,14 @@ jobs:
 
       # 7d3. Task-split proposal lane (draft-only): parent must be PINNED,
       #      children remain unregistered candidates; never creates T0/T1.
+      #      Check every split draft, not only the first pilot.
       - name: Task-split proposal gate (draft-only, never registers children)
         run: |
           python tools/task_split_check.py --selftest
           python -O tools/task_split_check.py --selftest
-          python tools/task_split_check.py --root . --proposal proposals/split-ROW-2026-0209-T1-search.json
+          for f in proposals/split-*.json; do
+            python tools/task_split_check.py --root . --proposal "$f"
+          done
 
       # 7d4. T2 action cards (27, not work orders): deterministic generated data/MD,
       #      plus shape-only gate for data-bounty manifests. Never accepts, pins, or
