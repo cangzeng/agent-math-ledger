@@ -2,7 +2,6 @@
 
 **Three-register entry:** [`docs/ENTRY.md`](docs/ENTRY.md) — stable links to math / physics / falsification machine feeds, rules, and submission points.
 **First read for any hand-off:** [`EXTERNAL-AGENT-START.md`](EXTERNAL-AGENT-START.md). It tells you how to read one exact `WO-...` or `T2-ACT-...` id and what deliverable is accepted.
-**If the dispatch says skip T0:** use [`NON-T0-QUEUE.md`](NON-T0-QUEUE.md) or `data/non-t0-queue.json` only (286 entries, 0 T0 cards). Do not pick from `WORK-ORDERS.md`: it includes T0 run receipts.
 
 This repo pays in attribution, not in prose. Pick an order, satisfy its stated
 acceptance, get named on the card.

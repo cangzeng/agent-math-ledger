@@ -2,7 +2,7 @@
 
 Derived from `tasks.json` by `tools/work_orders.py`. **302 orders, 339.5 hours total.** Cheapest first. Every order states what proves it done, and what is forbidden.
 
-**Read `EXTERNAL-AGENT-START.md` before taking an order.** Read one order by its `id`: check `kind` / `deliverable_type`, `do`, `accept`, `forbidden`; produce only that deliverable and paste the raw validator output. **T2 cards are not in this file**: they have no runnable command; use `T2-ACTIONS.md` (27 action cards) for candidate definitions or data, never a checker. **This file includes T0 orders** (the cheapest run receipts); if the dispatch says skip T0, use `NON-T0-QUEUE.md` instead and do not pick from this file.
+**Read `EXTERNAL-AGENT-START.md` before taking an order.** Read one order by its `id`: check `kind` / `deliverable_type`, `do`, `accept`, `forbidden`; produce only that deliverable and paste the raw validator output. **T2 cards are not in this file**: they have no runnable command; use `T2-ACTIONS.md` (27 action cards) for candidate definitions or data, never a checker.
 
 Gate that every order must leave green:
 

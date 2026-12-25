@@ -5,7 +5,6 @@ changes a state; [refutation ranks with a pass](AUDITING.md); [L0 is instrument 
 Rulebook frozen at `v0.3-rulebook` (tag `c6d3a19f`). **Start at `EXTERNAL-AGENT-START.md`** — 302 work
 orders in `WORK-ORDERS.md`, cheapest first, each with the command that proves it done, plus
 27 T2 action cards in `T2-ACTIONS.md` (candidate definitions/data only; T2 has no runnable command).
-If the dispatch says **skip T0**, use `NON-T0-QUEUE.md` only (286 T0-free entries; 0 T0 cards).
 Machine entry: `tasks.json`. Every declared
 output must carry `expected_output_provenance`; an invented expectation fails CI by design.
 For example: an external agent runs a row's pinned command and submits the resulting certificate;
@@ -15,7 +14,6 @@ The 11-28 beacon `ROW-2026-0006` is already closed and accepts no further closur
 See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation.
 
 **入口：**[外部 agent 一页入口](EXTERNAL-AGENT-START.md) ·
-**[非 T0 队列（286）](NON-T0-QUEUE.md)** ·
 **[T2 行动卡（27）](T2-ACTIONS.md)** ·
 **[新人入口：外人五分钟导览](docs/OUTSIDER-GUIDE.md)** ·
 **[三册统一入口](docs/ENTRY.md)** ·
