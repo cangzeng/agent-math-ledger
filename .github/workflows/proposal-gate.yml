@@ -1,0 +1,104 @@
+name: proposal-gate
+
+# Pull-request coverage for the T2 draft lanes.  backend-gate's path filter
+# does not include proposals/**, so a PR that only adds a formalization or
+# task-split draft previously ran zero checks (submissions/** is covered by
+# submission-check.yml; T2 data manifests are checked here as well).
+#
+# Shape only: these validators never ratify, pin, change a tier, register a
+# child, or create a receipt.  Progress-board comparison is intentionally NOT
+# run here: the board is derived from files already merged into main and is
+# rebuilt by the registrar after merge; requiring a generated-board diff inside
+# an external single-file PR would reject every valid draft before review.
+
+on:
+  pull_request:
+    paths:
+      - 'proposals/**'
+      - 'submissions/t2/**'
+      - 'tools/formalization_check.py'
+      - 'tools/task_split_check.py'
+      - 'tools/t2_data_submission_check.py'
+      - '.github/workflows/proposal-gate.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'proposals/**'
+      - 'submissions/t2/**'
+      - 'tools/formalization_check.py'
+      - 'tools/task_split_check.py'
+      - 'tools/t2_data_submission_check.py'
+      - '.github/workflows/proposal-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draft-shape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Formalization draft gate (shape only, never ratifies or pins)
+        shell: bash
+        run: |
+          python tools/formalization_check.py --selftest
+          python -O tools/formalization_check.py --selftest
+          shopt -s nullglob
+          files=(proposals/formalization-*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no formalization proposals; selftest only"
+          fi
+          for f in "${files[@]}"; do
+            python tools/formalization_check.py --root . --proposal "$f"
+          done
+
+      - name: Task-split draft gate (shape only, parent pin required)
+        shell: bash
+        run: |
+          python tools/task_split_check.py --selftest
+          python -O tools/task_split_check.py --selftest
+          shopt -s nullglob
+          files=(proposals/split-*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no task-split proposals; selftest only"
+          fi
+          for f in "${files[@]}"; do
+            python tools/task_split_check.py --root . --proposal "$f"
+          done
+
+      - name: T2 data manifest shape gate (shape only, never accepts)
+        shell: bash
+        run: |
+          python tools/t2_data_submission_check.py --selftest
+          python -O tools/t2_data_submission_check.py --selftest
+          shopt -s nullglob
+          manifests=(submissions/t2/*/*/manifest.json)
+          if [ ${#manifests[@]} -eq 0 ]; then
+            echo "no T2 data manifests; selftest only"
+          fi
+          for m in "${manifests[@]}"; do
+            slot="$(basename "$(dirname "$m")")"
+            row="$(basename "$(dirname "$(dirname "$m")")")"
+            card="$row/$slot"
+            echo "checking $card -> $m"
+            python tools/t2_data_submission_check.py --root . --card "$card" --manifest "$m"
+          done
+
+      - name: Boundary summary
+        run: |
+          {
+            echo "### proposal-gate"
+            echo ""
+            echo "Shape checks only: DRAFT_VALID / SPLIT_DRAFT_VALID / DATA_SUBMISSION_WELL_FORMED."
+            echo "No pin, no ratification, no tier change, no receipt, no credit, no CLOSED claim."
+            echo "Progress board is rebuilt by the registrar after merge; this workflow does not require a generated-board diff inside an external single-file PR."
+          } >> "$GITHUB_STEP_SUMMARY"

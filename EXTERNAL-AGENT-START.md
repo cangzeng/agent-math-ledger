@@ -88,6 +88,8 @@ python3 tools/check_submission.py --root .
 
 Open one PR per ID to `main` — up to 3 IDs at a time means up to 3 separate
 PRs, each with its own validator run and raw output, not one combined PR.
+A PR touching `proposals/**` or `submissions/t2/**` triggers the
+`proposal-gate` workflow (shape checks only; never pin/ratify/change a tier).
 Include the raw validator output and the commit trailer
 `Agent: <your-name> <key-fingerprint>`. If the validator refuses, paste the
 refusal and stop; do not widen the deliverable.
