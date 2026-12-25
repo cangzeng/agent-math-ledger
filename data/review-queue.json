@@ -1,8 +1,8 @@
 {
   "schema": "aml-review-queue/v1",
   "sla_hours": 48,
-  "updated_at": "2026-12-25T11:45:27+08:00",
-  "note": "Non-T0 review PRs enter from GitHub PR metadata. Current entries are the four open T2 draft PRs created 2026-12-25 UTC; enqueue_at is pr_created_at (not submitter text). Rejected verdicts must point at docs/review-feedback/PR-<n>.md.",
+  "updated_at": "2026-12-25T11:56:16+08:00",
+  "note": "Non-T0 review PRs enter from GitHub PR metadata. Entries #99/#101/#102/#103 are tinitbig T2 drafts created 2026-12-25 UTC; enqueue_at is pr_created_at (not submitter text). Each passed its validator and was squash-merged by the registrar; verdict_at is the registrar review timestamp. Rejected verdicts must point at docs/review-feedback/PR-<n>.md.",
   "entries": [
     {
       "pr_number": 99,
@@ -11,7 +11,8 @@
       "enqueue_source": "pr_created_at",
       "pr_created_at": "2026-12-25T03:01:30Z",
       "enqueue_at": "2026-12-25T03:01:30Z",
-      "status": "QUEUED"
+      "status": "VERDICT_PASSED",
+      "verdict_at": "2026-12-25T03:56:16Z"
     },
     {
       "pr_number": 101,
@@ -20,7 +21,8 @@
       "enqueue_source": "pr_created_at",
       "pr_created_at": "2026-12-25T03:07:32Z",
       "enqueue_at": "2026-12-25T03:07:32Z",
-      "status": "QUEUED"
+      "status": "VERDICT_PASSED",
+      "verdict_at": "2026-12-25T03:56:16Z"
     },
     {
       "pr_number": 102,
@@ -29,7 +31,8 @@
       "enqueue_source": "pr_created_at",
       "pr_created_at": "2026-12-25T03:07:38Z",
       "enqueue_at": "2026-12-25T03:07:38Z",
-      "status": "QUEUED"
+      "status": "VERDICT_PASSED",
+      "verdict_at": "2026-12-25T03:56:16Z"
     },
     {
       "pr_number": 103,
@@ -38,7 +41,8 @@
       "enqueue_source": "pr_created_at",
       "pr_created_at": "2026-12-25T03:07:44Z",
       "enqueue_at": "2026-12-25T03:07:44Z",
-      "status": "QUEUED"
+      "status": "VERDICT_PASSED",
+      "verdict_at": "2026-12-25T03:56:16Z"
     }
   ]
 }
