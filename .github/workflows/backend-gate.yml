@@ -407,3 +407,14 @@ jobs:
           python tools/onboarding_metrics.py --selftest
           python -O tools/onboarding_metrics.py --selftest
           python tools/onboarding_metrics.py . --check
+
+      # 22. Published readings sidecar: artifact_time equals the artifact's own
+      #     time field, sha256 matches bytes, verified_commit is an ancestor of
+      #     main. The sidecar never writes into the artifacts it names.
+      - name: Published readings timestamp-pair sidecar
+        run: |
+          python tools/published_readings_check.py --selftest
+          python -O tools/published_readings_check.py --selftest
+          REF=HEAD
+          if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
+          python tools/published_readings_check.py --root . --ref "$REF"
