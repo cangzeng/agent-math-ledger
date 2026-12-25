@@ -213,6 +213,7 @@ def build_actions(root):
             meta = DATA_META[cid]
             manifest_path = 'submissions/t2/%s/%s/manifest.json' % (rid, sid)
             base.update({
+                'triage_class': 'data-missing',
                 'lane': 'data_artifact',
                 'deliverable_type': 'aml-t2-data-submission/v1',
                 'deliverable': meta['deliverable'],
@@ -245,6 +246,7 @@ def build_actions(root):
             draft_path = meta.get('existing_draft') if isinstance(meta, dict) else None
             action = dict(base)
             action.update({
+                'triage_class': 'definition-b' if is_research else 'definition-a',
                 'lane': lane,
                 'deliverable_type': 'aml-formalization-proposal/v1',
                 'deliverable': deliverable,
@@ -309,6 +311,9 @@ def build_actions(root):
     by_lane = {}
     for a in actions:
         by_lane[a['lane']] = by_lane.get(a['lane'], 0) + 1
+    by_triage_class = {}
+    for a in actions:
+        by_triage_class[a['triage_class']] = by_triage_class.get(a['triage_class'], 0) + 1
     doc = {
         'schema': SCHEMA,
         'derived_only': True,
@@ -320,6 +325,7 @@ def build_actions(root):
         'counts': {
             'actions': len(actions),
             'by_lane': dict(sorted(by_lane.items())),
+            'by_triage_class': dict(sorted(by_triage_class.items())),
             'supplementary_actions': len(supplementary),
         },
         'global_forbidden': [
@@ -485,6 +491,10 @@ def selftest(root):
         'formalization_rfp': 5, 'research_definition': 11,
     }, doc['counts']
     checks += 1
+    assert doc['counts']['by_triage_class'] == {
+        'data-missing': 9, 'definition-a': 7, 'definition-b': 11,
+    }, doc['counts']
+    checks += 1
     ids = [a['action_id'] for a in doc['actions']]
     assert len(ids) == len(set(ids)) == 27
     checks += 1
@@ -495,6 +505,7 @@ def selftest(root):
         assert a['obligation_sha256'] == sha256_text(a['obligation_quote'])
         assert a['validate_command'] and a['pass_condition'] and a['forbidden']
         assert a['deliverable_type'] in ('aml-t2-data-submission/v1', 'aml-formalization-proposal/v1')
+        assert a['triage_class'] in ('definition-a', 'definition-b', 'data-missing')
         checks += 1
     for a in doc['supplementary_actions']:
         assert a['deliverable_type'] == 'aml-task-split-proposal/v1'

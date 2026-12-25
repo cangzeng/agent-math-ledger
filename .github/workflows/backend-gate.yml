@@ -387,3 +387,14 @@ jobs:
           python tools/entry_pointer_check.py --selftest
           python -O tools/entry_pointer_check.py --selftest
           python tools/entry_pointer_check.py --root .
+
+      # 20. Named definition-examination seats: seat <-> T2 manifest consistency,
+      #     one active seat per card, legal invitation/self-claim state shapes,
+      #     raw-byte proposal SHA + F1-F7 for MEMO_FILED, pins cross-check and
+      #     REJECTED/pin conflict, 14-day trigger from the committed snapshot
+      #     (never the system clock), and offline-only PR reachability reporting.
+      - name: Definition-examination seats gate
+        run: |
+          python tools/exam_seats_check.py --selftest
+          python -O tools/exam_seats_check.py --selftest
+          python tools/exam_seats_check.py --root .
