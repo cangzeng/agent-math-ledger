@@ -29,6 +29,8 @@ on:
       - 'WORK-ORDERS.md'
       - 'WORK-ORDER-STARTERS.md'
       - 'HALL-OF-PROGRESS.md'
+      - 'REVIEW-SLA.md'
+      - 'REVIEW_FEEDBACK.md'
   push:
     branches: [main]
     paths:
@@ -49,6 +51,8 @@ on:
       - 'WORK-ORDERS.md'
       - 'WORK-ORDER-STARTERS.md'
       - 'HALL-OF-PROGRESS.md'
+      - 'REVIEW-SLA.md'
+      - 'REVIEW_FEEDBACK.md'
 
 jobs:
   gate:
@@ -233,6 +237,13 @@ jobs:
           python tools/claim_ceiling_check.py . --check
           python tools/claim_event_check.py . --selftest
           python tools/claim_event_check.py . --check
+
+      # 7d8. Review queue + 48h SLA. SLA marks waiting time only; it never
+      #      adjudicates or lowers a gate. Rejected entries need 3-part feedback.
+      - name: Review queue and 48h SLA (mark only, no verdict)
+        run: |
+          python tools/sla_check.py . --selftest
+          python tools/sla_check.py . --check
 
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
