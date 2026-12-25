@@ -310,7 +310,9 @@ lines.append('**Read `EXTERNAL-AGENT-START.md` before taking an order.** Read on
              'its `id`: check `kind` / `deliverable_type`, `do`, `accept`, `forbidden`; produce '
              'only that deliverable and paste the raw validator output. **T2 cards are not in '
              'this file**: they have no runnable command; use `T2-ACTIONS.md` (27 action cards) '
-             'for candidate definitions or data, never a checker.')
+             'for candidate definitions or data, never a checker. **This file includes T0 '
+             'orders** (the cheapest run receipts); if the dispatch says skip T0, use '
+             '`NON-T0-QUEUE.md` instead and do not pick from this file.')
 lines.append('')
 lines.append('Gate that every order must leave green:')
 lines.append('')
