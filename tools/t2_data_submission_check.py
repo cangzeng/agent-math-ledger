@@ -160,6 +160,11 @@ def check_manifest(root, card_id, manifest_path):
             raise CheckError('D1', 'action_id must equal %s' % action.get('action_id'))
         if doc.get('card_id') != card_id:
             raise CheckError('D1', 'card_id must equal %s' % card_id)
+        author = doc.get('author')
+        if author is not None:
+            if not isinstance(author, dict):
+                raise CheckError('D1', 'author must be an object with github_account')
+            _text(author.get('github_account'), 'author.github_account', 'D1')
         _text(doc.get('summary'), 'summary', 'D2', min_len=8)
         prov = doc.get('provenance')
         if not isinstance(prov, dict):
@@ -236,6 +241,7 @@ def selftest():
             'schema': MANIFEST_SCHEMA,
             'action_id': 'T2-ACT-ROW-2026-9001-O1',
             'card_id': 'ROW-2026-9001/O1',
+            'author': {'github_account': 'tester'},
             'summary': 'A public artifact locator with timestamp and sha256.',
             'provenance': {
                 'source_url': 'https://example.org/artifact',
@@ -272,6 +278,7 @@ def selftest():
 
         refuse(lambda d: d.__setitem__('schema', 'wrong/v1'), 'D0')
         refuse(lambda d: d.__setitem__('action_id', 'T2-ACT-WRONG'), 'D1')
+        refuse(lambda d: d.__setitem__('author', 'not-an-object'), 'D1')
         refuse(lambda d: d['provenance'].pop('retrieved_at'), 'D2')
         refuse(lambda d: d['provenance'].__setitem__('source_url', 'ftp://x'), 'D2')
         refuse(lambda d: d['files'][0].__setitem__('sha256', '0' * 64), 'D3')

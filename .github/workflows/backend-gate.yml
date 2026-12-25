@@ -27,6 +27,8 @@ on:
       - 'EXTERNAL-AGENT-START.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
+      - 'WORK-ORDER-STARTERS.md'
+      - 'HALL-OF-PROGRESS.md'
   push:
     branches: [main]
     paths:
@@ -45,6 +47,8 @@ on:
       - 'EXTERNAL-AGENT-START.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
+      - 'WORK-ORDER-STARTERS.md'
+      - 'HALL-OF-PROGRESS.md'
 
 jobs:
   gate:
@@ -205,6 +209,21 @@ jobs:
           python tools/t2_actions.py . --check
           python tools/t2_data_submission_check.py --selftest
           python -O tools/t2_data_submission_check.py --selftest
+
+      # 7d5. Progress board: an independent, non-exchangeable derived view of
+      #      machine-checked merged artifacts plus HALL-OF-PROGRESS badges.
+      #      It never reads or edits data/leaderboard.json (settled view).
+      - name: Progress board and HALL-OF-PROGRESS (non-exchangeable view)
+        run: |
+          python tools/build_progress_board.py . --selftest
+          python tools/build_progress_board.py . --check
+
+      # 7d6. Non-T0 work-order/T2 starters: 50-character summaries and format
+      #      skeletons. T0 gets no starter, 27 physics R-runnable orders stay.
+      - name: Work-order starters (non-T0 summaries and samples)
+        run: |
+          python tools/build_starters.py . --selftest
+          python tools/build_starters.py . --check
 
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
