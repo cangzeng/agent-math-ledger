@@ -21,7 +21,7 @@ Conditions on every deputy merge:
 - One ID per PR; do not bundle multiple IDs or unrelated changes.
 - Rejections must use the three-part template in `REVIEW_FEEDBACK.md` and write `docs/review-feedback/PR-<n>.md` with `## 1. Gate`, `## 2. Why`, and `## 3. Next`.
 - Review comments and merge records must carry the actor tag `deputy-registrar:hong9great`.
-- If the lane is ambiguous, the PR touches any forbidden item, or the deputy is the author or a beneficiary, stop and escalate to the registrar. Do not self-approve.
+- If the lane is ambiguous, the PR touches any forbidden item, or the deputy is the author or a beneficiary, stop and escalate to the registrar. This includes any PR touching a shard the deputy controls, previously controlled, or released under `docs/DECISION-2026-12-25-SHARD-CAP.md`. Do not self-approve.
 - If the registrar's appointment record or this charter is missing, malformed, or fails `tools/deputy_registrar_check.py`, the deputy must not merge.
 
 ## Forbidden scope

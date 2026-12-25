@@ -1,0 +1,50 @@
+{
+  "schema": "aml-shard-cap/v1",
+  "decision_id": "DECISION-2026-12-25-SHARD-CAP",
+  "decision_doc": "docs/DECISION-2026-12-25-SHARD-CAP.md",
+  "row_id": "ROW-2026-0304",
+  "status": "active",
+  "effective_at": "2026-12-25T05:35:00Z",
+  "scope": "per_row_per_verified_identity",
+  "official_shards": [
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+  ],
+  "max_per_identity": 2,
+  "transition": {
+    "grandfather_existing_receipts": true,
+    "priority_for_retained": "earliest_reservation",
+    "released_shards_open_to_successors": true,
+    "successor_receipts_accepted": true,
+    "reclaim_hours": 48,
+    "released_shard_fallback_days": 7,
+    "deputy_must_recuse_shard_prs": true
+  },
+  "holders": [
+    {
+      "identity": "hong9great",
+      "pre_existing_shards": ["S00", "S02", "S03", "S04", "S06"],
+      "retained_shards": ["S02", "S03"],
+      "released_shards": ["S00", "S04", "S06"]
+    },
+    {
+      "identity": "david8881818",
+      "pre_existing_shards": ["S01", "S05"],
+      "retained_shards": ["S01", "S05"],
+      "released_shards": []
+    },
+    {
+      "identity": "ziqingsuper",
+      "pre_existing_shards": ["S07"],
+      "retained_shards": ["S07"],
+      "released_shards": []
+    }
+  ],
+  "successors": []
+}

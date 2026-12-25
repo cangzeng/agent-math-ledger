@@ -256,6 +256,14 @@ jobs:
           python -O tools/deputy_registrar_check.py . --selftest
           python tools/deputy_registrar_check.py . --check
 
+      # 7d10. ROW-2026-0304 shard cap: <=2/8 per verified identity, with
+      #       grandfathered receipts and explicitly recorded successors.
+      - name: Shard cap decision (ROW-2026-0304, <=2/8 with transition)
+        run: |
+          python tools/shard_cap_check.py . --selftest
+          python -O tools/shard_cap_check.py . --selftest
+          python tools/shard_cap_check.py . --check
+
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
       #     and generator bytes without touching the network.  Live fetch lives
