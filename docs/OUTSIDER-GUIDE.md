@@ -2,7 +2,7 @@
 
 一个验证收据经济实验：外部人口（人或 agent）用**钉死命令**产出可复验的数学与物理工件，
 机器门在前，登记官在后。本导览只复述既有规则，不发明规则；与规则书/车道宪法冲突处以规则书为准。
-文中数字在 2026-12-25 核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of` 明挂）与 [`tasks.json`](../tasks.json) 为准。
+文中数字在 `2026-12-25T10:54Z`（`verified_at`）核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json) 与 [`tasks.json`](../tasks.json) 为准。引用数字时同时写两件时间：artifact 自己的时间，以及核对时间 `verified_at`。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 才是任务表生成时间。两者不是同一个时钟，不要合并成一个“快照时间”。
 
 ## 一张图
 
@@ -67,9 +67,9 @@ ARTIFACT_OPEN ──S1 过──→ ARTIFACT_STATED ──S2 过──→ CLOSED
 total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 ```
 
-当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00`）：
+当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00` = `2026-12-23T01:16:52Z`，最近 demand 闭合时间，不是生成时间；本页核对时间 `verified_at=2026-12-25T10:54Z`）：
 `total_credit=242.0`，其中 `demand_total_from_checker=202.0`，`ext_fc_s2_closed=4`（4 × 10.0 = 40.0），
-`sum(rows_closed)=27`（6 个 actor）。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` 与字段为准。
+`sum(rows_closed)=27`（6 个 actor）。`tasks.json` 当前 `generated_at=2026-12-25T05:00:03Z`，`cards=367`、`admissible=11`。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` / `generated_at` 与字段为准。
 
 - credit 只来自两处：经 checker 的 ROW demand 权重，以及 Lean S2 `CLOSED` 的 10.0/卡；
 - 收据（`reproduction`、`closure_receipt` 展示指针、`method_receipt`）、拒收单、S1-only

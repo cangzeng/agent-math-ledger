@@ -28,10 +28,11 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 
 状态：**基础设施模式。规则书已冻结于 `v0.3-rulebook`（首行 FROZEN），检查器 33/33 注毒反测通过。不是网站，不是产品。**
 
-**当前读数入口（canonical，2026-12-25 核对）：** 不从此页手抄会漂移的读数；外部审计请 pin 到具体 commit 后直接读机器可读文件：
+**当前读数入口（canonical，`verified_at=2026-12-25T10:54Z` 核对）：** 不从此页手抄会漂移的读数；外部审计请 pin 到具体 commit 后直接读机器可读文件：
 
 - **结算视图**：`data/leaderboard.json` — `as_of`（最近 demand 闭合时间，不是生成时间）、`total_credit`、`rows[].rows_closed`；可用 `python tools/build_leaderboard.py --rulebook-tag v0.3-rulebook@<40-hex> --check` 重建核对。2026-12-25 核对值：`as_of=2026-12-23T09:16:52+08:00`、`total_credit=242.0`、`sum(rows_closed)=27`（6 个 actor）。
 - **开放卡 / 行动卡**：`tasks.json` — `generated_at`、`counts`、`cards[]`；`counts.cards == len(cards)`、`counts.admissible`（`closure_admissible: true` 的张数）可直接重算。核对值：`cards=367`、`admissible=11`。
+- **时间口径**：引用任何可漂移数字时，同时写出 artifact 自己的时间（`leaderboard.as_of` = 最近 demand 闭合时间，非生成时间；`tasks.generated_at` = 任务表生成时间）与 `verified_at`（核对时间）；不要用一个时间戳覆盖两个派生视图。
 - **历史快照（legacy，不是当前读数）**：`scoreboard/checker_output.json` — `2026-12-08` 的 v0.3 checker 快照（`total_rows=133`、`demand_total=4.0`）；仅保留作双仪器遗产与历史复现，当前入口以上面两件为准。
 
 本仓库检验一个问题：当数学主张被登记成可机械检查的行、证书是唯一能改变状态的工件、
