@@ -398,3 +398,12 @@ jobs:
           python tools/exam_seats_check.py --selftest
           python -O tools/exam_seats_check.py --selftest
           python tools/exam_seats_check.py --root .
+
+      # 21. Onboarding activity: a non-settling reading derived from the key
+      #     registry and git authors. It reports activity, never health or
+      #     conversion proof; right-censored handles remain listed.
+      - name: Onboarding activity metrics (non-settling, censored-aware)
+        run: |
+          python tools/onboarding_metrics.py --selftest
+          python -O tools/onboarding_metrics.py --selftest
+          python tools/onboarding_metrics.py . --check
