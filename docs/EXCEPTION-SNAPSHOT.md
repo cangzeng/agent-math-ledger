@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-25T02:58:56Z`
-> pinned input sha256: `0ad73751fdb6a6b67d8aff5a7ed807f2996e1297bfdbbec6ae10b4e01f4ba1b5`
+> as_of: `2026-12-25T04:00:14Z`
+> pinned input sha256: `f69ac0f314f3728c3f518cebcc73824403ae5da71b5f33afd531ed2349d21251`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
