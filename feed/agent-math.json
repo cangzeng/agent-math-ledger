@@ -453,7 +453,7 @@
       "surface": "task",
       "refutation_shape": null,
       "read": "rows/ROW-2026-0011.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -544,7 +544,7 @@
       "surface": "task",
       "refutation_shape": null,
       "read": "rows/ROW-2026-0014.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -608,7 +608,7 @@
       "surface": "task",
       "refutation_shape": null,
       "read": "rows/ROW-2026-0016.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -5517,7 +5517,7 @@
         "external-closure-blocked: provenance-derivation (no independent origin artifact; origin.json with corpus_anchor or manifest_sha256 required)"
       ],
       "read": "rows/ROW-2026-0193.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -6370,24 +6370,18 @@
       "width_class": null
     },
     {
-      "card_id": "ROW-2026-0222/A1-artifact",
+      "card_id": "ROW-2026-0222/closed",
       "register": "math",
       "kind": "certificate",
       "row_id": "ROW-2026-0222",
-      "title": "AS-13 Independent static check of P1：- Source: volume G §8.7, register item eight; §8.6 blocking clause four. - Currently decidable: the ite",
-      "statement_en": "- Source: volume G §8.7, register item eight; §8.6 blocking clause four. - Currently decidable: the item is registered as \"to be recomputed\"; the finite-window O(n²) bound of P1 may not leak into the global chamber conclusion of P2. - Receipt: the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched. - Certificate class: Sigma. - Failure branch pays: a bound that does not reproduce at the stated window falsifies the finite-window claim; a bound that reproduces but is then used for the global conclusion violates the blocking clause and is a reporting defect even when the arithmetic is right.",
-      "class": "S",
-      "t_seconds": null,
+      "title": "AS-13",
+      "state": "CLOSED",
+      "row_state": "VERIFIED",
       "command": null,
-      "artifact_form": "the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the global conclusion left explicitly untouched.",
-      "acceptance_mode": "construction_artifact",
-      "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
-      "acceptance_sha256": "674b2bbc6e3a5c35ea0a9546d540048df8a357ad6f3efe0a46b5b0408edd43e3",
-      "expected_output": null,
-      "state": "ARTIFACT_OPEN",
       "missing": [],
+      "note": "closed row: receipt only, do not work it",
       "read": "rows/ROW-2026-0222.json",
-      "residual_code": "NO_DEFINITION",
+      "residual_code": null,
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -6397,8 +6391,8 @@
         "eta_minutes": null
       },
       "strength_account": {
-        "class": "computable",
-        "based_on": "Batch 3: ARTIFACT_OPEN; card marks Currently decidable; static check rerun on a clean clone with the finite window and O(n^2) bound recomputed."
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
     },
@@ -7105,7 +7099,7 @@
       "surface": "task",
       "refutation_shape": "a directed control network whose minimal-separator lattice is non-graded (two maximal chains of different length), verified by enumeration; or a general proof that the lattice is always graded.",
       "read": "rows/ROW-2026-0244.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7138,7 +7132,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0245.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7171,7 +7165,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0246.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7204,7 +7198,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0247.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7237,7 +7231,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0248.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7270,7 +7264,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0249.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7303,7 +7297,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0250.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7525,7 +7519,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0258.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7558,7 +7552,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0259.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7618,7 +7612,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0261.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7651,7 +7645,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0262.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7684,7 +7678,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0263.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7852,7 +7846,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0269.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7885,7 +7879,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0270.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7918,7 +7912,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0271.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7951,7 +7945,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0272.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -7984,7 +7978,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0273.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8017,7 +8011,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0274.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8050,7 +8044,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0275.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8083,7 +8077,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0276.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8116,7 +8110,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0277.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8149,7 +8143,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0278.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8182,7 +8176,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0279.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8215,7 +8209,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0280.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8248,7 +8242,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0281.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8281,7 +8275,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0282.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8314,7 +8308,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0283.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8347,7 +8341,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0284.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8378,7 +8372,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0285.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8409,7 +8403,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0286.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8440,7 +8434,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0287.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8471,7 +8465,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0288.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8502,7 +8496,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0289.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8533,7 +8527,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0290.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8564,7 +8558,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0291.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8595,7 +8589,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0292.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8626,7 +8620,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0293.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8657,7 +8651,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0294.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8688,7 +8682,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0295.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8719,7 +8713,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0296.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8750,7 +8744,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0297.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8781,7 +8775,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0298.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8812,7 +8806,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0299.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8843,7 +8837,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0300.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8874,7 +8868,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0301.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8905,7 +8899,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0302.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8936,7 +8930,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0303.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8967,7 +8961,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0304.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -8998,7 +8992,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0305.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9029,7 +9023,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0306.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9060,7 +9054,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0307.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9091,7 +9085,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0308.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9122,7 +9116,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0309.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9153,7 +9147,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0310.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9184,7 +9178,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0311.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9215,7 +9209,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0312.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9246,7 +9240,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0313.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9277,7 +9271,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0314.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9308,7 +9302,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0315.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9339,7 +9333,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0316.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9370,7 +9364,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0317.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9401,7 +9395,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0318.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9432,7 +9426,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0319.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9463,7 +9457,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0320.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9494,7 +9488,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0321.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9525,7 +9519,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0322.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9556,7 +9550,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0323.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9587,7 +9581,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0324.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9618,7 +9612,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0325.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9649,7 +9643,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0326.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9680,7 +9674,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0327.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9711,7 +9705,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0328.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9742,7 +9736,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0329.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9773,7 +9767,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0330.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9804,7 +9798,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0331.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9835,7 +9829,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0332.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9866,7 +9860,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0333.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9897,7 +9891,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0334.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9930,7 +9924,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0335.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -9963,7 +9957,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0336.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10026,7 +10020,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0337.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10059,7 +10053,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0338.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10092,7 +10086,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0339.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10125,7 +10119,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0340.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10158,7 +10152,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0341.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10191,7 +10185,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0342.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10224,7 +10218,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0343.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10257,7 +10251,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0344.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10290,7 +10284,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0345.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10323,7 +10317,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0346.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10356,7 +10350,7 @@
       "state": "ARTIFACT_OPEN",
       "missing": [],
       "read": "rows/ROW-2026-0347.json",
-      "residual_code": null,
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10417,7 +10411,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0348.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10448,7 +10442,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0349.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10479,7 +10473,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0350.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10510,7 +10504,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0351.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10541,7 +10535,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0352.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10572,7 +10566,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0353.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10603,7 +10597,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0354.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10634,7 +10628,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0355.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10665,7 +10659,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0356.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10696,7 +10690,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0357.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10727,7 +10721,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0358.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10758,7 +10752,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0359.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10789,7 +10783,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0360.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10820,7 +10814,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0361.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10851,7 +10845,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0362.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10882,7 +10876,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0363.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10913,7 +10907,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0364.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10944,7 +10938,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0365.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -10975,7 +10969,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0366.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11006,7 +11000,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0367.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11037,7 +11031,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0368.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11068,7 +11062,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0369.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11099,7 +11093,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0370.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11130,7 +11124,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0371.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11161,7 +11155,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0372.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11192,7 +11186,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0373.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11223,7 +11217,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0374.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11254,7 +11248,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0375.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11285,7 +11279,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0376.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11316,7 +11310,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0377.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11347,7 +11341,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0378.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11378,7 +11372,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0379.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11409,7 +11403,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0380.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11440,7 +11434,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0381.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11471,7 +11465,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0382.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11502,7 +11496,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0383.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11533,7 +11527,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0384.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11564,7 +11558,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0385.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11595,7 +11589,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0386.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11626,7 +11620,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0387.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11657,7 +11651,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0388.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11688,7 +11682,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0389.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11719,7 +11713,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0390.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11750,7 +11744,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0391.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11781,7 +11775,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0392.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11812,7 +11806,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0393.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11843,7 +11837,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0394.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11874,7 +11868,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0395.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11905,7 +11899,7 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0396.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11936,7 +11930,37 @@
       "surface": "task",
       "refutation_shape": "钉死 Lean 工具链下编译通过的证明=闭合；在源仓登记的反例=反驳",
       "read": "rows/ROW-2026-0397.json",
-      "residual_code": "NO_HARNESS",
+      "residual_code": "NO_DEFINITION",
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0398/cap-set-f3-8",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0398",
+      "title": "在 F_3^8 中存在至少 513 点的 cap 集。",
+      "statement_en": "There exists a subset A of F_3^8 with |A| >= 513 containing no three distinct collinear points.",
+      "class": "Sigma",
+      "t_seconds": null,
+      "command": "python3 checker/cap_set_f3_8.py --calibrate",
+      "expected_output": "CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513 status=NO-WITNESS",
+      "expected_sha256": null,
+      "state": "ADMISSIBLE",
+      "missing": null,
+      "read": "rows/ROW-2026-0398.json",
+      "residual_code": null,
       "premise_account": {
         "tier": null,
         "closure_admissible": false
@@ -11952,5 +11976,5 @@
       "width_class": null
     }
   ],
-  "count": 362
+  "count": 363
 }

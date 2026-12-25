@@ -8,17 +8,17 @@
   "CLOSED": "closed, outside the denominator"
  },
  "counts": {
-  "T0": 10,
+  "T0": 11,
   "T1": 0,
   "T2": 27,
-  "T3": 227,
+  "T3": 226,
   "CLOSED": 23,
   "J": 76
  },
  "by_fix_kind": {
-  "none": 109,
+  "none": 110,
   "data": 5,
-  "definition": 249
+  "definition": 248
  },
  "by_residual_code": {
   "TRANSPORT": 0,
@@ -26,15 +26,15 @@
   "DERIVED_DRAFT": 28,
   "NO_DATA": 5,
   "NO_EXPRESSION": 0,
-  "NO_DEFINITION": 221,
+  "NO_DEFINITION": 220,
   "J_LAYER": 76,
   "NO_META_RESOURCE": 0,
   "NO_DECIDER": 0
  },
  "task_surface": {
   "cards": 264,
-  "solvable": 10,
-  "share": 3.8,
+  "solvable": 11,
+  "share": 4.2,
   "excluded": {
    "judgement": 76,
    "closed": 23
@@ -144,6 +144,17 @@
    "register": "math",
    "row_id": "ROW-2026-0347",
    "card_id": "ROW-2026-0347/T1-recompute",
+   "tier": "T0",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0398",
+   "card_id": "ROW-2026-0398/cap-set-f3-8",
    "tier": "T0",
    "fix_kind": "none",
    "reason": null,
@@ -4595,22 +4606,6 @@
     "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
     "external verification",
     "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
-   ],
-   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
-   "surface": "task",
-   "residual_code": "NO_DEFINITION"
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0398",
-   "card_id": "ROW-2026-0398/prose",
-   "tier": "T3",
-   "fix_kind": "definition",
-   "reason": "no pinned_command: prose registration, no structured protocol slot",
-   "missing": [
-    "513 点 witness",
-    "独立第二实现复算",
-    "method receipt / 搜索过程的可复现命令与输出 sha256"
    ],
    "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
    "surface": "task",
