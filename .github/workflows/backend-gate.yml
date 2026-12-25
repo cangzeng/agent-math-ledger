@@ -25,6 +25,7 @@ on:
       - 'docs/**'
       - 'index.html'
       - 'EXTERNAL-AGENT-START.md'
+      - 'NON-T0-QUEUE.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
   push:
@@ -43,6 +44,7 @@ on:
       - 'docs/**'
       - 'index.html'
       - 'EXTERNAL-AGENT-START.md'
+      - 'NON-T0-QUEUE.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
 
@@ -205,6 +207,14 @@ jobs:
           python tools/t2_actions.py . --check
           python tools/t2_data_submission_check.py --selftest
           python -O tools/t2_data_submission_check.py --selftest
+
+      # 7d5. Non-T0 external queue: by construction zero T0 cards and zero
+      #      T0-equivalent run receipts (R-runnable / A-provenance excluded).
+      - name: Non-T0 external queue gate (0 T0 by construction)
+        run: |
+          python tools/non_t0_queue.py . --selftest
+          python -O tools/non_t0_queue.py . --selftest
+          python tools/non_t0_queue.py . --check
 
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input

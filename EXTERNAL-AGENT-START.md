@@ -11,7 +11,9 @@ that the ID names.
 |---|---|---|---|
 | `WO-...` / work order | `WORK-ORDERS.md` or `data/work-orders.json` | what the order `kind` says: run receipt, provenance upgrade, artifact bundle, or Lean bundle | the `accept` field, plus `python tools/check_submission.py` when the order uses `submissions/` |
 | `T2-ACT-...` / T2 action | `T2-ACTIONS.md` or `data/t2-actions.json` | one of: `aml-t2-data-submission/v1` manifest + evidence; `aml-formalization-proposal/v1` draft; or (0209 only) `aml-task-split-proposal/v1` draft | the `validate_command` field on that action |
-| no ID | pick one card from `T2-ACTIONS.md` or one order from `WORK-ORDERS.md` | same as above; one card only | same as above |
+| "skip T0" / non-T0 dispatch | **`NON-T0-QUEUE.md` or `data/non-t0-queue.json` only** | pick one `id` from that queue and produce only its `deliverable_type` | the item's `validate` field |
+| no ID, skip-T0 dispatch | pick one `id` from `NON-T0-QUEUE.md` only | same as above; one ID only | same as above |
+| no ID, no skip-T0 instruction | pick one card from `T2-ACTIONS.md` or one order from `WORK-ORDERS.md` | same as above; one card only | same as above |
 
 There are two distinct task surfaces:
 
@@ -21,6 +23,14 @@ There are two distinct task surfaces:
 - **T2 action cards (27)** — generated into `T2-ACTIONS.md`. T2 means *no
   pinned command and no declared output*. A T2 action asks for a **candidate
   data artifact or candidate definition**, never for a checker or a verdict.
+- **Non-T0 external queue (286 entries)** — generated into `NON-T0-QUEUE.md`
+  and `data/non-t0-queue.json`. Use this **only** when the dispatch says skip
+  T0. It contains 0 T0 cards and 0 T0-equivalent run receipts. Do **not**
+  select work from `WORK-ORDERS.md` in a skip-T0 dispatch: that file still
+  contains T0 orders and the cheapest items there are exactly those run receipts.
+  The queue = 258 work orders (`E-external-S1` 51, `E-external-S2` 151,
+  `B-artifact` 55, `C-run-once` 1) + 27 T2 action cards + 1 supplementary
+  0209 split entry.
 
 ## 2. Read one order/action in this fixed order
 
@@ -105,6 +115,15 @@ proposals/formalization-ROW-2026-0004-F-<slug>.json; pass DRAFT_VALID with
 tools/formalization_check.py. No checker, no pin, no child cards, no CLOSED claim.
 ```
 
+**Skip-T0 dispatch (copied from `NON-T0-QUEUE.md` only)**
+
+```text
+只读 NON-T0-QUEUE.md（或 data/non-t0-queue.json），不要从 WORK-ORDERS.md 挑活。
+从队列中任选一个 id，按该 id 的 deliverable_type 交付，运行它的 validate，
+把原始 stdout/stderr 和退出码贴进一个 PR。一次只做一个 id，做完再取下一个。
+不 pin，不改 tier，不声称 CLOSED；T2 只交候选数据或候选定义草稿。
+```
+
 **0209 split action**
 
 ```text
@@ -118,6 +137,8 @@ T0/T1 creation, no semantic-ratification claim.
 
 - `WORK-ORDERS.md` / `data/work-orders.json` — 302 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
+- `NON-T0-QUEUE.md` / `data/non-t0-queue.json` — 286 T0-free entries;
+  0 T0 cards; use only this queue for a skip-T0 dispatch.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
   https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty
 - `docs/FORMALIZATION-PROPOSALS.md` — candidate-definition lane (F1–F7).
