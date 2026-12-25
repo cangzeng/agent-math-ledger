@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T02:03:43Z",
+  "captured_at": "2026-12-25T02:36:47Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "4049f3d00b9a21f1d5f80c512e9371fc4704afbf",
-      "head_committed_at": "2026-12-25T02:03:20Z",
+      "head_sha": "45c1af5fb9145b666176e2df23fb5fa80c894ee5",
+      "head_committed_at": "2026-12-25T02:03:43Z",
       "open_prs": [
         {
           "number": 83,
@@ -16,15 +16,18 @@
           "author": "oliver6661818",
           "is_draft": false,
           "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "UNSTABLE",
-          "head_sha": "c969bae8b48f2add71d4216e8954bb7da0e26230",
+          "mergeable": "CONFLICTING",
+          "merge_state": "DIRTY",
+          "head_sha": "1b14b101cc86aed60fba6cadebbdc26f32a703ce",
           "created_at": "2026-12-25T01:23:36Z",
-          "updated_at": "2026-12-25T01:33:25Z",
+          "updated_at": "2026-12-25T02:12:12Z",
           "labels": [
             "human-queue"
           ],
           "files": [
+            "data/exception-snapshot-input.json",
+            "data/exception-snapshot.json",
+            "docs/EXCEPTION-SNAPSHOT.md",
             "submissions/EXT-FC-0066/Statement.lean",
             "submissions/EXT-FC-0066/judge.json",
             "submissions/EXT-FC-0066/lakefile.lean",
@@ -35,33 +38,7 @@
             "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
             "tasks.json"
           ],
-          "checks": [
-            {
-              "name": "gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "method-gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
-            {
-              "name": "structure",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ]
+          "checks": []
         }
       ],
       "open_issues": [
@@ -171,7 +148,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "4049f3d00b9a21f1d5f80c512e9371fc4704afbf",
+    "head_sha": "45c1af5fb9145b666176e2df23fb5fa80c894ee5",
     "rows_count": 356,
     "rows_digest": "3f83a1fa0a48cae15f7aeafd688103e64fbd5a74af45d905e546cfb5f9e3c4f0",
     "backlog": {

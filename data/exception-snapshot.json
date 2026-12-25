@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T02:03:43Z",
+  "as_of": "2026-12-25T02:36:47Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "3cfa01ca9d9e33170a74d925cd4b520dd41903a26d11d57c344f363eb34033bb",
+    "pinned_input_sha256": "18a26f1cc70c3cae71198b6a90f2e84f4a11ee8d73979c5cadd7677a6267dcf9",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
@@ -13,11 +13,11 @@
     "open_pr_total": 5,
     "open_pr_by_class": {
       "R1": 4,
-      "R2": 1,
+      "R2": 0,
       "R3": 0,
       "R4": 0,
       "R5": 0,
-      "R6": 0,
+      "R6": 1,
       "R7": 0,
       "R8": 0
     },
@@ -49,13 +49,16 @@
       "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
       "author": "oliver6661818",
       "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "c969bae8b48f2add71d4216e8954bb7da0e26230",
+      "mergeable": "CONFLICTING",
+      "merge_state": "DIRTY",
+      "head_sha": "1b14b101cc86aed60fba6cadebbdc26f32a703ce",
       "labels": [
         "human-queue"
       ],
       "files": [
+        "data/exception-snapshot-input.json",
+        "data/exception-snapshot.json",
+        "docs/EXCEPTION-SNAPSHOT.md",
         "submissions/EXT-FC-0066/Statement.lean",
         "submissions/EXT-FC-0066/judge.json",
         "submissions/EXT-FC-0066/lakefile.lean",
@@ -66,44 +69,14 @@
         "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
         "tasks.json"
       ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "method-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "gate=COMPLETED/FAILURE, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS",
-      "class_id": "R2",
-      "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：gate: FAILURE；method-gate: FAILURE；pre-gate: FAILURE",
-      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
-      "cost": "1 次作者改写 + 1 次 CI 复跑",
-      "failed_checks": [
-        "gate: FAILURE",
-        "method-gate: FAILURE",
-        "pre-gate: FAILURE"
-      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R6",
+      "class_label": "合并冲突",
+      "blocker": "合并冲突（mergeable=CONFLICTING, merge_state=DIRTY）",
+      "action": "作者解冲突并更新分支 + 判词",
+      "cost": "1 次解冲突 + 1 次判词",
+      "failed_checks": [],
       "pending_checks": []
     },
     {
