@@ -31,8 +31,10 @@ This was originally conjectured in [G2003] by Guillera and proven in [A2025] by 
 
 提交命令：`python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .`
 
+**工件状态**：`ARTIFACT_STATED`（S1-only；S2 未证实，closure_allowed=false，零闭合 credit）
+
 ## 外部复核（不改变本册状态）
 
 - LeftToSolve 已登记 Lean 证明：https://lefttosolve.com/p/Gourevitch.gourevitch_series_identity（outcome=known，solver=Genbox，proof=https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3844）
-- 口径：外部平台判词不改变本册任何状态；本卡仍为 `ARTIFACT_OPEN`／`S1-UPSTREAM`。
+- 口径：外部平台判词不改变本册任何状态；本卡仍为 `ARTIFACT_STATED`／`S1-STATED`。
 - 复核仍须走 `python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .`；只有本册 `verified_by=lean` 才可闭合，闭合价维持 10.0。
