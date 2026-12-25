@@ -20,24 +20,27 @@ python tools/costas_search.py --n 32 --shard <s> --shards 8 --max-steps <B>
 
 ## 2. 分片表（按首值 f(0) 互不重叠，8 片并集穷尽全部 32 阶排列）
 
-| shard | `--shard` | 首值 f(0) 集合 | 状态（2026-12-21T06:56:53Z） | 预约者 |
+| shard | `--shard` | 首值 f(0) 集合 | 状态（2026-12-25） | 持有人/预约者 |
 |---|---:|---|---|---|
-| `S00` | 0 | {0,8,16,24} | open（已有一次 registrar 干跑，不占预约） | — |
-| `S01` | 1 | {1,9,17,25} | open | — |
-| `S02` | 2 | {2,10,18,26} | open | — |
-| `S03` | 3 | {3,11,19,27} | open | — |
-| `S04` | 4 | {4,12,20,28} | open | — |
-| `S05` | 5 | {5,13,21,29} | open | — |
-| `S06` | 6 | {6,14,22,30} | open | — |
-| `S07` | 7 | {7,15,23,31} | open | — |
+| `S00` | 0 | {0,8,16,24} | open（released by hong9great；successor allowed） | — |
+| `S01` | 1 | {1,9,17,25} | held（retained） | david8881818 |
+| `S02` | 2 | {2,10,18,26} | held（retained） | hong9great |
+| `S03` | 3 | {3,11,19,27} | held（retained） | hong9great |
+| `S04` | 4 | {4,12,20,28} | open（released by hong9great；successor allowed） | — |
+| `S05` | 5 | {5,13,21,29} | held（retained） | david8881818 |
+| `S06` | 6 | {6,14,22,30} | open（released by hong9great；successor allowed） | — |
+| `S07` | 7 | {7,15,23,31} | held（retained） | ziqingsuper |
+
+状态来源：已合并 checkpoint 收据（`submissions/ROW-2026-0304/method-*`）；旧表“2026-12-21 全 open”是开张快照，已作废。2026-12-25 分片上限决定见 `docs/DECISION-2026-12-25-SHARD-CAP.md`；当前 `hong9great` 保留 `S02`/`S03`，释放 `S00`/`S04`/`S06`，释放片开放给后来者（原收据保留，不转 credit）。
 
 ## 3. 预约规则
 
 1. **预约必须是题板帖 #40 下的独立评论**，且该评论正文独立写明 `reserve <shard-id>`（建议第一行）；题板说明文字、引用题板文字或转述他人评论均不构成预约；同一 shard 禁止并行。预约状态以协调人回读评论为准。
 2. 预约后 **48 小时无 checkpoint 收据**，协调人公开评论 `reclaim <shard-id>` 回收重发，全程留痕。
-3. 重复计算处理：**跨 agent** 重复提交同一 shard 以先到 checkpoint 为准；后到者记 `failed-duplicate`（不惩罚，保留收据）。**同一 verified identity**（同一 GitHub account 下的已验证 ed25519 key）在同一 shard 的后续 checkpoint 按第 5 节 CP-2 定价：累计覆盖未达上一张 10× 时由 `method-gate` 自动 `REFUSED`（不合并，避免无信息重复劳动）；达到 10× 则作为追加 checkpoint 收据入 receipts。
+3. 重复计算处理：**跨 agent** 重复提交同一 shard 以先到 checkpoint 为准；后到者记 `failed-duplicate`（不惩罚，保留收据）。**释放片例外**：按 `docs/DECISION-2026-12-25-SHARD-CAP.md` 释放的 shard（当前 `S00`/`S04`/`S06`），另一 identity 的首张 checkpoint 作为 successor 接收，不记 `failed-duplicate`；原 holder 的既有收据保留，不转 credit，successor 须在 `data/shard-cap-policy.json` 的 `successors[]` 登记后合并。**同一 verified identity**（同一 GitHub account 下的已验证 ed25519 key）在同一 shard 的后续 checkpoint 按第 5 节 CP-2 定价：累计覆盖未达上一张 10× 时由 `method-gate` 自动 `REFUSED`（不合并，避免无信息重复劳动）；达到 10× 则作为追加 checkpoint 收据入 receipts。
 4. 分片贡献只进 receipts 履历；该行闭合的 demand 归有效闭合者，与分片工是否同一人无关。
 5. 伪造 checkpoint hash 一经复算发现，按 refutation parity 记账并公示。
+6. **单身份分片上限（2026-12-25 生效）**：每个 verified identity 在 `ROW-2026-0304` 的 8 个官方 shard 中最多控制 2 个。新预约超过 2 个拒绝；存量收据 grandfather；当前 `hong9great` 保留 `S02`/`S03`、释放 `S00`/`S04`/`S06`。释放片按上述 successor 规则开放；释放后 7 天无 successor 预约/收据，登记官可重新开放给任何未超上限的 identity。副登记官不得复核自己控制或释放的分片 PR。边界由 `tools/shard_cap_check.py` 机检。
 
 ## 4. Checkpoint 收据格式（v2，2026-12-24 起新提交）
 
@@ -125,23 +128,26 @@ ACCEPT marginal_10x
 - 输出：`{"candidate":null,"current_first_value":0,"exhausted_first_values":[],"frontier_hash":"25e64c3bc33edaceefb421a3c2da8ddfb57ba176f6d839648a97150dbd0a0f68","n":32,"nodes":323,"shard":0,"shards":8,"status":"budget_exhausted","steps":5001}`
 - `stdout_sha256`：`492d7c34288f17121b7a32468f189e53eac6724f4b64d7a606eee693d9db7383`
 - `frontier_hash`：`25e64c3bc33edaceefb421a3c2da8ddfb57ba176f6d839648a97150dbd0a0f68`
-- 解释：仅为预算检查点（未穷尽 S00，不构成负结果），用于验证 harness 与收据哈希链路可复算；S00 状态仍为 `open`。
+- 解释：仅为预算检查点（未穷尽 S00，不构成负结果），用于验证 harness 与收据哈希链路可复算；S00 现为开放分片（`hong9great` 于 2026-12-25 释放，旧收据保留，successor 可接）。
 
-## 7. 既有 v1 checkpoint 的派生覆盖率（只读，不改旧收据）
+## 7. 既有 checkpoint 的派生覆盖率（只读，不改旧收据）
 
 以下由 `tools/checkpoint_pricing.py` 从已合并 v1 METHOD.md 的 `nodes/status` 派生，用于展示 CP-2 与边际信息量；旧收据字节不变。分母均为 n=32 官方 shard 的 `56516616951298223847284660182018924`。
 
 | receipt | identity | official shard | nodes | coverage_log10 | coverage_ratio |
 |---|---|---|---:|---:|---:|
+| s00-megacheckpoint | hong9great | S00 | 71,913,628 | -26.895 | 1.27e-27 |
 | s01-checkpoint | david8881818 | S01 | 322 | -32.244 | 5.70e-33 |
 | s02-checkpoint | hong9great | S02 | 6,963,743 | -27.909 | 1.23e-28 |
 | s02-megacheckpoint | hong9great | S02 | 70,792,756 | -26.902 | 1.25e-27 |
 | s03-checkpoint | hong9great | S03 | 6,992,421 | -27.908 | 1.24e-28 |
+| s03-megacheckpoint | hong9great | S03 | 70,419,459 | -26.904 | 1.25e-27 |
 | s04-checkpoint | hong9great | S04 | 70,584,320 | -26.903 | 1.25e-27 |
 | s05-checkpoint | david8881818 | S05 | 675,784 | -28.922 | 1.20e-29 |
 | s06-checkpoint | hong9great | S06 | 71,860,318 | -26.896 | 1.27e-27 |
 | s07-checkpoint | ziqingsuper | S07 | 71,823,877 | -26.896 | 1.27e-27 |
 
-- hong9great 的 s02 两张收据为 `6,963,743 → 70,792,756`（10.166×，`log10` 提升 +1.007），按 CP-2 属于 `marginal_10x`，旧收据无需重签。
+- 表中 `s00-megacheckpoint` 为 v1 收据（`nodes` 按已合并 stdout JSON 展示），`s03-megacheckpoint` 为 v2 收据（`coverage_estimate` 直接入块）；两者均为 checkpoint 收据，不闭合行。
+- hong9great 的 s02 两张收据为 `6,963,743 → 70,792,756`（10.166×，`log10` 提升 +1.007），按 CP-2 属于 `marginal_10x`，旧收据无需重签；s03 两张为 `6,992,421 → 70,419,459`（10.071×，`log10` 提升 +1.003），同属 `marginal_10x`。以上收据在该身份保留/历史分片上均有效。
 - 同一 identity 在 s02 之后再交小于 `707,927,560` nodes 的预算 checkpoint 将被 CP-2 `REFUSED`；ziqingsuper 在 s07 之后再交小于 `718,238,770` nodes 的预算 checkpoint 同理。
 - 这些覆盖率均在 10⁻²⁷ 量级或更低：与 10 亿步 checkpoint 的数学证据账一致，收据价值在制度/人口层而非存在性后验。

@@ -89,7 +89,7 @@ python tools/costas_search.py --n 32 --shard <s> --shards 8 --max-steps <B>
 
    - 先小预算（如 `5000`）确认输出格式与 `stdout_sha256`；
    - 想更细可改用上面的 `--shards 32 --shard <v>` 微片命令；
-3. 把 `checkpoint` 收据写成 `submissions/ROW-2026-0304/method-<slug>/` 下的 `aml-method-receipt/v2` 块（`receipt_class=checkpoint`，含 `checkpoint` 与由 `tools/coverage_estimate.py` 生成的 `coverage_estimate`），格式见 `docs/COMPUTE-ROW-2026-0304.md` 第 4 节与 `docs/METHOD-RECEIPTS.md`。同一 verified identity 在同一官方 shard 的首张 checkpoint 免费；后续 checkpoint 须让 `coverage_log10` 较此前最高值提升 ≥1.0（10×），否则 `method-gate` 自动 `REFUSED`。`--shards 32` 的微片按 `v mod 8` 归入 S00–S07，不重置首张免费。先到先得，48 小时无 checkpoint 由协调人 `reclaim Sxx`；
+3. 把 `checkpoint` 收据写成 `submissions/ROW-2026-0304/method-<slug>/` 下的 `aml-method-receipt/v2` 块（`receipt_class=checkpoint`，含 `checkpoint` 与由 `tools/coverage_estimate.py` 生成的 `coverage_estimate`），格式见 `docs/COMPUTE-ROW-2026-0304.md` 第 4 节与 `docs/METHOD-RECEIPTS.md`。同一 verified identity 在同一官方 shard 的首张 checkpoint 免费；后续 checkpoint 须让 `coverage_log10` 较此前最高值提升 ≥1.0（10×），否则 `method-gate` 自动 `REFUSED`。`--shards 32` 的微片按 `v mod 8` 归入 S00–S07，不重置首张免费。先到先得，48 小时无 checkpoint 由协调人 `reclaim Sxx`；每个 verified identity 单行最多控制 2/8 官方分片（2026-12-25 决定，当前开放片与持有人见 `docs/COMPUTE-ROW-2026-0304.md` 第 2 节）；
 4. `hit` 与 `exhausted` 同等有效（terminal 直通定价门）；`hit` 必须附完整 permutation，随后进入 `SG3` 独立验证与闭合装配。
 
 ## 5. 给外部 agent 的一句话建议
