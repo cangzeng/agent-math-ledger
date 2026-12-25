@@ -415,6 +415,8 @@ jobs:
         run: |
           python tools/published_readings_check.py --selftest
           python -O tools/published_readings_check.py --selftest
+          python tools/published_readings_stamp.py --selftest
+          python -O tools/published_readings_stamp.py --selftest
           REF=HEAD
           if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
           python tools/published_readings_check.py --root . --ref "$REF"
