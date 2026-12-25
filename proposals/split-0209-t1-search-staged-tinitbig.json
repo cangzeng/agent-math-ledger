@@ -1,0 +1,97 @@
+{
+  "schema": "aml-task-split-proposal/v1",
+  "proposal_id": "split-0209-t1-search-staged-tinitbig",
+  "status": "SPLIT_DRAFT",
+  "author": {
+    "github_account": "tinitbig"
+  },
+  "parent": {
+    "pin_id": "pin-0209-t1-search-2026-12-25",
+    "row_id": "ROW-2026-0209",
+    "slot_id": "T1-search",
+    "definition_proposal_id": "form-0209-t1-search-pruefer",
+    "obligation_quote": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+    "obligation_sha256": "40513d2bf07347e8fbd3f658dca636ab1b51c369fbc3dd05cd86046dd9628ee9",
+    "source_anchor": "filtered-geometric-compactness-corpus/QUESTIONS.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Q8\""
+  },
+  "children": [
+    {
+      "child_id": "0209-T1-search-r23-enumerate",
+      "statement": "Enumerate all non-diagonalisable M in M_r(Z) for r in {2,3} whose characteristic polynomial splits completely over Z with distinct roots and every |eigenvalue| >= 1, up to the declared equivalence (conjugation by GL_r(Z) and transpose), emitting a canonical JSONL corpus.",
+      "target_tier": "T2",
+      "coverage_role": "AND",
+      "dependencies": [],
+      "missing": [
+        "no pinned enumerator command is registered in the repository for integral matrix enumeration under split-characteristic constraints",
+        "the equivalence relation for deduplication (GL_r(Z)-conjugacy vs raw entry lists) is not fixed",
+        "canonical JSONL output schema and bound policy (entry magnitude cutoff) are undeclared"
+      ]
+    },
+    {
+      "child_id": "0209-T1-search-lim1-compute",
+      "statement": "For each enumerated matrix, compute lim^1 T_M as the cokernel of the dualized transition map in the pinned definition's terms, over the integers, with the full resolution chain recorded.",
+      "target_tier": "T2",
+      "coverage_role": "AND",
+      "dependencies": ["0209-T1-search-r23-enumerate"],
+      "missing": [
+        "algorithm contract for computing lim^1 on finitely generated Z-modules from the pinned reading is not written",
+        "certificate format for the recorded resolution chain (what gets hashed) is undeclared",
+        "no expected_output exists for any sample matrix, so no run receipt can be pinned yet"
+      ]
+    },
+    {
+      "child_id": "0209-T1-search-pruefer-compare",
+      "statement": "Compare each computed lim^1 against the pinned Pruefer formula's prediction: direct sum over eigenvalues with |lambda| >= 2 of Pruefer summands Z_|lambda|/Z, none from |lambda| = 1; print any counterexample with its full input and both sides.",
+      "target_tier": "T2",
+      "coverage_role": "AND",
+      "dependencies": ["0209-T1-search-lim1-compute"],
+      "missing": [
+        "counterexample print format and verdict encoding (what constitutes a printed counterexample vs an inconclusive comparison) are undeclared",
+        "comparison harness command is not pinned; the parent slot itself carries material_debt with no registered small-r search",
+        "expected_output provenance for the comparison step cannot exist until the first two children produce data"
+      ]
+    },
+    {
+      "child_id": "0209-T1-search-invariant-analysis",
+      "statement": "If no counterexample appears in r <= 3, extract the structural invariant (Jordan block pattern constraints) that blocks them and state it as a candidate lemma for the r >= 4 stage.",
+      "target_tier": "T3",
+      "coverage_role": "CONTRIBUTES",
+      "dependencies": ["0209-T1-search-pruefer-compare"],
+      "missing": [
+        "the mathematical characterization is open research: which Jordan patterns with distinct eigenvalues are even possible under the split-over-Z constraint is not documented in the register",
+        "no mechanism exists yet to lift a small-r negative result to an invariant statement"
+      ]
+    },
+    {
+      "child_id": "0209-T1-search-r4plus-scaling",
+      "statement": "Scale the surviving search to r >= 4 with a declared pruning strategy, reusing the r <= 3 invariants to cut branches.",
+      "target_tier": "T3",
+      "coverage_role": "OR",
+      "dependencies": ["0209-T1-search-invariant-analysis"],
+      "missing": [
+        "pruning criteria and budget estimate (the row budget is research-grade, unquantified)",
+        "no decision procedure for when the scaled search has covered enough to report 'no counterexample found' as a finding rather than an absence"
+      ]
+    }
+  ],
+  "coverage": {
+    "claim": "Children r23-enumerate, lim1-compute, pruefer-compare form the AND-chain of an executable staged search under the pinned Pruefer definition; invariant-analysis and r4plus-scaling provide the fallback path if the small-r stage prints no counterexample.",
+    "semantics": "A counterexample printed by pruefer-compare refutes the pinned formula reading on the searched class and pays the row's failure branch; absence of a counterexample in r <= 3 is only a partial negative finding and does NOT establish the formula — it activates the T3 analysis path. The split covers the parent's obligation partially: it stages the search and names what is missing at each stage.",
+    "logical_relation": "PARTIAL",
+    "partial_only": true,
+    "registrar_must_ratify_semantics": true,
+    "unproved_assumptions": [
+      "the pinned definition's reading (GL_r(Z)-non-diagonalisable, distinct eigenvalues) matches the parent slot's intent as registered",
+      "split-completely-over-Z with |eigenvalue| >= 1 is the correct hypothesis class per Conjecture 6.9's statement",
+      "small-r enumeration is a meaningful first stage despite the general case being open"
+    ]
+  },
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
