@@ -1,0 +1,83 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0002-d2-repro-package",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0002",
+    "slot_id": "D2",
+    "obligation_quote": "给出可复现的核验程序与环境哈希",
+    "obligation_sha256": "9149c4f303bf6e44b9748ffdd7c7caceb7d28511979843aaa2b56471828a0fe9",
+    "source_anchor": "rows/ROW-2026-0002.json#protocol_slots[id=D2].task"
+  },
+  "candidate_definition": {
+    "formal_language": "checker_contract",
+    "statement": "一个可复现核验包 P 是包含 manifest.json、verifier_entrypoint、expected_output 与 artifact_manifest.json 的目录；manifest.json 固定 verifier_entrypoint 的 sha256、artifact_manifest 的 sha256、expected_output 的逐字字符串与退出码 0、以及环境摘要 env_sha256。P 满足可复现核验当且仅当：在钉死提交的干净克隆中，用与 env_sha256 对应的环境独立运行 verifier_entrypoint 两次，两次均退出 0 且 stdout 逐字节等于 expected_output。",
+    "domain_and_quantifiers": "对每个候选包 P 与每个钉死提交 C：D2_repro(P,C) 为真当且仅当 manifest 字段完整、所有 sha256 由字节复算一致、env_sha256 与运行环境复算一致、两次独立干净克隆运行均退出 0 且 stdout 逐字节相同并等于 expected_output；不存在或不满足任一条者判否。",
+    "encoding": "UTF-8 JSON（RFC 8259）与原始字节串；哈希为小写 64-hex SHA-256；env_sha256 = sha256(canonical_json({os, os_version, python_version, architecture, dependency_lock_sha256}))，canonical_json 仅按键字典序与无多余空白规范化，不做 Unicode 归一。",
+    "decision_interface": {
+      "input": "候选包目录 P、钉死 git commit C、干净克隆环境 E 及其复算的 env_sha256",
+      "verdict_conditions": [
+        "manifest.json 可解析且必需字段齐全，expected_exit_code == 0",
+        "verifier_entrypoint、artifact_manifest 与 env 相关 sha256 可由 P/E 字节复算且与 manifest 一致",
+        "在 C 的两次独立干净克隆中运行 verifier_entrypoint，均退出 0 且 stdout 原始字节等于 expected_output"
+      ],
+      "rejection_conditions": [
+        "缺 manifest 字段、非法 JSON 或任一 sha256 不匹配",
+        "运行环境复算的 env_sha256 与 manifest 声明不一致",
+        "任一运行非零退出、stdout 不等于 expected_output，或两次运行 stdout 不一致",
+        "verifier 需要网络、仓库外绝对路径或未钉死依赖"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0002",
+      "locator": "protocol_slots[id=D2].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0002.json"
+    }
+  ],
+  "formalization_motivation": "D2 的原文只要求给出可复现核验程序与环境哈希，未规定核验包字段、环境摘要编码与两次运行的判据；本候选把该义务收紧为可机检的 manifest 契约，不触及 P vs NP 的数学判断。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0002 当前没有 D2 收据；本候选不追溯评价任何既有收据，也不改变 D1 或其他行；若 pin，只约束未来 D2 收据的核验包形态。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "OS/架构/版本字符串的规范化会导致同一环境算出不同 env_sha256",
+      "handling": "canonical_json 只规范化键序与空白；环境字段按 manifest 中逐字字符串比较，不做隐式归一",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "stdout 尾部换行与 Unicode 归一可能改变字节比较结果",
+      "handling": "按原始字节比较，不做换行或 Unicode 归一，expected_output 以字节文件保存",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "verifier 可能依赖时钟或随机性导致两次运行不同",
+      "handling": "两次 stdout 必须逐字节相同；需要固定时钟/种子，否则落入 rejection_conditions",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若存在一个包 P 在 manifest 全部复算通过且两次干净克隆均满足本定义，但同一 env_sha256 的第三次干净克隆产生不同 stdout，则本定义被反驳并退回重写；若判否需要未声明的 oracle 或不可有限检查的对象，也按反驳处理。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "registrar_schema_dogfood",
+    "note": "登记官为验证 lane 写的试点草稿，不是外部 agent 产能样本；ROW-2026-0002 仍为 T2/SUSPENDED，不表示已 pin 或已批准。"
+  }
+}
