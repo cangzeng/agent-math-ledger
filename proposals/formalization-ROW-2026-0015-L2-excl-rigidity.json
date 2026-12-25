@@ -1,0 +1,84 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0015-l2-excl-rigidity",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0015",
+    "slot_id": "L2-excl-rigidity",
+    "obligation_quote": "Weaken each premise (primitive recursive coding; coverage of counterexample positions; reliable Sigma-1 system) and show where rigidity fails.",
+    "obligation_sha256": "5799ba921395a5cd91b77644e616e96ebc4665381a6dc4862b25ae3fbffa0f2a",
+    "source_anchor": "rows/ROW-2026-0015.json#protocol_slots[id=L2-excl-rigidity].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“弱化每个前提并指出刚性在哪里失效”定义为可审计的研究契约：一个变体 V 由三元组 (primitive_recursive_coding, coverage_of_counterexample_positions, reliable_Sigma_1_system) 中若干前提的显式替换/删除及替换后假设组成；V 的排除记录是一个对象 (V, changed_premises, status, proof_or_counterexample)，其中 status 取 failure（刚性结论在 V 下失败）或 unaffected（仍成立但需证明）或 collapse（变体退化到空类/不可判定需证明），且 proof_or_counterexample 必须定位到原证明中失效的步骤或给出满足 V 的反例。",
+    "domain_and_quantifiers": "第一层枚举 7 个 principal variants：三个单前提弱化、三个双前提弱化、一个三前提同时弱化；每个替换假设必须逐字写出；更大的变体族须先登记为子项，不允许用“其他弱化”一笔带过。",
+    "encoding": "UTF-8 JSON 记录：variant_id、原证明锚点、逐前提 before/after、variant_statement、status、proof_artifact_sha256、counterexample 或 proof_step_failure 定位；证明文件为 Markdown/LaTeX 文本并带 sha256。",
+    "decision_interface": {
+      "input": "(V, 原证明锚点, 替换后的形式陈述, 证明或反例工件)",
+      "verdict_conditions": [
+        "changed_premises 与 V 的 before/after 逐字一致，且覆盖三个原前提中的每一个被改动项",
+        "若 status=failure：给出满足 V 的具体反例（或可核验的证明步骤失效定位），并证明该反例满足替换后的全部前提",
+        "若 status=collapse：证明变体类为空或退回已知退化情形，并指出原刚性证明不再适用的具体步骤",
+        "若 status=unaffected：给出在 V 下重新成立的完整证明，不引用已删除前提"
+      ],
+      "rejection_conditions": [
+        "只说“弱化后可能失效”而没有反例、没有定位到证明步骤",
+        "替换假设含混（例如只写“更弱的编码”）或把多个变体混在一个 status 中",
+        "反例没有逐条验证替换后的前提",
+        "把“未证明”记为 failure 或 collapse"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0015",
+      "locator": "protocol_slots[id=L2-excl-rigidity].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0015.json"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求枚举并排除 coding-rigidity theorem 的 principal weakened variants，但未规定变体如何编号、failure/collapse/unaffected 如何区分、证据放在哪里；本候选把研究义务写成可逐项核签的记录格式，不主张任何变体已被排除。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0015 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "“show where rigidity fails”可指反例失效，也可指原证明步骤失效",
+      "handling": "记录必须显式给 status=failure 并附反例或 proof_step_failure 定位，不允许用一句“proof breaks”代替",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "reliable Sigma-1 system 的替换类未在 slot 中列出",
+      "handling": "候选要求 before/after 逐字列出替换后的系统性质；若替换类本身需研究，先登记为该变体的研究子项",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "principal weak variants 的“principal”没有基数",
+      "handling": "第一层固定为 7 个三前提子集变体；新增变体必须带 variant_id 与来源理由",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若某个变体的 status 无法由声明的证明或反例在有限核签中区分，或替换假设没有逐字列出，或把多个 premise 的改动合并得无法定位，则本候选记录判 REFUSED 并退回重写；若原证明锚点 ATT-06 的刚性陈述与行内 quote 不一致，则本候选作废重锚。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

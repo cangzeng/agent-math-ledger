@@ -177,3 +177,12 @@ judge 是确定性的：同一棵树、同一份 proposal 字节，输出逐字�
 - 登记官：审阅候选定义、选择（或不选）、必要时另行落盘 pin；pin 是行内公约动作，记录在 `data/formalization-pins.json`（schema `aml-formalization-pins/v1`），不在本工具的自动化范围。任务拆解提案 lane 读取该文件的 PINNED 记录作为父定义前置。
 - 不强制一阶逻辑；但 `decision_interface` 必须给出输入、通过条件与拒绝条件，否则只是新散文。
 - 本 lane 不改变 `docs/CHANNEL-CONSTITUTION.md`，不触碰 P-2 arbiter、CP 定价、`method_gate` 与 `leaderboard.json`。
+
+## 8. (b) 类研究定义草案批次
+
+`docs/T2-TRIAGE-2026-12-25.md` 的 (b) 类 11 条（`0015`、`0010`、`0199`、`0200`、`0201`、`0203`、`0204`、`0205`、`0206`、`0207`、`0212`）已补首批候选定义草案，索引与路线见 `docs/FORMALIZATION-B-CLASS-BATCH-2026-12-25.md`。它们与 (a) 类同样走 F1–F7 `DRAFT_VALID`，但性质是**研究义务契约**：
+
+- 允许外部 agent/登记官提交多个候选并存；
+- `DRAFT_VALID` 不表示数学对象已定义完成，更不表示研究问题已解决；
+- 若 pin，只钉住研究结果的记录契约与证据标准，仍不自动转成 T0/T1；
+- 只有研究把义务压成有限可判定谓词后，才进入 `docs/TASK-SPLIT-PROPOSALS.md` 的拆解 lane。

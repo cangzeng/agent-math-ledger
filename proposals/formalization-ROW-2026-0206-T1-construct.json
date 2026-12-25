@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0206-t1-construct",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0206",
+    "slot_id": "T1-construct",
+    "obligation_quote": "Exhibit a sampling tower with uniformly bounded Betti numbers and unbounded torsion orders, or a no-go under BB-type assumptions.",
+    "obligation_sha256": "d119eb927118d47ac46df196b5f65e07a83c6dc7dce0d2509fd48375cf1bcebf",
+    "source_anchor": "rows/ROW-2026-0206.json#protocol_slots[id=T1-construct].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“sampling tower 具有一致有界 Betti 数但 torsion orders 无界，或 BB-type 假设下 no-go”定义为契约：sampling tower 由欧氏空间中的点样本 P_n、复形类型（Čech 或 Vietoris–Rips）、阈值 r_n、包含映射 K_n→K_{n+1} 组成；一致有界 Betti 指 sup_n b_k(K_n)<∞ 对所有 k；torsion orders 无界指 t_n（最大 torsion 元素阶）无界；输出显式塔与证明/计算，或列出 BB-type 假设并证明 no-go。",
+    "domain_and_quantifiers": "第一层固定维度 d 与复形类型（Čech 或 VR 二者不得混用），样本集显式有限且层间包含；BB-type 假设必须逐条命名（例如有界 Betti、维数/采样密度等）；不允许只给 fixed-level index 讨论。",
+    "encoding": "UTF-8 JSON/脚本：样本坐标（或生成公式）、阈值序列、复形构造、边界矩阵、Betti 数序列、torsion 阶/元素见证、包含映射；脚本 sha256。",
+    "decision_interface": {
+      "input": "(d, 复形类型, P_n, r_n, 包含映射, Betti/torsion 计算) 或 (BB-type 假设, no-go 证明)",
+      "verdict_conditions": [
+        "样本与复形构造完全显式，阈值 r_n 与包含映射逐层给出且 K_n⊆K_{n+1}",
+        "Betti 数由复算给出且一致有界；torsion 阶由整数同调计算给出且无界",
+        "若为 no-go：逐条列出 BB-type 假设并证明任何满足假设的 sampling tower 都不能有 torsion 无界",
+        "不把 Čech 的结论直接套到 VR 或反之；不把自由部分秩无界混入 torsion"
+      ],
+      "rejection_conditions": [
+        "只有单层复形或固定层 index，没有 N-索引塔",
+        "Betti 数无界或用自由部分无界冒充 torsion 无界",
+        "样本/阈值未显式到可复算程度",
+        "no-go 未列全 BB-type 假设或只验证已知样本族"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0206",
+      "locator": "protocol_slots[id=T1-construct].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0206.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "FGC-Q5; filtered-geometric-compactness-corpus/QUESTIONS.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Q5\"; filtered-geometric-compactness-corpus/attachments/text/FG-B.md@cdf7062921a9117cc09fded66a160f207676e8af:\"whether sampling towers carry unbounded torsion is left open\"",
+      "locator": "T1-construct"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求 exhibit sampling tower with uniformly bounded Betti numbers and unbounded torsion orders，或 BB-type 假设下 no-go；行内说明指出 cross-level torsion growth 是独立第二轴且无 Betti-bounded 例子。候选把样本塔、复形类型与双轴读数固定为可核验对象。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0206 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Čech 与 Vietoris–Rips 是否都可作为复形类型",
+      "handling": "候选要求 first layer 固定一种；跨类型迁移须另立变体并重算",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "BB-type assumptions 的缩写未定义",
+      "handling": "候选要求逐条写出假设名称与形式陈述；仅写“BB-type”不算定义",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "torsion orders 指最大阶还是总阶",
+      "handling": "候选固定为最大 torsion 元素阶；总阶或 exponent 若不同须显式注明",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若样本不是有限集、阈值变化导致包含映射不成立、Betti 有界与 torsion 无界只有一个轴有证书，或 no-go 依赖未声明条件，则退回；若计算结果与所声明的复形类型不符，按定义冲突处理。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

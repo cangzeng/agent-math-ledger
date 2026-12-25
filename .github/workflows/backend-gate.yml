@@ -178,8 +178,9 @@ jobs:
         run: |
           python tools/formalization_check.py --selftest
           python -O tools/formalization_check.py --selftest
-          python tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0002-D2.json
-          python tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0209-T1-search.json
+          for f in proposals/formalization-*.json; do
+            python tools/formalization_check.py --root . --proposal "$f"
+          done
 
       # 7d3. Task-split proposal lane (draft-only): parent must be PINNED,
       #      children remain unregistered candidates; never creates T0/T1.

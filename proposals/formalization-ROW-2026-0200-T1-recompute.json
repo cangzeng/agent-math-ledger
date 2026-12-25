@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0200-t1-recompute",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0200",
+    "slot_id": "T1-recompute",
+    "obligation_quote": "Recompute the flux term in the volume functional with non-zero flux and check whether additivity of the rigidity conclusion survives.",
+    "obligation_sha256": "29c45c03ab883b997faac4071ae0d96bb8d57ce948538aad048fc98c5db77c1f",
+    "source_anchor": "rows/ROW-2026-0200.json#protocol_slots[id=T1-recompute].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“非零 flux 下重算体积泛函的 flux 项并检查加性是否存活”定义为对象契约：数据为显式背景 (M, g, F)（F 非零且满足声明的闭/上闭条件）、chiral count 定义 chi_F(rho)、体积项 V_F 与拟议分解式 chi_F(rho)=A(rho)+V_F（或显式修正形式）；完成态是推导/证明该分解并判定加性结论是否成立，或给出反例。",
+    "domain_and_quantifiers": "第一层允许一个具体背景与具体 flux profile（数值或显式函数均可），必须写清 M、g、F、rho 的取值域及 V_F 的定义；flux-free 情形只能作为退化对照，不能当作 non-zero flux 的完成态。",
+    "encoding": "UTF-8 JSON/符号文本：背景流形、度量、flux profile 公式或样本表、chiral count 积分定义、体积项表达式、A(rho) 与 V_F 的分离证明、数值复算脚本 sha256（如有）。",
+    "decision_interface": {
+      "input": "(M, g, F, rho 域, chi_F 定义, 拟议分解, proof 或 counterexample)",
+      "verdict_conditions": [
+        "F 显式非零，背景流形 M 与度量 g 被钉死；若只给“有 flux”的抽象符号则判 incomplete",
+        "chiral count 与体积项定义清楚，分解式中 V_F 的符号/系数由重算给出而非引用 flux-free 定理",
+        "证明覆盖加性结论：若加性仍存活，给出修正后的加性陈述与条件；若失效，给出反例参数",
+        "明确区分“没有加性结构”与“原仿射分解不再适用”，避免源文警告的 over-reading"
+      ],
+      "rejection_conditions": [
+        "flux profile 无数值/函数规格，或背景流形未钉死",
+        "把 flux-free 的加性定理直接套到非零 flux",
+        "只给数值拟合而不给 volume 项或误差/收敛说明",
+        "把“非仿射”误写成“完全无加性结构”"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0200",
+      "locator": "protocol_slots[id=T1-recompute].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0200.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "AS-19; algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-19\"; algebraic-stability-cosmological-structure-corpus/attachments/text/AS-F.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"Boundary of the flux-free hypothesis\"",
+      "locator": "T1-recompute"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求非零 flux 下重算 volume functional 的 flux term 并检查 rigidity 的 additivity 是否存活；行内 missing 指出 flux profile 与背景流形未钉死。候选把这些缺失变成显式输入和判据，且保留源文对 over-reading 的警告。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0200 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "flux profile 是数值表还是解析函数未定",
+      "handling": "允许二者，但必须给出足够复算的完整规格；数值表需附插值/离散误差约定",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "additivity 是加在 rho 上还是加在体积项上",
+      "handling": "候选要求写出 A(rho)+V_F 的精确等式与 rho 域；不能只写“additive survives”",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "背景流形是否限定为某族",
+      "handling": "第一层须钉死一个背景；若推广到族，须新增变体并说明参数依赖",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 F 被隐式设为零、背景未钉死或分解式含未定义符号，则退回 incomplete；若复算结果与所引 volume functional 定义矛盾，则记录为定义冲突并优先修正背景/泛函契约。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}
