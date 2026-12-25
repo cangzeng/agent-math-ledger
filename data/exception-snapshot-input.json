@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T02:36:47Z",
+  "captured_at": "2026-12-25T03:56:23Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "45c1af5fb9145b666176e2df23fb5fa80c894ee5",
-      "head_committed_at": "2026-12-25T02:03:43Z",
+      "head_sha": "84e226da4a7f5158143b3301c4707655336108e8",
+      "head_committed_at": "2026-12-25T03:55:56Z",
       "open_prs": [
         {
           "number": 83,
@@ -18,9 +18,9 @@
           "state": "open",
           "mergeable": "CONFLICTING",
           "merge_state": "DIRTY",
-          "head_sha": "1b14b101cc86aed60fba6cadebbdc26f32a703ce",
+          "head_sha": "ac804a4b3f4ec7e2ba650f66def2cf3042854bb1",
           "created_at": "2026-12-25T01:23:36Z",
-          "updated_at": "2026-12-25T02:12:12Z",
+          "updated_at": "2026-12-25T02:58:58Z",
           "labels": [
             "human-queue"
           ],
@@ -51,6 +51,114 @@
           "updated_at": "2026-12-12T12:14:59Z",
           "labels": [],
           "body": "Audit anchor, not a work order. It changes no row, no feed, no state, and it grants nothing.\n\n- **date filed (local, UTC+8):** 2026-12-12\n- **channel:** Left to Solve, `lefttosolve.com`. Its only self-serve public surface is `/submit`; the site has no forum, no threads, no comment field (probed: `/community`, `/forum`, `/discuss`, `/requests` all 404).\n- **artifact:** proposal **P-0030**, *\"Is the list total chromatic number at most the total chromatic number plus one?\"*\n- **status at filing:** Waiting for review. Manual moderation decides; rejection is a possible outcome and would not be re-filed.\n- **proposer handle shown publicly:** `cangzeng`. The email the site collected is not shown publicly.\n- **what the proposal cites from this ledger:** `ROW-2026-0130` / `Pi-list-total5`, as an independent exhaustive verification of the 20-vertex instance — two engines (AC-3 backtracking, 214,433 nodes, 0 solutions; exact block factorisation, 4,096 cross-edge assignments, all dead), trace `5ff28672c7c3480ed8baba650de4e441caca86747176f445ff47c2cd984ebc57`.\n- **referral class for any inbound PR that names this channel:** `direct-to-register`. LTS closes proofs inside `lefttosolve2/open-math-agents` (`proofs/<id>.lean`), so no LTS-side referral field can reach this repository. A `referral: LeftToSolve` value is not observable here and must not be recorded as if it were.\n- **decision link:** `https://lefttosolve.com/submit/P-0030` — access key held outside the repository.\n\nLedger effect: none. `rows/`, `feed/` and `tasks.json` are untouched. This issue is a timestamp, nothing else.\n"
+        },
+        {
+          "number": 90,
+          "title": "[T2 bounty] ROW-2026-0001/O1 — 可解析的制品地址与时间戳记录",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/90",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:35Z",
+          "updated_at": "2026-12-25T02:59:38Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0001/O1` is T2 because: no artifact stands behind the obligation (给出制品地址可解析且时间戳与声明一致的独立核验); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> 给出制品地址可解析且时间戳与声明一致的独立核验\n\n`obligation_sha256`: `39235c7d829a6d9a3f31e4f6aa90dd9d148b5837a98bdd55c9440854428b4f07`\n\n## What to produce\n可解析的制品地址与时间戳记录：给出 URL/仓库位置、访问或归档时间戳，以及它如何对应本槽义务。\n\nTriage note: 缺外部数据：制品地址与时间戳本身未提供，无法解析或对账 URL。\n\nSubmit at `submissions/t2/ROW-2026-0001/O1/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0001-O1\",\n  \"card_id\": \"ROW-2026-0001/O1\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O1 --manifest submissions/t2/ROW-2026-0001/O1/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0001-O1`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 91,
+          "title": "[T2 bounty] ROW-2026-0001/O5 — 形式化陈述文件及其 sha256",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/91",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:36Z",
+          "updated_at": "2026-12-25T03:00:51Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0001/O5` is T2 because: no artifact stands behind the obligation (声明中的形式化定理陈述哈希与本行目标命题表述哈希一致); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> 声明中的形式化定理陈述哈希与本行目标命题表述哈希一致\n\n`obligation_sha256`: `ca92f863070209800b9202da0d5b34117573fa274b8d911e15295e43c407aff8`\n\n## What to produce\n形式化陈述文件及其 sha256：文件内容必须对应本行目标命题的表述，并附原始出处。\n\nTriage note: 缺外部数据：形式化陈述文件与哈希未提供，无 artifact 可算。\n\nSubmit at `submissions/t2/ROW-2026-0001/O5/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0001-O5\",\n  \"card_id\": \"ROW-2026-0001/O5\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O5 --manifest submissions/t2/ROW-2026-0001/O5/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0001-O5`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 92,
+          "title": "[T2 bounty] ROW-2026-0001/O6 — 可重跑的检查器，或 k 个独立核验路径的结果记录",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/92",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:37Z",
+          "updated_at": "2026-12-25T03:02:04Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0001/O6` is T2 because: no artifact stands behind the obligation (干净环境可复现检查器结果，或 k 个独立核验路径一致); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> 干净环境可复现检查器结果，或 k 个独立核验路径一致\n\n`obligation_sha256`: `910436d3c4f394331bb331f24f46ded7a6180a1b4b1472f847f771be2c399ff7`\n\n## What to produce\n可重跑的检查器，或 k 个独立核验路径的结果记录：给出命令、输入、输出与退出码。\n\nTriage note: 缺外部数据：没有可重跑的检查器或 k 路核验结果记录。\n\nSubmit at `submissions/t2/ROW-2026-0001/O6/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0001-O6\",\n  \"card_id\": \"ROW-2026-0001/O6\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O6 --manifest submissions/t2/ROW-2026-0001/O6/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0001-O6`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 93,
+          "title": "[T2 bounty] ROW-2026-0007/Consistency — 0.71 s / 0.71 ms 对应的原始实验日志",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/93",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:38Z",
+          "updated_at": "2026-12-25T03:27:29Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0007/Consistency` is T2 because: no artifact stands behind the obligation (解决 0.71 s / 0.71 ms 的量纲未对齐：取得原始实验日志、统一单位后重报；在此之前不得把两数称为同一实验的对照); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> 解决 0.71 s / 0.71 ms 的量纲未对齐：取得原始实验日志、统一单位后重报；在此之前不得把两数称为同一实验的对照\n\n`obligation_sha256`: `6e5f4793f7e09c4568ffa6267ae2439aec5a680984f5c3346d10d00ebd0f3470`\n\n## What to produce\n0.71 s / 0.71 ms 对应的原始实验日志：保留原始单位、运行记录与时间戳，足以说明量纲差异。\n\nTriage note: 缺外部数据：原始实验日志缺失，0.71 s / 0.71 ms 量纲尚未对齐。\n\nSubmit at `submissions/t2/ROW-2026-0007/Consistency/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0007-Consistency\",\n  \"card_id\": \"ROW-2026-0007/Consistency\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0007/Consistency --manifest submissions/t2/ROW-2026-0007/Consistency/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0007-Consistency`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 94,
+          "title": "[T2 bounty] ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/94",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:39Z",
+          "updated_at": "2026-12-25T03:33:43Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0196/T1-recompute` is T2 because: no artifact stands behind the obligation (Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.\n\n`obligation_sha256`: `8897ab096d1812aa7a4768953c01a445d4df55258081cae54fd3dc808c6fd982`\n\n## What to produce\nTable 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界：原文页码或可核验转录。\n\nTriage note: 缺外部数据：Table 4.1 的 C, ε, κ, s0 未转录，s1 无数字上界。\n\nSubmit at `submissions/t2/ROW-2026-0196/T1-recompute/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0196-T1-recompute\",\n  \"card_id\": \"ROW-2026-0196/T1-recompute\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0196/T1-recompute --manifest submissions/t2/ROW-2026-0196/T1-recompute/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0196-T1-recompute`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 95,
+          "title": "[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/95",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:40Z",
+          "updated_at": "2026-12-25T03:34:57Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0197/T1-table` is T2 because: no artifact stands behind the obligation (Transcribe the three exceptional character tables and wire them into Theorem 4.4 for each singular orbit link.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> Transcribe the three exceptional character tables and wire them into Theorem 4.4 for each singular orbit link.\n\n`obligation_sha256`: `30c0addb066a3ccca4fbea4d5938f55a1d191a0170de81b7038869b3d0866ba7`\n\n## What to produce\n三张例外轨道特征表及各类的 link 类枚举：与卷内引用逐项对得上。\n\nTriage note: 缺外部数据：三张例外轨道特征表未提供，各表的 link 类未枚举。\n\nSubmit at `submissions/t2/ROW-2026-0197/T1-table/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0197-T1-table\",\n  \"card_id\": \"ROW-2026-0197/T1-table\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0197/T1-table --manifest submissions/t2/ROW-2026-0197/T1-table/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0197-T1-table`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 96,
+          "title": "[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/96",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:41Z",
+          "updated_at": "2026-12-25T03:36:11Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0198/T1-search` is T2 because: no artifact stands behind the obligation (Search the bounded-order, bounded-dimension space for a charge configuration with index minus six and print the closed form used.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> Search the bounded-order, bounded-dimension space for a charge configuration with index minus six and print the closed form used.\n\n`obligation_sha256`: `02eb2c34a99e32874fb0c8f73f7ae9bbeeb4fe9c1a0f93bcd911b091c64cdf38`\n\n## What to produce\ncharge 闭式与搜索盒 (order, dimension) 的有限数值界：闭式可读且界为数值。\n\nTriage note: 缺外部数据：charge 闭式未印在卷内，搜索盒 (order, dimension) 未给数值界。\n\nSubmit at `submissions/t2/ROW-2026-0198/T1-search/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0198-T1-search\",\n  \"card_id\": \"ROW-2026-0198/T1-search\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0198/T1-search --manifest submissions/t2/ROW-2026-0198/T1-search/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0198-T1-search`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 97,
+          "title": "[T2 bounty] ROW-2026-0202/T1-recompute — primary DT table 及其约定",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/97",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:42Z",
+          "updated_at": "2026-12-25T02:45:42Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0202/T1-recompute` is T2 because: no artifact stands behind the obligation (Recompute the DT invariant 2875 from the primary table with the volume conventions and compare.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> Recompute the DT invariant 2875 from the primary table with the volume conventions and compare.\n\n`obligation_sha256`: `5e0c30bc415432b40527d572c0a30e7f436ef6be7c8aa502b8fbd8b84d99936e`\n\n## What to produce\nprimary DT table 及其约定：给出 2875 所引用的原表、列含义与体积约定。\n\nTriage note: 缺外部数据：primary DT table 与其约定不在本地，2875 仅为卷内引用。\n\nSubmit at `submissions/t2/ROW-2026-0202/T1-recompute/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0202-T1-recompute\",\n  \"card_id\": \"ROW-2026-0202/T1-recompute\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0202/T1-recompute --manifest submissions/t2/ROW-2026-0202/T1-recompute/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0202-T1-recompute`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 98,
+          "title": "[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/98",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T02:45:43Z",
+          "updated_at": "2026-12-25T02:45:43Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0211/T1-recompute` is T2 because: no artifact stands behind the obligation (For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.\n\n`obligation_sha256`: `738e68967f2e16e96cf3af7402a9f0c674c5cfcfa6a2157f852dcbd242ea6c34`\n\n## What to produce\n具体 sampled family 的整数转移矩阵：矩阵完整，可复算 Smith divisibility pattern。\n\nTriage note: 缺外部数据：具体 sampled family 的整数转移矩阵未提供。\n\nSubmit at `submissions/t2/ROW-2026-0211/T1-recompute/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0211-T1-recompute\",\n  \"card_id\": \"ROW-2026-0211/T1-recompute\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0211/T1-recompute --manifest submissions/t2/ROW-2026-0211/T1-recompute/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0211-T1-recompute`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
         }
       ]
     },
@@ -148,9 +256,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "45c1af5fb9145b666176e2df23fb5fa80c894ee5",
+    "head_sha": "84e226da4a7f5158143b3301c4707655336108e8",
     "rows_count": 356,
-    "rows_digest": "3f83a1fa0a48cae15f7aeafd688103e64fbd5a74af45d905e546cfb5f9e3c4f0",
+    "rows_digest": "40c2aa798942eb0ed222297c638a06c63166e97072d4dcc998a22d686aa633d4",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
@@ -322,8 +430,35 @@
         "matched_rows": []
       },
       {
+        "path": "proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json",
+        "sha256": "f93b28f99bfde3ab09b824aee5075ca5f01e6f8b28e0ea7e0ff5e3e90d967325",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
         "path": "proposals/formalization-ROW-2026-0002-D2.json",
         "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json",
+        "sha256": "1a56fff6d578cda7b1f9a211c1e0a66d852e59bd2c33854f2c41a07b5ac08aec",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json",
+        "sha256": "5f0bb0ca3e543cce59081473c3abb2d17d26520ce0cfa38dae516c76ab2a8c65",
         "draft_status": "",
         "draft_id": "",
         "name": "",
@@ -432,6 +567,15 @@
       {
         "path": "proposals/formalization-ROW-2026-0212-T1-construct.json",
         "sha256": "2e623d965df960766d5bfa60f9ce3bc92df7608ca5c1bd61bd3050c2fe3e933c",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/split-0209-t1-search-staged-tinitbig.json",
+        "sha256": "5ccd9ade2f77d2d3fe16aa1e41bd0a4d343b3f78b5b068435472d8fdde56cd32",
         "draft_status": "",
         "draft_id": "",
         "name": "",
