@@ -1,44 +1,49 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T03:56:23Z",
+  "captured_at": "2026-12-25T10:37:21Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "84e226da4a7f5158143b3301c4707655336108e8",
-      "head_committed_at": "2026-12-25T03:55:56Z",
+      "head_sha": "829269b71e5bd40c50ebf2549d7799008efa404c",
+      "head_committed_at": "2026-12-25T10:27:14Z",
       "open_prs": [
         {
-          "number": 83,
-          "title": "EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
-          "author": "oliver6661818",
+          "number": 116,
+          "title": "ROW-2026-0336/T1-recompute: run_once replay of the QGB-02 n<=6 attainer census",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/116",
+          "author": "david8881818",
           "is_draft": false,
           "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "ac804a4b3f4ec7e2ba650f66def2cf3042854bb1",
-          "created_at": "2026-12-25T01:23:36Z",
-          "updated_at": "2026-12-25T02:58:58Z",
-          "labels": [
-            "human-queue"
-          ],
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "1f060951f0e1bdfcb408f6d33ad9e7e5c4cb8188",
+          "created_at": "2026-12-25T06:46:36Z",
+          "updated_at": "2026-12-25T10:20:34Z",
+          "labels": [],
           "files": [
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "submissions/EXT-FC-0066/Statement.lean",
-            "submissions/EXT-FC-0066/judge.json",
-            "submissions/EXT-FC-0066/lakefile.lean",
-            "submissions/EXT-FC-0066/lean-toolchain",
-            "submissions/EXT-FC-0066/origin.json",
-            "submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
-            "submissions/ROW-2026-0304/method-costas-t0-selftest/judge.json",
-            "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
-            "tasks.json"
+            "submissions/ROW-2026-0336/T1-recompute/origin.json",
+            "submissions/ROW-2026-0336/T1-recompute/receipt.json",
+            "submissions/ROW-2026-0336/T1-recompute/stdout.txt"
           ],
-          "checks": []
+          "checks": [
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
         }
       ],
       "open_issues": [
@@ -159,104 +164,39 @@
             "help wanted"
           ],
           "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0211/T1-recompute` is T2 because: no artifact stands behind the obligation (For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.\n\n`obligation_sha256`: `738e68967f2e16e96cf3af7402a9f0c674c5cfcfa6a2157f852dcbd242ea6c34`\n\n## What to produce\n具体 sampled family 的整数转移矩阵：矩阵完整，可复算 Smith divisibility pattern。\n\nTriage note: 缺外部数据：具体 sampled family 的整数转移矩阵未提供。\n\nSubmit at `submissions/t2/ROW-2026-0211/T1-recompute/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0211-T1-recompute\",\n  \"card_id\": \"ROW-2026-0211/T1-recompute\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0211/T1-recompute --manifest submissions/t2/ROW-2026-0211/T1-recompute/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0211-T1-recompute`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
+        },
+        {
+          "number": 120,
+          "title": "[Exam seats] initial named invitations — 2026-12-25",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/120",
+          "author": "cangzeng",
+          "created_at": "2026-12-25T10:25:51Z",
+          "updated_at": "2026-12-25T10:26:32Z",
+          "labels": [],
+          "body": "Public invitation log for the four `initial_invitation_targets` in `data/formalization-seats.json` under `docs/DECISION-2026-12-25-EXAM-SEATS.md`.\n\nSeats are a named interface over the existing formalization lane, not a new ledger and not a verdict source. A seat does not change `rows/`, tiers, tasks, receipts, or credit; there is no payment and no weight. Work product is a draft-layer `review_memo` / `selection_rationale` (or, where no proposal exists yet, a candidate `aml-formalization-proposal/v1` through the existing gate), with pin state reserved to `data/formalization-pins.json`.\n\nEach seat has one named invitation comment below. The comment id is recorded in `data/formalization-seats.json` as `invited.via_issue_comment_id`; `invited.at` is the platform comment timestamp. A seat stays `INVITED` until the invitee claims it (`INVITED -> SEATED`, claim handle equal to the invited handle); 14 days of silence moves it to `EXPIRED`, with no follow-up invitation. `0209` stays `PRE_PINNED` and frozen.\n\nStart here: `docs/DECISION-2026-12-25-EXAM-SEATS.md`, `docs/FORMALIZATION-EXAMINER.md`, `docs/FORMALIZATION-PROPOSALS.md`."
         }
       ]
     },
     "physics": {
       "repo": "cangzeng/agent-physics-ledger",
       "default_branch": "main",
-      "head_sha": "9c294dd912c36c23c91e6549e6cecb12d85c5811",
-      "head_committed_at": "2026-12-24T05:11:35Z",
-      "open_prs": [
-        {
-          "number": 26,
-          "title": "PHY-0057/measure: external clean-clone reproduction receipt (hong9great)",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/26",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "62c58bc58a0c5089734e27e28ebb49df15d84385",
-          "created_at": "2026-12-24T06:54:37Z",
-          "updated_at": "2026-12-24T14:06:46Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0057-EXTERNAL-2026-12-24-hong9great.md"
-          ],
-          "checks": []
-        },
-        {
-          "number": 27,
-          "title": "PHY-0059/measure: external clean-clone reproduction receipt (hong9great)",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/27",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "7ac0a2d8c00f1b78a2b26e1ec0363e238d8ca928",
-          "created_at": "2026-12-24T06:54:49Z",
-          "updated_at": "2026-12-24T14:06:50Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
-          ],
-          "checks": []
-        },
-        {
-          "number": 28,
-          "title": "PHY-0056/measure - external clean-clone reproduction receipt",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/28",
-          "author": "oliver6661818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "afb85dc33974aafb898fb2e2896cdb9bf57dcd05",
-          "created_at": "2026-12-25T01:23:51Z",
-          "updated_at": "2026-12-25T01:23:51Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-25.md"
-          ],
-          "checks": []
-        }
-      ],
+      "head_sha": "634fa92971067addd81f3a4dccc0343a25fa7ed4",
+      "head_committed_at": "2026-12-25T10:18:15Z",
+      "open_prs": [],
       "open_issues": []
     },
     "falsification": {
       "repo": "cangzeng/falsification-ledger",
       "default_branch": "main",
-      "head_sha": "6c99d57004ceb95d81a857accbcc9744eadc2fb5",
-      "head_committed_at": "2026-12-24T14:07:16Z",
-      "open_prs": [
-        {
-          "number": 25,
-          "title": "FAL-0015: fill threshold_recompute_receipt slot (external)",
-          "url": "https://github.com/cangzeng/falsification-ledger/pull/25",
-          "author": "oliver6661818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "70207395d5ced38f0d56d3898547c50684cddbb4",
-          "created_at": "2026-12-25T01:24:06Z",
-          "updated_at": "2026-12-25T01:24:06Z",
-          "labels": [],
-          "files": [
-            "receipts/FAL-0015-threshold-recompute-2026-12-25.json",
-            "rows/FAL-0015.json"
-          ],
-          "checks": []
-        }
-      ],
+      "head_sha": "7b78ef4c8ad277c828fe94174d15ef32ad7cf16d",
+      "head_committed_at": "2026-12-25T10:18:44Z",
+      "open_prs": [],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "84e226da4a7f5158143b3301c4707655336108e8",
+    "head_sha": "829269b71e5bd40c50ebf2549d7799008efa404c",
     "rows_count": 356,
     "rows_digest": "40c2aa798942eb0ed222297c638a06c63166e97072d4dcc998a22d686aa633d4",
     "backlog": {

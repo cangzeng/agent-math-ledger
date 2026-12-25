@@ -1,30 +1,30 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T03:56:23Z",
+  "as_of": "2026-12-25T10:37:21Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "d042c48e10f9707bafb546e13e9e7de816ff9608005e768156d3be5aa154b560",
+    "pinned_input_sha256": "4151414a1170304ad5b9bd281b6a6a1c16291216092602c07075cfd8867c1137",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 5,
+    "open_pr_total": 1,
     "open_pr_by_class": {
-      "R1": 4,
+      "R1": 1,
       "R2": 0,
       "R3": 0,
       "R4": 0,
       "R5": 0,
-      "R6": 1,
+      "R6": 0,
       "R7": 0,
       "R8": 0
     },
-    "open_issue_total": 10,
+    "open_issue_total": 11,
     "open_issue_by_class": {
       "N1": 1,
-      "I1": 9
+      "I1": 10
     },
     "proposal_total": 24,
     "proposal_by_class": {
@@ -45,134 +45,38 @@
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
-      "number": 83,
-      "title": "EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "CONFLICTING",
-      "merge_state": "DIRTY",
-      "head_sha": "ac804a4b3f4ec7e2ba650f66def2cf3042854bb1",
-      "labels": [
-        "human-queue"
-      ],
-      "files": [
-        "data/exception-snapshot-input.json",
-        "data/exception-snapshot.json",
-        "docs/EXCEPTION-SNAPSHOT.md",
-        "submissions/EXT-FC-0066/Statement.lean",
-        "submissions/EXT-FC-0066/judge.json",
-        "submissions/EXT-FC-0066/lakefile.lean",
-        "submissions/EXT-FC-0066/lean-toolchain",
-        "submissions/EXT-FC-0066/origin.json",
-        "submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
-        "submissions/ROW-2026-0304/method-costas-t0-selftest/judge.json",
-        "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
-        "tasks.json"
-      ],
-      "checks": [],
-      "checks_text": "无 check",
-      "class_id": "R6",
-      "class_label": "合并冲突",
-      "blocker": "合并冲突（mergeable=CONFLICTING, merge_state=DIRTY）",
-      "action": "作者解冲突并更新分支 + 判词",
-      "cost": "1 次解冲突 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "physics",
-      "repo": "cangzeng/agent-physics-ledger",
-      "number": 26,
-      "title": "PHY-0057/measure: external clean-clone reproduction receipt (hong9great)",
-      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/26",
-      "author": "hong9great",
+      "number": 116,
+      "title": "ROW-2026-0336/T1-recompute: run_once replay of the QGB-02 n<=6 attainer census",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/116",
+      "author": "david8881818",
       "is_draft": false,
       "mergeable": "MERGEABLE",
       "merge_state": "CLEAN",
-      "head_sha": "62c58bc58a0c5089734e27e28ebb49df15d84385",
+      "head_sha": "1f060951f0e1bdfcb408f6d33ad9e7e5c4cb8188",
       "labels": [],
       "files": [
-        "docs/RECEIPT-PHY-0057-EXTERNAL-2026-12-24-hong9great.md"
+        "submissions/ROW-2026-0336/T1-recompute/origin.json",
+        "submissions/ROW-2026-0336/T1-recompute/receipt.json",
+        "submissions/ROW-2026-0336/T1-recompute/stdout.txt"
       ],
-      "checks": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "physics",
-      "repo": "cangzeng/agent-physics-ledger",
-      "number": 27,
-      "title": "PHY-0059/measure: external clean-clone reproduction receipt (hong9great)",
-      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/27",
-      "author": "hong9great",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "7ac0a2d8c00f1b78a2b26e1ec0363e238d8ca928",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
+      "checks": [
+        {
+          "name": "lean-s2",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "pre-gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "structure",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
       ],
-      "checks": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "physics",
-      "repo": "cangzeng/agent-physics-ledger",
-      "number": 28,
-      "title": "PHY-0056/measure - external clean-clone reproduction receipt",
-      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/28",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "afb85dc33974aafb898fb2e2896cdb9bf57dcd05",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-25.md"
-      ],
-      "checks": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "falsification",
-      "repo": "cangzeng/falsification-ledger",
-      "number": 25,
-      "title": "FAL-0015: fill threshold_recompute_receipt slot (external)",
-      "url": "https://github.com/cangzeng/falsification-ledger/pull/25",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "70207395d5ced38f0d56d3898547c50684cddbb4",
-      "labels": [],
-      "files": [
-        "receipts/FAL-0015-threshold-recompute-2026-12-25.json",
-        "rows/FAL-0015.json"
-      ],
-      "checks": [],
-      "checks_text": "无 check",
+      "checks_text": "lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
       "class_id": "R1",
       "class_label": "可合并外部收据",
       "blocker": "等待 registrar 判词；不改行状态",
@@ -327,6 +231,21 @@
       "author": "cangzeng",
       "created_at": "2026-12-25T02:45:43Z",
       "updated_at": "2026-12-25T02:45:43Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 120,
+      "title": "[Exam seats] initial named invitations — 2026-12-25",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/120",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T10:25:51Z",
+      "updated_at": "2026-12-25T10:26:32Z",
       "class_id": "I1",
       "class_label": "待分诊 issue",
       "blocker": "未识别为锚点；不改变任何行状态",

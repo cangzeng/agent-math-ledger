@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-25T03:56:23Z`
-> pinned input sha256: `d042c48e10f9707bafb546e13e9e7de816ff9608005e768156d3be5aa154b560`
+> as_of: `2026-12-25T10:37:21Z`
+> pinned input sha256: `4151414a1170304ad5b9bd281b6a6a1c16291216092602c07075cfd8867c1137`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,18 +12,18 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 5 |
-| R1 可合并外部收据 | 4 |
+| 开放 PR 合计 | 1 |
+| R1 可合并外部收据 | 1 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
-| R6 合并冲突 | 1 |
+| R6 合并冲突 | 0 |
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
-| 开放 issue 合计 | 10 |
+| 开放 issue 合计 | 11 |
 | N1 锚点 issue | 1 |
-| I1 待分诊 issue | 9 |
+| I1 待分诊 issue | 10 |
 | D1 待登记候选 | 1 |
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
@@ -32,17 +32,13 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（5 件）
+## 1. 当前开放 PR（1 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R6 合并冲突 | math #83 `EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt` | open / CONFLICTING / DIRTY；无 check | 合并冲突（mergeable=CONFLICTING, merge_state=DIRTY） | 作者解冲突并更新分支 + 判词 | 1 次解冲突 + 1 次判词 |
-| R1 可合并外部收据 | physics #26 `PHY-0057/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | physics #27 `PHY-0059/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | physics #28 `PHY-0056/measure - external clean-clone reproduction receipt` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | falsification #25 `FAL-0015: fill threshold_recompute_receipt slot (external)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #116 `ROW-2026-0336/T1-recompute: run_once replay of the QGB-02 n<=6 attainer census` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
-## 2. 开放 issue（10 件）
+## 2. 开放 issue（11 件）
 
 | 类 | 条目 | 处理 | 代价 |
 |---|---|---|---|
@@ -56,6 +52,7 @@
 | I1 待分诊 issue | math #96 `[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #97 `[T2 bounty] ROW-2026-0202/T1-recompute — primary DT table 及其约定` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #98 `[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
 ## 3. 提案与草稿（24 个文件）
 
