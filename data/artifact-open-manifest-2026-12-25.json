@@ -1,0 +1,3656 @@
+{
+ "schema": "aml-artifact-open-manifest/v1",
+ "manifest_id": "ARTIFACT-OPEN-2026-12-25",
+ "description": "Frozen batch of all tasks whose state is ARTIFACT_OPEN in tasks.json at freeze time; read-only inventory, not a closure or acceptance event.",
+ "frozen_at": "2026-12-25T05:37:45Z",
+ "source": "tasks.json",
+ "source_tasks_sha256": "21c718cdbcbbcdc73ca13dc01d66d821f3ce8cfd1edad313f6d6eebdfe98775d",
+ "task_count": 117,
+ "row_count": 115,
+ "class_counts": {
+  "artifact": 64,
+  "external": 51,
+  "recompute": 2
+ },
+ "acceptance_mode_counts": {
+  "construction_artifact": 3,
+  "lean_build": 54,
+  "null": 2,
+  "proof_artifact": 16,
+  "proof_or_computation_artifact": 1,
+  "proof_or_witness_artifact": 36,
+  "recompute_run": 2,
+  "table_schema": 3
+ },
+ "closure_admissible_counts": {
+  "false": 115,
+  "true": 2
+ },
+ "acceptance_predicate_count": 64,
+ "acceptance_sha256_count": 64,
+ "statement_sha256_count": 51,
+ "tasks": [
+  {
+   "task_id": "EXT-OEIS-0001",
+   "row_id": "EXT-OEIS-0001",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000045 (Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1) satisfies the ordinary generating function x / (1 - x - x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "2ee71dbca6c38cbeb82ab1ba8a22a7c6a56bd96a78e0d5f14733f878ab86f057",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000045",
+    "url": "https://oeis.org/A000045",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 2656,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "cf85a05568fad4bc0993e62c25d89e0265440bb9d7b6f4a7f534ad19ecdbb3b7"
+  },
+  {
+   "task_id": "EXT-OEIS-0002",
+   "row_id": "EXT-OEIS-0002",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000108 (Catalan numbers: C(n) = binomial(2n,n)/(n+1) = (2n)!/(n!(n+1)!)) satisfies the closed form a(n) = binomial(2*n, n)/(n+1) = (2*n)!/(n!*(n+1)!) = A000984(n)/(n+1).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "f3188f5c4220108525086953d870c89c8054740b5de69ede5946b51f27ae6cf7",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000108",
+    "url": "https://oeis.org/A000108",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 2268,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "77b886bf5799425ea23341cc57b022623d3a372b03539b790781c41f7356aec2"
+  },
+  {
+   "task_id": "EXT-OEIS-0003",
+   "row_id": "EXT-OEIS-0003",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000110 (Bell or exponential numbers: number of ways to partition a set of n labeled elements) satisfies the exponential generating function exp(exp(x) - 1).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "e5061199098c9235bf672ea2dc5e2cacd4dc2952a01d7478f31cb26f27f94154",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000110",
+    "url": "https://oeis.org/A000110",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 1468,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "23937bef62cd24129fa19524cbdf660f29ec27508f572562877dc9a60054981f"
+  },
+  {
+   "task_id": "EXT-OEIS-0004",
+   "row_id": "EXT-OEIS-0004",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000984 (Central binomial coefficients: binomial(2*n,n) = (2*n)!/(n!)^2) satisfies the ordinary generating function A(x) = (1 - 4*x)^(-1/2) = 1F0(1/2;;4x).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "f3e190a4d286f48a9158637fef38117c66eb5492718b39fc20a656ded40c8622",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000984",
+    "url": "https://oeis.org/A000984",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 1196,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "c8c31039e0e8358b02766ce05bed7e8a33c7568340b314bf2e3bde8b28fc2859"
+  },
+  {
+   "task_id": "EXT-OEIS-0005",
+   "row_id": "EXT-OEIS-0005",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001147 (Double factorial of odd numbers: a(n) = (2*n-1)!! = 1*3*5*...*(2*n-1)) satisfies the exponential generating function 1 / sqrt(1 - 2*x).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "ebd4f4208a6a4f7ea80f3cadeaa4ea77b17440c13144d52ddac503172b1849a8",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001147",
+    "url": "https://oeis.org/A001147",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 765,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "afc28d4b6b3e5e0dde68207254f5ad0160e05a067fb3acf443bf2706c62a263f"
+  },
+  {
+   "task_id": "EXT-OEIS-0006",
+   "row_id": "EXT-OEIS-0006",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000142 (Factorial numbers: n! = 1*2*3*4*...*n (order of symmetric group S_n, number of permutations of n letters)) satisfies the exponential generating function 1/(1-x).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "46ab87f8c38812517324d834fcf44d91e58248e9622d985410b8570f3f9c7d0d",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000142",
+    "url": "https://oeis.org/A000142",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 993,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "4247b1c20ff3404a2ef6b3b930a4bf92950ff4510cb9634a718dc9db4db28abb"
+  },
+  {
+   "task_id": "EXT-OEIS-0007",
+   "row_id": "EXT-OEIS-0007",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000079 (Powers of 2: a(n) = 2^n) satisfies the closed form a(n) = 2^n.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "bf3957c629de3dc0ba0df1c210d6e7d41f4394c0837269c4a9d4ec33e91442dd",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000079",
+    "url": "https://oeis.org/A000079",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 963,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "46a63ab587b8b8cbc9e59c13ab4a0e0f47f7d384de764a8ed73aa74cc8d70423"
+  },
+  {
+   "task_id": "EXT-OEIS-0008",
+   "row_id": "EXT-OEIS-0008",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000203 (a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)) satisfies the ordinary generating function -x*deriv(eta(x))/eta(x) where eta(x) = Product_{n>=1} (1-x^n).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "ff3f2df94d3c0e3482d7fc536fe9e2cf05319a946c7365a4de4e83db478cde8a",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000203",
+    "url": "https://oeis.org/A000203",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 655,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "592648129a9ae82d31222ccfceedeac7ec67c0d41faa9d66de446c54131829e8"
+  },
+  {
+   "task_id": "EXT-OEIS-0009",
+   "row_id": "EXT-OEIS-0009",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000005 (d(n) (also called tau(n) or sigma_0(n)), the number of divisors of n) satisfies the closed form a(n) = 2 iff n is prime.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "efc3b2670b0dae48879389e9001cdd710cc27b6eb130ef22b9f4a683cb5a5dc8",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000005",
+    "url": "https://oeis.org/A000005",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 627,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "bd413f2f9be3f1ca9e25946196d5b3e8e60844ba9a81cb97a0edf4b1733fc6a0"
+  },
+  {
+   "task_id": "EXT-OEIS-0010",
+   "row_id": "EXT-OEIS-0010",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000010 (Euler totient function phi(n): count numbers <= n and prime to n) satisfies the closed form a(n) = binomial(n+1, 2) - Sum_{i=1..n-1} a(i)*floor(n/i) (see A000217 for inverse).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "c875f70abaf5e852dee3cfa6447b00df35332ec85d1d663700df4ff2158629da",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000010",
+    "url": "https://oeis.org/A000010",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 660,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "80ed7eac1c5adc2ee916bbb7833218f494b929787ce7e67de64d82b462080bcc"
+  },
+  {
+   "task_id": "EXT-OEIS-0011",
+   "row_id": "EXT-OEIS-0011",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000041 (a(n) is the number of partitions of n (the partition numbers)) satisfies the ordinary generating function Product_{k>0} 1/(1-x^k) = Sum_{k>= 0} x^k Product_{i = 1..k} 1/(1-x^i) = 1 + Sum_{k>0} x^(k^2)/(Product_{i = 1..k} (1-x^i))^2.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "fac67eb88f0b4f8eed02a7eb28557141c64636e54231f292d11e748cffc195b5",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000041",
+    "url": "https://oeis.org/A000041",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 1245,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "f7c0d2017bd15a32a591811108b025e7dd54c0332c70602c5995702aface8099"
+  },
+  {
+   "task_id": "EXT-OEIS-0012",
+   "row_id": "EXT-OEIS-0012",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000931 (Padovan sequence (or Padovan numbers): a(n) = a(n-2) + a(n-3) with a(0) = 1, a(1) = a(2) = 0) satisfies the ordinary generating function (1-x^2)/(1-x^2-x^3).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "08cf7c00c6bf4b82ead1f599e2205c7fc545da5cf8ed17de03b0d41b9e86dff0",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000931",
+    "url": "https://oeis.org/A000931",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 752,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "be19d179a7a64267a07f622fd2e5c1354300899bd164e6ef239ef22cc84bc3af"
+  },
+  {
+   "task_id": "EXT-OEIS-0013",
+   "row_id": "EXT-OEIS-0013",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001353 (a(n) = 4*a(n-1) - a(n-2) with a(0) = 0, a(1) = 1) satisfies the ordinary generating function x/(1-4*x+x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "e53cf6d767fcd8e03b4b1dea45201c7de6bb80d434da680c564d7dbc88f03ecf",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001353",
+    "url": "https://oeis.org/A001353",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 501,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "c752191e38dbb94a919ac6c7bf7c6ecf7709f186e30b2bb6598671c2d2bb6049"
+  },
+  {
+   "task_id": "EXT-OEIS-0014",
+   "row_id": "EXT-OEIS-0014",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001519 (a(n) = 3*a(n-1) - a(n-2) for n >= 2, with a(0) = a(1) = 1) satisfies the ordinary generating function (1-2*x)/(1-3*x+x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "f884ae00c7dcbf266ead34b2046eddcd2ff065ce3bc8a75bdfa284b08254e844",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001519",
+    "url": "https://oeis.org/A001519",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 923,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "11062aca702511f695327c79ed2ed24ec1f09e653aa7bebae3394516762dbc2a"
+  },
+  {
+   "task_id": "EXT-OEIS-0015",
+   "row_id": "EXT-OEIS-0015",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001006 (Motzkin numbers: number of ways of drawing any number of nonintersecting chords joining n (labeled) points on a circle) satisfies the ordinary generating function A(x) = ( 1 - x - (1-2*x-3*x^2)^(1/2) ) / (2*x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "958de585dd2bb2237ec583735ab438e82eea9d762adc9ddd06df32ec3d31644a",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001006",
+    "url": "https://oeis.org/A001006",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 1178,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "a91df3c4aa5acfcfdd87b301208b953e60fb5f32e0bf28a30b47d9aa6495b954"
+  },
+  {
+   "task_id": "EXT-OEIS-0016",
+   "row_id": "EXT-OEIS-0016",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A005043 (Riordan numbers: a(n) = (n-1)*(2*a(n-1) + 3*a(n-2))/(n+1)) satisfies the closed form a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n, k)*A000108(k). a(n) = (1/(n+1)) * Sum_{k=0..ceiling(n/2)} binomial(n+1, k)*binomial(n-k-1, k-1), for n > 1.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "415e1dacf673f79dcde2b9c0d258c70f69e8110ff0ab0f96d3059bec09c6c84a",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A005043",
+    "url": "https://oeis.org/A005043",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 621,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "4a9cc7a905ce2a6b59a54200b223b38f4b3bc4a6ca6e98d1445c110e079ffb78"
+  },
+  {
+   "task_id": "EXT-OEIS-0017",
+   "row_id": "EXT-OEIS-0017",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A006318 (Large Schröder numbers (or large Schroeder numbers, or big Schroeder numbers)) satisfies the ordinary generating function (1 - x - (1 - 6*x + x^2)^(1/2))/(2*x).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "d305f40fdeb02d7d5ff7a3fd70a17b2562cdcf0f0c0af2eded7f02d4324f20a5",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A006318",
+    "url": "https://oeis.org/A006318",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 903,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "ad7cc2a6efdaf078fc0f4ed849d17c595b588ee62d6e54af542a2e8d6788a66b"
+  },
+  {
+   "task_id": "EXT-OEIS-0018",
+   "row_id": "EXT-OEIS-0018",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001003 (Schroeder's second problem (generalized parentheses); also called super-Catalan numbers or little Schroeder numbers) satisfies the closed form a(n) = 3*a(n-1) + 2*A065096(n-2) (n>2). If g(x) = 1 + 3*x + 11*x^2 + 45*x^3 + ... + a(n)*x^n + ..., then g(x) = 1 + 3(x*g(x)) + 2(x*g(x))^2, g(x)^2 = 1 + 6*x + 31*x^2 + 156*x^3 + ... + A065096(n)*x^n + .",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "e71178fc2bd5b1876ea63b4a7e4b347e84d948ba344ebed68a3d2297c4045fba",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001003",
+    "url": "https://oeis.org/A001003",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 829,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "ef8f5c106ca42a7c99b403d7a550482a7e507aaa3ea1871869bfbb775d1e6ea2"
+  },
+  {
+   "task_id": "EXT-OEIS-0019",
+   "row_id": "EXT-OEIS-0019",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000670 (Fubini numbers: number of preferential arrangements of n labeled elements; or number of weak orders on n labeled elements; or number of ordered partitions of [n]) satisfies the closed form a(n) = Sum_{k=0..n} k! * StirlingS2(n,k) (whereas the Bell numbers A000110(n) = Sum_{k=0..n} StirlingS2(n,k)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "87693044231a3d2aad1cb75c968b5cb05ddae775d823fbaab8fc7543efdb4c42",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000670",
+    "url": "https://oeis.org/A000670",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 919,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "b9206dc15bf41be7a9ee65c0fa80de66bed4c07f62d11dd62fb4f701b6d29078"
+  },
+  {
+   "task_id": "EXT-OEIS-0020",
+   "row_id": "EXT-OEIS-0020",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000166 (Subfactorial or rencontres numbers, or derangements: number of permutations of n elements with no fixed points) satisfies the closed form a(n) = A008290(n,0).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "86651bc6ef8f2886efa8c7afe997b1db43b8683eb8f6a0ec9e0a03528eb10be7",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000166",
+    "url": "https://oeis.org/A000166",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 807,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "6325896bfa9041be587c633a72986463fec2e6e29120f6c58ce32c5ea8365e43"
+  },
+  {
+   "task_id": "EXT-OEIS-0021",
+   "row_id": "EXT-OEIS-0021",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000292 (Tetrahedral (or triangular pyramidal) numbers: a(n) = C(n+2,3) = n*(n+1)*(n+2)/6) satisfies the closed form a(n) = C(n+2,3) = n*(n+1)*(n+2)/6 (see the name).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "95a30916974d1021f6f9cbdfc4ebf526613563ce6dfc1df06ea4e08fec1eb388",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000292",
+    "url": "https://oeis.org/A000292",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 1116,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "4a6d18d56c575820cce00cdd3e8b441dba3653839d606cdb14354c4f304f7e9a"
+  },
+  {
+   "task_id": "EXT-OEIS-0022",
+   "row_id": "EXT-OEIS-0022",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000330 (Square pyramidal numbers: a(n) = 0^2 + 1^2 + 2^2 + ... + n^2 = n*(n+1)*(2*n+1)/6) satisfies the ordinary generating function x*(1+x)/(1-x)^4.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "0d7390c0210d1e2e4412466cacca8b2c21159e8847faab253748c8ca04e3dea3",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000330",
+    "url": "https://oeis.org/A000330",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 714,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "55ba9a3130ed78c68656a4a36932c159198ca8f90952ba24efe9a5ac14295c33"
+  },
+  {
+   "task_id": "EXT-OEIS-0023",
+   "row_id": "EXT-OEIS-0023",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000537 (Sum of first n cubes; or n-th triangular number squared) satisfies the closed form a(n) = (n*(n+1)/2)^2 = A000217(n)^2 = Sum_{k=1..n} A000578(k), that is, 1^3 + 2^3 + 3^3 + ... + n^3 = (1 + 2 + 3 + ... + n)^2.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "70cd0afbda730372909f56a4a408f64f8c5353e10e2814656800316e9cb53ec4",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000537",
+    "url": "https://oeis.org/A000537",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 443,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "e33d8c99f61dba9cca4caa332aff89eb50cd321c21c77971e16f557e285e7ebd"
+  },
+  {
+   "task_id": "EXT-OEIS-0024",
+   "row_id": "EXT-OEIS-0024",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001110 (Square triangular numbers: numbers that are both triangular and square) satisfies the ordinary generating function x*(1 + x) / (( 1 - x )*( 1 - 34*x + x^2 )).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "a25ec68eb39aa668d9bd11369612348f1f64049498bcf7fc7f7987eca16cfab5",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001110",
+    "url": "https://oeis.org/A001110",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 458,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "cf9b6433329deddf25336d08c2825846aea0f569fb5bdf85e2b543ac0aceb5f0"
+  },
+  {
+   "task_id": "EXT-OEIS-0025",
+   "row_id": "EXT-OEIS-0025",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001653 (Numbers k such that 2*k^2 - 1 is a square) satisfies the ordinary generating function x*(1-x)/(1-6*x+x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "5cee258f7c8ec6dcedc71c0981f1c9f00cd7a2cfa5fc9f5ad4195d98adf4e6bc",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001653",
+    "url": "https://oeis.org/A001653",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 537,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "7dc37933e1825ddf3734ba2a63ec5b102e253dd742b3b5e6b78e68a21229ce82"
+  },
+  {
+   "task_id": "EXT-OEIS-0026",
+   "row_id": "EXT-OEIS-0026",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001844 (Centered square numbers: a(n) = 2*n*(n+1)+1. Sums of two consecutive squares. Also, consider all Pythagorean triples (X, Y, Z=Y+1) ordered by increasing Z; then sequence gives Z values) satisfies the closed form a(n) = 2*n^2 + 2*n + 1 = n^2 + (n+1)^2.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "851077e5dc46dc4c4e947036e753e026833642d3d5f8ac3171eaef99ae87cdc7",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001844",
+    "url": "https://oeis.org/A001844",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 657,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "98c5ac5da8b42ecd9d6add7928c35280e13caeacedc119b6d7f86eb079722112"
+  },
+  {
+   "task_id": "EXT-OEIS-0027",
+   "row_id": "EXT-OEIS-0027",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001906 (F(2n) = bisection of Fibonacci sequence: a(n) = 3*a(n-1) - a(n-2)) satisfies the ordinary generating function x / (1 - 3*x + x^2). -  _Simon Plouffe_ in his 1992 dissertation.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "20b1f4ac81b4d3f3645904faa56a2ba47e721bd2f6d411e783786419d57099d7",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001906",
+    "url": "https://oeis.org/A001906",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 822,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "ef32d95413dcc80107e8df95c0471c800e818d1439c66a780e255dbc2d48465f"
+  },
+  {
+   "task_id": "EXT-OEIS-0028",
+   "row_id": "EXT-OEIS-0028",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A002487 (Stern's diatomic series (or Stern-Brocot sequence): a(0) = 0, a(1) = 1; for n > 0: a(2*n) = a(n), a(2*n+1) = a(n) + a(n+1)) satisfies the closed form a(n) = Sum_{k=0..floor((n-1)/2)} (binomial(n-k-1, k) mod 2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "0ea817007aed4ea08f7c229bbb6f4cea3131a69604d431e4c537299093d49fa6",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A002487",
+    "url": "https://oeis.org/A002487",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 719,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "290fad4d03fbbef74e2fa2cda27fc7cd62c013fba4030ceda5c4a07393b435b7"
+  },
+  {
+   "task_id": "EXT-OEIS-0029",
+   "row_id": "EXT-OEIS-0029",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A002620 (Quarter-squares: a(n) = floor(n/2)*ceiling(n/2). Equivalently, a(n) = floor(n^2/4)) satisfies the closed form a(n) = (2*n^2-1+(-1)^n)/8.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "4703fe88d49ecd8420207d1af5a3c870876eeadce84820937104e3a0f197f2fe",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A002620",
+    "url": "https://oeis.org/A002620",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 885,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "6d93fef98bf2a3233d5e1699efa4cf7cfd93922e8988bc895b801688c191e7a1"
+  },
+  {
+   "task_id": "EXT-OEIS-0030",
+   "row_id": "EXT-OEIS-0030",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A003418 (Least common multiple (or LCM) of {1, 2, ..., n} for n >= 1, a(0) = 1) satisfies the closed form a(n) = Product (p^(floor(log n/log p))), where p runs through primes not exceeding n (i.e., primes 2 through A007917(n)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "e7d4361b93b4e581554fcd7c52fcd2d485012d34fb200db4b95c3c81152aeca4",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A003418",
+    "url": "https://oeis.org/A003418",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 511,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "b2b8698e74f0dfa910fae96b6bfad92ca7d2680c9e7b0742f28a90b9492d7638"
+  },
+  {
+   "task_id": "EXT-OEIS-0031",
+   "row_id": "EXT-OEIS-0031",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000111 (Euler or up/down numbers: e.g.f. sec(x) + tan(x). Also for n >= 2, half the number of alternating permutations on n letters (A001250)) satisfies the exponential generating function (1+sin(x))/cos(x) = tan(x) + sec(x).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "4120bb8699d13a8beff42a8f6f5af43b659be3234bd2f88d88f2180b3f3b49e0",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000111",
+    "url": "https://oeis.org/A000111",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 803,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "38c8023770810ee07c37de5184d7c1ce347d7e4c36978c49d8008b6ea8453697"
+  },
+  {
+   "task_id": "EXT-OEIS-0032",
+   "row_id": "EXT-OEIS-0032",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A002110 (Primorial numbers (first definition): product of first n primes. Sometimes written prime(n)#) satisfies the closed form a(n) = A054842(A002275(n)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "3a6dd394b86d9ff82de90810c46b9efe2d6be984d0efb3dfad16e2d6681ccb45",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A002110",
+    "url": "https://oeis.org/A002110",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 405,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "78baf2b627730ab1fb2fc2b925e02374f7920f9470d1f01fecc8ecec08b47743"
+  },
+  {
+   "task_id": "EXT-OEIS-0033",
+   "row_id": "EXT-OEIS-0033",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A006882 (Double factorials n!!: a(n) = n*a(n-2) for n > 1, a(0) = a(1) = 1) satisfies the closed form a(n) = Product_{i=0..floor((n-1)/2)} (n - 2*i).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "50f39b4fb76cf4bd877b1141a15bf285e1be220cc9bb04531364a396bda6eef8",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A006882",
+    "url": "https://oeis.org/A006882",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 168,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "756cc4a72c1a8c4029c3136750c5ee6fe9354d061943d7b2a00b8b058c6adaf9"
+  },
+  {
+   "task_id": "EXT-OEIS-0034",
+   "row_id": "EXT-OEIS-0034",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A007504 (Sum of the first n primes) satisfies the closed form a(n) = A014284(n+1) - 1.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "b1a4d0bc07e028196b1a529fadddf2bc40130f90602a810aac81f5e20f3dc4d6",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A007504",
+    "url": "https://oeis.org/A007504",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 247,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "f2f6b3d9cc5831249b3fb4c05664fefa51b1d05a0fdc7986894c04a10c08687f"
+  },
+  {
+   "task_id": "EXT-OEIS-0035",
+   "row_id": "EXT-OEIS-0035",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A008683 (Möbius (or Moebius) function mu(n). mu(1) = 1; mu(n) = (-1)^k if n is the product of k different primes; otherwise mu(n) = 0) satisfies the closed form a(n) = A091219(A091202(n)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "87d5ac6039330f8ee7ef05e4a810e760138d2b84554ee9b48d23c549d6adaea3",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A008683",
+    "url": "https://oeis.org/A008683",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 421,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "805fa372f4077237b6bb86c173fbb2b05c6b5af19ce43bb6f1d378a1f0538dae"
+  },
+  {
+   "task_id": "EXT-OEIS-0036",
+   "row_id": "EXT-OEIS-0036",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000593 (Sum of odd divisors of n) satisfies the closed form a(n) = A054785(n) - A000203(n).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "29ed09433282b519e295db146d7c4dd2b00174aa91a7d50c77abcac2a41cfde2",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000593",
+    "url": "https://oeis.org/A000593",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 313,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "b1ea60a02655dfbb0d1fde27fbb18a1cfbb1fefa3286c23f75ddf59f1728221a"
+  },
+  {
+   "task_id": "EXT-OEIS-0037",
+   "row_id": "EXT-OEIS-0037",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001157 (a(n) = sigma_2(n): sum of squares of divisors of n) satisfies the ordinary generating function Sum_{k>0} k^2 x^k/(1-x^k). Dirichlet g.f.: zeta(s)*zeta(s-2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "515d9c5d3f59aff9f84a288be793cb56c631fea4d8c53bdb6dc6f8315d1a8a8e",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001157",
+    "url": "https://oeis.org/A001157",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 178,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "240c3b21c57560982277227ed350a288066c5250e06c883e94cffa0140414545"
+  },
+  {
+   "task_id": "EXT-OEIS-0038",
+   "row_id": "EXT-OEIS-0038",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001221 (Number of distinct primes dividing n (also called omega(n))) satisfies the ordinary generating function Sum_{k>=1} x^prime(k)/(1-x^prime(k)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "9668e182d1543cbf8d3c941faca719ba2d88c13a4c60126aff1142576008f25b",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001221",
+    "url": "https://oeis.org/A001221",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 242,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "502380c481462ab10a260742514c41044d3282ebf7bea76e9a85df8a4ba706d0"
+  },
+  {
+   "task_id": "EXT-OEIS-0039",
+   "row_id": "EXT-OEIS-0039",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001222 (Number of prime divisors of n counted with multiplicity (also called big omega of n, bigomega(n) or Omega(n))) satisfies the closed form a(n) = if n=1 then 0 else a(n/A020639(n)) + 1.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "9d05562ae4fc3c492d856714291a0edc86a7494a16141bef7e3a8a43c04f58cc",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001222",
+    "url": "https://oeis.org/A001222",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 244,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "6a33923247cc2313e81705479a7353e7ee3fd0eca45df9966ae6512f912b2db8"
+  },
+  {
+   "task_id": "EXT-OEIS-0040",
+   "row_id": "EXT-OEIS-0040",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000120 (Ones-counting sequence: number of 1's in binary expansion of n (or the binary weight of n)) satisfies the ordinary generating function Product_{k >= 0} (1 + y*x^(2^k)) = Sum_{n >= 0} y^a(n)*x^n.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "c74675ea8c648aec6659dda6473e2f99d75f14535c35b830082f734704e2883c",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000120",
+    "url": "https://oeis.org/A000120",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 520,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "c02cd78ff07589e0fa87014f6fe8159e49d8452443ccb7eef41592f7123328c7"
+  },
+  {
+   "task_id": "EXT-OEIS-0041",
+   "row_id": "EXT-OEIS-0041",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000788 (Total number of 1's in binary expansions of 0, ..., n) satisfies the closed form a(n) = Sum_{k=1..n} A000120(k).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "bad2215f9799c3b67033613f43fd6da7c6ae095cd929b63317d52b394c625f86",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000788",
+    "url": "https://oeis.org/A000788",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 308,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "ba3a7fdfbdebe5e4155e51427923619bf196c17c7b60efc74db6848b834425b5"
+  },
+  {
+   "task_id": "EXT-OEIS-0042",
+   "row_id": "EXT-OEIS-0042",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001405 (a(n) = binomial(n, floor(n/2))) satisfies the closed form a(n) = max_{k=0..n} binomial(n, k).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "0c9a1294f785bef2419dd7292a7bf55fced7ab7a22d73efda4491018faee00d1",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001405",
+    "url": "https://oeis.org/A001405",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 701,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "da1461e027169f810cf15b05d2f6e0f3a4e6d0d3c099a9ad3b6971e0a57b6505"
+  },
+  {
+   "task_id": "EXT-OEIS-0043",
+   "row_id": "EXT-OEIS-0043",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A002212 (Number of restricted hexagonal polyominoes with n cells) satisfies the closed form a(n) = Sum_{i=ceiling((n-1)/2)..n-1} (3^(2i+1-n)*binomial(n, i)*binomial(i, n-i-1))/n for n >= 1.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "8c35a16e0457f92eb4671cb149933513f91968e811146b19ea2d45e29a9ee040",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A002212",
+    "url": "https://oeis.org/A002212",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 367,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "19a5b702905c8e97238b8a2baf9128060733e30d800f2453040dafca4961c1a2"
+  },
+  {
+   "task_id": "EXT-OEIS-0044",
+   "row_id": "EXT-OEIS-0044",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A005773 (Number of directed animals of size n (or directed n-ominoes in standard position)) satisfies the ordinary generating function 2*x/(3*x-1+sqrt(1-2*x-3*x^2)).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "29074a57b3e57dbb19b8100f748ffc3d7b3aebbdeae0ce1eee20a19fa2d42775",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A005773",
+    "url": "https://oeis.org/A005773",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 511,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "e763f5c7f2f874ebbf87cbe72667d322e31c79625bfa3cf5f7a45bf9d98cda05"
+  },
+  {
+   "task_id": "EXT-OEIS-0045",
+   "row_id": "EXT-OEIS-0045",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A006134 (a(n) = Sum_{k=0..n} binomial(2*k,k)) satisfies the closed form a(n) = Sum_{k=0..n} (2k)!/(k!)^2.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "029999056d6fdcaca5d6d2678efa6d0f6b1c05f2daec45e5d079a4b1e13fdf1f",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A006134",
+    "url": "https://oeis.org/A006134",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 199,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "1f0b1ef2a9c7bacffdd542bd99266f9fae5b03c5c949a13448c2c15a361546db"
+  },
+  {
+   "task_id": "EXT-OEIS-0046",
+   "row_id": "EXT-OEIS-0046",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A001850 (Central Delannoy numbers: a(n) = Sum_{k=0..n} C(n,k)*C(n+k,k)) satisfies the closed form a(n) = P_n(3), where P_n is n-th Legendre polynomial.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "fc841db53a7f3c4d8fe78861e129c3bd1aa8769df5d692303fc14f05cb8080cb",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A001850",
+    "url": "https://oeis.org/A001850",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 541,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "f8eb1bccd83c146ebb410cc82969f7b83a0df866e3f4a35ca41047cc19afefcd"
+  },
+  {
+   "task_id": "EXT-OEIS-0047",
+   "row_id": "EXT-OEIS-0047",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000522 (Total number of ordered k-tuples (k=0..n) of distinct elements from an n-element set: a(n) = Sum_{k=0..n} n!/k!) satisfies the closed form a(n) = n*a(n-1) + 1, a(0) = 1.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "1439ab5cd1cb0fe971a6e3f6bbc8da39165a31ae3c8945fdd038e90b9eaa2cd4",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000522",
+    "url": "https://oeis.org/A000522",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 581,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "155a2a0be956ecde9bffcea69cefa49d48d4554ffcc2fe9855fdb8433de039d2"
+  },
+  {
+   "task_id": "EXT-OEIS-0048",
+   "row_id": "EXT-OEIS-0048",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000217 (Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n) satisfies the ordinary generating function x/(1-x)^3.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "75fe538d978191f68bc90f6754fa5e19706414040632518e5139ffa66a551ad1",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000217",
+    "url": "https://oeis.org/A000217",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 2095,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "99eb0b40d2327051970f1437635a0ac81a31f3d0b1d4fc5deb77664e39ad570a"
+  },
+  {
+   "task_id": "EXT-OEIS-0049",
+   "row_id": "EXT-OEIS-0049",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A000032 (Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1) satisfies the ordinary generating function (2 - x)/(1 - x - x^2).",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "724b39ac43a8a5563234534292b15de7541dbe0bcbd70b942cb8f9724ae84db8",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000032",
+    "url": "https://oeis.org/A000032",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 889,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "1da6fa241e18eed5413b0156eb2f58ae621771afd6a9f6d8ad74b784016c4212"
+  },
+  {
+   "task_id": "EXT-OEIS-0050",
+   "row_id": "EXT-OEIS-0050",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the integer sequence A005408 (The odd numbers: a(n) = 2*n + 1) satisfies the closed form a(n) = 2*n + 1. a(-1 - n) = -a(n). a(n+1) = a(n) + 2.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "426ab12dde72ff5fb34d7c3c9fb6b39ff5c73c54e1d310c78e1ad24b7d2890ca",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A005408",
+    "url": "https://oeis.org/A005408",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 527,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "b030a829e12911320cf1b5c6c511a148da906155cd14107170f31fccb90a324a"
+  },
+  {
+   "task_id": "EXT-OEIS-0108-L1",
+   "row_id": "EXT-OEIS-0108-L1",
+   "slot_id": "LEAN",
+   "class": "external",
+   "task": "Formalise in Lean 4, and prove, that the sequence A000108 (Catalan numbers) satisfies the recurrence Recurrence: a(n) = 2*(2*n-1)*a(n-1)/(n+1) with a(0) = 1, and that this recurrence is equivalent to the closed form already indexed as EXT-OEIS-0002.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": "2b5b7d48d163cbcc86cdada0ff7c2f09f3a3055eb4b9aa1715a21c2ccf4779a2",
+   "origin": {
+    "source": "OEIS",
+    "source_id": "A000108",
+    "url": "https://oeis.org/A000108",
+    "retrieved_at": "2026-12-11T21:05:46+08:00",
+    "revision": 2268,
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "The Online Encyclopedia of Integer Sequences, https://oeis.org/",
+    "note": "derived_split"
+   },
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "Statement.lean",
+     "origin.json",
+     "acceptance_check_output"
+    ],
+    "rule": "S1 states the target; S2 proves it. A submission that only states the target is ARTIFACT_STATED and may never be reported as closed."
+   },
+   "closure_admissible": false,
+   "card_sha256": "80b5ce0eac244eae32a9ff6c24e498f254a5de2e0d040ea072f1111ac1aaf686"
+  },
+  {
+   "task_id": "ROW-2026-0214/A1-artifact",
+   "row_id": "ROW-2026-0214",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Formalise the proof chain of lim1(L_N, iota) = coker(j) in Lean, focusing on the Weibel specialisation substitution and the cofinality step.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+   "acceptance_sha256": "6ac3ae3f65777daf0498615c0be44b011f8545e49fbd46bca6a13a5bb59ecd4e",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "152541a7802d8b80ec5461c2a0874173fa86ffcb2d53ee838d9b94a0d98d67fd"
+  },
+  {
+   "task_id": "ROW-2026-0215/A1-artifact",
+   "row_id": "ROW-2026-0215",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Reproduce the cardinality dichotomy under a formalised topology library and exhibit any admitted countably infinite intermediate state.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+   "acceptance_sha256": "ab69d6b13302ff3a9ab5e20ceac42c58903a7ade6525fc85123707348d4d241b",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "341fea6c443cc3071ee93246f9945945c0b733506ca628f0db4ceef3ed3332ef"
+  },
+  {
+   "task_id": "ROW-2026-0216/A1-artifact",
+   "row_id": "ROW-2026-0216",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Formalise Hardt triviality and cell decomposition and derive sup_t c_q(t) < infinity.",
+   "acceptance_mode": "lean_build",
+   "acceptance_predicate": "the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` in the instantiating file; a step the checker cannot discharge is a finding, not a wording dispute",
+   "acceptance_sha256": "1d66996d3f4b1013805fed25f00c873ea05222af6e74f6b69399be6f7169435e",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "72a1109329dfb65dffa0437f98125b282898cd037a2d66372801cde87b5e2b52"
+  },
+  {
+   "task_id": "ROW-2026-0217/A1-artifact",
+   "row_id": "ROW-2026-0217",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "one singularity, one integer, two independent routes, a comparison table with a row per term of the index formula. The volume states the difficulty is computational load, not a missing concept.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "d4e2cb2e879e3b59032ca0a3ce8485126b9f93949ce0c1ffc2642ea031c37e16",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "7b8f6f2e2afec301557e149dccec5b0fa8a223854d0bd506f901b97a513cbf9f"
+  },
+  {
+   "task_id": "ROW-2026-0218/A1-artifact",
+   "row_id": "ROW-2026-0218",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "energy-versus-time table on the overlap interval, the estimate of [8] evaluated at the same times, and the extrapolated singularity time with its bracket. The volume states the value of the task is to distinguish \"energy is monotone\" from \"energy converges to zero\".",
+   "acceptance_mode": "recompute_run",
+   "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+   "acceptance_sha256": "26a2188ac7f9ba676bc078fe9c3ad095ce4f01c3f834fe6234506406aa08c24f",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "c208ddfc24012e2d6af15e3efe9ea57e0347aa7e078feaf8a8d6db6c30ca6372"
+  },
+  {
+   "task_id": "ROW-2026-0219/A1-artifact",
+   "row_id": "ROW-2026-0219",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "local dimension per branch, branch count, and the deformation-theory prediction side by side. The volume states this supplies an instance for the constancy asserted in its Appendix E.",
+   "acceptance_mode": "table_schema",
+   "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+   "acceptance_sha256": "89a4fb28873d7fb69ab9d478d314ce8294b40e8f49f967095b4f972df08da3bb",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "8b0e41a49f11567d3d7d1656a2163dc05ba4f0fdaecfbbaa6b3889ab40dd643d"
+  },
+  {
+   "task_id": "ROW-2026-0220/A1-artifact",
+   "row_id": "ROW-2026-0220",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "replay of the A2 classification table from the primary source, row by row, with the primary locator per row and every disagreement marked.",
+   "acceptance_mode": "table_schema",
+   "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+   "acceptance_sha256": "c9106146902f02e59bb3f9360621d171de76ad7bf17390672c9507dbac6dae9c",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "d463566fa934d75f288e033df19c8f0a4be42929cb6c4e68da929ffd5bf64876"
+  },
+  {
+   "task_id": "ROW-2026-0223/A1-artifact",
+   "row_id": "ROW-2026-0223",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a census table of published (b2, b3) pairs with one row per construction and a source per row; the falsifying instance (b2 = 0, b3 = 215) checked against its primary source; the interval of realised b2 reported as an observation, not as a bound on all manifolds.",
+   "acceptance_mode": "table_schema",
+   "acceptance_predicate": "the artifact is a table whose columns are declared here, one line per construction or branch, a non-empty source column on every line; the schema check rejects a line without a source, and the values are compared item by item against the cell receipt",
+   "acceptance_sha256": "5c54f5b547c579af4bc9192429a76cb46fa1325298fd9873187789e0b5748035",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "0efae9a0c0dac73e6e7efd1fb8eb41d7949ab926aab8773cb96732a10f1a53cf"
+  },
+  {
+   "task_id": "ROW-2026-0224/A1-artifact",
+   "row_id": "ROW-2026-0224",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "nominate one functional, state its domain and its critical-point condition, and test on the volume's own examples whether the selected topology is the one observed; report the functional's failure mode if it is not.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "4beca188e61f55440dbfff00c9bd32b570988fe1ed09bde4aaf464c12dd14c7b",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "b50b5c49e04141fcec9d6ab14de8ea32d478067d2174782fd4b332cbb7a61043"
+  },
+  {
+   "task_id": "ROW-2026-0225/A1-artifact",
+   "row_id": "ROW-2026-0225",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "state the counting conflict exactly as ledger C2 registers it, then check whether the singularity mechanism's count and the algebraic count are counts of the same object; report the verdict per object.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "c48904b7516389c99bbd402d54f2451ce7d40af7c9fd046e7e2cf25345945257",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "032264386d726bd4e4b93dea68bd48ca7a6abc6795f7692b4402c1014f1ba61a"
+  },
+  {
+   "task_id": "ROW-2026-0226/A1-artifact",
+   "row_id": "ROW-2026-0226",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "same shape as AS-19 but on M's index rather than F's chiral count, and with the monoid homomorphism tested explicitly rather than additivity alone; one family is enough for a verdict.",
+   "acceptance_mode": "construction_artifact",
+   "acceptance_predicate": "the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting 0, and where the cell names two independent routes both are attached and agree",
+   "acceptance_sha256": "fb2957d5675a7eae919dd2d03bd41e6c925f1109909f1735129740b099d16913",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "f8869b4429ad65056da9227cd627f4f14fd2619c1c5ad09255de6438f5eb0ab8"
+  },
+  {
+   "task_id": "ROW-2026-0229/A1-artifact",
+   "row_id": "ROW-2026-0229",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "propose one computable map, state its domain and codomain, and test it on the volume's own worked cases; report where it is undefined.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "c0f5bd061bd68e263db592cce2965873b7ac28f0aee1a896fe27050e44eb63ba",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "fbfa4f5ac29f244d10f1a1d34203db1212e6f2726877db9cd33abcfd113d90b4"
+  },
+  {
+   "task_id": "ROW-2026-0230/A1-artifact",
+   "row_id": "ROW-2026-0230",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "attempt one direction of the derivation under the volume's own stated premises and report the exact step where it fails.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "d816c261146c9ad991103aa7e02eb0ca2e65f201949019f01cb9a349263cd270",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "1293df3cd9a289ea64aee88bc0e4370fa40bf1bdf9ced3412195b003dc95f41b"
+  },
+  {
+   "task_id": "ROW-2026-0232/A1-artifact",
+   "row_id": "ROW-2026-0232",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a selection principle whose output is 7 without being fitted to 7, plus the exclusion of the neighbouring special-holonomy dimensions on the same principle.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "24dee8ddaf9a306d25f42c96807f6e39ebac104cec8373bc41b429f4513f7436",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "184de88641d6729d4ef6bfc66b68a337005a1a400ff352587955eb78c81cb805"
+  },
+  {
+   "task_id": "ROW-2026-0233/A1-artifact",
+   "row_id": "ROW-2026-0233",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a connectedness proof or a counterexample pair of components; a chamber-uniqueness proof that does not consume the DT count of Measurement 8.1 (blocking clause five forbids that leak).",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "9411c093534cb096d6675dbb1d65073b418602cadf142a4cd52c49eee73718fe",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "271071f3f397e0a4d6c939facfd487aa8b3b29e0d927103ce8a0023d7a1eaa64"
+  },
+  {
+   "task_id": "ROW-2026-0234/A1-artifact",
+   "row_id": "ROW-2026-0234",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "either a decision procedure for the unbounded case or a reduction showing the question inherits an undecidable problem; the volume itself warns that `undecidable` means \"currently undecided\" and may not be written as algorithmic undecidability.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "3a67817d1414679be1c5d0cee37a62e014c9a3971ad99771370631c363fd14eb",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "0517d8b8d896039bc7c7ec7df984e1f6a15ad458232ff25cec7a5abf5af77887"
+  },
+  {
+   "task_id": "ROW-2026-0235/A1-artifact",
+   "row_id": "ROW-2026-0235",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "either an explicit pair with the G2-relevant invariants held fixed, or a principle that forbids one.",
+   "acceptance_mode": "recompute_run",
+   "acceptance_predicate": "the artifact is one run of the stated computation over a bounded, declared domain, with script, bounds, stdout and exit code attached; acceptance is a second run producing byte-identical stdout and the printed values matching the cell receipt item by item",
+   "acceptance_sha256": "ca23d2f2373a0d50f585bfc10e22850e85ce7d9003a54826c49a06c5a4153a54",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "547ac449c423a34898de4784d563f97dbad31b78fab0483c5d4f6447ee303247"
+  },
+  {
+   "task_id": "ROW-2026-0236/A1-artifact",
+   "row_id": "ROW-2026-0236",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a definable-family homology tower with such non-diagonal growth, or a no-go theorem that only degree arithmetic can produce it.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "1076e1be25d7864c33f5c1f613eba5bce98f5b13c821407f9704924a541fa6ed",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "25d340f7d13a97c1caf4ce809dc478452c993e498f416022489aeeadc7662c1c"
+  },
+  {
+   "task_id": "ROW-2026-0237/A1-artifact",
+   "row_id": "ROW-2026-0237",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a definable family-complexity → triangulation-complexity function, proved uniformly bounded in `N`, or a no-go theorem.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "06ad6522570a2955765ead65e04c0c756d6a5ae578bb43e64b9c07c8186670ec",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "c51b24d9f00a2d06eee7950cd1a931ce78df63a52b1036e8a9a2989490151310"
+  },
+  {
+   "task_id": "ROW-2026-0238/A1-artifact",
+   "row_id": "ROW-2026-0238",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a self-contained proof downgrading the subcase to D0, or a counterexample showing D1 cannot be eliminated.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "c72ac4f11c708fae2f90ca6d8dc1c8107b4efafca411e32bf181da40fff71865",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "de66244edb26e5c303d90082e0b3b7e7c483f14f5f9f3866f994240767487318"
+  },
+  {
+   "task_id": "ROW-2026-0239/A1-artifact",
+   "row_id": "ROW-2026-0239",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "the complexity function with uniform `N`-comparison and the computable effective index, or a no-go theorem.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "225808963e1a429a1a0ff6aebaaeed76f277ecb40d071d3ebd6654468faad399",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "68b8483efd533b86dec858612a6006dab7fdeb288b32ebb17d912bc743de168d"
+  },
+  {
+   "task_id": "ROW-2026-0240/A1-artifact",
+   "row_id": "ROW-2026-0240",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a decidability algorithm for the restricted rule class with a proved boundary, or a no-go that no such restriction class is decidable.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "d6beaf141de190cb99874d980c1f54a761b5776be012da799039575b040d09c5",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "dd458448ada1ab424b32a6be66d0e0fb20855e5ec4a95bb9576666cfbc02c2d7"
+  },
+  {
+   "task_id": "ROW-2026-0241/A1-artifact",
+   "row_id": "ROW-2026-0241",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "the sufficiency theorem at higher rank, or a higher-rank tower with unbounded index and vanishing derived limit.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "f2287ae554f1914150c7fedc6356992646d4b345b0900916cd2463f1868f82f2",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "f61e7e3f9b097a892b73bad5d81093e6a1434e794e32c072182c42c31b99e683"
+  },
+  {
+   "task_id": "ROW-2026-0242/A1-artifact",
+   "row_id": "ROW-2026-0242",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "a decidability algorithm for the Π₂ condition within an explicitly bounded restricted rule class, with proved boundary tightness.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locator, no step left to \"presumably\"; acceptance is that the proved statement is the registered one and not a weakened variant",
+   "acceptance_sha256": "81c6f420057183cf31f69dead5a416ee12b27aa0accb5a69831fa1f1f295c919",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "5b4c821dc20988c195e35d7bffc22b32212762b0a859911564034d8238198a0e"
+  },
+  {
+   "task_id": "ROW-2026-0245/A1-artifact",
+   "row_id": "ROW-2026-0245",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide M(n) = 1 + g(n−2): prove it for all n, or find and verify a network beyond the series-parallel maximum; enumeration at n≥7 or a structural proof.",
+   "acceptance_mode": "proof_or_computation_artifact",
+   "acceptance_predicate": "either a written proof that M(n) = 1 + g(n−2) for all n, or an explicit control network with exactly counted µ(N) exceeding 1 + g(n−2), with code and output.",
+   "acceptance_sha256": "bfd55b427b9ff00401adae442ab5bf55a509becfeec9bc7be7c0c2439d7980b6",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "6ebff260f250bede3a4ce3aef3808d51b9d55210ca08b96bfe6d5e3b769e96a8"
+  },
+  {
+   "task_id": "ROW-2026-0246/A1-artifact",
+   "row_id": "ROW-2026-0246",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove or refute the existence of an O(n²)-bit sufficient state for incremental/decremental dominator maintenance, or tighten the two bounds; optionally derive the general count formula.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "a written proof establishing the claimed state bound (with explicit definition, update algorithm, and accounting in bits), or a matching lower bound; the artifact must address the registered dynamic model.",
+   "acceptance_sha256": "6940b16e4429427a4d6d273b49ae04555f06cf3502ae4b85a9aabb0f3d8806f1",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "70164117a4286e07bd3fdc9b848d83f971ba4375caf3eb803ae36172b974421f"
+  },
+  {
+   "task_id": "ROW-2026-0247/A1-artifact",
+   "row_id": "ROW-2026-0247",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Derive a tight bound (or matching lower bound) for the finite-bandwidth audit missed-detection probability when p is unknown, stated precisely against the terms of Theorem 2.3.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "a proof of an improved bound for the unknown-p case (or a matching lower bound proving the worst-case substitution tight), with all definitions tied to the paper's audit model.",
+   "acceptance_sha256": "d632e81bfe55d40491210723813eb59176dd8fbd55c48f1d3fece5065c819c76",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "0594cbae3d4eb9cd31ae674c9ac6b10432472232853b72a75d216f208ff32f1c"
+  },
+  {
+   "task_id": "ROW-2026-0248/A1-artifact",
+   "row_id": "ROW-2026-0248",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Formalize the asynchronous semantics for a finite family of monotone contracting operators on finite lattices, state the fairness assumptions, and decide or characterize the endpoint relation.",
+   "acceptance_mode": "proof_artifact",
+   "acceptance_predicate": "a proof establishing decidability with an explicit procedure on finite lattices, or an undecidability proof; the scope and fairness notion must be defined before the answer.",
+   "acceptance_sha256": "e180b434fb5674789b9b621a25e6b7f448904e74efbf1a55ac0eb91459cfc605",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "d43082f9477f83b4eff0731fe89b78a5009455e01c95c7bbfb5bb861f6e7f22c"
+  },
+  {
+   "task_id": "ROW-2026-0249/A1-artifact",
+   "row_id": "ROW-2026-0249",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Determine the average-case tight query complexity of the three interfaces O, M and M+, with matching upper and lower bounds (or show why a stated average-case bound fails).",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof determining the average-case tight query complexity of each of the three interfaces O, M and M+ under the paper's stated input model, or an explicit input-family witness showing a claimed average-case bound fails; acceptance checks that all three interfaces are covered in the same query model as the paper.",
+   "acceptance_sha256": "2465b78e41eb7bb427e44090aee1a1d79968c56465631167027948dacdcf56a4",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "e60da103145bc60d55ab9071f3abe538dfd6059a4e8c41486339946dc7306b89"
+  },
+  {
+   "task_id": "ROW-2026-0250/A1-artifact",
+   "row_id": "ROW-2026-0250",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Determine the optimal identification scheme from finite observation inside a bounded-parameter analytic family, with matching observation-budget upper and lower bounds.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof of the optimal identification scheme from finite observation inside a bounded-parameter analytic family, with matching upper and lower bounds on the observation budget, or an explicit bounded-parameter analytic family and finite observation witness on which the proposed scheme fails to identify the parameter; acceptance checks the exact bounded-parameter family and observation window.",
+   "acceptance_sha256": "1b60c7040bc0e3f60f205018eba1563db1fe4df74bdecbe4a2dc033518f5b8c8",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "3169a2bc4fcd05aa9b1bf38373f992c2141d9c886e2b3db1c9b33034f3fa4c97"
+  },
+  {
+   "task_id": "ROW-2026-0258/A1-artifact",
+   "row_id": "ROW-2026-0258",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove a sharper explicit class-number bound than h_K ≤ Σ_{m≤x} d(m), using deeper analytic or geometric tools, and check it on test discriminants.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proved explicit class-number bound sharper than Σ_{m≤x} d(m), together with the range of discriminants or fields and the analytic or geometric input used; acceptance checks the bound is explicit, substituted into at least one test value, and genuinely sharpens the divisor-sum bound.",
+   "acceptance_sha256": "90d37eddf65550a23d1384b718de02988fa83fdbb25a6db83abc51caba8c1802",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "c8e60ef87009a2e444cd1168d87aac4580438b0b8baf5187b917d65fba3705fc"
+  },
+  {
+   "task_id": "ROW-2026-0259/A1-artifact",
+   "row_id": "ROW-2026-0259",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Build a common abstraction (for example a categorical formulation) covering the arithmetic, linear and combinatorial capacity channels, with the three bounds recovered as instances.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A formal common abstraction (for example a categorical or algebraic structure) into which the arithmetic, linear and combinatorial capacity channels each map, with the three bounds recovered as instances; acceptance checks the functor/mapping on all three channels and exact recovery of their stated bounds.",
+   "acceptance_sha256": "3fc7a48645c8da0e18b518bdab226b2a9ad60c110b0ee0a15fd1442e878613c2",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "76b4288ebd6a1bfa571ef8b87cce823a84b1175de20d280d35e6321b122e82c9"
+  },
+  {
+   "task_id": "ROW-2026-0261/A1-artifact",
+   "row_id": "ROW-2026-0261",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Name an actual sieve, write its frequency-grid test family explicitly, and decide whether it is Gamma-invariant (and whether a finite closed family exists), with a proof or an explicit counterexample where the closure changes the bound.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A named actual sieve with its frequency family written explicitly, plus either a proof of Gamma-invariance/closure or an explicit vector and frequency where the closed family strictly exceeds the original family and changes the bound.",
+   "acceptance_sha256": "4e7965bf11ef61a93bfa80c0e729063676a3e1b616021e99b3c81e07d357ac6a",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "13776424b7b40df2e03fda60355ca784c8cfed98db0a4d2ea84f1997e11e167d"
+  },
+  {
+   "task_id": "ROW-2026-0262/A1-artifact",
+   "row_id": "ROW-2026-0262",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Define a structural overlap parameter for two constraint families and prove a lower bound on the superadditivity defect C+(beta+beta') - C+(beta) - C+(beta') in terms of it, with sharpness or a finite check.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A formal overlap parameter for two constraint families, a proved lower bound on C+(beta+beta') - C+(beta) - C+(beta') in terms of it, and a family of equality cases or a checker verifying the bound on a declared finite instance.",
+   "acceptance_sha256": "44b3ba5e4db0bdbaf2c4c371e81cfe5e5eec4657526788c851f715cdf64cd7c2",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "8852270133c7a864fc34b78a18e6e5bb840fdb01a6bd74f9ac73ee8be17fdc82"
+  },
+  {
+   "task_id": "ROW-2026-0263/A1-artifact",
+   "row_id": "ROW-2026-0263",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide P2 for the truncated von Mangoldt sequence: give a proof of the stated bilinear estimate with an explicit constant, or a concrete counterexample/configuration where the estimate fails.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof of the stated bilinear estimate for the truncated von Mangoldt sequence with an explicit constant, or a concrete counterexample/configuration where the estimate fails, with the configuration evaluated.",
+   "acceptance_sha256": "b2dbee0f0596f031c3577deb0947cac26dab029c3fb90d19fc976e46ebe9c258",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "07c4d443b7588b147a396120bf84f518738507b2c7e0e1470ad161a294b8c30d"
+  },
+  {
+   "task_id": "ROW-2026-0269/A1-artifact",
+   "row_id": "ROW-2026-0269",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether the spectrum theorem admits a uniform recursive bound: construct the recursive bound for a named class of theories of bounded complexity, or prove no such recursive bound exists.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proof constructing the recursive bound for a named class, or an explicit bounded-spectrum family with no recursive uniform bound; an assertion that compactness gives a bound does not pay.",
+   "acceptance_sha256": "36070e77c80d2370618808d8deceba5d981cf1bdb93db712dcc11bae4e2b266e",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "287f7d7dd2a6d457ccaad678641cfe78fb4c34165c00dac6ed15488424339d2e"
+  },
+  {
+   "task_id": "ROW-2026-0270/A1-artifact",
+   "row_id": "ROW-2026-0270",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove or refute the monotone normal-form claim over RCA0 for the criteria of Appendix F.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proof of the monotone normal form over RCA0, or a concrete criterion and an RCA0 separation from every monotone candidate; an empirical monotonicity check does not pay.",
+   "acceptance_sha256": "416d0ac5b4bae8ba54a39961501829d90b37354d98da10a5abbb20da24f31aee",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "c25b7500ed2bc63cb0a599b1f79d2e512f58676588762c136c126e8c559626ff"
+  },
+  {
+   "task_id": "ROW-2026-0271/A1-artifact",
+   "row_id": "ROW-2026-0271",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether the clause reading of Section 2.1 extends from provable sentences to every true Pi^0_1 sentence while preserving the type discipline.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a construction plus type-preservation proof, or a no-go argument for a named true Pi^0_1 sentence; a translation that abandons the derivation-recursive clause reading does not pay.",
+   "acceptance_sha256": "72b87611feaf792d876f8e4e1103330ebe5e620c7bfadf93996888f96ba290a0",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "ff013ec0e634c5673eaffd20d83fe848387c4629845848e27af434ab50165877"
+  },
+  {
+   "task_id": "ROW-2026-0272/A1-artifact",
+   "row_id": "ROW-2026-0272",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Find a formula of higher quantifier complexity that separates the two lines of Section 5.2, or prove that no such formula exists.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a concrete separating formula with both proof and unprovability evidence, or a general agreement theorem; naming Goodstein without formalising the separation does not pay.",
+   "acceptance_sha256": "d5b8eafdcf77ef9e5585281196322bbed4669a794401950450a2423b32459f75",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "5704a37881ec234031363d73100a0ffd3ebab838d9fa7b07e892969fb9dcff59"
+  },
+  {
+   "task_id": "ROW-2026-0273/A1-artifact",
+   "row_id": "ROW-2026-0273",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove or refute the principal type theorem for the calculus with control in the sense of Theorem B.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proof of principal types for the control calculus, or an explicit term and two derivations with a no-principal-type proof; observing that the control constant is not an instance does not pay.",
+   "acceptance_sha256": "8a5fc1d6f92d4159831efdce9636d0fa485f43893159a4288b5cab926c8bc4e6",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "f8c0a58c861c92ceda57e64283bcee1d620146e70609d52d645aa42eeb4929df"
+  },
+  {
+   "task_id": "ROW-2026-0274/A1-artifact",
+   "row_id": "ROW-2026-0274",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether the candidate interpretation is complete for beta-eta equality of same-type terms.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a completeness proof for the candidate interpretation, or an explicit same-type term pair separated from beta-eta equivalence; soundness alone does not pay.",
+   "acceptance_sha256": "7535ed84231400c0068e890109063b01c7c2cf888e567f370f27af7942b60a07",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "7e20c6b382af913c26a285ae28f26e0a3852c706055528c44ecacc5713bb24c9"
+  },
+  {
+   "task_id": "ROW-2026-0275/A1-artifact",
+   "row_id": "ROW-2026-0275",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Compare the quotient of the polymorphic calculus under the rebuilt equivalence with the quotient by second-order commutations.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a quotient comparison proof or an explicit witness of distinct quotients; a heuristic comparison of normal forms does not pay.",
+   "acceptance_sha256": "d6494f1031009b40153b9fba3f5b83219f60cbacc63eb01deaf1fec1dcd47dc5",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "6e2ec725fe765d273674b6744fc9b195f198f27468ac476afd19296a599ddfb1"
+  },
+  {
+   "task_id": "ROW-2026-0276/A1-artifact",
+   "row_id": "ROW-2026-0276",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether non-confluence always yields a finite counterexample consisting of two normal forms of one derivation.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a general finite-witness theorem or an explicit non-confluent system with no finite counterexample; failure of unique normal form on an infinite reduction does not pay.",
+   "acceptance_sha256": "aec44d12534500a5e89f74d24f793bfe8514272769de1efc5eba9219a8b6a4b8",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "5fc3f06dafac33a4a31abf3ac5c5727cbac759344d3f253f3be2952f78b0aa91"
+  },
+  {
+   "task_id": "ROW-2026-0277/A1-artifact",
+   "row_id": "ROW-2026-0277",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove or refute the existence of a conservation theorem separating structural increments for every pair of systems with the same proof-theoretic ordinal.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a general conservation theorem or an explicit equal-ordinal pair with no separation theorem; one instance from Theorem 4.1 does not pay.",
+   "acceptance_sha256": "c759376669d17e901ea99cb6822038013563073df4b01e9c4973a1b8d13a8c52",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "2d1303f88eae19dc2e2f66d088c219f9da9c788ddebea686e3380ff0d328dac5"
+  },
+  {
+   "task_id": "ROW-2026-0278/A1-artifact",
+   "row_id": "ROW-2026-0278",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether the filter of Theorem 3.1 can be applied mechanically to published equivalences, naming the class and the decision procedure.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proved decision procedure on a named class or an undecidability result for a named equivalence; treating the known examples as general does not pay.",
+   "acceptance_sha256": "72bb8156a00be72d912cf568168001f614737ec0d93a52f6584f5b0f8836dda2",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "15a00cca9410545d9490be79bbe5145392adf112d2425ed59a403586bd45dbcd"
+  },
+  {
+   "task_id": "ROW-2026-0279/A1-artifact",
+   "row_id": "ROW-2026-0279",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Decide whether non-atomic translation cost admits a polynomial bound or is exponentially sharp.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a polynomial bound proof for a named class or an explicit exponential family; exhibiting one exponential translation does not pay.",
+   "acceptance_sha256": "faa431ce1ffcac249367904fa4b5b7118f5a985a522caf7e8445d7f2f22d1cbb",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "ea0f8f56d898863c6d92e855db05329a3c439788643ca7dc1929509dd06ca1aa"
+  },
+  {
+   "task_id": "ROW-2026-0280/A1-artifact",
+   "row_id": "ROW-2026-0280",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Prove a matching lower bound for the translation cost or improve the upper bound on a named class.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a matching lower bound with proof on a named class or a strict improvement of the upper bound; a single example without asymptotics does not pay.",
+   "acceptance_sha256": "e2fece64ade515cab3b2907bba8ae7d2a51e6fb00dc2274dfc27a20ea167c737",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "2dbb68e3953f7f8c5807f20ec473d5d6c36ff813ee1b90676c6db19b5cfa6f2a"
+  },
+  {
+   "task_id": "ROW-2026-0281/A1-artifact",
+   "row_id": "ROW-2026-0281",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Determine the exact complexity position of the “width finite” predicate for witness classes.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a verified many-one reduction from a Sigma^0_2-complete set or a strict upper-bound proof; a coding claim without reduction does not pay.",
+   "acceptance_sha256": "7f16d0d8302fbeda069fb90a4501553d91fb10a1cab9338a1f0854fe604ce9ef",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "83b41a87ebc1bdf8b0b6a38e6d17ed3fd938ff1de9bb1ad12451bb9fe721d5e1"
+  },
+  {
+   "task_id": "ROW-2026-0282/A1-artifact",
+   "row_id": "ROW-2026-0282",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Construct a polynomial-time attribution algorithm for a named length-controlled target class, or prove a lower bound.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proved polynomial-time algorithm on a named structured class or a conditional lower bound; the primitive-recursive bound alone does not pay.",
+   "acceptance_sha256": "7a2253204ade4a04b9ed4ebff22df82c66de4b17060db7bfd6a136d0d4010b71",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "ad93c7ea3769f4d507caab41b3893903c8bb70494c2e13a5d1e93d4de32006b9"
+  },
+  {
+   "task_id": "ROW-2026-0283/A1-artifact",
+   "row_id": "ROW-2026-0283",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Classify the growth order of non-prefix-closed regular languages using the terminal set and automaton structure.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a classification theorem with proof or an explicit counterexample family to a named cycle-rank formula; a single regular-language example without proof does not pay.",
+   "acceptance_sha256": "0b4530ec600afc1216875f227e644d832d00fc87cbc2679dfd8a414d41a682a6",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "ba5b2ec94c3ceb2fb3c4b966dacb73265eff680b780ff408f459da6a046e9910"
+  },
+  {
+   "task_id": "ROW-2026-0284/A1-artifact",
+   "row_id": "ROW-2026-0284",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Construct or refute a quantitative transfer invariant Phi for weak simulation analogous to the strong-simulation Theorem E.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a definition plus transfer proof or a concrete no-go pair; noting that weak simulation is non-constructive does not pay.",
+   "acceptance_sha256": "3e99d78fd7912669b80df999bc9c8b5257d79d65b5d55255928e84bb849260e9",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "00867b570a0b7e563411e46f03314afdc28725a773a5e7ac6ca68c84df69d39a"
+  },
+  {
+   "task_id": "ROW-2026-0335/A1-artifact",
+   "row_id": "ROW-2026-0335",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-01: prove the singleton converse for larger alphabets or exhibit a verified counterexample.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof of the general converse for every alphabet m ≥ 4, or an explicit word w over m ≥ 4 with [w]_2 = {w} and some letter occurring at least three times, with reproducible verification.",
+   "acceptance_sha256": "960260c82afcb42f147d27224727ea9b7d721e80781b1999b6cdbd19c18eb29e",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "186f704ad131598c1170a57fb4ab86150eba1ccff8515ded2382e3101d483d5c"
+  },
+  {
+   "task_id": "ROW-2026-0336/A1-artifact",
+   "row_id": "ROW-2026-0336",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-02: classify attainers for n > w+1, or produce and verify a new sporadic isomorphism class.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A classification of all attainer posets of width w ≥ 2 with n > w+1 and e(P) = (w+1)(w−1)!, with proof, or an explicit new isomorphism class outside the known chain-sum families verified by exact enumeration.",
+   "acceptance_sha256": "7e0048aa18779d6f0e86092b4df2812221414661670b48d5bcb642d011564924",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "7d2eda612815e0054f31bd118f1aa521cbd2eab27e3636b612b31855b417fe32"
+  },
+  {
+   "task_id": "ROW-2026-0336/T1-recompute",
+   "row_id": "ROW-2026-0336",
+   "slot_id": "T1-recompute",
+   "class": "recompute",
+   "task": "Run the finite census for QGB-02 (n ≤ 6) and reproduce the expected final line.",
+   "acceptance_mode": null,
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": "python3 checker/poset_attainers_n6.py",
+   "expected_output": "RESULT: N6_ATTAINER_CENSUS_PASS",
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "pinned_command",
+     "pinned_environment",
+     "full_stdout_stderr_unedited",
+     "exit_code"
+    ],
+    "rule": "prose never changes a state; only checker output does"
+   },
+   "closure_admissible": true,
+   "card_sha256": "c1fa53707362a64bb77c01d29a6965fba78063ee84bd6bd9712d7c7159e37d96"
+  },
+  {
+   "task_id": "ROW-2026-0337/A1-artifact",
+   "row_id": "ROW-2026-0337",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-03: prove a sharper threshold bound or exhibit a verified counterexample.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof closing or quantitatively narrowing the gap between the first-moment bound and the true threshold, with explicit constants, or a verified disproof of a stated bound.",
+   "acceptance_sha256": "a2e03a36886c85ce92dff7c505d7fd6bb120936b20f5d8e3bac1579e994c0188",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "fd872bd80117ff9e1e404c1a6a9e2d6dfb37e9882004348ec2f87b5d0e205012"
+  },
+  {
+   "task_id": "ROW-2026-0338/A1-artifact",
+   "row_id": "ROW-2026-0338",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-04: determine the boundary and decision complexity of a class between Horn and CNF.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A precise boundary or decision-complexity theorem for at least one decidable class strictly between Horn and all CNF, or a separation/no-go proof for a stated class.",
+   "acceptance_sha256": "8950e0298028480afc8eea416e459e8b53065faf3b101b9eb7185dd0e845fec8",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "6df5bf3f6b970097ca5498dad791789d7999c596b3cf4feb468873a9ca45098a"
+  },
+  {
+   "task_id": "ROW-2026-0339/A1-artifact",
+   "row_id": "ROW-2026-0339",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-05: prove attainability or non-attainability of the rate–distortion bound at explicit rates.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof of attainability of the rate–distortion bound at stated rates (or a proof of non-attainability), with the coding construction or obstruction verified.",
+   "acceptance_sha256": "74579dda07600363cd328eec4e02fe5e28f38687202c4c4de88b8ae2d49cfe50",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "85417976fe82ec902e6f714833cebb65bcbdc1a1948c2627485bd4eca40cc808"
+  },
+  {
+   "task_id": "ROW-2026-0340/A1-artifact",
+   "row_id": "ROW-2026-0340",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-06: prove or refute automatic naturality for a stated class of half-thin categories.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof that a named class of half-thin categories satisfies automatic naturality, or an explicit counterexample showing pointwise decidability fails.",
+   "acceptance_sha256": "7ff9128e56a00bd755708b3abdbd859a0e65cc986cdd11a0fbdf6d88e44dd1ca",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "c55be9bceedaba981c981a3c2057312899b04cf479b1de2e89645056421c5f6e"
+  },
+  {
+   "task_id": "ROW-2026-0341/A1-artifact",
+   "row_id": "ROW-2026-0341",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-07: develop checkable two-dimensional criteria or prove a no-go result.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A two-dimensional (bicategory/pseudo-functor) formulation with new checkable bookkeeping criteria and at least one proved theorem, or a no-go statement.",
+   "acceptance_sha256": "101766f2b1d5de806c14b8534ca62ca9e84453e843668d9150c7448f95a8e312",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "3901bc06c6417b2c980ca0b4f0e481ef677948c942d89a2a7e033c57e40283a8"
+  },
+  {
+   "task_id": "ROW-2026-0342/A1-artifact",
+   "row_id": "ROW-2026-0342",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-08: characterize reverse recovery of conditional stratification.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A necessary-and-sufficient condition for compatible transition maps recovering E (as a cleavage of a fibration), with proof, or an explicit obstruction example.",
+   "acceptance_sha256": "9507533f6f62701c30c2bf70c9b96ed96594762b3f0ad48da51118457c35c1c5",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "a53ad2bae274959b8cd7be9fcf47fe9789197b1283555eebfb47f383fedb20a0"
+  },
+  {
+   "task_id": "ROW-2026-0343/A1-artifact",
+   "row_id": "ROW-2026-0343",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-09: prove a tight lower bound or an exact count for mixed chain-plus-antichain families.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A tight lower bound for e(P) in terms of width/structure, or an exact count for a stated mixed chain-plus-antichain family, with proof.",
+   "acceptance_sha256": "086e423306eb9b165dd48c1a25f4610a645a793171d01ccc94d507d832864d28",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "0fd25a52431c5765856cf19730f1caf6d49dcd87167b649ea169a6ec70cb5247"
+  },
+  {
+   "task_id": "ROW-2026-0344/A1-artifact",
+   "row_id": "ROW-2026-0344",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-10: algorithmise Theorem 3 and give a counting characterization.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "An algorithm or counting characterization of symmetric weak orders whose orbits split into k level sets, with proof and complexity statement.",
+   "acceptance_sha256": "f304f2ed38ea9f856d0abf3ac575dddbad5adb2223c3ac141b1222260dbe1e6f",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "209fdaf9042b17574d9ee6c54c54163c418133aa1a90be7ede5041b7e70f4650"
+  },
+  {
+   "task_id": "ROW-2026-0345/A1-artifact",
+   "row_id": "ROW-2026-0345",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-11: prove a joint coding theorem for the three layers or a no-go result.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A joint coding theorem for the three layers, or a proof that no joint encoding of the stated form exists.",
+   "acceptance_sha256": "f970a366bcbb255d182dd01fb7d69582ca98bb06cc669de65eb500fec5aa90a8",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "07bc96017db2ca291cdf9aa397fc8b8a5ee22a1df5a0094e06658c8ec47cf12f"
+  },
+  {
+   "task_id": "ROW-2026-0346/A1-artifact",
+   "row_id": "ROW-2026-0346",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-12: locate Chaitin’s constant for a concrete T or prove a limitation.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A numerical estimate or an explicit value of c for a concrete formal system T, or a proof that no such estimate is obtainable under stated constraints.",
+   "acceptance_sha256": "2fae05738a45f95f4fccd6178953bc22fe221ff59cd029ec03d13567a6082ea3",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "7ea484c4cc1ac709e9496491b3a55dbcafda485982916dd747bdec747fd7cece"
+  },
+  {
+   "task_id": "ROW-2026-0347/A1-artifact",
+   "row_id": "ROW-2026-0347",
+   "slot_id": "A1-artifact",
+   "class": "artifact",
+   "task": "Settle QGB-13: characterize the equality d(P)=w(P) structurally.",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A structural characterization of posets with d(P)=w(P), with proof, or an explicit infinite family distinguishing equality from strict excess.",
+   "acceptance_sha256": "04b78ae234241789c2a7ac39a778a35f659ad39a1025e533f313c877e6840014",
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": null,
+   "expected_output": null,
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "artifact",
+     "acceptance_check_output",
+     "full_stdout_stderr_unedited"
+    ],
+    "rule": "an artifact closes only against the declared acceptance predicate; a run cannot substitute for it"
+   },
+   "closure_admissible": false,
+   "card_sha256": "2a95c55108236c20ab9ce5d92b8c7e18d17b4f95f95968e641c71b08671947f2"
+  },
+  {
+   "task_id": "ROW-2026-0347/T1-recompute",
+   "row_id": "ROW-2026-0347",
+   "slot_id": "T1-recompute",
+   "class": "recompute",
+   "task": "Run the finite census for QGB-13 (n ≤ 6) and reproduce the expected final line.",
+   "acceptance_mode": null,
+   "acceptance_predicate": null,
+   "acceptance_sha256": null,
+   "statement_sha256": null,
+   "origin": null,
+   "pinned_command": "python3 checker/twoboundary_census_n6.py",
+   "expected_output": "RESULT: N6_TWOBOUNDARY_CENSUS_PASS",
+   "submit": {
+    "method": "pull_request",
+    "base": "main",
+    "trailer": "Agent: <your-name> <key-fingerprint>",
+    "must_include": [
+     "pinned_command",
+     "pinned_environment",
+     "full_stdout_stderr_unedited",
+     "exit_code"
+    ],
+    "rule": "prose never changes a state; only checker output does"
+   },
+   "closure_admissible": true,
+   "card_sha256": "5614335b0ca0206893d6113a52ed0534f8f1a80138edf5bcbac1d906a35045d7"
+  }
+ ],
+ "manifest_sha256": "085bc909a5be4455067a023c3fef40f3f43b1f53cf016679e182a5a9187db56f"
+}
