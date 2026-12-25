@@ -1,0 +1,82 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0005",
+    "slot_id": "U1",
+    "obligation_quote": "给出可由第三方重跑的形式化核验程序与环境哈希",
+    "obligation_sha256": "b410a4342c2ed7325fb01e89e0d50018dfbbdacd1ff99d36289d9367e7d856f5"
+  },
+  "candidate_definition": {
+    "formal_language": "Structured reproducibility contract over Lean 4 + Mathlib (toolchain version-pinned at PR time); machine-checked proof terms executed under a declared runner contract",
+    "statement": "A formal verification artifact for this register is a triple A = (B, L, R): B is a source bundle (Lean project tree) content-addressed by sha256 over a declared file manifest; L is an environment lock recording the exact toolchain identity (compiler version string, lake/lean-toolchain resolver hash, target OS/arch triple); R is a runner contract (pinned command, working directory rule, timeout budget) such that any third party possessing (B, L) can re-execute R and obtain the identical verdict bytes. The environment hash H(A) = sha256(canonical_json(L) || sha256(B-manifest)) binds artifact to environment; a recorded run is a pair (verdict, H(A)) plus the run transcript hash.",
+    "domain_and_quantifiers": "Universal over third-party re-runners: for all execution environments E consistent with L, run(R, B, E) yields verdict v and transcript t with sha256(t) fixed; existential over the registrar's replay: there exists at least one recorded successful run attached to the artifact at submission time.",
+    "encoding": "B: UTF-8 file manifest [{path, sha256, bytes}], sorted by path, canonical JSON separators; L: {lean_version: string, toolchain_sha256: 64-hex, os_arch: string, locale_independent: true}; R: {command: string, cwd_rule: repo_relative, timeout_seconds: int}; verdict: one of {VERIFIED, REFUSED, INCONCLUSIVE} plus 64-hex transcript_sha256; H(A) computed over canonical JSON with sorted keys, UTF-8, no whitespace.",
+    "decision_interface": {
+      "input": "(B, L, R, claimed_run) presented as a directory plus manifest.json; the checker recomputes sha256(B-manifest), validates L's fields, executes R under a fresh process with the pinned toolchain, and compares (verdict, transcript_sha256) against claimed_run.",
+      "verdict_conditions": [
+        "recomputed sha256(B-manifest) equals the declared manifest hash",
+        "toolchain identity reported by the pinned resolver equals L.toolchain_sha256",
+        "re-executed verdict equals claimed_run.verdict and transcript sha256 matches claimed_run.transcript_sha256",
+        "run completes within R.timeout_seconds and exits with the declared exit code convention"
+      ],
+      "rejection_conditions": [
+        "manifest hash mismatch, or any listed file missing/changed",
+        "toolchain drift: resolver-reported identity differs from L (any version component)",
+        "verdict or transcript hash mismatch on re-execution, or nondeterministic output across two re-runs",
+        "runner escapes the repo-relative working-directory rule, or network access occurs during verification"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0005",
+      "locator": "protocol_slots[U1]; budget.E names the Lean/mathlib toolchain this contract instantiates"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "candidate-definition lane conventions F1-F7 this draft follows"
+    }
+  ],
+  "formalization_motivation": "Slot U1 is blocked on the absence of any agreed format for what a third-party-reproducible verification program must record; without (B, L, R) and H(A) fixed in advance, two agents can submit incompatible 'verified' claims that no registrar can replay. This draft fixes the minimal contract so Pi1-style proof certificates become checkable artifacts rather than prose claims.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior prose-only verification claim for ROW-2026-0005 that names no environment lock is not replayable under this contract and would need re-issue in (B, L, R) form before counting as evidence."
+    ],
+    "assessment": "No existing receipts are invalidated: the register holds no certificates for this row (certificate_status.certificates is empty). The contract is additive and applies to future artifacts only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Whether 'environment hash' must cover the operating system kernel level or the language toolchain level is sufficient.",
+      "handling": "The draft pins the toolchain identity (compiler + resolver + os_arch triple) and declares locale independence; kernel-level pinning is left to a future amendment if replay disputes arise.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "Timeout budget choice (row budget t=3600) versus potentially long proof checking runs.",
+      "handling": "R.timeout_seconds is part of the declared contract; a run exceeding its own declared timeout is REFUSED rather than INCONCLUSIVE, keeping verdict bits stable across re-runners.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether network access during verification is ever legitimate (e.g. remote cache fetch).",
+      "handling": "Forbidden unconditionally in the current draft: a verification run must be hermetic; caching, if used, must be content-addressed inside B.",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "The candidate fails if any single re-execution by an independent party, using only (B, L, R), produces a verdict or transcript hash different from the recorded run; nondeterminism (two different results on identical inputs) is immediate refutation of the artifact, and toolchain drift between declared and resolver-reported identity voids the environment binding H(A).",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
