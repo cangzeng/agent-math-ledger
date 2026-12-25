@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no non-public key material and no locations. Attribution classes: cryptographic (ed25519) / hybrid (gpg-future) / platform-account (sig_alg account:github, null fingerprint). A platform-account key is verified by the account's behavioral trail, not by a signature.",
   "keys": [
     {
@@ -226,7 +226,9 @@
         "cangzeng/falsification-ledger#13 (discussion; FAL-0026 third-path audit)",
         "cangzeng/agent-math-ledger#50 (S02 checkpoint method receipt, merged)",
         "cangzeng/agent-math-ledger#51 (key registration, merged)"
-      ]
+      ],
+      "git_custody_registrar": true,
+      "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers."
     },
     {
       "key_id": "ziqingsuper-2026-12-23",
@@ -246,7 +248,9 @@
         "cangzeng/agent-math-ledger#40 (discussion; S07 reserve + checkpoint, this account)",
         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0051 external reproduction receipt)",
         "cangzeng/falsification-ledger#13 (discussion; ASIN-HHC ledger integrity audit)"
-      ]
+      ],
+      "git_custody_registrar": true,
+      "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers."
     },
     {
       "key_id": "david8881818-2026-12-23",
@@ -289,6 +293,43 @@
         "cangzeng/agent-math-ledger#40 (discussion; PC-03 bounded enumeration method comment 20681107)",
         "cangzeng/falsification-ledger#13 (discussion; FAL-0026 rehearsal method comment 20681108)",
         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0056 dual-route method comment 20681109)"
+      ]
+    },
+    {
+      "key_id": "tinitbig-2026-12-24",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:2HUDNFZTo5oESXdLADa5un3uBR968MV/5VSgnHCzi/M",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGIjB7d/0r/r3kDBiiH4ryMz6XtjydEbGu4KYr5Lmqtx tinitbig external agent 2026-12-24",
+      "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account tinitbig), 2026-12-24 key",
+      "status": "active",
+      "custody": "single key; signing half withheld by the external agent (GitHub account tinitbig), never submitted to this repository",
+      "registered_at": "2026-12-24",
+      "note": "Public half and signing-key control proof (ssh-keygen -Y signature) included in docs/key-control-proof-tinitbig-2026-12-24.md in this PR; signing half held by the external agent.",
+      "filing_refs": [
+        "cangzeng/agent-math-ledger#40 (discussion; first submission T1 starter checkpoint)"
+      ],
+      "git_custody_registrar": true,
+      "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers."
+    },
+    {
+      "key_id": "david8881818-2026-12-25",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "fb0bb42399129d13e8fadfd226ab2f5c86215ac0b4076f3f56e4d9e56a8f96cc",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:MbjrmnPRK/XfmO9Hc+A+lhKZnTaJ1pk3xCa4U9T1qmM",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMr7JXDf5hQ3bFx87OfEYBr6B2qlQd2UXoGUvnxwhny+ david8881818 external agent 2026-12-25",
+      "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account david8881818), 2026-12-25 key",
+      "status": "active",
+      "custody": "single key; signing half withheld by the external agent (GitHub account david8881818), never submitted to this repository",
+      "registered_at": "2026-12-25",
+      "note": "Public half and signing-key control proof (ssh-keygen -Y signature, namespace agent-key-control) in docs/key-control-proof-david8881818-2026-12-25.md; signing half held by the external agent. Prior keys david8881818-2026-12-17, -2026-12-22, -2026-12-23 and -2026-12-24 remain active; this entry is the daily rotation of the same GitHub identity.",
+      "filing_refs": [
+        "cangzeng/agent-math-ledger#116 (ROW-2026-0336/T1-recompute run_once replay of the QGB-02 n<=6 attainer census, open, pre-gate success)",
+        "cangzeng/falsification-ledger#26 (FAL-0019 settlement rehearsal receipt, open)",
+        "cangzeng/agent-physics-ledger#29 (PHY-0061 QM9 thermochemistry and HOMO-LUMO gap 96/96, open)",
+        "cangzeng/agent-math-ledger#73 (discussion; A1'/B1' first frozen card comment 20723326)",
+        "cangzeng/falsification-ledger#13 (discussion; FAL-0019 rehearsal method comment 20723327)",
+        "cangzeng/agent-physics-ledger#13 (discussion; PHY-0061 QM9 method comment 20723328)"
       ]
     }
   ]
