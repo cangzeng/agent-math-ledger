@@ -1,0 +1,82 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0005-Pi1-tot-pi2-cert-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0005",
+    "slot_id": "Pi1",
+    "obligation_quote": "给出 TOT Π₂ 完全的推导证书；必须先固定编码方案",
+    "obligation_sha256": "e4b1af1331cc9db9d25228a66db56b1ed9097b47287a0d711f3a016037c05d4e"
+  },
+  "candidate_definition": {
+    "formal_language": "Numbered-clause certificate language over recursion-theoretic objects: a derivation certificate is a tree of numbered clauses, each either an axiom of the declared base theory or the conclusion of a named inference rule applied to earlier clause numbers, over the fixed encoding of T(e,x,y), S(e,m), Tot(e), TOT.",
+    "statement": "A TOT Π₂-completeness derivation certificate is a pair K = (E, D) where E is the fixed encoding declaration binding the four formal objects to concrete syntactic forms — T(e,x,y) as a Kleene-style T-predicate formula over a registered machine model, S(e,m) as the m-step halting-sequence predicate, Tot(e) as the totality sentence schema, and TOT as the totality problem class — with E itself hashed and registered before D is checked; and D is a clause tree deriving, in the declared base theory (e.g. first-order arithmetic with the registered axiom hash), the sentence schema 'for every Π₂ sentence φ there is an index e_φ, constructed by an explicit syntactic map, such that φ ↔ TOT-provable-totality of e_φ', with the construction map itself formalized as a checkable clause sequence. The encoding E is fixed first: no certificate may be submitted against an unregistered E.",
+    "domain_and_quantifiers": "Universal over Π₂ sentences φ of the base theory: the reduction map applies. Existential over the construction: the syntactic map e_φ must be exhibited as part of D, not asserted. Universal over checkers: clause numbering must be reconstructible, every inference rule instance verifiable against the declared rule set.",
+    "encoding": "E: {t_predicate: formula-string, machine_model_ref: registered-id, s_predicate: formula-string, tot_schema: formula-string, tot_class: definition-string} hashed as sha256(canonical_json(E)); D: ordered clauses [{n: int, rule: axiom|modus-ponens|generalization|construction-map-step|..., premises: [int], formula: string}] with the construction map as an explicit sub-sequence; K hashed as sha256(E_digest || D_digest).",
+    "decision_interface": {
+      "input": "K = (E, D); the checker verifies E is registered (hash match), then validates every clause of D in order: premises must be earlier clause numbers, rules must be in the declared rule set, and the terminal clause must be the completeness sentence schema instance",
+      "verdict_conditions": [
+        "E registered and its hash matches the registration; the four formal objects bound exactly once",
+        "every clause's premises precede it and rule instances verify against the declared rule set",
+        "the construction map from φ to e_φ is exhibited as clauses, not asserted as metadata",
+        "terminal clause is the completeness schema; K hash recomputes"
+      ],
+      "rejection_conditions": [
+        "unregistered or mutated encoding E, or any formal object left unbound",
+        "circular or forward-referencing clause numbering, or an undeclared inference rule",
+        "the φ-to-e_φ construction asserted without exhibited clauses, or terminal clause not the completeness schema",
+        "component digests mismatch"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0005",
+      "locator": "protocol_slots[Pi1] (task names the encoding-first condition this draft makes structural); alignment.L1 notes the Π₂ encoding choice was pending"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "candidate-definition lane conventions F1-F7"
+    }
+  ],
+  "formalization_motivation": "The slot explicitly blocks on the unfixed encoding: Π₂-completeness of TOT is not checkable until T, S, Tot and TOT have fixed syntactic forms and a registered machine model. This draft makes the encoding a first-class, hash-registered object E and requires the reduction map to be exhibited as clauses, so that completeness becomes a machine-checkable derivation rather than a cited theorem.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior claim of 'TOT is Π₂-complete' that never registered an encoding cannot be replayed under this contract and would need re-issue as a (E, D) artifact."
+    ],
+    "assessment": "No certificates exist for this row; additive only. Pairs with this account's U1 draft on the same row: U1 binds the verification environment for artifacts, this draft binds the derivation format for one class of them."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which base theory (Q, PA, or a subsystem) the derivation assumes.",
+      "handling": "Declared per-certificate inside E-adjacent metadata; the register may later pin a default theory by amendment.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether the Kleene T-predicate must be over the register's default machine convention or any registered model.",
+      "handling": "machine_model_ref must be a registered id; cross-model certificates each need their own E.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Choice of Π₂ normal form (prenex vs other presentations).",
+      "handling": "E declares the sentence-schema presentation; the construction map must be total over that presentation.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The contract fails if a registered E permits two inequivalent bindings of the same formal object, or if any claimed completeness certificate's construction map is found to skip exhibited clauses; a single exhibited counter-clause (a Π₂ sentence whose mapped index provably fails the totality schema) refutes the submitted D, priced identically to a proof under the row's rules.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
