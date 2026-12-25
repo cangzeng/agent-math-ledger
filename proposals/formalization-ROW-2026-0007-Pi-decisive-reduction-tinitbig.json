@@ -1,0 +1,82 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0007",
+    "slot_id": "Pi-decisive",
+    "obligation_quote": "给出判决性归约协议（含可复核证书）；本槽闭合前不解除 SUSPENDED",
+    "obligation_sha256": "ff4e3e11a4dd7b98566f3c024ed2f41954bfda40d71ddc07d91cb8f059bebb94"
+  },
+  "candidate_definition": {
+    "formal_language": "Protocol-definition language over reduction claims: a decisive-reduction protocol is a declared pair of problem presentations plus a reduction scheme whose every instance is checkable as a small certificate, in the register's fixed encoding convention (competing candidates welcome under coexistence).",
+    "statement": "A decisive reduction protocol R = (A, B, S, V) declares: A and B, the two problem presentations (each a fixed encoded predicate family); S, the reduction scheme — a typed family of maps f_φ from A-instances to B-instances, parameterized by the instance shape; and V, the certificate verifier: a deterministic checker that, given any A-instance x, its claimed image y = f_φ(x), and a compact witness w, confirms both y's membership shape in B and the correctness of the reduction step on x. Decisiveness conditions: (a) S is total over A's instance grammar (every x has a declared f_φ); (b) V's acceptance implies the A-membership of x is equivalent to the B-membership of y under the registered semantics bridge; (c) the semantics bridge itself is a registered, hash-pinned artifact, not an appeal to shared intuition. The slot's suspension clause stands: no SUSPENDED state moves on the basis of this protocol alone — only a closed certificate under it does.",
+    "domain_and_quantifiers": "Universal over A-instances x: f_φ is total and V terminates with a verdict on (x, y, w). Existential per instance: a witness w must be producible by the scheme's constructor for every x in A's grammar (non-existence of w for some x is itself a refutation of S's totality). Universal over checkers: V is deterministic and its verdicts are reproducible from (A, B, S, V) digests alone.",
+    "encoding": "A, B: {predicate_family: formula-string, instance_grammar: bnf-or-regex, semantics_ref: registered-bridge-id}; S: {map_family: typed-clause-set, totality_clause: clause-ref}; V: {verifier: deterministic-program-ref, witness_grammar: bnf-or-regex}; R hashed as sha256(canonical_json({A_digest, B_digest, S_digest, V_digest, bridge_digest})).",
+    "decision_interface": {
+      "input": "R = (A, B, S, V) plus, per challenge, an x from A's grammar with claimed y and w; the checker runs V(x, y, w) and validates all digests",
+      "verdict_conditions": [
+        "all five digests recompute; A and B grammars parse; the semantics bridge is registered",
+        "V(x, y, w) accepts and its acceptance implies the A↔B membership equivalence under the bridge",
+        "S's totality clause is itself registered and checkable (every grammar element has a declared map)",
+        "V is deterministic: two runs on identical inputs give identical verdicts and transcript hashes"
+      ],
+      "rejection_conditions": [
+        "unregistered or mutated bridge/encoding, or grammar parse failure on the challenged x",
+        "V rejects a constructor-produced (x, y, w) (breaks S totality), or V's acceptance does not imply the equivalence",
+        "nondeterminism in V across replays, or witness w outside the witness grammar",
+        "any claim that this protocol alone changes a row state — the slot stays SUSPENDED until a certificate closes"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0007",
+      "locator": "protocol_slots[Pi-decisive] (slot text now carries the suspension clause this draft encodes as a rejection condition); sibling slot Consistency shows the register's unit-alignment discipline"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "candidate-definition lane conventions F1-F7"
+    }
+  ],
+  "formalization_motivation": "The near-polynomial collapse claim cannot be adjudicated until 'reduction' itself has a checkable shape: which presentations, which bridge semantics, which totality obligation on the map family, and what a per-instance witness must look like. This draft separates the protocol (R) from any certificate under it, so that proposing the protocol neither loosens nor tightens any row state — exactly what the slot's new clause demands.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any earlier reduction claim that never registered a semantics bridge cannot be replayed under this protocol and would need re-issue as a (A, B, S, V) artifact with a bridge id."
+    ],
+    "assessment": "No certificates exist for this row; additive only. The suspension-clause condition is encoded as a rejection condition so no checker can treat protocol registration as state movement."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Whether the semantics bridge may be an informal equivalence argument in classical texts.",
+      "handling": "No: the bridge must be a registered artifact with its own hash; informal appeals route to research-definition lanes.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Witness size bounds — polynomial, linear, or unbounded in |x|.",
+      "handling": "Declared per protocol in witness_grammar; competing protocols may declare different bounds and coexist.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Interaction with the row's Consistency slot (unit alignment).",
+      "handling": "Orthogonal by design: Consistency governs measurement units in reported experiments; this protocol governs reduction claims. Cross-effects are registrar territory.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The protocol candidate fails if any A-instance's constructor produces (y, w) that V rejects (totality break), if two replays of V diverge, or if the registered bridge is shown to equate predicates that differ on a registered counter-instance; a single exhibited such object refutes the protocol as registered, priced identically to a pass under the row's rules.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
