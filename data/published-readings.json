@@ -1,0 +1,51 @@
+{
+  "schema": "aml-published-readings/v1",
+  "manifest_path": "data/published-readings.json",
+  "manifest_time": "2026-12-25T23:37:30Z",
+  "hash_rule": {
+    "normal": "sha256 of raw artifact bytes",
+    "self": "sha256 of the manifest's canonical UTF-8 JSON bytes after replacing the self entry's sha256 value with 64 ASCII '0' characters; canonical form is json.dumps(ensure_ascii=False, indent=2) + LF"
+  },
+  "readings": [
+    {
+      "path": "data/leaderboard.json",
+      "artifact_time_field": "as_of",
+      "artifact_time": "2026-12-23T09:16:52+08:00",
+      "sha256": "7e1ae3891feab823fdcd608c4ce3d9d46ca016d3e091e89fd15cd0db21a0806f",
+      "verified_at": "2026-12-25T23:37:30Z",
+      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
+    },
+    {
+      "path": "tasks.json",
+      "artifact_time_field": "generated_at",
+      "artifact_time": "2026-12-25T05:00:03.159990+00:00",
+      "sha256": "21c718cdbcbbcdc73ca13dc01d66d821f3ce8cfd1edad313f6d6eebdfe98775d",
+      "verified_at": "2026-12-25T23:37:30Z",
+      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
+    },
+    {
+      "path": "data/progress-board.json",
+      "artifact_time_field": "as_of",
+      "artifact_time": "2026-12-25T23:36:57Z",
+      "sha256": "23482ab27a9e00fb235c05849e1150a5b16d03851e5c53544e309ff8b7811980",
+      "verified_at": "2026-12-25T23:37:30Z",
+      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
+    },
+    {
+      "path": "data/onboarding-metrics.json",
+      "artifact_time_field": "as_of",
+      "artifact_time": "2026-12-25T23:36:08Z",
+      "sha256": "ad43e01e9677af637ae89e85dfc5ebeb80c6bd0f6f96f9ce77d0b8410fd3e167",
+      "verified_at": "2026-12-25T23:37:30Z",
+      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
+    },
+    {
+      "path": "data/published-readings.json",
+      "artifact_time_field": "manifest_time",
+      "artifact_time": "2026-12-25T23:37:30Z",
+      "sha256": "8f3ba968418ce2e0972898303f4dc91742531ab613f2a80fd16eeecf0e3d796c",
+      "verified_at": "2026-12-25T23:37:30Z",
+      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
+    }
+  ]
+}

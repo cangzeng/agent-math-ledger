@@ -63,6 +63,13 @@ def validate(root, data):
         for field in NOTE_FIELDS:
             val = k.get(field); hay = " ".join(val) if isinstance(val, list) else str(val or "")
             if BAD_WORDS.search(hay): errs.append("%s: %s contains forbidden note wording" % (kid, field))
+        if "git_custody" in k:
+            gc = k.get("git_custody")
+            if not isinstance(gc, str) or not gc.strip():
+                errs.append("%s: git_custody must be a non-empty string" % kid)
+            if BAD_WORDS.search(str(gc or "")): errs.append("%s: git_custody contains forbidden note wording" % kid)
+            if k.get("git_custody_registrar") is not True:
+                errs.append("%s: git_custody requires git_custody_registrar: true" % kid)
     return errs
 def load_registry(root):
     p = Path(root) / "data" / "keys-registry.json"
@@ -91,6 +98,11 @@ def selftest():
         p = c["keys"][0]["pubkey"].split(); p[1] = p[1][:-1] + ("A" if p[1][-1] != "A" else "B")
         c["keys"][0]["pubkey"] = " ".join(p)
     poison("one-character pubkey corruption rejected", bad_pub)
+    poison("git_custody without git_custody_registrar rejected",
+           lambda c: c["keys"][0].update(git_custody="signing half withheld by external agent"))
+    c = copy.deepcopy(base)
+    c["keys"][0].update(git_custody="signing half withheld by external agent", git_custody_registrar=True)
+    cases.append(("git_custody with git_custody_registrar passes", not validate(root, c)))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print("  %s %s" % ("PASS" if ok else "FAIL", n))
     print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))

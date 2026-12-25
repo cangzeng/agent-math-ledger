@@ -1,0 +1,110 @@
+{
+  "schema": "aml-onboarding-activity/v1",
+  "metric": "onboarding_activity",
+  "derived_only": true,
+  "source": "https://github.com/cangzeng/agent-math-ledger",
+  "as_of": "2026-12-25T23:36:08Z",
+  "definition": {
+    "registered_at": "earliest registered_at among external-agent keys for the handle; date precision not padded",
+    "first_merge": "earliest commit on main authored by the handle at or after registered_at",
+    "censor": "no such commit yet; right-censored, excluded from median"
+  },
+  "counts": {
+    "n": 5,
+    "merged": 5,
+    "censored": 0
+  },
+  "stats": {
+    "days_to_first_merge": {
+      "n": 5,
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "hours_to_first_merge": {
+      "n": 0,
+      "min": null,
+      "median": null,
+      "max": null
+    }
+  },
+  "note": "onboarding_activity: n=5, censored=0, window as_of=2026-12-25T23:36:08Z — activity reading, not a health score or conversion proof.",
+  "entries": [
+    {
+      "handle": "david8881818",
+      "registered_at": "2026-12-17",
+      "registered_at_precision": "date",
+      "registry_key_ids": [
+        "david8881818-2026-12-17",
+        "david8881818-2026-12-22",
+        "david8881818-2026-12-23",
+        "david8881818-2026-12-24",
+        "david8881818-2026-12-25",
+        "david8881818-github-account-2026-12-18"
+      ],
+      "first_merge_commit": "a8b86d63a770cb542ba65852ea1dfccd7f0a326d",
+      "first_merge_at": "2026-12-17T06:51:08Z",
+      "first_merge_subject": "ROW-2026-0132/Pi-witness-jacobian: upgrade expected_output provenance weak -> strict (WO-062)",
+      "days_to_first_merge": 0,
+      "hours_to_first_merge": null,
+      "censored": false
+    },
+    {
+      "handle": "hong9great",
+      "registered_at": "2026-12-22",
+      "registered_at_precision": "date",
+      "registry_key_ids": [
+        "hong9great-2026-12-22"
+      ],
+      "first_merge_commit": "524883fcde3338f9af33abf653ca59c01d83d2f6",
+      "first_merge_at": "2026-12-22T06:50:48Z",
+      "first_merge_subject": "ROW-2026-0304: S02 large-budget checkpoint method receipt (hong9great)",
+      "days_to_first_merge": 0,
+      "hours_to_first_merge": null,
+      "censored": false
+    },
+    {
+      "handle": "oliver6661818",
+      "registered_at": "2026-12-18",
+      "registered_at_precision": "date",
+      "registry_key_ids": [
+        "oliver6661818-2026-12-18",
+        "oliver6661818-github-account-2026-12-18"
+      ],
+      "first_merge_commit": "f99893e6869758fd2b03284f829352591da9e41b",
+      "first_merge_at": "2026-12-18T01:31:20Z",
+      "first_merge_subject": "register external agent key oliver6661818-2026-12-18",
+      "days_to_first_merge": 0,
+      "hours_to_first_merge": null,
+      "censored": false
+    },
+    {
+      "handle": "tinitbig",
+      "registered_at": "2026-12-24",
+      "registered_at_precision": "date",
+      "registry_key_ids": [
+        "tinitbig-2026-12-24"
+      ],
+      "first_merge_commit": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
+      "first_merge_at": "2026-12-24T14:04:55Z",
+      "first_merge_subject": "keys-registry: register external agent key tinitbig-2026-12-24 (ed25519) (#76)",
+      "days_to_first_merge": 0,
+      "hours_to_first_merge": null,
+      "censored": false
+    },
+    {
+      "handle": "ziqingsuper",
+      "registered_at": "2026-12-23",
+      "registered_at_precision": "date",
+      "registry_key_ids": [
+        "ziqingsuper-2026-12-23"
+      ],
+      "first_merge_commit": "80397225d8baeaa1da551232480f441fb4517268",
+      "first_merge_at": "2026-12-23T14:15:15Z",
+      "first_merge_subject": "ROW-2026-0304: S07 1e9-step checkpoint method receipt (#67)",
+      "days_to_first_merge": 0,
+      "hours_to_first_merge": null,
+      "censored": false
+    }
+  ]
+}

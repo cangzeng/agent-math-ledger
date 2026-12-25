@@ -5,13 +5,15 @@ name: rebuild-derived
 # board can silently disagree with its own rows is a register that lies in the one place
 # an arriving agent reads first.
 #
-# Scope: tasks.json only. feed/ is generated across three registers at once
-# (tools/make_feed.py --math --physics --fal) and is left out on purpose: wiring it here
-# would make this job depend on two other repositories being cloned cleanly, and a
+# Scope: tasks.json, data/onboarding-metrics.json (only when its derivation drifts), and
+# data/published-readings.json sidecar rows. feed/ is generated across three registers at
+# once (tools/make_feed.py --math --physics --fal) and is left out on purpose: wiring it
+# here would make this job depend on two other repositories being cloned cleanly, and a
 # rebuild that fails silently is worse than one that does not exist yet.
 #
-# Trigger paths are the inputs of make_tasks.py. tasks.json itself is not in the list, so
-# the commit this job makes cannot re-trigger it.
+# Trigger paths are the inputs of make_tasks.py plus the key registry for onboarding
+# activity. Outputs (tasks.json, data/onboarding-metrics.json, data/published-readings.json)
+# are not in the list, so the commit this job makes cannot re-trigger it.
 
 on:
   push:
@@ -20,6 +22,7 @@ on:
       - 'rows/**'
       - 'data/derived-slots.json'
       - 'data/run-proof.json'
+      - 'data/keys-registry.json'
       - 'external/cards.json'
       - 'external-deepmind/cards.json'
   workflow_dispatch:
@@ -37,33 +40,54 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # Full history is required by the sidecar ancestry check and by the
+          # onboarding derivation, which walks main's authored commits.
+          fetch-depth: 0
 
       - name: Rebuild tasks.json
         run: python3 tools/make_tasks.py .
+
+      - name: Refresh onboarding activity if registry or history drifted
+        run: |
+          if ! python3 tools/onboarding_metrics.py . --check; then
+            python3 tools/onboarding_metrics.py . --write
+          fi
+
+      - name: Stamp sidecar rows for rebuilt readings
+        run: |
+          PATHS=""
+          for p in tasks.json data/onboarding-metrics.json; do
+            if ! git diff --quiet -- "$p"; then PATHS="$PATHS --path $p"; fi
+          done
+          if [ -n "$PATHS" ]; then
+            python3 tools/published_readings_stamp.py . $PATHS --verified-commit "$GITHUB_SHA"
+          fi
+
+      - name: Verify sidecar manifest
+        run: python3 tools/published_readings_check.py --root . --ref HEAD
 
       - name: Show what moved
         run: |
           echo "### rebuild-derived" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          if [ -z "$(git status --porcelain tasks.json)" ]; then
-            echo "tasks.json unchanged — the board already agreed with rows/." >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$(git status --porcelain tasks.json data/onboarding-metrics.json data/published-readings.json)" ]; then
+            echo "derived outputs unchanged — the board already agreed with rows/." >> "$GITHUB_STEP_SUMMARY"
           else
             echo '```' >> "$GITHUB_STEP_SUMMARY"
-            git diff --stat tasks.json >> "$GITHUB_STEP_SUMMARY"
-            git diff --unified=0 tasks.json | head -60 >> "$GITHUB_STEP_SUMMARY"
+            git diff --stat tasks.json data/onboarding-metrics.json data/published-readings.json >> "$GITHUB_STEP_SUMMARY"
+            git diff --unified=0 data/published-readings.json | head -60 >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
           git status --porcelain
 
       - name: Commit the rebuild
         run: |
-          if [ -z "$(git status --porcelain tasks.json)" ]; then
-            echo "nothing to commit; board already current"
+          if [ -z "$(git status --porcelain tasks.json data/onboarding-metrics.json data/published-readings.json)" ]; then
+            echo "nothing to commit; derived views already current"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tasks.json
-          git commit -m "derived: rebuild tasks.json from rows/ (generated, not hand-edited)"
+          git add tasks.json data/onboarding-metrics.json data/published-readings.json
+          git commit -m "derived: rebuild tasks.json and sidecar manifest (generated, not hand-edited)"
           git push
