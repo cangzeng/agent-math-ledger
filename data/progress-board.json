@@ -23,7 +23,17 @@
     "actors": 2,
     "events_total": 34,
     "events_scored": 18,
-    "progress_total": 34
+    "progress_total": 34,
+    "memos_filed": 0,
+    "pins_ratified": 0
+  },
+  "seat_visibility": {
+    "source": "data/formalization-seats.json",
+    "pins_source": "data/formalization-pins.json",
+    "zero_weight": true,
+    "left_join": "seats with a filed memo LEFT JOIN pins on raw proposal_sha256; only PINNED seats count pins_ratified; PRE_PINNED/pre-mechanism pins with no memo seat (0209) are excluded",
+    "memos_filed_total": 0,
+    "pins_ratified_total": 0
   },
   "actors": [
     {
@@ -53,6 +63,8 @@
         "MAPPER": 13,
         "SPLIT-ENGINEER": 1
       },
+      "memos_filed": 0,
+      "pins_ratified": 0,
       "rank": 1
     },
     {
@@ -82,6 +94,8 @@
         "MAPPER": 3,
         "SPLIT-ENGINEER": 1
       },
+      "memos_filed": 0,
+      "pins_ratified": 0,
       "rank": 2
     }
   ],

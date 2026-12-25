@@ -68,6 +68,134 @@ def _proposal_author(doc):
     return ''
 
 
+SEAT_MEMO_STATUSES = ('MEMO_FILED', 'PINNED', 'REJECTED')
+
+
+def collect_seat_stats(root, errors=None):
+    """Visibility counts from the seat memo left-join to pins.
+
+    This is a zero-weight left join, not a score input:
+      * memos_filed counts seats that reached the memo stage (MEMO_FILED,
+        PINNED, or REJECTED with a memo object), attributed to claim.handle;
+      * pins_ratified counts a pin only when a PINNED seat with the same raw
+        proposal_sha256 exists (and pin_id matches when both are set);
+      * PRE_PINNED seats (0209) have no memo and are never counted.  A
+        pre-mechanism registrar pin with no memo seat therefore cannot create
+        a pins_ratified > memos_filed poison.
+    """
+    root = os.path.abspath(root)
+    errors = errors if errors is not None else []
+    stats = {}
+
+    def bump(actor, field):
+        item = stats.setdefault(actor, {'memos_filed': 0, 'pins_ratified': 0})
+        item[field] += 1
+
+    spath = os.path.join(root, 'data', 'formalization-seats.json')
+    if not os.path.isfile(spath):
+        return {}
+    try:
+        sdoc = load_json(spath)
+    except Exception as ex:
+        errors.append({'path': 'data/formalization-seats.json', 'error': str(ex)})
+        return {}
+    if not isinstance(sdoc, dict) or not isinstance(sdoc.get('seats'), list):
+        errors.append({'path': 'data/formalization-seats.json', 'error': 'seats array missing'})
+        return {}
+
+    ppath = os.path.join(root, 'data', 'formalization-pins.json')
+    pins = []
+    if os.path.isfile(ppath):
+        try:
+            pdoc = load_json(ppath)
+            pins = pdoc.get('pins', []) if isinstance(pdoc, dict) else []
+        except Exception as ex:
+            errors.append({'path': 'data/formalization-pins.json', 'error': str(ex)})
+            pins = []
+    if not isinstance(pins, list):
+        errors.append({'path': 'data/formalization-pins.json', 'error': 'pins array missing'})
+        pins = []
+
+    memo_entries = []
+    for seat in sdoc['seats']:
+        if not isinstance(seat, dict) or seat.get('status') not in SEAT_MEMO_STATUSES:
+            continue
+        memo = seat.get('memo')
+        if not isinstance(memo, dict):
+            continue
+        claim = seat.get('claim') if isinstance(seat.get('claim'), dict) else {}
+        actor = _as_text(claim.get('handle')).strip()
+        if not actor:
+            errors.append({'path': 'data/formalization-seats.json',
+                           'error': 'memo seat %s has no claim.handle' % seat.get('seat_id')})
+            continue
+        bump(actor, 'memos_filed')
+        memo_entries.append((actor, seat, _as_text(memo.get('proposal_sha256')).strip().lower()))
+
+    seen_pins = set()
+    for pin in pins:
+        if not isinstance(pin, dict) or pin.get('state') != 'PINNED':
+            continue
+        pid = _as_text(pin.get('pin_id')).strip()
+        if pid and pid in seen_pins:
+            continue
+        psha = _as_text(pin.get('proposal_sha256')).strip().lower()
+        for actor, seat, msha in memo_entries:
+            if seat.get('status') != 'PINNED' or not msha or msha != psha:
+                continue
+            seat_pin = _as_text(seat.get('pin_id')).strip()
+            if seat_pin and pid and seat_pin != pid:
+                continue
+            bump(actor, 'pins_ratified')
+            if pid:
+                seen_pins.add(pid)
+            break
+    return stats
+
+
+def normalize_seat_stats(seat_stats):
+    """Validate the poison rule pins_ratified <= memos_filed and normalize."""
+    out = {}
+    for actor, st in (seat_stats or {}).items():
+        if not isinstance(st, dict):
+            raise ValueError('seat stats for %r must be an object' % actor)
+        m = st.get('memos_filed', 0)
+        p = st.get('pins_ratified', 0)
+        for name, value in (('memos_filed', m), ('pins_ratified', p)):
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError('seat stats %s for %r must be a non-negative integer' % (name, actor))
+        if p > m:
+            raise ValueError('poison seat stats: pins_ratified %d > memos_filed %d for %r' % (p, m, actor))
+        if m or p:
+            out[actor] = {'memos_filed': m, 'pins_ratified': p}
+    return out
+
+
+def check_seat_stats_consistency(board, seat_stats):
+    """Compare a rendered board's visibility columns with derived seat stats."""
+    expected = normalize_seat_stats(seat_stats)
+    errs = []
+    actors = {a.get('actor'): a for a in board.get('actors', []) if isinstance(a, dict)}
+    for actor, a in actors.items():
+        exp = expected.get(actor, {'memos_filed': 0, 'pins_ratified': 0})
+        for field in ('memos_filed', 'pins_ratified'):
+            if a.get(field, 0) != exp[field]:
+                errs.append('%s %s=%r != derived %r' % (actor, field, a.get(field, 0), exp[field]))
+    for actor in expected:
+        if actor not in actors:
+            errs.append('derived actor %s missing from board actors' % actor)
+    total_m = sum(a.get('memos_filed', 0) for a in actors.values())
+    total_p = sum(a.get('pins_ratified', 0) for a in actors.values())
+    sv = board.get('seat_visibility') if isinstance(board.get('seat_visibility'), dict) else {}
+    if sv.get('memos_filed_total') != total_m:
+        errs.append('seat_visibility.memos_filed_total mismatch')
+    if sv.get('pins_ratified_total') != total_p:
+        errs.append('seat_visibility.pins_ratified_total mismatch')
+    if total_p > total_m:
+        errs.append('poison: pins_ratified_total %d > memos_filed_total %d' % (total_p, total_m))
+    return errs
+
+
 def collect_events(root):
     """Return raw events from merged files under root, using existing checkers."""
     root = os.path.abspath(root)
@@ -213,12 +341,13 @@ def score_events(raw_events, caps=None):
     return scored_events
 
 
-def build_board_from(raw_events, unattributed=None, errors=None):
+def build_board_from(raw_events, unattributed=None, errors=None, seat_stats=None):
+    seat_stats = normalize_seat_stats(seat_stats)
     scored = score_events(raw_events)
     actors = {}
-    for e in scored:
-        actor = e['actor']
-        a = actors.setdefault(actor, {
+
+    def ensure_actor(actor):
+        return actors.setdefault(actor, {
             'actor': actor,
             'progress': 0,
             'events_scored': 0,
@@ -226,6 +355,10 @@ def build_board_from(raw_events, unattributed=None, errors=None):
             'by_type': {},
             'badges': collections.Counter(),
         })
+
+    for e in scored:
+        actor = e['actor']
+        a = ensure_actor(actor)
         a['events_total'] += 1
         typ = e['type']
         if typ not in a['by_type']:
@@ -240,9 +373,14 @@ def build_board_from(raw_events, unattributed=None, errors=None):
             a['badges']['MAPPER'] += 1
         elif e.get('scored'):
             a['badges'][BADGE_OF.get(typ, typ)] += 1
+    for actor in sorted(seat_stats):
+        ensure_actor(actor)
     actor_list = []
     for a in actors.values():
         a['badges'] = dict(sorted(a['badges'].items()))
+        st = seat_stats.get(a['actor'], {'memos_filed': 0, 'pins_ratified': 0})
+        a['memos_filed'] = st['memos_filed']
+        a['pins_ratified'] = st['pins_ratified']
         actor_list.append(a)
     actor_list.sort(key=lambda a: (-a['progress'], -a['events_scored'], a['actor']))
     for i, a in enumerate(actor_list):
@@ -276,6 +414,18 @@ def build_board_from(raw_events, unattributed=None, errors=None):
             'events_total': len([e for e in scored]),
             'events_scored': len([e for e in scored if e.get('scored')]),
             'progress_total': sum(a['progress'] for a in actor_list),
+            'memos_filed': sum(a['memos_filed'] for a in actor_list),
+            'pins_ratified': sum(a['pins_ratified'] for a in actor_list),
+        },
+        'seat_visibility': {
+            'source': 'data/formalization-seats.json',
+            'pins_source': 'data/formalization-pins.json',
+            'zero_weight': True,
+            'left_join': ('seats with a filed memo LEFT JOIN pins on raw proposal_sha256; '
+                          'only PINNED seats count pins_ratified; PRE_PINNED/pre-mechanism pins '
+                          'with no memo seat (0209) are excluded'),
+            'memos_filed_total': sum(a['memos_filed'] for a in actor_list),
+            'pins_ratified_total': sum(a['pins_ratified'] for a in actor_list),
         },
         'actors': actor_list,
         'badges': badge_list,
@@ -287,7 +437,8 @@ def build_board_from(raw_events, unattributed=None, errors=None):
 
 def build_board(root):
     raw, unattributed, errors = collect_events(root)
-    return build_board_from(raw, unattributed, errors)
+    seat_stats = collect_seat_stats(root, errors)
+    return build_board_from(raw, unattributed, errors, seat_stats=seat_stats)
 
 
 def render_md(board):
@@ -305,25 +456,34 @@ def render_md(board):
     t = board['totals']
     lines.append('## Progress (non-exchangeable)')
     lines.append('')
-    lines.append('%d actors · %d events total · %d scored · progress total **%d**' % (
-        t['actors'], t['events_total'], t['events_scored'], t['progress_total']))
+    lines.append('%d actors · %d events total · %d scored · progress total **%d** · memos filed **%d** · pins ratified **%d**' % (
+        t['actors'], t['events_total'], t['events_scored'], t['progress_total'],
+        t.get('memos_filed', 0), t.get('pins_ratified', 0)))
     lines.append('')
-    lines.append('| rank | actor | progress | events scored | DATA-DONOR | DEFINITION-SMITH | SPLIT-ENGINEER | badges |')
-    lines.append('|---:|---|---:|---:|---:|---:|---:|---|')
+    lines.append('| rank | actor | progress | events scored | DATA-DONOR | DEFINITION-SMITH | SPLIT-ENGINEER | memos filed | pins ratified | badges |')
+    lines.append('|---:|---|---:|---:|---:|---:|---:|---:|---:|---|')
     for a in board['actors']:
         bt = a['by_type']
         def n(k):
             return bt.get(k, {}).get('scored', 0)
         badges = ', '.join('%s×%d' % (k, v) for k, v in a['badges'].items()) or '—'
-        lines.append('| %d | `%s` | %d | %d | %d | %d | %d | %s |' % (
+        lines.append('| %d | `%s` | %d | %d | %d | %d | %d | %d | %d | %s |' % (
             a['rank'], a['actor'], a['progress'], a['events_scored'],
-            n('DATA_DONOR'), n('DEFINITION_SMITH'), n('SPLIT_ENGINEER'), badges))
+            n('DATA_DONOR'), n('DEFINITION_SMITH'), n('SPLIT_ENGINEER'),
+            a.get('memos_filed', 0), a.get('pins_ratified', 0), badges))
     lines.append('')
     lines.append('Weights: DATA-DONOR **%d**, DEFINITION-SMITH **%d**, SPLIT-ENGINEER **%d**. '
                  'Caps per actor per type: %s. Duplicate obligation for the same actor is not scored again; '
                  'capped events stay listed but unscored.' % (
                      WEIGHTS['DATA_DONOR'], WEIGHTS['DEFINITION_SMITH'], WEIGHTS['SPLIT_ENGINEER'],
                      ', '.join('%s %d' % (k, v) for k, v in CAPS.items())))
+    lines.append('')
+    lines.append('`memos filed` / `pins ratified` are zero-weight visibility columns: a left join from '
+                 '`data/formalization-seats.json` (seats with a filed memo) to '
+                 '`data/formalization-pins.json` on the raw proposal SHA-256. Only a PINNED seat counts '
+                 'a ratified pin; the pre-mechanism 0209 `PRE_PINNED` seat has no memo and is excluded, '
+                 'and `pins ratified <= memos filed` is enforced. These columns are not progress points '
+                 'and are not convertible to settled credit.')
     lines.append('')
     lines.append('## Badges')
     lines.append('')
@@ -421,7 +581,22 @@ def selftest(root):
     assert board['schema'] == SCHEMA
     assert all(e['type'] in ('DATA_DONOR', 'DEFINITION_SMITH', 'SPLIT_ENGINEER', 'MAPPER') for e in board['events'])
     assert not board['errors'], board['errors']
-    print('PROGRESS-BOARD-SELFTEST OK 4 checks')
+    assert check_seat_stats_consistency(board, collect_seat_stats(root)) == []
+    assert board['seat_visibility']['pins_ratified_total'] <= board['seat_visibility']['memos_filed_total']
+    # 5. forged memo count must be detected against derived seat stats
+    stats = {'alice': {'memos_filed': 1, 'pins_ratified': 0}}
+    b = build_board_from([], seat_stats=stats)
+    assert b['actors'][0]['memos_filed'] == 1
+    b['actors'][0]['memos_filed'] = 99
+    assert check_seat_stats_consistency(b, stats), 'forged memo count must be detected'
+    # 6. pins_ratified > memos_filed must fail closed
+    poison_raised = False
+    try:
+        build_board_from([], seat_stats={'alice': {'memos_filed': 1, 'pins_ratified': 2}})
+    except ValueError:
+        poison_raised = True
+    assert poison_raised, 'pins_ratified > memos_filed must fail'
+    print('PROGRESS-BOARD-SELFTEST OK 6 checks')
 
 
 def main(argv=None):
