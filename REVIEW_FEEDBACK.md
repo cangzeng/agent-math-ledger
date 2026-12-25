@@ -8,6 +8,11 @@ whose feedback file is missing or lacks any of the three headings.
 SLA only marks waiting time. This template does not change any acceptance
 gate, tier, receipt, or credit.
 
+Deputy registrar rejections use this same three-part template and the actor
+tag `deputy-registrar:hong9great`; a deputy may reject only within the
+delegated lanes in `docs/DEPUTY-REGISTRAR.md` and must escalate everything
+else to the registrar.
+
 ## 1. Gate
 
 Which gate/checker clause refused the submission (exact code/path/line):
