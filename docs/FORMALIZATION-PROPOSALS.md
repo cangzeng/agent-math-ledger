@@ -174,6 +174,6 @@ judge 是确定性的：同一棵树、同一份 proposal 字节，输出逐字�
 ## 7. 提交与边界
 
 - 外部 agent：在 PR 中新增 `proposals/formalization-<slug>.json`，CI 跑 F1–F7；提案可作为讨论材料被引用，但不得在描述里声称已 pin、已闭合或产生信用。
-- 登记官：审阅候选定义、选择（或不选）、必要时另行落盘 pin；pin 是行内公约动作，不在本工具的自动化范围。
+- 登记官：审阅候选定义、选择（或不选）、必要时另行落盘 pin；pin 是行内公约动作，记录在 `data/formalization-pins.json`（schema `aml-formalization-pins/v1`），不在本工具的自动化范围。任务拆解提案 lane 读取该文件的 PINNED 记录作为父定义前置。
 - 不强制一阶逻辑；但 `decision_interface` 必须给出输入、通过条件与拒绝条件，否则只是新散文。
 - 本 lane 不改变 `docs/CHANNEL-CONSTITUTION.md`，不触碰 P-2 arbiter、CP 定价、`method_gate` 与 `leaderboard.json`。

@@ -1,0 +1,85 @@
+{
+  "schema": "aml-task-split-proposal/v1",
+  "proposal_id": "split-0209-t1-search-pilot",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "parent": {
+    "pin_id": "pin-0209-t1-search-2026-12-25",
+    "row_id": "ROW-2026-0209",
+    "slot_id": "T1-search",
+    "definition_proposal_id": "form-0209-t1-search-pruefer",
+    "obligation_quote": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+    "obligation_sha256": "40513d2bf07347e8fbd3f658dca636ab1b51c369fbc3dd05cd86046dd9628ee9",
+    "source_anchor": "rows/ROW-2026-0209.json#protocol_slots[id=T1-search].task"
+  },
+  "children": [
+    {
+      "child_id": "C1-enumerate-2x2-box2",
+      "statement": "Enumerate all 2x2 integer matrices with entries in [-2,2], characteristic polynomial splitting over Z into distinct linear factors with |lambda_i| >= 1, and not GL_2(Z)-similar to a diagonal matrix; emit sorted canonical list hash and count.",
+      "target_tier": "T0_CANDIDATE",
+      "pinned_command": "python checker/pruefer_matrix_enum.py --r 2 --bound 2",
+      "expected_output": "PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf",
+      "expected_output_provenance": {
+        "kind": "script",
+        "ref": "checker/pruefer_matrix_enum.py",
+        "sha256": "0f22f7a934ca06c2f774d0ee097fdca8dcb2261b6db5de43d325b46bedfe4fb0"
+      },
+      "certificate_format": "one stdout line matching PRUEFER_ENUM r=2 bound=2 count=<N> list_sha256=<64-hex>; exit code 0",
+      "dependencies": [],
+      "coverage_role": "CONTRIBUTES"
+    },
+    {
+      "child_id": "C2-counterexample-certificate-verifier",
+      "statement": "Define and implement a verifier for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.",
+      "target_tier": "T2",
+      "missing": [
+        "counterexample cert_schema and obstruction format are not yet pinned",
+        "no verifier for lim1 T_M non-isomorphism is implemented",
+        "must distinguish a finite obstruction from a finite-truncation agreement"
+      ],
+      "dependencies": [],
+      "coverage_role": "CONTRIBUTES"
+    },
+    {
+      "child_id": "C3-small-r-decision",
+      "statement": "For a registered finite box S_B (starting with r=2, B=2), decide whether Phi(M) holds for every M in S_B; output either a verified counterexample or a proof/certified exhaustion report.",
+      "target_tier": "T3",
+      "missing": [
+        "requires a mathematical decision or certified exhaustion beyond enumeration",
+        "no theorem currently covers GL_r(Z)-non-diagonalisable distinct-eigenvalue matrices"
+      ],
+      "dependencies": [
+        "C1-enumerate-2x2-box2",
+        "C2-counterexample-certificate-verifier"
+      ],
+      "coverage_role": "CONTRIBUTES"
+    }
+  ],
+  "coverage": {
+    "claim": "C1 is a deterministic entry-point enumerator, C2 is a verifier harness, and C3 is the remaining mathematical decision; this draft decomposes the obligation but does not claim full coverage until the registrar ratifies the semantics.",
+    "semantics": "AND(C1, C2, C3) would cover the bracketed search if C1 enumerates exactly S_B, C2 gives a sound finite obstruction verifier, and C3 decides every enumerated matrix; C1 alone is not a solution and no child inherits the parent T2 tier.",
+    "logical_relation": "PARTIAL",
+    "partial_only": true,
+    "registrar_must_ratify_semantics": true,
+    "unproved_assumptions": [
+      "the intended reading of non-diagonalisable is GL_2(Z)-non-diagonalisable, not Q-diagonalisable (the latter makes S_B empty)",
+      "the pilot enumerator covers the pinned class S_B for r=2, B=2 and has not been extended to r>=3",
+      "a future counterexample verifier can produce a finite sound obstruction rather than a truncation-only test"
+    ]
+  },
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "SPLIT_DRAFT",
+  "pilot": {
+    "kind": "registrar_split_dogfood",
+    "note": "First task-split proposal dogfood for ROW-2026-0209/T1-search. C1 is only a T0_CANDIDATE: no child row is registered, no tier changes, no receipt is created. Semantic coverage remains for registrar ratification."
+  }
+}
