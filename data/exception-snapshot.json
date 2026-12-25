@@ -1,21 +1,21 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T00:24:18Z",
+  "as_of": "2026-12-25T01:27:17Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "8c3c48de6c0dcdcb6f14eca20db7571e06e098fdf36e85d4590e3860c25991ac",
+    "pinned_input_sha256": "3cb07bd3f64cc1f46bb463089b1967335e0885e93daca28ccca90a3121843ddf",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 4,
+    "open_pr_total": 5,
     "open_pr_by_class": {
-      "R1": 2,
-      "R2": 0,
+      "R1": 4,
+      "R2": 1,
       "R3": 0,
-      "R4": 2,
+      "R4": 0,
       "R5": 0,
       "R6": 0,
       "R7": 0,
@@ -25,12 +25,13 @@
     "open_issue_by_class": {
       "N1": 1
     },
-    "proposal_total": 6,
+    "proposal_total": 7,
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
       "X1": 1,
-      "A0": 3
+      "A0": 3,
+      "P0": 1
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -43,24 +44,45 @@
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
-      "number": 75,
-      "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
-      "author": "hong9great",
+      "number": 83,
+      "title": "EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
+      "author": "oliver6661818",
       "is_draft": false,
       "mergeable": "MERGEABLE",
       "merge_state": "UNSTABLE",
-      "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
+      "head_sha": "fc24c8438682f1fbfdb8cb6db494bee7d45d2c01",
       "labels": [
         "human-queue"
       ],
       "files": [
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+        "data/exception-snapshot-input.json",
+        "data/exception-snapshot.json",
+        "docs/EXCEPTION-SNAPSHOT.md",
+        "external-deepmind/cards.json",
+        "external-deepmind/cards/EXT-FC-0066.json",
+        "external-deepmind/pages/EXT-FC-0066.md",
+        "submissions/EXT-FC-0066/Statement.lean",
+        "submissions/EXT-FC-0066/judge.json",
+        "submissions/EXT-FC-0066/lakefile.lean",
+        "submissions/EXT-FC-0066/lean-toolchain",
+        "submissions/EXT-FC-0066/origin.json",
+        "submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
+        "submissions/ROW-2026-0304/method-costas-t0-selftest/judge.json",
+        "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
+        "tasks.json"
       ],
       "checks": [
+        {
+          "name": "audit-and-overlay",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
         {
           "name": "lean-s2",
           "status": "COMPLETED",
@@ -68,13 +90,13 @@
         },
         {
           "name": "method-gate",
-          "status": "IN_PROGRESS",
-          "conclusion": ""
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
         },
         {
           "name": "pre-gate",
           "status": "COMPLETED",
-          "conclusion": "SUCCESS"
+          "conclusion": "FAILURE"
         },
         {
           "name": "structure",
@@ -82,56 +104,17 @@
           "conclusion": "SUCCESS"
         }
       ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=IN_PROGRESS/-, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R4",
-      "class_label": "检查/合并状态待完成",
-      "blocker": "待完成检查：method-gate: IN_PROGRESS",
-      "action": "等待 CI 完成 + 1 次判词",
-      "cost": "1 次 CI 完成 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": [
-        "method-gate: IN_PROGRESS"
-      ]
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 80,
-      "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
-      "author": "cangzeng",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
-      "labels": [],
-      "files": [
-        "checker/cap_set_f3_8.py",
-        "data/admissibility-audit.json",
-        "data/run-proof.json",
-        "feed/agent-math.json",
-        "feed/index.json",
-        "feed/math.json",
-        "rows/ROW-2026-0398.json",
-        "tasks.json"
+      "checks_text": "audit-and-overlay=COMPLETED/SUCCESS, gate=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS",
+      "class_id": "R2",
+      "class_label": "检查/规则阻塞",
+      "blocker": "失败检查：method-gate: FAILURE；pre-gate: FAILURE",
+      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
+      "cost": "1 次作者改写 + 1 次 CI 复跑",
+      "failed_checks": [
+        "method-gate: FAILURE",
+        "pre-gate: FAILURE"
       ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "IN_PROGRESS",
-          "conclusion": ""
-        }
-      ],
-      "checks_text": "gate=IN_PROGRESS/-",
-      "class_id": "R4",
-      "class_label": "检查/合并状态待完成",
-      "blocker": "待完成检查：gate: IN_PROGRESS",
-      "action": "等待 CI 完成 + 1 次判词",
-      "cost": "1 次 CI 完成 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": [
-        "gate: IN_PROGRESS"
-      ]
+      "pending_checks": []
     },
     {
       "repo_key": "physics",
@@ -172,6 +155,57 @@
       "labels": [],
       "files": [
         "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
+      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "physics",
+      "repo": "cangzeng/agent-physics-ledger",
+      "number": 28,
+      "title": "PHY-0056/measure - external clean-clone reproduction receipt",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/28",
+      "author": "oliver6661818",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "afb85dc33974aafb898fb2e2896cdb9bf57dcd05",
+      "labels": [],
+      "files": [
+        "docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-25.md"
+      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "falsification",
+      "repo": "cangzeng/falsification-ledger",
+      "number": 25,
+      "title": "FAL-0015: fill threshold_recompute_receipt slot (external)",
+      "url": "https://github.com/cangzeng/falsification-ledger/pull/25",
+      "author": "oliver6661818",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "70207395d5ced38f0d56d3898547c50684cddbb4",
+      "labels": [],
+      "files": [
+        "receipts/FAL-0015-threshold-recompute-2026-12-25.json",
+        "rows/FAL-0015.json"
       ],
       "checks": [],
       "checks_text": "无 check",
@@ -281,6 +315,19 @@
       "blocker": "正式行已存在；不是开放草稿",
       "action": "保留归档 / 不计债",
       "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/formalization-ROW-2026-0002-D2.json",
+      "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
     }
   ],
   "backlog": {

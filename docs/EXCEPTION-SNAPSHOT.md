@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-25T00:24:18Z`
-> pinned input sha256: `8c3c48de6c0dcdcb6f14eca20db7571e06e098fdf36e85d4590e3860c25991ac`
+> as_of: `2026-12-25T01:27:17Z`
+> pinned input sha256: `3cb07bd3f64cc1f46bb463089b1967335e0885e93daca28ccca90a3121843ddf`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,11 +12,11 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 4 |
-| R1 可合并外部收据 | 2 |
-| R2 检查/规则阻塞 | 0 |
+| 开放 PR 合计 | 5 |
+| R1 可合并外部收据 | 4 |
+| R2 检查/规则阻塞 | 1 |
 | R3 密钥登记类 | 0 |
-| R4 检查/合并状态待完成 | 2 |
+| R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
 | R6 合并冲突 | 0 |
 | R7 合并保护阻塞 | 0 |
@@ -28,18 +28,19 @@
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
 | A0 已落行归档提案 | 3 |
-| P0 其他提案文件 | 0 |
+| P0 其他提案文件 | 1 |
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（4 件）
+## 1. 当前开放 PR（5 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R4 检查/合并状态待完成 | math #75 `ROW-2026-0304: S03 1e9-step megacheckpoint method receipt` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=IN_PROGRESS/-, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 待完成检查：method-gate: IN_PROGRESS | 等待 CI 完成 + 1 次判词 | 1 次 CI 完成 + 1 次判词 |
-| R4 检查/合并状态待完成 | math #80 `row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof` | open / MERGEABLE / UNSTABLE；gate=IN_PROGRESS/- | 待完成检查：gate: IN_PROGRESS | 等待 CI 完成 + 1 次判词 | 1 次 CI 完成 + 1 次判词 |
+| R2 检查/规则阻塞 | math #83 `EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt` | open / MERGEABLE / UNSTABLE；audit-and-overlay=COMPLETED/SUCCESS, gate=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE；pre-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
 | R1 可合并外部收据 | physics #26 `PHY-0057/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #27 `PHY-0059/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | physics #28 `PHY-0056/measure - external clean-clone reproduction receipt` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | falsification #25 `FAL-0015: fill threshold_recompute_receipt slot (external)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（1 件）
 
@@ -47,7 +48,7 @@
 |---|---|---|---|
 | N1 锚点 issue（Ledger effect: none） | math #5 `day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)` | 可选：保留为时间戳，或按锚点关闭 | 0 行状态影响 |
 
-## 3. 提案与草稿（6 个文件）
+## 3. 提案与草稿（7 个文件）
 
 | 类 | 文件 | 实测状态 | 说明 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -57,6 +58,7 @@
 | A0 已落行归档提案 | `proposals/ROW-2026-0130.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | A0 已落行归档提案 | `proposals/ROW-2026-0131.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 
 ## 4. 锚点、状态漂移与冻结包
 

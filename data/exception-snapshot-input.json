@@ -1,36 +1,57 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T00:24:18Z",
+  "captured_at": "2026-12-25T01:27:17Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
-      "head_committed_at": "2026-12-25T00:23:53Z",
+      "head_sha": "f4b482fd1418529b8ccdca4880b621d406aa65a6",
+      "head_committed_at": "2026-12-25T01:26:52Z",
       "open_prs": [
         {
-          "number": 75,
-          "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
-          "author": "hong9great",
+          "number": 83,
+          "title": "EXT-FC-0066 S1-only ARTIFACT_STATED + ROW-2026-0304 T0 method receipt",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
+          "author": "oliver6661818",
           "is_draft": false,
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "UNSTABLE",
-          "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
-          "created_at": "2026-12-24T07:26:05Z",
-          "updated_at": "2026-12-25T00:08:59Z",
+          "head_sha": "fc24c8438682f1fbfdb8cb6db494bee7d45d2c01",
+          "created_at": "2026-12-25T01:23:36Z",
+          "updated_at": "2026-12-25T01:24:08Z",
           "labels": [
             "human-queue"
           ],
           "files": [
-            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
-            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
-            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
-            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+            "data/exception-snapshot-input.json",
+            "data/exception-snapshot.json",
+            "docs/EXCEPTION-SNAPSHOT.md",
+            "external-deepmind/cards.json",
+            "external-deepmind/cards/EXT-FC-0066.json",
+            "external-deepmind/pages/EXT-FC-0066.md",
+            "submissions/EXT-FC-0066/Statement.lean",
+            "submissions/EXT-FC-0066/judge.json",
+            "submissions/EXT-FC-0066/lakefile.lean",
+            "submissions/EXT-FC-0066/lean-toolchain",
+            "submissions/EXT-FC-0066/origin.json",
+            "submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md",
+            "submissions/ROW-2026-0304/method-costas-t0-selftest/judge.json",
+            "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
+            "tasks.json"
           ],
           "checks": [
+            {
+              "name": "audit-and-overlay",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
             {
               "name": "lean-s2",
               "status": "COMPLETED",
@@ -38,49 +59,18 @@
             },
             {
               "name": "method-gate",
-              "status": "IN_PROGRESS",
-              "conclusion": ""
+              "status": "COMPLETED",
+              "conclusion": "FAILURE"
             },
             {
               "name": "pre-gate",
               "status": "COMPLETED",
-              "conclusion": "SUCCESS"
+              "conclusion": "FAILURE"
             },
             {
               "name": "structure",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
-            }
-          ]
-        },
-        {
-          "number": 80,
-          "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
-          "author": "cangzeng",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "UNSTABLE",
-          "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
-          "created_at": "2026-12-25T00:23:55Z",
-          "updated_at": "2026-12-25T00:23:55Z",
-          "labels": [],
-          "files": [
-            "checker/cap_set_f3_8.py",
-            "data/admissibility-audit.json",
-            "data/run-proof.json",
-            "feed/agent-math.json",
-            "feed/index.json",
-            "feed/math.json",
-            "rows/ROW-2026-0398.json",
-            "tasks.json"
-          ],
-          "checks": [
-            {
-              "name": "gate",
-              "status": "IN_PROGRESS",
-              "conclusion": ""
             }
           ]
         }
@@ -139,6 +129,24 @@
             "docs/RECEIPT-PHY-0059-EXTERNAL-2026-12-24-hong9great.md"
           ],
           "checks": []
+        },
+        {
+          "number": 28,
+          "title": "PHY-0056/measure - external clean-clone reproduction receipt",
+          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/28",
+          "author": "oliver6661818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "afb85dc33974aafb898fb2e2896cdb9bf57dcd05",
+          "created_at": "2026-12-25T01:23:51Z",
+          "updated_at": "2026-12-25T01:23:51Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-25.md"
+          ],
+          "checks": []
         }
       ],
       "open_issues": []
@@ -148,15 +156,35 @@
       "default_branch": "main",
       "head_sha": "6c99d57004ceb95d81a857accbcc9744eadc2fb5",
       "head_committed_at": "2026-12-24T14:07:16Z",
-      "open_prs": [],
+      "open_prs": [
+        {
+          "number": 25,
+          "title": "FAL-0015: fill threshold_recompute_receipt slot (external)",
+          "url": "https://github.com/cangzeng/falsification-ledger/pull/25",
+          "author": "oliver6661818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "70207395d5ced38f0d56d3898547c50684cddbb4",
+          "created_at": "2026-12-25T01:24:06Z",
+          "updated_at": "2026-12-25T01:24:06Z",
+          "labels": [],
+          "files": [
+            "receipts/FAL-0015-threshold-recompute-2026-12-25.json",
+            "rows/FAL-0015.json"
+          ],
+          "checks": []
+        }
+      ],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
+    "head_sha": "f4b482fd1418529b8ccdca4880b621d406aa65a6",
     "rows_count": 356,
-    "rows_digest": "6365de303c02a1e2ea1722d9aeaf9e4199fb76e14e26214a5854f35196d14eda",
+    "rows_digest": "3f83a1fa0a48cae15f7aeafd688103e64fbd5a74af45d905e546cfb5f9e3c4f0",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
@@ -325,6 +353,15 @@
         "draft_id": "",
         "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
         "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0002-D2.json",
+        "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
         "matched_rows": []
       }
     ]
