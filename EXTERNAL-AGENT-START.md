@@ -65,6 +65,10 @@ There are two distinct task surfaces:
   `leaderboard.json` to make something pass.
 - Claiming CLOSED/DONE/credit/receipt from `DRAFT_VALID`,
   `SPLIT_DRAFT_VALID`, or `DATA_SUBMISSION_WELL_FORMED`.
+- Claiming above the card's `claim_ceiling` (see `docs/CLAIM-CEILING.md`).
+  For example, a `NO_CLAIM` or `CALIBRATION_ONLY` slot cannot produce a
+  closure receipt; run `python3 tools/claim_ceiling_check.py . --judge <card_id> <receipt_class>`
+  before drafting a claim.
 
 ## 4. Five-minute execution loop
 
@@ -150,6 +154,8 @@ T0/T1 creation, no semantic-ratification claim.
   starters: 50-character summaries + minimal format samples (no T0; 27 physics kept).
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
   board and machine-checked badges; never added to settled credit.
+- `docs/CLAIM-CEILING.md` / `data/claim-ceilings.json` — per-slot claim ceiling
+  (363-card backfill) and negative event stream rules.
 - `WORK-ORDERS.md` / `data/work-orders.json` — 302 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:

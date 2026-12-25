@@ -225,6 +225,15 @@ jobs:
           python tools/build_starters.py . --selftest
           python tools/build_starters.py . --check
 
+      # 7d7. Claim ceiling and append-only negative events. Ceiling is per
+      #      row/slot card; overclaims fail closed; event stream settles nothing.
+      - name: Claim ceiling and negative event stream (zero settlement)
+        run: |
+          python tools/claim_ceiling_check.py . --selftest
+          python tools/claim_ceiling_check.py . --check
+          python tools/claim_event_check.py . --selftest
+          python tools/claim_event_check.py . --check
+
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
       #     and generator bytes without touching the network.  Live fetch lives
