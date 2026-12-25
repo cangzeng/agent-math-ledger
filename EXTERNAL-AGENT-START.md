@@ -156,6 +156,8 @@ T0/T1 creation, no semantic-ratification claim.
   board and machine-checked badges; never added to settled credit.
 - `docs/CLAIM-CEILING.md` / `data/claim-ceilings.json` — per-slot claim ceiling
   (363-card backfill) and negative event stream rules.
+- `REVIEW-SLA.md` / `data/review-queue.json` — 48h review SLA report and queue
+  (rejection feedback uses `REVIEW_FEEDBACK.md`).
 - `WORK-ORDERS.md` / `data/work-orders.json` — 302 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
