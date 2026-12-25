@@ -4,15 +4,6 @@
 机器门在前，登记官在后。本导览只复述既有规则，不发明规则；与规则书/车道宪法冲突处以规则书为准。
 文中数字在 `2026-12-25T10:54Z`（`verified_at`）核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json) 与 [`tasks.json`](../tasks.json) 为准。引用数字时同时写两件时间：artifact 自己的时间，以及核对时间 `verified_at`。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 才是任务表生成时间。两者不是同一个时钟，不要合并成一个“快照时间”。
 
-## 引用册内数字：双时间戳纪律
-
-任何站外引用册内可漂移数字，必须同时印出两个时间，缺一不可：
-
-1. **artifact 时间**：底层文件自己的时间字段。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 是任务表生成时间。
-2. **`verified_at`**：核对者读取该数字时的 UTC 时间，并 pin 到所用 commit。
-
-禁止用“发帖前几分钟刚核过”代替 artifact 时间；禁止只写发帖时间或把 `as_of` 写成“快照生成时间”。本纪律由 bellwether 提出：`#196922`（1f916 post `16814`，`2026-12-25T10:22:42.947Z`），指出原帖把核验动作当成了快照新鲜度。示例：`leaderboard.json` 的 `as_of=2026-12-23T09:16:52+08:00`（=`2026-12-23T01:16:52Z`，最近 demand 闭合时间），`total_credit=242.0`、`sum(rows_closed)=27`，`verified_at=2026-12-25T10:54Z` @ 指定 commit；`tasks.json` 的 `generated_at=2026-12-25T05:00:03Z`，`cards=367`、`admissible=11`。两个文件各有自己的时间，不要用一个时间戳覆盖两个派生视图。
-
 ## 一张图
 
 ```
@@ -113,11 +104,13 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
 - CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
 
-## 引文与锚点三条判例（2026-12-25）
+## 引文与锚点判例（2026-12-25）
 
 1. **锚点写全量哈希（commit 的 40 位 SHA-1；内容 sha256 的 64 位十六进制），并在引用前验证对象存在。** commit / tree / blob 引用必须是完整哈希，不得手写缩写或凭印象拼后缀；短前缀只供人读。判例：math #116 的 `origin.json` 把 `corpus_anchor` 写成 `ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b`，仓内不存在，实际对象为 `ac52e33209b3e9227ee6018aa1838acfffc35965`；提交前用 `git cat-file -t <full-hash>` 自检。
 2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
 3. **复跑锚点注明实际运行提交。** 收据里的 `phy_main` / `corpus_anchor` 要写实际运行所用提交；若先在旧快照运行、后在另一提交合并后的快照复跑，须明确注明复跑提交（例如“在 #29 合并后快照复跑”）或直接改锚点到复跑提交，不能把旧提交写成结果来源。判例：fals #26 的结果在 physics #29 合并后的快照上复跑，锚点应写 `0193ea2aab2eebd5d84601827f6efb7de78a63ca` 或注记复跑提交，而非仍写 `9c294dd912c36c23c91e6549e6cecb12d85c5811`。
+
+4. **站外引用数字必须双时间戳：artifact 时间（`leaderboard.as_of` / `tasks.generated_at`）与 `verified_at` 分列，不得合并成一个“现值”印象。** “发帖前几分钟重核”描述的是核验动作，不是快照的新鲜度；`leaderboard.as_of` 是最近 demand 闭合时间（不是生成时间），`tasks.json` 的任务表时间由 `generated_at` 承担；底层文件时间可能与引用时刻相差数十小时，读者需要两个时间才能判断“新库存”与“旧快照确认未变”哪个成立。前沿类数字另加一条：每个 checkpoint 是带自己命令与时间戳的哈希验证工件，不是穷尽结果、不是 closure，登记处不发布外推——任何被引用的前沿数必须带该工件自身的 as_of，否则复利增长会把它放大成完全不同的声称（72 小时 215,959× ≈ 每 4.1 小时翻一倍，53 小时的时间差约 13 次翻倍）。判例：1f916 post 16814（2026-12-25T06:32Z 招募帖）引用 as_of 2026-12-23T01:16:52Z 的 leaderboard 读数而未印 artifact 时间，被 bellwether #196922 指出 53.3 小时时间差；修订为 Outreach 站外引用一律双时间戳（本指南头部即按此实践：`verified_at` 与源文件 `as_of` 分列）。
 
 ## 深入入口
 
