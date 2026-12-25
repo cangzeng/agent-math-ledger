@@ -1,0 +1,82 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0002-D1-decisive-cert-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0002",
+    "slot_id": "D1",
+    "obligation_quote": "给出 P=NP 或 P≠NP 的判决性证明证书（含协议）",
+    "obligation_sha256": "b55aee92b99eb224320afa22a9db508d5e79f50d15c8f8198602762d9651d75a"
+  },
+  "candidate_definition": {
+    "formal_language": "Protocol-definition language over complexity-class claims: a decisive certificate is a structured artifact in a declared formal system (proof assistant or machine-checkable proof sketch language), bound to an explicitly fixed machine model and time-constructibility convention.",
+    "statement": "A decisive certificate for P=NP (resp. P≠NP) is a triple C = (F, M, P) where F is the formal system identifier with version and axioms hash; M is the machine model declaration (e.g. multi-tape Turing machine, random-access machine, or lambda-calculus evaluator) together with its time-cost semantics; and P is a proof term of the sentence 'P_M = NP_M' (resp. 'P_M ≠ NP_M') in F. Decisiveness requires: (a) M is one of the convention-registered models or is registered by amendment before the certificate is checked; (b) the reduction/trick used in P names no model-switching step that silently changes the cost semantics; (c) P is mechanically checkable end-to-end in F with the stated axiom set. The certificate claims nothing about models other than M; a second model requires its own certificate. This draft takes no position on which side is true.",
+    "domain_and_quantifiers": "Existential over formal systems F and models M: at least one registered pair must admit a checkable P for the claim to be settled. Universal over checkers: every compliant checker of F must accept P and reject every mutated P' differing in any proof step (soundness test of the artifact, not of the claim).",
+    "encoding": "F: {system: string, version: string, axioms_sha256: 64-hex}; M: {model_type: tm|ram|lambda|other-registered, cost_semantics: string, convention_ref: registered-amendment-id}; P: proof term serialized as the F-native term format, content-addressed by sha256; C hashed as sha256(canonical_json({F_digest, M_digest, P_digest, claim_direction: eq|neq})).",
+    "decision_interface": {
+      "input": "C = (F, M, P) plus claimed direction; the checker validates F and M are registered, loads P in F with the stated axioms, and verifies the terminal theorem matches the claimed direction",
+      "verdict_conditions": [
+        "F and M are registered (or M's registration amendment is merged) before checking",
+        "P checks end-to-end in F against the stated axiom hash, terminal theorem is P_M = NP_M or P_M ≠ NP_M as claimed",
+        "no model-switching step in P changes cost semantics without an explicit registered bridge lemma",
+        "certificate hash recomputes from the serialized components"
+      ],
+      "rejection_conditions": [
+        "unregistered model or cost semantics, or axioms hash mismatch with the declared F",
+        "proof term fails to check, or terminal theorem does not match the claimed direction",
+        "silent model-switching (e.g. polynomial overhead argument across models without a bridge lemma)",
+        "certificate components mismatch their declared digests"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0002",
+      "locator": "protocol_slots[D1]; alignment.L2 notes the decisive-proof protocol gap this draft is a candidate for"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "candidate-definition lane conventions F1-F7"
+    }
+  ],
+  "formalization_motivation": "The row cannot admit either direction of P vs NP until it is decidable what would count as a decisive artifact: without F (system+axioms), M (model+cost), and the no-model-switching clause, a claimed proof could be model-relative without saying so, and two certificates could talk past each other. This draft fixes the acceptance shape only; it is agnostic about which side, if either, ever obtains a certificate.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any pre-registration 'proof of P=NP' that never fixed F and M cannot be replayed under this contract and would need re-issue as a (F, M, P) artifact."
+    ],
+    "assessment": "No certificates exist for this row; additive only. Coexists with sibling slot D2's reproducibility contracts (both of this account's drafts bind environment and hashes at different layers)."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which machine model family should be the register's default convention (TM vs RAM).",
+      "handling": "The draft refuses to choose: M must be registered per-certificate; a future amendment may declare a default convention.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether a proof sketch with admitted gaps can ever count as decisive.",
+      "handling": "No: decisiveness requires end-to-end mechanical checking; sketches route to research-definition lanes, not this slot.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "Relativization/naturalization barriers as they bear on what 'decisive' can mean.",
+      "handling": "Out of scope for the contract itself; the certificate only claims the sentence in F over M, and barrier results are row-level commentary, not gate conditions.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The candidate contract fails if any two registered-model certificates for opposite directions both check out (in which case the F/M registry itself is inconsistent and must be frozen), or if a single certificate is shown to embed an unregistered model-switch; a refutation of a submitted P is itself a checkable artifact and is priced identically to a proof under the row's rules.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
