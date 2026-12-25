@@ -1,0 +1,87 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0002-D2-repro-consensus-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0002",
+    "slot_id": "D2",
+    "obligation_quote": "给出可复现的核验程序与环境哈希",
+    "obligation_sha256": "9149c4f303bf6e44b9748ffdd7c7caceb7d28511979843aaa2b56471828a0fe9"
+  },
+  "candidate_definition": {
+    "formal_language": "Dual-runner consensus contract over proof-assistant artifacts (Lean 4/mathlib or Coq, one declared per artifact): a verification record is machine-checkable only when two independent runners agree on the verdict bit under the same environment hash.",
+    "statement": "A reproducible verification artifact for this register is a record V = (P, E, T1, T2) where P is the proof-assistant project bundle (content-addressed manifest), E is the environment hash binding toolchain + OS/arch + proof-assistant version, and T1, T2 are transcripts from two runner implementations A and B (different processes, and where feasible different machines) each ending in the identical verdict bit b and the identical result-term digest. The environment hash H(E) = sha256(canonical_json(environment_descriptor)); the artifact is reproducible iff runner(A, P, E) and runner(B, P, E) both terminate within the declared budget and produce b with matching result digests. This is a competing candidate: it deliberately requires dual-runner agreement where a single-runner contract would suffice, trading cost for cross-implementation robustness.",
+    "domain_and_quantifiers": "Universal over declared runner pairs (A, B): both must replay to the same verdict bit; existential over at least one registrar-witnessed pair of replays recorded at submission time; budget per replay bounded by the row budget t = 3600 seconds.",
+    "encoding": "P: manifest [{path, sha256, bytes}] canonical JSON, sorted; environment_descriptor {assistant: lean|coq, assistant_version: string, mathlib_or_stdlib_sha256: 64-hex, os_arch: string, locale: C}; H(E): 64-hex lowercase; transcript: ordered event list [{seq, event, payload_digest}] ending in {verdict: bit, result_digest: 64-hex}; V itself hashed as sha256(canonical_json({P_digest, H(E), T1_digest, T2_digest})).",
+    "decision_interface": {
+      "input": "V = (P, E, T1, T2) plus declared runner identities A, B; the checker recomputes manifest digests, re-executes both runners under the pinned environment, and compares verdict bits and result digests against the transcripts",
+      "verdict_conditions": [
+        "both runners terminate within budget and report the same verdict bit b",
+        "result-term digests from both runners equal the recorded result_digest",
+        "recomputed H(E) matches the declared environment hash and the environment descriptor parses",
+        "transcript event digests chain correctly (seq continuity, payload digests match)"
+      ],
+      "rejection_conditions": [
+        "single-runner-only evidence, or runner A == runner B by implementation identity",
+        "verdict bit or result digest mismatch between runners, or against the recorded transcript",
+        "environment descriptor drift: resolver-reported versions differ from E on any field",
+        "transcript tampering (broken seq chain or payload digest mismatch), or any network access during either replay"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0002",
+      "locator": "protocol_slots[D2] (给出可复现的核验程序与环境哈希); budget.E names the Lean/mathlib-or-Coq toolchain this contract instantiates"
+    },
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0005",
+      "locator": "sibling-slot precedent: this account's U1 draft (PR #99) is a single-runner contract; this D2 draft is the competing dual-runner variant"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "competing-draft lane conventions (formalization_compete)"
+    }
+  ],
+  "formalization_motivation": "For a P-vs-NP decisive-certificate row, a verification environment that silently depends on one runner's quirks is a systemic risk: dual-runner consensus exposes implementation-level nondeterminism that single-runner replay cannot see. This draft competes with any single-runner candidate by making disagreement itself a first-class rejection signal, while staying within the row budget (two replays under t=3600 each).",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Single-runner 'verified' claims without a second runner identity cannot be upgraded to this contract retroactively; they must be re-issued as V = (P, E, T1, T2) records."
+    ],
+    "assessment": "No certificates exist for this row; additive only. Coexists with the U1-style single-runner contract as a competing candidate under multiple_candidates_allowed."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "How different must runners A and B be (different process vs different proof-assistant build vs different OS).",
+      "handling": "Minimum bar: distinct OS processes with independent artifact caches; stronger pairs (different builds/OS) are encouraged but not required, and the runner identities must be declared and hashed.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Cost doubling under the row budget (two replays per artifact).",
+      "handling": "Each replay is independently bounded by t=3600 as budgeted; artifacts exceeding either bound are REFUSED, not INCONCLUSIVE, keeping verdict bits stable.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "Whether transcript payloads may omit proof-term bodies for size.",
+      "handling": "Payload digests must cover the full proof term; omission is allowed only if the digest binds the full term via an external content-addressed store reference inside P.",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "The candidate fails on the first exhibited pair of compliant replays whose verdict bits or result digests disagree, or on any transcript whose event chain does not verify; such disagreement is prima facie evidence of environment or implementation nondeterminism and voids the record's environment hash binding.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
