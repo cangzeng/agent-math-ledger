@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0201-t1-construct",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0201",
+    "slot_id": "T1-construct",
+    "obligation_quote": "Construct a mod-two class that survives replacement of the filling X, or prove none exists under the stated collar conditions.",
+    "obligation_sha256": "aff7f0c5629ba6a7cacd33f4617c562140d1a6cf33332ace021d7c0363a4cb22",
+    "source_anchor": "rows/ROW-2026-0201.json#protocol_slots[id=T1-construct].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“构造在替换 filling X 后仍存活的 mod-two 类，或在 collar 条件下证明不存在”定义为构造/反证契约：数据为 collar 数据 (Y, rho, 粘合映射) 与两个可替换 filling X1, X2，以及候选类 alpha（mod-two 上闭链）；存活指 alpha 在 X1、X2 上均有定义、非零，且在 collar 识别下表示同一个 mod-two 类。",
+    "domain_and_quantifiers": "第一层限定为一对显式 fillings (X1,X2) 与明确 rational rho / 非乘积 collar 条件；允许只证一个方向（构造或 no-go），但 no-go 必须列出所依赖的全部 collar 条件，不能把“未构造”当 no-go。",
+    "encoding": "UTF-8 JSON：collar 拓扑与映射、X1/X2 的 CW 分解或链复形、alpha 的 mod-two 上链/上闭链、非零性见证、粘合比较链同伦或上同调等式；数值/符号计算脚本 sha256。",
+    "decision_interface": {
+      "input": "(collar 数据, X1, X2, alpha 上闭链, 非零性与粘合比较证明) 或 (collar 条件, no-go 证明)",
+      "verdict_conditions": [
+        "alpha 是 mod-two 上闭链且非零（给出配对/上同调计算见证）",
+        "X1 与 X2 的 collar 数据被逐条列出，粘合映射下的限制相等（或证明自然同构下对应）",
+        "若为构造：显示 alpha 不依赖 filling 的选择；若为 no-go：证明在列出的 collar 条件下不存在任何非零 mod-two 类",
+        "不把 product collar、整数/有理系数或固定 filling 的类冒充一般情形"
+      ],
+      "rejection_conditions": [
+        "只在单个 filling 上构造类，未检查替换 filling",
+        "假设 collar 为 product 或 rho 为整数/可定义积分而偷换 rational 设定",
+        "no-go 未列全前提，或只说明“构造不出来”",
+        "alpha 非零性只有口号，没有配对/上同调证据"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0201",
+      "locator": "protocol_slots[id=T1-construct].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0201.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "AS-20; algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-20\"; algebraic-stability-cosmological-structure-corpus/attachments/text/AS-F.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"Conjecture A.9.\"",
+      "locator": "T1-construct"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求在 filling X 可替换、collar 非乘积、rho 仅 rational 的设定下构造 mod-two 非平凡类或证明不存在；候选把 filling 对、collar 数据、alpha 及其粘合比较固定为可审计数据。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0201 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "mod-two 类取上同调还是同调、是否相对 collar",
+      "handling": "候选要求写明系数与（相对）上同调群；第一层固定一种并在 worked example 中验证",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "“survives replacement”是相等、自然同构还是仅非零",
+      "handling": "候选固定为在 collar 识别下的 mod-two 类相等（或显式自然同构）；仅“非零”不够",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "stated collar conditions 未在 slot 列出",
+      "handling": "构造或 no-go 必须把条件逐条写出；缺条件或条件互相冲突即退回重定义",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 collar 条件无法形成一致拓扑粘合、rho 的 rational 条件无法写入链复形、或 no-go 证明依赖未声明正则性，则本候选记录返回定义阶段；若 X1/X2 的 alpha 只差一个未知同构，不记为 survives replacement。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0010-l2-excl-unbounded",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0010",
+    "slot_id": "L2-excl-unbounded",
+    "obligation_quote": "For each weakened variant demonstrate failure or collapse; register the exclusion in L2 with the exact dropped premise.",
+    "obligation_sha256": "f710e5d1e8ca1d3dcbddcefdfa6453cf8ab1b79707e35770b9b78b238bc075eb",
+    "source_anchor": "rows/ROW-2026-0010.json#protocol_slots[id=L2-excl-unbounded].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把 Unbounded Suspension Theorem 的弱化变体排除定义为 L2 记录契约：一个变体 V 由 family（drop_consistency、drop_recursive_axiomatization、drop_Q、finite_bound、single_premise_chain）之一与其参数（finite_bound 的界 B、chain 的具体前提序列）以及逐字 dropped_premise 组成；L2 排除记录必须给 (variant_id, dropped_premise, original_statement, variant_statement, outcome, proof_or_counterexample) 且 outcome ∈ {failure, collapse}，并证明 V 下定理结论不成立或变体退化。",
+    "domain_and_quantifiers": "第一层覆盖 slot 明列的 5 个家族（每个至少 1 个具体变体，finite_bound 至少 B=1,2；single_premise_chain 至少列出被删前提）；变体族可扩展，但每个变体必须带 exact dropped premise，不能以“有限界版本”统称所有 B。",
+    "encoding": "UTF-8 JSON 数组；每项含 variant_id、family、parameters、dropped_premise、variant_statement、outcome、proof_artifact_sha256、counterexample（如有）；L2 注册条目用 variant_id 引用。",
+    "decision_interface": {
+      "input": "(variant_id, family, parameters, dropped_premise, proof 或 counterexample)",
+      "verdict_conditions": [
+        "dropped_premise 逐字指向原 Unbounded Suspension Theorem 的前提，且 variant_statement 由原陈述机械替换该前提得到",
+        "outcome=failure 或 collapse 之一，且给出满足变体前提的模型/反例或退化证明",
+        "证明不引用已删除前提（尤其 drop_consistency 或 drop_Q 的情形）",
+        "L2 记录包含 variant_id、exact dropped_premise 与证明工件 sha256，可由第三方复算"
+      ],
+      "rejection_conditions": [
+        "只写“drop Q 后结论不成立”而无模型/反例",
+        "finite_bound 未给具体 B 或把多个 B 混为一个变体",
+        "single_premise_chain 未列出被删的是哪一条前提",
+        "把“无法证明”当作 failure/collapse"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0010",
+      "locator": "protocol_slots[id=L2-excl-unbounded].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0010.json"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求逐项排除 Unbounded Suspension Theorem 的 principal weakened variants 并在 L2 登记 exact dropped premise；候选把“逐项”具体化为变体族、参数、dropped_premise 与 outcome 四元记录，并把有限界与单前提链展开为可核签参数。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0010 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "finite-bound versions 中的界 B 取哪些值未定",
+      "handling": "候选要求每个 B 单独 variant_id；第一层至少 B=1,2，更多 B 追加登记",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "drop_recursive_axiomatization 后可替换为哪些弱化类",
+      "handling": "variant_statement 必须逐字列出替换后的系统类；不列出即拒收",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "“failure or collapse”边界不清",
+      "handling": "collapse 需证明变体类为空或退化到已知情形；否则只能标 failure 并附反例/失效证明",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若某家族无法给出 exact dropped_premise 或替换后的形式陈述，则退回该变体为研究子项而非已排除；若证明使用了被删前提，或 proof_artifact_sha256 不能复算，则 L2 登记无效。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

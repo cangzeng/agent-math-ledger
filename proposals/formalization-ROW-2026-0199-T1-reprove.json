@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0199-t1-reprove",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0199",
+    "slot_id": "T1-reprove",
+    "obligation_quote": "Repeat the link argument without the flat transverse cone, admitting a general hyper-Kaehler cone.",
+    "obligation_sha256": "d827a1f8effadf8e976131f9a5a7e7381951c26883e143aad16f56fae540f026",
+    "source_anchor": "rows/ROW-2026-0199.json#protocol_slots[id=T1-reprove].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“不用 flat transverse cone、允许 general hyper-Kaehler cone 重做 link argument”定义为研究契约：数据为 (C, L, g, M, mu, I)，其中 C 是带度量 g 的 hyper-Kaehler cone、L 是其 link、M 是模空间（或显式截断）、mu 是 M 上的显式测度、I 是拟议的模空间积分表示；完成态是一个证明或明确反例，说明在给定 (C,L,mu) 下原 link argument 的结论是否仍成立（包括指标随 moduli 连续变化时的闭合形式）。",
+    "domain_and_quantifiers": "C 为一般 hyper-Kaehler cone（不假设 link L 为球面空间形式商），M 的测度 mu 必须显式定义并满足收敛条件；第一层允许一个明确写出的 worked case（如显式 cone 参数与模空间测度）或一个一般定理；不允许只说“取自然测度”。",
+    "encoding": "UTF-8 JSON + 证明文本：cone 参数、link 拓扑、metric asymptotics、moduli 坐标、测度密度/归一化、积分表达式、收敛性说明与 sha256；worked case 另附可复算参数表。",
+    "decision_interface": {
+      "input": "(C, L, g, M, mu, I, proof 或 worked example)",
+      "verdict_conditions": [
+        "C 的定义明确且 L 不再被假设为 spherical space form；若仍为球面商则判退化为 flat-cone 情形",
+        "mu 是 M 上显式、归一化明确的测度，模空间积分 I 有定义且收敛（或注明截断/正则化）",
+        "证明逐步重走 link argument，并指明从 flat cone 到 general hyper-Kaehler cone 中哪一步发生变化",
+        "若给 worked case，必须同时计算指标并与 flat-cone 结论比较，说明是否仍得同一结论"
+      ],
+      "rejection_conditions": [
+        "未定义 moduli space 上的测度 mu 或只写 formal integral",
+        "把 general hyper-Kaehler cone 偷换回 flat transverse cone / spherical link",
+        "只给形式推导，不检查模空间积分的收敛或正则化",
+        "用数值拟合代替 link argument 的证明"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0199",
+      "locator": "protocol_slots[id=T1-reprove].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0199.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "AS-22; algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-22\"; algebraic-stability-cosmological-structure-corpus/attachments/text/AS-M.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"Question 9.3: removal of the moduli\"",
+      "locator": "T1-reprove"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求在去掉 flat transverse cone 后重做 link argument；行内说明指出一般 hyper-Kaehler cone 下 link 不再是球面空间形式商、指标连续依赖 moduli，且须先定义模空间测度。候选把“先定义测度、再给积分表示、再重证/给 worked case”固定为可核签对象。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0199 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "general hyper-Kaehler cone 的精确定义与是否允许 orbifold/非紧情形未定",
+      "handling": "候选要求把 cone 参数、度量和 link 假设逐条写出；未写出的性质不得在证明中使用",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "moduli measure 的归一化会改变积分表示",
+      "handling": "mu 必须写密度与归一化；归一化改变须作为新变体并重算指标",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "“repeat the link argument”的结论是原结论保留还是仅给出新积分公式",
+      "handling": "候选把完成态限定为：证明原结论在明确假设下成立，或给出反例/worked case 显示不成立",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 mu 无法显式定义、积分发散且无正则化说明、或证明隐含 spherical link，则本候选需退回；若 worked case 的指标计算与声明的积分表示不一致，则按反例登记并重开定义。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

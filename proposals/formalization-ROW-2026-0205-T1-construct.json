@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0205-t1-construct",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0205",
+    "slot_id": "T1-construct",
+    "obligation_quote": "Exhibit a filtered family of geometric origin with unbounded torsion order, or prove a no-go under the stated geometric hypotheses.",
+    "obligation_sha256": "f616f4f866009b2bc3f030db8e82ad432ccbc69e66fdb4c83454102cb58ff666",
+    "source_anchor": "rows/ROW-2026-0205.json#protocol_slots[id=T1-construct].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“几何来源的 filtered family 具有无界 torsion order，或所给几何假设下 no-go”定义为构造/反证契约：几何来源指由显式几何对象（流形/CW 分解/过滤映射）逐层导出有限生成整数同调群 F_n，并给每层 torsion 阶 t_n（或 exponent）与过滤映射；无界指 sup_n t_n=∞ 且相应 lim1 非零；no-go 必须证明在所列几何假设下所有此类族都受一致 torsion 界。",
+    "domain_and_quantifiers": "第一层限定一个显式几何构造族与参数范围（例如给定维数/层数/复形类型）；不允许把纯代数见证 p^i Z 当作几何来源；若用“termwise-finiteness”之外的机制须写明。",
+    "encoding": "UTF-8 JSON + 计算脚本：几何对象定义、过滤映射、每层链复形/同调、torsion 阶序列及达到该阶的元素、lim1 非零见证或计算、脚本 sha256；no-go 需完整证明。",
+    "decision_interface": {
+      "input": "(几何族定义, 过滤映射, torsion 阶计算/lim1 见证) 或 (几何假设列表, no-go 证明)",
+      "verdict_conditions": [
+        "每层对象由明确几何构造给出，过滤映射显式且兼容链复形结构；p^i Z 这类纯代数例子判拒绝",
+        "给出 t_n 的下界/精确值趋于无穷，并证明这些 torsion 类来自几何族而非额外粘贴",
+        "若声称 lim1 非零，给出非零类或计算/证明；不把“torsion 无界”自动等同于 lim1 非零",
+        "no-go 必须覆盖所声明几何假设下的所有族，而非只检查已知构造"
+      ],
+      "rejection_conditions": [
+        "用代数见证 p^i Z 冒充几何来源",
+        "只给维数上界/termwise-finiteness 讨论，不构造族",
+        "未证明过滤映射与几何对象相容",
+        "no-go 仅说明未找到例子"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0205",
+      "locator": "protocol_slots[id=T1-construct].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0205.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "FGC-Q4; filtered-geometric-compactness-corpus/QUESTIONS.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Q4\"; filtered-geometric-compactness-corpus/attachments/text/FG-A.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Statement 8.4.3 (open problem)\"",
+      "locator": "T1-construct"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求构造几何来源的 filtered family 使 torsion order 无界，或给出 no-go；行内说明明确 p^i Z 不在几何来源内且无已知族。候选把几何来源、过滤映射、torsion 阶与 lim1 见证钉成可核签对象。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0205 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "“geometric origin”没有形式定义",
+      "handling": "候选要求逐条写出几何构造（流形/复形/采样/映射）与层间映射；缺构造细节即判非几何来源",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "torsion order 指最大元素阶还是群指数/阶",
+      "handling": "候选固定 t_n=该层整数同调 torsion 子群的最大元素阶（exponent）；若用总阶须单列变体",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "no-go 的“stated geometric hypotheses”未列出",
+      "handling": "no-go 必须逐条列出假设并证明在所有满足假设的族上成立",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 torsion 阶无界只来自额外贴附的代数块、几何构造依赖未定义参数、或 lim1 非零缺少见证，则本候选记录退回；若 no-go 的假设与源文族定义不一致，先修条件再重证。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

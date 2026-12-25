@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0203-t1-classify",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0203",
+    "slot_id": "T1-classify",
+    "obligation_quote": "Complete the topological classification of compact G2 manifolds, or exhibit the obstruction to a classification.",
+    "obligation_sha256": "389d4fb7c4aa6c60443916bede629ad37423e8cff39793b2e6462a15b8f8efb6",
+    "source_anchor": "rows/ROW-2026-0203.json#protocol_slots[id=T1-classify].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“紧 G2 流形的拓扑分类（或其障碍）”定义为分类契约：在固定的 Betti 数层（stratum）上，数据为不变量族 I 与分类判词；完成态是 (A) 证明 I 完全分离该层中的同胚类型并给出分类算法/列表，或 (B) 给出该层中两个不同胚但所有 I 值相同的紧 G2 流形（分类障碍），或 (C) 证明所声明的不变量族无法经有限步骤分离并给出 obstructing pair。",
+    "domain_and_quantifiers": "第一层限定一个固定 Betti 数层（例如指定 b2,b3 的紧 G2 流形类）与拓扑=同胚的判词；微分同胚分类若出现须单列为不同判词；不允许用“构造出的已知族”代替整层分类。",
+    "encoding": "UTF-8 JSON：stratum 不变量范围、候选 I 的逐项定义与可计算性说明、分类证明/列表、障碍对 (M1,M2) 的完整定义与同胚不变量、非平凡性证明工件 sha256。",
+    "decision_interface": {
+      "input": "(stratum, invariant family I, proof/classification list) 或 (stratum, I, obstructing pair M1,M2, proofs)",
+      "verdict_conditions": [
+        "stratum 由显式 Betti 数/拓扑条件钉死，且没有把已知构造族偷换为全层",
+        "若为分类：证明 I 在 stratum 上完全分离同胚类型，并说明每类可实现性",
+        "若为障碍：M1,M2 都是紧 G2 流形且同层，I(M1)=I(M2) 但已证明 M1 与 M2 不同胚",
+        "分类判词明确写拓扑（同胚）还是光滑（微分同胚）；两者不得混用"
+      ],
+      "rejection_conditions": [
+        "只分类已知构造族而宣称完成紧 G2 流形分类",
+        "不变量列表含未定义/不可计算项",
+        "障碍对只有不同数值但没有不同胚证明",
+        "把“没有已知分类”当成 no-go 障碍"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0203",
+      "locator": "protocol_slots[id=T1-classify].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0203.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "AS-24; algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-24\"; algebraic-stability-cosmological-structure-corpus/attachments/text/AS-E.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"topological classification of compact G2 manifolds\"",
+      "locator": "T1-classify"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求完成紧 G2 流形拓扑分类或给出分类障碍，同时行内说明指出已知分类只覆盖构造族且无有限搜索；候选把“完成”拆成明确 stratum 上的完全分离证明或非同胚障碍对，避免把开放分类伪装成有限计算。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0203 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "拓扑分类指同胚还是微分同胚",
+      "handling": "候选固定第一层为同胚；若改成微分同胚须作为新变体重写判词",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "compact G2 manifold 是否要求 holonomy 恰为 G2",
+      "handling": "候选要求逐字写出定义（含 holonomy/闭 3-form 条件），不同定义不得混层",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "分类不变量族是否只限有限个 Betti 数",
+      "handling": "I 必须逐项列出并可核验；允许无限但须给出可计算描述与完备性证明",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 stratum 定义含猜测性条件、障碍对的非同胚证明依赖未证猜想、或分类证明只覆盖构造族，则本候选记录判 REFUSED；若发现两套定义不一致，优先退回对象定义而非强行归类。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

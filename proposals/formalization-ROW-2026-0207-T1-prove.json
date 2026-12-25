@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0207-t1-prove",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0207",
+    "slot_id": "T1-prove",
+    "obligation_quote": "Prove lim1 = 0 implies bounded index at rank r >= 2, or exhibit a counterexample tower.",
+    "obligation_sha256": "b7006268692174f0088f7fbdc17b3e674c4a99138d8d52088f8cb22ceda5b3be",
+    "source_anchor": "rows/ROW-2026-0207.json#protocol_slots[id=T1-prove].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“秩 r≥2 时 lim1=0 ⇒ bounded index，或反例塔”定义为塔契约：塔 (A_n,f_n) 为有限生成阿贝尔群逆系统，free part 转移满秩、torsion orders 一致有界；bounded index 指 sup_n [A_n : f_n(A_{n+1})] < ∞；lim1 按 coker δ 定义，δ((x_n))=x_n−f_n(x_{n+1})。完成态是证明该蕴含在 r≥2 成立，或给出满足全部假设但 lim1=0 且 index 无界的显式反例塔。",
+    "domain_and_quantifiers": "第一层限定 r≥2、free-part transition 满秩（行列式非零）且 torsion orders 一致有界；r=1 的已知机制可作对照但不计为 rank r≥2 的证明；反例塔须给出有限层公式/递推。",
+    "encoding": "UTF-8 JSON/符号文本：A_n 的生成元与关系或矩阵 f_n、torsion 界、lim1=0 的证明/见证、index 下界序列、脚本 sha256（如计算）。",
+    "decision_interface": {
+      "input": "(r, 塔定义 {A_n,f_n}, 假设验证, proof 或 counterexample tower)",
+      "verdict_conditions": [
+        "r≥2、free-part 满秩、torsion order 一致有界逐项验证；缺一不可",
+        "若为证明：证明 lim1=0 在所列假设下推出 index 有界，不引用仅 rank-one 的 CRT/对角化机制",
+        "若为反例：给出满足假设的显式塔，证明 lim1=0 且 [A_n:f_n(A_{n+1})] 无界",
+        "不把 lim=0、lim1=0、bounded index 三者混同"
+      ],
+      "rejection_conditions": [
+        "用 rank-one 的 CRT assembly 或对角化论证直接外推 r≥2",
+        "free-part 转移非满秩或 torsion 无界",
+        "反例只给有限截断，未定义无限塔或未证 lim1=0",
+        "把“未找到反例”当证明"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0207",
+      "locator": "protocol_slots[id=T1-prove].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0207.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "FGC-Q6; filtered-geometric-compactness-corpus/QUESTIONS.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Q6\"; filtered-geometric-compactness-corpus/attachments/text/FG-B.md@cdf7062921a9117cc09fded66a160f207676e8af:\"higher-rank towers is left open\"",
+      "locator": "T1-prove"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求证明 rank r≥2 下 lim1=0 ⇒ bounded index 或给反例；行内说明指出 bounded index ⇒ ML 任意秩成立，开放半边是 lim1=0 ⇒ bounded index，且 rank-one 依赖 CRT/diagonalisation。候选把塔的秩、自由部分、torsion 界与 index 定义钉死。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0207 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "bounded index 是 [A_n:f_n(A_{n+1})] 还是一致有限指数/上核大小",
+      "handling": "候选固定为 [A_n:f_n(A_{n+1})] 的上确界；若用别的 index 定义须重写并区分",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "full-rank free-part transitions 是否允许 torsion 混合",
+      "handling": "候选要求逐层验证 free part 映射行列式非零，且 torsion 界统一给出",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "r≥2 是固定 r 还是所有 r≥2",
+      "handling": "证明可固定任意 r≥2；反例需指定一个 r 与塔；不能把 r 当变量含糊处理",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若塔的 torsion 界非一致、free part 非满秩、或反例的 lim1=0 只由有限截断外推，则退回；若证明隐含使用 r=1 的特殊分解，则判无效并要求重新证明。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

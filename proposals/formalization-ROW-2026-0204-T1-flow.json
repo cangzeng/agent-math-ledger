@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0204-t1-flow",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0204",
+    "slot_id": "T1-flow",
+    "obligation_quote": "Determine the long-term behaviour of the Laplacian flow away from torsion-free structures.",
+    "obligation_sha256": "25640b501177f618fc94a9ae838a5122ee2cba1cc7f656406fb3ecf47dc60efc",
+    "source_anchor": "rows/ROW-2026-0204.json#protocol_slots[id=T1-flow].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“远离 torsion-free 结构的 Laplacian flow 长期行为”定义为初值-结局契约：数据为紧 7 流形 M 上的显式闭合 G2 3-形式 phi0（非 torsion-free 初值）与拟议长期结局；结局记为 (T_max, 收敛/有限时间爆破/奇异类型, 极限或爆破轮廓, 证明或数值认证)，其中 T_max 可为无穷或有限。",
+    "domain_and_quantifiers": "第一层限定一个显式初值 (M,phi0) 或一个明确初值族；Laplacian flow 方程按源文 Theorem 5.1 钉死；初值必须非 torsion-free，且不得把短时存在性当成长期结论。",
+    "encoding": "UTF-8 JSON/符号文本：M 与显式度量/3-形式、非 torsion-free 见证、短时存在性范围、候选 T_max、奇异时间/类型或极限描述、解析证明或经误差界限的数值证书 sha256。",
+    "decision_interface": {
+      "input": "(M, phi0, 候选结局, proof 或数值证书)",
+      "verdict_conditions": [
+        "初值 (M,phi0) 显式且非 torsion-free；若为 torsion-free 则判出题错误",
+        "证明或数值证书覆盖到候选结局：长期存在与收敛，或有限时间奇异及爆破类型；不能只给数值演化截图",
+        "若声称“所有初值收敛到 torsion-free”，必须给出一般初值假设与完整分析，不以单例代替",
+        "明确区分短时存在、长时间存在、奇异形成与极限四件事"
+      ],
+      "rejection_conditions": [
+        "只引用短时存在定理并声称长期行为",
+        "数值模拟无误差界/收敛认证或网格依赖未检验",
+        "初值未写出或实际为 torsion-free",
+        "把 singularity formation 当作未发生而不给证明"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0204",
+      "locator": "protocol_slots[id=T1-flow].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0204.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "AS-16; algebraic-stability-cosmological-structure-corpus/QUESTIONS.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"AS-16\"; algebraic-stability-cosmological-structure-corpus/attachments/text/AS-A.md@7161838cebb4dc892fa36a0a934e53f0df3313eb:\"the critical points of the Laplacian flow are exactly the torsion-free structures\"",
+      "locator": "T1-flow"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求确定 Laplacian flow 远离 torsion-free 结构的长期行为；行内说明指出短时解存在、长期涉及奇点且缺 compactness estimate，并给出“extend short-time estimate past first singularity time”的有界攻击。候选把有界攻击固定为显式初值与可核验结局。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0204 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "“away from torsion-free structures”指初值非 torsion-free 还是轨道不接近 torsion-free",
+      "handling": "候选固定为初值非 torsion-free；若指轨道远离需另写判词并新增变体",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "长期行为是定性分类还是单个初值轨迹",
+      "handling": "允许二者，但必须是可核验命题：对单初值或对明确族；不得用“行为复杂”代替结论",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "数值认证的误差标准未定",
+      "handling": "候选要求给出时间步长/空间离散误差界或严格区间算术；无误差界的模拟不算完成态",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若初值只为符号存在、奇点类型不可区分、短时/长时存在被混写，或数值证书无误差界，则退回研究子项；若发现初值本身不满足 G2 闭形式条件，则立即作废该初值记录。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}

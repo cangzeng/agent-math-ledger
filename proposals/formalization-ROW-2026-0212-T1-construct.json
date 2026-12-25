@@ -1,0 +1,89 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0212-t1-construct",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0212",
+    "slot_id": "T1-construct",
+    "obligation_quote": "For a two-torus base with equispaced samples and constant threshold, exhibit a window where every layer is homotopy equivalent to the torus and the maps are inclusions.",
+    "obligation_sha256": "58dabd07fa13490221ff3ac1c568be3e08fe68422cc2e3586a886d4355376876",
+    "source_anchor": "rows/ROW-2026-0212.json#protocol_slots[id=T1-construct].task"
+  },
+  "candidate_definition": {
+    "formal_language": "research_definition_contract",
+    "statement": "把“二维环面基、等距采样、常阈值下存在窗口使每层 VR 复形同伦等价于环面且层间映射为包含”定义为构造契约：T^2=R^2/Z^2，样本集 P_n 为显式等距网格（或等价定义），常数阈值 r 属于区间窗口 W；要求对所有 n 在给定范围内，VR(P_n;r) ≃ T^2，且自然映射 VR(P_n;r)→VR(P_{n+1};r) 是包含（子复形）；输出样本族、窗口 W、同伦等价证明。",
+    "domain_and_quantifiers": "第一层限定二维环面与单一常阈值 r 不随 n 改变；样本族须明确写为等距（equispaced）并给层索引 n 的范围；允许给窗口下界/上界或显式区间；不用变阈值理论替代。",
+    "encoding": "UTF-8 JSON/脚本：环面离散化、网格坐标、n 范围、r 窗口、VR 边/单形判定、同伦等价证据（如离散 Morse/复形塌缩/覆盖证明）、包含映射检查；脚本 sha256。",
+    "decision_interface": {
+      "input": "(网格定义 P_n, n 范围, 常阈值 r 或窗口 W, 同伦等价证明, 包含检查)",
+      "verdict_conditions": [
+        "样本集显式满足 equispaced；阈值 r 在窗口内对所有 n 为同一常数",
+        "每层 VR(P_n;r) 同伦等价于 T^2 有证明或可复核的复形塌缩/覆盖证书，不仅 Betti 数相同",
+        "自然映射为包含：需验证 P_n⊆P_{n+1} 且复形在相同 r 下子复形关系成立",
+        "窗口 W 非空且给出至少一个具体 r 的验证；变阈值或一维结论不能替代"
+      ],
+      "rejection_conditions": [
+        "只在单层或有限 n 验证，不覆盖声明的所有层",
+        "阈值随 n 变化或偷用 varying-threshold 定理",
+        "只算 Betti 数/数值持久性截图，未证同伦等价",
+        "映射不是包含或包含关系只在顶点层成立、复形层不成立"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0212",
+      "locator": "protocol_slots[id=T1-construct].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0212.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "FGC-Q18; filtered-geometric-compactness-corpus/QUESTIONS.md@cdf7062921a9117cc09fded66a160f207676e8af:\"Q18\"; filtered-geometric-compactness-corpus/attachments/text/FG-D2.md@cdf7062921a9117cc09fded66a160f207676e8af:\"over a two-dimensional base\"",
+      "locator": "T1-construct"
+    }
+  ],
+  "formalization_motivation": "原 slot 要求二维环面基、等距样本、常阈值下 exhibit window where every layer is homotopy equivalent to torus and maps are inclusions；行内说明指出一维窗口为空、变阈值能救圆但丢包含。候选把“窗口、常阈值、逐层同伦、包含映射”四项固定为可审计构造。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0212 当前没有该 slot 的收据；本候选不追溯评价任何既有收据，不改变行状态、tier 或其它 slot。若未来 pin，只约束该 slot 的研究结果记录格式与证据要求。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "equispaced samples 在二维环面上的具体网格定义未定",
+      "handling": "候选要求给出 P_n 的显式坐标公式或生成规则，并验证等距性；不同网格作为新变体",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "窗口是整个 r 区间还是只给一个 r",
+      "handling": "候选接受显式区间或单点；若声称窗口存在，必须给至少一个 r 并验证所有声明层",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "homotopy equivalent 需要何种证明强度",
+      "handling": "候选要求可复核证书（复形塌缩/覆盖/离散 Morse），数值 Betti 数相同不足以判通过",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若 P_n 不满足等距、r 随 n 变化、只验证一层，或同伦等价只有数值证据，则退回；若网格定义使 VR 复形在 n 增长时边缘连接不稳定，则需扩大窗口证书或改网格变体。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "b_class_batch_draft",
+    "note": "b 类 11 条多候选研究草案批次之一；仅定义研究义务的记录契约与核签条件，不声称研究已完成，不 pin、不改变行状态、不产生 T1/T0 或收据。"
+  }
+}
