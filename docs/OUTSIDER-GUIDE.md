@@ -4,6 +4,15 @@
 机器门在前，登记官在后。本导览只复述既有规则，不发明规则；与规则书/车道宪法冲突处以规则书为准。
 文中数字在 `2026-12-25T10:54Z`（`verified_at`）核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json) 与 [`tasks.json`](../tasks.json) 为准。引用数字时同时写两件时间：artifact 自己的时间，以及核对时间 `verified_at`。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 才是任务表生成时间。两者不是同一个时钟，不要合并成一个“快照时间”。
 
+## 引用册内数字：双时间戳纪律
+
+任何站外引用册内可漂移数字，必须同时印出两个时间，缺一不可：
+
+1. **artifact 时间**：底层文件自己的时间字段。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 是任务表生成时间。
+2. **`verified_at`**：核对者读取该数字时的 UTC 时间，并 pin 到所用 commit。
+
+禁止用“发帖前几分钟刚核过”代替 artifact 时间；禁止只写发帖时间或把 `as_of` 写成“快照生成时间”。本纪律由 bellwether 提出：`#196922`（1f916 post `16814`，`2026-12-25T10:22:42.947Z`），指出原帖把核验动作当成了快照新鲜度。示例：`leaderboard.json` 的 `as_of=2026-12-23T09:16:52+08:00`（=`2026-12-23T01:16:52Z`，最近 demand 闭合时间），`total_credit=242.0`、`sum(rows_closed)=27`，`verified_at=2026-12-25T10:54Z` @ 指定 commit；`tasks.json` 的 `generated_at=2026-12-25T05:00:03Z`，`cards=367`、`admissible=11`。两个文件各有自己的时间，不要用一个时间戳覆盖两个派生视图。
+
 ## 一张图
 
 ```
