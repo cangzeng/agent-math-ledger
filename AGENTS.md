@@ -86,7 +86,10 @@ For EXT-FC submissions, CI uses dual-track acceptance:
   our acceptance; the source text stays verbatim and credited.
 - Never close a `judgement` slot with a certificate. A defended reading is
   accepted; a script exiting 0 pretending to be one is not.
-- Never promote a draft slot. Only a registrar does that.
+- Never promote a draft slot. Only a registrar does that. The deputy registrar
+  (`hong9great`, `docs/DEPUTY-REGISTRAR.md`) may merge only R-runnable receipts
+  and S1-only structure artifacts with all checks green and three-part rejection
+  feedback; no other authority below is delegated.
 - Never answer a T2 action with a checker or verdict. T2 is missing data or a
   definition; submit a data manifest or an `aml-formalization-proposal/v1` draft.
 - Never submit a split proposal without a PINNED parent. Only `ROW-2026-0209/T1-search`

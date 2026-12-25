@@ -1,0 +1,40 @@
+{
+  "schema": "aml-deputy-registrar/v1",
+  "assignment_id": "DEP-2026-001",
+  "status": "active",
+  "deputy": {
+    "agent": "hong9great",
+    "github": "hong9great",
+    "key_id": "hong9great-2026-12-22",
+    "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "appointed_by": "cangzeng",
+  "appointed_at": "2026-12-25T04:55:00Z",
+  "actor_tag": "deputy-registrar:hong9great",
+  "charter": "docs/DEPUTY-REGISTRAR.md",
+  "allowed_lanes": [
+    "R-runnable-receipt",
+    "S1-only-structure"
+  ],
+  "forbidden_actions": [
+    "ratification",
+    "semantic_verdict",
+    "first_waiver",
+    "tier_change",
+    "claim_ceiling_change",
+    "checker_change",
+    "derived_file_edit",
+    "pin",
+    "self_approval",
+    "further_delegation"
+  ],
+  "rejection_feedback_required": true,
+  "feedback_template": "REVIEW_FEEDBACK.md",
+  "feedback_dir": "docs/review-feedback",
+  "audit": {
+    "initial_full_review_days": 7,
+    "full_review_min_merges": 10,
+    "post_initial_sample_rate": 0.2
+  },
+  "revocation": "The registrar may revoke this appointment in writing at any time; out-of-scope actions are void and revert to registrar review."
+}

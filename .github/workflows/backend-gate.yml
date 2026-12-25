@@ -248,6 +248,14 @@ jobs:
           python tools/sla_check.py . --selftest
           python tools/sla_check.py . --check
 
+      # 7d9. Deputy registrar appointment boundary. A narrow merge delegation
+      #      (R-runnable receipts, S1-only structure), never a second registrar.
+      - name: Deputy registrar scope (bounded delegation, not ratification)
+        run: |
+          python tools/deputy_registrar_check.py . --selftest
+          python -O tools/deputy_registrar_check.py . --selftest
+          python tools/deputy_registrar_check.py . --check
+
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
       #     and generator bytes without touching the network.  Live fetch lives
