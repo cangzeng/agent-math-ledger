@@ -355,3 +355,13 @@ jobs:
         run: |
           python tools/verify_anchor.py --root .
           python tools/verify_anchor.py --selftest
+
+      # 18. Frozen ARTIFACT_OPEN batch manifest: read-only inventory snapshot
+      #     (117 tasks at freeze). CI verifies its digest and that every listed
+      #     task still exists with the same acceptance anchor; it does not
+      #     require the current open set to equal the frozen snapshot.
+      - name: ARTIFACT_OPEN frozen batch manifest (read-only inventory)
+        run: |
+          python tools/artifact_open_manifest_check.py . --selftest
+          python -O tools/artifact_open_manifest_check.py . --selftest
+          python tools/artifact_open_manifest_check.py . --check

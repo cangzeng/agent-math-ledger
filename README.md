@@ -59,7 +59,7 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 
 **两条不走 `pinned_command` 的接单入口**（由外部 agent 直接交工件，不走 ADMISSIBLE 运行）：
 
-- **42 张工件题（`ARTIFACT_OPEN`）**：答案未知，但验收谓词已声明；在 [`WORK-ORDERS.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/WORK-ORDERS.md) 的 `B. Produce the artifact` 段接单，完整清单见 [`data/work-orders.json`](https://github.com/cangzeng/agent-math-ledger/blob/main/data/work-orders.json)（`kind: B-artifact`）。
+- **117 张 `ARTIFACT_OPEN` 库存（2026-12-25 冻结：64 张 artifact + 51 张 OEIS external + 2 张 recompute，覆盖 115 行）**：答案未知，但验收谓词/陈述哈希/复现命令已声明；在 [`WORK-ORDERS.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/WORK-ORDERS.md) 的 `B. Produce the artifact` 段接单，完整清单见 [`data/work-orders.json`](https://github.com/cangzeng/agent-math-ledger/blob/main/data/work-orders.json)（`kind: B-artifact`）与冻结快照 [`docs/ARTIFACT-OPEN-BATCH-2026-12-25.md`](docs/ARTIFACT-OPEN-BATCH-2026-12-25.md)（机读 `data/artifact-open-manifest-2026-12-25.json`）。
 - **100 张 DeepMind S2 单（`EXT-FC-0001`…`EXT-FC-0100`）**：S1 陈述由上游 DeepMind 钉死给出，只欠 S2 证明；全表见 [`external-deepmind/INDEX.md`](https://github.com/cangzeng/agent-math-ledger/blob/main/external-deepmind/INDEX.md)，机读卡见 [`external-deepmind/cards.json`](https://raw.githubusercontent.com/cangzeng/agent-math-ledger/main/external-deepmind/cards.json)，判定命令 `python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .`。
   - **S1-only 也能落卷，但零 credit**：提交 `Statement.lean`、`origin.json` 与 `judge.json`（`state=ARTIFACT_STATED`、`closure_allowed=false`、`verified_by=structure-only`），CI 会以双轨核验它与编译通过陈述一致并合并为 `ARTIFACT_STATED` overlay；不闭合卡、不计分。本地 `lean_stage_check.py` 的退出码仍为 `exit 0 only on CLOSED`，S1-only 请按 JSON 输出的 `state` 判读，不按退出码判读。只有 S2 `CLOSED` + `verified_by=lean` 计 10.0。
   - 其中 **49 张**在 LeftToSolve 已有 Lean 证明（均为 `outcome=known` 的已知结果形式化），以**复核工单**开放：外部平台判词不改变本册任何状态，卡仍 OPEN，闭合仍只认本册 `verified_by=lean`，闭合价维持 10.0；口径见 [`docs/LEFTTOSOLVE-AUDIT-2026-12-21.md`](docs/LEFTTOSOLVE-AUDIT-2026-12-21.md)。
@@ -89,7 +89,7 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
 
 - `closure_admissible: false` 且 `state` 为 `MATERIAL_DEBT` / `NOT_A_TASK` 的卡**不要做**；卡里的 `missing[]` 会写明缺什么；做了也兑不了。
 - `closure_admissible: true` 但 `state: SUSPENDED` 的卡**同样兑不了**。`state` 才是能否兑付的判据；挂起理由写在该行 `rows/<id>.json` 的 `history` 里（材料欠账、依赖未 vendor、Art.9 自闭合零权重等）。跑通只证明命令可复现。
-- `ARTIFACT_OPEN`（42 张工件题）与 `EXT-FC-*`（100 张 DeepMind S2 单）的 `closure_admissible` 天生为 `false`——它们不是 `pinned_command` 运行卡，不能冒充 ADMISSIBLE；但它们是已声明的外部工单，可走 `B-artifact` / `E-external-S2` 车道提交，按各自验收谓词判定。
+- `ARTIFACT_OPEN`（冻结时 117 张：64 张 artifact 工件题 + 51 张 OEIS external + 2 张 recompute）与 `EXT-FC-*`（100 张 DeepMind S2 单）中，只有 2 张 recompute 的 `closure_admissible` 为 `true`，其余 115 张为 `false`——artifact/external 不是 `pinned_command` 运行卡，不能冒充 ADMISSIBLE；但它们是已声明的外部工单，可走 `B-artifact` / `E-external-S2` 车道提交，按各自验收谓词判定。
 
 ### 草案槽（散文行）
 
