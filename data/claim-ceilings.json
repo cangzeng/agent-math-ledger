@@ -1,0 +1,2981 @@
+{
+  "schema": "aml-claim-ceilings/v1",
+  "levels": [
+    "NO_CLAIM",
+    "CALIBRATION_ONLY",
+    "WITNESS_REQUIRED",
+    "FULL_CLOSURE"
+  ],
+  "granularity": "card_id = row_id/slot_id; registry is the curated 363-card backfill; inline protocol_slots[*].claim_ceiling must match this registry when present",
+  "backfill_note": "registrar-curated backfill from data/admissibility-audit.json (2026-12-25); J and CLOSED explicit; no blanket tier default",
+  "counts": {
+    "CALIBRATION_ONLY": 3,
+    "FULL_CLOSURE": 23,
+    "NO_CLAIM": 329,
+    "WITNESS_REQUIRED": 8
+  },
+  "by_tier": {
+    "CLOSED": {
+      "FULL_CLOSURE": 23
+    },
+    "J": {
+      "NO_CLAIM": 76
+    },
+    "T0": {
+      "CALIBRATION_ONLY": 3,
+      "WITNESS_REQUIRED": 8
+    },
+    "T2": {
+      "NO_CLAIM": 27
+    },
+    "T3": {
+      "NO_CLAIM": 226
+    }
+  },
+  "entries": [
+    {
+      "card_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "row_id": "ROW-2026-0132",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + witness_sha256=3e308a8bc09f83c7ed9855d32c77d96d947b057f711150016a72601e1c09b4df",
+        "required_gate": "checker/exhaustive_0132.py"
+      },
+      "rationale": "Pi witness slot: closure requires the declared witness PASS, not merely the T0 run"
+    },
+    {
+      "card_id": "ROW-2026-0013/T3-hunt-P13",
+      "row_id": "ROW-2026-0013",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "CALIBRATION_ONLY",
+      "rationale": "planted-defect selftest output (DEFECT FOUND); T0 runnable only, not a mathematical closure"
+    },
+    {
+      "card_id": "ROW-2026-0024/DERIVED-01",
+      "row_id": "ROW-2026-0024",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "the row refutation harness returns REFUTES <candidate-id> for a concrete candidate",
+        "required_gate": "python tools/refute.py ROW-2026-0024"
+      },
+      "rationale": "derived refutation harness: a real candidate must be supplied and REFUTED; harness run alone is not closure"
+    },
+    {
+      "card_id": "ROW-2026-0091/DERIVED-01",
+      "row_id": "ROW-2026-0091",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "the row refutation harness returns REFUTES <candidate-id> for a concrete candidate",
+        "required_gate": "python3 tools/refute.py ROW-2026-0091"
+      },
+      "rationale": "derived refutation harness: a real candidate must be supplied and REFUTED; harness run alone is not closure"
+    },
+    {
+      "card_id": "ROW-2026-0128/DERIVED-01",
+      "row_id": "ROW-2026-0128",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "the row refutation harness returns REFUTES <candidate-id> for a concrete candidate",
+        "required_gate": "python3 tools/refute.py ROW-2026-0128"
+      },
+      "rationale": "derived refutation harness: a real candidate must be supplied and REFUTED; harness run alone is not closure"
+    },
+    {
+      "card_id": "ROW-2026-0134/DERIVED-01",
+      "row_id": "ROW-2026-0134",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "the row refutation harness returns REFUTES <candidate-id> for a concrete candidate",
+        "required_gate": "python3 tools/refute.py ROW-2026-0134"
+      },
+      "rationale": "derived refutation harness: a real candidate must be supplied and REFUTED; harness run alone is not closure"
+    },
+    {
+      "card_id": "ROW-2026-0148/DERIVED-01",
+      "row_id": "ROW-2026-0148",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "the row refutation harness returns REFUTES <candidate-id> for a concrete candidate",
+        "required_gate": "python3 tools/refute.py ROW-2026-0148"
+      },
+      "rationale": "derived refutation harness: a real candidate must be supplied and REFUTED; harness run alone is not closure"
+    },
+    {
+      "card_id": "ROW-2026-0012/T3-hunt-P12",
+      "row_id": "ROW-2026-0012",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "CALIBRATION_ONLY",
+      "rationale": "planted-defect selftest output (DEFECT FOUND); T0 runnable only, not a mathematical closure"
+    },
+    {
+      "card_id": "ROW-2026-0336/T1-recompute",
+      "row_id": "ROW-2026-0336",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "RESULT: N6_ATTAINER_CENSUS_PASS",
+        "required_gate": "checker/poset_attainers_n6.py"
+      },
+      "rationale": "T1-recompute subslot: finite census PASS required; the row general classification slot is separate (NO_CLAIM)"
+    },
+    {
+      "card_id": "ROW-2026-0347/T1-recompute",
+      "row_id": "ROW-2026-0347",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "WITNESS_REQUIRED",
+      "claim_ceiling_detail": {
+        "min_witness_passes": 1,
+        "predicate": "RESULT: N6_TWOBOUNDARY_CENSUS_PASS",
+        "required_gate": "checker/twoboundary_census_n6.py"
+      },
+      "rationale": "T1-recompute subslot: finite census PASS required; the row structural-characterisation slot is separate (NO_CLAIM)"
+    },
+    {
+      "card_id": "ROW-2026-0398/cap-set-f3-8",
+      "row_id": "ROW-2026-0398",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "CALIBRATION_ONLY",
+      "rationale": "slot receipt_class=calibration_only_not_closure; witness PASS is required before any closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0019/DERIVED-01",
+      "row_id": "ROW-2026-0019",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0020/DERIVED-01",
+      "row_id": "ROW-2026-0020",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0021/DERIVED-01",
+      "row_id": "ROW-2026-0021",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0022/DERIVED-01",
+      "row_id": "ROW-2026-0022",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0023/DERIVED-01",
+      "row_id": "ROW-2026-0023",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0025/DERIVED-01",
+      "row_id": "ROW-2026-0025",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0026/DERIVED-01",
+      "row_id": "ROW-2026-0026",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0027/DERIVED-01",
+      "row_id": "ROW-2026-0027",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0028/DERIVED-01",
+      "row_id": "ROW-2026-0028",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0029/DERIVED-01",
+      "row_id": "ROW-2026-0029",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0030/DERIVED-01",
+      "row_id": "ROW-2026-0030",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0031/DERIVED-01",
+      "row_id": "ROW-2026-0031",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0032/DERIVED-01",
+      "row_id": "ROW-2026-0032",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0034/DERIVED-01",
+      "row_id": "ROW-2026-0034",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0035/DERIVED-01",
+      "row_id": "ROW-2026-0035",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0036/DERIVED-01",
+      "row_id": "ROW-2026-0036",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0037/DERIVED-01",
+      "row_id": "ROW-2026-0037",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0038/DERIVED-01",
+      "row_id": "ROW-2026-0038",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0039/DERIVED-01",
+      "row_id": "ROW-2026-0039",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0040/DERIVED-01",
+      "row_id": "ROW-2026-0040",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0041/DERIVED-01",
+      "row_id": "ROW-2026-0041",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0043/DERIVED-01",
+      "row_id": "ROW-2026-0043",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0044/DERIVED-01",
+      "row_id": "ROW-2026-0044",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0045/DERIVED-01",
+      "row_id": "ROW-2026-0045",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0046/DERIVED-01",
+      "row_id": "ROW-2026-0046",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0047/DERIVED-01",
+      "row_id": "ROW-2026-0047",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0048/DERIVED-01",
+      "row_id": "ROW-2026-0048",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0049/DERIVED-01",
+      "row_id": "ROW-2026-0049",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0050/DERIVED-01",
+      "row_id": "ROW-2026-0050",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0051/DERIVED-01",
+      "row_id": "ROW-2026-0051",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0052/DERIVED-01",
+      "row_id": "ROW-2026-0052",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0053/DERIVED-01",
+      "row_id": "ROW-2026-0053",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0054/DERIVED-01",
+      "row_id": "ROW-2026-0054",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0090/DERIVED-01",
+      "row_id": "ROW-2026-0090",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0092/DERIVED-01",
+      "row_id": "ROW-2026-0092",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0093/DERIVED-01",
+      "row_id": "ROW-2026-0093",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0094/DERIVED-01",
+      "row_id": "ROW-2026-0094",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0095/DERIVED-01",
+      "row_id": "ROW-2026-0095",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0096/DERIVED-01",
+      "row_id": "ROW-2026-0096",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0097/DERIVED-01",
+      "row_id": "ROW-2026-0097",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0098/DERIVED-01",
+      "row_id": "ROW-2026-0098",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0099/DERIVED-01",
+      "row_id": "ROW-2026-0099",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0100/DERIVED-01",
+      "row_id": "ROW-2026-0100",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0101/DERIVED-01",
+      "row_id": "ROW-2026-0101",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0102/DERIVED-01",
+      "row_id": "ROW-2026-0102",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0103/DERIVED-01",
+      "row_id": "ROW-2026-0103",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0104/DERIVED-01",
+      "row_id": "ROW-2026-0104",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0105/DERIVED-01",
+      "row_id": "ROW-2026-0105",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0106/DERIVED-01",
+      "row_id": "ROW-2026-0106",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0107/DERIVED-01",
+      "row_id": "ROW-2026-0107",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0108/DERIVED-01",
+      "row_id": "ROW-2026-0108",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0109/DERIVED-01",
+      "row_id": "ROW-2026-0109",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0110/DERIVED-01",
+      "row_id": "ROW-2026-0110",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0111/DERIVED-01",
+      "row_id": "ROW-2026-0111",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0112/DERIVED-01",
+      "row_id": "ROW-2026-0112",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0113/DERIVED-01",
+      "row_id": "ROW-2026-0113",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0114/DERIVED-01",
+      "row_id": "ROW-2026-0114",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0115/DERIVED-01",
+      "row_id": "ROW-2026-0115",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0116/DERIVED-01",
+      "row_id": "ROW-2026-0116",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0117/DERIVED-01",
+      "row_id": "ROW-2026-0117",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0118/DERIVED-01",
+      "row_id": "ROW-2026-0118",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0119/DERIVED-01",
+      "row_id": "ROW-2026-0119",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0120/DERIVED-01",
+      "row_id": "ROW-2026-0120",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0121/DERIVED-01",
+      "row_id": "ROW-2026-0121",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0122/DERIVED-01",
+      "row_id": "ROW-2026-0122",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0123/DERIVED-01",
+      "row_id": "ROW-2026-0123",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0124/DERIVED-01",
+      "row_id": "ROW-2026-0124",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0125/DERIVED-01",
+      "row_id": "ROW-2026-0125",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0126/DERIVED-01",
+      "row_id": "ROW-2026-0126",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0127/DERIVED-01",
+      "row_id": "ROW-2026-0127",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0129/DERIVED-01",
+      "row_id": "ROW-2026-0129",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0133/DERIVED-01",
+      "row_id": "ROW-2026-0133",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0135/DERIVED-01",
+      "row_id": "ROW-2026-0135",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0136/DERIVED-01",
+      "row_id": "ROW-2026-0136",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0137/DERIVED-01",
+      "row_id": "ROW-2026-0137",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0138/DERIVED-01",
+      "row_id": "ROW-2026-0138",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0139/DERIVED-01",
+      "row_id": "ROW-2026-0139",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0140/DERIVED-01",
+      "row_id": "ROW-2026-0140",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0141/DERIVED-01",
+      "row_id": "ROW-2026-0141",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0142/DERIVED-01",
+      "row_id": "ROW-2026-0142",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0143/DERIVED-01",
+      "row_id": "ROW-2026-0143",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0144/DERIVED-01",
+      "row_id": "ROW-2026-0144",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0145/DERIVED-01",
+      "row_id": "ROW-2026-0145",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0146/DERIVED-01",
+      "row_id": "ROW-2026-0146",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0147/DERIVED-01",
+      "row_id": "ROW-2026-0147",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0149/DERIVED-01",
+      "row_id": "ROW-2026-0149",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0150/DERIVED-01",
+      "row_id": "ROW-2026-0150",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0151/DERIVED-01",
+      "row_id": "ROW-2026-0151",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0152/DERIVED-01",
+      "row_id": "ROW-2026-0152",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0153/DERIVED-01",
+      "row_id": "ROW-2026-0153",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0154/DERIVED-01",
+      "row_id": "ROW-2026-0154",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0155/DERIVED-01",
+      "row_id": "ROW-2026-0155",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0156/DERIVED-01",
+      "row_id": "ROW-2026-0156",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0157/DERIVED-01",
+      "row_id": "ROW-2026-0157",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0158/DERIVED-01",
+      "row_id": "ROW-2026-0158",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0159/DERIVED-01",
+      "row_id": "ROW-2026-0159",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0160/DERIVED-01",
+      "row_id": "ROW-2026-0160",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0161/DERIVED-01",
+      "row_id": "ROW-2026-0161",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0162/DERIVED-01",
+      "row_id": "ROW-2026-0162",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0163/DERIVED-01",
+      "row_id": "ROW-2026-0163",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0164/DERIVED-01",
+      "row_id": "ROW-2026-0164",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0165/DERIVED-01",
+      "row_id": "ROW-2026-0165",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0166/DERIVED-01",
+      "row_id": "ROW-2026-0166",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0167/DERIVED-01",
+      "row_id": "ROW-2026-0167",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0168/DERIVED-01",
+      "row_id": "ROW-2026-0168",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0169/DERIVED-01",
+      "row_id": "ROW-2026-0169",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0170/DERIVED-01",
+      "row_id": "ROW-2026-0170",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0171/DERIVED-01",
+      "row_id": "ROW-2026-0171",
+      "register": "math",
+      "tier": "J",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "J: judgement slot refused as not a task; no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0172/DERIVED-01",
+      "row_id": "ROW-2026-0172",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0001/O1",
+      "row_id": "ROW-2026-0001",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0001/O5",
+      "row_id": "ROW-2026-0001",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0001/O6",
+      "row_id": "ROW-2026-0001",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0009/T2-dual",
+      "row_id": "ROW-2026-0009",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0002/D1",
+      "row_id": "ROW-2026-0002",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0002/D2",
+      "row_id": "ROW-2026-0002",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0004/F",
+      "row_id": "ROW-2026-0004",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0005/Pi1",
+      "row_id": "ROW-2026-0005",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0005/U1",
+      "row_id": "ROW-2026-0005",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0007/Pi-decisive",
+      "row_id": "ROW-2026-0007",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0007/Consistency",
+      "row_id": "ROW-2026-0007",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0015/L2-excl-rigidity",
+      "row_id": "ROW-2026-0015",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0010/L2-excl-unbounded",
+      "row_id": "ROW-2026-0010",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0193/T1-recompute",
+      "row_id": "ROW-2026-0193",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0196/T1-recompute",
+      "row_id": "ROW-2026-0196",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0197/T1-table",
+      "row_id": "ROW-2026-0197",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0198/T1-search",
+      "row_id": "ROW-2026-0198",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0199/T1-reprove",
+      "row_id": "ROW-2026-0199",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0200/T1-recompute",
+      "row_id": "ROW-2026-0200",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0201/T1-construct",
+      "row_id": "ROW-2026-0201",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0202/T1-recompute",
+      "row_id": "ROW-2026-0202",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0203/T1-classify",
+      "row_id": "ROW-2026-0203",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0204/T1-flow",
+      "row_id": "ROW-2026-0204",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0205/T1-construct",
+      "row_id": "ROW-2026-0205",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0206/T1-construct",
+      "row_id": "ROW-2026-0206",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0207/T1-prove",
+      "row_id": "ROW-2026-0207",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0209/T1-search",
+      "row_id": "ROW-2026-0209",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0211/T1-recompute",
+      "row_id": "ROW-2026-0211",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0212/T1-construct",
+      "row_id": "ROW-2026-0212",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
+    },
+    {
+      "card_id": "ROW-2026-0214/A1-artifact",
+      "row_id": "ROW-2026-0214",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0215/A1-artifact",
+      "row_id": "ROW-2026-0215",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0216/A1-artifact",
+      "row_id": "ROW-2026-0216",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0217/A1-artifact",
+      "row_id": "ROW-2026-0217",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0218/A1-artifact",
+      "row_id": "ROW-2026-0218",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0219/A1-artifact",
+      "row_id": "ROW-2026-0219",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0220/A1-artifact",
+      "row_id": "ROW-2026-0220",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0223/A1-artifact",
+      "row_id": "ROW-2026-0223",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0224/A1-artifact",
+      "row_id": "ROW-2026-0224",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0225/A1-artifact",
+      "row_id": "ROW-2026-0225",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0226/A1-artifact",
+      "row_id": "ROW-2026-0226",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0227/A1-artifact",
+      "row_id": "ROW-2026-0227",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0228/A1-artifact",
+      "row_id": "ROW-2026-0228",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0229/A1-artifact",
+      "row_id": "ROW-2026-0229",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0230/A1-artifact",
+      "row_id": "ROW-2026-0230",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0231/A1-artifact",
+      "row_id": "ROW-2026-0231",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0232/A1-artifact",
+      "row_id": "ROW-2026-0232",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0233/A1-artifact",
+      "row_id": "ROW-2026-0233",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0234/A1-artifact",
+      "row_id": "ROW-2026-0234",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0235/A1-artifact",
+      "row_id": "ROW-2026-0235",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0236/A1-artifact",
+      "row_id": "ROW-2026-0236",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0237/A1-artifact",
+      "row_id": "ROW-2026-0237",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0238/A1-artifact",
+      "row_id": "ROW-2026-0238",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0239/A1-artifact",
+      "row_id": "ROW-2026-0239",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0240/A1-artifact",
+      "row_id": "ROW-2026-0240",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0241/A1-artifact",
+      "row_id": "ROW-2026-0241",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0242/A1-artifact",
+      "row_id": "ROW-2026-0242",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0245/A1-artifact",
+      "row_id": "ROW-2026-0245",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0246/A1-artifact",
+      "row_id": "ROW-2026-0246",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0247/A1-artifact",
+      "row_id": "ROW-2026-0247",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0248/A1-artifact",
+      "row_id": "ROW-2026-0248",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0249/A1-artifact",
+      "row_id": "ROW-2026-0249",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0250/A1-artifact",
+      "row_id": "ROW-2026-0250",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0258/A1-artifact",
+      "row_id": "ROW-2026-0258",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0259/A1-artifact",
+      "row_id": "ROW-2026-0259",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0261/A1-artifact",
+      "row_id": "ROW-2026-0261",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0262/A1-artifact",
+      "row_id": "ROW-2026-0262",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0263/A1-artifact",
+      "row_id": "ROW-2026-0263",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0269/A1-artifact",
+      "row_id": "ROW-2026-0269",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0270/A1-artifact",
+      "row_id": "ROW-2026-0270",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0271/A1-artifact",
+      "row_id": "ROW-2026-0271",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0272/A1-artifact",
+      "row_id": "ROW-2026-0272",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0273/A1-artifact",
+      "row_id": "ROW-2026-0273",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0274/A1-artifact",
+      "row_id": "ROW-2026-0274",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0275/A1-artifact",
+      "row_id": "ROW-2026-0275",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0276/A1-artifact",
+      "row_id": "ROW-2026-0276",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0277/A1-artifact",
+      "row_id": "ROW-2026-0277",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0278/A1-artifact",
+      "row_id": "ROW-2026-0278",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0279/A1-artifact",
+      "row_id": "ROW-2026-0279",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0280/A1-artifact",
+      "row_id": "ROW-2026-0280",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0281/A1-artifact",
+      "row_id": "ROW-2026-0281",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0282/A1-artifact",
+      "row_id": "ROW-2026-0282",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0283/A1-artifact",
+      "row_id": "ROW-2026-0283",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0284/A1-artifact",
+      "row_id": "ROW-2026-0284",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0335/A1-artifact",
+      "row_id": "ROW-2026-0335",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0336/A1-artifact",
+      "row_id": "ROW-2026-0336",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0337/A1-artifact",
+      "row_id": "ROW-2026-0337",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0338/A1-artifact",
+      "row_id": "ROW-2026-0338",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0339/A1-artifact",
+      "row_id": "ROW-2026-0339",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0340/A1-artifact",
+      "row_id": "ROW-2026-0340",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0341/A1-artifact",
+      "row_id": "ROW-2026-0341",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0342/A1-artifact",
+      "row_id": "ROW-2026-0342",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0343/A1-artifact",
+      "row_id": "ROW-2026-0343",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0344/A1-artifact",
+      "row_id": "ROW-2026-0344",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0345/A1-artifact",
+      "row_id": "ROW-2026-0345",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0346/A1-artifact",
+      "row_id": "ROW-2026-0346",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0347/A1-artifact",
+      "row_id": "ROW-2026-0347",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0006/closed",
+      "row_id": "ROW-2026-0006",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0011/prose",
+      "row_id": "ROW-2026-0011",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0014/prose",
+      "row_id": "ROW-2026-0014",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0016/prose",
+      "row_id": "ROW-2026-0016",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0017/closed",
+      "row_id": "ROW-2026-0017",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0018/closed",
+      "row_id": "ROW-2026-0018",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0130/closed",
+      "row_id": "ROW-2026-0130",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0131/closed",
+      "row_id": "ROW-2026-0131",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0173/prose",
+      "row_id": "ROW-2026-0173",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0174/prose",
+      "row_id": "ROW-2026-0174",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0175/prose",
+      "row_id": "ROW-2026-0175",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0176/prose",
+      "row_id": "ROW-2026-0176",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0177/prose",
+      "row_id": "ROW-2026-0177",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0178/prose",
+      "row_id": "ROW-2026-0178",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0179/prose",
+      "row_id": "ROW-2026-0179",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0180/prose",
+      "row_id": "ROW-2026-0180",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0181/prose",
+      "row_id": "ROW-2026-0181",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0182/prose",
+      "row_id": "ROW-2026-0182",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0183/prose",
+      "row_id": "ROW-2026-0183",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0184/prose",
+      "row_id": "ROW-2026-0184",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0185/prose",
+      "row_id": "ROW-2026-0185",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0186/prose",
+      "row_id": "ROW-2026-0186",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0187/prose",
+      "row_id": "ROW-2026-0187",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0188/prose",
+      "row_id": "ROW-2026-0188",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0189/prose",
+      "row_id": "ROW-2026-0189",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0190/prose",
+      "row_id": "ROW-2026-0190",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0191/prose",
+      "row_id": "ROW-2026-0191",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0192/prose",
+      "row_id": "ROW-2026-0192",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0194/closed",
+      "row_id": "ROW-2026-0194",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0195/closed",
+      "row_id": "ROW-2026-0195",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0221/closed",
+      "row_id": "ROW-2026-0221",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0222/closed",
+      "row_id": "ROW-2026-0222",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0243/closed",
+      "row_id": "ROW-2026-0243",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0244/prose",
+      "row_id": "ROW-2026-0244",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0251/closed",
+      "row_id": "ROW-2026-0251",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0252/closed",
+      "row_id": "ROW-2026-0252",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0253/closed",
+      "row_id": "ROW-2026-0253",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0254/closed",
+      "row_id": "ROW-2026-0254",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0255/closed",
+      "row_id": "ROW-2026-0255",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0256/closed",
+      "row_id": "ROW-2026-0256",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0257/closed",
+      "row_id": "ROW-2026-0257",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0260/closed",
+      "row_id": "ROW-2026-0260",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0264/closed",
+      "row_id": "ROW-2026-0264",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0265/closed",
+      "row_id": "ROW-2026-0265",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0266/closed",
+      "row_id": "ROW-2026-0266",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0267/closed",
+      "row_id": "ROW-2026-0267",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0268/closed",
+      "row_id": "ROW-2026-0268",
+      "register": "math",
+      "tier": "CLOSED",
+      "claim_ceiling": "FULL_CLOSURE",
+      "rationale": "CLOSED tier: historical closure preserved; outside denominator"
+    },
+    {
+      "card_id": "ROW-2026-0285/prose",
+      "row_id": "ROW-2026-0285",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0286/prose",
+      "row_id": "ROW-2026-0286",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0287/prose",
+      "row_id": "ROW-2026-0287",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0288/prose",
+      "row_id": "ROW-2026-0288",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0289/prose",
+      "row_id": "ROW-2026-0289",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0290/prose",
+      "row_id": "ROW-2026-0290",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0291/prose",
+      "row_id": "ROW-2026-0291",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0292/prose",
+      "row_id": "ROW-2026-0292",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0293/prose",
+      "row_id": "ROW-2026-0293",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0294/prose",
+      "row_id": "ROW-2026-0294",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0295/prose",
+      "row_id": "ROW-2026-0295",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0296/prose",
+      "row_id": "ROW-2026-0296",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0297/prose",
+      "row_id": "ROW-2026-0297",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0298/prose",
+      "row_id": "ROW-2026-0298",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0299/prose",
+      "row_id": "ROW-2026-0299",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0300/prose",
+      "row_id": "ROW-2026-0300",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0301/prose",
+      "row_id": "ROW-2026-0301",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0302/prose",
+      "row_id": "ROW-2026-0302",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0303/prose",
+      "row_id": "ROW-2026-0303",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0304/prose",
+      "row_id": "ROW-2026-0304",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0305/prose",
+      "row_id": "ROW-2026-0305",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0306/prose",
+      "row_id": "ROW-2026-0306",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0307/prose",
+      "row_id": "ROW-2026-0307",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0308/prose",
+      "row_id": "ROW-2026-0308",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0309/prose",
+      "row_id": "ROW-2026-0309",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0310/prose",
+      "row_id": "ROW-2026-0310",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0311/prose",
+      "row_id": "ROW-2026-0311",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0312/prose",
+      "row_id": "ROW-2026-0312",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0313/prose",
+      "row_id": "ROW-2026-0313",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0314/prose",
+      "row_id": "ROW-2026-0314",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0315/prose",
+      "row_id": "ROW-2026-0315",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0316/prose",
+      "row_id": "ROW-2026-0316",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0317/prose",
+      "row_id": "ROW-2026-0317",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0318/prose",
+      "row_id": "ROW-2026-0318",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0319/prose",
+      "row_id": "ROW-2026-0319",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0320/prose",
+      "row_id": "ROW-2026-0320",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0321/prose",
+      "row_id": "ROW-2026-0321",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0322/prose",
+      "row_id": "ROW-2026-0322",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0323/prose",
+      "row_id": "ROW-2026-0323",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0324/prose",
+      "row_id": "ROW-2026-0324",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0325/prose",
+      "row_id": "ROW-2026-0325",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0326/prose",
+      "row_id": "ROW-2026-0326",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0327/prose",
+      "row_id": "ROW-2026-0327",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0328/prose",
+      "row_id": "ROW-2026-0328",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0329/prose",
+      "row_id": "ROW-2026-0329",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0330/prose",
+      "row_id": "ROW-2026-0330",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0331/prose",
+      "row_id": "ROW-2026-0331",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0332/prose",
+      "row_id": "ROW-2026-0332",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0333/prose",
+      "row_id": "ROW-2026-0333",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0334/prose",
+      "row_id": "ROW-2026-0334",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0348/prose",
+      "row_id": "ROW-2026-0348",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0349/prose",
+      "row_id": "ROW-2026-0349",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0350/prose",
+      "row_id": "ROW-2026-0350",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0351/prose",
+      "row_id": "ROW-2026-0351",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0352/prose",
+      "row_id": "ROW-2026-0352",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0353/prose",
+      "row_id": "ROW-2026-0353",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0354/prose",
+      "row_id": "ROW-2026-0354",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0355/prose",
+      "row_id": "ROW-2026-0355",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0356/prose",
+      "row_id": "ROW-2026-0356",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0357/prose",
+      "row_id": "ROW-2026-0357",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0358/prose",
+      "row_id": "ROW-2026-0358",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0359/prose",
+      "row_id": "ROW-2026-0359",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0360/prose",
+      "row_id": "ROW-2026-0360",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0361/prose",
+      "row_id": "ROW-2026-0361",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0362/prose",
+      "row_id": "ROW-2026-0362",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0363/prose",
+      "row_id": "ROW-2026-0363",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0364/prose",
+      "row_id": "ROW-2026-0364",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0365/prose",
+      "row_id": "ROW-2026-0365",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0366/prose",
+      "row_id": "ROW-2026-0366",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0367/prose",
+      "row_id": "ROW-2026-0367",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0368/prose",
+      "row_id": "ROW-2026-0368",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0369/prose",
+      "row_id": "ROW-2026-0369",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0370/prose",
+      "row_id": "ROW-2026-0370",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0371/prose",
+      "row_id": "ROW-2026-0371",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0372/prose",
+      "row_id": "ROW-2026-0372",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0373/prose",
+      "row_id": "ROW-2026-0373",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0374/prose",
+      "row_id": "ROW-2026-0374",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0375/prose",
+      "row_id": "ROW-2026-0375",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0376/prose",
+      "row_id": "ROW-2026-0376",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0377/prose",
+      "row_id": "ROW-2026-0377",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0378/prose",
+      "row_id": "ROW-2026-0378",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0379/prose",
+      "row_id": "ROW-2026-0379",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0380/prose",
+      "row_id": "ROW-2026-0380",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0381/prose",
+      "row_id": "ROW-2026-0381",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0382/prose",
+      "row_id": "ROW-2026-0382",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0383/prose",
+      "row_id": "ROW-2026-0383",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0384/prose",
+      "row_id": "ROW-2026-0384",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0385/prose",
+      "row_id": "ROW-2026-0385",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0386/prose",
+      "row_id": "ROW-2026-0386",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0387/prose",
+      "row_id": "ROW-2026-0387",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0388/prose",
+      "row_id": "ROW-2026-0388",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0389/prose",
+      "row_id": "ROW-2026-0389",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0390/prose",
+      "row_id": "ROW-2026-0390",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0391/prose",
+      "row_id": "ROW-2026-0391",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0392/prose",
+      "row_id": "ROW-2026-0392",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0393/prose",
+      "row_id": "ROW-2026-0393",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0394/prose",
+      "row_id": "ROW-2026-0394",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0395/prose",
+      "row_id": "ROW-2026-0395",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0396/prose",
+      "row_id": "ROW-2026-0396",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0397/prose",
+      "row_id": "ROW-2026-0397",
+      "register": "math",
+      "tier": "T3",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    }
+  ]
+}

@@ -8,6 +8,10 @@ with it, the tier says whether the thing is a task at all.
 
 ## The six tiers
 
+> Claim ceilings are defined per slot card in
+> [`docs/CLAIM-CEILING.md`](CLAIM-CEILING.md); a tier is not a ceiling
+> (T0 can be `CALIBRATION_ONLY` or `WITNESS_REQUIRED`).
+
 | tier | meaning | how it is decided |
 |---|---|---|
 | `T0` | a clean clone runs the pinned command twice and exits 0 both times with the declared output | `data/run-proof.json` (math) or `data/run-proof-physics.json` (physics), `run_proof.py --replay` |
