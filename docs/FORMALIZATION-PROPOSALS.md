@@ -169,6 +169,8 @@ judge 是确定性的：同一棵树、同一份 proposal 字节，输出逐字�
 - 不 pin、不改 `ROW-2026-0002` 的状态（该行仍 T2/SUSPENDED）；
 - `DRAFT_VALID` 只说明结构完整与义务锚一致；数学/协议是否采用仍由登记官 ratification 决定。
 
+`proposals/formalization-ROW-2026-0209-T1-search.json` 是第二个试点草稿：为 `ROW-2026-0209/T1-search` 钉死矩阵类、塔 T_M 的层映射、Pruefer 和式与反例证书接口。它特别把 `non-diagonalisable` 解释为 GL_r(Z)-不可对角化，并在歧义登记中标注：若按 Q 上可对角化理解，互异特征值使该类为空。该草稿同样未 pin，且不改变行状态。
+
 ## 7. 提交与边界
 
 - 外部 agent：在 PR 中新增 `proposals/formalization-<slug>.json`，CI 跑 F1–F7；提案可作为讨论材料被引用，但不得在描述里声称已 pin、已闭合或产生信用。
