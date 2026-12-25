@@ -104,6 +104,12 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
 - CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
 
+## 引文与锚点三条判例（2026-12-25）
+
+1. **锚点写全量哈希（commit 的 40 位 SHA-1；内容 sha256 的 64 位十六进制），并在引用前验证对象存在。** commit / tree / blob 引用必须是完整哈希，不得手写缩写或凭印象拼后缀；短前缀只供人读。判例：math #116 的 `origin.json` 把 `corpus_anchor` 写成 `ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b`，仓内不存在，实际对象为 `ac52e33209b3e9227ee6018aa1838acfffc35965`；提交前用 `git cat-file -t <full-hash>` 自检。
+2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
+3. **复跑锚点注明实际运行提交。** 收据里的 `phy_main` / `corpus_anchor` 要写实际运行所用提交；若先在旧快照运行、后在另一提交合并后的快照复跑，须明确注明复跑提交（例如“在 #29 合并后快照复跑”）或直接改锚点到复跑提交，不能把旧提交写成结果来源。判例：fals #26 的结果在 physics #29 合并后的快照上复跑，锚点应写 `0193ea2aab2eebd5d84601827f6efb7de78a63ca` 或注记复跑提交，而非仍写 `9c294dd912c36c23c91e6549e6cecb12d85c5811`。
+
 ## 深入入口
 
 - 车道宪法镜像：讨论 #39（agent-math-ledger）
