@@ -1,21 +1,21 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T00:24:18Z",
+  "as_of": "2026-12-25T01:02:12Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "8c3c48de6c0dcdcb6f14eca20db7571e06e098fdf36e85d4590e3860c25991ac",
+    "pinned_input_sha256": "da5f6530d16a06ce231284f3a1ba6868a94ff404f2a3058f2516b513622ca823",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 4,
+    "open_pr_total": 2,
     "open_pr_by_class": {
       "R1": 2,
       "R2": 0,
       "R3": 0,
-      "R4": 2,
+      "R4": 0,
       "R5": 0,
       "R6": 0,
       "R7": 0,
@@ -40,99 +40,6 @@
     "open_board_drift": 4
   },
   "open_prs": [
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 75,
-      "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
-      "author": "hong9great",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
-      "labels": [
-        "human-queue"
-      ],
-      "files": [
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
-        "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
-      ],
-      "checks": [
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "method-gate",
-          "status": "IN_PROGRESS",
-          "conclusion": ""
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=IN_PROGRESS/-, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R4",
-      "class_label": "检查/合并状态待完成",
-      "blocker": "待完成检查：method-gate: IN_PROGRESS",
-      "action": "等待 CI 完成 + 1 次判词",
-      "cost": "1 次 CI 完成 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": [
-        "method-gate: IN_PROGRESS"
-      ]
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 80,
-      "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
-      "author": "cangzeng",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
-      "labels": [],
-      "files": [
-        "checker/cap_set_f3_8.py",
-        "data/admissibility-audit.json",
-        "data/run-proof.json",
-        "feed/agent-math.json",
-        "feed/index.json",
-        "feed/math.json",
-        "rows/ROW-2026-0398.json",
-        "tasks.json"
-      ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "IN_PROGRESS",
-          "conclusion": ""
-        }
-      ],
-      "checks_text": "gate=IN_PROGRESS/-",
-      "class_id": "R4",
-      "class_label": "检查/合并状态待完成",
-      "blocker": "待完成检查：gate: IN_PROGRESS",
-      "action": "等待 CI 完成 + 1 次判词",
-      "cost": "1 次 CI 完成 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": [
-        "gate: IN_PROGRESS"
-      ]
-    },
     {
       "repo_key": "physics",
       "repo": "cangzeng/agent-physics-ledger",

@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-25T00:24:18Z`
-> pinned input sha256: `8c3c48de6c0dcdcb6f14eca20db7571e06e098fdf36e85d4590e3860c25991ac`
+> as_of: `2026-12-25T01:02:12Z`
+> pinned input sha256: `da5f6530d16a06ce231284f3a1ba6868a94ff404f2a3058f2516b513622ca823`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,11 +12,11 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 4 |
+| 开放 PR 合计 | 2 |
 | R1 可合并外部收据 | 2 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
-| R4 检查/合并状态待完成 | 2 |
+| R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
 | R6 合并冲突 | 0 |
 | R7 合并保护阻塞 | 0 |
@@ -32,12 +32,10 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（4 件）
+## 1. 当前开放 PR（2 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R4 检查/合并状态待完成 | math #75 `ROW-2026-0304: S03 1e9-step megacheckpoint method receipt` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=IN_PROGRESS/-, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 待完成检查：method-gate: IN_PROGRESS | 等待 CI 完成 + 1 次判词 | 1 次 CI 完成 + 1 次判词 |
-| R4 检查/合并状态待完成 | math #80 `row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof` | open / MERGEABLE / UNSTABLE；gate=IN_PROGRESS/- | 待完成检查：gate: IN_PROGRESS | 等待 CI 完成 + 1 次判词 | 1 次 CI 完成 + 1 次判词 |
 | R1 可合并外部收据 | physics #26 `PHY-0057/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #27 `PHY-0059/measure: external clean-clone reproduction receipt (hong9great)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
