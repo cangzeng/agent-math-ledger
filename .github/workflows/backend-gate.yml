@@ -24,6 +24,9 @@ on:
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'EXTERNAL-AGENT-START.md'
+      - 'T2-ACTIONS.md'
+      - 'WORK-ORDERS.md'
   push:
     branches: [main]
     paths:
@@ -39,6 +42,9 @@ on:
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'EXTERNAL-AGENT-START.md'
+      - 'T2-ACTIONS.md'
+      - 'WORK-ORDERS.md'
 
 jobs:
   gate:
@@ -189,6 +195,16 @@ jobs:
           python tools/task_split_check.py --selftest
           python -O tools/task_split_check.py --selftest
           python tools/task_split_check.py --root . --proposal proposals/split-ROW-2026-0209-T1-search.json
+
+      # 7d4. T2 action cards (27, not work orders): deterministic generated data/MD,
+      #      plus shape-only gate for data-bounty manifests. Never accepts, pins, or
+      #      changes a tier.
+      - name: T2 action cards and data manifest shape gate (draft-only)
+        run: |
+          python tools/t2_actions.py . --selftest
+          python tools/t2_actions.py . --check
+          python tools/t2_data_submission_check.py --selftest
+          python -O tools/t2_data_submission_check.py --selftest
 
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input

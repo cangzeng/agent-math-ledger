@@ -30,6 +30,16 @@ EFFORT = {'lean_build': 90, 'proof_artifact': 120, 'construction_artifact': 75,
           'table_schema': 45, 'recompute_run': 30, 'judgement': 40}
 
 CHECK = 'python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal'
+DELIVERABLE = {
+    'R-runnable': 'run_receipt',
+    'C-run-once': 'run_receipt',
+    'A-provenance': 'provenance_upgrade',
+    'B-artifact': 'artifact_bundle',
+    'E-external-S1': 'lean_statement_bundle',
+    'E-external-S2': 'lean_proof_bundle',
+    'C-ratify-queue': 'registrar_request',
+    'F-standing': 'frozen_standing_order',
+}
 
 orders = []
 ratify_queue = []
@@ -39,6 +49,7 @@ def add(kind, c, do, accept, forbidden, effort):
     orders.append({
         'id': 'WO-%03d' % (len(orders) + 1),
         'kind': kind,
+        'deliverable_type': DELIVERABLE.get(kind, kind),
         'task_id': c.get('task_id'),
         'row_id': c.get('row_id'),
         'slot_id': c.get('slot_id'),
@@ -208,6 +219,7 @@ if ratify_queue:
     orders.append({
         'id': 'WO-%03d' % (len(orders) + 1),
         'kind': 'C-ratify-queue',
+        'deliverable_type': 'registrar_request',
         'task_id': None,
         'row_id': None,
         'slot_id': None,
@@ -232,6 +244,7 @@ STANDING = [
     {
         'id': 'E-quantum-SLH-1',
         'kind': 'F-standing',
+        'deliverable_type': 'frozen_standing_order',
         'task_id': None,
         'row_id': None,
         'slot_id': None,
@@ -262,6 +275,12 @@ doc = {
     'note': ('Derived from tasks.json. An order is an invitation with a stated acceptance, '
              'not an assignment. Cheapest first. If an order cannot be done honestly, say so '
              'in the PR and leave the card alone.'),
+    'dispatch_contract': {
+        'read_first': 'EXTERNAL-AGENT-START.md',
+        'fields': ['id', 'kind', 'deliverable_type', 'task_id', 'do', 'accept', 'forbidden'],
+        'rule': ('Take one order by id, produce only its deliverable_type, run accept, '
+                 'and never self-close. T2 cards are not in this file; use T2-ACTIONS.md.'),
+    },
     'counts': {'orders': len(orders), 'by_kind': dict(by_kind),
                'total_effort_hours': round(sum(o['effort_min'] for o in orders) / 60.0, 1)},
     'acceptance_gate': CHECK,
@@ -286,6 +305,12 @@ lines.append('')
 lines.append('Derived from `tasks.json` by `tools/work_orders.py`. **%d orders, %.1f hours total.** '
              'Cheapest first. Every order states what proves it done, and what is forbidden.'
              % (len(orders), doc['counts']['total_effort_hours']))
+lines.append('')
+lines.append('**Read `EXTERNAL-AGENT-START.md` before taking an order.** Read one order by '
+             'its `id`: check `kind` / `deliverable_type`, `do`, `accept`, `forbidden`; produce '
+             'only that deliverable and paste the raw validator output. **T2 cards are not in '
+             'this file**: they have no runnable command; use `T2-ACTIONS.md` (27 action cards) '
+             'for candidate definitions or data, never a checker.')
 lines.append('')
 lines.append('Gate that every order must leave green:')
 lines.append('')

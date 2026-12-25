@@ -167,11 +167,28 @@ def _slot_map(row):
     return {}
 
 
+EXPECTED_HINT = (
+    'EXPECTED_DELIVERABLE: one aml-task-split-proposal/v1 draft under an existing PINNED parent '
+    'definition (currently only row ROW-2026-0209 / slot T1-search has a PINNED parent). '
+    'If your card is not 0209/T1-search, go back to T2-ACTIONS.md and submit the formalization '
+    'lane deliverable first; a checker, proof, verdict, or formalization proposal is not a split '
+    'proposal.')
+
+
+def _wrong_split_hint(doc):
+    if isinstance(doc, dict) and doc.get('schema') == SCHEMA:
+        return ' ' + EXPECTED_HINT
+    if isinstance(doc, dict) and doc.get('schema') == 'aml-formalization-proposal/v1':
+        return (' This is an aml-formalization-proposal/v1, not a task-split proposal. '
+                + EXPECTED_HINT)
+    return ' ' + EXPECTED_HINT
+
+
 def _validate_shape(doc):
     if not isinstance(doc, dict):
-        raise CheckError('S0', 'proposal must be a JSON object')
+        raise CheckError('S0', 'proposal must be a JSON object. ' + EXPECTED_HINT)
     if doc.get('schema') != SCHEMA:
-        raise CheckError('S0', 'schema must be %s' % SCHEMA)
+        raise CheckError('S0', 'schema must be %s.%s' % (SCHEMA, _wrong_split_hint(doc)))
     pid = doc.get('proposal_id')
     if not isinstance(pid, str) or not PROPOSAL_ID_RE.match(pid):
         raise CheckError('S0', 'proposal_id must match %s' % PROPOSAL_ID_RE.pattern)
@@ -573,6 +590,14 @@ def selftest():
         mutate(lambda d: d['coexistence'].__setitem__('definition_right', True), 'S6')
         mutate(lambda d: d.__setitem__('status', 'VALIDATED'), 'S0')
         mutate(lambda d: d.pop('coverage'), 'S0')
+
+        wrong = copy.deepcopy(base)
+        wrong['schema'] = 'aml-formalization-proposal/v1'
+        wrong_path = os.path.join(root, 'proposals', 'wrong-deliverable.json')
+        _write_json(wrong_path, wrong)
+        j, c = evaluate(root, wrong_path)
+        assert c == 2 and j['failed_check'] == 'S0' and 'EXPECTED_DELIVERABLE' in j['detail'], j
+        checks += 1
 
         # Pin-side negatives: mutate pins in a copied fixture root.
         root2, rel2, _ = _fixture()
