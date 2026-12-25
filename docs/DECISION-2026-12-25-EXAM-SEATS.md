@@ -82,7 +82,16 @@ The first invitations are limited to four seats:
 3. `SEAT-ROW-2026-0007-Pi-decisive` (no proposal yet, `definition-a`);
 4. `SEAT-ROW-2026-0002-D2` (two competing proposals, `definition-a`).
 
-The other 14 seats with existing candidates stay cold for now; the 14-day trigger will force subsequent invitations. The three no-proposal gaps and the competing-proposal seat are recorded in `initial_invitation_targets[]`. `invited` remains `null` until a real issue-comment id exists; no invitation row is fabricated in this commit. One exception is unchanged: 30 days with zero claim triggers a background reminder, not an extra invitation; a semantic-escape event can trigger two-examiner review.
+The named invitations were issued on 2026-12-25 in issue #120, one comment per seat:
+
+| seat | card | invited handle | issue comment id | invited at (UTC) |
+|---|---|---|---|---|
+| `SEAT-ROW-2026-0002-D1` | `ROW-2026-0002/D1` | `streampresence` | 8063465222 | `2026-12-25T10:26:17Z` |
+| `SEAT-ROW-2026-0005-Pi1` | `ROW-2026-0005/Pi1` | `andrewkrijdjd-max` | 8063470079 | `2026-12-25T10:26:31Z` |
+| `SEAT-ROW-2026-0007-Pi-decisive` | `ROW-2026-0007/Pi-decisive` | `hdxdfff` | 8063467517 | `2026-12-25T10:26:24Z` |
+| `SEAT-ROW-2026-0002-D2` | `ROW-2026-0002/D2` | `zambodotdev` | 8063462190 | `2026-12-25T10:26:08Z` |
+
+Each `invited` record in `data/formalization-seats.json` stores the handle, the platform comment timestamp, and `via_issue_comment_id`. A real issue-comment id is required before any `invited` record is written; no invitation record is fabricated. A seat that receives no response within 14 days moves to `EXPIRED` and is not re-invited automatically. The other 14 seats stay cold for now; the 14-day trigger will force subsequent invitations. One exception is unchanged: 30 days with zero claim triggers a background reminder, not an extra invitation; a semantic-escape event can trigger two-examiner review.
 
 ## Machine check (`tools/exam_seats_check.py`)
 
