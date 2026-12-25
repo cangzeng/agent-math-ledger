@@ -1,14 +1,90 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T01:02:12Z",
+  "captured_at": "2026-12-25T00:24:18Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "1ae5159b00ec92df2ce7dc2f64796bf1647c6d68",
-      "head_committed_at": "2026-12-25T00:27:56Z",
-      "open_prs": [],
+      "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
+      "head_committed_at": "2026-12-25T00:23:53Z",
+      "open_prs": [
+        {
+          "number": 75,
+          "title": "ROW-2026-0304: S03 1e9-step megacheckpoint method receipt",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/75",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "UNSTABLE",
+          "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
+          "created_at": "2026-12-24T07:26:05Z",
+          "updated_at": "2026-12-25T00:08:59Z",
+          "labels": [
+            "human-queue"
+          ],
+          "files": [
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/checkpoint-S03.json",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/judge.json",
+            "submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/origin.json"
+          ],
+          "checks": [
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "method-gate",
+              "status": "IN_PROGRESS",
+              "conclusion": ""
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 80,
+          "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
+          "author": "cangzeng",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "UNSTABLE",
+          "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
+          "created_at": "2026-12-25T00:23:55Z",
+          "updated_at": "2026-12-25T00:23:55Z",
+          "labels": [],
+          "files": [
+            "checker/cap_set_f3_8.py",
+            "data/admissibility-audit.json",
+            "data/run-proof.json",
+            "feed/agent-math.json",
+            "feed/index.json",
+            "feed/math.json",
+            "rows/ROW-2026-0398.json",
+            "tasks.json"
+          ],
+          "checks": [
+            {
+              "name": "gate",
+              "status": "IN_PROGRESS",
+              "conclusion": ""
+            }
+          ]
+        }
+      ],
       "open_issues": [
         {
           "number": 5,
@@ -78,9 +154,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "1ae5159b00ec92df2ce7dc2f64796bf1647c6d68",
+    "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
     "rows_count": 356,
-    "rows_digest": "3f83a1fa0a48cae15f7aeafd688103e64fbd5a74af45d905e546cfb5f9e3c4f0",
+    "rows_digest": "6365de303c02a1e2ea1722d9aeaf9e4199fb76e14e26214a5854f35196d14eda",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
