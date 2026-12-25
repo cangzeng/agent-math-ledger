@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T02:12:10Z",
+  "as_of": "2026-12-25T02:58:56Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "2fedae8595e9705b94845a97a7f7cc6b2088ae9ff3c356474311f63618961ce2",
+    "pinned_input_sha256": "0ad73751fdb6a6b67d8aff5a7ed807f2996e1297bfdbbec6ae10b4e01f4ba1b5",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
@@ -13,17 +13,18 @@
     "open_pr_total": 5,
     "open_pr_by_class": {
       "R1": 4,
-      "R2": 1,
+      "R2": 0,
       "R3": 0,
       "R4": 0,
       "R5": 0,
-      "R6": 0,
+      "R6": 1,
       "R7": 0,
       "R8": 0
     },
-    "open_issue_total": 1,
+    "open_issue_total": 10,
     "open_issue_by_class": {
-      "N1": 1
+      "N1": 1,
+      "I1": 9
     },
     "proposal_total": 6,
     "proposal_by_class": {
@@ -48,13 +49,16 @@
       "url": "https://github.com/cangzeng/agent-math-ledger/pull/83",
       "author": "oliver6661818",
       "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "c969bae8b48f2add71d4216e8954bb7da0e26230",
+      "mergeable": "CONFLICTING",
+      "merge_state": "DIRTY",
+      "head_sha": "1b14b101cc86aed60fba6cadebbdc26f32a703ce",
       "labels": [
         "human-queue"
       ],
       "files": [
+        "data/exception-snapshot-input.json",
+        "data/exception-snapshot.json",
+        "docs/EXCEPTION-SNAPSHOT.md",
         "submissions/EXT-FC-0066/Statement.lean",
         "submissions/EXT-FC-0066/judge.json",
         "submissions/EXT-FC-0066/lakefile.lean",
@@ -65,44 +69,14 @@
         "submissions/ROW-2026-0304/method-costas-t0-selftest/origin.json",
         "tasks.json"
       ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "method-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "gate=COMPLETED/FAILURE, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS",
-      "class_id": "R2",
-      "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：gate: FAILURE；method-gate: FAILURE；pre-gate: FAILURE",
-      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
-      "cost": "1 次作者改写 + 1 次 CI 复跑",
-      "failed_checks": [
-        "gate: FAILURE",
-        "method-gate: FAILURE",
-        "pre-gate: FAILURE"
-      ],
+      "checks": [],
+      "checks_text": "无 check",
+      "class_id": "R6",
+      "class_label": "合并冲突",
+      "blocker": "合并冲突（mergeable=CONFLICTING, merge_state=DIRTY）",
+      "action": "作者解冲突并更新分支 + 判词",
+      "cost": "1 次解冲突 + 1 次判词",
+      "failed_checks": [],
       "pending_checks": []
     },
     {
@@ -222,6 +196,141 @@
       "blocker": "0 行状态影响",
       "action": "可选：保留为时间戳，或按锚点关闭",
       "cost": "0 行状态影响"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 90,
+      "title": "[T2 bounty] ROW-2026-0001/O1 — 可解析的制品地址与时间戳记录",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/90",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:35Z",
+      "updated_at": "2026-12-25T02:45:35Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 91,
+      "title": "[T2 bounty] ROW-2026-0001/O5 — 形式化陈述文件及其 sha256",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/91",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:36Z",
+      "updated_at": "2026-12-25T02:45:36Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 92,
+      "title": "[T2 bounty] ROW-2026-0001/O6 — 可重跑的检查器，或 k 个独立核验路径的结果记录",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/92",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:37Z",
+      "updated_at": "2026-12-25T02:45:37Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 93,
+      "title": "[T2 bounty] ROW-2026-0007/Consistency — 0.71 s / 0.71 ms 对应的原始实验日志",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/93",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:38Z",
+      "updated_at": "2026-12-25T02:45:38Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 94,
+      "title": "[T2 bounty] ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/94",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:39Z",
+      "updated_at": "2026-12-25T02:45:39Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 95,
+      "title": "[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/95",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:40Z",
+      "updated_at": "2026-12-25T02:45:40Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 96,
+      "title": "[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/96",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:41Z",
+      "updated_at": "2026-12-25T02:45:41Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 97,
+      "title": "[T2 bounty] ROW-2026-0202/T1-recompute — primary DT table 及其约定",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/97",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:42Z",
+      "updated_at": "2026-12-25T02:45:42Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 98,
+      "title": "[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/98",
+      "author": "cangzeng",
+      "created_at": "2026-12-25T02:45:43Z",
+      "updated_at": "2026-12-25T02:45:43Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
     }
   ],
   "proposals": [
