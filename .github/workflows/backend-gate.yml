@@ -172,6 +172,14 @@ jobs:
           python tools/dual_path_check.py --root . --selftest
           python tools/dual_path_check.py --root . --check
 
+      # 7d2. Formalization proposal lane (draft-only): F1-F7 structural gate
+      #      never ratifies, never pins, never changes row state or receipts.
+      - name: Formalization proposal gate (draft-only, never ratifies)
+        run: |
+          python tools/formalization_check.py --selftest
+          python -O tools/formalization_check.py --selftest
+          python tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0002-D2.json
+
       # 7e. Exception snapshot: a derived desktop report, never a state change.
       #     --check proves the committed JSON/Markdown match the pinned input
       #     and generator bytes without touching the network.  Live fetch lives
