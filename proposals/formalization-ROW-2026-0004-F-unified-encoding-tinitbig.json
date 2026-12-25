@@ -1,0 +1,80 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0004-F-unified-encoding-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0004",
+    "slot_id": "F",
+    "obligation_quote": "固定统一编码 F",
+    "obligation_sha256": "1c21694c4ccfafecce642045100ea79c68a7f280712d38e30277ada8bf0d2d1f"
+  },
+  "candidate_definition": {
+    "formal_language": "Declarative encoding-contract language over symbolic mathematics: objects are typed ASTs in a declared sorted first-order language with arity and sort declarations; serialization is canonical JSON; hashes are SHA-256 over canonical bytes.",
+    "statement": "A unified encoding F for the Hodge-conjecture register is a 4-tuple F = (Obj, Ser, Hash, Crit): Obj declares the object alphabet (sorts: variety, cohomology_class, algebraic_cycle, rational_number; constructors with fixed arity); Ser is a total, injective-on-canonical-forms serialization from canonical object terms to UTF-8 canonical JSON (sorted keys, no whitespace, integers as decimal, rationals as reduced numerator/denominator pairs); Hash = SHA-256(Ser(o)) giving the object name; Crit is the finite criterion table listing which constructors are admitted and which term shapes are excluded (e.g. non-reduced fractions, non-canonical cycle representatives). Two objects are F-equal iff their Hashes are equal; F-equality is decidable by construction.",
+    "domain_and_quantifiers": "Universal over admitted constructors per the Crit table: every object term admitted by F has exactly one canonical form; existential over extension points: new sorts or constructors may be appended only by registrar-issued amendment that itself is F-encoded (self-describing registry).",
+    "encoding": "Ser(o): canonical JSON {sort: string, ctor: string, args: [..nested..]}, keys sorted lexicographically, UTF-8, no insignificant whitespace; rationals {\"num\": int, \"den\": int > 0, gcd(|num|, den) = 1}; Hash = 64-hex lowercase sha256 of the UTF-8 Ser bytes; Crit table stored as data/encoding-F-crit.json, itself hashed and versioned by content.",
+    "decision_interface": {
+      "input": "a candidate object term t (canonical JSON) plus the claimed Crit table version v",
+      "verdict_conditions": [
+        "t parses as canonical JSON with sorted keys and matches the declared sort/ctor arity in Crit[v]",
+        "all rational leaves are reduced and denominators positive",
+        "sha256(Ser(t)) recomputes to the claimed object name"
+      ],
+      "rejection_conditions": [
+        "unknown sort or constructor, or arity mismatch against Crit[v]",
+        "non-canonical serialization (unsorted keys, whitespace, unreduced fraction, non-UTF-8 bytes)",
+        "claimed Crit version absent from the registry, or hash of the provided Crit table does not match its registered version hash"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0004",
+      "locator": "protocol_slots[F] and alignment.L1 (统一编码 F 未固定) — this draft is a candidate for that gap; slot D stays blocked until a pin"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/blob/main/docs/FORMALIZATION-PROPOSALS.md",
+      "locator": "candidate-definition lane conventions F1-F7"
+    }
+  ],
+  "formalization_motivation": "The register cannot state, transmit, or compare Hodge-conjecture objects until one encoding is fixed; with F = (Obj, Ser, Hash, Crit) declared, downstream protocol D (证书协议) gains a well-defined alphabet, and any future certificate can name its objects unambiguously. This draft fixes the mechanics (serialization, hashing, criteria) without taking any position on the conjecture itself.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any earlier prose description of 'the encoding' that never fixed Ser/Hash/Crit cannot be replayed against this contract and would need re-issue as F-encoded objects before counting as evidence."
+    ],
+    "assessment": "No certificates exist for this row (certificates empty); the contract is additive and governs future artifacts only. Slot D's blocker (F 闭合后激活) is unaffected until a registrar pins an F."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which cohomology realization (singular, de Rham, étale) the sort cohomology_class denotes.",
+      "handling": "The draft leaves the realization unspecified as a sort parameter to be bound by the first pinned certificate; Crit[v] must then declare which realizations are admitted in version v.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether algebraic_cycle terms carry scheme-structure data or only formal cycle symbols.",
+      "handling": "Formal symbols only at this layer; embedding data is an extension amendment, keeping the core encoding model-independent.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "Integer overflow or bignum policy for rational components in hostile implementations.",
+      "handling": "The contract requires arbitrary-precision integers; a validator may refuse only on non-reduced fractions or negative denominators, never on magnitude.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The candidate fails if any two canonically-F-encoded objects with distinct Hashes are shown F-equal by a compliant checker, or if any admitted constructor produces two distinct canonical serializations; nondeterminism in Ser or Crit lookup is immediate refutation, and any unversioned amendment that changes admitted constructors voids the content hash binding.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
