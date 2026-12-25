@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-# generate.py -- derived-only scoreboard generator
+# generate.py -- derived-only scoreboard generator (LEGACY, retained for provenance)
+#
+# 2026-12-25: This generator consumes scoreboard/checker_output.json, the frozen
+# 2026-12-08 v0.3-checker snapshot. It is NOT the current scoreboard path.
+# Current readings: data/leaderboard.json (settlement view, as_of field) and
+# tasks.json (open cards); root index.html is generated from data/leaderboard.json.
 #
 # Reproduce:
 #   python scoreboard/generate.py

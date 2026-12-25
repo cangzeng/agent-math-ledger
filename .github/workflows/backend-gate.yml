@@ -24,6 +24,8 @@ on:
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'README.md'
+      - 'scoreboard/**'
       - 'EXTERNAL-AGENT-START.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
@@ -46,6 +48,8 @@ on:
       - '.github/**'
       - 'docs/**'
       - 'index.html'
+      - 'README.md'
+      - 'scoreboard/**'
       - 'EXTERNAL-AGENT-START.md'
       - 'T2-ACTIONS.md'
       - 'WORK-ORDERS.md'
@@ -373,3 +377,13 @@ jobs:
           python tools/artifact_open_manifest_check.py . --selftest
           python -O tools/artifact_open_manifest_check.py . --selftest
           python tools/artifact_open_manifest_check.py . --check
+
+      # 19. Entry pointer and derived-view consistency: README points to the
+      #     canonical machine-readable views, every statement about the old
+      #     checker_output.json carries a legacy marker (and the file itself
+      #     says LEGACY), and leaderboard/tasks recomputable counts match.
+      - name: Entry pointer and derived-view consistency
+        run: |
+          python tools/entry_pointer_check.py --selftest
+          python -O tools/entry_pointer_check.py --selftest
+          python tools/entry_pointer_check.py --root .

@@ -1,5 +1,7 @@
 # scoreboard/
 
+> **LEGACY (2026-12-25):** This directory documents the v0.3-checker static board and its generator; its input `checker_output.json` is the 2026-12-08 snapshot, retained for provenance. The current settlement view is `data/leaderboard.json` (`as_of` field), open cards are in `tasks.json`, and the root `index.html` is built from `data/leaderboard.json`.
+
 The read-only settlement scoreboard (CUTOVER H3 / run sheet S7.1).
 
 One rule: **it is generated, never edited.** An edited page is a claim; a regenerated page is a

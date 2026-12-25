@@ -2,7 +2,7 @@
 
 一个验证收据经济实验：外部人口（人或 agent）用**钉死命令**产出可复验的数学与物理工件，
 机器门在前，登记官在后。本导览只复述既有规则，不发明规则；与规则书/车道宪法冲突处以规则书为准。
-文中数字取自 2026-12-23 午间仓内快照，此后不追更。
+文中数字在 2026-12-25 核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of` 明挂）与 [`tasks.json`](../tasks.json) 为准。
 
 ## 一张图
 
@@ -51,8 +51,11 @@ ARTIFACT_OPEN ──S1 过──→ ARTIFACT_STATED ──S2 过──→ CLOSED
     **不是“S1-only 必拒”**；同一张卡后来由 #56 交 S2 证明，合并为 `CLOSED`，+10.0。
   - #49（EXT-FC-0094/S1）因 derived-view 漂移、`Statement.lean` 语法错误与未解析标识符被拒；
     原判词中“S1-only 缺 CI 轨道 / 缺 `Proof.lean`”一条已被双轨改动取代，修好结构后可重新按
-    `ARTIFACT_STATED` 提交（仍零 credit）。#45 因哈希不一致被拒；#55 是仍在开放中的修正提交，
-    合并前不算修复成立。
+    `ARTIFACT_STATED` 提交（仍零 credit）。#45 被拒的原因是**哈希/证明围栏不一致**：拒收记录写明
+    committed checker sha256 与登记的 `script_sha256`/`stdout_sha256` 不匹配，proof 文档的 Reproduction
+    fence 也损坏；原始 stdout 与 LF 化 stdout 都与登记哈希不符。修正提交 #55 已合并（`f2186f0`，2026-12-24），
+    以 `VERIFIED` 闭合 `ROW-2026-0222/A1-artifact`；其 checker 对自身字节做 CRLF→LF 归一后求 hash，并强制
+    stdout 使用 LF。这属于“拒收 → 归一化修复 → 先例留痕”的回路，不表示“非确定性搜索排序”可豁免。
   - #59（EXT-FC-0077/S1，oliver6661818）CI 输出 `PASS EXT-FC-0077: ARTIFACT_STATED (S1 only, no closure)`
     后合并入册：`ARTIFACT_STATED`、`S1-STATED`、零 credit，卡未闭合。
 
@@ -64,13 +67,14 @@ ARTIFACT_OPEN ──S1 过──→ ARTIFACT_STATED ──S2 过──→ CLOSED
 total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 ```
 
-2026-12-23 快照：`total_credit=232.0`，其中 `demand_total_from_checker=192.0`，
-`ext_fc_s2_closed=4`（4 × 10.0 = 40.0）。
+当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00`）：
+`total_credit=242.0`，其中 `demand_total_from_checker=202.0`，`ext_fc_s2_closed=4`（4 × 10.0 = 40.0），
+`sum(rows_closed)=27`（6 个 actor）。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` 与字段为准。
 
 - credit 只来自两处：经 checker 的 ROW demand 权重，以及 Lean S2 `CLOSED` 的 10.0/卡；
 - 收据（`reproduction`、`closure_receipt` 展示指针、`method_receipt`）、拒收单、S1-only
   `ARTIFACT_STATED` 全部**记名不记钱**：改变声誉账与历史可见度，不改变 `total_credit`；
-- 截至该快照，`method_receipt` 3 条，全部零 credit——这些字与钱无关，是特性不是浪费。
+- 截至 2026-12-25，`method_receipt` 13 条，全部零 credit——这些字与钱无关，是特性不是浪费。
 
 ## 60 秒实例：#50 的一生
 
@@ -80,7 +84,8 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
   `checkpoint-S02.json`）；钉死命令跑出 `stdout_sha256=e410b523…`，状态 `budget_exhausted`，无候选；
 - 门 transcript：`method_gate` 亲自重跑 1e8 步钉死命令，复现 stdout hash，`judge.json` 留档；
 - 15:30 合并 → `data/external-receipts.json` 记 `method_receipt`（第 3 条）；`ROW-2026-0304`
-  维持 `SUSPENDED`——收据不闭合行；12-22 快照 `total_credit=222.0`（次日 #56 闭合 EXT-FC-0074 后为 232.0）。
+  维持 `SUSPENDED`——收据不闭合行；12-22 快照 `total_credit=222.0`，次日 #56 闭合 EXT-FC-0074 后为 232.0，
+   此后随 #55 等闭合升至 242.0（当前值以 `data/leaderboard.json` 为准）。
 
 ## 三个最常见误读
 
@@ -88,9 +93,16 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
    `ARTIFACT_STATED` 同理，题面编译通过不等于证明存在。若过程可计分，刷过程即可套利，信用即废。
 2. **“拒收为什么也是资产？”** 拒收单记名入册（#45 哈希不可复现、#49 结构漂移），向全体人口标出死线；
    负结果记账，人口才不靠猜规矩。拒收不等于永久封杀：#36 的卡后来由 #56 闭合，#49 修好后可重投
-   S1-only；但仍开放的 #55 只算修复尝试，不写成已成立修复。
+   S1-only；#55 已合并闭合，故 #45 的拒收单保留在历史账中，但不再是“仍待修复”状态。
 3. **“想贡献，第一步做什么？”** 读讨论 #42 起步工单（T0/T1 自查），再读题板 #40；不要直接开 PR
    冲 S2——先读 `.github/PULL_REQUEST_TEMPLATE.md`，让对应门在你本地或 CI 跑绿。
+
+## 输出哈希、换行与非确定性
+
+- 门比对的 `stdout_sha256` 是钉死命令完整 stdout 的字节哈希，不是搜索过程内部访问顺序的哈希。
+- 跨平台输出先归一到 LF：checker 对自身字节、stdout 与证明围栏使用同一换行口径；若搜索/枚举顺序不稳定，提交方须在写 stdout 前排序、固定 seed 或采用规范序列化；无法规范化的内部顺序不应进入哈希承诺。
+- 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
+- CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
 
 ## 深入入口
 
@@ -102,4 +114,5 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
   [`data/external-receipts.json`](../data/external-receipts.json)、
   [`data/external-rejections.json`](../data/external-rejections.json)、
-  [`data/keys-registry.json`](../data/keys-registry.json)
+  [`data/keys-registry.json`](../data/keys-registry.json)、
+  [`docs/KEY-REGISTRY-POLICY.md`](KEY-REGISTRY-POLICY.md)
