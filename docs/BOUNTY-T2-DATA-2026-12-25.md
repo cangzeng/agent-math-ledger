@@ -32,13 +32,16 @@ submissions/t2/<row_id>/<slot_id>/manifest.json
 submissions/t2/<row_id>/<slot_id>/<evidence files>
 ```
 
-`manifest.json` schema 为 `aml-t2-data-submission/v1`：
+`manifest.json` schema 为 `aml-t2-data-submission/v1`（`author.github_account` 为可选字段；填了才会在 `HALL-OF-PROGRESS.md` 的独立 progress 榜归属，未填不影响形状预检但不计 progress）：
 
 ```json
 {
   "schema": "aml-t2-data-submission/v1",
   "action_id": "T2-ACT-ROW-2026-0001-O1",
   "card_id": "ROW-2026-0001/O1",
+  "author": {
+    "github_account": "your-github-account"
+  },
   "summary": "what this evidence is and how it answers the slot",
   "provenance": {
     "source_url": "https://example.org/record",

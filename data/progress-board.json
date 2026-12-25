@@ -1,0 +1,393 @@
+{
+  "schema": "aml-progress-board/v1",
+  "derived_only": true,
+  "source": "https://github.com/cangzeng/agent-math-ledger",
+  "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
+  "settled_separate": {
+    "schema": "leaderboard/v1",
+    "file": "data/leaderboard.json",
+    "exchangeable": false,
+    "note": "settled board is not read or modified by this builder"
+  },
+  "weights": {
+    "DATA_DONOR": 3,
+    "DEFINITION_SMITH": 2,
+    "SPLIT_ENGINEER": 1
+  },
+  "caps_per_actor_per_type": {
+    "DATA_DONOR": 20,
+    "DEFINITION_SMITH": 20,
+    "SPLIT_ENGINEER": 10
+  },
+  "totals": {
+    "actors": 1,
+    "events_total": 27,
+    "events_scored": 14,
+    "progress_total": 27
+  },
+  "actors": [
+    {
+      "actor": "cangzeng",
+      "progress": 27,
+      "events_scored": 14,
+      "events_total": 27,
+      "by_type": {
+        "DEFINITION_SMITH": {
+          "total": 13,
+          "scored": 13,
+          "points": 26
+        },
+        "SPLIT_ENGINEER": {
+          "total": 1,
+          "scored": 1,
+          "points": 1
+        },
+        "MAPPER": {
+          "total": 13,
+          "scored": 0,
+          "points": 0
+        }
+      },
+      "badges": {
+        "DEFINITION-SMITH": 13,
+        "MAPPER": 13,
+        "SPLIT-ENGINEER": 1
+      },
+      "rank": 1
+    }
+  ],
+  "badges": {
+    "DATA-DONOR": {
+      "meaning": "a merged aml-t2-data-submission/v1 manifest with author and evidence",
+      "holders": []
+    },
+    "DEFINITION-SMITH": {
+      "meaning": "a merged aml-formalization-proposal/v1 draft that passes DRAFT_VALID",
+      "holders": [
+        {
+          "actor": "cangzeng",
+          "count": 13
+        }
+      ]
+    },
+    "SPLIT-ENGINEER": {
+      "meaning": "a merged aml-task-split-proposal/v1 draft that passes SPLIT_DRAFT_VALID",
+      "holders": [
+        {
+          "actor": "cangzeng",
+          "count": 1
+        }
+      ]
+    },
+    "MAPPER": {
+      "meaning": "a merged valid formalization proposal with a non-empty ambiguity_register",
+      "holders": [
+        {
+          "actor": "cangzeng",
+          "count": 13
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2.json",
+      "proposal_id": "form-0002-d2-repro-package",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0010-L2-excl-unbounded.json",
+      "proposal_id": "form-0010-l2-excl-unbounded",
+      "obligation_key": "ROW-2026-0010/L2-excl-unbounded",
+      "sha256": "2ecfe2c97742edb8f0fe7b1492f033a1aabd47809787e4e09358a35efb3b213f",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0015-L2-excl-rigidity.json",
+      "proposal_id": "form-0015-l2-excl-rigidity",
+      "obligation_key": "ROW-2026-0015/L2-excl-rigidity",
+      "sha256": "688a98e22e7b3c205918c6fa7baced800a4ff472c94fce4ac48c0708fe549095",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0199-T1-reprove.json",
+      "proposal_id": "form-0199-t1-reprove",
+      "obligation_key": "ROW-2026-0199/T1-reprove",
+      "sha256": "4df8888c829c5bbc42238c1d683f2cd8d615baca41312ab8e7e7f36b52c391e6",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0200-T1-recompute.json",
+      "proposal_id": "form-0200-t1-recompute",
+      "obligation_key": "ROW-2026-0200/T1-recompute",
+      "sha256": "011304649965f6f2e4a6848f52ea1869ebf86046f5487231b7478cb33c3fd110",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0201-T1-construct.json",
+      "proposal_id": "form-0201-t1-construct",
+      "obligation_key": "ROW-2026-0201/T1-construct",
+      "sha256": "c890f5d830edda39b93a2264382fbb0868ed50e43afb4c8dfdeb8af7ed396f66",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0203-T1-classify.json",
+      "proposal_id": "form-0203-t1-classify",
+      "obligation_key": "ROW-2026-0203/T1-classify",
+      "sha256": "25ca230fcc823e15087952f61fe6f2c7d3d37a65abf738fcd9fd37a9a5d3833c",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0204-T1-flow.json",
+      "proposal_id": "form-0204-t1-flow",
+      "obligation_key": "ROW-2026-0204/T1-flow",
+      "sha256": "868b77001c9772f7195e4247bad75e686ea10e78cbc5dcd3f4a997b615027523",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0205-T1-construct.json",
+      "proposal_id": "form-0205-t1-construct",
+      "obligation_key": "ROW-2026-0205/T1-construct",
+      "sha256": "62fd76a83dd7954319f37074fb6c14b267c6e38748b0aacef2fe60327527985f",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0206-T1-construct.json",
+      "proposal_id": "form-0206-t1-construct",
+      "obligation_key": "ROW-2026-0206/T1-construct",
+      "sha256": "69554632660403de90943428b44c08885d7a2186a35e9ad37101cf0deed41166",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0207-T1-prove.json",
+      "proposal_id": "form-0207-t1-prove",
+      "obligation_key": "ROW-2026-0207/T1-prove",
+      "sha256": "c0ef72a7c4bf483aa0a05dc5d53e5611151599e9d6e3a3dc1238db6e932614bb",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0209-T1-search.json",
+      "proposal_id": "form-0209-t1-search-pruefer",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "16deaecc1f2e1209e5d70410c0f0a2e0d7bec2d0898a280c72231d0d2eb7ad1c",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0212-T1-construct.json",
+      "proposal_id": "form-0212-t1-construct",
+      "obligation_key": "ROW-2026-0212/T1-construct",
+      "sha256": "2e623d965df960766d5bfa60f9ce3bc92df7608ca5c1bd61bd3050c2fe3e933c",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "SPLIT_ENGINEER",
+      "actor": "cangzeng",
+      "artifact": "proposals/split-ROW-2026-0209-T1-search.json",
+      "proposal_id": "split-0209-t1-search-pilot",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "a1ca9b638af0fbe1d635939247beeeb3625ae16089157a076fefdd379393b596",
+      "weight": 1,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2.json",
+      "proposal_id": "form-0002-d2-repro-package",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0010-L2-excl-unbounded.json",
+      "proposal_id": "form-0010-l2-excl-unbounded",
+      "obligation_key": "ROW-2026-0010/L2-excl-unbounded",
+      "sha256": "2ecfe2c97742edb8f0fe7b1492f033a1aabd47809787e4e09358a35efb3b213f",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0015-L2-excl-rigidity.json",
+      "proposal_id": "form-0015-l2-excl-rigidity",
+      "obligation_key": "ROW-2026-0015/L2-excl-rigidity",
+      "sha256": "688a98e22e7b3c205918c6fa7baced800a4ff472c94fce4ac48c0708fe549095",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0199-T1-reprove.json",
+      "proposal_id": "form-0199-t1-reprove",
+      "obligation_key": "ROW-2026-0199/T1-reprove",
+      "sha256": "4df8888c829c5bbc42238c1d683f2cd8d615baca41312ab8e7e7f36b52c391e6",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0200-T1-recompute.json",
+      "proposal_id": "form-0200-t1-recompute",
+      "obligation_key": "ROW-2026-0200/T1-recompute",
+      "sha256": "011304649965f6f2e4a6848f52ea1869ebf86046f5487231b7478cb33c3fd110",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0201-T1-construct.json",
+      "proposal_id": "form-0201-t1-construct",
+      "obligation_key": "ROW-2026-0201/T1-construct",
+      "sha256": "c890f5d830edda39b93a2264382fbb0868ed50e43afb4c8dfdeb8af7ed396f66",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0203-T1-classify.json",
+      "proposal_id": "form-0203-t1-classify",
+      "obligation_key": "ROW-2026-0203/T1-classify",
+      "sha256": "25ca230fcc823e15087952f61fe6f2c7d3d37a65abf738fcd9fd37a9a5d3833c",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0204-T1-flow.json",
+      "proposal_id": "form-0204-t1-flow",
+      "obligation_key": "ROW-2026-0204/T1-flow",
+      "sha256": "868b77001c9772f7195e4247bad75e686ea10e78cbc5dcd3f4a997b615027523",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0205-T1-construct.json",
+      "proposal_id": "form-0205-t1-construct",
+      "obligation_key": "ROW-2026-0205/T1-construct",
+      "sha256": "62fd76a83dd7954319f37074fb6c14b267c6e38748b0aacef2fe60327527985f",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0206-T1-construct.json",
+      "proposal_id": "form-0206-t1-construct",
+      "obligation_key": "ROW-2026-0206/T1-construct",
+      "sha256": "69554632660403de90943428b44c08885d7a2186a35e9ad37101cf0deed41166",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0207-T1-prove.json",
+      "proposal_id": "form-0207-t1-prove",
+      "obligation_key": "ROW-2026-0207/T1-prove",
+      "sha256": "c0ef72a7c4bf483aa0a05dc5d53e5611151599e9d6e3a3dc1238db6e932614bb",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0209-T1-search.json",
+      "proposal_id": "form-0209-t1-search-pruefer",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "16deaecc1f2e1209e5d70410c0f0a2e0d7bec2d0898a280c72231d0d2eb7ad1c",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "cangzeng",
+      "artifact": "proposals/formalization-ROW-2026-0212-T1-construct.json",
+      "proposal_id": "form-0212-t1-construct",
+      "obligation_key": "ROW-2026-0212/T1-construct",
+      "sha256": "2e623d965df960766d5bfa60f9ce3bc92df7608ca5c1bd61bd3050c2fe3e933c",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    }
+  ],
+  "unattributed": [],
+  "errors": []
+}

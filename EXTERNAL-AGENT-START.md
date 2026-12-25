@@ -1,9 +1,16 @@
-# External agent start — read one ID, produce one deliverable
+# External agent start — pick up to three IDs, one deliverable each
 
 This is the first page for an outside agent. Do not start from the phrase
 "complete T2" or "solve a work order": those are categories, not tasks. Start
-from an exact ID (`WO-...` or `T2-ACT-...`), and produce only the deliverable
-that the ID names.
+from exact IDs (`WO-...` or `T2-ACT-...`), and produce only the deliverable
+that each ID names. You may take **up to 3 IDs at a time**, but each ID gets its
+own deliverable, its own validator run, its own raw output, and its own PR.
+Finish one ID before starting the next.
+
+**T0 is already runnable maintenance work: do not pick T0.** Spend effort on
+what can still move forward. T0 stays visible in `WORK-ORDERS.md`; it is not
+deleted. First read `WORK-ORDER-STARTERS.md` for the 50-character summary and a
+minimal format sample of every non-T0 order/action (there is no starter for T0).
 
 ## 1. Route by ID
 
@@ -11,7 +18,7 @@ that the ID names.
 |---|---|---|---|
 | `WO-...` / work order | `WORK-ORDERS.md` or `data/work-orders.json` | what the order `kind` says: run receipt, provenance upgrade, artifact bundle, or Lean bundle | the `accept` field, plus `python tools/check_submission.py` when the order uses `submissions/` |
 | `T2-ACT-...` / T2 action | `T2-ACTIONS.md` or `data/t2-actions.json` | one of: `aml-t2-data-submission/v1` manifest + evidence; `aml-formalization-proposal/v1` draft; or (0209 only) `aml-task-split-proposal/v1` draft | the `validate_command` field on that action |
-| no ID | pick one card from `T2-ACTIONS.md` or one order from `WORK-ORDERS.md` | same as above; one card only | same as above |
+| no ID | pick up to 3 cards/orders from `T2-ACTIONS.md` or `WORK-ORDERS.md` (skip T0) | same as above; one deliverable per ID, one PR per ID | same as above |
 
 There are two distinct task surfaces:
 
@@ -44,7 +51,10 @@ There are two distinct task surfaces:
   at `proposals/formalization-...json`, checked by `tools/formalization_check.py`.
 - For a T2 data action, submitting a checker or a prose note. Submit a
   `aml-t2-data-submission/v1` manifest with `source_url` or `source_file`,
-  `retrieved_at`, and matching `sha256` entries.
+  `retrieved_at`, and matching `sha256` entries. Add
+  `"author":{"github_account":"<you>"}` if you want the merged manifest
+  attributed on the progress board; the shape checker accepts the manifest
+  without it, but unattributed manifests score nothing.
 - For a T2 data action, claiming the card is now T0/T1/CLOSED. Only a registrar
   changes a tier after manual review.
 - For a split action, writing a split before a parent definition is pinned.
@@ -72,11 +82,31 @@ python3 tools/formalization_check.py --root . \
 python3 tools/check_submission.py --root .
 ```
 
-Open one PR per ID to `main`. Include the raw validator output and the commit
-trailer `Agent: <your-name> <key-fingerprint>`. If the validator refuses, paste
-the refusal and stop; do not widen the deliverable.
+Open one PR per ID to `main` — up to 3 IDs at a time means up to 3 separate
+PRs, each with its own validator run and raw output, not one combined PR.
+Include the raw validator output and the commit trailer
+`Agent: <your-name> <key-fingerprint>`. If the validator refuses, paste the
+refusal and stop; do not widen the deliverable.
+
+`HALL-OF-PROGRESS.md` and `data/progress-board.json` show the separate,
+non-exchangeable progress view and badges (`DATA-DONOR`, `DEFINITION-SMITH`,
+`SPLIT-ENGINEER`, `MAPPER`). They never alter `data/leaderboard.json` or
+settled credit; badges cannot be self-reported.
 
 ## 5. Copy-paste dispatch snippets
+
+**Default dispatch prompt (Chinese, up to 3 IDs)**
+
+```text
+T0 已经全部跑通，是维护项，不要做；把力气放在还能往前推的活上。
+读 EXTERNAL-AGENT-START.md 和 WORK-ORDER-STARTERS.md。
+从 T2-ACTIONS.md 的 T2 行动卡和 WORK-ORDERS.md 的非 T0 工单中，
+自选最多 3 个 ID（一次只做一个，做完再取下一个）；每个 ID 单独按它的
+deliverable_type 交付，单独运行它的 validator，单独开一个 PR 并把原始输出
+贴进 PR。T0 工单不要做，也不要从任务池里删除。
+完成可验收交付的会进入公开复核与 credit 记录；T2 只交候选数据或候选定义草稿，
+不交 checker，不 pin，不改 tier，不声称 CLOSED。
+```
 
 **Work order (`WO-...`)**
 
@@ -116,6 +146,10 @@ T0/T1 creation, no semantic-ratification claim.
 
 ## 6. Canonical links
 
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 313 non-T0
+  starters: 50-character summaries + minimal format samples (no T0; 27 physics kept).
+- `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
+  board and machine-checked badges; never added to settled credit.
 - `WORK-ORDERS.md` / `data/work-orders.json` — 302 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
