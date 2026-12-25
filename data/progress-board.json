@@ -20,10 +20,10 @@
     "SPLIT_ENGINEER": 10
   },
   "totals": {
-    "actors": 1,
-    "events_total": 27,
-    "events_scored": 14,
-    "progress_total": 27
+    "actors": 2,
+    "events_total": 34,
+    "events_scored": 18,
+    "progress_total": 34
   },
   "actors": [
     {
@@ -54,6 +54,35 @@
         "SPLIT-ENGINEER": 1
       },
       "rank": 1
+    },
+    {
+      "actor": "tinitbig",
+      "progress": 7,
+      "events_scored": 4,
+      "events_total": 7,
+      "by_type": {
+        "DEFINITION_SMITH": {
+          "total": 3,
+          "scored": 3,
+          "points": 6
+        },
+        "SPLIT_ENGINEER": {
+          "total": 1,
+          "scored": 1,
+          "points": 1
+        },
+        "MAPPER": {
+          "total": 3,
+          "scored": 0,
+          "points": 0
+        }
+      },
+      "badges": {
+        "DEFINITION-SMITH": 3,
+        "MAPPER": 3,
+        "SPLIT-ENGINEER": 1
+      },
+      "rank": 2
     }
   ],
   "badges": {
@@ -67,6 +96,10 @@
         {
           "actor": "cangzeng",
           "count": 13
+        },
+        {
+          "actor": "tinitbig",
+          "count": 3
         }
       ]
     },
@@ -75,6 +108,10 @@
       "holders": [
         {
           "actor": "cangzeng",
+          "count": 1
+        },
+        {
+          "actor": "tinitbig",
           "count": 1
         }
       ]
@@ -85,6 +122,10 @@
         {
           "actor": "cangzeng",
           "count": 13
+        },
+        {
+          "actor": "tinitbig",
+          "count": 3
         }
       ]
     }
@@ -234,12 +275,56 @@
       "reason": ""
     },
     {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0002-D2-repro-consensus-tinitbig",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "f93b28f99bfde3ab09b824aee5075ca5f01e6f8b28e0ea7e0ff5e3e90d967325",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0004-F-unified-encoding-tinitbig",
+      "obligation_key": "ROW-2026-0004/F",
+      "sha256": "1a56fff6d578cda7b1f9a211c1e0a66d852e59bd2c33854f2c41a07b5ac08aec",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig",
+      "obligation_key": "ROW-2026-0005/U1",
+      "sha256": "5f0bb0ca3e543cce59081473c3abb2d17d26520ce0cfa38dae516c76ab2a8c65",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
       "type": "SPLIT_ENGINEER",
       "actor": "cangzeng",
       "artifact": "proposals/split-ROW-2026-0209-T1-search.json",
       "proposal_id": "split-0209-t1-search-pilot",
       "obligation_key": "ROW-2026-0209/T1-search",
       "sha256": "a1ca9b638af0fbe1d635939247beeeb3625ae16089157a076fefdd379393b596",
+      "weight": 1,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "SPLIT_ENGINEER",
+      "actor": "tinitbig",
+      "artifact": "proposals/split-0209-t1-search-staged-tinitbig.json",
+      "proposal_id": "split-0209-t1-search-staged-tinitbig",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "5ccd9ade2f77d2d3fe16aa1e41bd0a4d343b3f78b5b068435472d8fdde56cd32",
       "weight": 1,
       "scored": true,
       "reason": ""
@@ -383,6 +468,39 @@
       "proposal_id": "form-0212-t1-construct",
       "obligation_key": "ROW-2026-0212/T1-construct",
       "sha256": "2e623d965df960766d5bfa60f9ce3bc92df7608ca5c1bd61bd3050c2fe3e933c",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0002-D2-repro-consensus-tinitbig",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "f93b28f99bfde3ab09b824aee5075ca5f01e6f8b28e0ea7e0ff5e3e90d967325",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0004-F-unified-encoding-tinitbig",
+      "obligation_key": "ROW-2026-0004/F",
+      "sha256": "1a56fff6d578cda7b1f9a211c1e0a66d852e59bd2c33854f2c41a07b5ac08aec",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig",
+      "obligation_key": "ROW-2026-0005/U1",
+      "sha256": "5f0bb0ca3e543cce59081473c3abb2d17d26520ce0cfa38dae516c76ab2a8c65",
       "weight": 0,
       "scored": false,
       "reason": "badge-only"
