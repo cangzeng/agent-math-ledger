@@ -1,0 +1,95 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "form-0209-t1-search-pruefer",
+  "author": {
+    "github_account": "cangzeng",
+    "role": "registrar_pilot"
+  },
+  "target": {
+    "row_id": "ROW-2026-0209",
+    "slot_id": "T1-search",
+    "obligation_quote": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+    "obligation_sha256": "40513d2bf07347e8fbd3f658dca636ab1b51c369fbc3dd05cd86046dd9628ee9",
+    "source_anchor": "rows/ROW-2026-0209.json#protocol_slots[id=T1-search].task"
+  },
+  "candidate_definition": {
+    "formal_language": "checker_contract",
+    "statement": "设 M 为 r 阶整数矩阵（r≥2），其特征多项式在 Z 上完全分裂为互异一次因子 ∏(x−λ_i)，且每 |λ_i|≥1。约定“非对角可化”指不存在 P∈GL_r(Z) 使 P^{-1}MP 为对角矩阵（若只按 Q 上可对角化理解，互异特征值使该类为空，见歧义登记）。对固定整数 B≥1，记 S_B 为满足上述条件且全部元素 |M_ij|≤B 的 r×r 整数矩阵集合。记 T_M 为层 Z^r、所有转移映射 ρ_n=M 的塔；δ((x_n))_n=x_n−M x_{n+1}，lim¹ T_M=coker δ。Pruefer 和式断言为 Φ(M): lim¹ T_M ≅ ⊕_{i:|λ_i|≥2} Z_{|λ_i|}/Z（每个互异特征值恰贡献一项；|λ_i|=1 不贡献）。反例是二元组 (M,W)，其中 M∈S_B 且 W 是 ¬Φ(M) 的可核验证书；没有已钉死验证器时只能输出 NO-VERIFIER，不得把截断一致或数值启发式当作证书。",
+    "domain_and_quantifiers": "r≥2；B 遍历正整数，S_B 对每个 B 有限，验证按每个候选矩阵 M 逐一判定；量词为：若存在 B、M∈S_B 与通过验证的 W 使 ¬Φ(M)，则输出该反例；否则对已穷尽的 B 输出该盒内 NO-COUNTEREXAMPLE，未穷尽的 B 不宣称全局无 counterexample。",
+    "encoding": "矩阵 M 按行主序 JSON 整数数组；r 与 B 为十进制整数；特征值表 Lambda 为按非降序排列的整数数组；证书 W 为 UTF-8 JSON 对象，必须含 cert_schema、M、Lambda、obstruction 与 verifier 名称及 sha256；所有哈希为小写 64-hex SHA-256。",
+    "decision_interface": {
+      "input": "(M, r, B, Lambda, W)，其中 M 为整数矩阵，Lambda 为声称的互异整数特征值表，W 为反例证书 JSON。",
+      "verdict_conditions": [
+        "逐项复算 M 的特征多项式并验证其在 Z 上完全分裂且根恰为 Lambda 中互异整数，且全部 |λ_i|≥1",
+        "验证 M 的全部元素在 [-B,B] 内，r≥2",
+        "验证 M 不是 GL_r(Z)-对角可化的：不存在由本原整数特征向量组成的行列式为 ±1 的基；等价地，两个互异特征值的本原整数特征向量的行列式绝对值不等于 1",
+        "W 通过其声明的、已钉死 sha256 的验证器，且 W 给出 ¬Φ(M) 的可复核不变量失配；仅给出有限截断或数值吻合的 W 判 rejected"
+      ],
+      "rejection_conditions": [
+        "M 的特征多项式不分裂、根重复、存在 |λ_i|<1 或 Lambda 与复算不符",
+        "M 的任一元素越出 [-B,B]",
+        "M 经 GL_r(Z) 相似于对角矩阵（包括 r=2 时两本原特征向量行列式绝对值为 1）",
+        "W 缺失、验证器缺失或 sha256 不符、W 只检查有限截断/启发式、或 W 循环引用待证结论",
+        "未给出 W 时只能判 INCONCLUSIVE/NO-WITNESS，不得记为 counterexample"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0209",
+      "locator": "protocol_slots[id=T1-search].task"
+    },
+    {
+      "kind": "file",
+      "ref": "rows/ROW-2026-0209.json"
+    },
+    {
+      "kind": "paper",
+      "ref": "FG-B2: Filtered Geometric Compactness B2, Conjecture 6.9; PDF sha256 19515165f57de78b4a676dd165840c84a277797841d7f5129db72f0337dd29d9",
+      "locator": "Section 6.6 Conjecture 6.9"
+    }
+  ],
+  "formalization_motivation": "ROW-2026-0209 的 T1-search 原文只给出“non-diagonalisable integer matrices with distinct eigenvalues”和 Pruefer 和式，没有钉死 r/B、整格对角化含义、T_M 的层映射以及反例证书。若按 Q 上可对角化理解，互异特征值使搜索类为空；本候选把“不可对角化”钉成整格 GL_r(Z)-不可对角化，并在歧义登记中把这一选择显式标注为可改变判词的事项。候选只定义搜索对象与判据，不代替任何证明，也不生成 verdict。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "assessment": "ROW-2026-0209 当前没有 T1-search 收据；本候选不追溯评价既有收据，不改变行状态或其它 slot。若 pin，只约束未来 T1-search 的候选矩阵、证书与验证输出形态。",
+    "incompatibilities": []
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "non-diagonalisable 指 Q 上不可对角化还是 GL_r(Z)-不可对角化：互异特征值在 Q 上必然可对角化，按前者 S_B 为空",
+      "handling": "候选明确取 GL_r(Z)-不可对角化（整格意义）；若登记官本意是 Q 上可对角化，则拒绝本候选并按空类另议，不得用空类制造纸面 T0",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "T_M 的层映射是每层乘 M，还是乘 M^n；不同约定会改变 lim¹ T_M",
+      "handling": "取源文 Theorem 6.3 的累计约定：每层转移映射为 M，累计映射为 M^n；层为 Z^r (n≥0)",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "反向闭包或复合特征值 |λ|=4 时，Z_{|λ|}/Z 的分解是否按素因子分拆",
+      "handling": "保持源文逐特征值一项的直和写法，不擅自改写为 p-primary 重数；验证器若改写必须另行提案",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "反例证书 W 的验证器尚未实现，可能被截断计算或启发式冒充",
+      "handling": "decision_interface 要求 W 绑定已钉死 sha256 的验证器；无验证器时输出 NO-VERIFIER，不计 counterexample，也不升级 tier",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "若登记的 r/B/特征值与源文或行内义务不符，或存在 M∈S_B 使 decision_interface 的复算与矩阵性质矛盾，或把 GL_r(Z)-不可对角化误解为 Q-不可对角化，或证书验证器无法在有限步骤给出拒绝条件，则本候选被反驳并退回重写；若未来登记官确认 non-diagonalisable 本意为 Q 上可对角化，则本候选作废且该搜索类为空，ROW-2026-0209 的 T1-search 应改判 vacuous/ill-posed 而非施工。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "CANDIDATE_DRAFT",
+  "pilot": {
+    "kind": "registrar_schema_dogfood",
+    "note": "ROW-2026-0209/T1-search 的候选定义草稿；用于拆解提案 lane 的父定义试点。未 pin 前不改变行状态，不产生 T0/T1 或收据。"
+  }
+}
