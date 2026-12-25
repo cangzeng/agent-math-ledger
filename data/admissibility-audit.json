@@ -8,62 +8,39 @@
   "CLOSED": "closed, outside the denominator"
  },
  "counts": {
-  "T0": 18,
-  "T1": 1,
+  "T0": 10,
+  "T1": 0,
   "T2": 27,
-  "T3": 83,
-  "CLOSED": 1,
+  "T3": 227,
+  "CLOSED": 23,
   "J": 76
  },
  "by_fix_kind": {
-  "none": 95,
-  "code": 1,
+  "none": 109,
   "data": 5,
-  "definition": 105
+  "definition": 249
  },
  "by_residual_code": {
+  "TRANSPORT": 0,
   "NO_HARNESS": 0,
-  "TRANSPORT": 1,
   "DERIVED_DRAFT": 28,
   "NO_DATA": 5,
   "NO_EXPRESSION": 0,
-  "NO_DEFINITION": 77,
+  "NO_DEFINITION": 221,
   "J_LAYER": 76,
   "NO_META_RESOURCE": 0,
   "NO_DECIDER": 0
  },
  "task_surface": {
-  "cards": 129,
-  "solvable": 18,
-  "share": 14.0,
+  "cards": 264,
+  "solvable": 10,
+  "share": 3.8,
   "excluded": {
    "judgement": 76,
-   "closed": 1
+   "closed": 23
   }
  },
  "cards": [
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0130",
-   "card_id": "ROW-2026-0130/Pi-witness-total4",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0131",
-   "card_id": "ROW-2026-0131/Pi-witness-partial9",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
   {
    "register": "math",
    "row_id": "ROW-2026-0132",
@@ -79,17 +56,6 @@
    "register": "math",
    "row_id": "ROW-2026-0013",
    "card_id": "ROW-2026-0013/T3-hunt-P13",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0017",
-   "card_id": "ROW-2026-0017/T3-hunt-P17",
    "tier": "T0",
    "fix_kind": "none",
    "reason": null,
@@ -165,8 +131,8 @@
   },
   {
    "register": "math",
-   "row_id": "ROW-2026-0018",
-   "card_id": "ROW-2026-0018/T2-manifest",
+   "row_id": "ROW-2026-0336",
+   "card_id": "ROW-2026-0336/T1-recompute",
    "tier": "T0",
    "fix_kind": "none",
    "reason": null,
@@ -176,80 +142,14 @@
   },
   {
    "register": "math",
-   "row_id": "ROW-2026-0011",
-   "card_id": "ROW-2026-0011/ALIGN-0005",
+   "row_id": "ROW-2026-0347",
+   "card_id": "ROW-2026-0347/T1-recompute",
    "tier": "T0",
    "fix_kind": "none",
    "reason": null,
    "blocking": "",
    "surface": "task",
    "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0014",
-   "card_id": "ROW-2026-0014/META-L0",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0016",
-   "card_id": "ROW-2026-0016/ALIGN-0001",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0193",
-   "card_id": "ROW-2026-0193/T1-recompute",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0194",
-   "card_id": "ROW-2026-0194/T1-enumerate",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0195",
-   "card_id": "ROW-2026-0195/T1-enumerate",
-   "tier": "T0",
-   "fix_kind": "none",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": null
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0130",
-   "card_id": "ROW-2026-0130/Pi-list-total5",
-   "tier": "T1",
-   "fix_kind": "code",
-   "reason": "MATERIAL_DEBT: missing runtime dependency python-constraint (third-party, not in the stdlib and not vendored); on this host it was installed on 2026-12-10 and the checker then exits 0, but a clean clone still exits 1 at the import, the source list assignment: CORRECTION 2026-12-10 — data/ROW-2026-0130-listmap.json IS in the repository and is byte-identical to HEAD (2877 bytes, verified through raw at d348c13), so the earlier claim that the list was missing was wrong",
-   "blocking": "the checker imports a third-party CSP package that is declared in pinned_environment but not vendored, so a clean clone exits 1 at the import; the input data is in the repository",
-   "surface": "task",
-   "residual_code": "TRANSPORT"
   },
   {
    "register": "math",
@@ -1595,6 +1495,17 @@
   },
   {
    "register": "math",
+   "row_id": "ROW-2026-0193",
+   "card_id": "ROW-2026-0193/T1-recompute",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "MATERIAL_DEBT: missing external-closure-blocked: provenance-derivation (no independent origin artifact; origin.json with corpus_anchor or manifest_sha256 required)",
+   "blocking": "MATERIAL_DEBT: missing external-closure-blocked: provenance-derivation (no independent origin artifact; origin.json with",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
    "row_id": "ROW-2026-0196",
    "card_id": "ROW-2026-0196/T1-recompute",
    "tier": "T2",
@@ -1837,28 +1748,6 @@
   },
   {
    "register": "math",
-   "row_id": "ROW-2026-0221",
-   "card_id": "ROW-2026-0221/A1-artifact",
-   "tier": "T3",
-   "fix_kind": "definition",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": "NO_DEFINITION"
-  },
-  {
-   "register": "math",
-   "row_id": "ROW-2026-0222",
-   "card_id": "ROW-2026-0222/A1-artifact",
-   "tier": "T3",
-   "fix_kind": "definition",
-   "reason": null,
-   "blocking": "",
-   "surface": "task",
-   "residual_code": "NO_DEFINITION"
-  },
-  {
-   "register": "math",
    "row_id": "ROW-2026-0223",
    "card_id": "ROW-2026-0223/A1-artifact",
    "tier": "T3",
@@ -2079,8 +1968,537 @@
   },
   {
    "register": "math",
+   "row_id": "ROW-2026-0245",
+   "card_id": "ROW-2026-0245/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0246",
+   "card_id": "ROW-2026-0246/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0247",
+   "card_id": "ROW-2026-0247/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0248",
+   "card_id": "ROW-2026-0248/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0249",
+   "card_id": "ROW-2026-0249/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0250",
+   "card_id": "ROW-2026-0250/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0258",
+   "card_id": "ROW-2026-0258/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0259",
+   "card_id": "ROW-2026-0259/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0261",
+   "card_id": "ROW-2026-0261/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0262",
+   "card_id": "ROW-2026-0262/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0263",
+   "card_id": "ROW-2026-0263/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0269",
+   "card_id": "ROW-2026-0269/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0270",
+   "card_id": "ROW-2026-0270/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0271",
+   "card_id": "ROW-2026-0271/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0272",
+   "card_id": "ROW-2026-0272/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0273",
+   "card_id": "ROW-2026-0273/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0274",
+   "card_id": "ROW-2026-0274/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0275",
+   "card_id": "ROW-2026-0275/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0276",
+   "card_id": "ROW-2026-0276/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0277",
+   "card_id": "ROW-2026-0277/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0278",
+   "card_id": "ROW-2026-0278/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0279",
+   "card_id": "ROW-2026-0279/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0280",
+   "card_id": "ROW-2026-0280/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0281",
+   "card_id": "ROW-2026-0281/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0282",
+   "card_id": "ROW-2026-0282/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0283",
+   "card_id": "ROW-2026-0283/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0284",
+   "card_id": "ROW-2026-0284/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0335",
+   "card_id": "ROW-2026-0335/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0336",
+   "card_id": "ROW-2026-0336/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0337",
+   "card_id": "ROW-2026-0337/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0338",
+   "card_id": "ROW-2026-0338/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0339",
+   "card_id": "ROW-2026-0339/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0340",
+   "card_id": "ROW-2026-0340/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0341",
+   "card_id": "ROW-2026-0341/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0342",
+   "card_id": "ROW-2026-0342/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0343",
+   "card_id": "ROW-2026-0343/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0344",
+   "card_id": "ROW-2026-0344/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0345",
+   "card_id": "ROW-2026-0345/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0346",
+   "card_id": "ROW-2026-0346/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0347",
+   "card_id": "ROW-2026-0347/A1-artifact",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
    "row_id": "ROW-2026-0006",
    "card_id": "ROW-2026-0006/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0011",
+   "card_id": "ROW-2026-0011/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "pinned_command",
+    "expected_output"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0014",
+   "card_id": "ROW-2026-0014/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "pinned_command",
+    "expected_output"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0016",
+   "card_id": "ROW-2026-0016/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "pinned_command",
+    "expected_output"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0017",
+   "card_id": "ROW-2026-0017/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0018",
+   "card_id": "ROW-2026-0018/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0130",
+   "card_id": "ROW-2026-0130/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0131",
+   "card_id": "ROW-2026-0131/closed",
    "tier": "CLOSED",
    "fix_kind": "none",
    "reason": null,
@@ -2364,6 +2782,1835 @@
    "reason": "no pinned_command: prose registration, no structured protocol slot",
    "missing": [
     "the exact proof / computation and its trace"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0194",
+   "card_id": "ROW-2026-0194/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0195",
+   "card_id": "ROW-2026-0195/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0221",
+   "card_id": "ROW-2026-0221/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0222",
+   "card_id": "ROW-2026-0222/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0243",
+   "card_id": "ROW-2026-0243/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0244",
+   "card_id": "ROW-2026-0244/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "pinned_command",
+    "expected_output"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0251",
+   "card_id": "ROW-2026-0251/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0252",
+   "card_id": "ROW-2026-0252/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0253",
+   "card_id": "ROW-2026-0253/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0254",
+   "card_id": "ROW-2026-0254/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0255",
+   "card_id": "ROW-2026-0255/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0256",
+   "card_id": "ROW-2026-0256/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0257",
+   "card_id": "ROW-2026-0257/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0260",
+   "card_id": "ROW-2026-0260/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0264",
+   "card_id": "ROW-2026-0264/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0265",
+   "card_id": "ROW-2026-0265/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0266",
+   "card_id": "ROW-2026-0266/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0267",
+   "card_id": "ROW-2026-0267/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0268",
+   "card_id": "ROW-2026-0268/closed",
+   "tier": "CLOSED",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "closed; not part of the solvable denominator",
+   "surface": "closed",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0285",
+   "card_id": "ROW-2026-0285/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0286",
+   "card_id": "ROW-2026-0286/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0287",
+   "card_id": "ROW-2026-0287/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0288",
+   "card_id": "ROW-2026-0288/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0289",
+   "card_id": "ROW-2026-0289/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0290",
+   "card_id": "ROW-2026-0290/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0291",
+   "card_id": "ROW-2026-0291/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0292",
+   "card_id": "ROW-2026-0292/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0293",
+   "card_id": "ROW-2026-0293/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0294",
+   "card_id": "ROW-2026-0294/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0295",
+   "card_id": "ROW-2026-0295/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0296",
+   "card_id": "ROW-2026-0296/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0297",
+   "card_id": "ROW-2026-0297/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0298",
+   "card_id": "ROW-2026-0298/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0299",
+   "card_id": "ROW-2026-0299/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0300",
+   "card_id": "ROW-2026-0300/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0301",
+   "card_id": "ROW-2026-0301/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0302",
+   "card_id": "ROW-2026-0302/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0303",
+   "card_id": "ROW-2026-0303/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0304",
+   "card_id": "ROW-2026-0304/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0305",
+   "card_id": "ROW-2026-0305/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0306",
+   "card_id": "ROW-2026-0306/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0307",
+   "card_id": "ROW-2026-0307/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0308",
+   "card_id": "ROW-2026-0308/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0309",
+   "card_id": "ROW-2026-0309/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0310",
+   "card_id": "ROW-2026-0310/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0311",
+   "card_id": "ROW-2026-0311/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0312",
+   "card_id": "ROW-2026-0312/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0313",
+   "card_id": "ROW-2026-0313/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0314",
+   "card_id": "ROW-2026-0314/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0315",
+   "card_id": "ROW-2026-0315/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0316",
+   "card_id": "ROW-2026-0316/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0317",
+   "card_id": "ROW-2026-0317/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0318",
+   "card_id": "ROW-2026-0318/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0319",
+   "card_id": "ROW-2026-0319/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0320",
+   "card_id": "ROW-2026-0320/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0321",
+   "card_id": "ROW-2026-0321/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0322",
+   "card_id": "ROW-2026-0322/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0323",
+   "card_id": "ROW-2026-0323/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0324",
+   "card_id": "ROW-2026-0324/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0325",
+   "card_id": "ROW-2026-0325/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0326",
+   "card_id": "ROW-2026-0326/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0327",
+   "card_id": "ROW-2026-0327/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0328",
+   "card_id": "ROW-2026-0328/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0329",
+   "card_id": "ROW-2026-0329/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0330",
+   "card_id": "ROW-2026-0330/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0331",
+   "card_id": "ROW-2026-0331/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0332",
+   "card_id": "ROW-2026-0332/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0333",
+   "card_id": "ROW-2026-0333/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0334",
+   "card_id": "ROW-2026-0334/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0348",
+   "card_id": "ROW-2026-0348/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0349",
+   "card_id": "ROW-2026-0349/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0350",
+   "card_id": "ROW-2026-0350/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0351",
+   "card_id": "ROW-2026-0351/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0352",
+   "card_id": "ROW-2026-0352/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0353",
+   "card_id": "ROW-2026-0353/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0354",
+   "card_id": "ROW-2026-0354/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0355",
+   "card_id": "ROW-2026-0355/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0356",
+   "card_id": "ROW-2026-0356/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0357",
+   "card_id": "ROW-2026-0357/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0358",
+   "card_id": "ROW-2026-0358/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0359",
+   "card_id": "ROW-2026-0359/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0360",
+   "card_id": "ROW-2026-0360/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0361",
+   "card_id": "ROW-2026-0361/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0362",
+   "card_id": "ROW-2026-0362/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0363",
+   "card_id": "ROW-2026-0363/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0364",
+   "card_id": "ROW-2026-0364/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0365",
+   "card_id": "ROW-2026-0365/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0366",
+   "card_id": "ROW-2026-0366/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0367",
+   "card_id": "ROW-2026-0367/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0368",
+   "card_id": "ROW-2026-0368/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0369",
+   "card_id": "ROW-2026-0369/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0370",
+   "card_id": "ROW-2026-0370/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0371",
+   "card_id": "ROW-2026-0371/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0372",
+   "card_id": "ROW-2026-0372/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0373",
+   "card_id": "ROW-2026-0373/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0374",
+   "card_id": "ROW-2026-0374/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0375",
+   "card_id": "ROW-2026-0375/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0376",
+   "card_id": "ROW-2026-0376/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0377",
+   "card_id": "ROW-2026-0377/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0378",
+   "card_id": "ROW-2026-0378/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0379",
+   "card_id": "ROW-2026-0379/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0380",
+   "card_id": "ROW-2026-0380/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0381",
+   "card_id": "ROW-2026-0381/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0382",
+   "card_id": "ROW-2026-0382/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0383",
+   "card_id": "ROW-2026-0383/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0384",
+   "card_id": "ROW-2026-0384/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0385",
+   "card_id": "ROW-2026-0385/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0386",
+   "card_id": "ROW-2026-0386/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0387",
+   "card_id": "ROW-2026-0387/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0388",
+   "card_id": "ROW-2026-0388/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0389",
+   "card_id": "ROW-2026-0389/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0390",
+   "card_id": "ROW-2026-0390/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0391",
+   "card_id": "ROW-2026-0391/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0392",
+   "card_id": "ROW-2026-0392/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0393",
+   "card_id": "ROW-2026-0393/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0394",
+   "card_id": "ROW-2026-0394/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0395",
+   "card_id": "ROW-2026-0395/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0396",
+   "card_id": "ROW-2026-0396/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0397",
+   "card_id": "ROW-2026-0397/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "lean backend provisioning（elan+mathlib 按快照 lakefile 钉版）",
+    "external verification",
+    "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
+   ],
+   "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0398",
+   "card_id": "ROW-2026-0398/prose",
+   "tier": "T3",
+   "fix_kind": "definition",
+   "reason": "no pinned_command: prose registration, no structured protocol slot",
+   "missing": [
+    "513 点 witness",
+    "独立第二实现复算",
+    "method receipt / 搜索过程的可复现命令与输出 sha256"
    ],
    "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
    "surface": "task",
