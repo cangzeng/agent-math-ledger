@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-24T16:32:01Z",
+  "as_of": "2026-12-25T00:24:18Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "e93e5b9203cf92f3f1593629ba7a789c5936af2c6952c4a0c722fe3393913415",
+    "pinned_input_sha256": "8c3c48de6c0dcdcb6f14eca20db7571e06e098fdf36e85d4590e3860c25991ac",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
@@ -13,9 +13,9 @@
     "open_pr_total": 4,
     "open_pr_by_class": {
       "R1": 2,
-      "R2": 2,
+      "R2": 0,
       "R3": 0,
-      "R4": 0,
+      "R4": 2,
       "R5": 0,
       "R6": 0,
       "R7": 0,
@@ -50,7 +50,7 @@
       "is_draft": false,
       "mergeable": "MERGEABLE",
       "merge_state": "UNSTABLE",
-      "head_sha": "35930aecf75a71c133f67e38d5227130171a769b",
+      "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
       "labels": [
         "human-queue"
       ],
@@ -68,8 +68,8 @@
         },
         {
           "name": "method-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
+          "status": "IN_PROGRESS",
+          "conclusion": ""
         },
         {
           "name": "pre-gate",
@@ -82,69 +82,56 @@
           "conclusion": "SUCCESS"
         }
       ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R2",
-      "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：method-gate: FAILURE",
-      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
-      "cost": "1 次作者改写 + 1 次 CI 复跑",
-      "failed_checks": [
-        "method-gate: FAILURE"
-      ],
-      "pending_checks": []
+      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=IN_PROGRESS/-, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
+      "class_id": "R4",
+      "class_label": "检查/合并状态待完成",
+      "blocker": "待完成检查：method-gate: IN_PROGRESS",
+      "action": "等待 CI 完成 + 1 次判词",
+      "cost": "1 次 CI 完成 + 1 次判词",
+      "failed_checks": [],
+      "pending_checks": [
+        "method-gate: IN_PROGRESS"
+      ]
     },
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
-      "number": 77,
-      "title": "ROW-2026-0304: T1 starter checkpoint method receipt (tinitbig, first submission)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/77",
-      "author": "tinitbig",
+      "number": 80,
+      "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
+      "author": "cangzeng",
       "is_draft": false,
       "mergeable": "MERGEABLE",
       "merge_state": "UNSTABLE",
-      "head_sha": "259821c1ce564c3bfdf8e93557278d8f9dac718c",
-      "labels": [
-        "human-queue"
-      ],
+      "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
+      "labels": [],
       "files": [
-        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
-        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/checkpoint-T1.json",
-        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/judge.json",
-        "submissions/ROW-2026-0304/method-costas-tinitbig-t1/origin.json"
+        "checker/cap_set_f3_8.py",
+        "data/admissibility-audit.json",
+        "data/run-proof.json",
+        "feed/agent-math.json",
+        "feed/index.json",
+        "feed/math.json",
+        "rows/ROW-2026-0398.json",
+        "tasks.json"
       ],
       "checks": [
         {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "method-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
+          "name": "gate",
+          "status": "IN_PROGRESS",
+          "conclusion": ""
         }
       ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R2",
-      "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：method-gate: FAILURE",
-      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
-      "cost": "1 次作者改写 + 1 次 CI 复跑",
-      "failed_checks": [
-        "method-gate: FAILURE"
-      ],
-      "pending_checks": []
+      "checks_text": "gate=IN_PROGRESS/-",
+      "class_id": "R4",
+      "class_label": "检查/合并状态待完成",
+      "blocker": "待完成检查：gate: IN_PROGRESS",
+      "action": "等待 CI 完成 + 1 次判词",
+      "cost": "1 次 CI 完成 + 1 次判词",
+      "failed_checks": [],
+      "pending_checks": [
+        "gate: IN_PROGRESS"
+      ]
     },
     {
       "repo_key": "physics",
@@ -232,7 +219,7 @@
     },
     {
       "path": "proposals/DRAFT-B1-prime-schur-s6.json",
-      "sha256": "18ed31352b90a12b69d3c6563f35df229b195ff0c6b5722b3306eb72d4525c64",
+      "sha256": "ad2c4a681a4e059978389cce2c70b9e49a9117d1f461d468e470d376c4d5e35e",
       "draft_status": "DRAFT_FOR_REGISTRAR",
       "draft_id": "B1-prime",
       "name": "B1′: Schur S(6) — target 538",

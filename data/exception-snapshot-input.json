@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-24T16:32:01Z",
+  "captured_at": "2026-12-25T00:24:18Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
-      "head_committed_at": "2026-12-24T14:04:55Z",
+      "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
+      "head_committed_at": "2026-12-25T00:23:53Z",
       "open_prs": [
         {
           "number": 75,
@@ -18,9 +18,9 @@
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "UNSTABLE",
-          "head_sha": "35930aecf75a71c133f67e38d5227130171a769b",
+          "head_sha": "d4d96bf4e51114960325233544d79facd42fae54",
           "created_at": "2026-12-24T07:26:05Z",
-          "updated_at": "2026-12-24T14:06:38Z",
+          "updated_at": "2026-12-25T00:08:59Z",
           "labels": [
             "human-queue"
           ],
@@ -38,8 +38,8 @@
             },
             {
               "name": "method-gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
+              "status": "IN_PROGRESS",
+              "conclusion": ""
             },
             {
               "name": "pre-gate",
@@ -54,46 +54,33 @@
           ]
         },
         {
-          "number": 77,
-          "title": "ROW-2026-0304: T1 starter checkpoint method receipt (tinitbig, first submission)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/77",
-          "author": "tinitbig",
+          "number": 80,
+          "title": "row: give A1′ (ROW-2026-0398) a calibration ladder, structured slot and clean-clone run proof",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/80",
+          "author": "cangzeng",
           "is_draft": false,
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "UNSTABLE",
-          "head_sha": "259821c1ce564c3bfdf8e93557278d8f9dac718c",
-          "created_at": "2026-12-24T13:34:42Z",
-          "updated_at": "2026-12-24T14:08:16Z",
-          "labels": [
-            "human-queue"
-          ],
+          "head_sha": "ad49548ea1bb742926105735df27c085b63b313a",
+          "created_at": "2026-12-25T00:23:55Z",
+          "updated_at": "2026-12-25T00:23:55Z",
+          "labels": [],
           "files": [
-            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md",
-            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/checkpoint-T1.json",
-            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/judge.json",
-            "submissions/ROW-2026-0304/method-costas-tinitbig-t1/origin.json"
+            "checker/cap_set_f3_8.py",
+            "data/admissibility-audit.json",
+            "data/run-proof.json",
+            "feed/agent-math.json",
+            "feed/index.json",
+            "feed/math.json",
+            "rows/ROW-2026-0398.json",
+            "tasks.json"
           ],
           "checks": [
             {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "method-gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
+              "name": "gate",
+              "status": "IN_PROGRESS",
+              "conclusion": ""
             }
           ]
         }
@@ -167,7 +154,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
+    "head_sha": "af13076653987b38cd09c6bb0f8e2c8978db3b09",
     "rows_count": 356,
     "rows_digest": "6365de303c02a1e2ea1722d9aeaf9e4199fb76e14e26214a5854f35196d14eda",
     "backlog": {
@@ -297,7 +284,7 @@
       },
       {
         "path": "proposals/DRAFT-B1-prime-schur-s6.json",
-        "sha256": "18ed31352b90a12b69d3c6563f35df229b195ff0c6b5722b3306eb72d4525c64",
+        "sha256": "ad2c4a681a4e059978389cce2c70b9e49a9117d1f461d468e470d376c4d5e35e",
         "draft_status": "DRAFT_FOR_REGISTRAR",
         "draft_id": "B1-prime",
         "name": "B1′: Schur S(6) — target 538",
