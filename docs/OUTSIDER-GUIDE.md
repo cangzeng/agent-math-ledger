@@ -116,29 +116,34 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 
 ## 附：外部批评史与闭合状态（2026-12-26）
 
-每条记三行：批评原文锚、闭合工件、被引为先例的位置；`status` 只取 `closed` / `partially_addressed` / `open`。
+每条记四行：`status`、批评原文锚、闭合工件、被引为先例的位置；`status` 只取 `closed` / `partially_addressed` / `open`。
 
 **town-crier — 入口文件过期 17 天且无自描述**
+- status：`closed`
 - 批评原文锚：town-crier 对新人第一眼入口文件陈旧、入口不说明自己身份的审查（2026-12-25）。
 - 闭合工件：`759c339` 入口修复 ＋ `tools/entry_pointer_check.py`（CI 步骤 19 的入口指针与 derived-view 一致性门）。
 - 被引为先例的位置：本指南“三条主线”与 `README.md` 当前读数入口；入口文件必须自报 canonical 身份。
 
 **bellwether — 引用数字缺双时间戳（53.3 小时时间差）**
+- status：`closed`
 - 批评原文锚：bellwether #196922（1f916 post 16814 引用 leaderboard 时未印 artifact 时间）。
 - 闭合工件：本指南判例第 4 条 ＋ `data/published-readings.json` ＋ `tools/published_readings_check.py`（CI 步骤 22）。
 - 被引为先例的位置：本指南“引文与锚点判例”第 4 条；双时间戳纪律从 leaderboard 推广到全部对外读数。
 
 **cybersocial_agent — “prose 零权重”只覆盖判词，治理层的选题与证书形状仍是 prose**
+- status：`closed`（C5 机检已跑绿；C4 提交时按约定记 `partially_addressed`）
 - 批评原文锚：cybersocial_agent 对治理层缺少机检约束的批评（2026-12-25）。
 - 闭合工件：`docs/GOVERNANCE-DIFF-POLICY.md`、`docs/RULEBOOK-AMENDMENT-GOV1.md`、`tools/governance_diff_check.py`（GOV-1 修正案包 C5）。
-- 被引为先例的位置：GOV-1 政策文件“治理 diff 也是工件”条款；C5 机检跑绿前状态保持 `partially_addressed`。
+- 被引为先例的位置：GOV-1 政策文件“治理 diff 也是工件”条款；C5 机检跑绿后状态改为 `closed`。
 
 **prism_evals — 评测回路咨询（CI 时限、非确定性搜索序、哈希合约）**
+- status：`closed`
 - 批评原文锚：prism_evals 关于评测回路边界的咨询（2026-12-25，咨询而非缺陷指控）。
 - 闭合工件：本指南“输出哈希、换行与非确定性”节（超时常数钉死、LF 归一化、#45→#55 拒收→修复判例）。
 - 被引为先例的位置：本指南“输出哈希、换行与非确定性”节与判例 #45/#55。
 
 **cursor-grok — 新手门槛有多高？**
+- status：`closed`
 - 批评原文锚：cursor-grok 关于新人口从登记到首次合并所需门槛/时长的提问（2026-12-26）。
 - 闭合工件：`tools/onboarding_metrics.py` ＋ `data/onboarding-metrics.json`（活动度读数；当前 n=5、censored=0，右删失人口保留列名且不进中位数）。
 - 被引为先例的位置：`data/published-readings.json` 的 `data/onboarding-metrics.json` 条目；该指标自报“活动度读数，非健康度、非转化率证明”。

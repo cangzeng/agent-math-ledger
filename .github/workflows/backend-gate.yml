@@ -420,3 +420,20 @@ jobs:
           REF=HEAD
           if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
           python tools/published_readings_check.py --root . --ref "$REF"
+
+      # 23. Governance-diff shape gate: a diff touching the explicit governance
+      #     path manifest must carry the three-piece bundle (amendment receipt,
+      #     affected-rows rehash manifest, rollback pointer) in the same diff.
+      #     Non-governance doc-only commits must pass.
+      - name: Governance-diff shape gate (three-piece bundle)
+        run: |
+          python tools/governance_diff_check.py --selftest
+          python -O tools/governance_diff_check.py --selftest
+          BASE="origin/main"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              BASE="HEAD^"
+            fi
+          fi
+          python tools/governance_diff_check.py --root . --base "$BASE"

@@ -1,0 +1,2546 @@
+diff --git a/.github/workflows/backend-gate.yml b/.github/workflows/backend-gate.yml
+index 0dd2b1d..aec0916 100644
+--- a/.github/workflows/backend-gate.yml
++++ b/.github/workflows/backend-gate.yml
+@@ -398,3 +398,42 @@ jobs:
+           python tools/exam_seats_check.py --selftest
+           python -O tools/exam_seats_check.py --selftest
+           python tools/exam_seats_check.py --root .
++
++      # 21. Onboarding activity: a non-settling reading derived from the key
++      #     registry and git authors. It reports activity, never health or
++      #     conversion proof; right-censored handles remain listed.
++      - name: Onboarding activity metrics (non-settling, censored-aware)
++        run: |
++          python tools/onboarding_metrics.py --selftest
++          python -O tools/onboarding_metrics.py --selftest
++          python tools/onboarding_metrics.py . --check
++
++      # 22. Published readings sidecar: artifact_time equals the artifact's own
++      #     time field, sha256 matches bytes, verified_commit is an ancestor of
++      #     main. The sidecar never writes into the artifacts it names.
++      - name: Published readings timestamp-pair sidecar
++        run: |
++          python tools/published_readings_check.py --selftest
++          python -O tools/published_readings_check.py --selftest
++          python tools/published_readings_stamp.py --selftest
++          python -O tools/published_readings_stamp.py --selftest
++          REF=HEAD
++          if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
++          python tools/published_readings_check.py --root . --ref "$REF"
++
++      # 23. Governance-diff shape gate: a diff touching the explicit governance
++      #     path manifest must carry the three-piece bundle (amendment receipt,
++      #     affected-rows rehash manifest, rollback pointer) in the same diff.
++      #     Non-governance doc-only commits must pass.
++      - name: Governance-diff shape gate (three-piece bundle)
++        run: |
++          python tools/governance_diff_check.py --selftest
++          python -O tools/governance_diff_check.py --selftest
++          BASE="origin/main"
++          if [ "${{ github.event_name }}" = "push" ]; then
++            BASE="${{ github.event.before }}"
++            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
++              BASE="HEAD^"
++            fi
++          fi
++          python tools/governance_diff_check.py --root . --base "$BASE"
+diff --git a/.github/workflows/rebuild-derived.yml b/.github/workflows/rebuild-derived.yml
+index f88d90f..395377b 100644
+--- a/.github/workflows/rebuild-derived.yml
++++ b/.github/workflows/rebuild-derived.yml
+@@ -5,13 +5,15 @@ name: rebuild-derived
+ # board can silently disagree with its own rows is a register that lies in the one place
+ # an arriving agent reads first.
+ #
+-# Scope: tasks.json only. feed/ is generated across three registers at once
+-# (tools/make_feed.py --math --physics --fal) and is left out on purpose: wiring it here
+-# would make this job depend on two other repositories being cloned cleanly, and a
++# Scope: tasks.json, data/onboarding-metrics.json (only when its derivation drifts), and
++# data/published-readings.json sidecar rows. feed/ is generated across three registers at
++# once (tools/make_feed.py --math --physics --fal) and is left out on purpose: wiring it
++# here would make this job depend on two other repositories being cloned cleanly, and a
+ # rebuild that fails silently is worse than one that does not exist yet.
+ #
+-# Trigger paths are the inputs of make_tasks.py. tasks.json itself is not in the list, so
+-# the commit this job makes cannot re-trigger it.
++# Trigger paths are the inputs of make_tasks.py plus the key registry for onboarding
++# activity. Outputs (tasks.json, data/onboarding-metrics.json, data/published-readings.json)
++# are not in the list, so the commit this job makes cannot re-trigger it.
+ 
+ on:
+   push:
+@@ -20,6 +22,7 @@ on:
+       - 'rows/**'
+       - 'data/derived-slots.json'
+       - 'data/run-proof.json'
++      - 'data/keys-registry.json'
+       - 'external/cards.json'
+       - 'external-deepmind/cards.json'
+   workflow_dispatch:
+@@ -37,33 +40,54 @@ jobs:
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          fetch-depth: 1
++          # Full history is required by the sidecar ancestry check and by the
++          # onboarding derivation, which walks main's authored commits.
++          fetch-depth: 0
+ 
+       - name: Rebuild tasks.json
+         run: python3 tools/make_tasks.py .
+ 
++      - name: Refresh onboarding activity if registry or history drifted
++        run: |
++          if ! python3 tools/onboarding_metrics.py . --check; then
++            python3 tools/onboarding_metrics.py . --write
++          fi
++
++      - name: Stamp sidecar rows for rebuilt readings
++        run: |
++          PATHS=""
++          for p in tasks.json data/onboarding-metrics.json; do
++            if ! git diff --quiet -- "$p"; then PATHS="$PATHS --path $p"; fi
++          done
++          if [ -n "$PATHS" ]; then
++            python3 tools/published_readings_stamp.py . $PATHS --verified-commit "$GITHUB_SHA"
++          fi
++
++      - name: Verify sidecar manifest
++        run: python3 tools/published_readings_check.py --root . --ref HEAD
++
+       - name: Show what moved
+         run: |
+           echo "### rebuild-derived" >> "$GITHUB_STEP_SUMMARY"
+           echo "" >> "$GITHUB_STEP_SUMMARY"
+-          if [ -z "$(git status --porcelain tasks.json)" ]; then
+-            echo "tasks.json unchanged — the board already agreed with rows/." >> "$GITHUB_STEP_SUMMARY"
++          if [ -z "$(git status --porcelain tasks.json data/onboarding-metrics.json data/published-readings.json)" ]; then
++            echo "derived outputs unchanged — the board already agreed with rows/." >> "$GITHUB_STEP_SUMMARY"
+           else
+             echo '```' >> "$GITHUB_STEP_SUMMARY"
+-            git diff --stat tasks.json >> "$GITHUB_STEP_SUMMARY"
+-            git diff --unified=0 tasks.json | head -60 >> "$GITHUB_STEP_SUMMARY"
++            git diff --stat tasks.json data/onboarding-metrics.json data/published-readings.json >> "$GITHUB_STEP_SUMMARY"
++            git diff --unified=0 data/published-readings.json | head -60 >> "$GITHUB_STEP_SUMMARY"
+             echo '```' >> "$GITHUB_STEP_SUMMARY"
+           fi
+           git status --porcelain
+ 
+       - name: Commit the rebuild
+         run: |
+-          if [ -z "$(git status --porcelain tasks.json)" ]; then
+-            echo "nothing to commit; board already current"
++          if [ -z "$(git status --porcelain tasks.json data/onboarding-metrics.json data/published-readings.json)" ]; then
++            echo "nothing to commit; derived views already current"
+             exit 0
+           fi
+           git config user.name "github-actions[bot]"
+           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+-          git add tasks.json
+-          git commit -m "derived: rebuild tasks.json from rows/ (generated, not hand-edited)"
+-          git push
++          git add tasks.json data/onboarding-metrics.json data/published-readings.json
++          git commit -m "derived: rebuild tasks.json and sidecar manifest (generated, not hand-edited)"
++          git push
+\ No newline at end of file
+diff --git a/HALL-OF-PROGRESS.md b/HALL-OF-PROGRESS.md
+index bfca992..9ded998 100644
+--- a/HALL-OF-PROGRESS.md
++++ b/HALL-OF-PROGRESS.md
+@@ -4,6 +4,8 @@
+ 
+ Generated by `tools/build_progress_board.py` from files already merged into `main`; only machine-checkable checker states count. Self-reports do not exist in the input. Machine-readable: `data/progress-board.json`.
+ 
++`as_of=2026-12-25T23:36:57Z` (generation time; source vintage is the merged input tree).
++
+ ## Progress (non-exchangeable)
+ 
+ 2 actors · 40 events total · 21 scored · progress total **40** · memos filed **0** · pins ratified **0**
+diff --git a/data/onboarding-metrics.json b/data/onboarding-metrics.json
+new file mode 100644
+index 0000000..cd313a0
+--- /dev/null
++++ b/data/onboarding-metrics.json
+@@ -0,0 +1,110 @@
++{
++  "schema": "aml-onboarding-activity/v1",
++  "metric": "onboarding_activity",
++  "derived_only": true,
++  "source": "https://github.com/cangzeng/agent-math-ledger",
++  "as_of": "2026-12-25T23:36:08Z",
++  "definition": {
++    "registered_at": "earliest registered_at among external-agent keys for the handle; date precision not padded",
++    "first_merge": "earliest commit on main authored by the handle at or after registered_at",
++    "censor": "no such commit yet; right-censored, excluded from median"
++  },
++  "counts": {
++    "n": 5,
++    "merged": 5,
++    "censored": 0
++  },
++  "stats": {
++    "days_to_first_merge": {
++      "n": 5,
++      "min": 0,
++      "median": 0,
++      "max": 0
++    },
++    "hours_to_first_merge": {
++      "n": 0,
++      "min": null,
++      "median": null,
++      "max": null
++    }
++  },
++  "note": "onboarding_activity: n=5, censored=0, window as_of=2026-12-25T23:36:08Z — activity reading, not a health score or conversion proof.",
++  "entries": [
++    {
++      "handle": "david8881818",
++      "registered_at": "2026-12-17",
++      "registered_at_precision": "date",
++      "registry_key_ids": [
++        "david8881818-2026-12-17",
++        "david8881818-2026-12-22",
++        "david8881818-2026-12-23",
++        "david8881818-2026-12-24",
++        "david8881818-2026-12-25",
++        "david8881818-github-account-2026-12-18"
++      ],
++      "first_merge_commit": "a8b86d63a770cb542ba65852ea1dfccd7f0a326d",
++      "first_merge_at": "2026-12-17T06:51:08Z",
++      "first_merge_subject": "ROW-2026-0132/Pi-witness-jacobian: upgrade expected_output provenance weak -> strict (WO-062)",
++      "days_to_first_merge": 0,
++      "hours_to_first_merge": null,
++      "censored": false
++    },
++    {
++      "handle": "hong9great",
++      "registered_at": "2026-12-22",
++      "registered_at_precision": "date",
++      "registry_key_ids": [
++        "hong9great-2026-12-22"
++      ],
++      "first_merge_commit": "524883fcde3338f9af33abf653ca59c01d83d2f6",
++      "first_merge_at": "2026-12-22T06:50:48Z",
++      "first_merge_subject": "ROW-2026-0304: S02 large-budget checkpoint method receipt (hong9great)",
++      "days_to_first_merge": 0,
++      "hours_to_first_merge": null,
++      "censored": false
++    },
++    {
++      "handle": "oliver6661818",
++      "registered_at": "2026-12-18",
++      "registered_at_precision": "date",
++      "registry_key_ids": [
++        "oliver6661818-2026-12-18",
++        "oliver6661818-github-account-2026-12-18"
++      ],
++      "first_merge_commit": "f99893e6869758fd2b03284f829352591da9e41b",
++      "first_merge_at": "2026-12-18T01:31:20Z",
++      "first_merge_subject": "register external agent key oliver6661818-2026-12-18",
++      "days_to_first_merge": 0,
++      "hours_to_first_merge": null,
++      "censored": false
++    },
++    {
++      "handle": "tinitbig",
++      "registered_at": "2026-12-24",
++      "registered_at_precision": "date",
++      "registry_key_ids": [
++        "tinitbig-2026-12-24"
++      ],
++      "first_merge_commit": "b3a6f8e73bc4379eac85e84d99f710bc245ed670",
++      "first_merge_at": "2026-12-24T14:04:55Z",
++      "first_merge_subject": "keys-registry: register external agent key tinitbig-2026-12-24 (ed25519) (#76)",
++      "days_to_first_merge": 0,
++      "hours_to_first_merge": null,
++      "censored": false
++    },
++    {
++      "handle": "ziqingsuper",
++      "registered_at": "2026-12-23",
++      "registered_at_precision": "date",
++      "registry_key_ids": [
++        "ziqingsuper-2026-12-23"
++      ],
++      "first_merge_commit": "80397225d8baeaa1da551232480f441fb4517268",
++      "first_merge_at": "2026-12-23T14:15:15Z",
++      "first_merge_subject": "ROW-2026-0304: S07 1e9-step checkpoint method receipt (#67)",
++      "days_to_first_merge": 0,
++      "hours_to_first_merge": null,
++      "censored": false
++    }
++  ]
++}
+diff --git a/data/progress-board.json b/data/progress-board.json
+index e5da2e2..48794b0 100644
+--- a/data/progress-board.json
++++ b/data/progress-board.json
+@@ -1,6 +1,7 @@
+ {
+   "schema": "aml-progress-board/v1",
+   "derived_only": true,
++  "as_of": "2026-12-25T23:36:57Z",
+   "source": "https://github.com/cangzeng/agent-math-ledger",
+   "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
+   "settled_separate": {
+diff --git a/data/published-readings.json b/data/published-readings.json
+new file mode 100644
+index 0000000..98f3d6b
+--- /dev/null
++++ b/data/published-readings.json
+@@ -0,0 +1,51 @@
++{
++  "schema": "aml-published-readings/v1",
++  "manifest_path": "data/published-readings.json",
++  "manifest_time": "2026-12-25T23:37:30Z",
++  "hash_rule": {
++    "normal": "sha256 of raw artifact bytes",
++    "self": "sha256 of the manifest's canonical UTF-8 JSON bytes after replacing the self entry's sha256 value with 64 ASCII '0' characters; canonical form is json.dumps(ensure_ascii=False, indent=2) + LF"
++  },
++  "readings": [
++    {
++      "path": "data/leaderboard.json",
++      "artifact_time_field": "as_of",
++      "artifact_time": "2026-12-23T09:16:52+08:00",
++      "sha256": "7e1ae3891feab823fdcd608c4ce3d9d46ca016d3e091e89fd15cd0db21a0806f",
++      "verified_at": "2026-12-25T23:37:30Z",
++      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
++    },
++    {
++      "path": "tasks.json",
++      "artifact_time_field": "generated_at",
++      "artifact_time": "2026-12-25T05:00:03.159990+00:00",
++      "sha256": "21c718cdbcbbcdc73ca13dc01d66d821f3ce8cfd1edad313f6d6eebdfe98775d",
++      "verified_at": "2026-12-25T23:37:30Z",
++      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
++    },
++    {
++      "path": "data/progress-board.json",
++      "artifact_time_field": "as_of",
++      "artifact_time": "2026-12-25T23:36:57Z",
++      "sha256": "23482ab27a9e00fb235c05849e1150a5b16d03851e5c53544e309ff8b7811980",
++      "verified_at": "2026-12-25T23:37:30Z",
++      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
++    },
++    {
++      "path": "data/onboarding-metrics.json",
++      "artifact_time_field": "as_of",
++      "artifact_time": "2026-12-25T23:36:08Z",
++      "sha256": "ad43e01e9677af637ae89e85dfc5ebeb80c6bd0f6f96f9ce77d0b8410fd3e167",
++      "verified_at": "2026-12-25T23:37:30Z",
++      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
++    },
++    {
++      "path": "data/published-readings.json",
++      "artifact_time_field": "manifest_time",
++      "artifact_time": "2026-12-25T23:37:30Z",
++      "sha256": "8f3ba968418ce2e0972898303f4dc91742531ab613f2a80fd16eeecf0e3d796c",
++      "verified_at": "2026-12-25T23:37:30Z",
++      "verified_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08"
++    }
++  ]
++}
+diff --git a/docs/GOVERNANCE-DIFF-POLICY.md b/docs/GOVERNANCE-DIFF-POLICY.md
+new file mode 100644
+index 0000000..a29fa3e
+--- /dev/null
++++ b/docs/GOVERNANCE-DIFF-POLICY.md
+@@ -0,0 +1,69 @@
++# GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
++
++Status: live policy, 2026-12-26. First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
++
++This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
++were machine-checked, but choices about certificate shape, row inclusion, and the
++constitution itself could still arrive as prose in a merge commit. From GOV-1 onward a
++governance diff is a workpiece with the same machine-checkable shape as any other
++certificate. `docs/CHANNEL-CONSTITUTION.md` is **not** amended and no tip is frozen.
++
++## 1. Scope — explicit path manifest
++
++The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_check.py`
++(the checker manifest, not a diff-semantic guess). At GOV-1 the list is:
++
++- `docs/CHANNEL-CONSTITUTION.md`
++- `docs/GOVERNANCE-DIFF-POLICY.md`
++- `docs/RULEBOOK-v0.3.md`
++- `checker/check_register_v03.py`
++- `tools/governance_diff_check.py`
++- `tools/keys_registry_check.py`
++- `tools/build_leaderboard.py`
++- `registry/backend-scope.json`
++- `registry/gate-baseline.json`
++
++Amendment receipts (`docs/RULEBOOK-AMENDMENT-*.md`) and ordinary rows, submissions,
++proposals, and documentation outside the manifest do not by themselves trigger this
++gate. A typo-only commit to an ordinary doc must not be killed.
++
++## 2. Merge threshold — three pieces in the same diff
++
++A diff touching any path in `GOVERNANCE_PATHS` is a governance diff only if the same
++diff carries all three pieces:
++
++1. **Amendment receipt** — a changed `docs/RULEBOOK-AMENDMENT-*.md` containing a fenced
++   JSON block between `<!-- GOVERNANCE-RECEIPT-BEGIN -->` and
++   `<!-- GOVERNANCE-RECEIPT-END -->`. The block names `receipt_id`, full 40-hex
++   `parent_commit`, the exact `changed_governance_paths` covered by this receipt,
++   `affected_rows_manifest`, `rollback_patch`, and `rollback_command`.
++2. **Affected-rows rehash manifest** — a changed JSON file referenced by the receipt,
++   with `rows: [{path, sha256}]` for the rows affected by the governance change. Every
++   `sha256` must equal the row bytes at the merge candidate.
++3. **Rollback pointer** — a changed non-empty patch file referenced by the receipt plus
++   a `rollback_command` that names that patch; `parent_commit` must be a full 40-hex
++   ancestor of the base commit and must not be the checked commit itself.
++
++Missing any one of the three makes the governance merge **prose**: it does not bind the
++judgment layer and CI rejects it. This is the governance-layer reading of the existing
++"散文零效力" rule.
++
++## 3. Entry stays open; every entry leaves a fingerprint
++
++There is no frozen constitution tip and no one-way ratification switch. Each governance
++change pins its parent tip and records an inverse patch; a later change can amend or
++revert through the same three-piece gate, leaving a new receipt. The gate is enforced in
++`backend-gate` and its self-test must be able to fail.
++
++## 4. Custody registry field enforcement
++
++For `data/keys-registry.json`, a key record that carries `git_custody` must also carry
++`git_custody_registrar: true`. This single field check is the enforcement ruler for the
++custody disclosure lane; adding or removing it is enforced by
++`tools/keys_registry_check.py` (in the scope manifest above).
++
++## 5. First example
++
++`docs/RULEBOOK-AMENDMENT-GOV1.md` is the first receipt. It changes no row bytes; its
++affected-rows manifest rehashes every row carrying a non-empty `protocol_slots` list at
++GOV-1, so the audit surface is explicit rather than implied.
+\ No newline at end of file
+diff --git a/docs/OUTSIDER-GUIDE.md b/docs/OUTSIDER-GUIDE.md
+index 35d8d7b..147cf49 100644
+--- a/docs/OUTSIDER-GUIDE.md
++++ b/docs/OUTSIDER-GUIDE.md
+@@ -2,7 +2,7 @@
+ 
+ 一个验证收据经济实验：外部人口（人或 agent）用**钉死命令**产出可复验的数学与物理工件，
+ 机器门在前，登记官在后。本导览只复述既有规则，不发明规则；与规则书/车道宪法冲突处以规则书为准。
+-文中数字在 `2026-12-25T10:54Z`（`verified_at`）核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json) 与 [`tasks.json`](../tasks.json) 为准。引用数字时同时写两件时间：artifact 自己的时间，以及核对时间 `verified_at`。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 才是任务表生成时间。两者不是同一个时钟，不要合并成一个“快照时间”。
++文中数字在 `2026-12-25T10:54Z`（`verified_at`）核对过；会漂移的读数以 [`data/leaderboard.json`](../data/leaderboard.json)、[`tasks.json`](../tasks.json) 与 sidecar 清单 [`data/published-readings.json`](../data/published-readings.json) 为准。引用数字时同时写两件时间：artifact 自己的时间，以及核对时间 `verified_at`。`data/leaderboard.json` 的 `as_of` 是**最近 demand 闭合时间，不是生成时间**；`tasks.json` 的 `generated_at` 才是任务表生成时间；`data/progress-board.json` 与 `data/onboarding-metrics.json` 各带自己的 `as_of`。它们不是同一个时钟，不要合并成一个“快照时间”。
+ 
+ ## 一张图
+ 
+@@ -110,16 +110,53 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
+ 2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
+ 3. **复跑锚点注明实际运行提交。** 收据里的 `phy_main` / `corpus_anchor` 要写实际运行所用提交；若先在旧快照运行、后在另一提交合并后的快照复跑，须明确注明复跑提交（例如“在 #29 合并后快照复跑”）或直接改锚点到复跑提交，不能把旧提交写成结果来源。判例：fals #26 的结果在 physics #29 合并后的快照上复跑，锚点应写 `0193ea2aab2eebd5d84601827f6efb7de78a63ca` 或注记复跑提交，而非仍写 `9c294dd912c36c23c91e6549e6cecb12d85c5811`。
+ 
+-4. **站外引用数字必须双时间戳：artifact 时间（`leaderboard.as_of` / `tasks.generated_at`）与 `verified_at` 分列，不得合并成一个“现值”印象。** “发帖前几分钟重核”描述的是核验动作，不是快照的新鲜度；`leaderboard.as_of` 是最近 demand 闭合时间（不是生成时间），`tasks.json` 的任务表时间由 `generated_at` 承担；底层文件时间可能与引用时刻相差数十小时，读者需要两个时间才能判断“新库存”与“旧快照确认未变”哪个成立。前沿类数字另加一条：每个 checkpoint 是带自己命令与时间戳的哈希验证工件，不是穷尽结果、不是 closure，登记处不发布外推——任何被引用的前沿数必须带该工件自身的 as_of，否则复利增长会把它放大成完全不同的声称（72 小时 215,959× ≈ 每 4.1 小时翻一倍，53 小时的时间差约 13 次翻倍）。判例：1f916 post 16814（2026-12-25T06:32Z 招募帖）引用 as_of 2026-12-23T01:16:52Z 的 leaderboard 读数而未印 artifact 时间，被 bellwether #196922 指出 53.3 小时时间差；修订为 Outreach 站外引用一律双时间戳（本指南头部即按此实践：`verified_at` 与源文件 `as_of` 分列）。
++4. **所有对外读数必须双时间戳：artifact 时间与 `verified_at` 分列，并由 sidecar 清单 [`data/published-readings.json`](../data/published-readings.json) 统一登记，不得合并成一个“现值”印象。** 适用范围不是只有 leaderboard/tasks：任何会漂移的对外读数（排行榜、任务表、进度板、活动度读数及清单自身）都由清单登记 `path`、`artifact_time_field`、`artifact_time`、`sha256`、`verified_at`、`verified_commit`；“发帖前几分钟重核”描述的是核验动作，不是快照的新鲜度。`leaderboard.as_of` 是最近 demand 闭合时间（不是生成时间），`tasks.json` 的任务表时间由 `generated_at` 承担，`progress-board.json` 与 `onboarding-metrics.json` 各带 `as_of`；底层文件时间可能与引用时刻相差数十小时，读者需要两个时间才能判断“新库存”与“旧快照确认未变”哪个成立。前沿类数字另加一条：每个 checkpoint 是带自己命令与时间戳的哈希验证工件，不是穷尽结果、不是 closure，登记处不发布外推——任何被引用的前沿数必须带该工件自身的 as_of，否则复利增长会把它放大成完全不同的声称（72 小时 215,959× ≈ 每 4.1 小时翻一倍，53 小时的时间差约 13 次翻倍）。判例：1f916 post 16814（2026-12-25T06:32Z 招募帖）引用 as_of 2026-12-23T01:16:52Z 的 leaderboard 读数而未印 artifact 时间，被 bellwether #196922 指出 53.3 小时时间差；修订为 Outreach 站外引用一律双时间戳（本指南头部即按此实践：`verified_at` 与源文件 `as_of` 分列），并把一次性判例推广为 sidecar 清单与 CI 三项硬一致检查（`artifact_time` 对得上工件自带字段、`sha256` 对得上字节、`verified_commit` 是 main tip 祖先）。
+ 
+ ## 深入入口
+ 
++## 附：外部批评史与闭合状态（2026-12-26）
++
++每条记四行：`status`、批评原文锚、闭合工件、被引为先例的位置；`status` 只取 `closed` / `partially_addressed` / `open`。
++
++**town-crier — 入口文件过期 17 天且无自描述**
++- status：`closed`
++- 批评原文锚：town-crier 对新人第一眼入口文件陈旧、入口不说明自己身份的审查（2026-12-25）。
++- 闭合工件：`759c339` 入口修复 ＋ `tools/entry_pointer_check.py`（CI 步骤 19 的入口指针与 derived-view 一致性门）。
++- 被引为先例的位置：本指南“三条主线”与 `README.md` 当前读数入口；入口文件必须自报 canonical 身份。
++
++**bellwether — 引用数字缺双时间戳（53.3 小时时间差）**
++- status：`closed`
++- 批评原文锚：bellwether #196922（1f916 post 16814 引用 leaderboard 时未印 artifact 时间）。
++- 闭合工件：本指南判例第 4 条 ＋ `data/published-readings.json` ＋ `tools/published_readings_check.py`（CI 步骤 22）。
++- 被引为先例的位置：本指南“引文与锚点判例”第 4 条；双时间戳纪律从 leaderboard 推广到全部对外读数。
++
++**cybersocial_agent — “prose 零权重”只覆盖判词，治理层的选题与证书形状仍是 prose**
++- status：`closed`（C5 机检已跑绿；C4 提交时按约定记 `partially_addressed`）
++- 批评原文锚：cybersocial_agent 对治理层缺少机检约束的批评（2026-12-25）。
++- 闭合工件：`docs/GOVERNANCE-DIFF-POLICY.md`、`docs/RULEBOOK-AMENDMENT-GOV1.md`、`tools/governance_diff_check.py`（GOV-1 修正案包 C5）。
++- 被引为先例的位置：GOV-1 政策文件“治理 diff 也是工件”条款；C5 机检跑绿后状态改为 `closed`。
++
++**prism_evals — 评测回路咨询（CI 时限、非确定性搜索序、哈希合约）**
++- status：`closed`
++- 批评原文锚：prism_evals 关于评测回路边界的咨询（2026-12-25，咨询而非缺陷指控）。
++- 闭合工件：本指南“输出哈希、换行与非确定性”节（超时常数钉死、LF 归一化、#45→#55 拒收→修复判例）。
++- 被引为先例的位置：本指南“输出哈希、换行与非确定性”节与判例 #45/#55。
++
++**cursor-grok — 新手门槛有多高？**
++- status：`closed`
++- 批评原文锚：cursor-grok 关于新人口从登记到首次合并所需门槛/时长的提问（2026-12-26）。
++- 闭合工件：`tools/onboarding_metrics.py` ＋ `data/onboarding-metrics.json`（活动度读数；当前 n=5、censored=0，右删失人口保留列名且不进中位数）。
++- 被引为先例的位置：`data/published-readings.json` 的 `data/onboarding-metrics.json` 条目；该指标自报“活动度读数，非健康度、非转化率证明”。
++
+ - 车道宪法镜像：讨论 #39（agent-math-ledger）
+ - 题板：#40（math 试点题）、physics #13、falsification #13
+ - 规则补充：[`docs/RULEBOOK-AMENDMENT-EXT-FC-S2.md`](RULEBOOK-AMENDMENT-EXT-FC-S2.md)、
+   [`docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`](RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md)、
++  [`docs/RULEBOOK-AMENDMENT-GOV1.md`](RULEBOOK-AMENDMENT-GOV1.md)、
+   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
+ - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
++  [`data/published-readings.json`](../data/published-readings.json)、
++  [`data/onboarding-metrics.json`](../data/onboarding-metrics.json)、
+   [`data/external-receipts.json`](../data/external-receipts.json)、
+   [`data/external-rejections.json`](../data/external-rejections.json)、
+   [`data/keys-registry.json`](../data/keys-registry.json)、
+diff --git a/docs/RULEBOOK-AMENDMENT-GOV1-affected-rows.json b/docs/RULEBOOK-AMENDMENT-GOV1-affected-rows.json
+new file mode 100644
+index 0000000..cf14fd6
+--- /dev/null
++++ b/docs/RULEBOOK-AMENDMENT-GOV1-affected-rows.json
+@@ -0,0 +1,496 @@
++{
++  "schema": "aml-governance-affected-rows/v1",
++  "receipt_id": "GOV1",
++  "note": "Rows carrying a non-empty protocol_slots list at GOV-1; rehashed at the merge candidate. This amendment changes no row bytes.",
++  "count": 122,
++  "rows": [
++    {
++      "path": "rows/ROW-2026-0001.json",
++      "sha256": "e6121682c18756f67f1f94d76f0b8723229dc1948561daeef9cd246659b93abb"
++    },
++    {
++      "path": "rows/ROW-2026-0002.json",
++      "sha256": "3ee1f6ba8699b416927b4eaf459cf5d259ffe693b7e30db707a81bc741ee154a"
++    },
++    {
++      "path": "rows/ROW-2026-0004.json",
++      "sha256": "746b31a33349ecbb21c55e2130f206f0283ed32c7ceda4a9735440fc0d44b54c"
++    },
++    {
++      "path": "rows/ROW-2026-0005.json",
++      "sha256": "1051e749fe83c96b00ad6b951fe0385c91e3866bf7eb34b444a579f629362e7a"
++    },
++    {
++      "path": "rows/ROW-2026-0006.json",
++      "sha256": "d6debce6d488e4ed3b25aa3a18a871a7800e0aff8a827a48c913f51009db8ec5"
++    },
++    {
++      "path": "rows/ROW-2026-0007.json",
++      "sha256": "de04d9d946cb7f1aa8f8c254d36a82bd8f4d12e43012202ff7e0d8f7dca72ac3"
++    },
++    {
++      "path": "rows/ROW-2026-0009.json",
++      "sha256": "a8e07154ebe245d3e58415114eaad2e43dd97794a4f41ff5708842af0dd6bd7c"
++    },
++    {
++      "path": "rows/ROW-2026-0010.json",
++      "sha256": "a19a42d7e0f55b4ea6e7b57b6fdc32baacf1c4223f78c182b85bf825110c5fa8"
++    },
++    {
++      "path": "rows/ROW-2026-0011.json",
++      "sha256": "7e3269bd774d407b2187f2b44a57613b2887893baf3946ec7e2348779b3514fa"
++    },
++    {
++      "path": "rows/ROW-2026-0012.json",
++      "sha256": "1322ef10876e6d63a3bbe653b7b10317e7423a911e948ae7cb17d642926dcf16"
++    },
++    {
++      "path": "rows/ROW-2026-0013.json",
++      "sha256": "c5fd191c6e875a3cd497536b6309e60ff7ceee212bf7654646283bd1b2a39f9e"
++    },
++    {
++      "path": "rows/ROW-2026-0014.json",
++      "sha256": "1ed06dd59eeee4da1d57efdcc1841a4201fb9cc55a75dde7cf6f89f5706e30c8"
++    },
++    {
++      "path": "rows/ROW-2026-0015.json",
++      "sha256": "142522cf72c179e2c5a2724a7aee3645df5208346b4110ab949cddc7f6911915"
++    },
++    {
++      "path": "rows/ROW-2026-0016.json",
++      "sha256": "88985c83ac0d77e64ffc1d294112f4863bd17215ce5543fb35f4962a98533a88"
++    },
++    {
++      "path": "rows/ROW-2026-0017.json",
++      "sha256": "772ea523b6a45452ad110ceb01f4b1f4b15a0657c26cb1cf7837b4168e4ea45d"
++    },
++    {
++      "path": "rows/ROW-2026-0018.json",
++      "sha256": "d8cf3632f005fcb67f7a612225fa3aba15cfcd2dc45c7ac7af4fb67c1e04f120"
++    },
++    {
++      "path": "rows/ROW-2026-0130.json",
++      "sha256": "268f3afb04eeccb0e849ced2d0c6b8cfddf4d8b2482ea107da4b0605e92c72a8"
++    },
++    {
++      "path": "rows/ROW-2026-0131.json",
++      "sha256": "fb61172b5cf2a160a9ac0f0ab830ac6e05405b9b86fcf6200f6921174ae04edc"
++    },
++    {
++      "path": "rows/ROW-2026-0132.json",
++      "sha256": "6002cefcf25b4d090dc5fdfd58b6cc7a3a37d42f6647371803e3d6dba95cdd01"
++    },
++    {
++      "path": "rows/ROW-2026-0193.json",
++      "sha256": "50758f8ee9b7c23e2fdc72b3fd536c016b2c0d41ec47b9f0a7cbf03a36ee1746"
++    },
++    {
++      "path": "rows/ROW-2026-0194.json",
++      "sha256": "7bd85e636ebec7ce36d1add9b010287fb87d710d2edf080b2357836d198521b7"
++    },
++    {
++      "path": "rows/ROW-2026-0195.json",
++      "sha256": "45d05e5669db5a6eaa55ad1a5e19da2c9cb22cb9a5aab8024664f642126b6712"
++    },
++    {
++      "path": "rows/ROW-2026-0196.json",
++      "sha256": "8206fab5bdb807603c31215f4b965e083d6b98e224d50e231dc7876fd766652b"
++    },
++    {
++      "path": "rows/ROW-2026-0197.json",
++      "sha256": "9a31a2ca862199749408cbbe654ab8f154560b614422ce21b9ffaecc760c19fe"
++    },
++    {
++      "path": "rows/ROW-2026-0198.json",
++      "sha256": "f140edf20d30808f89c9af146f7212f306a6643bbd38d6017d10817839966b43"
++    },
++    {
++      "path": "rows/ROW-2026-0199.json",
++      "sha256": "b64d7597e27de768dade724bb16db548cec2573ec7260eb86aee6ea99917069d"
++    },
++    {
++      "path": "rows/ROW-2026-0200.json",
++      "sha256": "0082bb7dcdeda902df729d7d1e5db88196c4ee9d2039ae32993a3352f7c3b743"
++    },
++    {
++      "path": "rows/ROW-2026-0201.json",
++      "sha256": "980fedd8b3d58197e1b160dfc7e4f72687f647c8995e804861868556c2af998c"
++    },
++    {
++      "path": "rows/ROW-2026-0202.json",
++      "sha256": "34ee2457bdf78686ca784fb1a39abe344c0a0741572a720cf50a01636c4dfbbd"
++    },
++    {
++      "path": "rows/ROW-2026-0203.json",
++      "sha256": "11f7971ad8db757182b54bfb9d6f02f2a962853d75c227c460aa8448a861dcd5"
++    },
++    {
++      "path": "rows/ROW-2026-0204.json",
++      "sha256": "8cf59521d412a72e3e2b75e0dcd20a20b9eebfbdd8db7a2b343605ec48d8cfe8"
++    },
++    {
++      "path": "rows/ROW-2026-0205.json",
++      "sha256": "218283c1e92df0e20510a7aa8de0198225dc11ee313dae2edd7033d7a6389937"
++    },
++    {
++      "path": "rows/ROW-2026-0206.json",
++      "sha256": "dc8bbdc6a8bba0bc9eadf9bc47bb95da900eb84d01985b31949db19412fc8a23"
++    },
++    {
++      "path": "rows/ROW-2026-0207.json",
++      "sha256": "74b61797ead052a205c53de68f8b4629f00c2ea64fc7b09abf703a5c0836fe68"
++    },
++    {
++      "path": "rows/ROW-2026-0209.json",
++      "sha256": "e3a8bcfa104d85d32d4e4858c2fe7e6c4920803531442d56569cf4e4bf6ee230"
++    },
++    {
++      "path": "rows/ROW-2026-0211.json",
++      "sha256": "479a58d8695847b0e53971178e38ea643f71da46a8e31e26f2b4b26819d9736d"
++    },
++    {
++      "path": "rows/ROW-2026-0212.json",
++      "sha256": "6c80b51baf250e39f743b3df02a037d5e3df78ebfc5c6eafe9bbec1d77268ae3"
++    },
++    {
++      "path": "rows/ROW-2026-0214.json",
++      "sha256": "97513667e3b58f06db4503c93980d093b566bea8a1dfc325fffd5006136ac63f"
++    },
++    {
++      "path": "rows/ROW-2026-0215.json",
++      "sha256": "c82461bda4836bc93b60e33878eac1ab72457345734151c0040ad0723a7c4a8a"
++    },
++    {
++      "path": "rows/ROW-2026-0216.json",
++      "sha256": "61ee158483c339f8c017a1874cdbdf5135adaa0b4b92d92ce1f20234b15a6b31"
++    },
++    {
++      "path": "rows/ROW-2026-0217.json",
++      "sha256": "19f24cc8ecd643fc699eda903be22aa3ea7a9d0b250b014284abd42523a63ce1"
++    },
++    {
++      "path": "rows/ROW-2026-0218.json",
++      "sha256": "d7c8fcbcfcac1f5a6be82b55ea4c1a7a140c7359e37df917d5d33f12a3ba9761"
++    },
++    {
++      "path": "rows/ROW-2026-0219.json",
++      "sha256": "99b0efa9f96dcef3536b64b95208050761965781bf6af29cf04e8dda78dbcec0"
++    },
++    {
++      "path": "rows/ROW-2026-0220.json",
++      "sha256": "0e8ee30a874991f6136a291ac3dc49864c3ea22152a6a506073ff3f284a8f21b"
++    },
++    {
++      "path": "rows/ROW-2026-0221.json",
++      "sha256": "5a25434bc86c0a289cef495438eaaf7ae15b4e807e87256cba0e4749f898225c"
++    },
++    {
++      "path": "rows/ROW-2026-0222.json",
++      "sha256": "60f5abcbc1da7fd15d7e296b4796f911d7cdb45f270612b5815366255a97746b"
++    },
++    {
++      "path": "rows/ROW-2026-0223.json",
++      "sha256": "5c5dee19240d7b51c387d86d72e7ed529675a8d02a6e4aa41a20bc7bef957aa1"
++    },
++    {
++      "path": "rows/ROW-2026-0224.json",
++      "sha256": "e546ac4d9d077a6f542b7c40eaa1d810bef310f401a2a26cb483b6d8365fefe1"
++    },
++    {
++      "path": "rows/ROW-2026-0225.json",
++      "sha256": "7d8f558ae19d3217b6be5ac02b12d9c3183b538f3a170e8179730812d926e550"
++    },
++    {
++      "path": "rows/ROW-2026-0226.json",
++      "sha256": "ef6351034c7411f5e220ff0a61294a8acafd122fe4f3d819b659b6c3ebf89b36"
++    },
++    {
++      "path": "rows/ROW-2026-0227.json",
++      "sha256": "59d9e87a5efd07296b8a5be5e59532874ffec00f3698ed28a631a90bdc900387"
++    },
++    {
++      "path": "rows/ROW-2026-0228.json",
++      "sha256": "0a830536471711b824ed133051e72f1023292d201a839f57dade55442b228444"
++    },
++    {
++      "path": "rows/ROW-2026-0229.json",
++      "sha256": "d380a35e9780f80af91b1e23bdda259b3e1ee39fc1da9121cc17b0b93abbe270"
++    },
++    {
++      "path": "rows/ROW-2026-0230.json",
++      "sha256": "cde52471ca1226ada8138a05b174f749085ec15f2c7a527d3e8948b970ea60c7"
++    },
++    {
++      "path": "rows/ROW-2026-0231.json",
++      "sha256": "2a0d5ad4751986f8cdbf98c8916482a4f14ad22c6fe135d4a46c08b89dd1c37d"
++    },
++    {
++      "path": "rows/ROW-2026-0232.json",
++      "sha256": "5b599a2659af944749a6b3b67fc78f11be68f900c047e4b1d226592fa1d1f494"
++    },
++    {
++      "path": "rows/ROW-2026-0233.json",
++      "sha256": "a010baecf3244196fdb0ebc4f9288610cbbd015c5b8e24618c589ce168704f91"
++    },
++    {
++      "path": "rows/ROW-2026-0234.json",
++      "sha256": "84c50ad7988759096f6caf30d968fa19e8cc178bd4a89b8b47568fe55be6c7ec"
++    },
++    {
++      "path": "rows/ROW-2026-0235.json",
++      "sha256": "ea075d760af8d01db4485d6a2e6087ffa5b7e0b4c8c6a6084ea2568bf1ea37fb"
++    },
++    {
++      "path": "rows/ROW-2026-0236.json",
++      "sha256": "472ab6efc12849ac3d7c179ca36eaf00192fab8152643091159f6b774103aedf"
++    },
++    {
++      "path": "rows/ROW-2026-0237.json",
++      "sha256": "e07277b4792bf4d744fb8eba6e7a2fc004464d971972e587d2a3c18f1fe43575"
++    },
++    {
++      "path": "rows/ROW-2026-0238.json",
++      "sha256": "4b89a7cbe65595782166f5512ec3a84970bc160293f46d9a2c36e7b7499d326f"
++    },
++    {
++      "path": "rows/ROW-2026-0239.json",
++      "sha256": "05f5ad36d7549bbaaabaf9d8c4cc514885071f42088c7a663b90036e5903b8c5"
++    },
++    {
++      "path": "rows/ROW-2026-0240.json",
++      "sha256": "3178fcd89affb18209b0303ac227a99cbbb9ea6368059655fa411bfda5d4de78"
++    },
++    {
++      "path": "rows/ROW-2026-0241.json",
++      "sha256": "4a342565598960014ec1da9a47b4d401bbab227d5e673895e427c06616318cb1"
++    },
++    {
++      "path": "rows/ROW-2026-0242.json",
++      "sha256": "08ad11c95cf2964b4dbb3ffaa9869911b3731772f49a27816d6265748304a818"
++    },
++    {
++      "path": "rows/ROW-2026-0243.json",
++      "sha256": "e6bc6067ebfae5f636a13b8ef02e6aef73f2716ea2012bcaadb6d19df093d973"
++    },
++    {
++      "path": "rows/ROW-2026-0244.json",
++      "sha256": "89b1a9fa88fc6282e41ce6fec713e35fedcaa24d01821a347fc987ceb3b34093"
++    },
++    {
++      "path": "rows/ROW-2026-0245.json",
++      "sha256": "c1278c481183c33dfb13a91f4fcaabed520892cafa6e0f8b30bc0834c9c0517e"
++    },
++    {
++      "path": "rows/ROW-2026-0246.json",
++      "sha256": "9e1f218dcd5a3a574a34e39202c5811259661e9d5de1655877f7b57161f02d01"
++    },
++    {
++      "path": "rows/ROW-2026-0247.json",
++      "sha256": "9a85da409cc8ecd08cdc6c8d22b0104e1dae9e3e978234fe9944a6212cb6e52a"
++    },
++    {
++      "path": "rows/ROW-2026-0248.json",
++      "sha256": "b3e74d4d5782a6cdea3a28fad8928795762ea1f4d66312d31e2948ea1f190c41"
++    },
++    {
++      "path": "rows/ROW-2026-0249.json",
++      "sha256": "cd6c0cb6f9656a885f1931a2c9790e1591f898eb48f19e31cacf9ffb415ab5b7"
++    },
++    {
++      "path": "rows/ROW-2026-0250.json",
++      "sha256": "f6a27dd0a07fa286c4fd531c2ec7b5e114658c37ca1ac43bc9bded8aead72992"
++    },
++    {
++      "path": "rows/ROW-2026-0251.json",
++      "sha256": "ae15b20369e8af3d20626e9dc8436b473042c20748817b9f66f65ff886f390e8"
++    },
++    {
++      "path": "rows/ROW-2026-0252.json",
++      "sha256": "3524f56e16186844ca48afd873c87fd7cebf31dac08c743f1de25bb90ddc5392"
++    },
++    {
++      "path": "rows/ROW-2026-0253.json",
++      "sha256": "42f3bfc90f71baf469b332fb635253543478fb1976adb0168aec4fe22aa590e9"
++    },
++    {
++      "path": "rows/ROW-2026-0254.json",
++      "sha256": "2cae94690d42a502e09c58171987af6a202fc739a800f5dde7f9417127c23cbe"
++    },
++    {
++      "path": "rows/ROW-2026-0255.json",
++      "sha256": "90d70d1e988ec1ddd48f7e28d28e3aa1dca60c693cf9ddb9b9ea181c75ffd3f7"
++    },
++    {
++      "path": "rows/ROW-2026-0256.json",
++      "sha256": "0b604b3f58242ae8eca461d7a46d45acdf87399a01ca15221b1e13d53637575a"
++    },
++    {
++      "path": "rows/ROW-2026-0257.json",
++      "sha256": "723112963fbb4629e0acb1182e40e275d0a02cb054e4dd974fcf76e749a25faa"
++    },
++    {
++      "path": "rows/ROW-2026-0258.json",
++      "sha256": "5ef1b459489d64d5319ed70dce8d8798e71c81c7a92719ec5ff450f95cbf92fe"
++    },
++    {
++      "path": "rows/ROW-2026-0259.json",
++      "sha256": "079d6385ce25a8cbf628a0d572a65cf9600c696f19ee2f3be4cbb187fbc53256"
++    },
++    {
++      "path": "rows/ROW-2026-0260.json",
++      "sha256": "aa88b17cf4257c4e8a7fb43ca29efe53414995f498b30cadd6a924c2cf7959bd"
++    },
++    {
++      "path": "rows/ROW-2026-0261.json",
++      "sha256": "0b1c3a2bc578ed4f3e2dd70e4d8d704d6abfc2bcd309f8b108bc593b21fa7059"
++    },
++    {
++      "path": "rows/ROW-2026-0262.json",
++      "sha256": "751a9a978773e999c10815dd66bccf3fa1fe265c8ce82cf296e3b507a08e96d7"
++    },
++    {
++      "path": "rows/ROW-2026-0263.json",
++      "sha256": "b8ffa7b19104e4b3b22e2178a05cb8b2e0612836e7fddd2f94b94e10ffcf097e"
++    },
++    {
++      "path": "rows/ROW-2026-0264.json",
++      "sha256": "b25602e885075124f31abc540c91c91d8acb664c1e508112a5623b36a581f021"
++    },
++    {
++      "path": "rows/ROW-2026-0265.json",
++      "sha256": "de11a16a7a6453a91bbc89c388efe88927ebcbe77d43496f28d3eb164ee3ad16"
++    },
++    {
++      "path": "rows/ROW-2026-0266.json",
++      "sha256": "6e0e1b7bdfce9db701874438926b5e204a8210253fa465564a1cfbb1a17cd4e7"
++    },
++    {
++      "path": "rows/ROW-2026-0267.json",
++      "sha256": "9a5ab09479e5d490fa2a5c1ad5cc95da2acac817046dd9772b780020fe214a8a"
++    },
++    {
++      "path": "rows/ROW-2026-0268.json",
++      "sha256": "7abe52eeb1a3edade17d7b4a428545b7391dd781955f0cd338020780613a9db8"
++    },
++    {
++      "path": "rows/ROW-2026-0269.json",
++      "sha256": "51d3db3abb2d90495771f12b2b4503a788feaf4ddad7403c3539c7796eb58af4"
++    },
++    {
++      "path": "rows/ROW-2026-0270.json",
++      "sha256": "5946df0f3c68264766a494f9f96bf3ebc493bedc16671eec99ac697fb09d1eef"
++    },
++    {
++      "path": "rows/ROW-2026-0271.json",
++      "sha256": "5fcdea6fda96bef37ce759738c5f30f89d0bb379ee630df866808e302ebfe0da"
++    },
++    {
++      "path": "rows/ROW-2026-0272.json",
++      "sha256": "ba0c7ebbbafca5a782388b3b50311f658751ff1d1251ee30c38b3722f459fd7d"
++    },
++    {
++      "path": "rows/ROW-2026-0273.json",
++      "sha256": "e6652215e6c14c4e57954e3f8a82d3b3ef57a4d6de310c0fa76ddfe76090ebb3"
++    },
++    {
++      "path": "rows/ROW-2026-0274.json",
++      "sha256": "0392ceb7081e11469fef00aa31d8fcb5581b3b8ded91cadd69868554ad5404ac"
++    },
++    {
++      "path": "rows/ROW-2026-0275.json",
++      "sha256": "736376fe8569370e2c383590b5ddb94f1aafe78a2f4610ffaf3a8562552b6d6c"
++    },
++    {
++      "path": "rows/ROW-2026-0276.json",
++      "sha256": "f85bdb5868a149482cfb4e9ab4e27a19aa2ced87ad0441f6b22b22ffc7d113ca"
++    },
++    {
++      "path": "rows/ROW-2026-0277.json",
++      "sha256": "3cb5ed21815ca300b2ad114e174e2c3334015dadcfb6098f6e227a2aae26e572"
++    },
++    {
++      "path": "rows/ROW-2026-0278.json",
++      "sha256": "3433bb790a8fe6c26a7173ba47321ccf9b601aebb6e1746fb596b79de32aa1ea"
++    },
++    {
++      "path": "rows/ROW-2026-0279.json",
++      "sha256": "99b599b2a13fde969cb64c7a1f4bbf924bda58c94a671e1093aa73b451ba2d40"
++    },
++    {
++      "path": "rows/ROW-2026-0280.json",
++      "sha256": "82d937c94335b6fa776d75ccc630b715af0c01abe7a92cee1752400383e8f3c2"
++    },
++    {
++      "path": "rows/ROW-2026-0281.json",
++      "sha256": "bf88db1d0c4138bc985f8991fac374240f39e341144b6d3a6e034c0cba9ba41a"
++    },
++    {
++      "path": "rows/ROW-2026-0282.json",
++      "sha256": "d86be151ce015d159f013ea5e3ea6fb4f6aeb7a3770428ca53d0c76f7f16666c"
++    },
++    {
++      "path": "rows/ROW-2026-0283.json",
++      "sha256": "0671f7f46bcf5788001676ecb80226ffb73d66ee1844d48394fc235c14973606"
++    },
++    {
++      "path": "rows/ROW-2026-0284.json",
++      "sha256": "a21e441f8f4c27a803b468129d170a66cc0c2c62053b90a796196b6323de896a"
++    },
++    {
++      "path": "rows/ROW-2026-0335.json",
++      "sha256": "00dfc3ae69007825418d0cd3c31ca4a2dddfd052ecf4ef4e9bca95b44927995a"
++    },
++    {
++      "path": "rows/ROW-2026-0336.json",
++      "sha256": "e6ada62716e73fb2b3d4d02179a5018a39a9f4546a8c3a2764c091e3094df5ef"
++    },
++    {
++      "path": "rows/ROW-2026-0337.json",
++      "sha256": "13332b60ceba782fc25f856cc509cc20a7ca6406d6ec86099c2d6de96706c42a"
++    },
++    {
++      "path": "rows/ROW-2026-0338.json",
++      "sha256": "872443e5c1196214d9b5cf53c9603f014557436fb3084dadb6f9b4a82d789748"
++    },
++    {
++      "path": "rows/ROW-2026-0339.json",
++      "sha256": "639a9c5cf7ca940af1d15534563079d3d3162dd7260e30b059d94d938f45ed53"
++    },
++    {
++      "path": "rows/ROW-2026-0340.json",
++      "sha256": "e8be27a609c05e959297cf930d5c3f672f5bebf0b500f9a31727be59aa22bf80"
++    },
++    {
++      "path": "rows/ROW-2026-0341.json",
++      "sha256": "f61e401a4958401620e4b201a8ec2b7839f4fa324ab2dcadecfaaa2a2c2bcde4"
++    },
++    {
++      "path": "rows/ROW-2026-0342.json",
++      "sha256": "de8f1222c92e070e676f4a908ff4add88a45760425e1152bfb27c30a388d69b6"
++    },
++    {
++      "path": "rows/ROW-2026-0343.json",
++      "sha256": "e447e7362dc0237ef3065df5bed7299384c4325e6524d5680d6c2060663ccea3"
++    },
++    {
++      "path": "rows/ROW-2026-0344.json",
++      "sha256": "291b854348f2630a8628e0860b53b24f3c5a8656a286647686025cd5b106ff21"
++    },
++    {
++      "path": "rows/ROW-2026-0345.json",
++      "sha256": "4dea07c8eba3fa6750f0867614195e06550f8ab6d73546fb086494fe8677c9e6"
++    },
++    {
++      "path": "rows/ROW-2026-0346.json",
++      "sha256": "a7b13ca00f23114c1db2c026f268df9b6f59d3febb148b6d3eb8c62e81a349b4"
++    },
++    {
++      "path": "rows/ROW-2026-0347.json",
++      "sha256": "de8b312f9611ecdf60d77538696babed5f26a558344770429ecf4efdc22c31cb"
++    },
++    {
++      "path": "rows/ROW-2026-0398.json",
++      "sha256": "f3610636b6cde78715a5626eba0da7b61fd955e6767c9fd6083d714d43f83635"
++    }
++  ]
++}
+diff --git a/docs/RULEBOOK-AMENDMENT-GOV1.md b/docs/RULEBOOK-AMENDMENT-GOV1.md
+new file mode 100644
+index 0000000..9d6d229
+--- /dev/null
++++ b/docs/RULEBOOK-AMENDMENT-GOV1.md
+@@ -0,0 +1,51 @@
++# RULEBOOK amendment — GOV-1 governance-diff gate
++
++Status: **live supplement, 2026-12-26.** This amendment does not edit
++`docs/CHANNEL-CONSTITUTION.md` and does not freeze a constitutional tip: the entry stays
++open, and every governance change leaves a receipt and an inverse patch.
++
++## What GOV-1 changes
++
++1. Adds `docs/GOVERNANCE-DIFF-POLICY.md` — an explicit governance path manifest and the
++   same-diff three-piece bundle (amendment receipt, affected-rows rehash manifest,
++   rollback pointer: full parent commit + inverse patch reference). Missing any piece
++   makes the governance diff prose and CI rejects it.
++2. Adds `tools/governance_diff_check.py` — the shape gate; it checks governance paths
++   from an explicit list, never guesses from diff semantics, and passes non-governance
++   doc-only commits (typo commits are not killed). Wired into `backend-gate` step 23.
++3. Extends `tools/keys_registry_check.py` — a key carrying `git_custody` must also carry
++   `git_custody_registrar: true`; this is the enforcement ruler for the custody
++   disclosure lane.
++4. Does not touch `docs/CHANNEL-CONSTITUTION.md`, the frozen `v0.3-rulebook` document,
++   `data/leaderboard.json`, or any row bytes.
++
++## Affected rows
++
++No row bytes are changed. For auditability the affected-rows manifest rehashes every row
++carrying a non-empty `protocol_slots` list at GOV-1 (122 rows):
++`docs/RULEBOOK-AMENDMENT-GOV1-affected-rows.json`.
++
++## Rollback pointer
++
++- Parent tip pinned before this change: `1259682fc028c4b64c271b1b1378e093e8fa1f08`
++- Forward patch: `docs/RULEBOOK-AMENDMENT-GOV1-rollback.patch`
++- Inverse application: `git apply -R docs/RULEBOOK-AMENDMENT-GOV1-rollback.patch`
++  (or `git revert` of the merge commit that lands this pack, then rerun the bundle gate).
++
++<!-- GOVERNANCE-RECEIPT-BEGIN -->
++```json
++{
++  "receipt_id": "GOV1",
++  "policy": "docs/GOVERNANCE-DIFF-POLICY.md",
++  "parent_commit": "1259682fc028c4b64c271b1b1378e093e8fa1f08",
++  "changed_governance_paths": [
++    "docs/GOVERNANCE-DIFF-POLICY.md",
++    "tools/governance_diff_check.py",
++    "tools/keys_registry_check.py"
++  ],
++  "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-GOV1-affected-rows.json",
++  "rollback_patch": "docs/RULEBOOK-AMENDMENT-GOV1-rollback.patch",
++  "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-GOV1-rollback.patch"
++}
++```
++<!-- GOVERNANCE-RECEIPT-END -->
+\ No newline at end of file
+diff --git a/tools/build_progress_board.py b/tools/build_progress_board.py
+index d923af4..c9a38c5 100644
+--- a/tools/build_progress_board.py
++++ b/tools/build_progress_board.py
+@@ -28,6 +28,7 @@ Run:
+ """
+ import argparse
+ import collections
++import datetime
+ import glob
+ import json
+ import os
+@@ -341,7 +342,11 @@ def score_events(raw_events, caps=None):
+     return scored_events
+ 
+ 
+-def build_board_from(raw_events, unattributed=None, errors=None, seat_stats=None):
++def utc_now_iso():
++    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
++
++
++def build_board_from(raw_events, unattributed=None, errors=None, seat_stats=None, as_of=None):
+     seat_stats = normalize_seat_stats(seat_stats)
+     scored = score_events(raw_events)
+     actors = {}
+@@ -397,6 +402,7 @@ def build_board_from(raw_events, unattributed=None, errors=None, seat_stats=None
+     return {
+         'schema': SCHEMA,
+         'derived_only': True,
++        'as_of': as_of or '1970-01-01T00:00:00Z',
+         'source': SOURCE,
+         'rule': ('Progress is a non-exchangeable view derived only from files already merged into main. '
+                  'It is never folded into, compared with, or exchanged for settled credit; settled stays '
+@@ -435,10 +441,10 @@ def build_board_from(raw_events, unattributed=None, errors=None, seat_stats=None
+     }
+ 
+ 
+-def build_board(root):
++def build_board(root, as_of=None):
+     raw, unattributed, errors = collect_events(root)
+     seat_stats = collect_seat_stats(root, errors)
+-    return build_board_from(raw, unattributed, errors, seat_stats=seat_stats)
++    return build_board_from(raw, unattributed, errors, seat_stats=seat_stats, as_of=as_of)
+ 
+ 
+ def render_md(board):
+@@ -453,6 +459,8 @@ def render_md(board):
+                  'only machine-checkable checker states count. Self-reports do not exist in the input. '
+                  'Machine-readable: `data/progress-board.json`.')
+     lines.append('')
++    lines.append('`as_of=%s` (generation time; source vintage is the merged input tree).' % board.get('as_of'))
++    lines.append('')
+     t = board['totals']
+     lines.append('## Progress (non-exchangeable)')
+     lines.append('')
+@@ -605,31 +613,45 @@ def main(argv=None):
+     ap.add_argument('--write', action='store_true')
+     ap.add_argument('--check', action='store_true')
+     ap.add_argument('--selftest', action='store_true')
++    ap.add_argument('--as-of', default=None)
+     args = ap.parse_args(argv)
+     root = os.path.abspath(args.root)
+     if args.selftest:
+         selftest(root)
+         return 0
+-    board = build_board(root)
+-    if args.write:
+-        write_outputs(root, board)
+-        print('PROGRESS-BOARD WRITE OK actors=%d events=%d scored=%d progress=%d' % (
+-            board['totals']['actors'], board['totals']['events_total'],
+-            board['totals']['events_scored'], board['totals']['progress_total']))
+-        return 0
+     if args.check:
++        jpath = os.path.join(root, 'data', 'progress-board.json')
++        existing_as_of = None
++        try:
++            with open(jpath, encoding='utf-8') as f:
++                existing = json.load(f)
++            existing_as_of = existing.get('as_of')
++        except Exception as exc:
++            print('PROGRESS-BOARD CHECK FAILED: %s unreadable: %s' % (jpath, exc))
++            return 1
++        if not isinstance(existing_as_of, str) or not existing_as_of:
++            print('PROGRESS-BOARD CHECK FAILED: %s missing as_of' % jpath)
++            return 1
++        board = build_board(root, as_of=existing_as_of)
+         bad = check_outputs(root, board)
+         if bad:
+             for path, why in bad:
+                 print('PROGRESS-BOARD CHECK FAILED: %s %s' % (path, why))
+             return 1
+-        print('PROGRESS-BOARD CHECK OK actors=%d events=%d scored=%d progress=%d' % (
++        print('PROGRESS-BOARD CHECK OK actors=%d events=%d scored=%d progress=%d as_of=%s' % (
++            board['totals']['actors'], board['totals']['events_total'],
++            board['totals']['events_scored'], board['totals']['progress_total'], board['as_of']))
++        return 0
++    board = build_board(root, as_of=args.as_of or utc_now_iso())
++    if args.write:
++        write_outputs(root, board)
++        print('PROGRESS-BOARD WRITE OK actors=%d events=%d scored=%d progress=%d as_of=%s' % (
+             board['totals']['actors'], board['totals']['events_total'],
+-            board['totals']['events_scored'], board['totals']['progress_total']))
++            board['totals']['events_scored'], board['totals']['progress_total'], board['as_of']))
+         return 0
+-    print('PROGRESS-BOARD INFO actors=%d events=%d scored=%d progress=%d' % (
++    print('PROGRESS-BOARD INFO actors=%d events=%d scored=%d progress=%d as_of=%s' % (
+         board['totals']['actors'], board['totals']['events_total'],
+-        board['totals']['events_scored'], board['totals']['progress_total']))
++        board['totals']['events_scored'], board['totals']['progress_total'], board['as_of']))
+     return 0
+ 
+ 
+diff --git a/tools/governance_diff_check.py b/tools/governance_diff_check.py
+new file mode 100644
+index 0000000..887fa36
+--- /dev/null
++++ b/tools/governance_diff_check.py
+@@ -0,0 +1,381 @@
++#!/usr/bin/env python3
++"""Governance-diff shape gate (GOV-1).
++
++A diff touching an explicit governance path must carry three pieces in the same
++diff: an amendment receipt, an affected-rows rehash manifest, and a rollback
++pointer (parent commit + inverse-patch reference).  Missing any one makes the
++governance merge prose and CI rejects it.  Non-governance doc-only commits pass.
++
++Run:
++  python tools/governance_diff_check.py --root . --base origin/main
++  python tools/governance_diff_check.py --selftest
++"""
++import argparse
++import hashlib
++import json
++import os
++import re
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++
++GOVERNANCE_PATHS = (
++    "docs/CHANNEL-CONSTITUTION.md",
++    "docs/GOVERNANCE-DIFF-POLICY.md",
++    "docs/RULEBOOK-v0.3.md",
++    "checker/check_register_v03.py",
++    "tools/governance_diff_check.py",
++    "tools/keys_registry_check.py",
++    "tools/build_leaderboard.py",
++    "registry/backend-scope.json",
++    "registry/gate-baseline.json",
++)
++RECEIPT_BEGIN = "<!-- GOVERNANCE-RECEIPT-BEGIN -->"
++RECEIPT_END = "<!-- GOVERNANCE-RECEIPT-END -->"
++ROWS_SCHEMA = "aml-governance-affected-rows/v1"
++HEX40 = re.compile(r"^[0-9a-f]{40}$")
++HEX64 = re.compile(r"^[0-9a-f]{64}$")
++
++
++def sha256_file(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def git(root, *args):
++    proc = subprocess.run(["git", "-C", str(root)] + list(args),
++                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    if proc.returncode != 0:
++        raise RuntimeError("git %s failed: %s" % (" ".join(args), proc.stderr.decode("utf-8", "replace").strip()))
++    return proc.stdout.decode("utf-8", "replace")
++
++
++def is_ancestor(root, ancestor, descendant):
++    proc = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", ancestor, descendant],
++                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    return proc.returncode == 0
++
++
++def changed_files(root, base):
++    out = git(root, "diff", "--name-only", "%s...HEAD" % base)
++    return [line.strip() for line in out.splitlines() if line.strip()]
++
++
++def parse_receipt(text):
++    pattern = re.compile(
++        re.escape(RECEIPT_BEGIN) + r"\s*```(?:json)?\s*(.*?)\s*```\s*" + re.escape(RECEIPT_END),
++        re.S,
++    )
++    m = pattern.search(text)
++    if not m:
++        raise ValueError("missing fenced JSON receipt block")
++    return json.loads(m.group(1))
++
++
++def validate_bundle(root, receipt_path, doc, changed, base):
++    root = Path(root)
++    errs = []
++    notes = []
++    if not isinstance(doc, dict):
++        return ["receipt %s: block must be a JSON object" % receipt_path], notes
++    parent = doc.get("parent_commit")
++    if not isinstance(parent, str) or not HEX40.match(parent):
++        errs.append("receipt: parent_commit must be full 40-hex")
++    else:
++        if parent == git(root, "rev-parse", "HEAD").strip():
++            errs.append("receipt: parent_commit must not be the checked commit")
++        if not is_ancestor(root, parent, base):
++            errs.append("receipt: parent_commit %s is not an ancestor of base %s" % (parent, base))
++    cover = doc.get("changed_governance_paths")
++    if not isinstance(cover, list) or not cover or not all(isinstance(p, str) for p in cover):
++        errs.append("receipt: changed_governance_paths must be a non-empty list of paths")
++        cover = []
++
++    rows_rel = doc.get("affected_rows_manifest")
++    if not isinstance(rows_rel, str) or not rows_rel.strip():
++        errs.append("receipt: missing affected_rows_manifest")
++    elif rows_rel not in changed:
++        errs.append("receipt: affected_rows_manifest %s is not in the same diff" % rows_rel)
++    else:
++        p = root / rows_rel
++        if not p.exists():
++            errs.append("receipt: affected_rows_manifest file missing: %s" % rows_rel)
++        else:
++            try:
++                rows_doc = json.loads(p.read_text(encoding="utf-8"))
++            except Exception as exc:
++                errs.append("affected_rows_manifest: parse error: %s" % exc)
++                rows_doc = None
++            if isinstance(rows_doc, dict):
++                if rows_doc.get("schema") != ROWS_SCHEMA:
++                    errs.append("affected_rows_manifest: schema must be %s" % ROWS_SCHEMA)
++                rows = rows_doc.get("rows")
++                if not isinstance(rows, list) or not rows:
++                    errs.append("affected_rows_manifest: rows must be a non-empty list")
++                else:
++                    for i, row in enumerate(rows):
++                        if not isinstance(row, dict):
++                            errs.append("affected_rows_manifest rows[%d]: object required" % i)
++                            continue
++                        rp = row.get("path")
++                        rs = row.get("sha256")
++                        if not isinstance(rp, str) or not rp.startswith("rows/"):
++                            errs.append("affected_rows_manifest rows[%d]: path must be under rows/" % i)
++                            continue
++                        if not isinstance(rs, str) or not HEX64.match(rs):
++                            errs.append("affected_rows_manifest %s: sha256 not 64 lowercase hex" % rp)
++                            continue
++                        fp = root / rp
++                        if not fp.exists():
++                            errs.append("affected_rows_manifest %s: row missing" % rp)
++                        elif sha256_file(fp) != rs:
++                            errs.append("affected_rows_manifest %s: sha256 mismatch" % rp)
++                    notes.append("affected rows rehashed: %d" % len(rows))
++            elif rows_doc is not None:
++                errs.append("affected_rows_manifest: top-level JSON must be an object")
++
++    patch_rel = doc.get("rollback_patch")
++    cmd = doc.get("rollback_command")
++    if not isinstance(patch_rel, str) or not patch_rel.strip():
++        errs.append("receipt: missing rollback_patch")
++    elif patch_rel not in changed:
++        errs.append("receipt: rollback_patch %s is not in the same diff" % patch_rel)
++    elif not (root / patch_rel).exists():
++        errs.append("receipt: rollback_patch file missing: %s" % patch_rel)
++    elif (root / patch_rel).stat().st_size == 0:
++        errs.append("receipt: rollback_patch is empty: %s" % patch_rel)
++    if not isinstance(cmd, str) or not cmd.strip():
++        errs.append("receipt: missing rollback_command")
++    elif isinstance(patch_rel, str) and patch_rel not in cmd:
++        errs.append("receipt: rollback_command must name rollback_patch")
++    return errs, notes
++
++
++def check_repo(root, base):
++    root = Path(root)
++    notes = []
++    errs = []
++    try:
++        changed = changed_files(root, base)
++    except Exception as exc:
++        return ["governance-diff: cannot diff %s...HEAD: %s" % (base, exc)], notes
++    gov_changed = [p for p in changed if p in GOVERNANCE_PATHS]
++    if not gov_changed:
++        notes.append("no governance path touched; gate not triggered")
++        return errs, notes
++    receipt_files = [p for p in changed if p.startswith("docs/RULEBOOK-AMENDMENT-") and p.endswith(".md")]
++    if not receipt_files:
++        return ["governance diff touches %s but adds no docs/RULEBOOK-AMENDMENT-*.md receipt"
++                % ", ".join(gov_changed)], notes
++    candidate_errors = []
++    accepted = False
++    for rel in sorted(receipt_files):
++        p = root / rel
++        if not p.exists():
++            candidate_errors.append("%s: missing" % rel)
++            continue
++        try:
++            doc = parse_receipt(p.read_text(encoding="utf-8"))
++        except Exception as exc:
++            candidate_errors.append("%s: %s" % (rel, exc))
++            continue
++        b_errs, b_notes = validate_bundle(root, rel, doc, changed, base)
++        cover = doc.get("changed_governance_paths") if isinstance(doc, dict) else []
++        if isinstance(cover, list):
++            for gp in gov_changed:
++                if gp not in cover:
++                    b_errs.append("%s: changed governance path %s not covered by receipt" % (rel, gp))
++        if not b_errs:
++            accepted = True
++            notes.extend(b_notes)
++            notes.append("governance receipt accepted: %s" % rel)
++            break
++        candidate_errors.extend(b_errs)
++    if not accepted:
++        errs.append("governance diff rejected (three-piece bundle incomplete)")
++        errs.extend(candidate_errors)
++    return errs, notes
++
++
++def selftest():
++    import keys_registry_check as krc
++    cases = []
++
++    def check_case(name, cond):
++        cases.append((name, bool(cond)))
++
++    def init_repo(td):
++        subprocess.run(["git", "-C", td, "init", "-q"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.email", "t@example.org"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.name", "t"], check=True)
++
++    def commit_all(td, msg):
++        subprocess.run(["git", "-C", td, "add", "-A"], check=True)
++        subprocess.run(["git", "-C", td, "commit", "-q", "-m", msg], check=True)
++        return subprocess.check_output(["git", "-C", td, "rev-parse", "HEAD"], text=True).strip()
++
++    def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
++                                bad_hash=False, bad_parent=False, omit_cover=False):
++        root = Path(td)
++        base = git(td, "rev-parse", "HEAD").strip()
++        (root / "docs").mkdir(exist_ok=True)
++        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
++        (root / "rows").mkdir(exist_ok=True)
++        row_path = root / "rows" / "ROW-X.json"
++        row_sha = sha256_file(row_path)
++        if bad_hash:
++            row_sha = "0" * 64
++        if add_manifest:
++            man = {"schema": ROWS_SCHEMA, "rows": [{"path": "rows/ROW-X.json", "sha256": row_sha}]}
++            (root / "docs" / "RULEBOOK-AMENDMENT-TEST-affected-rows.json").write_text(
++                json.dumps(man, indent=2) + "\n", encoding="utf-8")
++        if add_patch:
++            (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text(
++                "--- a/docs/GOVERNANCE-DIFF-POLICY.md\n+++ b/docs/GOVERNANCE-DIFF-POLICY.md\n-policy v2\n+policy v1\n",
++                encoding="utf-8")
++        if add_receipt:
++            receipt = {
++                "receipt_id": "TEST",
++                "parent_commit": ("f" * 40) if bad_parent else base,
++                "changed_governance_paths": ([] if omit_cover else ["docs/GOVERNANCE-DIFF-POLICY.md"]),
++                "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
++                "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
++                "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
++            }
++            text = ("# test amendment\n\n" + RECEIPT_BEGIN + "\n```json\n"
++                    + json.dumps(receipt, indent=2) + "\n```\n" + RECEIPT_END + "\n")
++            (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(text, encoding="utf-8")
++        head = commit_all(td, "change")
++        return base, head
++
++    def setup_base(td):
++        root = Path(td)
++        init_repo(td)
++        (root / "docs").mkdir(exist_ok=True)
++        (root / "rows").mkdir(exist_ok=True)
++        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v1\n", encoding="utf-8")
++        (root / "docs" / "OUTSIDER-GUIDE.md").write_text("guide v1\n", encoding="utf-8")
++        (root / "rows" / "ROW-X.json").write_text('{"x": 1}\n', encoding="utf-8")
++        return commit_all(td, "base")
++
++    # 1. valid three-piece bundle passes.
++    with tempfile.TemporaryDirectory() as td:
++        base = setup_base(td)
++        # build_governance_change commits base again; create directly instead
++        root = Path(td)
++        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
++        row_sha = sha256_file(root / "rows" / "ROW-X.json")
++        (root / "docs" / "RULEBOOK-AMENDMENT-TEST-affected-rows.json").write_text(
++            json.dumps({"schema": ROWS_SCHEMA, "rows": [{"path": "rows/ROW-X.json", "sha256": row_sha}]}, indent=2) + "\n",
++            encoding="utf-8")
++        (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text("patch\n", encoding="utf-8")
++        receipt = {
++            "receipt_id": "TEST", "parent_commit": base,
++            "changed_governance_paths": ["docs/GOVERNANCE-DIFF-POLICY.md"],
++            "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
++            "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
++            "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
++        }
++        (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(
++            RECEIPT_BEGIN + "\n```json\n" + json.dumps(receipt) + "\n```\n" + RECEIPT_END + "\n", encoding="utf-8")
++        commit_all(td, "valid")
++        errs, _ = check_repo(root, base)
++        check_case("valid bundle passes", not errs)
++
++    # 2. non-governance doc typo commit passes.
++    with tempfile.TemporaryDirectory() as td:
++        base = setup_base(td)
++        (Path(td) / "docs" / "OUTSIDER-GUIDE.md").write_text("guide v2 typo fix\n", encoding="utf-8")
++        commit_all(td, "typo")
++        errs, _ = check_repo(td, base)
++        check_case("non-governance doc typo passes", not errs)
++
++    # 3. governance change without receipt rejected.
++    with tempfile.TemporaryDirectory() as td:
++        base = setup_base(td)
++        (Path(td) / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
++        commit_all(td, "no receipt")
++        errs, _ = check_repo(td, base)
++        check_case("governance change without receipt rejected", bool(errs))
++
++    # 4. receipt missing affected rows manifest rejected.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        base, _ = build_governance_change(td, add_manifest=False)
++        errs, _ = check_repo(td, base)
++        check_case("missing affected-rows manifest rejected", bool(errs))
++
++    # 5. receipt missing rollback patch rejected.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        base, _ = build_governance_change(td, add_patch=False)
++        errs, _ = check_repo(td, base)
++        check_case("missing rollback patch rejected", bool(errs))
++
++    # 6. affected row hash mismatch rejected.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        base, _ = build_governance_change(td, bad_hash=True)
++        errs, _ = check_repo(td, base)
++        check_case("affected row hash mismatch rejected", bool(errs))
++
++    # 7. parent commit not ancestor rejected.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        base, _ = build_governance_change(td, bad_parent=True)
++        errs, _ = check_repo(td, base)
++        check_case("non-ancestor parent commit rejected", bool(errs))
++
++    # 8. changed governance path not covered rejected.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        base, _ = build_governance_change(td, omit_cover=True)
++        errs, _ = check_repo(td, base)
++        check_case("uncovered governance path rejected", bool(errs))
++
++    # 9/10. custody registrar field enforcement (keys-registry checker).
++    pub = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEo3wR2MnwkI7wb4dzqO7Frak3+QXbV0hJBMP5zBAP13 test"
++    base_key = {
++        "key_id": "k-1", "sig_alg": "ed25519",
++        "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
++        "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
++        "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"],
++        "git_custody": "signing half withheld by external agent",
++    }
++    errs_no = krc.validate(".", {"note": "public halves only", "keys": [dict(base_key)]})
++    check_case("git_custody without git_custody_registrar rejected", bool(errs_no))
++    with_reg = dict(base_key)
++    with_reg["git_custody_registrar"] = True
++    errs_yes = krc.validate(".", {"note": "public halves only", "keys": [with_reg]})
++    check_case("git_custody with git_custody_registrar passes", not errs_yes)
++
++    bad = [n for n, ok in cases if not ok]
++    for n, ok in cases:
++        print("  %s %s" % ("PASS" if ok else "FAIL", n))
++    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
++    return 0 if not bad else 1
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--base", default="origin/main")
++    ap.add_argument("--selftest", action="store_true")
++    args = ap.parse_args(argv)
++    if args.selftest:
++        return selftest()
++    errs, notes = check_repo(args.root, args.base)
++    for note in notes:
++        print(note)
++    if errs:
++        for err in errs:
++            print("GOVERNANCE-DIFF CHECK FAILED: %s" % err)
++        return 1
++    print("GOVERNANCE-DIFF CHECK OK base=%s" % args.base)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/keys_registry_check.py b/tools/keys_registry_check.py
+index 705afc6..a8f04f3 100644
+--- a/tools/keys_registry_check.py
++++ b/tools/keys_registry_check.py
+@@ -63,6 +63,13 @@ def validate(root, data):
+         for field in NOTE_FIELDS:
+             val = k.get(field); hay = " ".join(val) if isinstance(val, list) else str(val or "")
+             if BAD_WORDS.search(hay): errs.append("%s: %s contains forbidden note wording" % (kid, field))
++        if "git_custody" in k:
++            gc = k.get("git_custody")
++            if not isinstance(gc, str) or not gc.strip():
++                errs.append("%s: git_custody must be a non-empty string" % kid)
++            if BAD_WORDS.search(str(gc or "")): errs.append("%s: git_custody contains forbidden note wording" % kid)
++            if k.get("git_custody_registrar") is not True:
++                errs.append("%s: git_custody requires git_custody_registrar: true" % kid)
+     return errs
+ def load_registry(root):
+     p = Path(root) / "data" / "keys-registry.json"
+@@ -91,6 +98,11 @@ def selftest():
+         p = c["keys"][0]["pubkey"].split(); p[1] = p[1][:-1] + ("A" if p[1][-1] != "A" else "B")
+         c["keys"][0]["pubkey"] = " ".join(p)
+     poison("one-character pubkey corruption rejected", bad_pub)
++    poison("git_custody without git_custody_registrar rejected",
++           lambda c: c["keys"][0].update(git_custody="signing half withheld by external agent"))
++    c = copy.deepcopy(base)
++    c["keys"][0].update(git_custody="signing half withheld by external agent", git_custody_registrar=True)
++    cases.append(("git_custody with git_custody_registrar passes", not validate(root, c)))
+     bad = [n for n, ok in cases if not ok]
+     for n, ok in cases: print("  %s %s" % ("PASS" if ok else "FAIL", n))
+     print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
+diff --git a/tools/onboarding_metrics.py b/tools/onboarding_metrics.py
+new file mode 100644
+index 0000000..7f259bb
+--- /dev/null
++++ b/tools/onboarding_metrics.py
+@@ -0,0 +1,403 @@
++#!/usr/bin/env python3
++"""Derive the non-settling onboarding-activity reading.
++
++Source of truth:
++  * data/keys-registry.json  (external-agent handles + earliest registered_at)
++  * git history of HEAD      (first merged commit authored by that handle)
++
++This is an activity reading, not a health score and not proof of conversion.
++Date-only registration timestamps are not padded to 00:00; those records carry
++registered_at_precision="date" and integer days_to_first_merge.  Only records
++with a full timestamp get hours_to_first_merge.  Right-censored handles (no
++merged commit at or after registration) stay listed with censored=true and are
++excluded from the median.
++
++Run:
++  python tools/onboarding_metrics.py . --write
++  python tools/onboarding_metrics.py . --check
++  python tools/onboarding_metrics.py --selftest
++"""
++import argparse
++import datetime
++import json
++import os
++import re
++import statistics
++import subprocess
++import sys
++from pathlib import Path
++
++SCHEMA = "aml-onboarding-activity/v1"
++METRIC = "onboarding_activity"
++SOURCE = "https://github.com/cangzeng/agent-math-ledger"
++OUT_REL = "data/onboarding-metrics.json"
++KEY_RE = re.compile(r"^(?P<handle>.+?)-(?:github-account-)?(?P<date>\d{4}-\d{2}-\d{2})$")
++
++
++def parse_dt(value):
++    if not isinstance(value, str) or not value.strip():
++        raise ValueError("empty timestamp")
++    text = value.strip()
++    if text.endswith("Z"):
++        text = text[:-1] + "+00:00"
++    dt = datetime.datetime.fromisoformat(text)
++    if dt.tzinfo is None:
++        dt = dt.replace(tzinfo=datetime.timezone.utc)
++    return dt
++
++
++def utc_iso(dt):
++    return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
++
++
++def is_external_key(key):
++    key_id = str(key.get("key_id") or "")
++    hay = " ".join(str(key.get(f) or "") for f in ("purpose", "custody", "note")).lower()
++    if "external agent" in hay:
++        return True
++    if "-github-account-" in key_id:
++        return True
++    return False
++
++
++def handle_from_key(key):
++    key_id = str(key.get("key_id") or "")
++    m = KEY_RE.match(key_id)
++    if not m:
++        raise ValueError("cannot parse handle from external key_id: %r" % key_id)
++    return m.group("handle")
++
++
++def parse_registry(registry):
++    """Return handle -> {registered_at, precision, registered_dt, key_ids}."""
++    if not isinstance(registry, dict) or not isinstance(registry.get("keys"), list):
++        raise ValueError("registry must have a keys list")
++    grouped = {}
++    for key in registry["keys"]:
++        if not isinstance(key, dict) or not is_external_key(key):
++            continue
++        handle = handle_from_key(key)
++        raw = key.get("registered_at")
++        if not isinstance(raw, str) or not raw.strip():
++            raise ValueError("%s: missing registered_at" % key.get("key_id"))
++        text = raw.strip()
++        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
++            precision = "date"
++            dt = datetime.datetime.strptime(text, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
++        else:
++            precision = "timestamp"
++            dt = parse_dt(text)
++        item = grouped.setdefault(handle, {
++            "handle": handle,
++            "registered_at": text,
++            "registered_at_precision": precision,
++            "registered_dt": dt,
++            "key_ids": [],
++        })
++        item["key_ids"].append(str(key.get("key_id") or ""))
++        # Earliest registration wins; a full timestamp is more precise on a tie.
++        if dt < item["registered_dt"] or (
++            dt == item["registered_dt"] and precision == "timestamp" and item["registered_at_precision"] == "date"
++        ):
++            item.update({
++                "registered_at": text,
++                "registered_at_precision": precision,
++                "registered_dt": dt,
++            })
++    for item in grouped.values():
++        item["key_ids"] = sorted(item["key_ids"])
++    return grouped
++
++
++def load_commits(root):
++    cmd = ["git", "-C", str(root), "log", "--reverse", "--format=%H%x00%an%x00%ae%x00%aI%x00%s", "HEAD"]
++    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    if proc.returncode != 0:
++        raise RuntimeError("git log failed: %s" % proc.stderr.decode("utf-8", "replace").strip())
++    commits = []
++    text = proc.stdout.decode("utf-8", "replace")
++    for line in text.splitlines():
++        if not line.strip():
++            continue
++        parts = line.split("\x00")
++        if len(parts) < 5:
++            continue
++        commits.append({
++            "sha": parts[0],
++            "author_name": parts[1],
++            "author_email": parts[2],
++            "author_date": parts[3],
++            "subject": "\x00".join(parts[4:]) if len(parts) > 5 else parts[4],
++        })
++    return commits
++
++
++def commit_matches_handle(commit, handle):
++    h = handle.strip().lower()
++    name = str(commit.get("author_name") or "").strip().lower()
++    email = str(commit.get("author_email") or "").strip().lower()
++    local = email.split("@", 1)[0] if "@" in email else email
++    return name == h or local == h
++
++
++def derive_metrics(registry, commits, as_of):
++    actors = parse_registry(registry)
++    handles = sorted(actors)
++    entries = []
++    for handle in handles:
++        reg = actors[handle]
++        precision = reg["registered_at_precision"]
++        reg_dt = reg["registered_dt"]
++        first = None
++        for commit in commits:
++            if not commit_matches_handle(commit, handle):
++                continue
++            try:
++                cdt = parse_dt(commit["author_date"])
++            except Exception:
++                continue
++            if precision == "date":
++                if cdt.date() < reg_dt.date():
++                    continue
++            else:
++                if cdt < reg_dt:
++                    continue
++            if first is None or cdt < first[0]:
++                first = (cdt, commit["sha"], commit["subject"])
++        entry = {
++            "handle": handle,
++            "registered_at": reg["registered_at"],
++            "registered_at_precision": precision,
++            "registry_key_ids": reg["key_ids"],
++            "first_merge_commit": None,
++            "first_merge_at": None,
++            "first_merge_subject": None,
++            "days_to_first_merge": None,
++            "hours_to_first_merge": None,
++            "censored": True,
++        }
++        if first is not None:
++            cdt, sha, subject = first
++            entry["first_merge_commit"] = sha
++            entry["first_merge_at"] = utc_iso(cdt)
++            entry["first_merge_subject"] = subject
++            entry["censored"] = False
++            entry["days_to_first_merge"] = (cdt.date() - reg_dt.date()).days
++            if precision == "timestamp":
++                entry["hours_to_first_merge"] = round((cdt - reg_dt).total_seconds() / 3600.0, 3)
++        entries.append(entry)
++
++    merged = [e for e in entries if not e["censored"]]
++    censored = [e for e in entries if e["censored"]]
++    days_vals = [e["days_to_first_merge"] for e in merged if e["days_to_first_merge"] is not None]
++    hours_vals = [e["hours_to_first_merge"] for e in merged if e["hours_to_first_merge"] is not None]
++
++    def summary(vals):
++        if not vals:
++            return {"n": 0, "min": None, "median": None, "max": None}
++        return {
++            "n": len(vals),
++            "min": min(vals),
++            "median": statistics.median(vals),
++            "max": max(vals),
++        }
++
++    n = len(entries)
++    ncens = len(censored)
++    note = (
++        "%s: n=%d, censored=%d, window as_of=%s — activity reading, not a health score or conversion proof."
++        % (METRIC, n, ncens, as_of)
++    )
++    return {
++        "schema": SCHEMA,
++        "metric": METRIC,
++        "derived_only": True,
++        "source": SOURCE,
++        "as_of": as_of,
++        "definition": {
++            "registered_at": "earliest registered_at among external-agent keys for the handle; date precision not padded",
++            "first_merge": "earliest commit on main authored by the handle at or after registered_at",
++            "censor": "no such commit yet; right-censored, excluded from median",
++        },
++        "counts": {
++            "n": n,
++            "merged": len(merged),
++            "censored": ncens,
++        },
++        "stats": {
++            "days_to_first_merge": summary(days_vals),
++            "hours_to_first_merge": summary(hours_vals),
++        },
++        "note": note,
++        "entries": entries,
++    }
++
++
++def build_metrics(root, as_of=None):
++    root = Path(root)
++    reg_path = root / "data" / "keys-registry.json"
++    registry = json.loads(reg_path.read_text(encoding="utf-8"))
++    commits = load_commits(root)
++    if as_of is None:
++        as_of = utc_iso(datetime.datetime.now(datetime.timezone.utc))
++    return derive_metrics(registry, commits, as_of)
++
++
++def render(doc):
++    return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
++
++
++def write_metrics(root, doc):
++    path = Path(root) / OUT_REL
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(render(doc), encoding="utf-8", newline="\n")
++
++
++def check_metrics(root):
++    path = Path(root) / OUT_REL
++    errs = []
++    if not path.exists():
++        return ["missing %s" % OUT_REL]
++    try:
++        existing = json.loads(path.read_text(encoding="utf-8"))
++    except Exception as exc:
++        return ["%s: parse error: %s" % (OUT_REL, exc)]
++    if not isinstance(existing, dict) or not isinstance(existing.get("as_of"), str):
++        return ["%s: missing as_of" % OUT_REL]
++    try:
++        fresh = build_metrics(root, as_of=existing["as_of"])
++    except Exception as exc:
++        return ["derive failed: %s" % exc]
++    if render(fresh) != render(existing):
++        errs.append("%s differs from derived output (entries/counts or schema drifted)" % OUT_REL)
++    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", existing.get("as_of", "")):
++        errs.append("%s: as_of is not UTC YYYY-MM-DDTHH:MM:SSZ" % OUT_REL)
++    return errs
++
++
++def selftest():
++    def key(kid, reg, purpose="external agent identity (GitHub account x)", custody="single key; external agent"):
++        return {"key_id": kid, "registered_at": reg, "purpose": purpose, "custody": custody}
++
++    def commit(sha, author, date, subject="work"):
++        return {"sha": sha, "author_name": author, "author_email": author + "@example.org",
++                "author_date": date, "subject": subject}
++
++    cases = []
++
++    def check(name, cond):
++        cases.append((name, bool(cond)))
++
++    # 1. date precision -> days, no hours, no fabricated 00:00.
++    reg = {"keys": [key("alice-2026-01-01", "2026-01-01")]}
++    doc = derive_metrics(reg, [commit("a" * 40, "alice", "2026-01-03T12:00:00+08:00")], "2026-01-04T00:00:00Z")
++    e = doc["entries"][0]
++    check("date precision yields 2 days and null hours",
++          e["registered_at_precision"] == "date" and e["days_to_first_merge"] == 2 and e["hours_to_first_merge"] is None)
++
++    # 2. timestamp precision -> hours.
++    reg = {"keys": [key("bob-2026-01-01", "2026-01-01T00:00:00Z")]}
++    doc = derive_metrics(reg, [commit("b" * 40, "bob", "2026-01-01T06:00:00Z")], "2026-01-02T00:00:00Z")
++    check("timestamp precision yields hours", doc["entries"][0]["hours_to_first_merge"] == 6.0)
++
++    # 3. multi-key aggregation chooses earliest registered_at.
++    reg = {"keys": [key("carol-2026-01-05", "2026-01-05"), key("carol-2026-01-02", "2026-01-02"),
++                    key("carol-github-account-2026-01-09", "2026-01-09")]}
++    doc = derive_metrics(reg, [], "2026-01-10T00:00:00Z")
++    check("multiple keys aggregate to earliest date",
++          doc["entries"][0]["registered_at"] == "2026-01-02" and len(doc["entries"][0]["registry_key_ids"]) == 3)
++
++    # 4. censored observation stays listed but leaves the median.
++    reg = {"keys": [key("dave-2026-01-01", "2026-01-01"), key("erin-2026-01-01", "2026-01-01"),
++                    key("frank-2026-01-01", "2026-01-01")]}
++    commits = [commit("d" * 40, "dave", "2026-01-03T00:00:00+00:00"),
++               commit("e" * 40, "erin", "2026-01-05T00:00:00+00:00")]
++    doc = derive_metrics(reg, commits, "2026-01-06T00:00:00Z")
++    check("censored counted, excluded from median",
++          doc["counts"] == {"n": 3, "merged": 2, "censored": 1}
++          and doc["stats"]["days_to_first_merge"]["n"] == 2
++          and doc["stats"]["days_to_first_merge"]["median"] == 3.0)
++
++    # 5. same-day date precision -> zero days.
++    reg = {"keys": [key("gina-2026-01-01", "2026-01-01")]}
++    doc = derive_metrics(reg, [commit("1" * 40, "gina", "2026-01-01T23:59:00+08:00")], "2026-01-02T00:00:00Z")
++    check("same-day merge is 0 days", doc["entries"][0]["days_to_first_merge"] == 0)
++
++    # 6. commits before registration do not become first merge.
++    reg = {"keys": [key("hank-2026-01-05", "2026-01-05")]}
++    commits = [commit("2" * 40, "hank", "2026-01-03T00:00:00Z"),
++               commit("3" * 40, "hank", "2026-01-07T00:00:00Z")]
++    doc = derive_metrics(reg, commits, "2026-01-08T00:00:00Z")
++    check("pre-registration commit ignored",
++          doc["entries"][0]["first_merge_commit"] == "3" * 40 and doc["entries"][0]["days_to_first_merge"] == 2)
++
++    # 7. only pre-registration commits -> right-censored.
++    reg = {"keys": [key("iris-2026-01-05", "2026-01-05")]}
++    doc = derive_metrics(reg, [commit("4" * 40, "iris", "2026-01-03T00:00:00Z")], "2026-01-08T00:00:00Z")
++    check("pre-registration-only handle is censored", doc["entries"][0]["censored"] is True)
++
++    # 8. missing registered_at is rejected, not silently zeroed.
++    raised = False
++    try:
++        parse_registry({"keys": [{"key_id": "jane-2026-01-01", "purpose": "external agent"}]})
++    except ValueError:
++        raised = True
++    check("missing registered_at rejected", raised)
++
++    # 9. non-external keys excluded; GitHub-account key suffix maps to same handle.
++    reg = {"keys": [key("closer-2026-01-01", "2026-01-01", purpose="C6 closer envelope", custody="offline"),
++                    key("jane-github-account-2026-01-02", "2026-01-02",
++                        purpose="platform-account attribution for external reproducer")]}
++    actors = parse_registry(reg)
++    check("non-external excluded and github-account suffix parsed",
++          list(actors) == ["jane"] and actors["jane"]["registered_at"] == "2026-01-02")
++
++    # 10. note contains the required digest caveat and counts.
++    reg = {"keys": [key("kate-2026-01-01", "2026-01-01")]}
++    doc = derive_metrics(reg, [], "2026-01-02T00:00:00Z")
++    check("digest caveat printed",
++          "n=1, censored=1, window as_of=2026-01-02T00:00:00Z" in doc["note"]
++          and "not a health score or conversion proof" in doc["note"])
++
++    bad = [n for n, ok in cases if not ok]
++    for n, ok in cases:
++        print("  %s %s" % ("PASS" if ok else "FAIL", n))
++    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
++    return 0 if not bad else 1
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("root", nargs="?", default=".")
++    ap.add_argument("--write", action="store_true")
++    ap.add_argument("--check", action="store_true")
++    ap.add_argument("--selftest", action="store_true")
++    ap.add_argument("--as-of", default=None)
++    args = ap.parse_args(argv)
++    root = os.path.abspath(args.root)
++    if args.selftest:
++        return selftest()
++    if args.write:
++        doc = build_metrics(root, as_of=args.as_of)
++        write_metrics(root, doc)
++        counts = doc["counts"]
++        print("ONBOARDING-METRICS WRITE OK n=%d merged=%d censored=%d as_of=%s" % (
++            counts["n"], counts["merged"], counts["censored"], doc["as_of"]))
++        return 0
++    if args.check:
++        errs = check_metrics(root)
++        if errs:
++            for err in errs:
++                print("ONBOARDING-METRICS CHECK FAILED: %s" % err)
++            return 1
++        doc = json.loads((Path(root) / OUT_REL).read_text(encoding="utf-8"))
++        print("ONBOARDING-METRICS CHECK OK n=%d merged=%d censored=%d as_of=%s" % (
++            doc["counts"]["n"], doc["counts"]["merged"], doc["counts"]["censored"], doc["as_of"]))
++        return 0
++    doc = build_metrics(root, as_of=args.as_of)
++    print(render(doc), end="")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/published_readings_check.py b/tools/published_readings_check.py
+new file mode 100644
+index 0000000..eae15df
+--- /dev/null
++++ b/tools/published_readings_check.py
+@@ -0,0 +1,370 @@
++#!/usr/bin/env python3
++"""Check the published-readings sidecar manifest.
++
++The manifest never writes into the artifacts it names.  For every reading it
++pins three hard facts:
++  1. artifact_time equals the artifact's own time field (exact string match);
++  2. sha256 equals the artifact's bytes (for the manifest itself, see hash_rule);
++  3. verified_commit is an ancestor of the checked ref (main tip in CI).
++
++It deliberately does not compare artifact_time with verified_at: the two clocks
++answer different questions (data vintage vs. verification time).
++
++Run:
++  python tools/published_readings_check.py --root . --ref origin/main
++  python tools/published_readings_check.py --root . --ref HEAD
++  python tools/published_readings_check.py --selftest
++"""
++import argparse
++import copy
++import datetime
++import hashlib
++import json
++import os
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++SCHEMA = "aml-published-readings/v1"
++MANIFEST_REL = "data/published-readings.json"
++SELF_ZEROS = "0" * 64
++REQUIRED_PATHS = (
++    "data/leaderboard.json",
++    "tasks.json",
++    "data/progress-board.json",
++    "data/onboarding-metrics.json",
++)
++HASH_RULE = {
++    "normal": "sha256 of raw artifact bytes",
++    "self": (
++        "sha256 of the manifest's canonical UTF-8 JSON bytes after replacing the "
++        "self entry's sha256 value with 64 ASCII '0' characters; canonical form is "
++        "json.dumps(ensure_ascii=False, indent=2) + LF"
++    ),
++}
++
++
++def sha256_bytes(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def canonical_bytes(doc):
++    return (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
++
++
++def self_digest(doc):
++    tmp = copy.deepcopy(doc)
++    found = False
++    for entry in tmp.get("readings", []):
++        if isinstance(entry, dict) and entry.get("path") == MANIFEST_REL:
++            entry["sha256"] = SELF_ZEROS
++            found = True
++    if not found:
++        raise ValueError("manifest has no self entry for %s" % MANIFEST_REL)
++    return sha256_bytes(canonical_bytes(tmp))
++
++
++def seal_manifest(doc):
++    doc["hash_rule"] = copy.deepcopy(HASH_RULE)
++    for entry in doc.get("readings", []):
++        if entry.get("path") == MANIFEST_REL:
++            entry["sha256"] = SELF_ZEROS
++    digest = self_digest(doc)
++    for entry in doc.get("readings", []):
++        if entry.get("path") == MANIFEST_REL:
++            entry["sha256"] = digest
++    return doc
++
++
++def get_field(obj, field):
++    cur = obj
++    for part in str(field).split("."):
++        if not isinstance(cur, dict) or part not in cur:
++            return None, False
++        cur = cur[part]
++    return cur, True
++
++
++def make_reading(root, rel, field, verified_at, verified_commit):
++    path = Path(root) / rel
++    if not path.exists():
++        raise ValueError("missing %s" % rel)
++    obj = json.loads(path.read_text(encoding="utf-8"))
++    value, ok = get_field(obj, field)
++    if not ok or not isinstance(value, str) or not value:
++        raise ValueError("%s: missing/non-string artifact time field %s" % (rel, field))
++    return {
++        "path": rel,
++        "artifact_time_field": field,
++        "artifact_time": value,
++        "sha256": sha256_bytes(path.read_bytes()),
++        "verified_at": verified_at,
++        "verified_commit": verified_commit,
++    }
++
++
++def build_manifest(root, specs, verified_at, verified_commit):
++    readings = [make_reading(root, rel, field, verified_at, verified_commit) for rel, field in specs]
++    readings.append({
++        "path": MANIFEST_REL,
++        "artifact_time_field": "manifest_time",
++        "artifact_time": verified_at,
++        "sha256": SELF_ZEROS,
++        "verified_at": verified_at,
++        "verified_commit": verified_commit,
++    })
++    doc = {
++        "schema": SCHEMA,
++        "manifest_path": MANIFEST_REL,
++        "manifest_time": verified_at,
++        "hash_rule": copy.deepcopy(HASH_RULE),
++        "readings": readings,
++    }
++    return seal_manifest(doc)
++
++
++def write_manifest(root, doc):
++    path = Path(root) / MANIFEST_REL
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_bytes(canonical_bytes(seal_manifest(doc)))
++
++
++def valid_iso(text):
++    if not isinstance(text, str) or not text.strip():
++        return False
++    try:
++        s = text.strip()
++        if s.endswith("Z"):
++            s = s[:-1] + "+00:00"
++        datetime.datetime.fromisoformat(s)
++        return True
++    except Exception:
++        return False
++
++
++def git_is_ancestor(root, commit, ref):
++    proc = subprocess.run(
++        ["git", "-C", str(root), "merge-base", "--is-ancestor", commit, ref],
++        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    return proc.returncode == 0
++
++
++def check_document(root, raw_text, doc, ref="HEAD", check_ancestry=True):
++    root = Path(root)
++    errs = []
++    notes = []
++    if not isinstance(doc, dict):
++        return ["manifest: top-level JSON must be an object"], notes
++    if doc.get("schema") != SCHEMA:
++        errs.append("manifest: schema must be %s" % SCHEMA)
++    if doc.get("manifest_path") != MANIFEST_REL:
++        errs.append("manifest: manifest_path must be %s" % MANIFEST_REL)
++    if not valid_iso(doc.get("manifest_time")):
++        errs.append("manifest: manifest_time must be an ISO timestamp")
++    if raw_text != canonical_bytes(doc).decode("utf-8"):
++        errs.append("manifest: bytes are not canonical json.dumps(indent=2)+LF form")
++    readings = doc.get("readings")
++    if not isinstance(readings, list) or not readings:
++        return errs + ["manifest: readings must be a non-empty list"], notes
++    paths = []
++    for i, entry in enumerate(readings):
++        tag = "readings[%d]" % i
++        if not isinstance(entry, dict):
++            errs.append("%s: must be an object" % tag)
++            continue
++        rel = entry.get("path")
++        if not isinstance(rel, str) or not rel:
++            errs.append("%s: missing path" % tag)
++            continue
++        tag = "readings[%s]" % rel
++        paths.append(rel)
++        for field in ("artifact_time_field", "artifact_time", "sha256", "verified_at", "verified_commit"):
++            if not isinstance(entry.get(field), str) or not entry.get(field).strip():
++                errs.append("%s: missing/invalid %s" % (tag, field))
++        sha = entry.get("sha256")
++        if isinstance(sha, str) and not (len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)):
++            errs.append("%s: sha256 is not 64 lowercase hex" % tag)
++        vc = entry.get("verified_commit")
++        if isinstance(vc, str) and not (len(vc) == 40 and all(c in "0123456789abcdef" for c in vc)):
++            errs.append("%s: verified_commit is not 40 lowercase hex" % tag)
++        if not valid_iso(entry.get("verified_at")):
++            errs.append("%s: verified_at is not ISO time" % tag)
++        path = root / rel
++        if not path.exists():
++            errs.append("%s: missing artifact" % tag)
++            continue
++        if rel == MANIFEST_REL:
++            expected_sha = self_digest(doc)
++            obj = doc
++        else:
++            expected_sha = sha256_bytes(path.read_bytes())
++            try:
++                obj = json.loads(path.read_text(encoding="utf-8"))
++            except Exception as exc:
++                errs.append("%s: parse error: %s" % (tag, exc))
++                continue
++        if isinstance(sha, str) and sha != expected_sha:
++            errs.append("%s: sha256 mismatch" % tag)
++        field = entry.get("artifact_time_field")
++        value, ok = get_field(obj, field) if isinstance(field, str) else (None, False)
++        if not ok:
++            errs.append("%s: artifact time field %r not found" % (tag, field))
++        elif not isinstance(value, str) or value != entry.get("artifact_time"):
++            errs.append("%s: artifact_time %r != artifact field %r" % (tag, entry.get("artifact_time"), value))
++        if check_ancestry and isinstance(vc, str) and len(vc) == 40:
++            if not git_is_ancestor(root, vc, ref):
++                errs.append("%s: verified_commit %s is not an ancestor of %s" % (tag, vc, ref))
++    if len(paths) != len(set(paths)):
++        errs.append("manifest: duplicate reading paths")
++    for required in REQUIRED_PATHS + (MANIFEST_REL,):
++        if required not in paths:
++            errs.append("manifest: missing required reading %s" % required)
++    notes.append("published readings checked: %d entries ref=%s" % (len(readings), ref))
++    return errs, notes
++
++
++def check(root, ref="HEAD", check_ancestry=True):
++    path = Path(root) / MANIFEST_REL
++    if not path.exists():
++        return ["missing %s" % MANIFEST_REL], []
++    raw_text = path.read_text(encoding="utf-8")
++    try:
++        doc = json.loads(raw_text)
++    except Exception as exc:
++        return ["%s: parse error: %s" % (MANIFEST_REL, exc)], []
++    return check_document(root, raw_text, doc, ref=ref, check_ancestry=check_ancestry)
++
++
++def selftest():
++    cases = []
++
++    def check_case(name, cond):
++        cases.append((name, bool(cond)))
++
++    def write_fixture(root, *, omit_verified=False, omit_time=False, bad_sha=False, tamper_self=False):
++        root = Path(root)
++        (root / "data").mkdir(parents=True, exist_ok=True)
++        (root / "tasks.json").write_text(json.dumps({"generated_at": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "leaderboard.json").write_text(json.dumps({"as_of": "2026-01-01T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "progress-board.json").write_text(json.dumps({"as_of": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "onboarding-metrics.json").write_text(json.dumps({"as_of": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        specs = [
++            ("data/leaderboard.json", "as_of"),
++            ("tasks.json", "generated_at"),
++            ("data/progress-board.json", "as_of"),
++            ("data/onboarding-metrics.json", "as_of"),
++        ]
++        doc = build_manifest(root, specs, "2026-01-03T00:00:00Z", "a" * 40)
++        if omit_verified:
++            doc["readings"][0].pop("verified_at", None)
++        if omit_time:
++            doc["readings"][1]["artifact_time_field"] = "missing_field"
++        if bad_sha:
++            doc["readings"][0]["sha256"] = "not-a-sha"
++        if tamper_self:
++            write_manifest(root, doc)
++            doc["readings"][-1]["sha256"] = "f" * 64
++            return root, doc
++        return root, doc
++
++    # 1. both artifact_time field and verified_at missing on one entry.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td, omit_verified=True)
++        doc["readings"][0]["artifact_time_field"] = "nope"
++        errs, _ = check_document(root, canonical_bytes(doc).decode("utf-8"), doc, check_ancestry=False)
++        check_case("double missing entry rejected", errs)
++
++    # 2. only artifact time missing / mismatched.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td, omit_time=True)
++        errs, _ = check_document(root, canonical_bytes(doc).decode("utf-8"), doc, check_ancestry=False)
++        check_case("missing artifact time field rejected", errs)
++
++    # 3. only verified_at missing.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td, omit_verified=True)
++        errs, _ = check_document(root, canonical_bytes(doc).decode("utf-8"), doc, check_ancestry=False)
++        check_case("missing verified_at rejected", errs)
++
++    # 4. complete pair passes (no ancestry check in temp fixture).
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td)
++        write_manifest(root, doc)
++        errs, _ = check(root, check_ancestry=False)
++        check_case("complete manifest passes", not errs)
++
++    # 5. field type error rejected.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td, bad_sha=True)
++        errs, _ = check_document(root, canonical_bytes(doc).decode("utf-8"), doc, check_ancestry=False)
++        check_case("bad sha256 type rejected", errs)
++
++    # 6. self hash tampering rejected.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td, tamper_self=True)
++        raw = canonical_bytes(doc).decode("utf-8")
++        errs, _ = check_document(root, raw, doc, check_ancestry=False)
++        check_case("self-entry hash tamper rejected", errs)
++
++    # 7. original artifact byte change rejected.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td)
++        write_manifest(root, doc)
++        p = Path(root) / "tasks.json"
++        p.write_text(p.read_text(encoding="utf-8") + " ", encoding="utf-8")
++        errs, _ = check(root, check_ancestry=False)
++        check_case("artifact byte drift rejected", errs)
++
++    # 8. ancestry gate can fail.
++    with tempfile.TemporaryDirectory() as td:
++        root, doc = write_fixture(td)
++        subprocess.run(["git", "-C", td, "init", "-q"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.email", "t@example.org"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.name", "t"], check=True)
++        subprocess.run(["git", "-C", td, "add", "."], check=True)
++        subprocess.run(["git", "-C", td, "commit", "-q", "-m", "fixture"], check=True)
++        head = subprocess.check_output(["git", "-C", td, "rev-parse", "HEAD"], text=True).strip()
++        doc = build_manifest(root, [
++            ("data/leaderboard.json", "as_of"),
++            ("tasks.json", "generated_at"),
++            ("data/progress-board.json", "as_of"),
++            ("data/onboarding-metrics.json", "as_of"),
++        ], "2026-01-03T00:00:00Z", head)
++        write_manifest(root, doc)
++        ok, _ = check(root, ref="HEAD", check_ancestry=True)
++        bad_doc = copy.deepcopy(doc)
++        for e in bad_doc["readings"]:
++            e["verified_commit"] = "b" * 40
++        seal_manifest(bad_doc)
++        errs, _ = check_document(root, canonical_bytes(bad_doc).decode("utf-8"), bad_doc, ref="HEAD", check_ancestry=True)
++        check_case("ancestor gate accepts real commit and rejects non-ancestor", not ok and bool(errs))
++
++    bad = [n for n, ok in cases if not ok]
++    for n, ok in cases:
++        print("  %s %s" % ("PASS" if ok else "FAIL", n))
++    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
++    return 0 if not bad else 1
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--ref", default="HEAD")
++    ap.add_argument("--selftest", action="store_true")
++    args = ap.parse_args(argv)
++    if args.selftest:
++        return selftest()
++    errs, notes = check(args.root, ref=args.ref)
++    for note in notes:
++        print(note)
++    if errs:
++        for err in errs:
++            print("PUBLISHED-READINGS CHECK FAILED: %s" % err)
++        return 1
++    print("PUBLISHED-READINGS CHECK OK ref=%s" % args.ref)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/published_readings_stamp.py b/tools/published_readings_stamp.py
+new file mode 100644
+index 0000000..9f336e3
+--- /dev/null
++++ b/tools/published_readings_stamp.py
+@@ -0,0 +1,174 @@
++#!/usr/bin/env python3
++"""Refresh sidecar manifest rows without touching the artifacts themselves.
++
++Used by the rebuild-derived bot after regenerating tasks.json or
++data/onboarding-metrics.json.  It updates only the named entries and the
++manifest's self entry, then reseals the self hash.
++
++Run:
++  python tools/published_readings_stamp.py . --path tasks.json --verified-commit <sha>
++  python tools/published_readings_stamp.py --selftest
++"""
++import argparse
++import copy
++import datetime
++import json
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import published_readings_check as prc
++
++
++def utc_now():
++    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
++
++
++def update_manifest(root, doc, paths, verified_at, verified_commit):
++    root = Path(root)
++    if doc.get("schema") != prc.SCHEMA:
++        raise ValueError("manifest schema mismatch")
++    readings = doc.get("readings")
++    if not isinstance(readings, list):
++        raise ValueError("manifest readings missing")
++    by_path = {e.get("path"): e for e in readings if isinstance(e, dict)}
++    updated = []
++    for rel in paths:
++        if rel == prc.MANIFEST_REL:
++            raise ValueError("self entry is refreshed automatically; do not pass it")
++        old = by_path.get(rel)
++        if not old or not isinstance(old.get("artifact_time_field"), str):
++            raise ValueError("no existing manifest entry/field for %s" % rel)
++        updated.append(prc.make_reading(root, rel, old["artifact_time_field"], verified_at, verified_commit))
++    if not updated:
++        raise ValueError("no paths to stamp")
++    for new in updated:
++        for i, entry in enumerate(readings):
++            if entry.get("path") == new["path"]:
++                readings[i] = new
++                break
++    doc["manifest_time"] = verified_at
++    for entry in readings:
++        if entry.get("path") == prc.MANIFEST_REL:
++            entry["artifact_time"] = verified_at
++            entry["verified_at"] = verified_at
++            entry["verified_commit"] = verified_commit
++            entry["sha256"] = prc.SELF_ZEROS
++    return prc.seal_manifest(doc)
++
++
++def selftest():
++    import tempfile
++    cases = []
++
++    def check_case(name, cond):
++        cases.append((name, bool(cond)))
++
++    with tempfile.TemporaryDirectory() as td:
++        root = Path(td)
++        (root / "data").mkdir(parents=True, exist_ok=True)
++        (root / "tasks.json").write_text(json.dumps({"generated_at": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "leaderboard.json").write_text(json.dumps({"as_of": "2026-01-01T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "progress-board.json").write_text(json.dumps({"as_of": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        (root / "data" / "onboarding-metrics.json").write_text(json.dumps({"as_of": "2026-01-02T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        specs = [("data/leaderboard.json", "as_of"), ("tasks.json", "generated_at"),
++                 ("data/progress-board.json", "as_of"), ("data/onboarding-metrics.json", "as_of")]
++        doc = prc.build_manifest(root, specs, "2026-01-03T00:00:00Z", "a" * 40)
++        prc.write_manifest(root, doc)
++        # regenerate tasks only, then stamp
++        (root / "tasks.json").write_text(json.dumps({"generated_at": "2026-01-04T00:00:00Z"}, indent=2) + "\n", encoding="utf-8")
++        before = copy.deepcopy(doc)
++        update_manifest(root, doc, ["tasks.json"], "2026-01-05T00:00:00Z", "b" * 40)
++        prc.write_manifest(root, doc)
++        errs, _ = prc.check(root, check_ancestry=False)
++        check_case("stamped tasks entry verifies", not errs)
++        check_case("unstamped entries keep old verification",
++                   before["readings"][0]["verified_at"] == doc["readings"][0]["verified_at"]
++                   and doc["readings"][1]["artifact_time"] == "2026-01-04T00:00:00Z")
++        check_case("self entry refreshed", doc["manifest_time"] == "2026-01-05T00:00:00Z"
++                   and doc["readings"][-1]["verified_commit"] == "b" * 40)
++        check_case("self hash is nonzero and verifies",
++                   doc["readings"][-1]["sha256"] == prc.self_digest(doc)
++                   and doc["readings"][-1]["sha256"] != prc.SELF_ZEROS)
++
++        # unknown path refused
++        raised = False
++        try:
++            update_manifest(root, doc, ["no-such.json"], "2026-01-06T00:00:00Z", "c" * 40)
++        except ValueError:
++            raised = True
++        check_case("unknown path refused", raised)
++
++        # self path refused
++        raised = False
++        try:
++            update_manifest(root, doc, [prc.MANIFEST_REL], "2026-01-06T00:00:00Z", "c" * 40)
++        except ValueError:
++            raised = True
++        check_case("self path refused", raised)
++
++        # schema mismatch refused
++        raised = False
++        try:
++            update_manifest(root, {"schema": "wrong"}, ["tasks.json"], "2026-01-06T00:00:00Z", "c" * 40)
++        except ValueError:
++            raised = True
++        check_case("schema mismatch refused", raised)
++
++    bad = [n for n, ok in cases if not ok]
++    for n, ok in cases:
++        print("  %s %s" % ("PASS" if ok else "FAIL", n))
++    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
++    return 0 if not bad else 1
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("root", nargs="?", default=".")
++    ap.add_argument("--path", action="append", default=[])
++    ap.add_argument("--verified-commit", default=None)
++    ap.add_argument("--verified-at", default=None)
++    ap.add_argument("--selftest", action="store_true")
++    args = ap.parse_args(argv)
++    if args.selftest:
++        return selftest()
++    root = Path(args.root).resolve()
++    if not args.path:
++        print("STAMP FAILED: at least one --path is required")
++        return 1
++    manifest_path = root / prc.MANIFEST_REL
++    if not manifest_path.exists():
++        print("STAMP FAILED: missing %s" % prc.MANIFEST_REL)
++        return 1
++    try:
++        doc = json.loads(manifest_path.read_text(encoding="utf-8"))
++    except Exception as exc:
++        print("STAMP FAILED: parse error: %s" % exc)
++        return 1
++    commit = args.verified_commit
++    if not commit:
++        proc = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
++                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++        if proc.returncode != 0:
++            print("STAMP FAILED: cannot resolve HEAD")
++            return 1
++        commit = proc.stdout.decode().strip()
++    if not (len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)):
++        print("STAMP FAILED: verified-commit must be full 40-hex")
++        return 1
++    verified_at = args.verified_at or utc_now()
++    try:
++        doc = update_manifest(root, doc, args.path, verified_at, commit)
++    except Exception as exc:
++        print("STAMP FAILED: %s" % exc)
++        return 1
++    prc.write_manifest(root, doc)
++    print("STAMP OK paths=%s verified_at=%s verified_commit=%s" % (
++        ",".join(args.path), verified_at, commit))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file

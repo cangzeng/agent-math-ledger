@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Governance-diff shape gate (GOV-1).
+
+A diff touching an explicit governance path must carry three pieces in the same
+diff: an amendment receipt, an affected-rows rehash manifest, and a rollback
+pointer (parent commit + inverse-patch reference).  Missing any one makes the
+governance merge prose and CI rejects it.  Non-governance doc-only commits pass.
+
+Run:
+  python tools/governance_diff_check.py --root . --base origin/main
+  python tools/governance_diff_check.py --selftest
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+GOVERNANCE_PATHS = (
+    "docs/CHANNEL-CONSTITUTION.md",
+    "docs/GOVERNANCE-DIFF-POLICY.md",
+    "docs/RULEBOOK-v0.3.md",
+    "checker/check_register_v03.py",
+    "tools/governance_diff_check.py",
+    "tools/keys_registry_check.py",
+    "tools/build_leaderboard.py",
+    "registry/backend-scope.json",
+    "registry/gate-baseline.json",
+)
+RECEIPT_BEGIN = "<!-- GOVERNANCE-RECEIPT-BEGIN -->"
+RECEIPT_END = "<!-- GOVERNANCE-RECEIPT-END -->"
+ROWS_SCHEMA = "aml-governance-affected-rows/v1"
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def sha256_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def git(root, *args):
+    proc = subprocess.run(["git", "-C", str(root)] + list(args),
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError("git %s failed: %s" % (" ".join(args), proc.stderr.decode("utf-8", "replace").strip()))
+    return proc.stdout.decode("utf-8", "replace")
+
+
+def is_ancestor(root, ancestor, descendant):
+    proc = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", ancestor, descendant],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    return proc.returncode == 0
+
+
+def changed_files(root, base):
+    out = git(root, "diff", "--name-only", "%s...HEAD" % base)
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def parse_receipt(text):
+    pattern = re.compile(
+        re.escape(RECEIPT_BEGIN) + r"\s*```(?:json)?\s*(.*?)\s*```\s*" + re.escape(RECEIPT_END),
+        re.S,
+    )
+    m = pattern.search(text)
+    if not m:
+        raise ValueError("missing fenced JSON receipt block")
+    return json.loads(m.group(1))
+
+
+def validate_bundle(root, receipt_path, doc, changed, base):
+    root = Path(root)
+    errs = []
+    notes = []
+    if not isinstance(doc, dict):
+        return ["receipt %s: block must be a JSON object" % receipt_path], notes
+    parent = doc.get("parent_commit")
+    if not isinstance(parent, str) or not HEX40.match(parent):
+        errs.append("receipt: parent_commit must be full 40-hex")
+    else:
+        if parent == git(root, "rev-parse", "HEAD").strip():
+            errs.append("receipt: parent_commit must not be the checked commit")
+        if not is_ancestor(root, parent, base):
+            errs.append("receipt: parent_commit %s is not an ancestor of base %s" % (parent, base))
+    cover = doc.get("changed_governance_paths")
+    if not isinstance(cover, list) or not cover or not all(isinstance(p, str) for p in cover):
+        errs.append("receipt: changed_governance_paths must be a non-empty list of paths")
+        cover = []
+
+    rows_rel = doc.get("affected_rows_manifest")
+    if not isinstance(rows_rel, str) or not rows_rel.strip():
+        errs.append("receipt: missing affected_rows_manifest")
+    elif rows_rel not in changed:
+        errs.append("receipt: affected_rows_manifest %s is not in the same diff" % rows_rel)
+    else:
+        p = root / rows_rel
+        if not p.exists():
+            errs.append("receipt: affected_rows_manifest file missing: %s" % rows_rel)
+        else:
+            try:
+                rows_doc = json.loads(p.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errs.append("affected_rows_manifest: parse error: %s" % exc)
+                rows_doc = None
+            if isinstance(rows_doc, dict):
+                if rows_doc.get("schema") != ROWS_SCHEMA:
+                    errs.append("affected_rows_manifest: schema must be %s" % ROWS_SCHEMA)
+                rows = rows_doc.get("rows")
+                if not isinstance(rows, list) or not rows:
+                    errs.append("affected_rows_manifest: rows must be a non-empty list")
+                else:
+                    for i, row in enumerate(rows):
+                        if not isinstance(row, dict):
+                            errs.append("affected_rows_manifest rows[%d]: object required" % i)
+                            continue
+                        rp = row.get("path")
+                        rs = row.get("sha256")
+                        if not isinstance(rp, str) or not rp.startswith("rows/"):
+                            errs.append("affected_rows_manifest rows[%d]: path must be under rows/" % i)
+                            continue
+                        if not isinstance(rs, str) or not HEX64.match(rs):
+                            errs.append("affected_rows_manifest %s: sha256 not 64 lowercase hex" % rp)
+                            continue
+                        fp = root / rp
+                        if not fp.exists():
+                            errs.append("affected_rows_manifest %s: row missing" % rp)
+                        elif sha256_file(fp) != rs:
+                            errs.append("affected_rows_manifest %s: sha256 mismatch" % rp)
+                    notes.append("affected rows rehashed: %d" % len(rows))
+            elif rows_doc is not None:
+                errs.append("affected_rows_manifest: top-level JSON must be an object")
+
+    patch_rel = doc.get("rollback_patch")
+    cmd = doc.get("rollback_command")
+    if not isinstance(patch_rel, str) or not patch_rel.strip():
+        errs.append("receipt: missing rollback_patch")
+    elif patch_rel not in changed:
+        errs.append("receipt: rollback_patch %s is not in the same diff" % patch_rel)
+    elif not (root / patch_rel).exists():
+        errs.append("receipt: rollback_patch file missing: %s" % patch_rel)
+    elif (root / patch_rel).stat().st_size == 0:
+        errs.append("receipt: rollback_patch is empty: %s" % patch_rel)
+    if not isinstance(cmd, str) or not cmd.strip():
+        errs.append("receipt: missing rollback_command")
+    elif isinstance(patch_rel, str) and patch_rel not in cmd:
+        errs.append("receipt: rollback_command must name rollback_patch")
+    return errs, notes
+
+
+def check_repo(root, base):
+    root = Path(root)
+    notes = []
+    errs = []
+    try:
+        changed = changed_files(root, base)
+    except Exception as exc:
+        return ["governance-diff: cannot diff %s...HEAD: %s" % (base, exc)], notes
+    gov_changed = [p for p in changed if p in GOVERNANCE_PATHS]
+    if not gov_changed:
+        notes.append("no governance path touched; gate not triggered")
+        return errs, notes
+    receipt_files = [p for p in changed if p.startswith("docs/RULEBOOK-AMENDMENT-") and p.endswith(".md")]
+    if not receipt_files:
+        return ["governance diff touches %s but adds no docs/RULEBOOK-AMENDMENT-*.md receipt"
+                % ", ".join(gov_changed)], notes
+    candidate_errors = []
+    accepted = False
+    for rel in sorted(receipt_files):
+        p = root / rel
+        if not p.exists():
+            candidate_errors.append("%s: missing" % rel)
+            continue
+        try:
+            doc = parse_receipt(p.read_text(encoding="utf-8"))
+        except Exception as exc:
+            candidate_errors.append("%s: %s" % (rel, exc))
+            continue
+        b_errs, b_notes = validate_bundle(root, rel, doc, changed, base)
+        cover = doc.get("changed_governance_paths") if isinstance(doc, dict) else []
+        if isinstance(cover, list):
+            for gp in gov_changed:
+                if gp not in cover:
+                    b_errs.append("%s: changed governance path %s not covered by receipt" % (rel, gp))
+        if not b_errs:
+            accepted = True
+            notes.extend(b_notes)
+            notes.append("governance receipt accepted: %s" % rel)
+            break
+        candidate_errors.extend(b_errs)
+    if not accepted:
+        errs.append("governance diff rejected (three-piece bundle incomplete)")
+        errs.extend(candidate_errors)
+    return errs, notes
+
+
+def selftest():
+    import keys_registry_check as krc
+    cases = []
+
+    def check_case(name, cond):
+        cases.append((name, bool(cond)))
+
+    def init_repo(td):
+        subprocess.run(["git", "-C", td, "init", "-q"], check=True)
+        subprocess.run(["git", "-C", td, "config", "user.email", "t@example.org"], check=True)
+        subprocess.run(["git", "-C", td, "config", "user.name", "t"], check=True)
+
+    def commit_all(td, msg):
+        subprocess.run(["git", "-C", td, "add", "-A"], check=True)
+        subprocess.run(["git", "-C", td, "commit", "-q", "-m", msg], check=True)
+        return subprocess.check_output(["git", "-C", td, "rev-parse", "HEAD"], text=True).strip()
+
+    def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
+                                bad_hash=False, bad_parent=False, omit_cover=False):
+        root = Path(td)
+        base = git(td, "rev-parse", "HEAD").strip()
+        (root / "docs").mkdir(exist_ok=True)
+        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
+        (root / "rows").mkdir(exist_ok=True)
+        row_path = root / "rows" / "ROW-X.json"
+        row_sha = sha256_file(row_path)
+        if bad_hash:
+            row_sha = "0" * 64
+        if add_manifest:
+            man = {"schema": ROWS_SCHEMA, "rows": [{"path": "rows/ROW-X.json", "sha256": row_sha}]}
+            (root / "docs" / "RULEBOOK-AMENDMENT-TEST-affected-rows.json").write_text(
+                json.dumps(man, indent=2) + "\n", encoding="utf-8")
+        if add_patch:
+            (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text(
+                "--- a/docs/GOVERNANCE-DIFF-POLICY.md\n+++ b/docs/GOVERNANCE-DIFF-POLICY.md\n-policy v2\n+policy v1\n",
+                encoding="utf-8")
+        if add_receipt:
+            receipt = {
+                "receipt_id": "TEST",
+                "parent_commit": ("f" * 40) if bad_parent else base,
+                "changed_governance_paths": ([] if omit_cover else ["docs/GOVERNANCE-DIFF-POLICY.md"]),
+                "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
+                "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+                "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+            }
+            text = ("# test amendment\n\n" + RECEIPT_BEGIN + "\n```json\n"
+                    + json.dumps(receipt, indent=2) + "\n```\n" + RECEIPT_END + "\n")
+            (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(text, encoding="utf-8")
+        head = commit_all(td, "change")
+        return base, head
+
+    def setup_base(td):
+        root = Path(td)
+        init_repo(td)
+        (root / "docs").mkdir(exist_ok=True)
+        (root / "rows").mkdir(exist_ok=True)
+        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v1\n", encoding="utf-8")
+        (root / "docs" / "OUTSIDER-GUIDE.md").write_text("guide v1\n", encoding="utf-8")
+        (root / "rows" / "ROW-X.json").write_text('{"x": 1}\n', encoding="utf-8")
+        return commit_all(td, "base")
+
+    # 1. valid three-piece bundle passes.
+    with tempfile.TemporaryDirectory() as td:
+        base = setup_base(td)
+        # build_governance_change commits base again; create directly instead
+        root = Path(td)
+        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
+        row_sha = sha256_file(root / "rows" / "ROW-X.json")
+        (root / "docs" / "RULEBOOK-AMENDMENT-TEST-affected-rows.json").write_text(
+            json.dumps({"schema": ROWS_SCHEMA, "rows": [{"path": "rows/ROW-X.json", "sha256": row_sha}]}, indent=2) + "\n",
+            encoding="utf-8")
+        (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text("patch\n", encoding="utf-8")
+        receipt = {
+            "receipt_id": "TEST", "parent_commit": base,
+            "changed_governance_paths": ["docs/GOVERNANCE-DIFF-POLICY.md"],
+            "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
+            "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+            "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+        }
+        (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(
+            RECEIPT_BEGIN + "\n```json\n" + json.dumps(receipt) + "\n```\n" + RECEIPT_END + "\n", encoding="utf-8")
+        commit_all(td, "valid")
+        errs, _ = check_repo(root, base)
+        check_case("valid bundle passes", not errs)
+
+    # 2. non-governance doc typo commit passes.
+    with tempfile.TemporaryDirectory() as td:
+        base = setup_base(td)
+        (Path(td) / "docs" / "OUTSIDER-GUIDE.md").write_text("guide v2 typo fix\n", encoding="utf-8")
+        commit_all(td, "typo")
+        errs, _ = check_repo(td, base)
+        check_case("non-governance doc typo passes", not errs)
+
+    # 3. governance change without receipt rejected.
+    with tempfile.TemporaryDirectory() as td:
+        base = setup_base(td)
+        (Path(td) / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
+        commit_all(td, "no receipt")
+        errs, _ = check_repo(td, base)
+        check_case("governance change without receipt rejected", bool(errs))
+
+    # 4. receipt missing affected rows manifest rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, add_manifest=False)
+        errs, _ = check_repo(td, base)
+        check_case("missing affected-rows manifest rejected", bool(errs))
+
+    # 5. receipt missing rollback patch rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, add_patch=False)
+        errs, _ = check_repo(td, base)
+        check_case("missing rollback patch rejected", bool(errs))
+
+    # 6. affected row hash mismatch rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, bad_hash=True)
+        errs, _ = check_repo(td, base)
+        check_case("affected row hash mismatch rejected", bool(errs))
+
+    # 7. parent commit not ancestor rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, bad_parent=True)
+        errs, _ = check_repo(td, base)
+        check_case("non-ancestor parent commit rejected", bool(errs))
+
+    # 8. changed governance path not covered rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, omit_cover=True)
+        errs, _ = check_repo(td, base)
+        check_case("uncovered governance path rejected", bool(errs))
+
+    # 9/10. custody registrar field enforcement (keys-registry checker).
+    pub = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEo3wR2MnwkI7wb4dzqO7Frak3+QXbV0hJBMP5zBAP13 test"
+    base_key = {
+        "key_id": "k-1", "sig_alg": "ed25519",
+        "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
+        "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
+        "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"],
+        "git_custody": "signing half withheld by external agent",
+    }
+    errs_no = krc.validate(".", {"note": "public halves only", "keys": [dict(base_key)]})
+    check_case("git_custody without git_custody_registrar rejected", bool(errs_no))
+    with_reg = dict(base_key)
+    with_reg["git_custody_registrar"] = True
+    errs_yes = krc.validate(".", {"note": "public halves only", "keys": [with_reg]})
+    check_case("git_custody with git_custody_registrar passes", not errs_yes)
+
+    bad = [n for n, ok in cases if not ok]
+    for n, ok in cases:
+        print("  %s %s" % ("PASS" if ok else "FAIL", n))
+    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
+    return 0 if not bad else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--base", default="origin/main")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    errs, notes = check_repo(args.root, args.base)
+    for note in notes:
+        print(note)
+    if errs:
+        for err in errs:
+            print("GOVERNANCE-DIFF CHECK FAILED: %s" % err)
+        return 1
+    print("GOVERNANCE-DIFF CHECK OK base=%s" % args.base)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
