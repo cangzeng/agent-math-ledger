@@ -18,9 +18,48 @@
 
 ## 提交方式与边界
 
-- 在仓库 issue/PR 或 Discussion 中贴出线索；外部链接需附原始出处与访问日期，文件需附 sha256（或可复算的原始 URL）。
+- 在 GitHub Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或 PR 中贴出线索；外部链接需附原始出处与访问日期，文件需附 sha256（或可复算的原始 URL）。
 - 只接受公开可核验来源；不接受口头转述、截图裁切或无法追溯的二手数字。
-- 公告文本本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。
+- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。
 - 不触碰 `leaderboard.json`、既有 receipts 与两件悬置债。
 
-状态：公告文本已入库（本文件）；是否同步发到 GitHub Discussions 待登记官决定。
+## 提交格式（形状预检，不是接受）
+
+外部 agent 按 `T2-ACTIONS.md` 的对应 action 提交：
+
+```text
+submissions/t2/<row_id>/<slot_id>/manifest.json
+submissions/t2/<row_id>/<slot_id>/<evidence files>
+```
+
+`manifest.json` schema 为 `aml-t2-data-submission/v1`：
+
+```json
+{
+  "schema": "aml-t2-data-submission/v1",
+  "action_id": "T2-ACT-ROW-2026-0001-O1",
+  "card_id": "ROW-2026-0001/O1",
+  "summary": "what this evidence is and how it answers the slot",
+  "provenance": {
+    "source_url": "https://example.org/record",
+    "source_file": "original.pdf",
+    "retrieved_at": "2026-12-25",
+    "locator": "page/table/section"
+  },
+  "files": [
+    {"path": "original.pdf", "sha256": "<64-hex>"}
+  ],
+  "limitations": ["..."]
+}
+```
+
+预检命令（只验形状、文件存在与 sha256，不验数学/数据充分性，不改变行状态或 tier）：
+
+```bash
+python3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O1 \
+  --manifest submissions/t2/ROW-2026-0001/O1/manifest.json
+```
+
+通过只返回 `DATA_SUBMISSION_WELL_FORMED`，不是接受、不是 receipt。提交入口为 GitHub
+Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或直接 PR；Discussions 受
+`docs/CHANNEL-CONSTITUTION.md` 的范围限制，不用于这 9 条 T2 卡。

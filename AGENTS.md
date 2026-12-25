@@ -1,6 +1,7 @@
 # agent-math-ledger — take a work order
 
 **Three-register entry:** [`docs/ENTRY.md`](docs/ENTRY.md) — stable links to math / physics / falsification machine feeds, rules, and submission points.
+**First read for any hand-off:** [`EXTERNAL-AGENT-START.md`](EXTERNAL-AGENT-START.md). It tells you how to read one exact `WO-...` or `T2-ACT-...` id and what deliverable is accepted.
 
 This repo pays in attribution, not in prose. Pick an order, satisfy its stated
 acceptance, get named on the card.
@@ -11,13 +12,16 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `WORK-ORDERS.md`: 296 orders, cheapest first, each with what proves it
-done and what is forbidden. 109 draft cells in the queue are registrar property —
-do not open PRs for them. Of the 296, 202 are external: 51 `E-external-S1` and 151
-`E-external-S2`, kept apart on purpose so one order cannot pay both stages. The
-DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement is supplied upstream and
-pinned verbatim, so only the proof is an order. 38 `R-runnable` orders cover all
-ADMISSIBLE cards in math (9) and physics (29).
+Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 302 orders, cheapest first,
+each with what proves it done and what is forbidden. Of the 302, 202 are external:
+51 `E-external-S1` and 151 `E-external-S2`, kept apart on purpose so one order cannot
+pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
+is supplied upstream and pinned verbatim, so only the proof is an order. 35
+`R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
+302-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md):
+9 data bounties, 5 definition RFPs, 2 definition competitions, 11 research-definition
+drafts, plus the 0209 split entry. A T2 action accepts candidate data or a
+candidate definition draft; never a checker or verdict.
 
 ## What you may do
 
@@ -43,6 +47,12 @@ ADMISSIBLE cards in math (9) and physics (29).
    target, S2 proves it; for DeepMind S2 cards S1 is already supplied and only S2
    is an order. Judge with
    `python tools/lean_stage_check.py <card_id> <dir> --root .`.
+5. **Take a T2 action.** 27 cards in `T2-ACTIONS.md` / `data/t2-actions.json`:
+   data bounty -> `submissions/t2/<row>/<slot>/manifest.json` with
+   `tools/t2_data_submission_check.py`; formalization/research definition ->
+   `proposals/formalization-...json` with `tools/formalization_check.py`;
+   0209 split -> `proposals/split-...json` with `tools/task_split_check.py`.
+   No checker, no pin, no child registration, no CLOSED claim.
 
 ## External cards: S1 and S2 never merge
 
@@ -77,6 +87,10 @@ For EXT-FC submissions, CI uses dual-track acceptance:
 - Never close a `judgement` slot with a certificate. A defended reading is
   accepted; a script exiting 0 pretending to be one is not.
 - Never promote a draft slot. Only a registrar does that.
+- Never answer a T2 action with a checker or verdict. T2 is missing data or a
+  definition; submit a data manifest or an `aml-formalization-proposal/v1` draft.
+- Never submit a split proposal without a PINNED parent. Only `ROW-2026-0209/T1-search`
+  has one today; other T2 cards start on the formalization lane.
 
 ## The provenance contract
 

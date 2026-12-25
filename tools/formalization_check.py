@@ -202,11 +202,24 @@ def _identity_check(root, author):
     raise CheckError('F1', 'author.ed25519_fingerprint %s is not an active key in keys-registry' % fp)
 
 
+EXPECTED_HINT = (
+    'EXPECTED_DELIVERABLE: one aml-formalization-proposal/v1 candidate definition draft, '
+    'bound to the T2-ACT card in T2-ACTIONS.md. A checker, run receipt, or verdict file '
+    'is not accepted here; wrong-deliverable submissions are refused.')
+
+
+def _wrong_shape_hint(doc):
+    if isinstance(doc, dict) and any(k in doc for k in (
+            'pinned_command', 'expected_output', 'exit_code', 'checker', 'verdict')):
+        return ' Wrong deliverable shape detected (looks like a runnable checker/receipt): ' + EXPECTED_HINT
+    return ' ' + EXPECTED_HINT
+
+
 def _validate_shape(doc):
     if not isinstance(doc, dict):
-        raise CheckError('F0', 'proposal must be a JSON object')
+        raise CheckError('F0', 'proposal must be a JSON object. ' + EXPECTED_HINT)
     if doc.get('schema') != SCHEMA:
-        raise CheckError('F0', 'schema must be %s' % SCHEMA)
+        raise CheckError('F0', 'schema must be %s.%s' % (SCHEMA, _wrong_shape_hint(doc)))
     pid = doc.get('proposal_id')
     if not isinstance(pid, str) or not PROPOSAL_ID_RE.match(pid):
         raise CheckError('F0', 'proposal_id must match %s' % PROPOSAL_ID_RE.pattern)
@@ -593,6 +606,17 @@ def selftest():
         p = _base_proposal()
         p['schema'] = 'wrong/v1'
         expect('F0 bad schema exit 2', p, 'REFUSED', 'F0', 2)
+
+        wrong_deliverable = {
+            'schema': 'aml-t2-data-submission/v1',
+            'pinned_command': 'python checker/example.py',
+            'expected_output': 'PASS',
+            'exit_code': 0,
+        }
+        j = expect('F0 wrong deliverable checker/receipt exit 2', wrong_deliverable,
+                   'REFUSED', 'F0', 2)
+        check('wrong deliverable carries explicit expected-deliverable hint',
+              'EXPECTED_DELIVERABLE' in (j.get('detail') or ''))
 
         bad_json = os.path.join(root, 'proposals', 'bad.json')
         with open(bad_json, 'w', encoding='utf-8') as fh:
