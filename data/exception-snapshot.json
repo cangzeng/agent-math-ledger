@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T01:27:17Z",
+  "as_of": "2026-12-25T01:41:18Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "3cb07bd3f64cc1f46bb463089b1967335e0885e93daca28ccca90a3121843ddf",
+    "pinned_input_sha256": "80c15a2cf4c30b961d27b983e806732b29b79dbafcd8162380fdbacf47e08d25",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
@@ -25,13 +25,13 @@
     "open_issue_by_class": {
       "N1": 1
     },
-    "proposal_total": 7,
+    "proposal_total": 8,
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
       "X1": 1,
       "A0": 3,
-      "P0": 1
+      "P0": 2
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -51,17 +51,11 @@
       "is_draft": false,
       "mergeable": "MERGEABLE",
       "merge_state": "UNSTABLE",
-      "head_sha": "fc24c8438682f1fbfdb8cb6db494bee7d45d2c01",
+      "head_sha": "c969bae8b48f2add71d4216e8954bb7da0e26230",
       "labels": [
         "human-queue"
       ],
       "files": [
-        "data/exception-snapshot-input.json",
-        "data/exception-snapshot.json",
-        "docs/EXCEPTION-SNAPSHOT.md",
-        "external-deepmind/cards.json",
-        "external-deepmind/cards/EXT-FC-0066.json",
-        "external-deepmind/pages/EXT-FC-0066.md",
         "submissions/EXT-FC-0066/Statement.lean",
         "submissions/EXT-FC-0066/judge.json",
         "submissions/EXT-FC-0066/lakefile.lean",
@@ -74,14 +68,9 @@
       ],
       "checks": [
         {
-          "name": "audit-and-overlay",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
           "name": "gate",
           "status": "COMPLETED",
-          "conclusion": "SUCCESS"
+          "conclusion": "FAILURE"
         },
         {
           "name": "lean-s2",
@@ -104,13 +93,14 @@
           "conclusion": "SUCCESS"
         }
       ],
-      "checks_text": "audit-and-overlay=COMPLETED/SUCCESS, gate=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS",
+      "checks_text": "gate=COMPLETED/FAILURE, lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/FAILURE, structure=COMPLETED/SUCCESS",
       "class_id": "R2",
       "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：method-gate: FAILURE；pre-gate: FAILURE",
+      "blocker": "失败检查：gate: FAILURE；method-gate: FAILURE；pre-gate: FAILURE",
       "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
       "cost": "1 次作者改写 + 1 次 CI 复跑",
       "failed_checks": [
+        "gate: FAILURE",
         "method-gate: FAILURE",
         "pre-gate: FAILURE"
       ],
@@ -319,6 +309,19 @@
     {
       "path": "proposals/formalization-ROW-2026-0002-D2.json",
       "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
+      "path": "proposals/formalization-ROW-2026-0209-T1-search.json",
+      "sha256": "16deaecc1f2e1209e5d70410c0f0a2e0d7bec2d0898a280c72231d0d2eb7ad1c",
       "draft_status": "",
       "draft_id": "",
       "name": "",

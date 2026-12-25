@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-25T01:27:17Z",
+  "captured_at": "2026-12-25T01:41:18Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "f4b482fd1418529b8ccdca4880b621d406aa65a6",
-      "head_committed_at": "2026-12-25T01:26:52Z",
+      "head_sha": "af44f1b75762f2340ed9cc3a97b01015c72fe26d",
+      "head_committed_at": "2026-12-25T01:40:52Z",
       "open_prs": [
         {
           "number": 83,
@@ -18,19 +18,13 @@
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "UNSTABLE",
-          "head_sha": "fc24c8438682f1fbfdb8cb6db494bee7d45d2c01",
+          "head_sha": "c969bae8b48f2add71d4216e8954bb7da0e26230",
           "created_at": "2026-12-25T01:23:36Z",
-          "updated_at": "2026-12-25T01:24:08Z",
+          "updated_at": "2026-12-25T01:33:25Z",
           "labels": [
             "human-queue"
           ],
           "files": [
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "external-deepmind/cards.json",
-            "external-deepmind/cards/EXT-FC-0066.json",
-            "external-deepmind/pages/EXT-FC-0066.md",
             "submissions/EXT-FC-0066/Statement.lean",
             "submissions/EXT-FC-0066/judge.json",
             "submissions/EXT-FC-0066/lakefile.lean",
@@ -43,14 +37,9 @@
           ],
           "checks": [
             {
-              "name": "audit-and-overlay",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
               "name": "gate",
               "status": "COMPLETED",
-              "conclusion": "SUCCESS"
+              "conclusion": "FAILURE"
             },
             {
               "name": "lean-s2",
@@ -182,7 +171,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "f4b482fd1418529b8ccdca4880b621d406aa65a6",
+    "head_sha": "af44f1b75762f2340ed9cc3a97b01015c72fe26d",
     "rows_count": 356,
     "rows_digest": "3f83a1fa0a48cae15f7aeafd688103e64fbd5a74af45d905e546cfb5f9e3c4f0",
     "backlog": {
@@ -358,6 +347,15 @@
       {
         "path": "proposals/formalization-ROW-2026-0002-D2.json",
         "sha256": "da4e9ac0e79a903a4a4dfda0202188819b33877c3208ca5bc7b52e8d1e44e08a",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0209-T1-search.json",
+        "sha256": "16deaecc1f2e1209e5d70410c0f0a2e0d7bec2d0898a280c72231d0d2eb7ad1c",
         "draft_status": "",
         "draft_id": "",
         "name": "",
