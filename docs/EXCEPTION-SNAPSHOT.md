@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-25T01:41:18Z`
-> pinned input sha256: `80c15a2cf4c30b961d27b983e806732b29b79dbafcd8162380fdbacf47e08d25`
+> as_of: `2026-12-25T01:44:51Z`
+> pinned input sha256: `4ef1e94e35b355171e916da77768c9bb45c805416795ea33bcb035aef866fec7`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -28,7 +28,7 @@
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
 | A0 已落行归档提案 | 3 |
-| P0 其他提案文件 | 2 |
+| P0 其他提案文件 | 3 |
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
@@ -48,7 +48,7 @@
 |---|---|---|---|
 | N1 锚点 issue（Ledger effect: none） | math #5 `day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)` | 可选：保留为时间戳，或按锚点关闭 | 0 行状态影响 |
 
-## 3. 提案与草稿（8 个文件）
+## 3. 提案与草稿（9 个文件）
 
 | 类 | 文件 | 实测状态 | 说明 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -60,6 +60,7 @@
 | A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 
 ## 4. 锚点、状态漂移与冻结包
 
