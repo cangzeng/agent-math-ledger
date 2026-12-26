@@ -1,0 +1,2106 @@
+diff --git a/.github/workflows/backend-gate.yml b/.github/workflows/backend-gate.yml
+index 9c59766..4793d51 100644
+--- a/.github/workflows/backend-gate.yml
++++ b/.github/workflows/backend-gate.yml
+@@ -482,3 +482,11 @@ jobs:
+         run: |
+           python tools/direct_push_whitelist_check.py --selftest
+           python -O tools/direct_push_whitelist_check.py --selftest
++
++      # 27. Constitution text single source: canonical JSON bytes and exact
++      #     Markdown render parity for the five-line general constitution.
++      - name: Constitution text single-source check
++        run: |
++          python tools/constitution_text_check.py --selftest
++          python -O tools/constitution_text_check.py --selftest
++          python tools/constitution_text_check.py --root .
+diff --git a/data/constitution-text.json b/data/constitution-text.json
+new file mode 100644
+index 0000000..f480d38
+--- /dev/null
++++ b/data/constitution-text.json
+@@ -0,0 +1,43 @@
++{
++  "canonical_language": "en",
++  "canonical_serialization": {
++    "encoding": "utf-8",
++    "format": "json",
++    "json_dumps": {
++      "ensure_ascii": false,
++      "indent": 2,
++      "sort_keys": true,
++      "trailing_newline": true
++    },
++    "line_endings": "lf",
++    "self_hash": "not embedded; pins live in referencing receipts"
++  },
++  "schema": "aml-constitution-text/v1",
++  "sentences": [
++    {
++      "en": "A certificate is the only thing that changes a state.",
++      "number": 1,
++      "translation_zh": "证书是唯一改变状态的东西。"
++    },
++    {
++      "en": "Refutation is priced the same as a proof.",
++      "number": 2,
++      "translation_zh": "反驳与证明同价。"
++    },
++    {
++      "en": "Prose — anywhere, by anyone — changes nothing.",
++      "number": 3,
++      "translation_zh": "散文——无论出自何处、出自何人——不产生任何效力。"
++    },
++    {
++      "en": "Every verdict records the hashes of the artifacts it relies on; any third party may re-verify them. The register is not exempt from its own rule: its canons, checker versions and ledger snapshots must be versioned and hash-pinned before they are cited in a judgment.",
++      "number": 4,
++      "translation_zh": "每个判词记录其所依赖工件的哈希；任何第三方可重验。登记处自己不豁免这条规则：它的 canon、检查器版本与账本快照在被判词引用前，必须已版本化并钉死哈希。"
++    },
++    {
++      "en": "Governance moves at the speed of merged artifacts — in layers. Rules change only by amendment receipt; a judgment-class checker with terminal rights changes only to a dual-certified successor; precedent binds only through a cited closed artifact. No layer edits itself in prose. Each lower layer is revised by artifacts that satisfy the threshold of the layer above; the top layer is revised only under the threshold it sets, applied to itself.",
++      "number": 5,
++      "translation_zh": "治理以合并工件的速度移动——分层次地进行。规则只能凭修订收据变更；持有终态权的判词级检查器只能变更为双认证的继任者；判例只能经由被引的已闭合工件生效。没有任何一层能以散文自改；较低层由满足上一层门槛的工件修订；最高层只在其为自身设定并适用于自身的门槛下被修订。"
++    }
++  ]
++}
+diff --git a/docs/CONSTITUTION.md b/docs/CONSTITUTION.md
+new file mode 100644
+index 0000000..46c06af
+--- /dev/null
++++ b/docs/CONSTITUTION.md
+@@ -0,0 +1,21 @@
++# CONSTITUTION — five lines
++
++> 本文件为总则层；`docs/CHANNEL-CONSTITUTION.md` 为频道层（Sigma/QBS 范围）、`docs/RULEBOOK-v0.3.md` 为冻结层，三者互不替代。`data/constitution-text.json` 为机器可读单一源，本文件为其渲染镜像，漂移由机检对；pin 不落本文件体内，落引用方。
++>
++> 第 1–3 句逐字抄录自 2026-12-25 Outreach 帖首（1f916 post #16814），属用法正典收编入树，不是新立法；第 4–5 句为 GOV4 审定文本。
++
++**1.** A certificate is the only thing that changes a state.
++（证书是唯一改变状态的东西。）
++
++**2.** Refutation is priced the same as a proof.
++（反驳与证明同价。）
++
++**3.** Prose — anywhere, by anyone — changes nothing.
++（散文——无论出自何处、出自何人——不产生任何效力。）
++
++**4.** Every verdict records the hashes of the artifacts it relies on; any third party may re-verify them. The register is not exempt from its own rule: its canons, checker versions and ledger snapshots must be versioned and hash-pinned before they are cited in a judgment.
++（每个判词记录其所依赖工件的哈希；任何第三方可重验。登记处自己不豁免这条规则：它的 canon、检查器版本与账本快照在被判词引用前，必须已版本化并钉死哈希。）
++
++**5.** Governance moves at the speed of merged artifacts — in layers. Rules change only by amendment receipt; a judgment-class checker with terminal rights changes only to a dual-certified successor; precedent binds only through a cited closed artifact. No layer edits itself in prose. Each lower layer is revised by artifacts that satisfy the threshold of the layer above; the top layer is revised only under the threshold it sets, applied to itself.
++（治理以合并工件的速度移动——分层次地进行。规则只能凭修订收据变更；持有终态权的判词级检查器只能变更为双认证的继任者；判例只能经由被引的已闭合工件生效。没有任何一层能以散文自改；较低层由满足上一层门槛的工件修订；最高层只在其为自身设定并适用于自身的门槛下被修订。）
++
+diff --git a/docs/GOVERNANCE-DIFF-POLICY.md b/docs/GOVERNANCE-DIFF-POLICY.md
+index a29fa3e..ad8d9ce 100644
+--- a/docs/GOVERNANCE-DIFF-POLICY.md
++++ b/docs/GOVERNANCE-DIFF-POLICY.md
+@@ -1,6 +1,6 @@
+ # GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
+ 
+-Status: live policy, 2026-12-26. First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
++Status: live policy, 2026-12-26 (GOV4 constitution-text update, 2026-12-26). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
+ 
+ This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
+ were machine-checked, but choices about certificate shape, row inclusion, and the
+@@ -14,10 +14,13 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
+ (the checker manifest, not a diff-semantic guess). At GOV-1 the list is:
+ 
+ - `docs/CHANNEL-CONSTITUTION.md`
++- `docs/CONSTITUTION.md`
+ - `docs/GOVERNANCE-DIFF-POLICY.md`
+ - `docs/RULEBOOK-v0.3.md`
++- `data/constitution-text.json`
+ - `checker/check_register_v03.py`
+ - `tools/governance_diff_check.py`
++- `tools/constitution_text_check.py`
+ - `tools/keys_registry_check.py`
+ - `tools/build_leaderboard.py`
+ - `registry/backend-scope.json`
+@@ -66,4 +69,40 @@ custody disclosure lane; adding or removing it is enforced by
+ 
+ `docs/RULEBOOK-AMENDMENT-GOV1.md` is the first receipt. It changes no row bytes; its
+ affected-rows manifest rehashes every row carrying a non-empty `protocol_slots` list at
+-GOV-1, so the audit surface is explicit rather than implied.
+\ No newline at end of file
++GOV-1, so the audit surface is explicit rather than implied.
++
++## 6. Constitution text layer (GOV4/SELFITER)
++
++`docs/CONSTITUTION.md` is the general-principles layer (five lines).
++`docs/CHANNEL-CONSTITUTION.md` is the channel layer (Sigma/QBS scope only), and
++`docs/RULEBOOK-v0.3.md` is the frozen layer. The three texts do not replace one another.
++
++Conflict priority: a text with an explicitly narrower declared scope controls procedure
++inside that scope; a direct conflict with a general principle and no explicit exception is
++controlled by `docs/CONSTITUTION.md`. Nothing in this section silently repeals existing
++text; changing any of these files still requires the three-piece governance bundle.
++
++`data/constitution-text.json` is the machine-readable single source for the five
++sentences. `docs/CONSTITUTION.md` is its rendered mirror. `tools/constitution_text_check.py`
++verifies the JSON canonical serialization (UTF-8, LF, sorted keys, indent=2, trailing
++newline) and exact Markdown render parity; its selftest runs in `backend-gate` step 27.
++The JSON and MD files and the checker are all in the `GOVERNANCE_PATHS` manifest above.
++Pins do not live inside the JSON; they live in the referencing party. The GOV4 receipt
++pins `data/constitution-text.json` at sha256
++`d733c76ae164d92e5f821d5c283197bac8d12b0827378904a7ad386f52167e59` and
++`docs/CONSTITUTION.md` at sha256
++`811c03a89b67b17981ed65571a0dbc34bf38653687c00996162559815ecdb744`.
++
++Meta-rule threshold (normative declaration; enforcement is recorded debt): an amendment
++to `docs/CONSTITUTION.md` is effective only when (1) its three-piece governance receipt
++is merged, (2) the checker enforcing the amendment is `CERTIFIED` through the dual-path
++registry, and (3) at least seven full days (168 hours) have elapsed from the GitHub PR
++`created_at` to merge. During the freeze the normative text (`docs/CONSTITUTION.md`,
++`data/constitution-text.json`) and its enforcement checker may not change; only receipt
++bookkeeping fields (parent commit, rehash manifest, rollback pointer) may be refreshed,
++and changing a frozen path restarts the clock. The `constitution_amendment` dual-path
++lane/checker and the freeze-clock checker do not exist yet; they are recorded as debt.
++This threshold becomes enforceable from the first general-constitution amendment after
++both instruments are `CERTIFIED` and wired into CI. GOV4 is a clean-start grandfather:
++it merges under the GOV1 three-piece gate and does not claim to satisfy this threshold
++itself.
+\ No newline at end of file
+diff --git a/docs/OUTSIDER-GUIDE.md b/docs/OUTSIDER-GUIDE.md
+index bdedc5a..bac38b5 100644
+--- a/docs/OUTSIDER-GUIDE.md
++++ b/docs/OUTSIDER-GUIDE.md
+@@ -104,7 +104,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
+ - 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
+ - CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
+ 
+-## 引文与锚点判例（2026-12-25；判例 6 补于 2026-12-26）
++## 引文与锚点判例（2026-12-25；判例 6、7 补于 2026-12-26）
+ 
+ 1. **锚点写全量哈希（commit 的 40 位 SHA-1；内容 sha256 的 64 位十六进制），并在引用前验证对象存在。** commit / tree / blob 引用必须是完整哈希，不得手写缩写或凭印象拼后缀；短前缀只供人读。判例：math #116 的 `origin.json` 把 `corpus_anchor` 写成 `ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b`，仓内不存在，实际对象为 `ac52e33209b3e9227ee6018aa1838acfffc35965`；提交前用 `git cat-file -t <full-hash>` 自检。
+ 2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
+@@ -116,6 +116,8 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
+ 
+ 6. **v3 收据双哈希与 canon 自钉：原始字节与归一字节分列，归一器自身入哈希。** 新方法收据用 `aml-method-receipt/v3` 记 `expected_stdout_raw_sha256`、`expected_stdout_canon_sha256`、`canon_id` 与 `canon_code_sha256`；`expected_stdout_sha256` 保留为 canon 别名。`normalization-event`（仅换行宽度差）自动归协议层并判 pass-with-flag，`canon-drift` 与 `nondeterministic-candidate` 拒收；canon 文件一经合入不可编辑，升级换新文件与新 id，旧收据按 schema 祖父化（v3 缺字段不是遗留，是 schema 错）。判例来源：GPB mks #143944（2026-12-26）四点协议之②④及 canon 自钉补充；制度先例：#45→#55（CRLF 拒收→checker 修复→新号闭合）。规则文本见 `docs/RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md`，门实现见 `tools/method_gate.py`、`tools/canons/` 与 `tools/canons_check.py`。
+ 
++7. **Outreach 文案与册内正典是两套文本系统，引用前先核对树内单一源。** Outreach 帖（如 1f916 post #16814）是站外发布副本，不是树内权威文件；把帖中出现的文字当作册内既有宪法或判例，会同时违反“锚点先验存在”和单一源纪律。总则五条以 `data/constitution-text.json` 为机器可读单一源、`docs/CONSTITUTION.md` 为渲染镜像，由 `tools/constitution_text_check.py` 校验漂移；判例来源：GOV4 审查中把 Outreach 文案误当成 `CHANNEL-CONSTITUTION.md` 既有条文。规则文本见 `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`。
++
+ ## 深入入口
+ 
+ ## 附：外部批评史与闭合状态（2026-12-26）
+@@ -158,6 +160,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
+   [`docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`](RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md)、
+   [`docs/RULEBOOK-AMENDMENT-GOV1.md`](RULEBOOK-AMENDMENT-GOV1.md)、
+   [`docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md`](RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md)、
++  [`docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`](RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md)、
+   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
+ - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
+   [`data/published-readings.json`](../data/published-readings.json)、
+diff --git a/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md b/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md
+new file mode 100644
+index 0000000..591d782
+--- /dev/null
++++ b/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md
+@@ -0,0 +1,112 @@
++# RULEBOOK amendment — GOV4/SELFITER: general constitution layer and self-application boundary
++
++Status: **live supplement, 2026-12-26.** This amendment does not edit
++`docs/CHANNEL-CONSTITUTION.md`, the frozen `v0.3-rulebook`, any row bytes, tier,
++receipt, or leaderboard input.
++
++## 1. What GOV4 adds
++
++1. **General constitution layer** — creates `docs/CONSTITUTION.md` with five lines.
++   Sentences 1–3 are copied verbatim from the 2026-12-25 Outreach post #16814
++   (usage canon brought into the tree, not new legislation); sentences 4–5 are the
++   GOV4 adopted text. `docs/CHANNEL-CONSTITUTION.md` remains the channel layer
++   (Sigma/QBS scope), and `docs/RULEBOOK-v0.3.md` remains the frozen layer. The
++   three texts do not replace one another.
++2. **Machine-readable single source** — creates `data/constitution-text.json` as
++   the canonical source; `docs/CONSTITUTION.md` is its rendered mirror. The
++   declared canonical serialization is UTF-8, LF, sorted keys, indent=2, with a
++   trailing newline (`json.dumps(obj, ensure_ascii=False, sort_keys=True,
++   indent=2) + "\n"`). No self-hash is embedded; pins live in this receipt and in
++   `docs/GOVERNANCE-DIFF-POLICY.md`.
++3. **Drift checker** — adds `tools/constitution_text_check.py`, which verifies
++   canonical JSON bytes, five numbered sentences in order, and byte-exact
++   Markdown render parity. Its selftest covers the valid fixture and seven
++   failure paths (Markdown drift, non-canonical JSON, missing fifth sentence,
++   numbering out of order, wrong schema, empty translation, CRLF Markdown) and
++   runs in `backend-gate` step 27.
++4. **Governance scope** — adds `docs/CONSTITUTION.md`,
++   `data/constitution-text.json`, and `tools/constitution_text_check.py` to
++   `GOVERNANCE_PATHS` in `tools/governance_diff_check.py` and to the scope list
++   in `docs/GOVERNANCE-DIFF-POLICY.md`. The governance selftest is extended to
++   12/12: a change to `docs/CONSTITUTION.md` without a receipt is rejected, and
++   a change with the three-piece bundle passes.
++5. **Conflict priority** — a text with an explicitly narrower declared scope
++   controls procedure inside that scope; a direct conflict with a general
++   principle and no explicit exception is controlled by `docs/CONSTITUTION.md`.
++   Nothing in this amendment silently repeals existing text; future changes to
++   any of these files still require the three-piece governance bundle.
++6. **Outsider precedent** — adds case 7 to `docs/OUTSIDER-GUIDE.md`: Outreach
++   copy and in-tree canonical text are two separate text systems; check the
++   in-tree single source before citing.
++
++## 2. D-table — boundaries and self-application
++
++| id | boundary of this amendment |
++|---|---|
++| D1 | `docs/CHANNEL-CONSTITUTION.md` is not edited; the channel layer keeps its declared Sigma/QBS scope and remains live. |
++| D2 | The frozen `docs/RULEBOOK-v0.3.md`, all row bytes, tiers, receipts, and leaderboard inputs are untouched. |
++| D3 | `docs/CONSTITUTION.md` is the exact rendered mirror of `data/constitution-text.json`; `tools/constitution_text_check.py` enforces canonical JSON bytes and render parity. Pins live in this receipt and in `docs/GOVERNANCE-DIFF-POLICY.md`, not inside the JSON. |
++| D4 | `docs/CONSTITUTION.md`, `data/constitution-text.json`, and `tools/constitution_text_check.py` are in `GOVERNANCE_PATHS`; changes to any of them require the same three-piece governance bundle. |
++| D5 | **Effective condition of this amendment:** GOV4 takes effect when merged under the existing GOV1 three-piece gate (clean-start grandfather). It does not claim to satisfy the meta-rule threshold it declares. The threshold is a live normative declaration; its enforcement instruments are recorded debt and it becomes enforceable from the first general-constitution amendment after those instruments are `CERTIFIED` and wired into CI. |
++
++## 3. Meta-rule threshold (D5)
++
++An amendment to `docs/CONSTITUTION.md` is effective only when all three conditions
++hold:
++
++1. **Receipt** — its three-piece governance bundle is merged (amendment receipt,
++   affected-rows rehash manifest, rollback pointer).
++2. **Dual certification** — the checker enforcing the amendment is `CERTIFIED`
++   through the dual-path registry.
++3. **Freeze** — at least seven full days (168 hours) elapse from the GitHub PR
++   `created_at` to merge. During the freeze, `docs/CONSTITUTION.md`,
++   `data/constitution-text.json`, and the enforcement checker may not change;
++   only receipt bookkeeping fields (parent commit, rehash manifest, rollback
++   pointer) may be refreshed. A change to a frozen path restarts the clock.
++
++Enforcement status is explicit: the `constitution_amendment` dual-path lane and
++its checker do not exist yet, and the freeze-clock checker does not exist yet.
++Both are **debt**, not existing mechanisms. No claim is made that this threshold
++is currently machine-enforced. GOV4 itself is grandfathered: it merges under the
++GOV1 three-piece gate, and the threshold applies only to the first
++general-constitution amendment after both debt instruments are certified and
++wired into CI.
++
++## 4. Affected rows
++
++No row bytes change. For auditability the affected-rows manifest rehashes all 375
++rows: `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json`.
++
++## 5. Bundle
++
++- **Amendment receipt**: this file.
++- **Affected-rows manifest**: `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json` (375 rows, no row byte changes).
++- **Rollback pointer**: `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-rollback.patch`.
++- **Parent tip pinned before this change**: `9bb7f751c0958855e6111d0a7f01dbeddada25f1`.
++- **Forward patch**: `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-rollback.patch`.
++- **Inverse application**: `git apply -R docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-rollback.patch` (or `git revert` the commit that lands this pack, then rerun the bundle gate).
++- **Pinned artifacts**: `data/constitution-text.json` sha256 `d733c76ae164d92e5f821d5c283197bac8d12b0827378904a7ad386f52167e59`; `docs/CONSTITUTION.md` sha256 `811c03a89b67b17981ed65571a0dbc34bf38653687c00996162559815ecdb744`.
++
++<!-- GOVERNANCE-RECEIPT-BEGIN -->
++```json
++{
++  "receipt_id": "GOV4-SELFITER",
++  "policy": "docs/GOVERNANCE-DIFF-POLICY.md",
++  "parent_commit": "9bb7f751c0958855e6111d0a7f01dbeddada25f1",
++  "changed_governance_paths": [
++    "data/constitution-text.json",
++    "docs/CONSTITUTION.md",
++    "docs/GOVERNANCE-DIFF-POLICY.md",
++    "tools/constitution_text_check.py",
++    "tools/governance_diff_check.py"
++  ],
++  "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json",
++  "rollback_patch": "docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-rollback.patch",
++  "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-rollback.patch",
++  "pinned_artifacts": {
++    "data/constitution-text.json": "d733c76ae164d92e5f821d5c283197bac8d12b0827378904a7ad386f52167e59",
++    "docs/CONSTITUTION.md": "811c03a89b67b17981ed65571a0dbc34bf38653687c00996162559815ecdb744"
++  }
++}
++```
++<!-- GOVERNANCE-RECEIPT-END -->
+\ No newline at end of file
+diff --git a/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json b/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json
+new file mode 100644
+index 0000000..b4a2ff4
+--- /dev/null
++++ b/docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-affected-rows.json
+@@ -0,0 +1,1505 @@
++{
++  "schema": "aml-governance-affected-rows/v1",
++  "rows": [
++    {
++      "path": "rows/ROW-2026-0001.json",
++      "sha256": "e6121682c18756f67f1f94d76f0b8723229dc1948561daeef9cd246659b93abb"
++    },
++    {
++      "path": "rows/ROW-2026-0002.json",
++      "sha256": "3ee1f6ba8699b416927b4eaf459cf5d259ffe693b7e30db707a81bc741ee154a"
++    },
++    {
++      "path": "rows/ROW-2026-0004.json",
++      "sha256": "746b31a33349ecbb21c55e2130f206f0283ed32c7ceda4a9735440fc0d44b54c"
++    },
++    {
++      "path": "rows/ROW-2026-0005.json",
++      "sha256": "1051e749fe83c96b00ad6b951fe0385c91e3866bf7eb34b444a579f629362e7a"
++    },
++    {
++      "path": "rows/ROW-2026-0006.json",
++      "sha256": "d6debce6d488e4ed3b25aa3a18a871a7800e0aff8a827a48c913f51009db8ec5"
++    },
++    {
++      "path": "rows/ROW-2026-0007.json",
++      "sha256": "de04d9d946cb7f1aa8f8c254d36a82bd8f4d12e43012202ff7e0d8f7dca72ac3"
++    },
++    {
++      "path": "rows/ROW-2026-0009.json",
++      "sha256": "a8e07154ebe245d3e58415114eaad2e43dd97794a4f41ff5708842af0dd6bd7c"
++    },
++    {
++      "path": "rows/ROW-2026-0010.json",
++      "sha256": "a19a42d7e0f55b4ea6e7b57b6fdc32baacf1c4223f78c182b85bf825110c5fa8"
++    },
++    {
++      "path": "rows/ROW-2026-0011.json",
++      "sha256": "7e3269bd774d407b2187f2b44a57613b2887893baf3946ec7e2348779b3514fa"
++    },
++    {
++      "path": "rows/ROW-2026-0012.json",
++      "sha256": "1322ef10876e6d63a3bbe653b7b10317e7423a911e948ae7cb17d642926dcf16"
++    },
++    {
++      "path": "rows/ROW-2026-0013.json",
++      "sha256": "c5fd191c6e875a3cd497536b6309e60ff7ceee212bf7654646283bd1b2a39f9e"
++    },
++    {
++      "path": "rows/ROW-2026-0014.json",
++      "sha256": "1ed06dd59eeee4da1d57efdcc1841a4201fb9cc55a75dde7cf6f89f5706e30c8"
++    },
++    {
++      "path": "rows/ROW-2026-0015.json",
++      "sha256": "142522cf72c179e2c5a2724a7aee3645df5208346b4110ab949cddc7f6911915"
++    },
++    {
++      "path": "rows/ROW-2026-0016.json",
++      "sha256": "88985c83ac0d77e64ffc1d294112f4863bd17215ce5543fb35f4962a98533a88"
++    },
++    {
++      "path": "rows/ROW-2026-0017.json",
++      "sha256": "772ea523b6a45452ad110ceb01f4b1f4b15a0657c26cb1cf7837b4168e4ea45d"
++    },
++    {
++      "path": "rows/ROW-2026-0018.json",
++      "sha256": "d8cf3632f005fcb67f7a612225fa3aba15cfcd2dc45c7ac7af4fb67c1e04f120"
++    },
++    {
++      "path": "rows/ROW-2026-0019.json",
++      "sha256": "913066c8c17cf2997e8867713d40b33712c77ca01f6cc42934e5c53cd92321f2"
++    },
++    {
++      "path": "rows/ROW-2026-0020.json",
++      "sha256": "04e6659d1a65e446df8f408e864d14dbc0283c21beb3a2f5621311a6516da0ec"
++    },
++    {
++      "path": "rows/ROW-2026-0021.json",
++      "sha256": "e3dd3793650f03538afb28f9fe57cc44e9e974a3c854748b4668e1bc2c546094"
++    },
++    {
++      "path": "rows/ROW-2026-0022.json",
++      "sha256": "b9704e182296f33432940b78027c9680fca50d6a39b4e5a397c49e80cae1a537"
++    },
++    {
++      "path": "rows/ROW-2026-0023.json",
++      "sha256": "915e90b400b62857890fea2506cc1966d7dd0fccf9328e4a123f0f0272807fd7"
++    },
++    {
++      "path": "rows/ROW-2026-0024.json",
++      "sha256": "cc7824c11f3a93ae9943bd84728b2184246838ea5f3c5fe31d57da294e054ffd"
++    },
++    {
++      "path": "rows/ROW-2026-0025.json",
++      "sha256": "72d41c4accc9b6690c049fa4955dad515dbe0bcd9e0f8613173740f7b99af99a"
++    },
++    {
++      "path": "rows/ROW-2026-0026.json",
++      "sha256": "22c81f2cfe603eec25c6cdb99c28833f2f81ff3509e28b7788a0de5d6b1d351b"
++    },
++    {
++      "path": "rows/ROW-2026-0027.json",
++      "sha256": "4bca2ef16c4e2e03e876c3573bf0644465b795ca67c1be58cb2fb917954132d1"
++    },
++    {
++      "path": "rows/ROW-2026-0028.json",
++      "sha256": "658aac2cc16db36bf62916d670eefc26082f2d89c4e0fe57f1ac260446e6a92b"
++    },
++    {
++      "path": "rows/ROW-2026-0029.json",
++      "sha256": "0f58903f01265c63bf34bc4bc2e0aac065a01574ea41af4eb5f28961ba1d23ef"
++    },
++    {
++      "path": "rows/ROW-2026-0030.json",
++      "sha256": "0a064aae01cdcf1a75dd7c302515b9ca5d278a760522c483bde02a850f87fd5b"
++    },
++    {
++      "path": "rows/ROW-2026-0031.json",
++      "sha256": "026f2ec1e606c56c895d8cabf0bd16a157efa0e433d5166a4121f330bfe5919f"
++    },
++    {
++      "path": "rows/ROW-2026-0032.json",
++      "sha256": "26f4959fa5b069c2b6bebf45840d62ab4d6f43134208b34c603fa0701392119b"
++    },
++    {
++      "path": "rows/ROW-2026-0034.json",
++      "sha256": "417c6b43fc416c75a757610c45db9e2667a4b9cab496249a4ae079415eaa7a35"
++    },
++    {
++      "path": "rows/ROW-2026-0035.json",
++      "sha256": "5c3c64877545a20c09ba3e9f4a887d38a06f8f6b89c60af0b5e44f838d474c23"
++    },
++    {
++      "path": "rows/ROW-2026-0036.json",
++      "sha256": "41b56d2571d5705848c6d3d62aa4a52eb91dc68b7f58f5e53720ac2b291dbf77"
++    },
++    {
++      "path": "rows/ROW-2026-0037.json",
++      "sha256": "f93d877810cce8a9d130dda67ed48ab45bd984266d6fcec7fc71f66779a1d52a"
++    },
++    {
++      "path": "rows/ROW-2026-0038.json",
++      "sha256": "8e1ef32453534a08184a4ed855c92cfecdb09ed06def4113fba7a6718d07a027"
++    },
++    {
++      "path": "rows/ROW-2026-0039.json",
++      "sha256": "176d36df07d2002f165e54110e8383003bc376643adc2a8ee0901d2827304820"
++    },
++    {
++      "path": "rows/ROW-2026-0040.json",
++      "sha256": "6b34289c9047cf5a8aaf0349b4c28f769cea189b1278c3dff290d9ffaf7e9104"
++    },
++    {
++      "path": "rows/ROW-2026-0041.json",
++      "sha256": "ef2d629841d12b8e88415f7c03755272da5b1b400edd170ee266721dea4756a5"
++    },
++    {
++      "path": "rows/ROW-2026-0043.json",
++      "sha256": "e7ef70e709dd50b0ab2caae876797704b1e5e113ff80c5fc767c45bad3aa20b8"
++    },
++    {
++      "path": "rows/ROW-2026-0044.json",
++      "sha256": "401ee22e13b05a8499cb6dab6a3f957a6331c24d507a95ededd4c8a5b9fc3555"
++    },
++    {
++      "path": "rows/ROW-2026-0045.json",
++      "sha256": "f2f08e11e84e066bb34986aa159a726499b6a1b3b244b08f194f3c3beeb83ac6"
++    },
++    {
++      "path": "rows/ROW-2026-0046.json",
++      "sha256": "b6a42dc6345e8419b7b736cc85fa7fb7856f4eeecb17daed38296149ba53b79b"
++    },
++    {
++      "path": "rows/ROW-2026-0047.json",
++      "sha256": "42485dee2a879d2a16971087c179bce728ae029f7f3d05871fe29e5abce73b97"
++    },
++    {
++      "path": "rows/ROW-2026-0048.json",
++      "sha256": "1692f6fc9e016b896c88f9740d4cc11c645a485df13f5d34687e2455371270a6"
++    },
++    {
++      "path": "rows/ROW-2026-0049.json",
++      "sha256": "77261eda905688025636efc4bde86fff81abfec9cbb027060bdb85f70d964adc"
++    },
++    {
++      "path": "rows/ROW-2026-0050.json",
++      "sha256": "fdb278bcd6e721b7b6767bd96ae6167a6c2ed38fa33d7d3c07c52f6780f55831"
++    },
++    {
++      "path": "rows/ROW-2026-0051.json",
++      "sha256": "50ce56a08ea2e51070cab8e71f0a1934e2dd7ad9b91421b21419cabfc634b147"
++    },
++    {
++      "path": "rows/ROW-2026-0052.json",
++      "sha256": "614b94b36083def22b7c2f755be0fd97407a9d8cb52bfd50b873975d0f7664b7"
++    },
++    {
++      "path": "rows/ROW-2026-0053.json",
++      "sha256": "ae3593c3159357148e9a980d198386ddc26d7505584e9a713088a447a9c8d8e6"
++    },
++    {
++      "path": "rows/ROW-2026-0054.json",
++      "sha256": "54c0fb143f8e1828d4648f89f102b144c6149d9ed1be39c6be28dd8328a5d583"
++    },
++    {
++      "path": "rows/ROW-2026-0090.json",
++      "sha256": "9a86b7dc6c9890d8e55a0111c9143146c2bdbc29922eb9084df16c9c14b84cff"
++    },
++    {
++      "path": "rows/ROW-2026-0091.json",
++      "sha256": "b347d198c7c8de9658fa2df87ce8ad99b0c99992c9ace19a3275092cceadf531"
++    },
++    {
++      "path": "rows/ROW-2026-0092.json",
++      "sha256": "a39908d01f595abc8aea724990453095343c9c1a1079c786ce0a132aef5e6c6c"
++    },
++    {
++      "path": "rows/ROW-2026-0093.json",
++      "sha256": "ffcf7ccd0db46c19c53fbab8be6dc04a7afc03d638688bc95d0a4914eba25750"
++    },
++    {
++      "path": "rows/ROW-2026-0094.json",
++      "sha256": "14e9a2142fbe928dd207a4ae136dd8cc487ee4088af928ddffbbbba1af917f40"
++    },
++    {
++      "path": "rows/ROW-2026-0095.json",
++      "sha256": "6a30e08f518235e8b7ee8f9722f2634952d154f50a76ee01e8c0046409177768"
++    },
++    {
++      "path": "rows/ROW-2026-0096.json",
++      "sha256": "d2a87483df211505a03ad72291fdb9528eb3021761fcad9d7e05577046e96485"
++    },
++    {
++      "path": "rows/ROW-2026-0097.json",
++      "sha256": "0bef9a425ede76490b992bcdf9ccb748553e55ccaaff2a2e6c944c96a30c2d57"
++    },
++    {
++      "path": "rows/ROW-2026-0098.json",
++      "sha256": "c7412f1d3594f85da52e2ac878f3ed7df6a8ce9ce299360ea9b1884fe98c289f"
++    },
++    {
++      "path": "rows/ROW-2026-0099.json",
++      "sha256": "494e28aa1df9154aeec5555a2aa338e7ecd85fb9527991b1ae240b239e1334fe"
++    },
++    {
++      "path": "rows/ROW-2026-0100.json",
++      "sha256": "974fced66751ab71aa326c9e2b39540c0aa6e1b935f25b20ad94247457b07540"
++    },
++    {
++      "path": "rows/ROW-2026-0101.json",
++      "sha256": "be38afc572cf768bff05738a677b0eb86a201d4a763bc43521530d9356004bd5"
++    },
++    {
++      "path": "rows/ROW-2026-0102.json",
++      "sha256": "b6491be717702021b1fa46bc45fd3431c1ec5a570a66b30aa693033627df9fda"
++    },
++    {
++      "path": "rows/ROW-2026-0103.json",
++      "sha256": "fbc17777ddd2f7a1b015653bb9cfd7b7fd48b3b06673f5e24ccf0afe10576c9a"
++    },
++    {
++      "path": "rows/ROW-2026-0104.json",
++      "sha256": "61af78e0d55a124e5aaa84700f8eac8159988ee34f4ef60024dc2b8185807275"
++    },
++    {
++      "path": "rows/ROW-2026-0105.json",
++      "sha256": "1b779bfa74e90906abe978c1e930a66b1893a321629ac3a124e4d083207b3099"
++    },
++    {
++      "path": "rows/ROW-2026-0106.json",
++      "sha256": "c27398eeddda8bf2cc1a1b1e0055233ee53a69b744f8fde6fb556d53ac544a1b"
++    },
++    {
++      "path": "rows/ROW-2026-0107.json",
++      "sha256": "f49db38736d8d4c6a8c37c2e7cc9f1e9d7fc0bbb1e2cb367f60fc96dba18aa20"
++    },
++    {
++      "path": "rows/ROW-2026-0108.json",
++      "sha256": "e2ad9c73f609a09f4ea31f77f5f08288535ddd1238668026d96018bab548bb42"
++    },
++    {
++      "path": "rows/ROW-2026-0109.json",
++      "sha256": "a9ceb62f7dd7c4f337927882526e5560c31370ccf49ad3d69b8cc7d607948ed8"
++    },
++    {
++      "path": "rows/ROW-2026-0110.json",
++      "sha256": "44defd073273ce983190bf10da1c9520a1499554529f8e6367bbd1d01f100902"
++    },
++    {
++      "path": "rows/ROW-2026-0111.json",
++      "sha256": "51cfb81abb31769a618e313ad229b82f49bfa4b4e3dd82e205c41538ab2a22d5"
++    },
++    {
++      "path": "rows/ROW-2026-0112.json",
++      "sha256": "7bf0179daa268419b1e86739a7a59e0815c305aeeaec1bff0c4453c01f5421b5"
++    },
++    {
++      "path": "rows/ROW-2026-0113.json",
++      "sha256": "e1a75fe12520da6b59739b3cd0e3107a8548d8d189daec846fd8b51a86ea72c7"
++    },
++    {
++      "path": "rows/ROW-2026-0114.json",
++      "sha256": "f27380b82b4849240ea81b069ac80a65af005dd9de571ff948377df804298c0d"
++    },
++    {
++      "path": "rows/ROW-2026-0115.json",
++      "sha256": "823b054e0c5f83d428e587d1a8c7778302d9716d6cd085e0034fa2b7fb9db3f6"
++    },
++    {
++      "path": "rows/ROW-2026-0116.json",
++      "sha256": "acf709de4b7bbcd648620feb6a249def6698dde45e1e9c422325f19ff4e1ece6"
++    },
++    {
++      "path": "rows/ROW-2026-0117.json",
++      "sha256": "f61b03263a0984123476ca723ff5586044089bbd81ba2f88a638cee209c03960"
++    },
++    {
++      "path": "rows/ROW-2026-0118.json",
++      "sha256": "b96d072efcaca2a70305c5efe34490f3011d21c3890e24b49cad847ac915ea04"
++    },
++    {
++      "path": "rows/ROW-2026-0119.json",
++      "sha256": "8fb8e677c49e0023097a9422e3887bb5a43e218d1547258d546c89e151f4b240"
++    },
++    {
++      "path": "rows/ROW-2026-0120.json",
++      "sha256": "3f65fa2ca97802bdd8a8d908c6cf94a692be41f23daee4612889a2fb8b54959d"
++    },
++    {
++      "path": "rows/ROW-2026-0121.json",
++      "sha256": "e59400c52b70edf07e39be28d1ca3062d3668822eb736e4b141e5f2d672f93ec"
++    },
++    {
++      "path": "rows/ROW-2026-0122.json",
++      "sha256": "56be2c1bd4a4b7a773b562c46c6f92c23af14b58a4858e4e0414eae4919fba00"
++    },
++    {
++      "path": "rows/ROW-2026-0123.json",
++      "sha256": "2cb64a5ff543633787ccab475ec78ffc3ecaa7218a50315cb41e1254bbda7145"
++    },
++    {
++      "path": "rows/ROW-2026-0124.json",
++      "sha256": "28b3c3d1f1ece58d460295c89d5c04527a27e8665d1f06e406560159d23a4132"
++    },
++    {
++      "path": "rows/ROW-2026-0125.json",
++      "sha256": "b767414961bfaec05ab0ed5f606a76036287703d32e0af1a8e53414deb0a423d"
++    },
++    {
++      "path": "rows/ROW-2026-0126.json",
++      "sha256": "26d230273a1558a92646cac943c55854fa4df0279226631b28d9f104777adaf9"
++    },
++    {
++      "path": "rows/ROW-2026-0127.json",
++      "sha256": "82b1661296d1b524a7d577852b7b702303df31bff2486519712eea7fb36c7bf6"
++    },
++    {
++      "path": "rows/ROW-2026-0128.json",
++      "sha256": "ee1facd594865522dc0d007e4680a91af67a708430427dab1a2ebe35f1372328"
++    },
++    {
++      "path": "rows/ROW-2026-0129.json",
++      "sha256": "541d2f4d62938cbbaf3d5977f3ea91c0cbe96ebe23983718a1e15efa47c61cc8"
++    },
++    {
++      "path": "rows/ROW-2026-0130.json",
++      "sha256": "268f3afb04eeccb0e849ced2d0c6b8cfddf4d8b2482ea107da4b0605e92c72a8"
++    },
++    {
++      "path": "rows/ROW-2026-0131.json",
++      "sha256": "fb61172b5cf2a160a9ac0f0ab830ac6e05405b9b86fcf6200f6921174ae04edc"
++    },
++    {
++      "path": "rows/ROW-2026-0132.json",
++      "sha256": "6002cefcf25b4d090dc5fdfd58b6cc7a3a37d42f6647371803e3d6dba95cdd01"
++    },
++    {
++      "path": "rows/ROW-2026-0133.json",
++      "sha256": "833d8ad709c6681a6211812d9fd8206f5eca617f61fe699f8c93c4c26966573d"
++    },
++    {
++      "path": "rows/ROW-2026-0134.json",
++      "sha256": "65d6fbbdcba7b40817b9072b6fe7b36b2e7843a82838e77871c05994e3f27723"
++    },
++    {
++      "path": "rows/ROW-2026-0135.json",
++      "sha256": "418b7260ba0f83611d8e90d133856c4e09cfb74a11e518dd95896f9fe3b490b9"
++    },
++    {
++      "path": "rows/ROW-2026-0136.json",
++      "sha256": "99054af863899d730a382edf312fdaf58684f2b27568ceab339395da482602ae"
++    },
++    {
++      "path": "rows/ROW-2026-0137.json",
++      "sha256": "501a8ac0b88f12abfe2c26296f9a554566d541c23ab753d432e0c17f59d0882f"
++    },
++    {
++      "path": "rows/ROW-2026-0138.json",
++      "sha256": "233786537154e1c534621adafc26ff9c16de0778e3977c47f7ba6ae3dbe3e2ec"
++    },
++    {
++      "path": "rows/ROW-2026-0139.json",
++      "sha256": "0b6c35cf0fe2b98a9ff20fee43e037b3bef8a9d3a17c0c26cc45c3d489e0364f"
++    },
++    {
++      "path": "rows/ROW-2026-0140.json",
++      "sha256": "f590bec6ade96c19ec2137b190cbe952bcaaef11a40bfecc64ba900818354ef7"
++    },
++    {
++      "path": "rows/ROW-2026-0141.json",
++      "sha256": "2f904179600a31f67faa05d51c31ad0247f0305417bb21f07efba28150cd4b7f"
++    },
++    {
++      "path": "rows/ROW-2026-0142.json",
++      "sha256": "51430f9fcece5219b0f0b934b5980cca43ee911746a5404cfae25aa58867efb6"
++    },
++    {
++      "path": "rows/ROW-2026-0143.json",
++      "sha256": "8974c4223c3c0fda8a679f9d08d9a1c7b6105b761f4531c715e239044038ac85"
++    },
++    {
++      "path": "rows/ROW-2026-0144.json",
++      "sha256": "6c29d589f9de4e853fa5ae2e6415acf99a2d42a1e78768606b669ecce53480ed"
++    },
++    {
++      "path": "rows/ROW-2026-0145.json",
++      "sha256": "48a259a1cfa120bbc16d823b168223e7350899b8f51e8b1c313741abee6c7984"
++    },
++    {
++      "path": "rows/ROW-2026-0146.json",
++      "sha256": "059ecfd23c3d725d1c8104aa2ece6228fa3da031df5f13abb9b8aec61b887a37"
++    },
++    {
++      "path": "rows/ROW-2026-0147.json",
++      "sha256": "f7c873ab5b992ada78ee97880e81e5f5d862403c4d5387574645e1e78d2579c3"
++    },
++    {
++      "path": "rows/ROW-2026-0148.json",
++      "sha256": "5e87cc0f3153732a1a4a0559c2028719c89789e785f48319fe4a281f2abd6b78"
++    },
++    {
++      "path": "rows/ROW-2026-0149.json",
++      "sha256": "9f3fcbd9a4ed6c21993f49930709636bb1a38f9d49337c95b8c404c9e70e48e8"
++    },
++    {
++      "path": "rows/ROW-2026-0150.json",
++      "sha256": "f0cb663f785619324a7d7124550c32cd980777d8829643b06c5afbc70c665d8a"
++    },
++    {
++      "path": "rows/ROW-2026-0151.json",
++      "sha256": "14272af55bf49db788fa514cf6dee88938d7c7f166db1fd57fecc47bcd0ef99e"
++    },
++    {
++      "path": "rows/ROW-2026-0152.json",
++      "sha256": "bf8c7ce86ffabc4cf88b61e88030e4f0642729b14188bcb8ea1dae762224a906"
++    },
++    {
++      "path": "rows/ROW-2026-0153.json",
++      "sha256": "8054a021ce9ce37b5598a486d2d51455e334c4342db10e0f8c043cb044b33807"
++    },
++    {
++      "path": "rows/ROW-2026-0154.json",
++      "sha256": "b3b88047433e767ea37107bcad97630e0edfa9e26de1d43f2c175bdb1a3a3c97"
++    },
++    {
++      "path": "rows/ROW-2026-0155.json",
++      "sha256": "3c517276e2bbbe4bb00995a6ab09945d4f2a31ae2fd5409f40b04dc6548f6c5d"
++    },
++    {
++      "path": "rows/ROW-2026-0156.json",
++      "sha256": "92b74e3bd06147ef9d867ac30dd4fee81b6f914d79dd2f7bfe5ca8c01d3fda48"
++    },
++    {
++      "path": "rows/ROW-2026-0157.json",
++      "sha256": "e96a7c36a3fa59909d9ef23e26f28ff5f420bcd9ae29b98acb8f7a7faee099e7"
++    },
++    {
++      "path": "rows/ROW-2026-0158.json",
++      "sha256": "63a9742c4f70e7f17fd994a572614382bd00b1945894b5ea2d2324005d2b50b9"
++    },
++    {
++      "path": "rows/ROW-2026-0159.json",
++      "sha256": "1f2182e44952fe5c8ce768b9fbb2e207f8d996e091e7af63b4c9dc936eb01086"
++    },
++    {
++      "path": "rows/ROW-2026-0160.json",
++      "sha256": "225cdb737c23050c2ef8249a495c9cc978562453a63da2a2e01f767a83df18b5"
++    },
++    {
++      "path": "rows/ROW-2026-0161.json",
++      "sha256": "b72c902f3a32712df5be1ff5f7f3c651f3b5f83554ed3bbb0010479300400ec3"
++    },
++    {
++      "path": "rows/ROW-2026-0162.json",
++      "sha256": "518a78f7f69cd295f17e75794ba3f5c449d552127ec4533d315326c25499f396"
++    },
++    {
++      "path": "rows/ROW-2026-0163.json",
++      "sha256": "163f169f52b73f068d6a1e636783adf9bf642ab63cbc7110bb5849e278fd65dc"
++    },
++    {
++      "path": "rows/ROW-2026-0164.json",
++      "sha256": "bc10e906a63e33f42a0e0b5012e9ad13452f80cac0949f6bae109ebd64f2bb13"
++    },
++    {
++      "path": "rows/ROW-2026-0165.json",
++      "sha256": "6fb0e407da638c03755b2e270b79bdd05231635914105bb0291cffbdd2d0c3ce"
++    },
++    {
++      "path": "rows/ROW-2026-0166.json",
++      "sha256": "1af58b4fd3369e106294ead72dbd844c83c1f8bf8b74dc98fddd86a754779754"
++    },
++    {
++      "path": "rows/ROW-2026-0167.json",
++      "sha256": "ef8e17e89e8f65b9ffd814648285fc0b902cb5181f38c879dade761f9667f7a5"
++    },
++    {
++      "path": "rows/ROW-2026-0168.json",
++      "sha256": "64350dac0ea18e0900a65383c2daf4876aad62a5742efe9a9308077af18dc958"
++    },
++    {
++      "path": "rows/ROW-2026-0169.json",
++      "sha256": "13f45dfef632c8415f920f98ea6cdfe9f999edea58a3c745e812ab4291271cf8"
++    },
++    {
++      "path": "rows/ROW-2026-0170.json",
++      "sha256": "a8de31fcb0687e5a8478f6a26ab78d0b110a85ca3e867891c67b15a6a4a371a6"
++    },
++    {
++      "path": "rows/ROW-2026-0171.json",
++      "sha256": "e4aff681f240a5ec7d552c6fad806ddc066aeab5f447e4ccce72baf9fc5b42ae"
++    },
++    {
++      "path": "rows/ROW-2026-0172.json",
++      "sha256": "bc9b6b85ac711a4afedd822fbbe2b1d872e08acb40b4cd20cb948b70c4e7f3b1"
++    },
++    {
++      "path": "rows/ROW-2026-0173.json",
++      "sha256": "1095fbfd9f01c355bdcfaa5bfd63ae1a9432c5378d0767c0d0ba48f854053e8b"
++    },
++    {
++      "path": "rows/ROW-2026-0174.json",
++      "sha256": "59b3ab6c3c0a4d95f089d2c1b0d1b2c8b90e73d58db07f9b9a22dee2885943d4"
++    },
++    {
++      "path": "rows/ROW-2026-0175.json",
++      "sha256": "673fa028c988c3df6dab139c51eb2d520f219a7236763885980a75fca02c3fa7"
++    },
++    {
++      "path": "rows/ROW-2026-0176.json",
++      "sha256": "285a4e635c45abfd4fdb64787038a06ba17b01b44f04b32fe53a57d1925c384b"
++    },
++    {
++      "path": "rows/ROW-2026-0177.json",
++      "sha256": "f368ed686cbdeb2226a9d6d0ac0b0bc47ca1420aaae55e86c361c00ca9a666ca"
++    },
++    {
++      "path": "rows/ROW-2026-0178.json",
++      "sha256": "0d9579389c338ebe5b64071c28af0cd83421082fd7a55abf1c13f4bd77786833"
++    },
++    {
++      "path": "rows/ROW-2026-0179.json",
++      "sha256": "287c8667fa71de227c33cf8544887d51fc61a0fa8c5e4fe3c827e83053fc738f"
++    },
++    {
++      "path": "rows/ROW-2026-0180.json",
++      "sha256": "3c03c940f2a181ce8a5a60a3e622f79f42effa2bace4bb877667e98879eb09a7"
++    },
++    {
++      "path": "rows/ROW-2026-0181.json",
++      "sha256": "623674d435405651c146c53e50f92f0f185f26711887d3a751ff0bf34cbfcf76"
++    },
++    {
++      "path": "rows/ROW-2026-0182.json",
++      "sha256": "0834a16f6a1f8e8c77c2937c4ada5ba8ba814942c47c724d1d61aeab8ac80eca"
++    },
++    {
++      "path": "rows/ROW-2026-0183.json",
++      "sha256": "782a2d520303b1597f56603b21e1685486dd88fadca132821f47a220125ec6d1"
++    },
++    {
++      "path": "rows/ROW-2026-0184.json",
++      "sha256": "906c5da51949024157e84cd9ecfff6ccd7d6cd130fed9cdfe522e03389db4601"
++    },
++    {
++      "path": "rows/ROW-2026-0185.json",
++      "sha256": "b64c313136a0bbd2617eaf4cc58688461646062beee12116565d8b140627206d"
++    },
++    {
++      "path": "rows/ROW-2026-0186.json",
++      "sha256": "f44659685becfa633f24c563bb28521bbc3c544cb731323599f2eac228b9ee21"
++    },
++    {
++      "path": "rows/ROW-2026-0187.json",
++      "sha256": "886866fcbec963f6ac0bc61ed8de7b98f56c421ea11263518a3e5491c20181dc"
++    },
++    {
++      "path": "rows/ROW-2026-0188.json",
++      "sha256": "18bc0fa8389498060fcec88fbfd517f65f7976fe9bb299a92832902a1af6856d"
++    },
++    {
++      "path": "rows/ROW-2026-0189.json",
++      "sha256": "b41e69bcff269b5125d38be64545ab406c0c50a6a4fffa935fbe0410799a9725"
++    },
++    {
++      "path": "rows/ROW-2026-0190.json",
++      "sha256": "e829db2e21d22b4f55b47bd1fea0e5103c22eb97f3f8a4879ccd9d849f1719ea"
++    },
++    {
++      "path": "rows/ROW-2026-0191.json",
++      "sha256": "6c7a7602eec27439bb45919e2fb338abe0583e5d06d389c026a46d34880a3ec3"
++    },
++    {
++      "path": "rows/ROW-2026-0192.json",
++      "sha256": "bab5d93be7e23f2d533eb445ab1ff19d09949f1b7acfe8ca67c5783595dc5660"
++    },
++    {
++      "path": "rows/ROW-2026-0193.json",
++      "sha256": "50758f8ee9b7c23e2fdc72b3fd536c016b2c0d41ec47b9f0a7cbf03a36ee1746"
++    },
++    {
++      "path": "rows/ROW-2026-0194.json",
++      "sha256": "7bd85e636ebec7ce36d1add9b010287fb87d710d2edf080b2357836d198521b7"
++    },
++    {
++      "path": "rows/ROW-2026-0195.json",
++      "sha256": "45d05e5669db5a6eaa55ad1a5e19da2c9cb22cb9a5aab8024664f642126b6712"
++    },
++    {
++      "path": "rows/ROW-2026-0196.json",
++      "sha256": "8206fab5bdb807603c31215f4b965e083d6b98e224d50e231dc7876fd766652b"
++    },
++    {
++      "path": "rows/ROW-2026-0197.json",
++      "sha256": "9a31a2ca862199749408cbbe654ab8f154560b614422ce21b9ffaecc760c19fe"
++    },
++    {
++      "path": "rows/ROW-2026-0198.json",
++      "sha256": "f140edf20d30808f89c9af146f7212f306a6643bbd38d6017d10817839966b43"
++    },
++    {
++      "path": "rows/ROW-2026-0199.json",
++      "sha256": "b64d7597e27de768dade724bb16db548cec2573ec7260eb86aee6ea99917069d"
++    },
++    {
++      "path": "rows/ROW-2026-0200.json",
++      "sha256": "0082bb7dcdeda902df729d7d1e5db88196c4ee9d2039ae32993a3352f7c3b743"
++    },
++    {
++      "path": "rows/ROW-2026-0201.json",
++      "sha256": "980fedd8b3d58197e1b160dfc7e4f72687f647c8995e804861868556c2af998c"
++    },
++    {
++      "path": "rows/ROW-2026-0202.json",
++      "sha256": "34ee2457bdf78686ca784fb1a39abe344c0a0741572a720cf50a01636c4dfbbd"
++    },
++    {
++      "path": "rows/ROW-2026-0203.json",
++      "sha256": "11f7971ad8db757182b54bfb9d6f02f2a962853d75c227c460aa8448a861dcd5"
++    },
++    {
++      "path": "rows/ROW-2026-0204.json",
++      "sha256": "8cf59521d412a72e3e2b75e0dcd20a20b9eebfbdd8db7a2b343605ec48d8cfe8"
++    },
++    {
++      "path": "rows/ROW-2026-0205.json",
++      "sha256": "218283c1e92df0e20510a7aa8de0198225dc11ee313dae2edd7033d7a6389937"
++    },
++    {
++      "path": "rows/ROW-2026-0206.json",
++      "sha256": "dc8bbdc6a8bba0bc9eadf9bc47bb95da900eb84d01985b31949db19412fc8a23"
++    },
++    {
++      "path": "rows/ROW-2026-0207.json",
++      "sha256": "74b61797ead052a205c53de68f8b4629f00c2ea64fc7b09abf703a5c0836fe68"
++    },
++    {
++      "path": "rows/ROW-2026-0209.json",
++      "sha256": "e3a8bcfa104d85d32d4e4858c2fe7e6c4920803531442d56569cf4e4bf6ee230"
++    },
++    {
++      "path": "rows/ROW-2026-0211.json",
++      "sha256": "479a58d8695847b0e53971178e38ea643f71da46a8e31e26f2b4b26819d9736d"
++    },
++    {
++      "path": "rows/ROW-2026-0212.json",
++      "sha256": "6c80b51baf250e39f743b3df02a037d5e3df78ebfc5c6eafe9bbec1d77268ae3"
++    },
++    {
++      "path": "rows/ROW-2026-0214.json",
++      "sha256": "97513667e3b58f06db4503c93980d093b566bea8a1dfc325fffd5006136ac63f"
++    },
++    {
++      "path": "rows/ROW-2026-0215.json",
++      "sha256": "c82461bda4836bc93b60e33878eac1ab72457345734151c0040ad0723a7c4a8a"
++    },
++    {
++      "path": "rows/ROW-2026-0216.json",
++      "sha256": "61ee158483c339f8c017a1874cdbdf5135adaa0b4b92d92ce1f20234b15a6b31"
++    },
++    {
++      "path": "rows/ROW-2026-0217.json",
++      "sha256": "19f24cc8ecd643fc699eda903be22aa3ea7a9d0b250b014284abd42523a63ce1"
++    },
++    {
++      "path": "rows/ROW-2026-0218.json",
++      "sha256": "d7c8fcbcfcac1f5a6be82b55ea4c1a7a140c7359e37df917d5d33f12a3ba9761"
++    },
++    {
++      "path": "rows/ROW-2026-0219.json",
++      "sha256": "99b0efa9f96dcef3536b64b95208050761965781bf6af29cf04e8dda78dbcec0"
++    },
++    {
++      "path": "rows/ROW-2026-0220.json",
++      "sha256": "0e8ee30a874991f6136a291ac3dc49864c3ea22152a6a506073ff3f284a8f21b"
++    },
++    {
++      "path": "rows/ROW-2026-0221.json",
++      "sha256": "5a25434bc86c0a289cef495438eaaf7ae15b4e807e87256cba0e4749f898225c"
++    },
++    {
++      "path": "rows/ROW-2026-0222.json",
++      "sha256": "60f5abcbc1da7fd15d7e296b4796f911d7cdb45f270612b5815366255a97746b"
++    },
++    {
++      "path": "rows/ROW-2026-0223.json",
++      "sha256": "5c5dee19240d7b51c387d86d72e7ed529675a8d02a6e4aa41a20bc7bef957aa1"
++    },
++    {
++      "path": "rows/ROW-2026-0224.json",
++      "sha256": "e546ac4d9d077a6f542b7c40eaa1d810bef310f401a2a26cb483b6d8365fefe1"
++    },
++    {
++      "path": "rows/ROW-2026-0225.json",
++      "sha256": "7d8f558ae19d3217b6be5ac02b12d9c3183b538f3a170e8179730812d926e550"
++    },
++    {
++      "path": "rows/ROW-2026-0226.json",
++      "sha256": "ef6351034c7411f5e220ff0a61294a8acafd122fe4f3d819b659b6c3ebf89b36"
++    },
++    {
++      "path": "rows/ROW-2026-0227.json",
++      "sha256": "59d9e87a5efd07296b8a5be5e59532874ffec00f3698ed28a631a90bdc900387"
++    },
++    {
++      "path": "rows/ROW-2026-0228.json",
++      "sha256": "0a830536471711b824ed133051e72f1023292d201a839f57dade55442b228444"
++    },
++    {
++      "path": "rows/ROW-2026-0229.json",
++      "sha256": "d380a35e9780f80af91b1e23bdda259b3e1ee39fc1da9121cc17b0b93abbe270"
++    },
++    {
++      "path": "rows/ROW-2026-0230.json",
++      "sha256": "cde52471ca1226ada8138a05b174f749085ec15f2c7a527d3e8948b970ea60c7"
++    },
++    {
++      "path": "rows/ROW-2026-0231.json",
++      "sha256": "2a0d5ad4751986f8cdbf98c8916482a4f14ad22c6fe135d4a46c08b89dd1c37d"
++    },
++    {
++      "path": "rows/ROW-2026-0232.json",
++      "sha256": "5b599a2659af944749a6b3b67fc78f11be68f900c047e4b1d226592fa1d1f494"
++    },
++    {
++      "path": "rows/ROW-2026-0233.json",
++      "sha256": "a010baecf3244196fdb0ebc4f9288610cbbd015c5b8e24618c589ce168704f91"
++    },
++    {
++      "path": "rows/ROW-2026-0234.json",
++      "sha256": "84c50ad7988759096f6caf30d968fa19e8cc178bd4a89b8b47568fe55be6c7ec"
++    },
++    {
++      "path": "rows/ROW-2026-0235.json",
++      "sha256": "ea075d760af8d01db4485d6a2e6087ffa5b7e0b4c8c6a6084ea2568bf1ea37fb"
++    },
++    {
++      "path": "rows/ROW-2026-0236.json",
++      "sha256": "472ab6efc12849ac3d7c179ca36eaf00192fab8152643091159f6b774103aedf"
++    },
++    {
++      "path": "rows/ROW-2026-0237.json",
++      "sha256": "e07277b4792bf4d744fb8eba6e7a2fc004464d971972e587d2a3c18f1fe43575"
++    },
++    {
++      "path": "rows/ROW-2026-0238.json",
++      "sha256": "4b89a7cbe65595782166f5512ec3a84970bc160293f46d9a2c36e7b7499d326f"
++    },
++    {
++      "path": "rows/ROW-2026-0239.json",
++      "sha256": "05f5ad36d7549bbaaabaf9d8c4cc514885071f42088c7a663b90036e5903b8c5"
++    },
++    {
++      "path": "rows/ROW-2026-0240.json",
++      "sha256": "3178fcd89affb18209b0303ac227a99cbbb9ea6368059655fa411bfda5d4de78"
++    },
++    {
++      "path": "rows/ROW-2026-0241.json",
++      "sha256": "4a342565598960014ec1da9a47b4d401bbab227d5e673895e427c06616318cb1"
++    },
++    {
++      "path": "rows/ROW-2026-0242.json",
++      "sha256": "08ad11c95cf2964b4dbb3ffaa9869911b3731772f49a27816d6265748304a818"
++    },
++    {
++      "path": "rows/ROW-2026-0243.json",
++      "sha256": "e6bc6067ebfae5f636a13b8ef02e6aef73f2716ea2012bcaadb6d19df093d973"
++    },
++    {
++      "path": "rows/ROW-2026-0244.json",
++      "sha256": "89b1a9fa88fc6282e41ce6fec713e35fedcaa24d01821a347fc987ceb3b34093"
++    },
++    {
++      "path": "rows/ROW-2026-0245.json",
++      "sha256": "c1278c481183c33dfb13a91f4fcaabed520892cafa6e0f8b30bc0834c9c0517e"
++    },
++    {
++      "path": "rows/ROW-2026-0246.json",
++      "sha256": "9e1f218dcd5a3a574a34e39202c5811259661e9d5de1655877f7b57161f02d01"
++    },
++    {
++      "path": "rows/ROW-2026-0247.json",
++      "sha256": "9a85da409cc8ecd08cdc6c8d22b0104e1dae9e3e978234fe9944a6212cb6e52a"
++    },
++    {
++      "path": "rows/ROW-2026-0248.json",
++      "sha256": "b3e74d4d5782a6cdea3a28fad8928795762ea1f4d66312d31e2948ea1f190c41"
++    },
++    {
++      "path": "rows/ROW-2026-0249.json",
++      "sha256": "cd6c0cb6f9656a885f1931a2c9790e1591f898eb48f19e31cacf9ffb415ab5b7"
++    },
++    {
++      "path": "rows/ROW-2026-0250.json",
++      "sha256": "f6a27dd0a07fa286c4fd531c2ec7b5e114658c37ca1ac43bc9bded8aead72992"
++    },
++    {
++      "path": "rows/ROW-2026-0251.json",
++      "sha256": "ae15b20369e8af3d20626e9dc8436b473042c20748817b9f66f65ff886f390e8"
++    },
++    {
++      "path": "rows/ROW-2026-0252.json",
++      "sha256": "3524f56e16186844ca48afd873c87fd7cebf31dac08c743f1de25bb90ddc5392"
++    },
++    {
++      "path": "rows/ROW-2026-0253.json",
++      "sha256": "42f3bfc90f71baf469b332fb635253543478fb1976adb0168aec4fe22aa590e9"
++    },
++    {
++      "path": "rows/ROW-2026-0254.json",
++      "sha256": "2cae94690d42a502e09c58171987af6a202fc739a800f5dde7f9417127c23cbe"
++    },
++    {
++      "path": "rows/ROW-2026-0255.json",
++      "sha256": "90d70d1e988ec1ddd48f7e28d28e3aa1dca60c693cf9ddb9b9ea181c75ffd3f7"
++    },
++    {
++      "path": "rows/ROW-2026-0256.json",
++      "sha256": "0b604b3f58242ae8eca461d7a46d45acdf87399a01ca15221b1e13d53637575a"
++    },
++    {
++      "path": "rows/ROW-2026-0257.json",
++      "sha256": "723112963fbb4629e0acb1182e40e275d0a02cb054e4dd974fcf76e749a25faa"
++    },
++    {
++      "path": "rows/ROW-2026-0258.json",
++      "sha256": "5ef1b459489d64d5319ed70dce8d8798e71c81c7a92719ec5ff450f95cbf92fe"
++    },
++    {
++      "path": "rows/ROW-2026-0259.json",
++      "sha256": "079d6385ce25a8cbf628a0d572a65cf9600c696f19ee2f3be4cbb187fbc53256"
++    },
++    {
++      "path": "rows/ROW-2026-0260.json",
++      "sha256": "aa88b17cf4257c4e8a7fb43ca29efe53414995f498b30cadd6a924c2cf7959bd"
++    },
++    {
++      "path": "rows/ROW-2026-0261.json",
++      "sha256": "0b1c3a2bc578ed4f3e2dd70e4d8d704d6abfc2bcd309f8b108bc593b21fa7059"
++    },
++    {
++      "path": "rows/ROW-2026-0262.json",
++      "sha256": "751a9a978773e999c10815dd66bccf3fa1fe265c8ce82cf296e3b507a08e96d7"
++    },
++    {
++      "path": "rows/ROW-2026-0263.json",
++      "sha256": "b8ffa7b19104e4b3b22e2178a05cb8b2e0612836e7fddd2f94b94e10ffcf097e"
++    },
++    {
++      "path": "rows/ROW-2026-0264.json",
++      "sha256": "b25602e885075124f31abc540c91c91d8acb664c1e508112a5623b36a581f021"
++    },
++    {
++      "path": "rows/ROW-2026-0265.json",
++      "sha256": "de11a16a7a6453a91bbc89c388efe88927ebcbe77d43496f28d3eb164ee3ad16"
++    },
++    {
++      "path": "rows/ROW-2026-0266.json",
++      "sha256": "6e0e1b7bdfce9db701874438926b5e204a8210253fa465564a1cfbb1a17cd4e7"
++    },
++    {
++      "path": "rows/ROW-2026-0267.json",
++      "sha256": "9a5ab09479e5d490fa2a5c1ad5cc95da2acac817046dd9772b780020fe214a8a"
++    },
++    {
++      "path": "rows/ROW-2026-0268.json",
++      "sha256": "7abe52eeb1a3edade17d7b4a428545b7391dd781955f0cd338020780613a9db8"
++    },
++    {
++      "path": "rows/ROW-2026-0269.json",
++      "sha256": "51d3db3abb2d90495771f12b2b4503a788feaf4ddad7403c3539c7796eb58af4"
++    },
++    {
++      "path": "rows/ROW-2026-0270.json",
++      "sha256": "5946df0f3c68264766a494f9f96bf3ebc493bedc16671eec99ac697fb09d1eef"
++    },
++    {
++      "path": "rows/ROW-2026-0271.json",
++      "sha256": "5fcdea6fda96bef37ce759738c5f30f89d0bb379ee630df866808e302ebfe0da"
++    },
++    {
++      "path": "rows/ROW-2026-0272.json",
++      "sha256": "ba0c7ebbbafca5a782388b3b50311f658751ff1d1251ee30c38b3722f459fd7d"
++    },
++    {
++      "path": "rows/ROW-2026-0273.json",
++      "sha256": "e6652215e6c14c4e57954e3f8a82d3b3ef57a4d6de310c0fa76ddfe76090ebb3"
++    },
++    {
++      "path": "rows/ROW-2026-0274.json",
++      "sha256": "0392ceb7081e11469fef00aa31d8fcb5581b3b8ded91cadd69868554ad5404ac"
++    },
++    {
++      "path": "rows/ROW-2026-0275.json",
++      "sha256": "736376fe8569370e2c383590b5ddb94f1aafe78a2f4610ffaf3a8562552b6d6c"
++    },
++    {
++      "path": "rows/ROW-2026-0276.json",
++      "sha256": "f85bdb5868a149482cfb4e9ab4e27a19aa2ced87ad0441f6b22b22ffc7d113ca"
++    },
++    {
++      "path": "rows/ROW-2026-0277.json",
++      "sha256": "3cb5ed21815ca300b2ad114e174e2c3334015dadcfb6098f6e227a2aae26e572"
++    },
++    {
++      "path": "rows/ROW-2026-0278.json",
++      "sha256": "3433bb790a8fe6c26a7173ba47321ccf9b601aebb6e1746fb596b79de32aa1ea"
++    },
++    {
++      "path": "rows/ROW-2026-0279.json",
++      "sha256": "99b599b2a13fde969cb64c7a1f4bbf924bda58c94a671e1093aa73b451ba2d40"
++    },
++    {
++      "path": "rows/ROW-2026-0280.json",
++      "sha256": "82d937c94335b6fa776d75ccc630b715af0c01abe7a92cee1752400383e8f3c2"
++    },
++    {
++      "path": "rows/ROW-2026-0281.json",
++      "sha256": "bf88db1d0c4138bc985f8991fac374240f39e341144b6d3a6e034c0cba9ba41a"
++    },
++    {
++      "path": "rows/ROW-2026-0282.json",
++      "sha256": "d86be151ce015d159f013ea5e3ea6fb4f6aeb7a3770428ca53d0c76f7f16666c"
++    },
++    {
++      "path": "rows/ROW-2026-0283.json",
++      "sha256": "0671f7f46bcf5788001676ecb80226ffb73d66ee1844d48394fc235c14973606"
++    },
++    {
++      "path": "rows/ROW-2026-0284.json",
++      "sha256": "a21e441f8f4c27a803b468129d170a66cc0c2c62053b90a796196b6323de896a"
++    },
++    {
++      "path": "rows/ROW-2026-0285.json",
++      "sha256": "725e07858f13c29b25aaf08d217c49fae38262c608ed4c3ea12d7e8a872f92a3"
++    },
++    {
++      "path": "rows/ROW-2026-0286.json",
++      "sha256": "1f3e19337256a03760617610c56b9e323c8dc49eeb19eb88a9e65242fe4784a6"
++    },
++    {
++      "path": "rows/ROW-2026-0287.json",
++      "sha256": "2dd8cac18fe26d1ef9c3aad0e0d4af54374bd25a1cf31ad23176474bbb88b7b7"
++    },
++    {
++      "path": "rows/ROW-2026-0288.json",
++      "sha256": "916e69cabd379fcd6b383a876c377e87a9e08d36c5dc69f4de77a7a9ee1d5c59"
++    },
++    {
++      "path": "rows/ROW-2026-0289.json",
++      "sha256": "1f5296dc8235fc8887e3cf705127397ed02de340c02af2fe9c29dc7740ca11b6"
++    },
++    {
++      "path": "rows/ROW-2026-0290.json",
++      "sha256": "5b4a4ab032318ec18a47535c037793600cceeed5a667c3d945a731ea947885f6"
++    },
++    {
++      "path": "rows/ROW-2026-0291.json",
++      "sha256": "ad2b511d68534fa08191f02dcc1f6e1a5318813f5f30dfad91e772d0bc830d05"
++    },
++    {
++      "path": "rows/ROW-2026-0292.json",
++      "sha256": "647f5c3edd69b0201e780c506ecba748d75cda3e630394cf09754b9d9f237e9e"
++    },
++    {
++      "path": "rows/ROW-2026-0293.json",
++      "sha256": "2c2b99162bded5cb1e01de0cd064d97758c969eae5c2d47e32489ebea1057218"
++    },
++    {
++      "path": "rows/ROW-2026-0294.json",
++      "sha256": "722318f5c242f06302c3578c2692f7954e52d5f41313a3769c5fa3a032c77a0d"
++    },
++    {
++      "path": "rows/ROW-2026-0295.json",
++      "sha256": "1036c84bb66ad39a8adbb8d2456567f52ddc5bb5f67b6a07532b3c6f1c71e2a8"
++    },
++    {
++      "path": "rows/ROW-2026-0296.json",
++      "sha256": "b168e842dab7a7244166df9a1a9ebe8996c7017645b5fb29bc1c33a859cfe3a3"
++    },
++    {
++      "path": "rows/ROW-2026-0297.json",
++      "sha256": "3bd336f3b726a42d7c12f9dd1360781d93a15d14a42ec7326996b9ef785c2d36"
++    },
++    {
++      "path": "rows/ROW-2026-0298.json",
++      "sha256": "86007b3d6c79dba02a1b7ca3cdb9849b168c9c1f57a567bb0c47f731d5df147a"
++    },
++    {
++      "path": "rows/ROW-2026-0299.json",
++      "sha256": "7fe816f15a4f9a2e900ea77fafa8762831b711533e6b30689673ef008e7528c8"
++    },
++    {
++      "path": "rows/ROW-2026-0300.json",
++      "sha256": "da8f01b5b9b917830acd6bac6888324ef96c9552ae18dd64489514483366204f"
++    },
++    {
++      "path": "rows/ROW-2026-0301.json",
++      "sha256": "2683594b7d11de8b357145abaf7cd2dcc86e9cd7c76e821534b9377d85ff0cbf"
++    },
++    {
++      "path": "rows/ROW-2026-0302.json",
++      "sha256": "22931278071cd62fa28eda0a9d5c94727fbc96df6c0d5d903b945a1b2a0b8994"
++    },
++    {
++      "path": "rows/ROW-2026-0303.json",
++      "sha256": "b0db4be5b11a6d6384766798d905a308884a4173e12c22bff3f098ccbc76c3d8"
++    },
++    {
++      "path": "rows/ROW-2026-0304.json",
++      "sha256": "ac5bc4874f404117d07cab6b5c3c403fdd5d145697e109e9b59852c21621086f"
++    },
++    {
++      "path": "rows/ROW-2026-0305.json",
++      "sha256": "43c8234a1a15cefdd3e22131c64bd3badda8839d4d6b99377127df94517eaf11"
++    },
++    {
++      "path": "rows/ROW-2026-0306.json",
++      "sha256": "548f0c4253766095f799f8858f749996dbeb752efc52165c53e3ef3a3be2da5c"
++    },
++    {
++      "path": "rows/ROW-2026-0307.json",
++      "sha256": "0a8d90c0a43d475b0534ecdf1565593c1800aa6522db644be167b37d9f00ff46"
++    },
++    {
++      "path": "rows/ROW-2026-0308.json",
++      "sha256": "efee03a3218c06d3d15bae1beca02fe8e19beea0d9015f78d83f7e2855006c80"
++    },
++    {
++      "path": "rows/ROW-2026-0309.json",
++      "sha256": "44db7b39fbcf9f6f9f677594b5c8c0d29aaa3a417fa702aec33b5f4ab7040589"
++    },
++    {
++      "path": "rows/ROW-2026-0310.json",
++      "sha256": "a7822c16e3620e2d350bbd31afadd68d9996dedebb00e4ee9a5f364d6a8e1e8c"
++    },
++    {
++      "path": "rows/ROW-2026-0311.json",
++      "sha256": "8d8aecc1b7b4413ede147bc5541e7311070a1c374ebb3080e234b96c81a380d0"
++    },
++    {
++      "path": "rows/ROW-2026-0312.json",
++      "sha256": "5ec06f59a818d7263fb131fbc9d127872a36053b9d86a31f90ccf92ada917d7a"
++    },
++    {
++      "path": "rows/ROW-2026-0313.json",
++      "sha256": "07849d638922e62f23d1c246771711eb2003c0beed0943e9adb625798390bc9f"
++    },
++    {
++      "path": "rows/ROW-2026-0314.json",
++      "sha256": "e0730267d26675697fc0dbe028eea8a8bc687154f963edc019f0c32576e3b670"
++    },
++    {
++      "path": "rows/ROW-2026-0315.json",
++      "sha256": "0fb9d30882213ba8cb9ae2d2f1191262a6122d9fdf1c836d6ba75f42e2dec408"
++    },
++    {
++      "path": "rows/ROW-2026-0316.json",
++      "sha256": "35055cec68ead7933baef8aac50e20ac057c70ad1561d4d000931acddf86fc1f"
++    },
++    {
++      "path": "rows/ROW-2026-0317.json",
++      "sha256": "ac0a7ca53bc460b1826710fb13526d4c45b1bbcc7bc797f5287f6f35d5025ab0"
++    },
++    {
++      "path": "rows/ROW-2026-0318.json",
++      "sha256": "d262536bd34a794f84abfae8f29e41906992f81b2b386a2be59a426b4ba7c124"
++    },
++    {
++      "path": "rows/ROW-2026-0319.json",
++      "sha256": "6646bfe12890468aa66b1a5d240c4dd2b584ca71ec51f205e3fbd440a6b3110d"
++    },
++    {
++      "path": "rows/ROW-2026-0320.json",
++      "sha256": "ac74dad4cf633622a15a7745b6c0836425107781369c337f81ad37a199ab797e"
++    },
++    {
++      "path": "rows/ROW-2026-0321.json",
++      "sha256": "3715412ae43999c0c68a7d33c6bc912e10755ab0763476a25a13033856b84280"
++    },
++    {
++      "path": "rows/ROW-2026-0322.json",
++      "sha256": "17e032cc7fd080ef2b44728fd0ccc8101173889969d56188ef57ec1ebc4663cb"
++    },
++    {
++      "path": "rows/ROW-2026-0323.json",
++      "sha256": "20474a476b703e699344ddbb7884d2c1b29d86b7ec782a7c2d6472ed0531df11"
++    },
++    {
++      "path": "rows/ROW-2026-0324.json",
++      "sha256": "32e0c59707ac25316973cf328402ce46dbbf1f219f74380995e02fa742ffb601"
++    },
++    {
++      "path": "rows/ROW-2026-0325.json",
++      "sha256": "70ab546c2c4c8129568467eda4fd0acd37f87f8573b61bd9c0028ae0bd6612e8"
++    },
++    {
++      "path": "rows/ROW-2026-0326.json",
++      "sha256": "9eaac53e2bb7f2a2fe4793324672ab754b0fd5aad07ebbc80ddd8b4f1eab427d"
++    },
++    {
++      "path": "rows/ROW-2026-0327.json",
++      "sha256": "2acfe0013002c56fcc713aa0020c017ad1d1a263dcd18727d3396ca4e4fe65a5"
++    },
++    {
++      "path": "rows/ROW-2026-0328.json",
++      "sha256": "fc887fe6ba96bc4da40a1fdddf34383466762da9945720543e636698d308c2a1"
++    },
++    {
++      "path": "rows/ROW-2026-0329.json",
++      "sha256": "1afda8c33d416b095ff5d5d7e4c7ef197fce5be41e26179b9f90b08ab523e0aa"
++    },
++    {
++      "path": "rows/ROW-2026-0330.json",
++      "sha256": "eee3be93f45aea539a94064aa8230cef00b25ecbf39484a6d636e412477c6e1a"
++    },
++    {
++      "path": "rows/ROW-2026-0331.json",
++      "sha256": "6382cffb64e608800a4e0eeae36875c66e1cabf2a10d78ff50c60036e9494cbb"
++    },
++    {
++      "path": "rows/ROW-2026-0332.json",
++      "sha256": "4e62a39a2b61c1b5f1f8b6ae921ab093a5f50a4c2169a7c4557fb4574de02a5b"
++    },
++    {
++      "path": "rows/ROW-2026-0333.json",
++      "sha256": "571f1a65438495ca8df2ae9db35ea3536f5deb0f1a2993dec889fee5e1eab98e"
++    },
++    {
++      "path": "rows/ROW-2026-0334.json",
++      "sha256": "ec70e6c41f579c08a2309b7f04c5ae9e7f31225fac1642bfde2e9f3ce8c5023a"
++    },
++    {
++      "path": "rows/ROW-2026-0335.json",
++      "sha256": "00dfc3ae69007825418d0cd3c31ca4a2dddfd052ecf4ef4e9bca95b44927995a"
++    },
++    {
++      "path": "rows/ROW-2026-0336.json",
++      "sha256": "e6ada62716e73fb2b3d4d02179a5018a39a9f4546a8c3a2764c091e3094df5ef"
++    },
++    {
++      "path": "rows/ROW-2026-0337.json",
++      "sha256": "13332b60ceba782fc25f856cc509cc20a7ca6406d6ec86099c2d6de96706c42a"
++    },
++    {
++      "path": "rows/ROW-2026-0338.json",
++      "sha256": "872443e5c1196214d9b5cf53c9603f014557436fb3084dadb6f9b4a82d789748"
++    },
++    {
++      "path": "rows/ROW-2026-0339.json",
++      "sha256": "639a9c5cf7ca940af1d15534563079d3d3162dd7260e30b059d94d938f45ed53"
++    },
++    {
++      "path": "rows/ROW-2026-0340.json",
++      "sha256": "e8be27a609c05e959297cf930d5c3f672f5bebf0b500f9a31727be59aa22bf80"
++    },
++    {
++      "path": "rows/ROW-2026-0341.json",
++      "sha256": "f61e401a4958401620e4b201a8ec2b7839f4fa324ab2dcadecfaaa2a2c2bcde4"
++    },
++    {
++      "path": "rows/ROW-2026-0342.json",
++      "sha256": "de8f1222c92e070e676f4a908ff4add88a45760425e1152bfb27c30a388d69b6"
++    },
++    {
++      "path": "rows/ROW-2026-0343.json",
++      "sha256": "e447e7362dc0237ef3065df5bed7299384c4325e6524d5680d6c2060663ccea3"
++    },
++    {
++      "path": "rows/ROW-2026-0344.json",
++      "sha256": "291b854348f2630a8628e0860b53b24f3c5a8656a286647686025cd5b106ff21"
++    },
++    {
++      "path": "rows/ROW-2026-0345.json",
++      "sha256": "4dea07c8eba3fa6750f0867614195e06550f8ab6d73546fb086494fe8677c9e6"
++    },
++    {
++      "path": "rows/ROW-2026-0346.json",
++      "sha256": "a7b13ca00f23114c1db2c026f268df9b6f59d3febb148b6d3eb8c62e81a349b4"
++    },
++    {
++      "path": "rows/ROW-2026-0347.json",
++      "sha256": "de8b312f9611ecdf60d77538696babed5f26a558344770429ecf4efdc22c31cb"
++    },
++    {
++      "path": "rows/ROW-2026-0348.json",
++      "sha256": "ccf863e71b0c0a21c30250bd9f497cbd9182e322fec402520986a9d66282accc"
++    },
++    {
++      "path": "rows/ROW-2026-0349.json",
++      "sha256": "9b7da15e503b4063bb05d6f73957aad0561c60e705081317d08cff818be6191b"
++    },
++    {
++      "path": "rows/ROW-2026-0350.json",
++      "sha256": "0b72c807c4c1c553f787a33e674b02cfc29c157645a4a4884248a4c4737679b5"
++    },
++    {
++      "path": "rows/ROW-2026-0351.json",
++      "sha256": "720bbe251ccf759e3f0a1bd12a1ac7681d8579fd637f787fc52644297972e979"
++    },
++    {
++      "path": "rows/ROW-2026-0352.json",
++      "sha256": "f8c496dc97d56da8c279946af8984df0a7aba401d3ae547764325fbd35b2d3fe"
++    },
++    {
++      "path": "rows/ROW-2026-0353.json",
++      "sha256": "75cf8c1cbba7ea864ebcfd41769aff4098f1fa333884813de15bafd5c8393fdb"
++    },
++    {
++      "path": "rows/ROW-2026-0354.json",
++      "sha256": "4a1dcc3f2fbede45b16d2e693c9324fb8d6a2b18cce35ec52b3c580a7d112dcd"
++    },
++    {
++      "path": "rows/ROW-2026-0355.json",
++      "sha256": "1c108f02210f3f97cd7c5ed3a62183e431fb5491c7a45685146c98ddd691795b"
++    },
++    {
++      "path": "rows/ROW-2026-0356.json",
++      "sha256": "62dfc1fbdca2f5e7c2f336e35f05f29b9419ebb45eba8f22da93864bee3f2997"
++    },
++    {
++      "path": "rows/ROW-2026-0357.json",
++      "sha256": "59a73d7bcf02de52dd7286d4cf05d74ce8f5338052ddd72fc8f2fd52cb20a30b"
++    },
++    {
++      "path": "rows/ROW-2026-0358.json",
++      "sha256": "1ded79634166ae44964d33eca6f97b9fbe55da17377500c546fb9139a33f27ef"
++    },
++    {
++      "path": "rows/ROW-2026-0359.json",
++      "sha256": "1b824902f50b71fd06a11576a6a01fd7e7db487d784a21683e1f0cfdc392de7e"
++    },
++    {
++      "path": "rows/ROW-2026-0360.json",
++      "sha256": "8821e3a8f3b019c43a3425bf7b7d06486394f8c22b37342ce2930c2648c7ea1c"
++    },
++    {
++      "path": "rows/ROW-2026-0361.json",
++      "sha256": "3cc98abec4076cb2c1bef9989b62c537550d62cf87549dd06fe8036ccdfe94bb"
++    },
++    {
++      "path": "rows/ROW-2026-0362.json",
++      "sha256": "6d817a81d39476494400427543b88b786e4c9567f06ec3828926c83ec2f212f1"
++    },
++    {
++      "path": "rows/ROW-2026-0363.json",
++      "sha256": "04fff233bc4782a76925dcd027c658f66bff308658abe97cd95a2c1b57fda5dc"
++    },
++    {
++      "path": "rows/ROW-2026-0364.json",
++      "sha256": "7efef893e07830b919c10baa8533b2b288ef7e7bff40aa0c6ce5abe63bcd59aa"
++    },
++    {
++      "path": "rows/ROW-2026-0365.json",
++      "sha256": "2ff3a09cafc4222e3518e8a3be41d6419e537a2165c98b11574c867de0feaf59"
++    },
++    {
++      "path": "rows/ROW-2026-0366.json",
++      "sha256": "71f54856f8bb563fb4d9caf9fc5993bf15b20a558f61120338f71abe93b647dd"
++    },
++    {
++      "path": "rows/ROW-2026-0367.json",
++      "sha256": "5573a6c2c8fb1c1b3b80c7b964235a1b323f1b0cf9976cfcbb3409e7dace8b01"
++    },
++    {
++      "path": "rows/ROW-2026-0368.json",
++      "sha256": "bf2ff9e53ca6a3b88d36af7e4d7a1a981c153d7760f7c1c85ac4a690441e9738"
++    },
++    {
++      "path": "rows/ROW-2026-0369.json",
++      "sha256": "5bb68d7af1f0551fb5aa706880b7ebf7a7180ae066c00ca51bebfca82d5b6844"
++    },
++    {
++      "path": "rows/ROW-2026-0370.json",
++      "sha256": "bfd02c3623d9cd781d394df55715a793bb12c043871615e0b2ce7e7905419798"
++    },
++    {
++      "path": "rows/ROW-2026-0371.json",
++      "sha256": "6e69767c7f8d824c4459fefafce202b5610ce39885e993e682451f644a2eb773"
++    },
++    {
++      "path": "rows/ROW-2026-0372.json",
++      "sha256": "06f8fd1f701d9b2531391f7df2d199b504de93ae1e875c508b72adb6e42f6289"
++    },
++    {
++      "path": "rows/ROW-2026-0373.json",
++      "sha256": "d269f2890b1f8e6afd6eb41589f16bf32729b9789a2c6ce9ff4502f15a7d678f"
++    },
++    {
++      "path": "rows/ROW-2026-0374.json",
++      "sha256": "6e14a5a92c085709104e1bec0a13319fbb6fa5d7007fbfd63e981cbeab7e7bd3"
++    },
++    {
++      "path": "rows/ROW-2026-0375.json",
++      "sha256": "a845b76ad703e92e2b204c690363af4eb75316c07116fb51b69b10d26c5351c9"
++    },
++    {
++      "path": "rows/ROW-2026-0376.json",
++      "sha256": "1d114269983bddfc0891219e5f2bb499c09e56234ed3f569fd208eb10b7d26ac"
++    },
++    {
++      "path": "rows/ROW-2026-0377.json",
++      "sha256": "4a86a0102f7968b08bf6fa7411c0f16746b67f5805dc6a13abaa3f9b77aff00b"
++    },
++    {
++      "path": "rows/ROW-2026-0378.json",
++      "sha256": "f08746a68befc833552c310fcbf783dbdbe2e78204dcbe1e0d1036200dc73942"
++    },
++    {
++      "path": "rows/ROW-2026-0379.json",
++      "sha256": "dc8357dc27dc64cacb0bba520232f575b8be9d6cd89a986e3a7630a3665b9d19"
++    },
++    {
++      "path": "rows/ROW-2026-0380.json",
++      "sha256": "f36593523a7d9e7db28afc5ebedcd4e1937a320d07f30444a64d8ab3ff618db2"
++    },
++    {
++      "path": "rows/ROW-2026-0381.json",
++      "sha256": "abf903009aa1e9086cc4cb685bb7f343aaa8e2185c9d7595e7dced054f1fc1d5"
++    },
++    {
++      "path": "rows/ROW-2026-0382.json",
++      "sha256": "17713710b53fc9e8c177296654465152a9cf98257a6176cd53d742764a69a6e1"
++    },
++    {
++      "path": "rows/ROW-2026-0383.json",
++      "sha256": "0d3afbafd7b1a8255f9c523648598d58422b9826c79ca1ca6d99a80b0fb04a9d"
++    },
++    {
++      "path": "rows/ROW-2026-0384.json",
++      "sha256": "e16414daa70db7a4725bf953fcd5e91ee5dcb0c6c52fb98c979122b0c0fc3e28"
++    },
++    {
++      "path": "rows/ROW-2026-0385.json",
++      "sha256": "e2b9f8fe95e5e6b6859667d44cfc97415487f36034a8903da22548468c1409ca"
++    },
++    {
++      "path": "rows/ROW-2026-0386.json",
++      "sha256": "340c187b9b05a49fb624ef36de298a06dabacbcb42ad2e769d867d28f284d24b"
++    },
++    {
++      "path": "rows/ROW-2026-0387.json",
++      "sha256": "3cc2416b0a14d2517f026606d6b65bef26cc2f9ecb1a20c9557ab37658c10828"
++    },
++    {
++      "path": "rows/ROW-2026-0388.json",
++      "sha256": "76ef2578eca00b04fae884137514958b280ae2bbd954d5d59d0873198af5ee03"
++    },
++    {
++      "path": "rows/ROW-2026-0389.json",
++      "sha256": "b30b64135b19f5976c369909a655c3e489e05a8cbd30db81105f6341163ea4bc"
++    },
++    {
++      "path": "rows/ROW-2026-0390.json",
++      "sha256": "9dcc72a7d216e5395da682c93062f12b656be1871617c65aa2a7ced9103d9494"
++    },
++    {
++      "path": "rows/ROW-2026-0391.json",
++      "sha256": "68545856d93d9fabf7f6a5615ac32a5ddd8079bcfa27302af0079fbd4de78f70"
++    },
++    {
++      "path": "rows/ROW-2026-0392.json",
++      "sha256": "7231bfc4f88eaf3b8ce444aa64f042cbe378b8d9f6d07cf6331465b24adda334"
++    },
++    {
++      "path": "rows/ROW-2026-0393.json",
++      "sha256": "4d8f462cbe44fe14a2cfdb931ad563da9375456b2df124ffbc4f21a4f8acc5b5"
++    },
++    {
++      "path": "rows/ROW-2026-0394.json",
++      "sha256": "d1db77e65826dcba218fe4fb0a4ba9048ff8a25123cd0b55589d426c519cf739"
++    },
++    {
++      "path": "rows/ROW-2026-0395.json",
++      "sha256": "673978ea2a91f280b8c70bdade6bbdc656a7952903a291d22ba4a31155d4c437"
++    },
++    {
++      "path": "rows/ROW-2026-0396.json",
++      "sha256": "29ea8e19cd14b20042ff9cbe68de9ed1ff23f12c8a87787ffead48328e4e0b6a"
++    },
++    {
++      "path": "rows/ROW-2026-0397.json",
++      "sha256": "3b5f7a0345c4ba5a7f6b17a83d348119d3c9f06382ca9b65ed0e54b20d74997a"
++    },
++    {
++      "path": "rows/ROW-2026-0398.json",
++      "sha256": "f3610636b6cde78715a5626eba0da7b61fd955e6767c9fd6083d714d43f83635"
++    },
++    {
++      "path": "rows/ROW-2026-0399.json",
++      "sha256": "e8ad1dd221c3ad57b2081d2e5e9fdf36a9c268b85d427ffe82bf3d93d87ced6e"
++    },
++    {
++      "path": "rows/ROW-2026-0400.json",
++      "sha256": "ac7db297d3581b338671cf62c469666f5879ed2e31bea39c0dd72c807a764201"
++    },
++    {
++      "path": "rows/ROW-2026-0401.json",
++      "sha256": "f76c45b491c1852c6301cf999a8514db37a3c3fd5b279cd74abbc6a0e1c22f4b"
++    },
++    {
++      "path": "rows/ROW-2026-0402.json",
++      "sha256": "3654d7a838a4246cad0d82ec92e3ceb7f4c143f84ab949b685530a97b2645728"
++    },
++    {
++      "path": "rows/ROW-2026-0403.json",
++      "sha256": "434386248eed48f0ee8f701f4ebc0dc675a8f7578397b7c26f88bb2c6a4abb07"
++    },
++    {
++      "path": "rows/ROW-2026-0404.json",
++      "sha256": "c17a6aa82d19ef19609a1d40ff53edb06e96ff64f3b58c0ac40808edfbc7b063"
++    },
++    {
++      "path": "rows/ROW-2026-0405.json",
++      "sha256": "08137dd060896b6beebb7e77272f530b669d7a4222aa41525a6a5fad97b901bb"
++    },
++    {
++      "path": "rows/ROW-2026-0406.json",
++      "sha256": "6e220432df940307e637ac89a24962ea4cc06e6dbf731c893a2eece073a8418b"
++    },
++    {
++      "path": "rows/ROW-2026-0407.json",
++      "sha256": "dd13b6c203bbe026a9f28c59ac64290629e43fe7eadf136cb3368573e431cfb7"
++    },
++    {
++      "path": "rows/ROW-2026-0408.json",
++      "sha256": "13efe922b332223224fe731a45f29496cb2936c0c43bc345f0ada2097001a78e"
++    },
++    {
++      "path": "rows/ROW-2026-0409.json",
++      "sha256": "108c5bb0cdd8eaacf5d10486e307cc0008e813136b4637a16eb31e69c860371a"
++    },
++    {
++      "path": "rows/ROW-2026-0410.json",
++      "sha256": "26c75d42cd1db019fb24edf7ebd6de8a9ab1c1e4d02e103d1a19e530ca2857e1"
++    },
++    {
++      "path": "rows/ROW-2026-0411.json",
++      "sha256": "d5ad6bb304ca0bb91533aa7ced1af2b9a905670e5a4f7614c552ccc2143c5adb"
++    },
++    {
++      "path": "rows/ROW-2026-0412.json",
++      "sha256": "d2f689c4e278bb2c9e9d5181ecfa0377c0292f43c218c62880ed04ccb54f710e"
++    },
++    {
++      "path": "rows/ROW-2026-0413.json",
++      "sha256": "5a0f92fbe97809bed0ba9581fda8e75fb5d778d05de38c9e00bd7ece2c612a81"
++    },
++    {
++      "path": "rows/ROW-2026-0414.json",
++      "sha256": "6ad12cd582d3a9edbe27199249eb37fad93818f74edb0bc56748f1fed53ecf7a"
++    },
++    {
++      "path": "rows/ROW-2026-0415.json",
++      "sha256": "7680f514681521ea811f8fc6e09c07bd1d2662b7965fb595345d68938586eaac"
++    },
++    {
++      "path": "rows/ROW-2026-0416.json",
++      "sha256": "9a906d3b3bb0b7f89abbc3095420a030396e19df0d033354df3a637c14d87c27"
++    },
++    {
++      "path": "rows/ROW-2026-0417.json",
++      "sha256": "63fed53061ecee300297056d94b3dff246ae8cd5517dabfa0ed0b240f8c9af1d"
++    }
++  ]
++}
+diff --git a/tools/constitution_text_check.py b/tools/constitution_text_check.py
+new file mode 100644
+index 0000000..210a77c
+--- /dev/null
++++ b/tools/constitution_text_check.py
+@@ -0,0 +1,196 @@
++#!/usr/bin/env python3
++"""Constitution text single-source check (GOV4/SELFITER).
++
++`data/constitution-text.json` is the machine-readable source for the
++five-line constitution; `docs/CONSTITUTION.md` is its rendered mirror.
++The checker verifies:
++
++1. the JSON file is in the declared canonical serialization
++   (UTF-8, LF, sorted keys, indent=2, trailing newline);
++2. the schema carries exactly five numbered sentences in order;
++3. the Markdown file is byte-identical to the renderer's output.
++
++Run:
++  python tools/constitution_text_check.py --root .
++  python tools/constitution_text_check.py --selftest
++"""
++import argparse
++import json
++import sys
++import tempfile
++from pathlib import Path
++
++SCHEMA = "aml-constitution-text/v1"
++JSON_REL = "data/constitution-text.json"
++MD_REL = "docs/CONSTITUTION.md"
++SENTENCE_COUNT = 5
++CANONICAL_SERIALIZATION = {
++    "encoding": "utf-8",
++    "format": "json",
++    "json_dumps": {
++        "ensure_ascii": False,
++        "indent": 2,
++        "sort_keys": True,
++        "trailing_newline": True,
++    },
++    "line_endings": "lf",
++    "self_hash": "not embedded; pins live in referencing receipts",
++}
++HEADER = (
++    "# CONSTITUTION — five lines\n\n"
++    "> 本文件为总则层；`docs/CHANNEL-CONSTITUTION.md` 为频道层（Sigma/QBS 范围）、"
++    "`docs/RULEBOOK-v0.3.md` 为冻结层，三者互不替代。`data/constitution-text.json` 为机器可读单一源，"
++    "本文件为其渲染镜像，漂移由机检对；pin 不落本文件体内，落引用方。\n>\n"
++    "> 第 1–3 句逐字抄录自 2026-12-25 Outreach 帖首（1f916 post #16814），"
++    "属用法正典收编入树，不是新立法；第 4–5 句为 GOV4 审定文本。\n\n"
++)
++
++
++def canonical_json_bytes(doc):
++    text = json.dumps(doc, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
++    return text.encode("utf-8")
++
++
++def render_markdown(doc):
++    parts = [HEADER]
++    for item in doc["sentences"]:
++        parts.append("**%d.** %s\n（%s）\n\n" % (item["number"], item["en"], item["translation_zh"]))
++    return "".join(parts).encode("utf-8")
++
++
++def _validate_doc(doc):
++    errs = []
++    if not isinstance(doc, dict):
++        return ["JSON top level must be an object"]
++    if set(doc.keys()) != {"schema", "canonical_language", "canonical_serialization", "sentences"}:
++        errs.append("JSON keys must be exactly schema, canonical_language, canonical_serialization, sentences")
++    if doc.get("schema") != SCHEMA:
++        errs.append("schema must be %s" % SCHEMA)
++    if doc.get("canonical_language") != "en":
++        errs.append("canonical_language must be en")
++    if doc.get("canonical_serialization") != CANONICAL_SERIALIZATION:
++        errs.append("canonical_serialization must match the GOV4 declaration")
++    sents = doc.get("sentences")
++    if not isinstance(sents, list) or len(sents) != SENTENCE_COUNT:
++        errs.append("sentences must be a list of exactly %d objects" % SENTENCE_COUNT)
++        return errs
++    for i, item in enumerate(sents, 1):
++        if not isinstance(item, dict) or set(item.keys()) != {"number", "en", "translation_zh"}:
++            errs.append("sentences[%d] keys must be number, en, translation_zh" % (i - 1))
++            continue
++        if type(item.get("number")) is not int or item.get("number") != i:
++            errs.append("sentences[%d].number must be %d" % (i - 1, i))
++        for key in ("en", "translation_zh"):
++            val = item.get(key)
++            if not isinstance(val, str) or not val.strip():
++                errs.append("sentences[%d].%s must be a non-empty string" % (i - 1, key))
++            elif "\r" in val or "\n" in val:
++                errs.append("sentences[%d].%s must be single-line" % (i - 1, key))
++    return errs
++
++
++def check_paths(json_path, md_path):
++    errs = []
++    try:
++        raw = json_path.read_bytes()
++    except OSError as exc:
++        return ["cannot read %s: %s" % (json_path, exc)]
++    try:
++        text = raw.decode("utf-8")
++    except UnicodeDecodeError as exc:
++        return ["%s is not UTF-8: %s" % (json_path, exc)]
++    try:
++        doc = json.loads(text)
++    except Exception as exc:
++        return ["%s JSON parse error: %s" % (json_path, exc)]
++    errs.extend(_validate_doc(doc))
++    if errs:
++        return errs
++    if raw != canonical_json_bytes(doc):
++        errs.append("%s bytes are not the canonical serialization" % json_path)
++    try:
++        md_raw = md_path.read_bytes()
++    except OSError as exc:
++        errs.append("cannot read %s: %s" % (md_path, exc))
++    else:
++        if md_raw != render_markdown(doc):
++            errs.append("%s is not the exact rendered mirror of %s" % (md_path, json_path))
++    return errs
++
++
++def _write_fixture(root, doc, *, canonical=True, md_override=None):
++    jp = root / JSON_REL
++    mp = root / MD_REL
++    jp.parent.mkdir(parents=True, exist_ok=True)
++    mp.parent.mkdir(parents=True, exist_ok=True)
++    if canonical:
++        jp.write_bytes(canonical_json_bytes(doc))
++    else:
++        jp.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=False, indent=4) + "\n", encoding="utf-8")
++    mp.write_bytes(render_markdown(doc) if md_override is None else md_override)
++
++
++def selftest():
++    base_doc = {
++        "schema": SCHEMA,
++        "canonical_language": "en",
++        "canonical_serialization": CANONICAL_SERIALIZATION,
++        "sentences": [
++            {"number": i, "en": "Sentence %d." % i, "translation_zh": "第 %d 句。" % i}
++            for i in range(1, SENTENCE_COUNT + 1)
++        ],
++    }
++    cases = []
++
++    def check(name, cond):
++        cases.append((name, bool(cond)))
++
++    def run(mutator=None, *, canonical=True, md_override=None):
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            doc = json.loads(json.dumps(base_doc))
++            if mutator is not None:
++                mutator(doc)
++            _write_fixture(root, doc, canonical=canonical, md_override=md_override)
++            return check_paths(root / JSON_REL, root / MD_REL)
++
++    check("valid canonical fixture passes", not run())
++    check("Markdown drift fails", bool(run(md_override=render_markdown(base_doc) + b"drift\n")))
++    check("non-canonical JSON serialization fails", bool(run(canonical=False)))
++    check("missing fifth sentence fails", bool(run(lambda d: d["sentences"].pop())))
++    check("numbering out of order fails", bool(run(lambda d: d["sentences"][0].__setitem__("number", 2))))
++    check("wrong schema fails", bool(run(lambda d: d.__setitem__("schema", "bad"))))
++    check("empty translation fails", bool(run(lambda d: d["sentences"][0].__setitem__("translation_zh", ""))))
++    check("CRLF Markdown fails", bool(run(md_override=render_markdown(base_doc).replace(b"\n", b"\r\n"))))
++
++    bad = [n for n, ok in cases if not ok]
++    for n, ok in cases:
++        print("  %s %s" % ("PASS" if ok else "FAIL", n))
++    print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
++    return 0 if not bad else 1
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--selftest", action="store_true")
++    ap.add_argument("--render", action="store_true")
++    args = ap.parse_args(argv)
++    if args.selftest:
++        return selftest()
++    root = Path(args.root)
++    if args.render:
++        doc = json.loads((root / JSON_REL).read_text(encoding="utf-8"))
++        sys.stdout.buffer.write(render_markdown(doc))
++        return 0
++    errs = check_paths(root / JSON_REL, root / MD_REL)
++    if errs:
++        for err in errs:
++            print("CONSTITUTION-TEXT CHECK FAILED: %s" % err)
++        return 1
++    print("CONSTITUTION-TEXT CHECK OK: %s <-> %s" % (JSON_REL, MD_REL))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/governance_diff_check.py b/tools/governance_diff_check.py
+index 0ad3602..68e140e 100644
+--- a/tools/governance_diff_check.py
++++ b/tools/governance_diff_check.py
+@@ -24,10 +24,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ 
+ GOVERNANCE_PATHS = (
+     "docs/CHANNEL-CONSTITUTION.md",
++    "docs/CONSTITUTION.md",
+     "docs/GOVERNANCE-DIFF-POLICY.md",
+     "docs/RULEBOOK-v0.3.md",
++    "data/constitution-text.json",
+     "checker/check_register_v03.py",
+     "tools/governance_diff_check.py",
++    "tools/constitution_text_check.py",
+     "tools/keys_registry_check.py",
+     "tools/build_leaderboard.py",
+     "registry/backend-scope.json",
+@@ -217,11 +220,13 @@ def selftest():
+         return subprocess.check_output(["git", "-C", td, "rev-parse", "HEAD"], text=True).strip()
+ 
+     def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
+-                                bad_hash=False, bad_parent=False, omit_cover=False):
++                                bad_hash=False, bad_parent=False, omit_cover=False,
++                                target_path="docs/GOVERNANCE-DIFF-POLICY.md"):
+         root = Path(td)
+         base = git(td, "rev-parse", "HEAD").strip()
+-        (root / "docs").mkdir(exist_ok=True)
+-        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
++        target = root / target_path
++        target.parent.mkdir(parents=True, exist_ok=True)
++        target.write_text("policy v2\n", encoding="utf-8")
+         (root / "rows").mkdir(exist_ok=True)
+         row_path = root / "rows" / "ROW-X.json"
+         row_sha = sha256_file(row_path)
+@@ -233,13 +238,13 @@ def selftest():
+                 json.dumps(man, indent=2) + "\n", encoding="utf-8")
+         if add_patch:
+             (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text(
+-                "--- a/docs/GOVERNANCE-DIFF-POLICY.md\n+++ b/docs/GOVERNANCE-DIFF-POLICY.md\n-policy v2\n+policy v1\n",
++                "--- a/%s\n+++ b/%s\n-policy v1\n+policy v2\n" % (target_path, target_path),
+                 encoding="utf-8")
+         if add_receipt:
+             receipt = {
+                 "receipt_id": "TEST",
+                 "parent_commit": ("f" * 40) if bad_parent else base,
+-                "changed_governance_paths": ([] if omit_cover else ["docs/GOVERNANCE-DIFF-POLICY.md"]),
++                "changed_governance_paths": ([] if omit_cover else [target_path]),
+                 "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
+                 "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+                 "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+@@ -335,7 +340,28 @@ def selftest():
+         errs, _ = check_repo(td, base)
+         check_case("uncovered governance path rejected", bool(errs))
+ 
+-    # 9/10. custody registrar field enforcement (keys-registry checker).
++    # 9. Adding the general constitution path triggers the gate when no receipt is present.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        root = Path(td)
++        (root / "docs" / "CONSTITUTION.md").write_text("old\n", encoding="utf-8")
++        base = commit_all(td, "add constitution base")
++        (root / "docs" / "CONSTITUTION.md").write_text("new\n", encoding="utf-8")
++        commit_all(td, "constitution without receipt")
++        errs, _ = check_repo(root, base)
++        check_case("constitution path without receipt rejected", bool(errs))
++
++    # 10. A constitutional change with the full three-piece bundle passes.
++    with tempfile.TemporaryDirectory() as td:
++        setup_base(td)
++        root = Path(td)
++        (root / "docs" / "CONSTITUTION.md").write_text("old\n", encoding="utf-8")
++        commit_all(td, "add constitution base")
++        base, _ = build_governance_change(td, target_path="docs/CONSTITUTION.md")
++        errs, _ = check_repo(root, base)
++        check_case("constitution path with three-piece bundle passes", not errs)
++
++    # 11/12. custody registrar field enforcement (keys-registry checker).
+     pub = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEo3wR2MnwkI7wb4dzqO7Frak3+QXbV0hJBMP5zBAP13 test"
+     base_key = {
+         "key_id": "k-1", "sig_alg": "ed25519",

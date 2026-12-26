@@ -1,6 +1,6 @@
 # GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
 
-Status: live policy, 2026-12-26. First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
+Status: live policy, 2026-12-26 (GOV4 constitution-text update, 2026-12-26). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
 
 This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
 were machine-checked, but choices about certificate shape, row inclusion, and the
@@ -14,10 +14,13 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 (the checker manifest, not a diff-semantic guess). At GOV-1 the list is:
 
 - `docs/CHANNEL-CONSTITUTION.md`
+- `docs/CONSTITUTION.md`
 - `docs/GOVERNANCE-DIFF-POLICY.md`
 - `docs/RULEBOOK-v0.3.md`
+- `data/constitution-text.json`
 - `checker/check_register_v03.py`
 - `tools/governance_diff_check.py`
+- `tools/constitution_text_check.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
 - `registry/backend-scope.json`
@@ -67,3 +70,39 @@ custody disclosure lane; adding or removing it is enforced by
 `docs/RULEBOOK-AMENDMENT-GOV1.md` is the first receipt. It changes no row bytes; its
 affected-rows manifest rehashes every row carrying a non-empty `protocol_slots` list at
 GOV-1, so the audit surface is explicit rather than implied.
+
+## 6. Constitution text layer (GOV4/SELFITER)
+
+`docs/CONSTITUTION.md` is the general-principles layer (five lines).
+`docs/CHANNEL-CONSTITUTION.md` is the channel layer (Sigma/QBS scope only), and
+`docs/RULEBOOK-v0.3.md` is the frozen layer. The three texts do not replace one another.
+
+Conflict priority: a text with an explicitly narrower declared scope controls procedure
+inside that scope; a direct conflict with a general principle and no explicit exception is
+controlled by `docs/CONSTITUTION.md`. Nothing in this section silently repeals existing
+text; changing any of these files still requires the three-piece governance bundle.
+
+`data/constitution-text.json` is the machine-readable single source for the five
+sentences. `docs/CONSTITUTION.md` is its rendered mirror. `tools/constitution_text_check.py`
+verifies the JSON canonical serialization (UTF-8, LF, sorted keys, indent=2, trailing
+newline) and exact Markdown render parity; its selftest runs in `backend-gate` step 27.
+The JSON and MD files and the checker are all in the `GOVERNANCE_PATHS` manifest above.
+Pins do not live inside the JSON; they live in the referencing party. The GOV4 receipt
+pins `data/constitution-text.json` at sha256
+`d733c76ae164d92e5f821d5c283197bac8d12b0827378904a7ad386f52167e59` and
+`docs/CONSTITUTION.md` at sha256
+`811c03a89b67b17981ed65571a0dbc34bf38653687c00996162559815ecdb744`.
+
+Meta-rule threshold (normative declaration; enforcement is recorded debt): an amendment
+to `docs/CONSTITUTION.md` is effective only when (1) its three-piece governance receipt
+is merged, (2) the checker enforcing the amendment is `CERTIFIED` through the dual-path
+registry, and (3) at least seven full days (168 hours) have elapsed from the GitHub PR
+`created_at` to merge. During the freeze the normative text (`docs/CONSTITUTION.md`,
+`data/constitution-text.json`) and its enforcement checker may not change; only receipt
+bookkeeping fields (parent commit, rehash manifest, rollback pointer) may be refreshed,
+and changing a frozen path restarts the clock. The `constitution_amendment` dual-path
+lane/checker and the freeze-clock checker do not exist yet; they are recorded as debt.
+This threshold becomes enforceable from the first general-constitution amendment after
+both instruments are `CERTIFIED` and wired into CI. GOV4 is a clean-start grandfather:
+it merges under the GOV1 three-piece gate and does not claim to satisfy this threshold
+itself.

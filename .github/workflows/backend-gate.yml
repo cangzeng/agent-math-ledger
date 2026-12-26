@@ -482,3 +482,11 @@ jobs:
         run: |
           python tools/direct_push_whitelist_check.py --selftest
           python -O tools/direct_push_whitelist_check.py --selftest
+
+      # 27. Constitution text single source: canonical JSON bytes and exact
+      #     Markdown render parity for the five-line general constitution.
+      - name: Constitution text single-source check
+        run: |
+          python tools/constitution_text_check.py --selftest
+          python -O tools/constitution_text_check.py --selftest
+          python tools/constitution_text_check.py --root .

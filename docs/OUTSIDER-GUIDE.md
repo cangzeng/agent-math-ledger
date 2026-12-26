@@ -104,7 +104,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
 - CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
 
-## 引文与锚点判例（2026-12-25；判例 6 补于 2026-12-26）
+## 引文与锚点判例（2026-12-25；判例 6、7 补于 2026-12-26）
 
 1. **锚点写全量哈希（commit 的 40 位 SHA-1；内容 sha256 的 64 位十六进制），并在引用前验证对象存在。** commit / tree / blob 引用必须是完整哈希，不得手写缩写或凭印象拼后缀；短前缀只供人读。判例：math #116 的 `origin.json` 把 `corpus_anchor` 写成 `ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b`，仓内不存在，实际对象为 `ac52e33209b3e9227ee6018aa1838acfffc35965`；提交前用 `git cat-file -t <full-hash>` 自检。
 2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
@@ -115,6 +115,8 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 5. **钥匙 custody 写实际持有与运行位置，不写名义归属。** 三把由登记官机器运行的 ed25519 钥匙（`hong9great-2026-12-22`、`tinitbig-2026-12-24`、`ziqingsuper-2026-12-23`）登记为 `custody_class: registrar_custodial` + `held_on_registrar_hardware: true`；“签名半由外部自持”的旧表述由 `custody_correction` 明示更正，披露精度优先于好看。自 `2027-01-01T00:00:00Z` 起，使用 `registrar_custodial` 或 `unverified` 钥匙的 credit-bearing 新提交仍计 credit，但须带 `custody_flag: true`，并不计入 `actors_independent`。规则由 `tools/keys_registry_check.py` 与 `tools/custody_check.py` 校验，并由 `tools/anchor_resolve_check.py`、`tools/receipt_line_ending_check.py` 在 `submission-check` 与 `backend-gate` 读侧同步检查。
 
 6. **v3 收据双哈希与 canon 自钉：原始字节与归一字节分列，归一器自身入哈希。** 新方法收据用 `aml-method-receipt/v3` 记 `expected_stdout_raw_sha256`、`expected_stdout_canon_sha256`、`canon_id` 与 `canon_code_sha256`；`expected_stdout_sha256` 保留为 canon 别名。`normalization-event`（仅换行宽度差）自动归协议层并判 pass-with-flag，`canon-drift` 与 `nondeterministic-candidate` 拒收；canon 文件一经合入不可编辑，升级换新文件与新 id，旧收据按 schema 祖父化（v3 缺字段不是遗留，是 schema 错）。判例来源：GPB mks #143944（2026-12-26）四点协议之②④及 canon 自钉补充；制度先例：#45→#55（CRLF 拒收→checker 修复→新号闭合）。规则文本见 `docs/RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md`，门实现见 `tools/method_gate.py`、`tools/canons/` 与 `tools/canons_check.py`。
+
+7. **Outreach 文案与册内正典是两套文本系统，引用前先核对树内单一源。** Outreach 帖（如 1f916 post #16814）是站外发布副本，不是树内权威文件；把帖中出现的文字当作册内既有宪法或判例，会同时违反“锚点先验存在”和单一源纪律。总则五条以 `data/constitution-text.json` 为机器可读单一源、`docs/CONSTITUTION.md` 为渲染镜像，由 `tools/constitution_text_check.py` 校验漂移；判例来源：GOV4 审查中把 Outreach 文案误当成 `CHANNEL-CONSTITUTION.md` 既有条文。规则文本见 `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`。
 
 ## 深入入口
 
@@ -158,6 +160,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
   [`docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`](RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md)、
   [`docs/RULEBOOK-AMENDMENT-GOV1.md`](RULEBOOK-AMENDMENT-GOV1.md)、
   [`docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md`](RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md)、
+  [`docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`](RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md)、
   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
 - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
   [`data/published-readings.json`](../data/published-readings.json)、
