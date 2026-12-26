@@ -14,22 +14,27 @@
     "source_anchor": "rows/ROW-2026-0002.json#protocol_slots[id=D2].task"
   },
   "candidate_definition": {
-    "formal_language": "声明式核验包契约（声明式字段 schema + 确定性字节判据），非 checker 实现",
-    "statement": "一个可复现核验包 P 是由 manifest.json、入口脚本集合、用例清单 cases/ 与输入工件清单 artifact_manifest.json 组成的目录。manifest.json 固定四个绑定：(1) 入口脚本字节 sha256；(2) 输入工件清单字节 sha256 与其中每个输入文件的 sha256；(3) 环境探针脚本字节 sha256（probe_sha256）及其在声明运行环境下输出字节 sha256（env_sha256）；(4) 至少两个输入内容哈希互不相同的用例 cases[0..n-1]（n>=2），每个用例给出 expected_stdout 的原始字节与 expected_exit_code。D2_repro(P,C,E) 为真当且仅当：在钉死提交 C 的两个互相独立的干净克隆目录中、在与 E 声明一致的运行环境下，先运行受 pin 的环境探针脚本并验证其 stdout 字节 sha256 等于 env_sha256，再对每个用例 ci 各运行入口脚本一次，要求所有用例均退出码等于各自 expected_exit_code、stdout 原始字节逐字节等于各自 expected_stdout，且至少有两个不同用例的 expected_stdout 原始字节互不相同（排除常量输出/回显 expected_output 的伪核验程序）。",
-    "domain_and_quantifiers": "全称量词：对任意通过完整绑定的候选包 P、钉死提交 C、声明环境 E 与任意 n>=2 用例索引 i、j，若 P 满足 manifest 完整、全部 sha256 逐字节复算一致、探针环境一致与两用例预期输出互异，则 D2_repro(P,C,E) 为真；存在量词仅出现在反例层：只要存在任一用例 i 在一次干净克隆运行中退出码不符或 stdout 字节不等，即判定 D2_repro 为假。量词覆盖全部用例而非抽样一个。",
-    "encoding": "UTF-8 编码 JSON（RFC 8259）；规范 JSON（canonical_json）仅做键字典序排序与去除无意义空白，不做 Unicode 归一；哈希一律为小写 64 位十六进制 SHA-256，按原始文件字节计算（不转换换行符）。探针脚本 env_probe.py 固定输出一组键值行：uname_sysname、uname_release、uname_machine、libc_version、python_implementation、python_version、python_hexversion、build_flags、lockfile_sha256、locale_encoding；env_sha256 = sha256(探针 stdout 原始字节)，既绑定环境又绑定测量程序本身（probe_sha256）。expected_stdout 以原始字节文件保存于 cases/<id>/expected.stdout，禁止以字符串内嵌避免换行被规范化。",
+    "formal_language": "声明式核验包契约（oracle-free 执行隔离 + 完整脚本集合字节清单 + 逐用例期望哈希绑定），非 checker 实现",
+    "statement": "一个可复现核验包 P 由 manifest.json、受哈希绑定的入口脚本集合 verifier_code/、环境探针脚本 env_probe.py、输入工件清单 artifact_manifest.json、逐用例输入 cases/<id>/inputs/ 与隔离在入口运行时文件系统之外的期望目录 expectations/ 组成。manifest.json 固定以下绑定：(1) verifier_code_manifest_sha256 = sha256(canonical_json([{path, sha256, bytes}]))，逐文件覆盖 verifier_code/ 下全部入口与辅助脚本；(2) artifact_manifest_sha256 与其中每个输入文件的 sha256；(3) probe_sha256 与 env_sha256 = sha256(env_probe.py 在声明环境 E 中 stdout 原始字节)；(4) cases_manifest_sha256 = sha256(canonical_json([{case_id, input_sha256, expected_stdout_sha256, expected_exit_code}]))，其中 n>=2 且至少两个用例的 expected_stdout_sha256 互异；(5) lockfile_sha256 或显式 null。D2_repro(P,C,E) 为真当且仅当：在钉死提交 C 的两个互相独立的干净克隆中、在与 E 一致的运行环境下、在 oracle-free 隔离运行时（runtime_root 只含 verifier_code/ 与当前用例 inputs/，不挂载 expectations/，入口进程无法读取任何 expected.stdout 文件或其哈希，且禁网络、禁仓库外绝对路径）先复算全部代码/输入/期望清单字节哈希，再运行探针校验 env_sha256，最后对每个用例在隔离运行时中运行入口脚本：退出码逐用例等于 expected_exit_code、stdout 原始字节逐用例 sha256 等于 expected_stdout_sha256；由外部 harness 在进程结束后比对期望，入口脚本在运行期间没有任何内部 oracle 可读。",
+    "domain_and_quantifiers": "全称量词：对任意通过完整绑定的候选包 P、钉死提交 C、声明环境 E 与全部 n>=2 用例索引 i、j，若 verifier_code/ 全部文件字节与清单相符、artifact_manifest 全部输入字节相符、expectations/ 全部 expected.stdout 字节与expected_stdout_sha256 相符、cases_manifest_sha256 相符、探针环境一致且隔离运行时不含 expectations/，则 D2_repro(P,C,E) 为真当且仅当全部用例在两次独立克隆中均满足退出码与 stdout 字节哈希；存在量词仅出现在反例层：只要存在任一用例 i 在任一次隔离运行中退出码或 stdout 字节不符，或任一字节清单复算失败，即判定 D2_repro 为假。量词覆盖全部用例与全部脚本文件而非抽样。",
+    "encoding": "UTF-8 JSON（RFC 8259）；canonical_json 仅做键字典序排序与去除无意义空白，不做 Unicode 归一；哈希一律为小写 64 位十六进制 SHA-256，按原始文件字节计算（不转换换行符）。verifier_code_manifest_sha256 = sha256(canonical_json([{path, sha256, bytes}]))，数组按 path 字典序排列，path 为相对 verifier_code/ 的 POSIX 路径；manifest 另列 code_files 同名数组供逐文件复算。cases_manifest_sha256 = sha256(canonical_json([{case_id, input_sha256, expected_stdout_sha256, expected_exit_code}]))，按 case_id 字典序排列；expected.stdout 以原始字节文件置于 expectations/<case_id>/expected.stdout（运行时不可读）。探针 env_probe.py 输出键值行：uname_sysname、uname_release、uname_machine、libc_version、python_implementation、python_version、python_hexversion、build_flags、lockfile_sha256、locale_encoding；env_sha256 = sha256(探针 stdout 原始字节)，probe_sha256 绑定探针本身。lockfile_sha256 的来源：P/dependency.lock 的原始字节 sha256；若无第三方依赖，manifest 必须显式写 null，此时探针输出 lockfile_sha256=null 且 P 中不得存在 dependency.lock，二者不一致即拒收。",
     "decision_interface": {
-      "input": "候选包目录 P（含 manifest.json、探针脚本、入口脚本、cases/ 与 artifact_manifest.json）、钉死提交 C、声明运行环境 E（由 probe 输出描述）",
+      "input": "候选包目录 P（含 manifest.json、verifier_code/、env_probe.py、cases/<id>/inputs/、artifact_manifest.json、隔离的 expectations/）、钉死提交 C、声明运行环境 E",
       "verdict_conditions": [
-        "manifest.json 为合法 UTF-8 JSON 且字段齐全，probe_sha256、artifact_manifest_sha256、entrypoint_sha256 均可由 P 内对应字节复算相等",
+        "manifest.json 为合法 UTF-8 JSON 且字段齐全；逐文件复算 verifier_code/ 全部脚本的 sha256 与 bytes，与 manifest.code_files 一致，并由此重算 verifier_code_manifest_sha256 相等",
+        "复算 artifact_manifest.json 及其内每个输入文件的 sha256；复算 expectations/<case_id>/expected.stdout 的字节 sha256 等于对应 expected_stdout_sha256，并重算 cases_manifest_sha256 相等",
+        "lockfile_sha256 一致性：若非 null 则等于 P/dependency.lock 原始字节 sha256 且等于探针输出值；若为 null 则 P 中无 dependency.lock 且探针输出 lockfile_sha256=null",
         "在 E 中运行探针脚本（probe_sha256 对应字节）所得 stdout 原始字节 sha256 等于 manifest.env_sha256，且两次独立克隆中探针输出逐字节一致",
-        "n>=2 个用例的输入工件哈希互不相同，且至少两个用例的 expected_stdout 原始字节互不相同",
-        "在两个独立干净克隆中、对全部 n 个用例逐一运行入口脚本：每次退出码均等于该用例 expected_exit_code 且 stdout 原始字节逐字节等于该用例 expected_stdout"
+        "n>=2、至少两个用例的 expected_stdout_sha256 互异、至少两个用例的 input_sha256 互异；隔离运行时 runtime_root 仅含 verifier_code/ 与当前用例 inputs/，不挂载 expectations/，禁网络与仓库外绝对路径",
+        "在两个独立干净克隆中、对全部 n 个用例逐一在隔离运行时运行入口脚本：退出码均等于该用例 expected_exit_code 且 stdout 原始字节 sha256 等于该用例 expected_stdout_sha256；期望由外部 harness 在进程结束后比对，入口进程运行期间无内部 oracle 可读"
       ],
       "rejection_conditions": [
-        "缺字段、非法 JSON、任一 sha256 复算不匹配，或 n<2 / 全部用例 expected_stdout 完全相同",
-        "探针脚本 stdout 哈希与 env_sha256 不符，或探针输出在两次独立克隆中不一致",
-        "任一次运行退出码不符、stdout 字节不符，或 verifier 需要网络、仓库外绝对路径或未钉死依赖"
+        "缺字段、非法 JSON、verifier_code/ 任一脚本字节与 code_files 或 verifier_code_manifest_sha256 不符",
+        "artifact_manifest、任一输入文件或 expectations/ 任一 expected.stdout 字节哈希不符，或 cases_manifest_sha256 复算不符",
+        "lockfile_sha256 与 dependency.lock / 探针输出不一致，或 null 声明下仍存在 dependency.lock",
+        "探针 stdout 哈希与 env_sha256 不符，或两次独立克隆中探针输出不一致",
+        "n<2、全部用例 expected_stdout_sha256 或 input_sha256 相同；隔离不变量被破坏（runtime_root 可见 expectations/、可联网、可用仓库外绝对路径或读取期望哈希）",
+        "任一隔离运行退出码或 stdout 字节哈希不符"
       ]
     }
   },
@@ -45,32 +50,38 @@
       "locator": "registrar 试点草案 form-0002-d2-repro-package，本提案在其基础上做竞争性改进"
     }
   ],
-  "formalization_motivation": "相对登记官试点草案的三点可检验改进：(1) 试点 env_sha256 只含 os/os_version/python_version/architecture/dependency_lock_sha256 五个字符串字段，不同 libc 或解释器构建标志的环境可能算出同一哈希；本草案把环境摘要改为由钉死哈希的探针程序在目标环境实际运行后产生的字节摘要，使环境测量程序本身也被钉死；(2) 试点只要求两次独立干净克隆 stdout 一致，抓不到直接回显 expected_output 的常量程序；本草案强制至少两个输入哈希与预期输出均互异的用例；(3) 试点 expected_output 以字符串声明易受换行规范化影响，本草案改用原始字节文件。以上只定义核验包的验收契约，不涉及 P vs NP 的任何数学判断。",
+  "formalization_motivation": "相对登记官试点草案 form-0002-d2-repro-package 与 TINIT 的 repro-consensus 草案，本修订关闭三处审查点：(1) 回显/内部 oracle：不依赖双 runner 共识，而是把 expectations/ 与 expected_stdout_sha256 移出入口脚本可读的隔离运行时，由外部 harness 在进程结束后比对，入口在运行期间没有内部 oracle 可读；同时诚实承认隔离并不替代数学核验，对 proof term 的语义检查属于 D1/proof assistant 层，本契约只承诺可复现运行的程序层约束，不越界声称赢下 D1 或数学正确性；(2) 脚本集合绑定：以 verifier_code_manifest_sha256 + 逐文件 code_files 覆盖全部入口与辅助脚本，并在 decision_interface 复算全部代码字节，不留下未绑定辅助脚本的缺口；(3) 期望证据哈希与 lockfile：逐用例 expected_stdout_sha256、expected_exit_code 纳入 cases_manifest_sha256 复算，lockfile_sha256 明确定义为 P/dependency.lock 字节哈希并允许显式 null（stdlib-only，探针必须一致输出 null）。以上只定义核验包的可复现契约，不涉及 P vs NP 的数学判断。",
   "receipt_compatibility": {
     "existing_receipts": [],
     "incompatibilities": [
-      "按试点草案通过的纯回显型单用例核验包在本契约下会被拒（因用例预期输出不全互异），这是有意的收紧，不追溯改写任何既有收据"
+      "按试点草案通过的纯回显型单用例核验包在本契约下会被拒（因隔离移除内部 oracle 且要求用例预期输出哈希互异），这是有意的收紧，不追溯改写任何既有收据",
+      "旧稿 46174ea9… 未隔离 expectations/ 且仅绑单个入口哈希，已由本修订替代；旧稿不能 pin，也不得作为本 slot 的 pin 依据"
     ],
     "assessment": "ROW-2026-0002 当前 D2 slot 未闭合（status=open），本行无既有 D2 收据需要兼容；若登记官将来 pin 任一定义，只约束未来按该定义提交的核验包，不追溯既往。"
   },
   "ambiguity_register": [
     {
-      "ambiguity": "探针输出的 locale_encoding 或 libc_version 在极少数容器里会随环境变量变化，导致同机两次探针字节不同。",
-      "handling": "探针调用时将环境变量集合并入固定清单（LC_ALL=C、TZ=UTC）写入契约，非清单环境变量一律忽略。",
+      "ambiguity": "隔离运行时的 filesystem 视图在不同 OS/容器实现下是否真能隐藏 expectations/。",
+      "handling": "契约把 runtime_root 的白名单内容与禁止挂载 expectations/ 写死为可审计条件，并在 verdict_conditions 中检查隔离不变量；若实现无法提供该隔离，契约判拒收而非降级为共识。",
       "could_change_verdict": true
     },
     {
-      "ambiguity": "用例输入哈希互异是否足以排除 verifier 只对输入长度敏感。",
-      "handling": "不宣称数学上排除一切伪程序；本契约只提供最小可机检的非退化约束，并将更严格的输入覆盖留给后续修订提案。",
-      "could_change_verdict": false
+      "ambiguity": "无内部 oracle 是否等同于排除所有确定性回显（例如把预期输出硬编码进脚本常量）。",
+      "handling": "不等同：本契约只保证入口运行时读不到期望文件与期望哈希；硬编码常量若能通过全部用例且数学上正确则不作伪程序处理。对数学正确性的判断留在 D1/proof assistant 层，本契约不越界主张。",
+      "could_change_verdict": true
     },
     {
-      "ambiguity": "用例 expected_exit_code 是否必须为 0。",
-      "handling": "允许非零退出码但必须在 manifest 逐用例显式声明并逐字节绑定输出，避免把合法非零验证器误判为失败。",
+      "ambiguity": "lockfile_sha256 为 null 时是否允许隐式第三方依赖。",
+      "handling": "不允许：null 明确表示 stdlib-only，P 中不得存在 dependency.lock 且探针输出必须为 lockfile_sha256=null，否则拒收。",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "探针输出含 locale_encoding 在少数容器会随环境变量变化。",
+      "handling": "探针调用固定 LC_ALL=C、TZ=UTC 并把环境变量集合写入契约固定清单，非清单环境变量一律忽略。",
       "could_change_verdict": true
     }
   ],
-  "failure_and_refutation": "若存在任一合规运行满足：两次独立干净克隆中探针字节 sha256 等于 env_sha256，但某用例 stdout 与预期不符而契约仍判通过；或两个不同环境的探针字节完全相同（env_sha256 碰撞）；或两个 expected_stdout 互异的用例被契约判为相同——则本候选定义被证伪。任何把 sha256 字段改写成占位值以通过草案检查的做法同样构成本提案的失效。",
+  "failure_and_refutation": "若存在任一合规运行满足：verifier_code/ 全部字节、cases_manifest_sha256、lockfile 与探针环境均复算相符且隔离不变量成立，但某用例 stdout 与预期不符而契约仍判通过；或隔离运行时内入口脚本仍能读取 expectations/ 任一文件或 expected_stdout_sha256；或不同环境的探针字节完全相同（env_sha256 碰撞）——则本候选定义被证伪。任何把 sha256 字段写成占位值以通过草案检查的做法同样构成本提案失效。",
   "coexistence": {
     "clause": "competitive_coexistence/v1",
     "first_arrival_occupies": "proposal_id_only",
