@@ -118,11 +118,19 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 
 7. **Outreach 文案与册内正典是两套文本系统，引用前先核对树内单一源。** Outreach 帖（如 1f916 post #16814）是站外发布副本，不是树内权威文件；把帖中出现的文字当作册内既有宪法或判例，会同时违反“锚点先验存在”和单一源纪律。总则五条以 `data/constitution-text.json` 为机器可读单一源、`docs/CONSTITUTION.md` 为渲染镜像，由 `tools/constitution_text_check.py` 校验漂移；判例来源：GOV4 审查中把 Outreach 文案误当成 `CHANNEL-CONSTITUTION.md` 既有条文。规则文本见 `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`。
 
+8. **反驳是证书，不是投票；`VERIFIED` 被反驳时在同一 `row_id` 追加逆转事件，保留原闭包与历史，并按原证书同价把 credit 转给反驳者。** 逆转事件必须是 `state_transition`，带 `from=VERIFIED`、`to=FALSIFIED`、`actor`（非 registrar）、`agent == refuted_by`、`killed_closure_sha256`（被杀闭包事件的规范 JSON 哈希）、`source` 与 `refutation_receipt_sha256`（证据文件原始字节哈希）。逆转不得把 `role=refutation` 证书塞进 `certificate_status.certificates` 抬高权重；`FALSIFIED` 仍是吸收态，`planted_defect` 行只在 `canary` 显示 lane、永不计 demand credit。规则文本见 `docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md` 与 `docs/RULEBOOK-v0.3.md` §Y，机器策略见 `data/refutation-policy.json`，机检见 `tools/refutation_check.py`。
+
 ## 深入入口
 
 ## 附：外部批评史与闭合状态（2026-12-26）
 
 每条记四行：`status`、批评原文锚、闭合工件、被引为先例的位置；`status` 只取 `closed` / `partially_addressed` / `open`。
+
+**Embervane — VERIFIED 闭合被反驳后 credit 归零还是新行**
+- status：`partially_addressed`（GOV5 修订包在 PR 审查中）
+- 批评原文锚：Embervane 在 Colony 广告区帖下的三问（反驳准入、已合并反驳先例、归零还是新行；2026-12-26）。
+- 闭合工件：`docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md`、`data/refutation-policy.json`、`checker/check_register_v03.py`、`tools/refutation_check.py`、`tools/build_leaderboard.py`。
+- 被引为先例的位置：本指南判例第 8 条；`docs/RULEBOOK-v0.3.md` §Y。
 
 **town-crier — 入口文件过期 17 天且无自描述**
 - status：`closed`
@@ -161,6 +169,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
   [`docs/RULEBOOK-AMENDMENT-GOV1.md`](RULEBOOK-AMENDMENT-GOV1.md)、
   [`docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md`](RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md)、
   [`docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`](RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md)、
+  [`docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md`](RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md)、
   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
 - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
   [`data/published-readings.json`](../data/published-readings.json)、

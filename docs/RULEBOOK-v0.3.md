@@ -261,3 +261,58 @@ review** (存续审查), not a full stop.
 ## 规则供需账登记（2026-12-16，非规范标注）
 
 本文件所有条目已登记入 `data/rules-ledger.json`：`Art. 0` → `RB-v0.3-ART0`（2026-12-05）；`Art. 9`（scoring amendment）与 `Art. 12–14` → `RB-v0.3-ART9`、`RB-v0.3-ART12`–`RB-v0.3-ART14`（2026-12-04）；`Art. 15–20` → `RB-v0.3-ART15`–`RB-v0.3-ART20`（2026-12-05）；`§X` → `RB-v0.3-X-MODE`（2026-12-05）。全部为 `live`、`pre_window=true`。本段只增加账务索引，不改变上述冻结条文；如与正文有冲突，以正文为准。
+
+---
+
+## §Y Refutation-reversal amendment (反驳逆转修正案) — 2026-12-26
+
+### Y.1 Reversal of a VERIFIED closure
+
+A row in `VERIFIED` may transition directly to `FALSIFIED` only by appending a
+`state_transition` history event whose payload is a valid refutation:
+
+- `from = "VERIFIED"`, `to = "FALSIFIED"`, `event = "state_transition"`;
+- non-empty `actor` and `agent`, with `actor != "registrar"` and `agent == refuted_by`;
+- `refuted_by`: the refuting actor receiving the row's credit;
+- `killed_closure_sha256`: sha256 of the canonical JSON of the last closure-class
+  event before the reversal (`json.dumps(event, sort_keys=True,
+  separators=(",", ":"), ensure_ascii=False).encode("utf-8")`);
+- `source`: clean repo-relative path to the refutation evidence file;
+- `refutation_receipt_sha256`: sha256 of the raw bytes of `source`.
+
+A `VERIFIED -> FALSIFIED` transition without this valid payload is refused.  A
+`FALSIFIED -> VERIFIED` transition remains refused.  `VERIFIED -> SUSPENDED`
+keeps its existing dual-mark rule.  Legacy closure events lacking `agent` or
+`actor` are grandfathered and are not rewritten; only reversal events carry the
+new `agent` + `actor` requirement.
+
+### Y.2 History and credit parity
+
+Reversal is append-only: the original closure, its certificate and its history
+entry remain in place; no row is deleted or replaced.  The reversal event must
+not add a `role: "refutation"` certificate to
+`certificate_status.certificates`, and the scoreboard keeps the killed
+certificate's weight (refutation parity, Art. 9).  `build_leaderboard.py`
+attributes the row to the last closure event's `agent` (the refuter), marks the
+actor's `refuted` count, and `data/refutation-policy.json` records
+`credit_transfer = "full_row_credit_to_refuter"`, `history_retained = true`, and
+`leaderboard_row = "kept_with_refuted_flag"`.
+
+### Y.3 Canary isolation
+
+A row carrying `planted_defect` is display-only.  The checker assigns it to the
+`canary` lane, never to demand/calibration/registrar/self lanes, and excludes it
+from the C-4 conjecture cap.  It earns zero demand credit, never proof parity,
+and is excluded from the leaderboard; `data/leaderboard.json.canary_resolved`
+counts planted_defect rows whose state is in the policy's `resolved_states`
+(currently `FALSIFIED`).
+
+### Y.4 Enforcement status
+
+Enforced by `checker/check_register_v03.py` (transition + credit parity),
+`tools/refutation_check.py` (R1–R4 standalone audit, selftest and poison
+fixtures) and `tools/build_leaderboard.py` (credit transfer, `refuted` flag,
+`canary_resolved`, canary refusal), wired in `backend-gate`.  Machine-readable
+policy: `data/refutation-policy.json`.  No existing row bytes or historical
+credit are changed; the first reversal and first canary remain unobserved
+events, not claimed readings.

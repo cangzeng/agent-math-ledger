@@ -1,6 +1,6 @@
 # GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
 
-Status: live policy, 2026-12-26 (GOV4 constitution-text update, 2026-12-26). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
+Status: live policy, 2026-12-26 (GOV5 refutation-reversal update, 2026-12-26). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
 
 This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
 were machine-checked, but choices about certificate shape, row inclusion, and the
@@ -18,9 +18,11 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `docs/GOVERNANCE-DIFF-POLICY.md`
 - `docs/RULEBOOK-v0.3.md`
 - `data/constitution-text.json`
+- `data/refutation-policy.json`
 - `checker/check_register_v03.py`
 - `tools/governance_diff_check.py`
 - `tools/constitution_text_check.py`
+- `tools/refutation_check.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
 - `registry/backend-scope.json`
