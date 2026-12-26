@@ -1026,6 +1026,18 @@ index 0000000..1ff8c1d
 +if __name__ == "__main__":
 +    sys.exit(main())
 \ No newline at end of file
+diff --git a/tools/governance_diff_check.py b/tools/governance_diff_check.py
+index 887fa36..0ad3602 100644
+--- a/tools/governance_diff_check.py
++++ b/tools/governance_diff_check.py
+@@ -341,6 +341,7 @@ def selftest():
+         "key_id": "k-1", "sig_alg": "ed25519",
+         "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
+         "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
++        "custody_class": "registrar_custodial", "held_on_registrar_hardware": True,
+         "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"],
+         "git_custody": "signing half withheld by external agent",
+     }
 diff --git a/tools/keys_registry_check.py b/tools/keys_registry_check.py
 index a8f04f3..1d3d295 100644
 --- a/tools/keys_registry_check.py

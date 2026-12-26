@@ -341,6 +341,7 @@ def selftest():
         "key_id": "k-1", "sig_alg": "ed25519",
         "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
         "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
+        "custody_class": "registrar_custodial", "held_on_registrar_hardware": True,
         "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"],
         "git_custody": "signing half withheld by external agent",
     }

@@ -12,7 +12,9 @@ Status: **live supplement, 2026-12-26.** This amendment does not edit
    "signing half withheld by the external agent" wording is corrected by `custody_correction`.
    `docs/KEY-REGISTRY-POLICY.md` records the enum, consistency rules, and the 2027-01-01 flag rule.
 2. Extends `tools/keys_registry_check.py` — `custody_class` is required and must agree with
-   `status`, `sig_alg`, `git_custody_registrar`, and `held_on_registrar_hardware`.
+   `status`, `sig_alg`, `git_custody_registrar`, and `held_on_registrar_hardware`. The
+   `tools/governance_diff_check.py` self-test fixture now supplies those required fields;
+   no gate semantics changed.
 3. Extends `tools/build_leaderboard.py` — actor rows and the new `custody_summary` separate
    `actors_total` (6), `actors_independent` (2), `actors_registrar_custodial` (3), and
    `actors_platform_or_unverified` (1). Credit totals are unchanged; historical settled credit
@@ -42,7 +44,8 @@ No row bytes are changed. For auditability the affected-rows manifest rehashes a
   "parent_commit": "0f01db7b9999366bd96e965f28d74f4c0b0b4dcc",
   "changed_governance_paths": [
     "tools/keys_registry_check.py",
-    "tools/build_leaderboard.py"
+    "tools/build_leaderboard.py",
+    "tools/governance_diff_check.py"
   ],
   "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-GOV2-CUSTODY-affected-rows.json",
   "rollback_patch": "docs/RULEBOOK-AMENDMENT-GOV2-CUSTODY-rollback.patch",
