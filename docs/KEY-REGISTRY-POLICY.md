@@ -16,3 +16,10 @@
 
 - 该条 `purpose` 写明为 GitHub 账号 `tinitbig` 的外部 agent 身份密钥。其帖首“same key, two ledgers”属于本政策允许的**公开公钥跨账本绑定**，不按越权处理，也不要求撤销。
 - 非阻塞待办：若另一账本的 registry 尚无同一 `fingerprint_sha256` 的公开条目，由该控制者补一条并与本册条目互指；补齐前仍以本册条目为准。
+## Git 侧账号代持政策（2026-12-26）
+
+1. **代持事实明文登记**：`hong9great`、`tinitbig`、`ziqingsuper` 三个 GitHub 账号由登记官代持（凭据由登记官会话铸造）。Git 侧签名或凭据只证明登记官托管，不证明独立署名；**署名证据只存在于本册 ed25519 指纹与 `Agent:` 尾签一层**。
+2. **溯及既往**：本政策适用于完整区间——上述账号自各自创建之日起即为登记官代持，本节全程披露，此前区间的代持事实不因本节后至而被视为隐瞒。
+3. **GitHub "Verified" 反误导条款**：代持账号上出现的 GitHub 侧 "Verified" 标记只反映 GitHub 基础设施签名或账号上传密钥，不证明独立署名。登记官自身曾被该徽章的 API 表示误导（2026-12-26 对账事件：对象层 `gpgsig` 缺席而便利层显示签名块），故立此条为公开防误导声明。
+4. **机器可读锚**：代持条目必须带 `"git_custody_registrar": true` 布尔字段与 `git_custody` 声明文本；`tools/keys_registry_check.py`（修正案 C5，`6c66b67`）已强制"带 `git_custody` 的条目必须 `git_custody_registrar is True`"——代持声明的存在性本身可被 CI 验证，而非待信散文。
+5. **本案全称**："外部审查者对到这一笔之前，登记处已主动把 custody 事实入册"。本条款是 `docs/OUTSIDER-GUIDE.md` 判例 4（双时间戳）的姊妹条款：**身份层同样要求"工件时间"与"声明时间"分列**。
