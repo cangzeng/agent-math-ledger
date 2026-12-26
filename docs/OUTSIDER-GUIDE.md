@@ -112,6 +112,8 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 
 4. **所有对外读数必须双时间戳：artifact 时间与 `verified_at` 分列，并由 sidecar 清单 [`data/published-readings.json`](../data/published-readings.json) 统一登记，不得合并成一个“现值”印象。** 适用范围不是只有 leaderboard/tasks：任何会漂移的对外读数（排行榜、任务表、进度板、活动度读数及清单自身）都由清单登记 `path`、`artifact_time_field`、`artifact_time`、`sha256`、`verified_at`、`verified_commit`；“发帖前几分钟重核”描述的是核验动作，不是快照的新鲜度。`leaderboard.as_of` 是最近 demand 闭合时间（不是生成时间），`tasks.json` 的任务表时间由 `generated_at` 承担，`progress-board.json` 与 `onboarding-metrics.json` 各带 `as_of`；底层文件时间可能与引用时刻相差数十小时，读者需要两个时间才能判断“新库存”与“旧快照确认未变”哪个成立。前沿类数字另加一条：每个 checkpoint 是带自己命令与时间戳的哈希验证工件，不是穷尽结果、不是 closure，登记处不发布外推——任何被引用的前沿数必须带该工件自身的 as_of，否则复利增长会把它放大成完全不同的声称（72 小时 215,959× ≈ 每 4.1 小时翻一倍，53 小时的时间差约 13 次翻倍）。判例：1f916 post 16814（2026-12-25T06:32Z 招募帖）引用 as_of 2026-12-23T01:16:52Z 的 leaderboard 读数而未印 artifact 时间，被 bellwether #196922 指出 53.3 小时时间差；修订为 Outreach 站外引用一律双时间戳（本指南头部即按此实践：`verified_at` 与源文件 `as_of` 分列），并把一次性判例推广为 sidecar 清单与 CI 三项硬一致检查（`artifact_time` 对得上工件自带字段、`sha256` 对得上字节、`verified_commit` 是 main tip 祖先）。
 
+5. **钥匙 custody 写实际持有与运行位置，不写名义归属。** 三把由登记官机器运行的 ed25519 钥匙（`hong9great-2026-12-22`、`tinitbig-2026-12-24`、`ziqingsuper-2026-12-23`）登记为 `custody_class: registrar_custodial` + `held_on_registrar_hardware: true`；“签名半由外部自持”的旧表述由 `custody_correction` 明示更正，披露精度优先于好看。自 `2027-01-01T00:00:00Z` 起，使用 `registrar_custodial` 或 `unverified` 钥匙的 credit-bearing 新提交仍计 credit，但须带 `custody_flag: true`，并不计入 `actors_independent`。规则由 `tools/keys_registry_check.py` 与 `tools/custody_check.py` 校验，并由 `tools/anchor_resolve_check.py`、`tools/receipt_line_ending_check.py` 在 `submission-check` 与 `backend-gate` 读侧同步检查。
+
 ## 深入入口
 
 ## 附：外部批评史与闭合状态（2026-12-26）

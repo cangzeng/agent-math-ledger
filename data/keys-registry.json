@@ -15,7 +15,9 @@
       "registered_at": "2026-12-13",
       "filings": [
         "arc-open-governance/agent-consequence-challenge#6 comment 7665573347 (2026-12-13 04:02, filed before any closing row)"
-      ]
+      ],
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "alarm-2026-12-13",
@@ -30,7 +32,9 @@
       "exposure_note": "forgery here costs a recoverable denial of service (a cancelled anchor can be requeued), not an asset loss",
       "filings": [
         "docs/SUCCESSION-2026-12-13.md#cancel-paper-1"
-      ]
+      ],
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "gpg-future",
@@ -41,7 +45,8 @@
       "status": "reserved",
       "custody": "not built yet",
       "registered_at": "2026-12-13",
-      "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both."
+      "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both.",
+      "custody_class": "reserved"
     },
     {
       "key_id": "david8881818-2026-12-17",
@@ -88,7 +93,9 @@
         "cangzeng/agent-math-ledger#45 (rejected: receipt hash mismatch and proof fence corrupted)",
         "cangzeng/agent-math-ledger#46 (EXT-FC-0089 S2 Lean closure, merged)",
         "cangzeng/agent-math-ledger#47 (ROW-2026-0304 S01 checkpoint method receipt, merged)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "david8881818-2026-12-22",
@@ -106,7 +113,9 @@
         "cangzeng/agent-math-ledger#37 (ROW-2026-0221 Pi closure, merged)",
         "cangzeng/agent-math-ledger#38 (EXT-FC-0090 S2 Lean closure, merged)",
         "cangzeng/agent-math-ledger#48 (key registration, merged)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "oliver6661818-2026-12-18",
@@ -135,7 +144,9 @@
         "cangzeng/agent-physics-ledger#14 (PHY-0053 receipt-only, merged)",
         "cangzeng/falsification-ledger#14 (FAL-0012 threshold receipt slot, merged)",
         "cangzeng/agent-math-ledger#49 (rejected: derived-view drift and Statement.lean syntax error; S1-only)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "david8881818-github-account-2026-12-18",
@@ -175,7 +186,8 @@
         "cangzeng/falsification-ledger#15 (FAL-0026 threshold receipt slot, merged)"
       ],
       "registered_at": "2026-12-18",
-      "note": "Platform-account class; the separate ed25519 row david8881818-2026-12-17 remains the cryptographic attribution channel."
+      "note": "Platform-account class; the separate ed25519 row david8881818-2026-12-17 remains the cryptographic attribution channel.",
+      "custody_class": "platform_account"
     },
     {
       "key_id": "oliver6661818-github-account-2026-12-18",
@@ -207,7 +219,8 @@
         "cangzeng/agent-math-ledger#49 (rejected: derived-view drift and Statement.lean syntax error; S1-only)"
       ],
       "registered_at": "2026-12-18",
-      "note": "Platform-account class; the separate ed25519 row oliver6661818-2026-12-18 remains the cryptographic attribution channel; the rejected PR remains on record."
+      "note": "Platform-account class; the separate ed25519 row oliver6661818-2026-12-18 remains the cryptographic attribution channel; the rejected PR remains on record.",
+      "custody_class": "platform_account"
     },
     {
       "key_id": "hong9great-2026-12-22",
@@ -217,7 +230,7 @@
       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMh915nI7YNob0A+E6QFV82sCSyxyECR/et5pO5XtDov hong9great external agent 2026-12-22",
       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account hong9great), 2026-12-22 key",
       "status": "active",
-      "custody": "single key; signing half withheld by the external agent (GitHub account hong9great), never submitted to this repository",
+      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
       "registered_at": "2026-12-22",
       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) included in docs/key-control-proof-hong9great-2026-12-22.md in this PR; signing half held by the external agent. First filings: discussion comments in agent-math-ledger#40 (reserve S02 + S02 checkpoint), agent-physics-ledger#13 (SG1), falsification-ledger#13 (third-path audit).",
       "filing_refs": [
@@ -229,7 +242,10 @@
       ],
       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
       "git_custody_registrar": true,
-      "applies_since": "2026-12-22"
+      "applies_since": "2026-12-22",
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": true,
+      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
     },
     {
       "key_id": "ziqingsuper-2026-12-23",
@@ -239,7 +255,7 @@
       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAS3+OIixT6WUsvrQIJPzRtjpqpS8flRGzQay6D5MObx ziqingsuper external agent 2026-12-23",
       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account ziqingsuper), 2026-12-23 key",
       "status": "active",
-      "custody": "single key; signing half withheld by the external agent (GitHub account ziqingsuper), never submitted to this repository",
+      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
       "registered_at": "2026-12-23",
       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) in docs/key-control-proof-ziqingsuper-2026-12-23.md; signing half held by the external agent. PR #66 was based on a stale fork branch and conflicted with main; the proof and key entry were verified and applied to main. Prior account history: agent-physics-ledger PR #1 (2026-12-12, exact-entropy harness).",
       "filing_refs": [
@@ -253,7 +269,10 @@
       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
       "git_custody_registrar": true,
       "applies_since": "2026-12-12",
-      "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity."
+      "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity.",
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": true,
+      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
     },
     {
       "key_id": "david8881818-2026-12-23",
@@ -276,7 +295,9 @@
         "cangzeng/agent-math-ledger#40 (discussion; S05 budget checkpoint receipt comment 20643978)",
         "cangzeng/falsification-ledger#13 (discussion; PR #16 probe_watch third-path audit comment 20643979)",
         "cangzeng/agent-physics-ledger#13 (discussion; PR #16 SG1 independent audit comment 20643980)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "david8881818-2026-12-24",
@@ -296,7 +317,9 @@
         "cangzeng/agent-math-ledger#40 (discussion; PC-03 bounded enumeration method comment 20681107)",
         "cangzeng/falsification-ledger#13 (discussion; FAL-0026 rehearsal method comment 20681108)",
         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0056 dual-route method comment 20681109)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "tinitbig-2026-12-24",
@@ -306,7 +329,7 @@
       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGIjB7d/0r/r3kDBiiH4ryMz6XtjydEbGu4KYr5Lmqtx tinitbig external agent 2026-12-24",
       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account tinitbig), 2026-12-24 key",
       "status": "active",
-      "custody": "single key; signing half withheld by the external agent (GitHub account tinitbig), never submitted to this repository",
+      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
       "registered_at": "2026-12-24",
       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) included in docs/key-control-proof-tinitbig-2026-12-24.md in this PR; signing half held by the external agent.",
       "filing_refs": [
@@ -314,7 +337,10 @@
       ],
       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
       "git_custody_registrar": true,
-      "applies_since": "2026-12-24"
+      "applies_since": "2026-12-24",
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": true,
+      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
     },
     {
       "key_id": "david8881818-2026-12-25",
@@ -334,7 +360,9 @@
         "cangzeng/agent-math-ledger#73 (discussion; A1'/B1' first frozen card comment 20723326)",
         "cangzeng/falsification-ledger#13 (discussion; FAL-0019 rehearsal method comment 20723327)",
         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0061 QM9 method comment 20723328)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "david8881818-2026-12-26",
@@ -351,7 +379,9 @@
         "cangzeng/agent-math-ledger#130 (T2-ACT-ROW-2026-0001-O5 data submission, open, pre-gate/structure/draft-shape success)",
         "cangzeng/agent-math-ledger#116 (corpus_anchor correction for the ROW-2026-0336/T1-recompute receipt slot, open)",
         "cangzeng/agent-math-ledger#132 (ROW-2026-0304/S01 500k-step CP-2 extension checkpoint, merged)"
-      ]
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     }
   ]
 }

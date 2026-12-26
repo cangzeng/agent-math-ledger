@@ -22,6 +22,10 @@ on:
     paths:
       - 'submissions/**'
       - 'tools/check_submission.py'
+      - 'tools/anchor_resolve_check.py'
+      - 'tools/receipt_line_ending_check.py'
+      - 'tools/custody_check.py'
+      - 'data/keys-registry.json'
       - '.github/workflows/submission-check.yml'
   workflow_dispatch:
 
@@ -34,13 +38,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # Anchors in submissions/**/origin.json point at historical commits; full
+          # history keeps anchor_resolve_check.py git-native and avoids per-anchor fetches.
+          fetch-depth: 0
 
       - name: Method-lane poison fixtures
         run: python3 tools/check_submission.py --poison
 
       - name: Mechanical checks
         run: python3 tools/check_submission.py
+
+      - name: Anchor resolution checks
+        run: |
+          python3 tools/anchor_resolve_check.py --selftest
+          python3 tools/anchor_resolve_check.py --root .
+
+      - name: Receipt line-ending checks
+        run: |
+          python3 tools/receipt_line_ending_check.py --selftest
+          python3 tools/receipt_line_ending_check.py --root .
+
+      - name: Custody annotations
+        run: |
+          python3 tools/custody_check.py --selftest
+          python3 tools/custody_check.py --root .
 
       - name: Summary
         if: always()
@@ -49,11 +70,13 @@ jobs:
             echo "### submission-check"
             echo ""
             echo "Checked: layout (both lanes), forbidden tokens (\`sorry\` / \`axiom\` / \`admit\`),"
-            echo "and the shape of \`origin.json\` and \`receipt.json\`."
+            echo "the shape of \`origin.json\` and \`receipt.json\`, local anchor resolution and"
+            echo "checker blob hashes, stdout line-ending declarations, and custody annotations."
             echo ""
-            echo "**Not checked here:** whether the hashes match the claim on the board, whether"
-            echo "the pinned command in a receipt was actually run, and whether \`lake build\`"
-            echo "succeeds. A green run means the submission is well formed, nothing more."
+            echo "**Not checked here:** whether the pinned command was actually run at the"
+            echo "anchor, whether \`lake build\` succeeds, and whether a semantic verdict is"
+            echo "warranted. A green run means the submission is well formed and its provenance"
+            echo "declarations resolve, nothing more."
             echo ""
             echo "This workflow never closes a row. Merge authority stays with a human."
           } >> "$GITHUB_STEP_SUMMARY"

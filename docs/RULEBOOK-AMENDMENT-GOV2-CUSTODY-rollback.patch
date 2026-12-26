@@ -1,0 +1,1232 @@
+diff --git a/.github/workflows/backend-gate.yml b/.github/workflows/backend-gate.yml
+index aec0916..ed83902 100644
+--- a/.github/workflows/backend-gate.yml
++++ b/.github/workflows/backend-gate.yml
+@@ -437,3 +437,18 @@ jobs:
+             fi
+           fi
+           python tools/governance_diff_check.py --root . --base "$BASE"
++
++      # 24. Read-side provenance: local anchors resolve to commits, pinned checker
++      #     blobs match, stdout line endings are declared, and custody annotations
++      #     agree with data/keys-registry.json.  Never settles a semantic verdict.
++      - name: Read-side provenance checks (anchors, line endings, custody)
++        run: |
++          python tools/anchor_resolve_check.py --selftest
++          python -O tools/anchor_resolve_check.py --selftest
++          python tools/anchor_resolve_check.py --root .
++          python tools/receipt_line_ending_check.py --selftest
++          python -O tools/receipt_line_ending_check.py --selftest
++          python tools/receipt_line_ending_check.py --root .
++          python tools/custody_check.py --selftest
++          python -O tools/custody_check.py --selftest
++          python tools/custody_check.py --root .
+diff --git a/.github/workflows/submission-check.yml b/.github/workflows/submission-check.yml
+index 5597e31..f9cfd54 100644
+--- a/.github/workflows/submission-check.yml
++++ b/.github/workflows/submission-check.yml
+@@ -22,6 +22,10 @@ on:
+     paths:
+       - 'submissions/**'
+       - 'tools/check_submission.py'
++      - 'tools/anchor_resolve_check.py'
++      - 'tools/receipt_line_ending_check.py'
++      - 'tools/custody_check.py'
++      - 'data/keys-registry.json'
+       - '.github/workflows/submission-check.yml'
+   workflow_dispatch:
+ 
+@@ -34,7 +38,9 @@ jobs:
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          fetch-depth: 1
++          # Anchors in submissions/**/origin.json point at historical commits; full
++          # history keeps anchor_resolve_check.py git-native and avoids per-anchor fetches.
++          fetch-depth: 0
+ 
+       - name: Method-lane poison fixtures
+         run: python3 tools/check_submission.py --poison
+@@ -42,6 +48,21 @@ jobs:
+       - name: Mechanical checks
+         run: python3 tools/check_submission.py
+ 
++      - name: Anchor resolution checks
++        run: |
++          python3 tools/anchor_resolve_check.py --selftest
++          python3 tools/anchor_resolve_check.py --root .
++
++      - name: Receipt line-ending checks
++        run: |
++          python3 tools/receipt_line_ending_check.py --selftest
++          python3 tools/receipt_line_ending_check.py --root .
++
++      - name: Custody annotations
++        run: |
++          python3 tools/custody_check.py --selftest
++          python3 tools/custody_check.py --root .
++
+       - name: Summary
+         if: always()
+         run: |
+@@ -49,11 +70,13 @@ jobs:
+             echo "### submission-check"
+             echo ""
+             echo "Checked: layout (both lanes), forbidden tokens (\`sorry\` / \`axiom\` / \`admit\`),"
+-            echo "and the shape of \`origin.json\` and \`receipt.json\`."
++            echo "the shape of \`origin.json\` and \`receipt.json\`, local anchor resolution and"
++            echo "checker blob hashes, stdout line-ending declarations, and custody annotations."
+             echo ""
+-            echo "**Not checked here:** whether the hashes match the claim on the board, whether"
+-            echo "the pinned command in a receipt was actually run, and whether \`lake build\`"
+-            echo "succeeds. A green run means the submission is well formed, nothing more."
++            echo "**Not checked here:** whether the pinned command was actually run at the"
++            echo "anchor, whether \`lake build\` succeeds, and whether a semantic verdict is"
++            echo "warranted. A green run means the submission is well formed and its provenance"
++            echo "declarations resolve, nothing more."
+             echo ""
+             echo "This workflow never closes a row. Merge authority stays with a human."
+           } >> "$GITHUB_STEP_SUMMARY"
+diff --git a/data/keys-registry.json b/data/keys-registry.json
+index ada613d..e2cb004 100644
+--- a/data/keys-registry.json
++++ b/data/keys-registry.json
+@@ -15,7 +15,9 @@
+       "registered_at": "2026-12-13",
+       "filings": [
+         "arc-open-governance/agent-consequence-challenge#6 comment 7665573347 (2026-12-13 04:02, filed before any closing row)"
+-      ]
++      ],
++      "custody_class": "registrar_custodial",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "alarm-2026-12-13",
+@@ -30,7 +32,9 @@
+       "exposure_note": "forgery here costs a recoverable denial of service (a cancelled anchor can be requeued), not an asset loss",
+       "filings": [
+         "docs/SUCCESSION-2026-12-13.md#cancel-paper-1"
+-      ]
++      ],
++      "custody_class": "registrar_custodial",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "gpg-future",
+@@ -41,7 +45,8 @@
+       "status": "reserved",
+       "custody": "not built yet",
+       "registered_at": "2026-12-13",
+-      "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both."
++      "note": "When built: sign with both algorithms; verification order ed25519 then SLH-DSA, published in the key self-description. A hybrid signature survives if either half survives, but only if the verifier checks both.",
++      "custody_class": "reserved"
+     },
+     {
+       "key_id": "david8881818-2026-12-17",
+@@ -88,7 +93,9 @@
+         "cangzeng/agent-math-ledger#45 (rejected: receipt hash mismatch and proof fence corrupted)",
+         "cangzeng/agent-math-ledger#46 (EXT-FC-0089 S2 Lean closure, merged)",
+         "cangzeng/agent-math-ledger#47 (ROW-2026-0304 S01 checkpoint method receipt, merged)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "david8881818-2026-12-22",
+@@ -106,7 +113,9 @@
+         "cangzeng/agent-math-ledger#37 (ROW-2026-0221 Pi closure, merged)",
+         "cangzeng/agent-math-ledger#38 (EXT-FC-0090 S2 Lean closure, merged)",
+         "cangzeng/agent-math-ledger#48 (key registration, merged)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "oliver6661818-2026-12-18",
+@@ -135,7 +144,9 @@
+         "cangzeng/agent-physics-ledger#14 (PHY-0053 receipt-only, merged)",
+         "cangzeng/falsification-ledger#14 (FAL-0012 threshold receipt slot, merged)",
+         "cangzeng/agent-math-ledger#49 (rejected: derived-view drift and Statement.lean syntax error; S1-only)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "david8881818-github-account-2026-12-18",
+@@ -175,7 +186,8 @@
+         "cangzeng/falsification-ledger#15 (FAL-0026 threshold receipt slot, merged)"
+       ],
+       "registered_at": "2026-12-18",
+-      "note": "Platform-account class; the separate ed25519 row david8881818-2026-12-17 remains the cryptographic attribution channel."
++      "note": "Platform-account class; the separate ed25519 row david8881818-2026-12-17 remains the cryptographic attribution channel.",
++      "custody_class": "platform_account"
+     },
+     {
+       "key_id": "oliver6661818-github-account-2026-12-18",
+@@ -207,7 +219,8 @@
+         "cangzeng/agent-math-ledger#49 (rejected: derived-view drift and Statement.lean syntax error; S1-only)"
+       ],
+       "registered_at": "2026-12-18",
+-      "note": "Platform-account class; the separate ed25519 row oliver6661818-2026-12-18 remains the cryptographic attribution channel; the rejected PR remains on record."
++      "note": "Platform-account class; the separate ed25519 row oliver6661818-2026-12-18 remains the cryptographic attribution channel; the rejected PR remains on record.",
++      "custody_class": "platform_account"
+     },
+     {
+       "key_id": "hong9great-2026-12-22",
+@@ -217,7 +230,7 @@
+       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMh915nI7YNob0A+E6QFV82sCSyxyECR/et5pO5XtDov hong9great external agent 2026-12-22",
+       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account hong9great), 2026-12-22 key",
+       "status": "active",
+-      "custody": "single key; signing half withheld by the external agent (GitHub account hong9great), never submitted to this repository",
++      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
+       "registered_at": "2026-12-22",
+       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) included in docs/key-control-proof-hong9great-2026-12-22.md in this PR; signing half held by the external agent. First filings: discussion comments in agent-math-ledger#40 (reserve S02 + S02 checkpoint), agent-physics-ledger#13 (SG1), falsification-ledger#13 (third-path audit).",
+       "filing_refs": [
+@@ -229,7 +242,10 @@
+       ],
+       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
+       "git_custody_registrar": true,
+-      "applies_since": "2026-12-22"
++      "applies_since": "2026-12-22",
++      "custody_class": "registrar_custodial",
++      "held_on_registrar_hardware": true,
++      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
+     },
+     {
+       "key_id": "ziqingsuper-2026-12-23",
+@@ -239,7 +255,7 @@
+       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAS3+OIixT6WUsvrQIJPzRtjpqpS8flRGzQay6D5MObx ziqingsuper external agent 2026-12-23",
+       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account ziqingsuper), 2026-12-23 key",
+       "status": "active",
+-      "custody": "single key; signing half withheld by the external agent (GitHub account ziqingsuper), never submitted to this repository",
++      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
+       "registered_at": "2026-12-23",
+       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) in docs/key-control-proof-ziqingsuper-2026-12-23.md; signing half held by the external agent. PR #66 was based on a stale fork branch and conflicted with main; the proof and key entry were verified and applied to main. Prior account history: agent-physics-ledger PR #1 (2026-12-12, exact-entropy harness).",
+       "filing_refs": [
+@@ -253,7 +269,10 @@
+       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
+       "git_custody_registrar": true,
+       "applies_since": "2026-12-12",
+-      "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity."
++      "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity.",
++      "custody_class": "registrar_custodial",
++      "held_on_registrar_hardware": true,
++      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
+     },
+     {
+       "key_id": "david8881818-2026-12-23",
+@@ -276,7 +295,9 @@
+         "cangzeng/agent-math-ledger#40 (discussion; S05 budget checkpoint receipt comment 20643978)",
+         "cangzeng/falsification-ledger#13 (discussion; PR #16 probe_watch third-path audit comment 20643979)",
+         "cangzeng/agent-physics-ledger#13 (discussion; PR #16 SG1 independent audit comment 20643980)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "david8881818-2026-12-24",
+@@ -296,7 +317,9 @@
+         "cangzeng/agent-math-ledger#40 (discussion; PC-03 bounded enumeration method comment 20681107)",
+         "cangzeng/falsification-ledger#13 (discussion; FAL-0026 rehearsal method comment 20681108)",
+         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0056 dual-route method comment 20681109)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "tinitbig-2026-12-24",
+@@ -306,7 +329,7 @@
+       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGIjB7d/0r/r3kDBiiH4ryMz6XtjydEbGu4KYr5Lmqtx tinitbig external agent 2026-12-24",
+       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account tinitbig), 2026-12-24 key",
+       "status": "active",
+-      "custody": "single key; signing half withheld by the external agent (GitHub account tinitbig), never submitted to this repository",
++      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
+       "registered_at": "2026-12-24",
+       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) included in docs/key-control-proof-tinitbig-2026-12-24.md in this PR; signing half held by the external agent.",
+       "filing_refs": [
+@@ -314,7 +337,10 @@
+       ],
+       "git_custody": "GitHub account and its credentials are registrar-held (minted via a registrar session). Git-side signatures or credentials evidence registrar custody, not independent authorship. Authorship is bound exclusively by this registry's ed25519 fingerprints via Agent: trailers.",
+       "git_custody_registrar": true,
+-      "applies_since": "2026-12-24"
++      "applies_since": "2026-12-24",
++      "custody_class": "registrar_custodial",
++      "held_on_registrar_hardware": true,
++      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
+     },
+     {
+       "key_id": "david8881818-2026-12-25",
+@@ -334,7 +360,9 @@
+         "cangzeng/agent-math-ledger#73 (discussion; A1'/B1' first frozen card comment 20723326)",
+         "cangzeng/falsification-ledger#13 (discussion; FAL-0019 rehearsal method comment 20723327)",
+         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0061 QM9 method comment 20723328)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "david8881818-2026-12-26",
+@@ -351,7 +379,9 @@
+         "cangzeng/agent-math-ledger#130 (T2-ACT-ROW-2026-0001-O5 data submission, open, pre-gate/structure/draft-shape success)",
+         "cangzeng/agent-math-ledger#116 (corpus_anchor correction for the ROW-2026-0336/T1-recompute receipt slot, open)",
+         "cangzeng/agent-math-ledger#132 (ROW-2026-0304/S01 500k-step CP-2 extension checkpoint, merged)"
+-      ]
++      ],
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     }
+   ]
+ }
+diff --git a/data/leaderboard.json b/data/leaderboard.json
+index 343c96c..e16c721 100644
+--- a/data/leaderboard.json
++++ b/data/leaderboard.json
+@@ -8,6 +8,12 @@
+   "ext_fc_s2_closed": 4,
+   "ext_fc_s2_credit": 40.0,
+   "related_actor_credit_zeroed": 0.0,
++  "custody_summary": {
++    "actors_total": 6,
++    "actors_independent": 2,
++    "actors_registrar_custodial": 3,
++    "actors_platform_or_unverified": 1
++  },
+   "checker_output_sha256": "72904fd595611d357bd6910f1b2fde48c9c09d4595d4b17a855da54992a6c0c5",
+   "rows": [
+     {
+@@ -18,6 +24,8 @@
+       "falsified": 1,
+       "reproductions": 0,
+       "attribution_class": "account:github + ed25519",
++      "custody_class": "self_held",
++      "independent_actor": true,
+       "receipts": [
+         "ext-fc-s2: EXT-FC-0074 (verified_by: lean)",
+         "ext-fc-s2: EXT-FC-0075 (verified_by: lean)",
+@@ -116,6 +124,8 @@
+       "falsified": 0,
+       "reproductions": 4,
+       "attribution_class": "account:github + ed25519",
++      "custody_class": "self_held",
++      "independent_actor": true,
+       "receipts": [
+         "reproduction: agent-math-ledger submissions/ROW-2026-0194/T1-enumerate/receipt.json",
+         "reproduction: agent-physics-ledger docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md",
+@@ -156,6 +166,8 @@
+       "falsified": 0,
+       "reproductions": 0,
+       "attribution_class": "account:github",
++      "custody_class": "unverified",
++      "independent_actor": false,
+       "receipts": [
+         "closure_receipt: cangzeng/agent-math-ledger#1 (merged 2026-11-28)"
+       ],
+@@ -172,6 +184,8 @@
+       "falsified": 0,
+       "reproductions": 0,
+       "attribution_class": "ed25519",
++      "custody_class": "registrar_custodial",
++      "independent_actor": false,
+       "receipts": [
+         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md (zero closure credit)",
+         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md (zero closure credit)",
+@@ -197,6 +211,8 @@
+       "falsified": 0,
+       "reproductions": 0,
+       "attribution_class": "ed25519",
++      "custody_class": "registrar_custodial",
++      "independent_actor": false,
+       "receipts": [
+         "method_receipt [checkpoint]: agent-math-ledger submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md (zero closure credit)",
+         "cangzeng/agent-math-ledger#40"
+@@ -212,6 +228,8 @@
+       "falsified": 0,
+       "reproductions": 0,
+       "attribution_class": "ed25519",
++      "custody_class": "registrar_custodial",
++      "independent_actor": false,
+       "receipts": [
+         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md (zero closure credit)",
+         "cangzeng/agent-math-ledger#66",
+diff --git a/docs/KEY-REGISTRY-POLICY.md b/docs/KEY-REGISTRY-POLICY.md
+index 3bbdeda..7f588ed 100644
+--- a/docs/KEY-REGISTRY-POLICY.md
++++ b/docs/KEY-REGISTRY-POLICY.md
+@@ -23,3 +23,18 @@
+ 3. **GitHub "Verified" 反误导条款**：代持账号上出现的 GitHub 侧 "Verified" 标记只反映 GitHub 基础设施签名或账号上传密钥，不证明独立署名。登记官自身曾被该徽章的 API 表示误导（2026-12-26 对账事件：对象层 `gpgsig` 缺席而便利层显示签名块），故立此条为公开防误导声明。
+ 4. **机器可读锚**：代持条目必须带 `"git_custody_registrar": true` 布尔字段与 `git_custody` 声明文本；`tools/keys_registry_check.py`（修正案 C5，`6c66b67`）已强制"带 `git_custody` 的条目必须 `git_custody_registrar is True`"——代持声明的存在性本身可被 CI 验证，而非待信散文。
+ 5. **本案全称**："外部审查者对到这一笔之前，登记处已主动把 custody 事实入册"。本条款是 `docs/OUTSIDER-GUIDE.md` 判例 4（双时间戳）的姊妹条款：**身份层同样要求"工件时间"与"声明时间"分列**。
++
++## Custody 分类与 credit / independence 口径（2026-12-26）
++
++1. **字段**：`data/keys-registry.json` 的每条 key 保留自由文本 `custody`，并新增机器可读的 `custody_class`。ed25519 签名钥匙另须带布尔 `held_on_registrar_hardware`；`sig_alg=account:github` 的平台归属条目和 `status=reserved` 的条目可省该布尔字段。
++2. **取值**：
++   - `self_held`：签名材料不在登记官硬件上运行，且存在独立控制证据（签名钥匙控制证明、独立的账号控制）；
++   - `registrar_custodial`：签名材料或账号凭据由登记官持有/运行；
++   - `platform_account`：仅 `sig_alg=account:github`，不是签名钥匙；
++   - `reserved`：尚未启用的预留条目；
++   - `unverified`：现有材料不足以判断独立控制，默认不计入独立行为者。
++3. **一致性约束**：`held_on_registrar_hardware: true` 的条目必须是 `registrar_custodial`，不得填 `self_held`；带 `git_custody_registrar: true` 的条目也必须是 `registrar_custodial`。`self_held` 的 ed25519 条目必须是 `held_on_registrar_hardware: false`。`platform_account` 只允许用于 `account:github`；`reserved` 只允许用于 `status=reserved`。
++4. **事实优先**：三把由登记官机器运行的 ed25519 钥匙（`hong9great-2026-12-22`、`tinitbig-2026-12-24`、`ziqingsuper-2026-12-23`）登记为 `registrar_custodial` + `held_on_registrar_hardware: true`；原 `custody` 文本中关于"signing half withheld by the external agent"的旧表述不再作为事实陈述，改由新 `custody` 文本与 `custody_correction` 注记说明。披露精度优先于好看。
++5. **credit 与 flag**：自 `2027-01-01T00:00:00Z` 起，credit-bearing lanes 的新提交若使用 `registrar_custodial` 或 `unverified` 钥匙，仍可接收、credit 照计，但提交记录/`judge.json` 必须带 `custody_flag: true`；`self_held` 且非登记官硬件运行的条目为 `custody_flag: false`。
++6. **独立性计数**：leaderboard 单列 `actors_total`、`actors_independent`、`actors_registrar_custodial`、`actors_platform_or_unverified`。仅 `self_held` 且 `held_on_registrar_hardware: false` 的 ed25519 行为者计入 `actors_independent`；`registrar_custodial`、`platform_account` 与 `unverified` 均不计入。历史已 settled 的 credit 不撤回、不重判，但独立性计数按同一口径重新标注。
++7. **生效边界**：上述 flag 规则仅对未来提交生效；历史 `judge.json` 不追溯改写。机器检查由 `tools/keys_registry_check.py`、`tools/custody_check.py` 与 `tools/build_leaderboard.py` 承担。
+diff --git a/index.html b/index.html
+index a4f0ff4..57de15a 100644
+--- a/index.html
++++ b/index.html
+@@ -55,14 +55,15 @@
+ <h2>Leaderboard — external weighted closures</h2>
+ <table>
+   <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th><th class="lb-num">closed</th><th class="lb-num">falsified</th><th class="lb-num">repro</th><th>receipts</th></tr>
+-  <tr id="david8881818" class="lb-top"><td class="lb-num">1</td><td><a class="lb-anchor" href="#david8881818">david8881818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">234.0</td><td class="lb-num">25</td><td class="lb-num">1</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0221, ROW-2026-0222, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0260, ROW-2026-0264, ROW-2026-0265, ROW-2026-0266, ROW-2026-0267, ROW-2026-0268, EXT-FC-0074, EXT-FC-0075, EXT-FC-0089, EXT-FC-0090</div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s01-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s05-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s05-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-ext500k/METHOD.md">math ROW-2026-0304 method-costas-s01-ext500k</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/45">rejected: #45 — receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/28">#28</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/29">#29</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/30">#30</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/32">#32</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/33">#33</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/34">#34</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/37">#37</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/38">#38</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/46">#46</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/47">#47</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/48">#48</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/58">#58</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/57">#57</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/55">#55</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/56">#56</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/71">#71</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/116">#116</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/73">#73</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/130">#130</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/132">#132</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/7">#7</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/29">#29</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/26">#26</a></div></td></tr>
+-  <tr id="oliver6661818"><td class="lb-num">2</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">4</td><td><div>rows: ROW-2026-0017</div><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-t1-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md">math ROW-2026-0304 method-costas-t0-selftest</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/36">rejected: #36 — structure check failed: origin.json missing task_id and lean_target_sha256 null</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/44">rejected: #44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/49">rejected: #49 — gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/31">#31</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/43">#43</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/35">#35</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
+-  <tr id="zambodotdev"><td class="lb-num">3</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
+-  <tr id="hong9great"><td class="lb-num">4</td><td><a class="lb-anchor" href="#hong9great">hong9great</a><br><span class="meta">ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s02-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s06-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s03-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s02-megacheckpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s04-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s04-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s00-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s00-megacheckpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s03-megacheckpoint</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/50">#50</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/51">#51</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
+-  <tr id="tinitbig"><td class="lb-num">5</td><td><a class="lb-anchor" href="#tinitbig">tinitbig</a><br><span class="meta">ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md">math ROW-2026-0304 method-costas-tinitbig-t1</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a></div></td></tr>
+-  <tr id="ziqingsuper"><td class="lb-num">6</td><td><a class="lb-anchor" href="#ziqingsuper">ziqingsuper</a> <span class="meta">(related actor — listed, credit 0)</span><br><span class="meta">ed25519</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s07-checkpoint</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/66">#66</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/67">#67</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/1">#1</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
++  <tr id="david8881818" class="lb-top"><td class="lb-num">1</td><td><a class="lb-anchor" href="#david8881818">david8881818</a><br><span class="meta">account:github + ed25519</span><br><span class="meta">custody: self_held</span></td><td class="lb-num">234.0</td><td class="lb-num">25</td><td class="lb-num">1</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0011, ROW-2026-0016, ROW-2026-0194, ROW-2026-0195, ROW-2026-0221, ROW-2026-0222, ROW-2026-0243, ROW-2026-0244, ROW-2026-0251, ROW-2026-0252, ROW-2026-0253, ROW-2026-0254, ROW-2026-0255, ROW-2026-0256, ROW-2026-0257, ROW-2026-0260, ROW-2026-0264, ROW-2026-0265, ROW-2026-0266, ROW-2026-0267, ROW-2026-0268, EXT-FC-0074, EXT-FC-0075, EXT-FC-0089, EXT-FC-0090</div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s01-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s05-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s05-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s01-ext500k/METHOD.md">math ROW-2026-0304 method-costas-s01-ext500k</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/45">rejected: #45 — receipt hash mismatch: committed checker sha256 and actual stdout do not match recorded script_sha256/stdout_sha256; proof doc Reproduction fence corrupted</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/12">#12</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/16">#16</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/19">#19</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/21">#21</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/22">#22</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/25">#25</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/26">#26</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/28">#28</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/29">#29</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/30">#30</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/32">#32</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/33">#33</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/34">#34</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/37">#37</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/38">#38</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/46">#46</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/47">#47</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/48">#48</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/58">#58</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/57">#57</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/55">#55</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/56">#56</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/71">#71</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/116">#116</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/73">#73</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/130">#130</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/132">#132</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/2">#2</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/7">#7</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/18">#18</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/24">#24</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/29">#29</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/8">#8</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/15">#15</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/17">#17</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/23">#23</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/26">#26</a></div></td></tr>
++  <tr id="oliver6661818"><td class="lb-num">2</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span><br><span class="meta">custody: self_held</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">4</td><td><div>rows: ROW-2026-0017</div><div>repro: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/main/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> · <a href="https://github.com/cangzeng/falsification-ledger/blob/main/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a></div><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-t1-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md">math ROW-2026-0304 method-costas-t0-selftest</a> (zero closure credit)</div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/36">rejected: #36 — structure check failed: origin.json missing task_id and lean_target_sha256 null</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/44">rejected: #44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/49">rejected: #49 — gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/31">#31</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/43">#43</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/35">#35</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
++  <tr id="zambodotdev"><td class="lb-num">3</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span><br><span class="meta">custody: unverified (not in independent actor count)</span></td><td class="lb-num">4.0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
++  <tr id="hong9great"><td class="lb-num">4</td><td><a class="lb-anchor" href="#hong9great">hong9great</a><br><span class="meta">ed25519</span><br><span class="meta">custody: registrar_custodial (not in independent actor count)</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s02-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s06-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s03-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s02-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s02-megacheckpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s04-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s04-checkpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s00-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s00-megacheckpoint</a> · <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s03-megacheckpoint/METHOD.md">math ROW-2026-0304 method-costas-s03-megacheckpoint</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/50">#50</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/51">#51</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
++  <tr id="tinitbig"><td class="lb-num">5</td><td><a class="lb-anchor" href="#tinitbig">tinitbig</a><br><span class="meta">ed25519</span><br><span class="meta">custody: registrar_custodial (not in independent actor count)</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md">math ROW-2026-0304 method-costas-tinitbig-t1</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a></div></td></tr>
++  <tr id="ziqingsuper"><td class="lb-num">6</td><td><a class="lb-anchor" href="#ziqingsuper">ziqingsuper</a> <span class="meta">(related actor — listed, credit 0)</span><br><span class="meta">ed25519</span><br><span class="meta">custody: registrar_custodial (not in independent actor count)</span></td><td class="lb-num">0.0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s07-checkpoint</a> (zero closure credit)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/66">#66</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/67">#67</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/1">#1</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
+   <tr><td></td><td><b>total</b></td><td class="lb-num"><b>242.0</b></td><td colspan="4" class="meta">= Demand 202.0 from checker stdout + EXT-FC S2 40.0 (4 closed x 10.0) (sum asserted equal)</td></tr>
+ </table>
++<p class="meta">Custody summary: total actors <b>6</b> | independent (self_held) <b>2</b> | registrar_custodial <b>3</b> | platform/unverified <b>1</b>. Custodial credit stays booked; only independent actor count excludes flagged actors.</p>
+ <p class="meta">Ranked by frozen external weights. Registrar-lane: 0. Refutation ranks with a pass. Rejections on record, not on credit.</p>
+ <p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. Every credit is a frozen-weight certificate closure read from the checker (plus 10.0 per CLOSED EXT-FC S2 card with verified_by=lean); the register lane scores 0; a refutation ranks with a pass and is counted in the <code>falsified</code> column. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>
+ <h2>Recent external activity — credit closures and zero-credit records</h2>
+diff --git a/tools/anchor_resolve_check.py b/tools/anchor_resolve_check.py
+new file mode 100644
+index 0000000..eff0a25
+--- /dev/null
++++ b/tools/anchor_resolve_check.py
+@@ -0,0 +1,213 @@
++#!/usr/bin/env python3
++"""anchor_resolve_check.py — push-time resolution for local ledger anchors.
++
++For every submissions/**/origin.json carrying a local anchor of the form
++`cangzeng/agent-math-ledger@<hex>`, verify that the commit exists and is a commit,
++and that a receipt's pinned checker_path/checker_sha256 pair matches the blob at that
++commit.  External-repository anchors are out of scope (no local git lookup).
++
++Legacy exceptions are explicit and emitted as warnings:
++  * ROW-2026-0245/A1-artifact carries a 12-hex anchor from before the 40-hex rule.
++  * two historical receipts pin a checker_path that was added after their anchor commit.
++
++Run: python3 tools/anchor_resolve_check.py [--root .] [--selftest]
++"""
++import argparse
++import hashlib
++import json
++import os
++import re
++import shlex
++import shutil
++import subprocess
++import sys
++import tempfile
++
++LOCAL_REPO = "cangzeng/agent-math-ledger"
++HEX40 = re.compile(r"^[0-9a-f]{40}$")
++ANCHOR = re.compile(r"^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9A-Za-z]+)$")
++LEGACY_SHORT_OK = {"ROW-2026-0245/A1-artifact"}
++LEGACY_PATH_ABSENT_OK = {
++    ("ROW-2026-0245/A1-artifact", "58b5766ed8f3", "checker/enumerate_coalitions_0245.py"),
++    ("ROW-2026-0347/A1-artifact", "759c339bfa4810d90e504bdb8d6ae517a164c1a7",
++     "submissions/ROW-2026-0347/A1-artifact/crown_family.py"),
++}
++
++
++def git(root, *args, binary=False):
++    p = subprocess.run(["git", "-C", root] + list(args),
++                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    if binary:
++        return p.returncode, p.stdout
++    return p.returncode, p.stdout.decode("utf-8", "replace").strip()
++
++
++def commit_ok(root, sha):
++    rc, typ = git(root, "cat-file", "-t", sha)
++    return rc == 0 and typ == "commit"
++
++
++def resolve_short(root, sha):
++    rc, out = git(root, "rev-parse", "--verify", sha + "^{commit}")
++    return out if rc == 0 and HEX40.match(out) else None
++
++
++def checker_pair(origin, receipt):
++    if isinstance(receipt, dict) and receipt.get("checker_path") and receipt.get("checker_sha256"):
++        return receipt["checker_path"], str(receipt["checker_sha256"]).lower()
++    if isinstance(origin, dict) and origin.get("checker_path") and origin.get("checker_sha256"):
++        return origin["checker_path"], str(origin["checker_sha256"]).lower()
++    if isinstance(receipt, dict) and receipt.get("checker_sha256") and receipt.get("pinned_command"):
++        try:
++            toks = shlex.split(str(receipt["pinned_command"]))
++        except ValueError:
++            toks = []
++        cand = sorted({t for t in toks if t.endswith(".py") and ("/" in t)})
++        if len(cand) == 1:
++            return cand[0], str(receipt["checker_sha256"]).lower()
++    return None, None
++
++
++def validate(root):
++    base = os.path.join(root, "submissions")
++    errors, warnings, checked, external = [], [], 0, 0
++    if not os.path.isdir(base):
++        return {"errors": ["no submissions/ directory"], "warnings": warnings,
++                "checked": 0, "external": 0}
++    for cur, dirs, files in os.walk(base):
++        if "origin.json" not in files:
++            continue
++        rel = os.path.relpath(cur, base).replace(os.sep, "/")
++        try:
++            with open(os.path.join(cur, "origin.json"), encoding="utf-8") as f:
++                origin = json.load(f)
++        except Exception as e:  # noqa: BLE001
++            errors.append("%s: unreadable origin.json: %s" % (rel, e))
++            continue
++        anchor = origin.get("corpus_anchor")
++        if not anchor:
++            continue
++        m = ANCHOR.match(str(anchor))
++        if not m:
++            if str(anchor).startswith(LOCAL_REPO + "@"):
++                errors.append("%s: malformed local anchor %r" % (rel, anchor))
++            continue
++        repo, sha = m.group(1), m.group(2)
++        if repo != LOCAL_REPO:
++            external += 1
++            continue
++        checked += 1
++        raw_sha = sha
++        if HEX40.match(sha):
++            if not commit_ok(root, sha):
++                errors.append("%s: anchor commit %s does not resolve to a commit" % (rel, sha))
++                continue
++        elif rel in LEGACY_SHORT_OK and 7 <= len(sha) < 40 and re.match(r"^[0-9a-f]+$", sha):
++            full = resolve_short(root, sha)
++            if not full:
++                errors.append("%s: legacy short anchor %s does not resolve to a commit" % (rel, sha))
++                continue
++            warnings.append("%s: legacy short anchor %s resolves to %s" % (rel, sha, full))
++            sha = full
++        else:
++            errors.append("%s: anchor sha must be 40 lowercase hex, got %r" % (rel, sha))
++            continue
++        receipt = None
++        rp = os.path.join(cur, "receipt.json")
++        if os.path.isfile(rp):
++            try:
++                with open(rp, encoding="utf-8") as f:
++                    receipt = json.load(f)
++            except Exception as e:  # noqa: BLE001
++                errors.append("%s: unreadable receipt.json: %s" % (rel, e))
++        path, want = checker_pair(origin, receipt)
++        if not path:
++            continue
++        if path.startswith("./"):
++            path = path[2:]
++        rc, blob = git(root, "cat-file", "-p", "%s:%s" % (sha, path), binary=True)
++        if rc != 0:
++            if (rel, raw_sha, path) in LEGACY_PATH_ABSENT_OK:
++                warnings.append("%s: legacy checker_path %s is absent at anchor %s; skipped"
++                                % (rel, path, raw_sha))
++                continue
++            errors.append("%s: checker_path %s not present at anchor commit %s" % (rel, path, sha))
++            continue
++        got = hashlib.sha256(blob).hexdigest()
++        if got != want:
++            errors.append("%s: checker_sha256 mismatch for %s at %s (want %s, got %s)"
++                          % (rel, path, sha, want, got))
++    return {"errors": errors, "warnings": warnings, "checked": checked, "external": external}
++
++
++def selftest():
++    td = tempfile.mkdtemp(prefix="anchor-check-")
++    try:
++        subprocess.run(["git", "-C", td, "init", "-q"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.email", "t@example.invalid"], check=True)
++        subprocess.run(["git", "-C", td, "config", "user.name", "test"], check=True)
++        os.makedirs(os.path.join(td, "checker"))
++        with open(os.path.join(td, "checker", "c.py"), "wb") as f:
++            f.write(b"print('ok')\n")
++        subprocess.run(["git", "-C", td, "add", "checker/c.py"], check=True)
++        subprocess.run(["git", "-C", td, "commit", "-q", "-m", "a"], check=True)
++        rc, sha = git(td, "rev-parse", "HEAD")
++        good = hashlib.sha256(b"print('ok')\n").hexdigest()
++        cases = []
++        def add_case(name, anchor, receipt, want_error):
++            d = os.path.join(td, "submissions", name)
++            os.makedirs(d, exist_ok=True)
++            with open(os.path.join(d, "origin.json"), "w", encoding="utf-8") as f:
++                json.dump({"corpus_anchor": anchor}, f)
++            if receipt is not None:
++                with open(os.path.join(d, "receipt.json"), "w", encoding="utf-8") as f:
++                    json.dump(receipt, f)
++            cases.append((name, want_error))
++        add_case("good", LOCAL_REPO + "@" + sha,
++                 {"checker_path": "checker/c.py", "checker_sha256": good}, False)
++        add_case("external", "other/repo@" + sha, None, False)
++        add_case("bad-hex", LOCAL_REPO + "@" + "0" * 40, None, True)
++        add_case("short-nonlegacy", LOCAL_REPO + "@" + sha[:12], None, True)
++        add_case("path-mismatch", LOCAL_REPO + "@" + sha,
++                 {"checker_path": "checker/c.py", "checker_sha256": "0" * 64}, True)
++        add_case("path-absent", LOCAL_REPO + "@" + sha,
++                 {"checker_path": "checker/missing.py", "checker_sha256": good}, True)
++        ok = True
++        for name, want_error in cases:
++            one = tempfile.mkdtemp(prefix="anchor-one-")
++            try:
++                subprocess.run(["git", "-C", one, "clone", "-q", td, "."], check=True)
++                shutil.copytree(os.path.join(td, "submissions", name),
++                                os.path.join(one, "submissions", name))
++                got = bool(validate(one)["errors"])
++                good_case = got == want_error
++                ok = ok and good_case
++                print("  %s %s" % ("PASS" if good_case else "FAIL", name))
++            finally:
++                shutil.rmtree(one, ignore_errors=True)
++        print("SELFTEST %s" % ("OK" if ok else "FAIL"))
++        return 0 if ok else 1
++    finally:
++        shutil.rmtree(td, ignore_errors=True)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--selftest", action="store_true")
++    a = ap.parse_args()
++    if a.selftest:
++        return selftest()
++    res = validate(a.root)
++    for w in res["warnings"]:
++        print("WARN " + w)
++    for e in res["errors"]:
++        print("::error::" + e)
++    print("anchors local=%d external=%d warnings=%d errors=%d"
++          % (res["checked"], res["external"], len(res["warnings"]), len(res["errors"])))
++    print("RESULT: %s" % ("FAIL" if res["errors"] else "ANCHORS RESOLVED"))
++    return 1 if res["errors"] else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/build_leaderboard.py b/tools/build_leaderboard.py
+index 3e89cab..1edc760 100644
+--- a/tools/build_leaderboard.py
++++ b/tools/build_leaderboard.py
+@@ -76,7 +76,8 @@ PR_RE = re.compile(r"^([^/\s]+)/([^#\s]+)#(\d+)$")
+ 
+ ALLOWED_ROW_FIELDS = {
+     "rank", "actor", "weighted_credit", "rows_closed", "falsified", "reproductions",
+-    "attribution_class", "receipts", "row_ids", "related_actor", "credit_zeroed_art9",
++    "attribution_class", "custody_class", "independent_actor", "receipts", "row_ids",
++    "related_actor", "credit_zeroed_art9",
+ }
+ 
+ 
+@@ -297,6 +298,27 @@ def attribution_class(actor, keys_doc):
+     return " + ".join(algs)
+ 
+ 
++def custody_class_for(actor, keys_doc):
++    """Derive the actor-level custody class from keys-registry rows.
++
++    Only self_held ed25519 keys whose signing half is not run on registrar hardware
++    qualify as independent.  A custodial row is never laundered by extra platform rows.
++    """
++    ks = keys_for(actor, keys_doc)
++    if not ks:
++        return "unverified"
++    if any(k.get("custody_class") == "registrar_custodial"
++           or k.get("git_custody_registrar") is True
++           or k.get("held_on_registrar_hardware") is True for k in ks):
++        return "registrar_custodial"
++    if any(k.get("sig_alg") == "ed25519" and k.get("custody_class") == "self_held"
++           and k.get("held_on_registrar_hardware") is False for k in ks):
++        return "self_held"
++    if any(k.get("sig_alg") == "account:github" for k in ks):
++        return "platform_account"
++    return "unverified"
++
++
+ def pr_refs_for(actor, keys_doc):
+     refs, seen = [], set()
+     for k in keys_for(actor, keys_doc):
+@@ -367,6 +389,7 @@ def make_rows(buckets, keys_doc):
+     for i, b in enumerate(order, 1):
+         actor = b["actor"]
+         b["pr_refs"] = pr_refs_for(actor, keys_doc)
++        cc = custody_class_for(actor, keys_doc)
+         row = {
+             "rank": i,
+             "actor": actor,
+@@ -375,6 +398,8 @@ def make_rows(buckets, keys_doc):
+             "falsified": b["falsified"],
+             "reproductions": len(b["reproductions"]),
+             "attribution_class": attribution_class(actor, keys_doc),
++            "custody_class": cc,
++            "independent_actor": cc == "self_held",
+             "receipts": receipt_strings(b),
+             "row_ids": list(b["row_ids"]),
+             "related_actor": bool(b["related"]),
+@@ -477,6 +502,12 @@ def compute(root, tag):
+     if zeroed != 0:
+         fail("related-actor credit zeroed under Art.9 (%s); reconcile before writing" % zeroed)
+ 
++    custody_summary = {
++        "actors_total": len(rows),
++        "actors_independent": sum(1 for r in rows if r["custody_class"] == "self_held"),
++        "actors_registrar_custodial": sum(1 for r in rows if r["custody_class"] == "registrar_custodial"),
++        "actors_platform_or_unverified": sum(1 for r in rows if r["custody_class"] in ("platform_account", "unverified")),
++    }
+     doc = {
+         "schema": "leaderboard/v1",
+         "ranking_rule": RANKING_RULE,
+@@ -487,6 +518,7 @@ def compute(root, tag):
+         "ext_fc_s2_closed": len(ext_facts),
+         "ext_fc_s2_credit": float(ext_credit),
+         "related_actor_credit_zeroed": float(zeroed),
++        "custody_summary": custody_summary,
+         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
+         "rows": rows,
+         "method_delta_receipts": method_delta_board(receipts_doc),
+@@ -824,6 +856,9 @@ def render_block(res):
+         if row.get("related_actor"):
+             actor_cell += ' <span class="meta">(related actor — listed, credit 0)</span>'
+         actor_cell += '<br><span class="meta">%s</span>' % esc(row["attribution_class"])
++        actor_cell += '<br><span class="meta">custody: %s%s</span>' % (
++            esc(row["custody_class"]),
++            "" if row.get("independent_actor") else " (not in independent actor count)")
+         tr_attr = ' id="%s"' % esc(actor)
+         if row["rank"] == 1:
+             tr_attr += ' class="lb-top"'
+@@ -845,6 +880,12 @@ def render_block(res):
+                  '<td colspan="4" class="meta">%s</td></tr>'
+                  % (fmt1(res["total"]), total_note))
+     lines.append('</table>')
++    cs = doc.get("custody_summary") or {}
++    lines.append('<p class="meta">Custody summary: total actors <b>%d</b> | independent (self_held) '
++                 '<b>%d</b> | registrar_custodial <b>%d</b> | platform/unverified <b>%d</b>. '
++                 'Custodial credit stays booked; only independent actor count excludes flagged actors.</p>'
++                 % (cs.get("actors_total", 0), cs.get("actors_independent", 0),
++                    cs.get("actors_registrar_custodial", 0), cs.get("actors_platform_or_unverified", 0)))
+     lines.append('<p class="meta">%s</p>' % FOOTER_LINE)
+     lines.append('<p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. '
+                  'Every credit is a frozen-weight certificate closure read from the checker (plus '
+@@ -1012,6 +1053,12 @@ def cmd_poison(root, tag):
+         zr = next((r for r in rows2 if r["actor"] == rel_actor), None)
+         if zr is None or zr["weighted_credit"] != 0.0 or not zr["related_actor"]:
+             fail("poison: related actor row not listed at 0.0 credit: %r" % (zr,))
++        cs = res["doc"].get("custody_summary") or {}
++        if cs.get("actors_total") != len(res["doc"]["rows"]):
++            fail("poison: custody summary total mismatch: %r" % (cs,))
++        if any(r["independent_actor"] for r in res["doc"]["rows"]
++               if r["custody_class"] != "self_held"):
++            fail("poison: non-self_held actor counted as independent: %r" % (res["doc"]["rows"],))
+ 
+         # control: the same facts with no related list MUST credit the actor and raise the total
+         b3 = aggregate(facts2, set())
+diff --git a/tools/custody_check.py b/tools/custody_check.py
+new file mode 100644
+index 0000000..1ff8c1d
+--- /dev/null
++++ b/tools/custody_check.py
+@@ -0,0 +1,226 @@
++#!/usr/bin/env python3
++"""custody_check.py — map submissions to key custody and enforce the 2027-01-01 flag rule.
++
++Read-only.  It never rewrites historical judge.json files.  For every submission it derives
++custody_class / custody_flag from data/keys-registry.json, prints a compact summary, and
++checks that a judge.json which already declares custody_flag agrees with the registry.
++For submissions judged on or after 2027-01-01T00:00:00Z using a non-self_held key, a
++missing custody_flag is an error.
++
++Run: python3 tools/custody_check.py [--root .] [--selftest] [--json]
++"""
++import argparse
++import copy
++import datetime
++import json
++import os
++import shutil
++import sys
++import tempfile
++
++EFFECTIVE_FROM = "2027-01-01T00:00:00Z"
++CLASSES = ("self_held", "registrar_custodial", "platform_account", "reserved", "unverified")
++
++
++def load_json(path):
++    with open(path, encoding="utf-8") as f:
++        return json.load(f)
++
++
++def keys_for_actor(actor, doc):
++    return [k for k in doc.get("keys", []) if str(k.get("key_id", "")).startswith(str(actor) + "-")]
++
++
++def actor_class(actor, doc):
++    ks = keys_for_actor(actor, doc)
++    if not ks:
++        return "unverified"
++    if any(k.get("custody_class") == "registrar_custodial"
++           or k.get("git_custody_registrar") is True
++           or k.get("held_on_registrar_hardware") is True for k in ks):
++        return "registrar_custodial"
++    if any(k.get("sig_alg") == "ed25519" and k.get("custody_class") == "self_held"
++           and k.get("held_on_registrar_hardware") is False for k in ks):
++        return "self_held"
++    if any(k.get("sig_alg") == "account:github" for k in ks):
++        return "platform_account"
++    return "unverified"
++
++
++def classify_origin(origin, doc):
++    fp = origin.get("ed25519_fingerprint")
++    if fp:
++        for k in doc.get("keys", []):
++            if k.get("fingerprint_sha256") == fp:
++                cc = k.get("custody_class") or "unverified"
++                if k.get("held_on_registrar_hardware") is True:
++                    return "registrar_custodial", True, k.get("key_id", "")
++                return cc, cc != "self_held", k.get("key_id", "")
++        return "unverified", True, ""
++    actor = origin.get("submitter") or origin.get("agent")
++    if actor:
++        cc = actor_class(actor, doc)
++        ks = [k.get("key_id", "") for k in keys_for_actor(actor, doc)]
++        return cc, cc != "self_held", ",".join(ks)
++    return "unverified", True, ""
++
++
++def parse_ts(s):
++    if not s:
++        return None
++    try:
++        dt = datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
++        if dt.tzinfo is None:
++            dt = dt.replace(tzinfo=datetime.timezone.utc)
++        return dt.astimezone(datetime.timezone.utc)
++    except (ValueError, TypeError):
++        return None
++
++
++def collect(root):
++    base = os.path.join(root, "submissions")
++    out = []
++    if not os.path.isdir(base):
++        return out
++    for cur, dirs, files in os.walk(base):
++        if "origin.json" not in files:
++            continue
++        rel = os.path.relpath(cur, base).replace(os.sep, "/")
++        origin = load_json(os.path.join(cur, "origin.json"))
++        judge = None
++        jp = os.path.join(cur, "judge.json")
++        if os.path.isfile(jp):
++            try:
++                judge = load_json(jp)
++            except Exception as e:  # noqa: BLE001
++                out.append({"rel": rel, "error": "judge.json unreadable: %s" % e})
++                continue
++        out.append({"rel": rel, "origin": origin, "judge": judge})
++    out.sort(key=lambda x: x["rel"])
++    return out
++
++
++def validate(root):
++    reg_path = os.path.join(root, "data", "keys-registry.json")
++    try:
++        reg = load_json(reg_path)
++    except Exception as e:  # noqa: BLE001
++        return {"errors": ["cannot read data/keys-registry.json: %s" % e], "entries": []}
++    errors, entries = [], []
++    for item in collect(root):
++        if item.get("error"):
++            errors.append("%s: %s" % (item["rel"], item["error"]))
++            continue
++        origin, judge = item["origin"], item["judge"]
++        cc, expected_flag, key_id = classify_origin(origin, reg)
++        if cc not in CLASSES:
++            cc, expected_flag = "unverified", True
++        e = {"path": item["rel"], "custody_class": cc, "custody_flag": expected_flag,
++             "key_id": key_id}
++        if judge is not None:
++            e["judge_custody_flag"] = judge.get("custody_flag")
++            if "custody_flag" in judge:
++                if judge.get("custody_flag") is not expected_flag:
++                    errors.append("%s: judge.custody_flag=%r, expected %r from %s"
++                                  % (item["rel"], judge.get("custody_flag"), expected_flag, cc))
++            if "custody_class" in judge and judge.get("custody_class") != cc:
++                errors.append("%s: judge.custody_class=%r, expected %r"
++                              % (item["rel"], judge.get("custody_class"), cc))
++            if "custody_flag" not in judge and expected_flag:
++                jt = parse_ts(judge.get("judged_at") or judge.get("recorded_at"))
++                eff = parse_ts(EFFECTIVE_FROM)
++                if jt is not None and jt >= eff:
++                    errors.append("%s: judged_at %s is on/after %s and custody_class=%s; "
++                                  "judge.json must carry custody_flag: true"
++                                  % (item["rel"], judge.get("judged_at"), EFFECTIVE_FROM, cc))
++        entries.append(e)
++    return {"errors": errors, "entries": entries}
++
++
++def selftest():
++    td = tempfile.mkdtemp(prefix="custody-check-")
++    try:
++        os.makedirs(os.path.join(td, "data"))
++        reg = {"registry": "keys-registry/v1", "keys": [
++            {"key_id": "self-1-2026", "sig_alg": "ed25519", "fingerprint_sha256": "a" * 64,
++             "pubkey": None, "purpose": "test", "status": "active", "custody": "x",
++             "custody_class": "self_held", "held_on_registrar_hardware": False,
++             "registered_at": "2026-12-26", "filings": ["x"]},
++            {"key_id": "cust-1-2026", "sig_alg": "ed25519", "fingerprint_sha256": "b" * 64,
++             "pubkey": None, "purpose": "test", "status": "active", "custody": "x",
++             "custody_class": "registrar_custodial", "held_on_registrar_hardware": True,
++             "registered_at": "2026-12-26", "filings": ["x"]},
++        ]}
++        with open(os.path.join(td, "data", "keys-registry.json"), "w", encoding="utf-8") as f:
++            json.dump(reg, f)
++        cases = []
++        def add_case(name, origin, judge, want_error):
++            d = os.path.join(td, "submissions", name)
++            os.makedirs(d, exist_ok=True)
++            with open(os.path.join(d, "origin.json"), "w", encoding="utf-8") as f:
++                json.dump(origin, f)
++            if judge is not None:
++                with open(os.path.join(d, "judge.json"), "w", encoding="utf-8") as f:
++                    json.dump(judge, f)
++            cases.append((name, want_error))
++        add_case("self-pre", {"submitter": "self-1"}, {"judged_at": "2026-12-26T00:00:00Z"},
++                 False)
++        add_case("cust-pre", {"submitter": "cust-1"}, {"judged_at": "2026-12-26T00:00:00Z"},
++                 False)
++        add_case("cust-post-missing", {"submitter": "cust-1"},
++                 {"judged_at": "2027-01-02T00:00:00Z"}, True)
++        add_case("cust-post-flagged", {"submitter": "cust-1"},
++                 {"judged_at": "2027-01-02T00:00:00Z", "custody_flag": True}, False)
++        add_case("self-wrong-flag", {"submitter": "self-1"},
++                 {"judged_at": "2026-12-26T00:00:00Z", "custody_flag": True}, True)
++        add_case("unknown-post", {"submitter": "nobody"},
++                 {"judged_at": "2027-01-02T00:00:00Z"}, True)
++        ok = True
++        passed = 0
++        for name, want_error in cases:
++            one = tempfile.mkdtemp(prefix="custody-one-")
++            try:
++                shutil.copytree(os.path.join(td, "data"), os.path.join(one, "data"))
++                shutil.copytree(os.path.join(td, "submissions", name),
++                                os.path.join(one, "submissions", name))
++                got = bool(validate(one)["errors"])
++                good = got == want_error
++                ok = ok and good
++                passed += int(good)
++                print("  %s %s" % ("PASS" if good else "FAIL", name))
++            finally:
++                shutil.rmtree(one, ignore_errors=True)
++        print("SELFTEST %s %d/%d" % ("OK" if ok else "FAIL", passed, len(cases)))
++        return 0 if ok else 1
++    finally:
++        shutil.rmtree(td, ignore_errors=True)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--selftest", action="store_true")
++    ap.add_argument("--json", action="store_true")
++    a = ap.parse_args()
++    if a.selftest:
++        return selftest()
++    res = validate(a.root)
++    if a.json:
++        print(json.dumps(res, ensure_ascii=False, indent=2))
++    else:
++        counts = {}
++        for e in res["entries"]:
++            counts[e["custody_class"]] = counts.get(e["custody_class"], 0) + 1
++        print("custody entries=%d classes=%s" % (len(res["entries"]),
++                                                 ",".join("%s:%d" % (k, counts[k]) for k in sorted(counts))))
++        for e in res["errors"]:
++            print("::error::" + e)
++    if res["errors"]:
++        print("RESULT: FAIL (%d)" % len(res["errors"]))
++        return 1
++    print("RESULT: custody annotations PASS (%d submissions)" % len(res["entries"]))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/tools/keys_registry_check.py b/tools/keys_registry_check.py
+index a8f04f3..1d3d295 100644
+--- a/tools/keys_registry_check.py
++++ b/tools/keys_registry_check.py
+@@ -3,8 +3,9 @@
+ Run: python tools/keys_registry_check.py [--root .] [--selftest]
+ """
+ import argparse, base64, copy, hashlib, json, os, re, sys; from pathlib import Path
+-REQUIRED = ("key_id", "sig_alg", "purpose", "status", "custody", "registered_at")
+-NOTE_FIELDS = ("note", "custody", "purpose", "fingerprint_note", "exposure_note", "fingerprint_to_be_derived", "filings", "filing_refs")
++REQUIRED = ("key_id", "sig_alg", "purpose", "status", "custody", "custody_class", "registered_at")
++NOTE_FIELDS = ("note", "custody", "purpose", "fingerprint_note", "exposure_note", "fingerprint_to_be_derived", "filings", "filing_refs", "custody_correction")
++CUSTODY_CLASSES = ("self_held", "registrar_custodial", "platform_account", "reserved", "unverified")
+ BAD_WORDS = re.compile(r"(secret|private)", re.I)
+ def ref_ok(root, ref):
+     if not isinstance(ref, str) or not ref.strip(): return False
+@@ -48,6 +49,30 @@ def validate(root, data):
+         elif isinstance(alg, str) and alg.startswith("hybrid:"):
+             if status != "reserved": errs.append("%s: hybrid key must remain reserved" % kid)
+         else: errs.append("%s: unknown sig_alg %r" % (kid, alg))
++        cc = k.get("custody_class")
++        if cc not in CUSTODY_CLASSES:
++            errs.append("%s: unknown custody_class %r" % (kid, cc))
++        else:
++            if alg == "account:github" and cc != "platform_account":
++                errs.append("%s: account:github key must have custody_class platform_account" % kid)
++            if alg != "account:github" and cc == "platform_account":
++                errs.append("%s: platform_account is only for account:github" % kid)
++            if status == "reserved" and cc != "reserved":
++                errs.append("%s: reserved key must have custody_class reserved" % kid)
++            if status != "reserved" and cc == "reserved":
++                errs.append("%s: non-reserved key cannot have custody_class reserved" % kid)
++        hr = k.get("held_on_registrar_hardware")
++        if alg == "ed25519" and status != "reserved":
++            if not isinstance(hr, bool):
++                errs.append("%s: active ed25519 key needs boolean held_on_registrar_hardware" % kid)
++            elif hr is True and cc != "registrar_custodial":
++                errs.append("%s: held_on_registrar_hardware true requires custody_class registrar_custodial" % kid)
++            elif cc == "self_held" and hr is not False:
++                errs.append("%s: self_held requires held_on_registrar_hardware false" % kid)
++        elif "held_on_registrar_hardware" in k and not isinstance(hr, bool):
++            errs.append("%s: held_on_registrar_hardware must be boolean when present" % kid)
++        if k.get("git_custody_registrar") is True and cc != "registrar_custodial":
++            errs.append("%s: git_custody_registrar true requires custody_class registrar_custodial" % kid)
+         if fp:
+             if not isinstance(fp, str) or not re.fullmatch(r"[0-9a-f]{64}", fp):
+                 errs.append("%s: fingerprint_sha256 is not 64 lowercase hex" % kid)
+@@ -82,16 +107,27 @@ def selftest():
+     base = {"note": "public halves only", "keys": [{"key_id": "k-1", "sig_alg": "ed25519",
+         "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
+         "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
++        "custody_class": "self_held", "held_on_registrar_hardware": False,
+         "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"]}]}
+     cases.append(("valid fixture passes", not validate(root, copy.deepcopy(base))))
+     def poison(name, fn):
+         c = copy.deepcopy(base); fn(c); cases.append((name, bool(validate(root, c))))
+     poison("duplicate key_id rejected", lambda c: c["keys"].append(dict(c["keys"][0])))
+     poison("active ed25519 null fingerprint rejected", lambda c: c["keys"][0].update(fingerprint_sha256=None))
++    poison("missing custody_class rejected", lambda c: c["keys"][0].pop("custody_class"))
++    poison("unknown custody_class rejected", lambda c: c["keys"][0].update(custody_class="looks_fine"))
++    poison("self_held on registrar hardware rejected",
++           lambda c: c["keys"][0].update(held_on_registrar_hardware=True))
++    poison("held_on_registrar_hardware without boolean rejected",
++           lambda c: c["keys"][0].pop("held_on_registrar_hardware"))
+     def gh_bad(c): c["keys"].append({"key_id": "gh-1", "sig_alg": "account:github",
+         "fingerprint_sha256": "not-null", "pubkey": None, "purpose": "platform", "status": "active",
+-        "custody": "trail", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
++        "custody": "trail", "custody_class": "platform_account", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
+     poison("account:github non-null fingerprint rejected", gh_bad)
++    def gh_good(c): c["keys"].append({"key_id": "gh-1", "sig_alg": "account:github",
++        "fingerprint_sha256": None, "pubkey": None, "purpose": "platform", "status": "active",
++        "custody": "trail", "custody_class": "platform_account", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
++    c = copy.deepcopy(base); gh_good(c); cases.append(("account:github with platform_account passes", not validate(root, c)))
+     poison("forbidden note wording rejected", lambda c: c["keys"][0].update(note="private material pasted here"))
+     poison("active key empty filings rejected", lambda c: c["keys"][0].update(filings=[]))
+     def bad_pub(c):
+@@ -100,9 +136,12 @@ def selftest():
+     poison("one-character pubkey corruption rejected", bad_pub)
+     poison("git_custody without git_custody_registrar rejected",
+            lambda c: c["keys"][0].update(git_custody="signing half withheld by external agent"))
++    poison("git_custody_registrar true with self_held rejected",
++           lambda c: c["keys"][0].update(git_custody="account held by registrar", git_custody_registrar=True))
+     c = copy.deepcopy(base)
+-    c["keys"][0].update(git_custody="signing half withheld by external agent", git_custody_registrar=True)
+-    cases.append(("git_custody with git_custody_registrar passes", not validate(root, c)))
++    c["keys"][0].update(custody="account and signing held by registrar", custody_class="registrar_custodial",
++                        held_on_registrar_hardware=True, git_custody="account held by registrar", git_custody_registrar=True)
++    cases.append(("git_custody with registrar_custodial passes", not validate(root, c)))
+     bad = [n for n, ok in cases if not ok]
+     for n, ok in cases: print("  %s %s" % ("PASS" if ok else "FAIL", n))
+     print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))
+diff --git a/tools/receipt_line_ending_check.py b/tools/receipt_line_ending_check.py
+new file mode 100644
+index 0000000..6f7394b
+--- /dev/null
++++ b/tools/receipt_line_ending_check.py
+@@ -0,0 +1,160 @@
++#!/usr/bin/env python3
++"""receipt_line_ending_check.py — make stdout hash / line-ending declarations agree.
++
++For receipts with stdout_sha256:
++  * stdout_sha256 must equal sha256(stdout.encode('utf-8')) as stored;
++  * stdout_line_endings must be LF or CRLF and must match the actual line endings;
++  * stdout_bytes, when present, must equal the byte length of stdout;
++  * the LF-normalised hash is printed for cross-environment comparison.
++
++Historical receipts that predate the declaration rule are listed in LEGACY_UNDECLARED:
++for them the hash is still checked by raw-or-LF match, but a missing declaration is a
++warning.  Every other receipt must declare stdout_line_endings.
++
++Run: python3 tools/receipt_line_ending_check.py [--root .] [--selftest]
++"""
++import argparse
++import hashlib
++import json
++import os
++import shutil
++import sys
++import tempfile
++
++LEGACY_UNDECLARED = {
++    "ROW-2026-0011/ALIGN-0005",
++    "ROW-2026-0017/T3-hunt-P17",
++    "ROW-2026-0018/T2-manifest",
++    "ROW-2026-0132/Pi-witness-jacobian",
++    "ROW-2026-0194/T1-enumerate",
++    "ROW-2026-0245/A1-artifact",
++    "ROW-2026-0347/A1-artifact",
++}
++VALID_LE = ("LF", "CRLF")
++
++
++def sha256(b):
++    return hashlib.sha256(b).hexdigest()
++
++
++def check_receipt(rel, r):
++    errs, warns = [], []
++    s = r.get("stdout")
++    if not isinstance(s, str) or not s:
++        return ["stdout missing or not a string"], warns, None
++    raw = s.encode("utf-8")
++    raw_sha = sha256(raw)
++    lf = s.replace("\r\n", "\n")
++    lf_sha = sha256(lf.encode("utf-8"))
++    crlf_sha = sha256(lf.replace("\n", "\r\n").encode("utf-8"))
++    declared = r.get("stdout_line_endings")
++    recorded = str(r.get("stdout_sha256") or "").lower()
++    if recorded and raw_sha != recorded:
++        if declared in (None, "") and rel in LEGACY_UNDECLARED and lf_sha == recorded:
++            warns.append("%s: legacy stdout_sha256 is LF-normalised" % rel)
++        elif declared in (None, "") and rel in LEGACY_UNDECLARED and crlf_sha == recorded:
++            warns.append("%s: legacy stdout_sha256 is CRLF-normalised while JSON stdout is LF" % rel)
++        elif declared == "LF" and lf_sha == recorded:
++            errs.append("%s: declared LF but stored stdout bytes hash %s != %s"
++                        % (rel, raw_sha, recorded))
++        else:
++            errs.append("%s: stdout_sha256 mismatch (recorded %s, raw %s, LF %s)"
++                        % (rel, recorded, raw_sha, lf_sha))
++    if "stdout_bytes" in r and r.get("stdout_bytes") != len(raw):
++        errs.append("%s: stdout_bytes=%r but received %d bytes"
++                    % (rel, r.get("stdout_bytes"), len(raw)))
++    if declared is None:
++        if rel not in LEGACY_UNDECLARED:
++            errs.append("%s: missing stdout_line_endings (must declare LF or CRLF)" % rel)
++        else:
++            warns.append("%s: legacy receipt has no stdout_line_endings" % rel)
++    elif declared not in VALID_LE:
++        errs.append("%s: stdout_line_endings must be LF or CRLF, got %r" % (rel, declared))
++    elif declared == "LF":
++        if "\r" in s:
++            errs.append("%s: declared LF but stdout contains CR" % rel)
++    elif declared == "CRLF":
++        if s.replace("\r\n", "").count("\n") or s.replace("\r\n", "").count("\r"):
++            errs.append("%s: declared CRLF but stdout contains unpaired CR/LF" % rel)
++    rec = {"path": rel, "declared": declared, "bytes": len(raw), "raw_sha256": raw_sha,
++           "lf_sha256": lf_sha}
++    return errs, warns, rec
++
++
++def validate(root):
++    base = os.path.join(root, "submissions")
++    errors, warnings, records = [], [], []
++    if not os.path.isdir(base):
++        return {"errors": ["no submissions/ directory"], "warnings": warnings, "records": records}
++    for cur, dirs, files in os.walk(base):
++        if "receipt.json" not in files:
++            continue
++        rel = os.path.relpath(cur, base).replace(os.sep, "/")
++        try:
++            with open(os.path.join(cur, "receipt.json"), encoding="utf-8") as f:
++                r = json.load(f)
++        except Exception as e:  # noqa: BLE001
++            errors.append("%s: unreadable receipt.json: %s" % (rel, e))
++            continue
++        e, w, rec = check_receipt(rel, r)
++        errors.extend(e)
++        warnings.extend(w)
++        if rec:
++            records.append(rec)
++    return {"errors": errors, "warnings": warnings, "records": records}
++
++
++def selftest():
++    td = tempfile.mkdtemp(prefix="le-check-")
++    try:
++        cases = [
++            ("lf-good", {"stdout": "a\nb\n", "stdout_sha256": sha256(b"a\nb\n"),
++                         "stdout_line_endings": "LF", "stdout_bytes": 4}, False),
++            ("crlf-good", {"stdout": "a\r\nb\r\n", "stdout_sha256": sha256(b"a\r\nb\r\n"),
++                           "stdout_line_endings": "CRLF", "stdout_bytes": 6}, False),
++            ("declared-crlf-but-lf", {"stdout": "a\nb\n", "stdout_sha256": sha256(b"a\nb\n"),
++                                      "stdout_line_endings": "CRLF"}, True),
++            ("hash-mismatch", {"stdout": "a\nb\n", "stdout_sha256": "0" * 64,
++                               "stdout_line_endings": "LF"}, True),
++            ("missing-declaration", {"stdout": "a\nb\n", "stdout_sha256": sha256(b"a\nb\n")}, True),
++            ("bad-declaration", {"stdout": "a\nb\n", "stdout_sha256": sha256(b"a\nb\n"),
++                                 "stdout_line_endings": "lf"}, True),
++            ("bytes-mismatch", {"stdout": "a\nb\n", "stdout_sha256": sha256(b"a\nb\n"),
++                                "stdout_line_endings": "LF", "stdout_bytes": 99}, True),
++        ]
++        ok = True
++        for name, r, want_error in cases:
++            e, w, rec = check_receipt(name, r)
++            good = bool(e) == want_error
++            ok = ok and good
++            print("  %s %s" % ("PASS" if good else "FAIL", name))
++        print("SELFTEST %s" % ("OK" if ok else "FAIL"))
++        return 0 if ok else 1
++    finally:
++        shutil.rmtree(td, ignore_errors=True)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default=".")
++    ap.add_argument("--selftest", action="store_true")
++    ap.add_argument("--json", action="store_true")
++    a = ap.parse_args()
++    if a.selftest:
++        return selftest()
++    res = validate(a.root)
++    if a.json:
++        print(json.dumps(res, ensure_ascii=False, indent=2))
++    else:
++        for w in res["warnings"]:
++            print("WARN " + w)
++        for e in res["errors"]:
++            print("::error::" + e)
++        print("receipts checked=%d warnings=%d errors=%d"
++              % (len(res["records"]), len(res["warnings"]), len(res["errors"])))
++    print("RESULT: %s" % ("FAIL" if res["errors"] else "LINE ENDINGS OK"))
++    return 1 if res["errors"] else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file

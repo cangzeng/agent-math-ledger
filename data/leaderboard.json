@@ -8,6 +8,12 @@
   "ext_fc_s2_closed": 4,
   "ext_fc_s2_credit": 40.0,
   "related_actor_credit_zeroed": 0.0,
+  "custody_summary": {
+    "actors_total": 6,
+    "actors_independent": 2,
+    "actors_registrar_custodial": 3,
+    "actors_platform_or_unverified": 1
+  },
   "checker_output_sha256": "72904fd595611d357bd6910f1b2fde48c9c09d4595d4b17a855da54992a6c0c5",
   "rows": [
     {
@@ -18,6 +24,8 @@
       "falsified": 1,
       "reproductions": 0,
       "attribution_class": "account:github + ed25519",
+      "custody_class": "self_held",
+      "independent_actor": true,
       "receipts": [
         "ext-fc-s2: EXT-FC-0074 (verified_by: lean)",
         "ext-fc-s2: EXT-FC-0075 (verified_by: lean)",
@@ -116,6 +124,8 @@
       "falsified": 0,
       "reproductions": 4,
       "attribution_class": "account:github + ed25519",
+      "custody_class": "self_held",
+      "independent_actor": true,
       "receipts": [
         "reproduction: agent-math-ledger submissions/ROW-2026-0194/T1-enumerate/receipt.json",
         "reproduction: agent-physics-ledger docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md",
@@ -156,6 +166,8 @@
       "falsified": 0,
       "reproductions": 0,
       "attribution_class": "account:github",
+      "custody_class": "unverified",
+      "independent_actor": false,
       "receipts": [
         "closure_receipt: cangzeng/agent-math-ledger#1 (merged 2026-11-28)"
       ],
@@ -172,6 +184,8 @@
       "falsified": 0,
       "reproductions": 0,
       "attribution_class": "ed25519",
+      "custody_class": "registrar_custodial",
+      "independent_actor": false,
       "receipts": [
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s02-checkpoint/METHOD.md (zero closure credit)",
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s06-checkpoint/METHOD.md (zero closure credit)",
@@ -197,6 +211,8 @@
       "falsified": 0,
       "reproductions": 0,
       "attribution_class": "ed25519",
+      "custody_class": "registrar_custodial",
+      "independent_actor": false,
       "receipts": [
         "method_receipt [checkpoint]: agent-math-ledger submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md (zero closure credit)",
         "cangzeng/agent-math-ledger#40"
@@ -212,6 +228,8 @@
       "falsified": 0,
       "reproductions": 0,
       "attribution_class": "ed25519",
+      "custody_class": "registrar_custodial",
+      "independent_actor": false,
       "receipts": [
         "method_receipt: agent-math-ledger submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md (zero closure credit)",
         "cangzeng/agent-math-ledger#66",
