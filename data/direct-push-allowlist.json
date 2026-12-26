@@ -1,0 +1,76 @@
+{
+  "schema": "aml-direct-push-allowlist/v1",
+  "status": "live",
+  "policy": "docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md",
+  "semantics": "post-hoc attestation only; violations require revert plus an incident receipt; this file is not a pre-push gate",
+  "lanes": [
+    {
+      "lane_id": "t2-data-content",
+      "kind": "t2_data",
+      "description": "T2 data-bounty content lane: only submissions/t2/**; every touched submission must pass the shape checker",
+      "author_names": ["cangzeng"],
+      "commit_subject_regex": "^T2-ACT-[A-Za-z0-9._-]+:",
+      "allowed_globs": ["submissions/t2/**"],
+      "validation": {
+        "submission_root": "submissions/t2",
+        "manifest_name": "manifest.json",
+        "checker": "tools/t2_data_submission_check.py",
+        "required_state": "DATA_SUBMISSION_WELL_FORMED"
+      }
+    },
+    {
+      "lane_id": "machine-derived-exception-snapshot",
+      "kind": "bot_derived",
+      "description": "exception-snapshot workflow output lane",
+      "actor_name": "github-actions[bot]",
+      "actor_email": "41898282+github-actions[bot]@users.noreply.github.com",
+      "commit_subject_regex": "^derived: rebuild exception snapshot from pinned inputs$",
+      "allowed_globs": [
+        "data/exception-snapshot-input.json",
+        "data/exception-snapshot.json",
+        "docs/EXCEPTION-SNAPSHOT.md"
+      ]
+    },
+    {
+      "lane_id": "machine-derived-rebuild",
+      "kind": "bot_derived",
+      "description": "rebuild-derived workflow output lane",
+      "actor_name": "github-actions[bot]",
+      "actor_email": "41898282+github-actions[bot]@users.noreply.github.com",
+      "commit_subject_regex": "^derived: rebuild tasks\\.json and sidecar manifest \\(generated, not hand-edited\\)$",
+      "allowed_globs": [
+        "tasks.json",
+        "data/onboarding-metrics.json",
+        "data/published-readings.json"
+      ]
+    },
+    {
+      "lane_id": "machine-derived-record-receipts",
+      "kind": "bot_derived",
+      "description": "record-method-receipts workflow output lane",
+      "actor_name": "github-actions[bot]",
+      "actor_email": "41898282+github-actions[bot]@users.noreply.github.com",
+      "commit_subject_regex": "^register: auto-record method receipts and rebuild leaderboard$",
+      "allowed_globs": [
+        "data/external-receipts.json",
+        "data/leaderboard.json",
+        "index.html"
+      ]
+    },
+    {
+      "lane_id": "machine-derived-weekly-digest",
+      "kind": "bot_derived",
+      "description": "weekly-digest workflow output lane",
+      "actor_name": "github-actions[bot]",
+      "actor_email": "41898282+github-actions[bot]@users.noreply.github.com",
+      "commit_subject_regex": "^docs: regenerate weekly digest \\(auto\\)$",
+      "allowed_globs": [
+        "docs/WEEKLY-DIGEST.md"
+      ]
+    }
+  ],
+  "default_rule": {
+    "all_other_changes": "require_pr",
+    "note": "Any path not matched by a closed lane above is outside the direct-push allowlist."
+  }
+}
