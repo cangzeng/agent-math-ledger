@@ -368,6 +368,18 @@ jobs:
           python tools/verify_anchor.py --root .
           python tools/verify_anchor.py --selftest
 
+      # 17b. Chain-side anchor sender: offline EIP-1559 signing, gate
+      #      enforcement, mock RPC broadcast/readback, and refusal cases.
+      #      No chain, key, or network is touched by the selftest.
+      - name: Anchor sender write-side selftest
+        run: |
+          python tools/anchor_sender.py selftest
+
+      # 17c. 48h reservation reclaim / 7d released-shard fallback check.
+      - name: Shard reclaim check selftest
+        run: |
+          python tools/reclaim_check.py --selftest
+
       # 18. Frozen ARTIFACT_OPEN batch manifest: read-only inventory snapshot
       #     (117 tasks at freeze). CI verifies its digest and that every listed
       #     task still exists with the same acceptance anchor; it does not

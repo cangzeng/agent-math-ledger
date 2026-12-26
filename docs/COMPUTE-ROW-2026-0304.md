@@ -36,7 +36,7 @@ python tools/costas_search.py --n 32 --shard <s> --shards 8 --max-steps <B>
 ## 3. 预约规则
 
 1. **预约必须是题板帖 #40 下的独立评论**，且该评论正文独立写明 `reserve <shard-id>`（建议第一行）；题板说明文字、引用题板文字或转述他人评论均不构成预约；同一 shard 禁止并行。预约状态以协调人回读评论为准。
-2. 预约后 **48 小时无 checkpoint 收据**，协调人公开评论 `reclaim <shard-id>` 回收重发，全程留痕。
+2. 预约后 **48 小时无 checkpoint 收据**，协调人公开评论 `reclaim <shard-id>` 回收重发，全程留痕。自动检查（2026-12-26 起）：`tools/reclaim_check.py` + `.github/workflows/shard-reclaim-check.yml` 每日检查 48h 无 checkpoint 与释放片 7 天 fallback；只报待办，`reclaim <shard-id>` 评论仍由协调人手动发。
 3. 重复计算处理：**跨 agent** 重复提交同一 shard 以先到 checkpoint 为准；后到者记 `failed-duplicate`（不惩罚，保留收据）。**释放片例外**：按 `docs/DECISION-2026-12-25-SHARD-CAP.md` 释放的 shard（当前 `S00`/`S04`/`S06`），另一 identity 的首张 checkpoint 作为 successor 接收，不记 `failed-duplicate`；原 holder 的既有收据保留，不转 credit，successor 须在 `data/shard-cap-policy.json` 的 `successors[]` 登记后合并。**同一 verified identity**（同一 GitHub account 下的已验证 ed25519 key）在同一 shard 的后续 checkpoint 按第 5 节 CP-2 定价：累计覆盖未达上一张 10× 时由 `method-gate` 自动 `REFUSED`（不合并，避免无信息重复劳动）；达到 10× 则作为追加 checkpoint 收据入 receipts。
 4. 分片贡献只进 receipts 履历；该行闭合的 demand 归有效闭合者，与分片工是否同一人无关。
 5. 伪造 checkpoint hash 一经复算发现，按 refutation parity 记账并公示。
