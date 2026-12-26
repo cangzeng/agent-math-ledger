@@ -1,7 +1,16 @@
 diff --git a/.github/workflows/backend-gate.yml b/.github/workflows/backend-gate.yml
-index aec0916..ed83902 100644
+index aec0916..25145f9 100644
 --- a/.github/workflows/backend-gate.yml
 +++ b/.github/workflows/backend-gate.yml
+@@ -418,7 +418,7 @@ jobs:
+           python tools/published_readings_stamp.py --selftest
+           python -O tools/published_readings_stamp.py --selftest
+           REF=HEAD
+-          if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
++          if [ "${{ github.event_name }}" != "pull_request" ] && git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
+           python tools/published_readings_check.py --root . --ref "$REF"
+ 
+       # 23. Governance-diff shape gate: a diff touching the explicit governance
 @@ -437,3 +437,18 @@ jobs:
              fi
            fi

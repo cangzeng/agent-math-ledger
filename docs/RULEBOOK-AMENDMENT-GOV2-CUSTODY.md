@@ -23,6 +23,9 @@ Status: **live supplement, 2026-12-26.** This amendment does not edit
    `tools/custody_check.py` (30 submissions), `tools/anchor_resolve_check.py` (6 local anchors,
    3 external, 3 legacy warnings, 0 errors), `tools/receipt_line_ending_check.py` (8 receipts,
    8 legacy warnings, 0 errors). No new semantic verdict is claimed by these checkers.
+   `backend-gate.yml` also runs the published-readings ancestry check against `HEAD` on
+   `pull_request` (still `origin/main` on push), so a branch that restamps
+   `data/published-readings.json` can pass before its verification commit lands on main.
 
 ## Affected rows
 
