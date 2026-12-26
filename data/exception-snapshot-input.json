@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-26T10:02:12Z",
+  "captured_at": "2026-12-26T16:27:11Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "56ffb73e4fcc7f7085a4c3783f1dfca8200f838c",
-      "head_committed_at": "2026-12-26T09:59:04Z",
+      "head_sha": "31d464192279d1e76e3161be7af121a21768e66d",
+      "head_committed_at": "2026-12-26T13:43:55Z",
       "open_prs": [
         {
           "number": 129,
@@ -28,6 +28,34 @@
           "checks": [
             {
               "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 143,
+          "title": "canons: canon-lf-v1 equivalence vectors and property gate",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/143",
+          "author": "cangzeng",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "fc6cfc7ad825bcb5971751e5d563c14edc6ae6f7",
+          "created_at": "2026-12-26T12:21:57Z",
+          "updated_at": "2026-12-26T12:21:57Z",
+          "labels": [],
+          "files": [
+            ".github/workflows/backend-gate.yml",
+            "docs/OUTSIDER-GUIDE.md",
+            "tools/canons/README.md",
+            "tools/canons/canon_lf_v1_vectors.py",
+            "tools/canons_check.py"
+          ],
+          "checks": [
+            {
+              "name": "gate",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -184,7 +212,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "56ffb73e4fcc7f7085a4c3783f1dfca8200f838c",
+    "head_sha": "31d464192279d1e76e3161be7af121a21768e66d",
     "rows_count": 375,
     "rows_digest": "2762b6aaaad73c772d82a89e225cadfb30de7c350415e627ccf8fb419f1c1ab4",
     "backlog": {
