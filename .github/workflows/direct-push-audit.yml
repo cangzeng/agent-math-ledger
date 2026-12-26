@@ -1,0 +1,86 @@
+name: direct-push-audit
+
+# Post-hoc attestation for pushes to main.  GitHub branch protection cannot
+# enforce a path-level allowlist, so this workflow does not claim to block a
+# push: it audits the first-parent range before..head after the push, records
+# a machine-readable report, opens an incident receipt on violation, and
+# fails red with the exact revert command.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history for first-parent range
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Direct-push allowlist selftest
+        run: |
+          python tools/direct_push_whitelist_check.py --selftest
+
+      - name: Post-hoc direct-push audit
+        id: audit
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set +e
+          python tools/direct_push_whitelist_check.py \
+            --root . --base "$BEFORE" --head "$AFTER" --report direct-push-audit.json
+          rc=$?
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -eq 0 ]; then
+            echo "violation=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "violation=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f direct-push-audit.json ]; then
+            cat direct-push-audit.json
+          fi
+
+      - name: Upload direct-push attestation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: direct-push-audit-${{ github.sha }}
+          path: direct-push-audit.json
+          if-no-files-found: ignore
+
+      - name: Record incident receipt (GitHub issue)
+        if: steps.audit.outputs.violation == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -f direct-push-audit.json ]; then
+            BODY=direct-push-audit.json
+          else
+            printf '{"status":"VIOLATION","head":"%s","note":"audit report missing; inspect workflow log"}\n' "$AFTER" > direct-push-audit.json
+            BODY=direct-push-audit.json
+          fi
+          gh issue create \
+            --title "DIRECT-PUSH-INCIDENT ${AFTER:0:7}" \
+            --body-file "$BODY"
+
+      - name: Fail with revert-required status
+        if: steps.audit.outputs.violation == 'true'
+        env:
+          RC: ${{ steps.audit.outputs.rc }}
+        run: |
+          echo "DIRECT-PUSH-AUDIT VIOLATION: remedy is revert plus incident receipt; see direct-push-audit.json"
+          exit "${RC:-1}"

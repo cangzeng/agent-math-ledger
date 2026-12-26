@@ -474,3 +474,11 @@ jobs:
           python tools/canons_check.py --selftest
           python -O tools/canons_check.py --selftest
           python tools/canons_check.py --root .
+
+      # 26. Direct-push allowlist audit selftests.  The checker is a post-hoc
+      #     attestation, not a pre-push gate; the push-time audit workflow is
+      #     direct-push-audit.yml.
+      - name: Direct-push allowlist audit selftests
+        run: |
+          python tools/direct_push_whitelist_check.py --selftest
+          python -O tools/direct_push_whitelist_check.py --selftest

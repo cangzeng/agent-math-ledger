@@ -157,6 +157,7 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 - 规则补充：[`docs/RULEBOOK-AMENDMENT-EXT-FC-S2.md`](RULEBOOK-AMENDMENT-EXT-FC-S2.md)、
   [`docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`](RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md)、
   [`docs/RULEBOOK-AMENDMENT-GOV1.md`](RULEBOOK-AMENDMENT-GOV1.md)、
+  [`docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md`](RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md)、
   [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)
 - 权威数据：[`data/leaderboard.json`](../data/leaderboard.json)、
   [`data/published-readings.json`](../data/published-readings.json)、
