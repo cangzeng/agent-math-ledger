@@ -1,0 +1,58 @@
+{
+  "schema": "aml-method-judge/v1",
+  "state": "METHOD_RECORDED",
+  "verified_by": "command-output-hash",
+  "closure_allowed": false,
+  "task_id": "ROW-2026-0304/method-costas-s01-ext500k",
+  "method_id": "costas-s01-ext500k",
+  "pinned_command": "python tools/costas_search.py --n 32 --shard 1 --shards 8 --max-steps 500000",
+  "pinned_environment": "python 3.13.16 (Windows 11); repo main 78133822d961d49527c31d5dc5e516938c02e9f6; LF stdout; no network",
+  "exit_code": 0,
+  "stdout_sha256": "cf8ec05d56f83e6c461fde864887a133954cf545b31c6218ae6b56720d069146",
+  "judged_at": "2026-12-26T02:35:27Z",
+  "scope": "S1-only method receipt + S01 500k-step extension checkpoint for ROW-2026-0304; does not exhaust S01 and does not close the row",
+  "note": "S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane.",
+  "receipt_class": "checkpoint",
+  "checkpoint": {
+    "n": 32,
+    "shard": 1,
+    "shards": 8,
+    "status": "budget_exhausted",
+    "nodes": 33482,
+    "steps": 500001,
+    "frontier_hash": "94f787a885d8fb14d50508aad0bd4a56744ad7d3a4b3e8e830498dafc57090a8"
+  },
+  "checkpoint_pricing": {
+    "verdict": "PASS",
+    "code": "CP-2",
+    "actor_identity": "david8881818",
+    "key_id": "david8881818-2026-12-25",
+    "official_shard": "S01",
+    "terminal": false,
+    "current_nodes": 33482,
+    "current_coverage_log10": -30.227,
+    "current_coverage_ratio_sci": "5.92e-31",
+    "previous_max_log10": -32.244,
+    "required_log10": -31.244,
+    "prior_receipts": [
+      "ROW-2026-0304/method-costas-s01-checkpoint"
+    ],
+    "tier": "marginal_10x"
+  },
+  "coverage_estimate": {
+    "schema": "aml-coverage-estimate/v1",
+    "estimator": "unpruned-permutation-tree-nodes-v1",
+    "estimator_sha256": "1db49c010058051209264ac258e3358b594bea75b8cfd163badccd103a6ed3de",
+    "n": 32,
+    "shard": 1,
+    "shards": 8,
+    "official_shard": "S01",
+    "official_shards": 8,
+    "numerator_nodes": 33482,
+    "denominator_nodes": "56516616951298223847284660182018924",
+    "coverage_ratio_sci": "5.92e-31",
+    "coverage_log10": -30.227,
+    "basis": "nodes / (|V0_official| * sum_{k=1}^{n-2} P(n-1,k)); cumulative from start; unpruned permutation-tree upper bound",
+    "terminal": false
+  }
+}
