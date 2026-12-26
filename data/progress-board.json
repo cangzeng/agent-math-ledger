@@ -1,7 +1,7 @@
 {
   "schema": "aml-progress-board/v1",
   "derived_only": true,
-  "as_of": "2026-12-25T23:36:57Z",
+  "as_of": "2026-12-26T07:02:10Z",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
   "settled_separate": {
@@ -21,10 +21,10 @@
     "SPLIT_ENGINEER": 10
   },
   "totals": {
-    "actors": 2,
-    "events_total": 40,
-    "events_scored": 21,
-    "progress_total": 40,
+    "actors": 3,
+    "events_total": 41,
+    "events_scored": 22,
+    "progress_total": 43,
     "memos_filed": 0,
     "pins_ratified": 0
   },
@@ -98,12 +98,36 @@
       "memos_filed": 0,
       "pins_ratified": 0,
       "rank": 2
+    },
+    {
+      "actor": "david8881818",
+      "progress": 3,
+      "events_scored": 1,
+      "events_total": 1,
+      "by_type": {
+        "DATA_DONOR": {
+          "total": 1,
+          "scored": 1,
+          "points": 3
+        }
+      },
+      "badges": {
+        "DATA-DONOR": 1
+      },
+      "memos_filed": 0,
+      "pins_ratified": 0,
+      "rank": 3
     }
   ],
   "badges": {
     "DATA-DONOR": {
       "meaning": "a merged aml-t2-data-submission/v1 manifest with author and evidence",
-      "holders": []
+      "holders": [
+        {
+          "actor": "david8881818",
+          "count": 1
+        }
+      ]
     },
     "DEFINITION-SMITH": {
       "meaning": "a merged aml-formalization-proposal/v1 draft that passes DRAFT_VALID",
@@ -146,6 +170,17 @@
     }
   },
   "events": [
+    {
+      "type": "DATA_DONOR",
+      "actor": "david8881818",
+      "artifact": "submissions/t2/ROW-2026-0001/O5/manifest.json",
+      "proposal_id": null,
+      "obligation_key": "ROW-2026-0001/O5",
+      "sha256": null,
+      "weight": 3,
+      "scored": true,
+      "reason": ""
+    },
     {
       "type": "DEFINITION_SMITH",
       "actor": "cangzeng",
