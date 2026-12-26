@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-26T03:03:24Z`
-> pinned input sha256: `d73df01fd08e60e902c922f5b595132bb0d6043eed237439253d7ec458c0b492`
+> as_of: `2026-12-26T07:09:43Z`
+> pinned input sha256: `b41930b7b7be992dc58df5e5591be9ec991ba609758fc2759fe3bf9fdfc1259f`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,10 +12,10 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 4 |
-| R1 可合并外部收据 | 3 |
+| 开放 PR 合计 | 2 |
+| R1 可合并外部收据 | 2 |
 | R2 检查/规则阻塞 | 0 |
-| R3 密钥登记类 | 1 |
+| R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
 | R6 合并冲突 | 0 |
@@ -28,18 +28,16 @@
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
 | A0 已落行归档提案 | 3 |
-| P0 其他提案文件 | 21 |
+| P0 其他提案文件 | 24 |
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（4 件）
+## 1. 当前开放 PR（2 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
 | R1 可合并外部收据 | math #116 `ROW-2026-0336/T1-recompute: run_once replay of the QGB-02 n<=6 attainer census` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | math #129 `T2-ACT-ROW-2026-0002-D2: competing candidate definition (multicase env-binding) DRAFT_VALID` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | math #130 `T2-ACT-ROW-2026-0001-O5: pinned formal statement of the Riemann Hypothesis` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R3 密钥登记类 | math #133 `keys: register david8881818-2026-12-26 (ed25519, control proof, 15 keys)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 外部验签后补登记 key；登记本身不是许可 | 站外验签 + 1 次登记 | 1 次验签 + 1 次登记 |
 
 ## 2. 开放 issue（11 件）
 
@@ -57,7 +55,7 @@
 | I1 待分诊 issue | math #98 `[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
-## 3. 提案与草稿（27 个文件）
+## 3. 提案与草稿（30 个文件）
 
 | 类 | 文件 | 实测状态 | 说明 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -74,11 +72,14 @@
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0005-Pi1-tot-pi2-cert-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0010-L2-excl-unbounded-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0010-L2-excl-unbounded.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0015-L2-excl-rigidity-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0015-L2-excl-rigidity.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0199-T1-reprove.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0200-T1-recompute.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0201-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0204-T1-flow.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0205-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
