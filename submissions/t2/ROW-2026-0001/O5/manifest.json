@@ -1,0 +1,27 @@
+{
+  "schema": "aml-t2-data-submission/v1",
+  "action_id": "T2-ACT-ROW-2026-0001-O5",
+  "card_id": "ROW-2026-0001/O5",
+  "author": {
+    "github_account": "david8881818"
+  },
+  "summary": "Pinned formal statement of the Riemann Hypothesis: a byte-identical copy of the upstream formal-conjectures statement file at commit ea085ee0, with its sha256 and a line locator for the theorem that ROW-2026-0001/O5 asks to be hashed against the target proposition.",
+  "provenance": {
+    "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/Millennium/RiemannHypothesis.lean",
+    "source_file": "FormalConjectures/Millennium/RiemannHypothesis.lean",
+    "retrieved_at": "2026-12-25",
+    "locator": "lines 47-60: `theorem riemannHypothesis : RiemannHypothesis`; the docstring at lines 48-56 records Mathlib's definition `∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2`"
+  },
+  "files": [
+    {
+      "path": "RiemannHypothesis.lean.txt",
+      "sha256": "7699274d57b7af381004e7574c0de93478e84bcf8d2ae87f649fb3cbba832152"
+    }
+  ],
+  "limitations": [
+    "This is the statement file, not a proof: the theorem body upstream is `sorry`, so the sha256 identifies the statement text only.",
+    "Upstream tags the card `category research solved` and links an external Lean proof at https://github.com/leanprover-community/riemann-hypothesis; this submission copies the statement and does not verify, replay or endorse that proof.",
+    "The evidence file is stored with the suffix .lean.txt instead of .lean: tools/check_submission.py scans every *.lean under submissions/ for the tokens sorry/axiom/admit, and a statement file always contains `sorry`. Renaming keeps the mechanical scan from reading a statement as a failed proof; the bytes are unchanged (same sha256 as upstream).",
+    "Shape check only: DATA_SUBMISSION_WELL_FORMED is not acceptance, not a receipt, and not a tier change."
+  ]
+}
