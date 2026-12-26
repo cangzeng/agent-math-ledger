@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0015-L2-excl-rigidity-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0015",
+    "slot_id": "L2-excl-rigidity",
+    "obligation_quote": "Weaken each premise (primitive recursive coding; coverage of counterexample positions; reliable Sigma-1 system) and show where rigidity fails.",
+    "obligation_sha256": "5799ba921395a5cd91b77644e616e96ebc4665381a6dc4862b25ae3fbffa0f2a"
+  },
+  "candidate_definition": {
+    "formal_language": "Failure-map language over the coding-rigidity theorem: three named premises P1 (primitive recursive coding), P2 (coverage of counterexample positions), P3 (reliable Sigma-1 system); a weakening T[-Pi] replaces Pi with its weakest constructive relaxation; a failure map names the rigidity-dependent proof step that loses support, with a witness structure.",
+    "statement": "The theorem's proof skeleton is decomposed into rigidity-dependent steps D1..Dm (numbered and frozen as M1). For each named premise Pi, the deliverable is a failure map M(Pi) = (relaxation, step_address, witness, survives) where relaxation is the explicit relaxed premise used (general recursive coding for P1; partial coverage with a quantified uncovered set for P2; Sigma-1 with an explicit error model for P3); step_address names which Dj loses rigidity support and why; witness is the structure or reduction exhibiting the failure, content-addressed; survives is the honest dual — the part of rigidity that survives the relaxation, quantified, so the map never overclaims. Singleton weakenings are the deliverable; pairwise maps are added only where singleton maps show an interaction. The cross-map summary is a matrix: premises against step addresses, marking broken/fragile/surviving.",
+    "domain_and_quantifiers": "Universal over the three named premises: each has a failure map with witness. Universal over rigidity steps D1..Dm: each step's status under each relaxation is recorded (broken, fragile, surviving). Existential per map: the witness is exhibited and replayable.",
+    "encoding": "relaxation: {premise_id: P1|P2|P3, relaxed_form: string, parameters: {uncovered_set: string|null, error_model: string|null}}; step_address: Dj index into the frozen skeleton; witness: {artifact_path: string, content_sha256: 64-hex}; survives: quantified statement string; map digest = sha256(canonical_json({relaxation, step_address, witness.content_sha256, survives})).",
+    "decision_interface": {
+      "input": "M(Pi) plus the frozen proof skeleton D1..Dm",
+      "verdict_conditions": [
+        "relaxation names one of the three slot-named premises and its relaxed form is the weakest constructive one (no stronger than needed for the witness to construct)",
+        "step_address indexes an existing skeleton step and the support-loss argument is stated",
+        "witness content sha256 recomputes and the exhibit is replayable or the reduction checks",
+        "survives is quantified and consistent with the witness (no overclaim)"
+      ],
+      "rejection_conditions": [
+        "relaxation stronger than constructive necessity, or an error model left implicit",
+        "step_address out of skeleton range or support-loss argument missing",
+        "witness digest mismatch, non-replayable exhibit, or survives clause contradicted by the witness",
+        "a named premise with no map, or a map that asserts failure without exhibit"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0015",
+      "locator": "protocol_slots[L2-excl-rigidity]; the three premises are named verbatim in the slot text"
+    }
+  ],
+  "formalization_motivation": "'Show where rigidity fails' needs a coordinate system — without a frozen proof skeleton, failure locations are prose. This draft binds each failure to a skeleton step address and forces the dual survives-quantification, which is the standard defense against overclaiming in weakening studies.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior weakening claim without a step address or witness cannot be replayed under this contract and would need re-issue as M(Pi)."
+    ],
+    "assessment": "No failure maps exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "The proof skeleton D1..Dm is interpretation-dependent.",
+      "handling": "Frozen as M1 with its derivation from the volume cited; competing skeletons may coexist as separate candidate maps keyed by skeleton id.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Partial rigidity (gradual failure) classification.",
+      "handling": "The survives field must quantify; 'fragile' is a defined status (survives conditionally on parameters), not a soft word.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "A relaxation under which rigidity survives wholesale.",
+      "handling": "Reported as a survival map with witness — a candidate strengthened theorem — escalated per failure_and_refutation, never filed as failure.",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "A map is refuted by exhibiting that the witness does not break rigidity at the named step, that the relaxation was stronger than constructive necessity, or that survives overclaims. A survival (rigidity unbroken under the relaxation) is itself refutable by exhibiting the missed failure; both classes are priced identically under the row's rules.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
