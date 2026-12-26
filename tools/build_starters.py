@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build 50-character human summaries and minimal format samples for non-T0 work.
+"""Build 50-character human summaries and minimal format samples for work orders.
 
-Scope is the external pool with T0 removed but the 27 physics R-runnable orders
-kept: all work orders whose task_id is not a T0 card, minus the registrar-only
-`C-ratify-queue` and the frozen `F-standing`; plus all 27 T2 action cards and
-the 1 supplementary 0209 split action.
+Scope is the full exposed pool: all work orders (including T0 and the physics
+R-runnable orders), minus the registrar-only `C-ratify-queue` and the frozen
+`F-standing`; plus all 27 T2 action cards and the 1 supplementary 0209 split
+action. T0 work orders are included with summaries and samples, not excluded.
 
 Samples are format skeletons only.  They are NOT expected_output, NOT
 provenance, and never replace the order's validator/accept command.
@@ -26,7 +26,7 @@ SOURCE = 'https://github.com/cangzeng/agent-math-ledger'
 SKIP_KINDS = ('C-ratify-queue', 'F-standing')
 
 GROUP_ORDER = [
-    'E-external-S1', 'E-external-S2', 'B-artifact', 'C-run-once', 'R-runnable',
+    'E-external-S1', 'E-external-S2', 'B-artifact', 'A-provenance', 'C-run-once', 'R-runnable',
     'T2/data_artifact', 'T2/formalization_rfp', 'T2/formalization_compete',
     'T2/research_definition', 'T2/supplementary_split',
 ]
@@ -34,8 +34,9 @@ GROUP_TITLES = {
     'E-external-S1': 'E-external-S1 — Lean 4 statement bundle (51)',
     'E-external-S2': 'E-external-S2 — Lean 4 proof bundle (151)',
     'B-artifact': 'B-artifact — declared artifact bundle (55)',
+    'A-provenance': 'A-provenance — strict provenance upgrade',
     'C-run-once': 'C-run-once — one honest run from ADMISSIBLE (1)',
-    'R-runnable': 'R-runnable — physics pinned-command receipts (27)',
+    'R-runnable': 'R-runnable — pinned-command receipts',
     'T2/data_artifact': 'T2 data bounty — manifest + evidence (9)',
     'T2/formalization_rfp': 'T2 formalization RFP — candidate definition draft (5)',
     'T2/formalization_compete': 'T2 formalization competition — competing draft (2)',
@@ -67,6 +68,12 @@ TEMPLATES = {
         '  exit_code.txt  stdout.txt  stderr.txt  command.txt\n'
         '  stdout 必须逐字含该 order accept 要求的声明短语；不要编辑 expected_output。\n'
         '  # C-run-once 另运行 python tools/run_proof.py <clean-root> 写 data/run-proof.json'
+    ),
+    'provenance_upgrade': (
+        '在 PR 中替换 expected_output_provenance：\n'
+        '  source=corpus 时附原文逐字引用与文件/行号；source=derivation 时附脚本路径\n'
+        '  不改 expected_output；运行 order accept 中的校验命令并贴原始输出\n'
+        '  PR 中给出 provenance_tier=strict 的机检证据'
     ),
     'physics_receipt': (
         'cd ../agent-physics-ledger && <order do 中的 pinned command>\n'
@@ -151,6 +158,8 @@ def sample_for_work_order(o):
             '  # lake build exit 0；#print axioms proof 只用 Lean core 三公理' % task)
     if kind == 'B-artifact':
         return 'artifact', TEMPLATES['artifact'].replace('<task_id>', task)
+    if kind == 'A-provenance':
+        return 'provenance_upgrade', TEMPLATES['provenance_upgrade']
     if kind == 'C-run-once':
         return 'run_receipt', TEMPLATES['run_receipt']
     if kind == 'R-runnable':
@@ -169,6 +178,8 @@ def summary_for_work_order(o):
         return '为 %s 写 Proof.lean 证明上游钉死命题，lake build 通过且只用核心公理。' % task
     if kind == 'B-artifact':
         return '为 %s 交工件包：%s' % (task, short(o.get('statement') or o.get('do'), 34))
+    if kind == 'A-provenance':
+        return '为 %s 交 strict provenance 升级：改 expected_output_provenance 并附可核验引用/脚本。' % task
     if kind == 'C-run-once':
         return '在干净克隆跑 %s 的钉死命令，交原始 stdout/stderr 与退出码。' % task
     if kind == 'R-runnable':
@@ -213,12 +224,8 @@ def build_starters(root):
     work_orders = load_json(os.path.join(root, 'data', 'work-orders.json'))['orders']
     t2 = load_json(os.path.join(root, 'data', 't2-actions.json'))
     entries = []
-    excluded_t0 = 0
     excluded_non_external = 0
     for o in work_orders:
-        if o.get('task_id') in t0:
-            excluded_t0 += 1
-            continue
         if o.get('kind') in SKIP_KINDS:
             excluded_non_external += 1
             continue
@@ -230,6 +237,7 @@ def build_starters(root):
             'task_id': o.get('task_id'),
             'row_id': o.get('row_id'),
             'slot_id': o.get('slot_id'),
+            't0': o.get('task_id') in t0,
             'deliverable_type': o.get('deliverable_type'),
             'summary_zh': summary_for_work_order(o),
             'sample_kind': sample_kind,
@@ -288,12 +296,14 @@ def build_starters(root):
         return (g, num, ident)
 
     entries.sort(key=order_key)
+    t0_included = sum(1 for x in entries if x['source'] == 'work_order' and x.get('t0'))
     counts = {
         'work_orders': sum(1 for x in entries if x['source'] == 'work_order'),
         't2_actions': sum(1 for x in entries if x['source'] == 't2_action'),
         'supplementary_actions': sum(1 for x in entries if x['source'] == 't2_supplementary'),
         'total': len(entries),
-        'excluded_t0_work_orders': excluded_t0,
+        't0_work_orders_included': t0_included,
+        'excluded_t0_work_orders': 0,
         'excluded_non_external_work_orders': excluded_non_external,
     }
     phy_runnable = sum(1 for x in entries if x['group'] == 'R-runnable' and str(x.get('task_id') or '').startswith('PHY-'))
@@ -302,7 +312,7 @@ def build_starters(root):
         'derived_only': True,
         'source': SOURCE,
         'rule': ('Format starters only: not expected_output, not provenance, not acceptance. '
-                 'T0 work orders are not given starters; the %d physics R-runnable orders are kept. '
+                 'All work orders are included, including all T0 work orders and the %d physics R-runnable orders. '
                  'Always run the entry validator.' % phy_runnable),
         'counts': counts,
         'templates': TEMPLATES,
@@ -316,8 +326,8 @@ def render_md(doc):
     lines.append('# WORK-ORDER-STARTERS')
     lines.append('')
     lines.append('**格式样例，不是 expected_output，不替代 validator。** '
-                 '每条非 T0 可派工单 + T2 行动卡配一份 50 字摘要和最小格式样例；'
-                 'T0 工单不配样例，%d 条 physics `R-runnable` 保留。' % phy_runnable)
+                 '每条可派工单（含全部 T0）+ T2 行动卡配一份 50 字摘要和最小格式样例；'
+                 '%d 条 physics `R-runnable` 保留。' % phy_runnable)
     lines.append('')
     lines.append('Generated by `tools/build_starters.py` from `data/work-orders.json`, '
                  '`data/admissibility-audit.json` and `data/t2-actions.json`. '
@@ -328,18 +338,19 @@ def render_md(doc):
     lines.append('')
     lines.append('| source | entries |')
     lines.append('|---|---:|')
-    lines.append('| non-T0 work orders (includes %d physics) | %d |' % (phy_runnable, c['work_orders']))
+    lines.append('| work orders (includes %d T0; %d physics) | %d |' % (
+        c['t0_work_orders_included'], phy_runnable, c['work_orders']))
     lines.append('| T2 action cards | %d |' % c['t2_actions'])
     lines.append('| T2 supplementary | %d |' % c['supplementary_actions'])
     lines.append('| **total** | **%d** |' % c['total'])
     lines.append('')
-    lines.append('Excluded from starters: T0-related work orders %d; registrar/frozen work orders %d. '
-                 'The T0 cards and physics orders themselves are untouched in `WORK-ORDERS.md`.' % (
-                     c['excluded_t0_work_orders'], c['excluded_non_external_work_orders']))
+    lines.append('Included: all %d T0 work orders are exposed and pickable with summaries and samples; '
+                 'excluded: registrar/frozen work orders %d.' % (
+                     c['t0_work_orders_included'], c['excluded_non_external_work_orders']))
     lines.append('')
     lines.append('## Template library (copy the shape, fill placeholders)')
     lines.append('')
-    for kind in ['lean_s1', 'lean_s2', 'artifact', 'run_receipt', 'physics_receipt', 't2_data', 't2_definition', 't2_split']:
+    for kind in ['lean_s1', 'lean_s2', 'artifact', 'run_receipt', 'physics_receipt', 'provenance_upgrade', 't2_data', 't2_definition', 't2_split']:
         lines.append('### `%s`' % kind)
         lines.append('')
         lines.append('```text')
@@ -370,7 +381,7 @@ def render_md(doc):
     lines.append('## Rule')
     lines.append('')
     lines.append('- Samples are format skeletons only; never edit `expected_output` or `accept` to match a sample.')
-    lines.append('- T0 work orders get no starter but are not deleted from `WORK-ORDERS.md`.')
+    lines.append('- T0 work orders are included with summaries and samples, and are pickable like any other work order.')
     lines.append('- %d physics `R-runnable` orders are included; do not silently drop them.' % phy_runnable)
     lines.append('')
     return '\n'.join(lines)
@@ -409,18 +420,24 @@ def selftest(root):
     doc = build_starters(root)
     c = doc['counts']
     assert c == {
-        'work_orders': 315, 't2_actions': 27, 'supplementary_actions': 1,
-        'total': 343, 'excluded_t0_work_orders': 18, 'excluded_non_external_work_orders': 2,
+        'work_orders': 333, 't2_actions': 27, 'supplementary_actions': 1,
+        'total': 361, 't0_work_orders_included': 18,
+        'excluded_t0_work_orders': 0, 'excluded_non_external_work_orders': 2,
     }, c
     audit = load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
     t0 = {x['card_id'] for x in audit['cards'] if x.get('tier') == 'T0'}
-    assert all(x['task_id'] not in t0 for x in doc['entries'])
+    work_orders = load_json(os.path.join(root, 'data', 'work-orders.json'))['orders']
+    t0_order_ids = {o['id'] for o in work_orders if o.get('task_id') in t0}
+    t0_entries = [x for x in doc['entries'] if x['source'] == 'work_order' and x.get('t0')]
+    assert len(t0_order_ids) == 18 and len(t0_entries) == 18, (len(t0_order_ids), len(t0_entries))
+    assert {x['id'] for x in t0_entries} == t0_order_ids
+    assert len(t0) == 11, len(t0)
     phy = [x for x in doc['entries'] if str(x.get('task_id') or '').startswith('PHY-')]
     assert len(phy) == 25, len(phy)
     assert all(x['summary_zh'] and x['minimal_sample'] and x['sample_kind'] for x in doc['entries'])
     assert len(doc['entries']) == len({x['id'] for x in doc['entries']})
-    assert len(doc['entries']) == 343, len(doc['entries'])
-    print('WORK-ORDER-STARTERS-SELFTEST OK 5 checks')
+    assert len(doc['entries']) == 361, len(doc['entries'])
+    print('WORK-ORDER-STARTERS-SELFTEST OK 6 checks')
 
 
 def main(argv=None):

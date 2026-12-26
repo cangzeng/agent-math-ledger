@@ -1,7 +1,7 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-26T03:52:55.941768+00:00",
+  "generated_at": "2026-12-26T04:12:00.587318+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "dispatch_contract": {
@@ -1289,7 +1289,7 @@
       "state": "ADMISSIBLE",
       "statement": "Hunt the planted defective Lucas-Lehmer trace: locate the interior value that was altered.",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'DEFECT FOUND: interior value altered'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1303,7 +1303,7 @@
       "state": "ADMISSIBLE",
       "statement": "Hunt the planted budget-tuple defect: identify which Art. 4 instantiation is missing.",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'DEFECT FOUND: budget tuple missing field(s): [k]'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1317,7 +1317,7 @@
       "state": "ADMISSIBLE",
       "statement": "",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFU'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1331,7 +1331,7 @@
       "state": "ADMISSIBLE",
       "statement": "",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFU'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1345,7 +1345,7 @@
       "state": "ADMISSIBLE",
       "statement": "",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFU'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1359,7 +1359,7 @@
       "state": "ADMISSIBLE",
       "statement": "",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFU'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },
@@ -1373,7 +1373,7 @@
       "state": "ADMISSIBLE",
       "statement": "",
       "do": "Replace the template/verdict expectation with the concrete value the corpus or the witness actually pins (a digest, a count, a sha), then cite it: set expected_output_provenance to source=corpus with the verbatim quote, or source=derivation with the script path. Current wording: 'RECEIPT_OK <candidate-id> | REFUTES <candidate-id> | NO_REFU'",
-      "accept": "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
+      "accept": "the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json",
       "forbidden": "A quote must occur verbatim in the cited file; paraphrases are refused by the checker. Never widen the expectation to whatever the script prints today.",
       "effort_min": 30
     },

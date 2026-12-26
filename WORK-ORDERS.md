@@ -50,13 +50,13 @@ Rules that are not negotiable (they are the reason this file exists):
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-090 | `ROW-2026-0012/T3-hunt-P12` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-091 | `ROW-2026-0013/T3-hunt-P13` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-092 | `ROW-2026-0024/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-093 | `ROW-2026-0091/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-094 | `ROW-2026-0128/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-095 | `ROW-2026-0134/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
-| WO-096 | `ROW-2026-0148/DERIVED-01` | 30 min | the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at provenance_tier=strict in tasks.json |
+| WO-090 | `ROW-2026-0012/T3-hunt-P12` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-091 | `ROW-2026-0013/T3-hunt-P13` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-092 | `ROW-2026-0024/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-093 | `ROW-2026-0091/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-094 | `ROW-2026-0128/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-095 | `ROW-2026-0134/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
+| WO-096 | `ROW-2026-0148/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
 
 ## B. Artifact orders: answer unknown, acceptance declared (86)
 

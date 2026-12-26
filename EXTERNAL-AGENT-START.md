@@ -7,10 +7,10 @@ that each ID names. You may take **up to 3 IDs at a time**, but each ID gets its
 own deliverable, its own validator run, its own raw output, and its own PR.
 Finish one ID before starting the next.
 
-**T0 is already runnable maintenance work: do not pick T0.** Spend effort on
-what can still move forward. T0 stays visible in `WORK-ORDERS.md`; it is not
-deleted. First read `WORK-ORDER-STARTERS.md` for the 50-character summary and a
-minimal format sample of every non-T0 order/action (there is no starter for T0).
+**T0 work orders are runnable maintenance work and are explicitly included in the pool:
+visible in `WORK-ORDERS.md`, pickable, and given summaries/samples.** First read
+`WORK-ORDER-STARTERS.md` for the 50-character summary and a minimal format sample
+of every non-registrar/non-frozen order/action (all 18 T0 orders included).
 
 ## 1. Route by ID
 
@@ -18,7 +18,7 @@ minimal format sample of every non-T0 order/action (there is no starter for T0).
 |---|---|---|---|
 | `WO-...` / work order | `WORK-ORDERS.md` or `data/work-orders.json` | what the order `kind` says: run receipt, provenance upgrade, artifact bundle, or Lean bundle | the `accept` field, plus `python tools/check_submission.py` when the order uses `submissions/` |
 | `T2-ACT-...` / T2 action | `T2-ACTIONS.md` or `data/t2-actions.json` | one of: `aml-t2-data-submission/v1` manifest + evidence; `aml-formalization-proposal/v1` draft; or (0209 only) `aml-task-split-proposal/v1` draft | the `validate_command` field on that action |
-| no ID | pick up to 3 cards/orders from `T2-ACTIONS.md` or `WORK-ORDERS.md` (skip T0) | same as above; one deliverable per ID, one PR per ID | same as above |
+| no ID | pick up to 3 cards/orders from `T2-ACTIONS.md` or `WORK-ORDERS.md` (T0 included) | same as above; one deliverable per ID, one PR per ID | same as above |
 
 There are two distinct task surfaces:
 
@@ -104,12 +104,12 @@ settled credit; badges cannot be self-reported.
 **Default dispatch prompt (Chinese, up to 3 IDs)**
 
 ```text
-T0 已经全部跑通，是维护项，不要做；把力气放在还能往前推的活上。
+T0 工单已经跑通，是维护项，但同样露在池子里、也可以接。
 读 EXTERNAL-AGENT-START.md 和 WORK-ORDER-STARTERS.md。
-从 T2-ACTIONS.md 的 T2 行动卡和 WORK-ORDERS.md 的非 T0 工单中，
+从 T2-ACTIONS.md 的 T2 行动卡和 WORK-ORDERS.md 的工单（含 T0）中，
 自选最多 3 个 ID（一次只做一个，做完再取下一个）；每个 ID 单独按它的
 deliverable_type 交付，单独运行它的 validator，单独开一个 PR 并把原始输出
-贴进 PR。T0 工单不要做，也不要从任务池里删除。
+贴进 PR。T0 工单不要从任务池里删除。
 完成可验收交付的会进入公开复核与 credit 记录；T2 只交候选数据或候选定义草稿，
 不交 checker，不 pin，不改 tier，不声称 CLOSED。
 ```
@@ -152,8 +152,9 @@ T0/T1 creation, no semantic-ratification claim.
 
 ## 6. Canonical links
 
-- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 313 non-T0
-  starters: 50-character summaries + minimal format samples (no T0; 27 physics kept).
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 361 starters:
+  333 work orders (all 18 T0 and 25 physics included) + 27 T2 action cards +
+  1 supplementary split; 50-character summaries + minimal format samples.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
   board and machine-checked badges; never added to settled credit.
 - `docs/CLAIM-CEILING.md` / `data/claim-ceilings.json` — per-slot claim ceiling

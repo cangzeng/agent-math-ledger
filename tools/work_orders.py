@@ -88,8 +88,8 @@ for c in cards:
             'witness actually pins (a digest, a count, a sha), then cite it: set '
             'expected_output_provenance to source=corpus with the verbatim quote, or source=derivation '
             'with the script path. Current wording: %r' % (c.get('expected_output') or '')[:60],
-            "the same command still exits 0, and ' + CHECK + ' prints PROBLEMS 0 with this card at "
-            'provenance_tier=strict in tasks.json',
+            ('the same command still exits 0, and %s prints PROBLEMS 0 with this card at '
+             'provenance_tier=strict in tasks.json') % CHECK,
             'A quote must occur verbatim in the cited file; paraphrases are refused by the checker. '
             'Never widen the expectation to whatever the script prints today.',
             30)
