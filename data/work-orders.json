@@ -1,7 +1,7 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-21T06:59:04.845203+00:00",
+  "generated_at": "2026-12-26T03:52:55.941768+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "dispatch_contract": {
@@ -18,18 +18,18 @@
     "rule": "Take one order by id, produce only its deliverable_type, run accept, and never self-close. T2 cards are not in this file; use T2-ACTIONS.md."
   },
   "counts": {
-    "orders": 302,
+    "orders": 335,
     "by_kind": {
       "C-run-once": 1,
-      "R-runnable": 35,
+      "R-runnable": 37,
       "E-external-S1": 51,
       "A-provenance": 7,
-      "B-artifact": 55,
+      "B-artifact": 86,
       "E-external-S2": 151,
       "C-ratify-queue": 1,
       "F-standing": 1
     },
-    "total_effort_hours": 339.5
+    "total_effort_hours": 370.8
   },
   "acceptance_gate": "python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal",
   "orders": [
@@ -51,20 +51,6 @@
       "id": "WO-002",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
-      "task_id": "PHY-0050/measure",
-      "row_id": "PHY-0050",
-      "slot_id": null,
-      "state": "ADMISSIBLE",
-      "statement": "On the running example (12 nodes, 11 hyperedges), cone weights Nv=|cone(v)|+1 pass all 11 hyperedges with minimum residual +0.1133 at e4; naive incidence weights Nv=2+incidences pass 10 and reject e10",
-      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_tc1_weights.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
-      "accept": "exit 0 and output contains 'OK tc1-weights nodes=12 edges=11 cone_pass=11 naive_pass=10 cone_min=e4:+0.1133 naive_reject=e10:-0.4463'; checker source: rows/PHY-0050.json",
-      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
-      "effort_min": 15
-    },
-    {
-      "id": "WO-003",
-      "kind": "R-runnable",
-      "deliverable_type": "run_receipt",
       "task_id": "PHY-0051/measure",
       "row_id": "PHY-0051",
       "slot_id": null,
@@ -76,21 +62,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-004",
-      "kind": "R-runnable",
-      "deliverable_type": "run_receipt",
-      "task_id": "PHY-0052/measure",
-      "row_id": "PHY-0052",
-      "slot_id": null,
-      "state": "ADMISSIBLE",
-      "statement": "Quantum/electrical constants recomputed from the seven SI defining constants: hbar=h/(2*pi), G0=2e^2/h, RK=h/(2e^2), KJ=2e/h, Phi0=h/(2e), and the eV-Hz/K/kg conversions; compared digit-for-digit agai",
-      "do": "From ../agent-physics-ledger run the pinned command on a clean checkout: python checker/test_nist_exact_quantum_electrical.py --pinned-env v01 . Submit exit code and unedited stdout/stderr; the acceptance is the declared phrase, not prose.",
-      "accept": "exit 0 and output contains 'OK nist-exact-quantum-electrical checks=12 exact_ok=4 prefix_ok=8'; checker source: rows/PHY-0052.json",
-      "forbidden": "Do not edit expected_output, the checker, the frozen source snapshot, or the uncertainty columns to make the run pass; a run cannot substitute for a certificate.",
-      "effort_min": 15
-    },
-    {
-      "id": "WO-005",
+      "id": "WO-003",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0053/measure",
@@ -104,7 +76,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-006",
+      "id": "WO-004",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0054/measure",
@@ -118,7 +90,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-007",
+      "id": "WO-005",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0055/measure",
@@ -132,7 +104,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-008",
+      "id": "WO-006",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0056/measure",
@@ -146,7 +118,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-009",
+      "id": "WO-007",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0057/measure",
@@ -160,7 +132,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-010",
+      "id": "WO-008",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0058/measure",
@@ -174,7 +146,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-011",
+      "id": "WO-009",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0059/measure",
@@ -188,7 +160,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-012",
+      "id": "WO-010",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0060/measure",
@@ -202,7 +174,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-013",
+      "id": "WO-011",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0061/measure",
@@ -216,7 +188,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-014",
+      "id": "WO-012",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0062/measure",
@@ -230,7 +202,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-015",
+      "id": "WO-013",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0063/measure",
@@ -244,7 +216,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-016",
+      "id": "WO-014",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0064/measure",
@@ -258,7 +230,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-017",
+      "id": "WO-015",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0065/measure",
@@ -272,7 +244,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-018",
+      "id": "WO-016",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0066/measure",
@@ -286,7 +258,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-019",
+      "id": "WO-017",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0067/measure",
@@ -300,7 +272,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-020",
+      "id": "WO-018",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0068/measure",
@@ -314,7 +286,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-021",
+      "id": "WO-019",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0069/measure",
@@ -328,7 +300,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-022",
+      "id": "WO-020",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0070/measure",
@@ -342,7 +314,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-023",
+      "id": "WO-021",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0071/measure",
@@ -356,7 +328,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-024",
+      "id": "WO-022",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0072/measure",
@@ -370,7 +342,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-025",
+      "id": "WO-023",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0073/measure",
@@ -384,7 +356,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-026",
+      "id": "WO-024",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0074/measure",
@@ -398,7 +370,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-027",
+      "id": "WO-025",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0075/measure",
@@ -412,7 +384,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-028",
+      "id": "WO-026",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "PHY-0076/measure",
@@ -426,7 +398,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-029",
+      "id": "WO-027",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0012/T3-hunt-P12",
@@ -440,7 +412,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-030",
+      "id": "WO-028",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0013/T3-hunt-P13",
@@ -454,7 +426,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-031",
+      "id": "WO-029",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0024/DERIVED-01",
@@ -468,7 +440,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-032",
+      "id": "WO-030",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0091/DERIVED-01",
@@ -482,7 +454,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-033",
+      "id": "WO-031",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0128/DERIVED-01",
@@ -496,7 +468,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-034",
+      "id": "WO-032",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0132/Pi-witness-jacobian",
@@ -510,7 +482,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-035",
+      "id": "WO-033",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0134/DERIVED-01",
@@ -524,7 +496,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-036",
+      "id": "WO-034",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0148/DERIVED-01",
@@ -538,7 +510,63 @@
       "effort_min": 15
     },
     {
+      "id": "WO-035",
+      "kind": "R-runnable",
+      "deliverable_type": "run_receipt",
+      "task_id": "ROW-2026-0336/T1-recompute",
+      "row_id": "ROW-2026-0336",
+      "slot_id": "T1-recompute",
+      "state": "ADMISSIBLE",
+      "statement": "Classify all finite posets P of width w ≥ 2 with n > w + 1 and e(P) = (w+1)(w−1)!. Volume D proves the n=w+1 case (Q_w and its dual) and finds one extra isomorphism class among the 360 labelled attain",
+      "do": "Run the pinned command on a clean checkout: python3 checker/poset_attainers_n6.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RESULT: N6_ATTAINER_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-036",
+      "kind": "R-runnable",
+      "deliverable_type": "run_receipt",
+      "task_id": "ROW-2026-0347/T1-recompute",
+      "row_id": "ROW-2026-0347",
+      "slot_id": "T1-recompute",
+      "state": "ADMISSIBLE",
+      "statement": "Theorem 2.3 proves d(P) ≥ w(P) for d(P)=n−rank_F2(Z_P), with antichains and chains attaining equality and K_{2,2}=A_2⊕A_2 the first strict-inequality example; when equality holds is stated as a struct",
+      "do": "Run the pinned command on a clean checkout: python3 checker/twoboundary_census_n6.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RESULT: N6_TWOBOUNDARY_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
       "id": "WO-037",
+      "kind": "R-runnable",
+      "deliverable_type": "run_receipt",
+      "task_id": "ROW-2026-0398/cap-set-f3-8",
+      "row_id": "ROW-2026-0398",
+      "slot_id": "cap-set-f3-8",
+      "state": "ADMISSIBLE",
+      "statement": "There exists a subset A of F_3^8 with |A| >= 513 containing no three distinct collinear points.",
+      "do": "Run the pinned command on a clean checkout: python3 checker/cap_set_f3_8.py --calibrate . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513 status=NO-WITNESS'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-038",
+      "kind": "R-runnable",
+      "deliverable_type": "run_receipt",
+      "task_id": "ROW-2026-0402/T1-recompute",
+      "row_id": "ROW-2026-0402",
+      "slot_id": "T1-recompute",
+      "state": "ADMISSIBLE",
+      "statement": "Volume C, Appendix J item (2), asks whether there is a closed form for the distribution of concept numbers over all 2^{n×n} n×n Boolean contexts for n≥4; Volume C verifies the full distribution only f",
+      "do": "Run the pinned command on a clean checkout: python3 checker/context_concept_census_n4.py . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'RESULT: MOL_N4_CONTEXT_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-039",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0001",
@@ -552,7 +580,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-038",
+      "id": "WO-040",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0002",
@@ -566,7 +594,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-039",
+      "id": "WO-041",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0003",
@@ -580,7 +608,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-040",
+      "id": "WO-042",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0004",
@@ -594,7 +622,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-041",
+      "id": "WO-043",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0005",
@@ -608,7 +636,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-042",
+      "id": "WO-044",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0006",
@@ -622,7 +650,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-043",
+      "id": "WO-045",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0007",
@@ -636,7 +664,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-044",
+      "id": "WO-046",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0008",
@@ -650,7 +678,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-045",
+      "id": "WO-047",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0009",
@@ -664,7 +692,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-046",
+      "id": "WO-048",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0010",
@@ -678,7 +706,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-047",
+      "id": "WO-049",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0011",
@@ -692,7 +720,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-048",
+      "id": "WO-050",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0012",
@@ -706,7 +734,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-049",
+      "id": "WO-051",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0013",
@@ -720,7 +748,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-050",
+      "id": "WO-052",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0014",
@@ -734,7 +762,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-051",
+      "id": "WO-053",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0015",
@@ -748,7 +776,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-052",
+      "id": "WO-054",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0016",
@@ -762,7 +790,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-053",
+      "id": "WO-055",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0017",
@@ -776,7 +804,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-054",
+      "id": "WO-056",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0018",
@@ -790,7 +818,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-055",
+      "id": "WO-057",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0019",
@@ -804,7 +832,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-056",
+      "id": "WO-058",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0020",
@@ -818,7 +846,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-057",
+      "id": "WO-059",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0021",
@@ -832,7 +860,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-058",
+      "id": "WO-060",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0022",
@@ -846,7 +874,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-059",
+      "id": "WO-061",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0023",
@@ -860,7 +888,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-060",
+      "id": "WO-062",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0024",
@@ -874,7 +902,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-061",
+      "id": "WO-063",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0025",
@@ -888,7 +916,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-062",
+      "id": "WO-064",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0026",
@@ -902,7 +930,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-063",
+      "id": "WO-065",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0027",
@@ -916,7 +944,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-064",
+      "id": "WO-066",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0028",
@@ -930,7 +958,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-065",
+      "id": "WO-067",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0029",
@@ -944,7 +972,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-066",
+      "id": "WO-068",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0030",
@@ -958,7 +986,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-067",
+      "id": "WO-069",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0031",
@@ -972,7 +1000,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-068",
+      "id": "WO-070",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0032",
@@ -986,7 +1014,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-069",
+      "id": "WO-071",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0033",
@@ -1000,7 +1028,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-070",
+      "id": "WO-072",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0034",
@@ -1014,7 +1042,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-071",
+      "id": "WO-073",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0035",
@@ -1028,7 +1056,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-072",
+      "id": "WO-074",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0036",
@@ -1042,7 +1070,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-073",
+      "id": "WO-075",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0037",
@@ -1056,7 +1084,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-074",
+      "id": "WO-076",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0038",
@@ -1070,7 +1098,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-075",
+      "id": "WO-077",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0039",
@@ -1084,7 +1112,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-076",
+      "id": "WO-078",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0040",
@@ -1098,7 +1126,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-077",
+      "id": "WO-079",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0041",
@@ -1112,7 +1140,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-078",
+      "id": "WO-080",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0042",
@@ -1126,7 +1154,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-079",
+      "id": "WO-081",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0043",
@@ -1140,7 +1168,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-080",
+      "id": "WO-082",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0044",
@@ -1154,7 +1182,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-081",
+      "id": "WO-083",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0045",
@@ -1168,7 +1196,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-082",
+      "id": "WO-084",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0046",
@@ -1182,7 +1210,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-083",
+      "id": "WO-085",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0047",
@@ -1196,7 +1224,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-084",
+      "id": "WO-086",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0048",
@@ -1210,7 +1238,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-085",
+      "id": "WO-087",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0049",
@@ -1224,7 +1252,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-086",
+      "id": "WO-088",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0050",
@@ -1238,7 +1266,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-087",
+      "id": "WO-089",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0108-L1",
@@ -1252,7 +1280,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-088",
+      "id": "WO-090",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0012/T3-hunt-P12",
@@ -1266,7 +1294,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-089",
+      "id": "WO-091",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0013/T3-hunt-P13",
@@ -1280,7 +1308,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-090",
+      "id": "WO-092",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0024/DERIVED-01",
@@ -1294,7 +1322,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-091",
+      "id": "WO-093",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0091/DERIVED-01",
@@ -1308,7 +1336,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-092",
+      "id": "WO-094",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0128/DERIVED-01",
@@ -1322,7 +1350,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-093",
+      "id": "WO-095",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0134/DERIVED-01",
@@ -1336,7 +1364,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-094",
+      "id": "WO-096",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0148/DERIVED-01",
@@ -1350,7 +1378,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-095",
+      "id": "WO-097",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0218/A1-artifact",
@@ -1364,7 +1392,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-096",
+      "id": "WO-098",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0235/A1-artifact",
@@ -1378,7 +1406,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-097",
+      "id": "WO-099",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0227/A1-artifact",
@@ -1392,7 +1420,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-098",
+      "id": "WO-100",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0228/A1-artifact",
@@ -1406,7 +1434,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-099",
+      "id": "WO-101",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0231/A1-artifact",
@@ -1420,7 +1448,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-100",
+      "id": "WO-102",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0219/A1-artifact",
@@ -1434,7 +1462,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-101",
+      "id": "WO-103",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0220/A1-artifact",
@@ -1448,7 +1476,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-102",
+      "id": "WO-104",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0223/A1-artifact",
@@ -1462,7 +1490,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-103",
+      "id": "WO-105",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0245/A1-artifact",
@@ -1476,7 +1504,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-104",
+      "id": "WO-106",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0249/A1-artifact",
@@ -1490,7 +1518,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-105",
+      "id": "WO-107",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0250/A1-artifact",
@@ -1504,7 +1532,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-106",
+      "id": "WO-108",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0258/A1-artifact",
@@ -1518,7 +1546,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-107",
+      "id": "WO-109",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0259/A1-artifact",
@@ -1532,7 +1560,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-108",
+      "id": "WO-110",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0261/A1-artifact",
@@ -1546,7 +1574,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-109",
+      "id": "WO-111",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0262/A1-artifact",
@@ -1560,7 +1588,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-110",
+      "id": "WO-112",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0263/A1-artifact",
@@ -1574,7 +1602,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-111",
+      "id": "WO-113",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0269/A1-artifact",
@@ -1588,7 +1616,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-112",
+      "id": "WO-114",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0270/A1-artifact",
@@ -1602,7 +1630,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-113",
+      "id": "WO-115",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0271/A1-artifact",
@@ -1616,7 +1644,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-114",
+      "id": "WO-116",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0272/A1-artifact",
@@ -1630,7 +1658,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-115",
+      "id": "WO-117",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0273/A1-artifact",
@@ -1644,7 +1672,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-116",
+      "id": "WO-118",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0274/A1-artifact",
@@ -1658,7 +1686,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-117",
+      "id": "WO-119",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0275/A1-artifact",
@@ -1672,7 +1700,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-118",
+      "id": "WO-120",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0276/A1-artifact",
@@ -1686,7 +1714,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-119",
+      "id": "WO-121",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0277/A1-artifact",
@@ -1700,7 +1728,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-120",
+      "id": "WO-122",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0278/A1-artifact",
@@ -1714,7 +1742,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-121",
+      "id": "WO-123",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0279/A1-artifact",
@@ -1728,7 +1756,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-122",
+      "id": "WO-124",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0280/A1-artifact",
@@ -1742,7 +1770,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-123",
+      "id": "WO-125",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0281/A1-artifact",
@@ -1756,7 +1784,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-124",
+      "id": "WO-126",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0282/A1-artifact",
@@ -1770,7 +1798,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-125",
+      "id": "WO-127",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0283/A1-artifact",
@@ -1784,7 +1812,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-126",
+      "id": "WO-128",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0284/A1-artifact",
@@ -1798,7 +1826,455 @@
       "effort_min": 60
     },
     {
-      "id": "WO-127",
+      "id": "WO-129",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0335/A1-artifact",
+      "row_id": "ROW-2026-0335",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "For alphabet size m ≥ 4, does [w]_2 = {w} imply that every letter of w occurs at most twice? Theorem 7.5 proves the implication from at most twice to singleton for every alphabet, and Theorem 7.6 sett",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of the general converse for every alphabet m ≥ 4, or an explicit word w over m ≥ 4 with [w]_2 = {w} and some letter occurring at least three t ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-130",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0336/A1-artifact",
+      "row_id": "ROW-2026-0336",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Classify all finite posets P of width w ≥ 2 with n > w + 1 and e(P) = (w+1)(w−1)!. Volume D proves the n=w+1 case (Q_w and its dual) and finds one extra isomorphism class among the 360 labelled attain",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A classification of all attainer posets of width w ≥ 2 with n > w+1 and e(P) = (w+1)(w−1)!, with proof, or an explicit new isomorphism class outside t ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-131",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0337/A1-artifact",
+      "row_id": "ROW-2026-0337",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The first-moment sufficient condition for unsatisfiability is about m > n·2^k ln 2, while empirical thresholds for random k-clause formulas are far lower; closing the gap needs a second moment or a sh",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof closing or quantitatively narrowing the gap between the first-moment bound and the true threshold, with explicit constants, or a verified disp ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-132",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0338/A1-artifact",
+      "row_id": "ROW-2026-0338",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Section 3.5 proves that zero deficit is in P on the Horn class; between Horn and all CNF there are further decidable classes such as 2-CNF, renamable Horn and q-Horn formulas, and where the boundary o",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A precise boundary or decision-complexity theorem for at least one decidable class strictly between Horn and all CNF, or a separation/no-go proof for  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-133",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0339/A1-artifact",
+      "row_id": "ROW-2026-0339",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Section 3.6 proves only the lower bound; at which rates a code attains it requires typical sets and random coding, which is another set of instruments not developed in the volume.",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of attainability of the rate–distortion bound at stated rates (or a proof of non-attainability), with the coding construction or obstruction v ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-134",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0340/A1-artifact",
+      "row_id": "ROW-2026-0340",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The automatic naturality of Theorem 3.8 relies entirely on the source being a poset (at most one element per Hom set). For categories with larger Hom sets the naturality squares must be checked one by",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof that a named class of half-thin categories satisfies automatic naturality, or an explicit counterexample showing pointwise decidability fails. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-135",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0341/A1-artifact",
+      "row_id": "ROW-2026-0341",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "All theorems are at the level of ordinary (one-dimensional) categories; once 2-morphisms are admitted, two-dimensional versions of adjunctions and of the Yoneda lemma require softification (pseudo-fun",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A two-dimensional (bicategory/pseudo-functor) formulation with new checkable bookkeeping criteria and at least one proved theorem, or a no-go statemen ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-136",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0342/A1-artifact",
+      "row_id": "ROW-2026-0342",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Proposition 5.4 gives only the one-way construction from consistent transition maps to the total poset. Conversely, given a total poset E and an order-preserving projection p: E → B, when do compatibl",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A necessary-and-sufficient condition for compatible transition maps recovering E (as a cleavage of a fibration), with proof, or an explicit obstructio ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-137",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0343/A1-artifact",
+      "row_id": "ROW-2026-0343",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "For general finite partial orders, the relation between lower bounds on e(P) and structure (for example in terms of width w) is outside the scope; the two-chain case gives the exact value C(a+b,a), an",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A tight lower bound for e(P) in terms of width/structure, or an exact count for a stated mixed chain-plus-antichain family, with proof. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-138",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0344/A1-artifact",
+      "row_id": "ROW-2026-0344",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Deciding whether a given partial order is rigid can be done in polynomial time; extending Theorem 3 from “an invariant linear extension exists iff rigid” to a counting characterisation of “a symmetric",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: An algorithm or counting characterization of symmetric weak orders whose orbits split into k level sets, with proof and complexity statement. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-139",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0345/A1-artifact",
+      "row_id": "ROW-2026-0345",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Theorem 8 is a layer-by-layer one-way squeeze; whether the three layers can be jointly encoded in a layer-by-layer bookkeeping format is answered only by principles in Section 6.4, with no joint codin",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A joint coding theorem for the three layers, or a proof that no joint encoding of the stated form exists. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-140",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0346/A1-artifact",
+      "row_id": "ROW-2026-0346",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The constant c of Theorem 9 depends on the encoding and axioms of the formal system T; only the outer-wall orientation is given, with no numerical estimate of c for a concrete T and no discussion of t",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A numerical estimate or an explicit value of c for a concrete formal system T, or a proof that no such estimate is obtainable under stated constraints ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-141",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0347/A1-artifact",
+      "row_id": "ROW-2026-0347",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Theorem 2.3 proves d(P) ≥ w(P) for d(P)=n−rank_F2(Z_P), with antichains and chains attaining equality and K_{2,2}=A_2⊕A_2 the first strict-inequality example; when equality holds is stated as a struct",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A structural characterization of posets with d(P)=w(P), with proof, or an explicit infinite family distinguishing equality from strict excess. ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-142",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0399/A1-artifact",
+      "row_id": "ROW-2026-0399",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume A, conclusion item (8), asks how many positive-weight linear scalars are required to cover all Pareto points of a non-convex Pareto front, and whether there is a unified upper bound in terms of",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of an exact formula or tight upper bound for the positive-weight linear-scalar cover number on general (at least R^n, n≥3) non-convex Pareto f ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-143",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0400/A1-artifact",
+      "row_id": "ROW-2026-0400",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume B, conclusion item (9), asks for the relation between the minimum number of deleted edges and the minimum number of deleted elements (vertices) when one is allowed to delete relations to restor",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of the exact relation (equality, inequalities with matching examples, or a complexity/characterisation theorem) between minimum edge deletions ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-144",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0401/A1-artifact",
+      "row_id": "ROW-2026-0401",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume B, conclusion item (9), also leaves open a general formula for the majority-cycle ratio for three or more alternatives; only the exact count for n=3 is provided. The problem asks for the ratio/",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of a general formula for the majority-cycle ratio for arbitrary number n≥4 of alternatives (with specified voter model and k), or an explicit  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-145",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0402/A1-artifact",
+      "row_id": "ROW-2026-0402",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume C, Appendix J item (2), asks whether there is a closed form for the distribution of concept numbers over all 2^{n×n} n×n Boolean contexts for n≥4; Volume C verifies the full distribution only f",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A closed-form formula (or generating function with proof) for the distribution of concept numbers over all 2^{n×n} n×n Boolean contexts for every n≥4, ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-146",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0403/A1-artifact",
+      "row_id": "ROW-2026-0403",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume C, Appendix J item (3), asks for the cardinality upper bound imposed by Dedekind–MacNeille completion on an infinite partial order; Volume C treats embeddings of finite and general partial orde",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of a sharp cardinality upper bound (with matching construction or counterexample) for the Dedekind–MacNeille completion of an infinite partial ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-147",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0404/A1-artifact",
+      "row_id": "ROW-2026-0404",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume E §8.3 item (4) states that only height-2 rectangular standard examples P_{r,s} are treated; multilayer standard examples, weighted formal contexts, and linear-extension counts on general finit",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proved theorem covering at least one named class among multilayer standard examples, weighted formal contexts, or general finite-lattice linear-exte ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-148",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0405/A1-artifact",
+      "row_id": "ROW-2026-0405",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The first open boundary of Volume F states that counting one-sided minimal contexts is solved but classifying minimal contexts remains incomplete. When |G|=|J(L)| and |M|>|M(L)|, Theorem 3.1 says the ",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A complete classification of one-sided minimal contexts (including the inclusion/deletion partial order of redundant columns) and the Aut(L)-orbit cou ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-149",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0406/A1-artifact",
+      "row_id": "ROW-2026-0406",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The second open boundary of Volume F notes that Theorem 4.1 gives the feasible domain for pairwise distance triplets of three orders, but the feasible domain for pairwise distance tensors of four or m",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: An exact characterization (inequalities/realizability criterion/algorithm with proof) of the feasible domain of pairwise distance tensors for k≥4 line ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-150",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0407/A1-artifact",
+      "row_id": "ROW-2026-0407",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume F, discussing the boundary of the three-voter formula, notes that independent uniformity is assumed: if voters follow a one-dimensional ideological preference distribution or are correlated, th",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proved integral/finite-sum or closed-form formula for the Condorcet/majority probability under a named non-uniform or correlated voter preference mo ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-151",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0408/A1-artifact",
+      "row_id": "ROW-2026-0408",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The sixth open boundary of Volume F asks for the function P_n(k) giving the number of n×n contexts with concept count k. Known values are P_4(6)=17640 and P_4(7)=8784, but the 2^25 matrices at n=5 can",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of an exact formula or polynomiality/degree statement for P_n(k) (or its peak location) for fixed k / named families, with proof and exact ver ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-152",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0409/A1-artifact",
+      "row_id": "ROW-2026-0409",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The first open boundary of Volume H recalls that the critical constant C_{k,s} is defined only as a positive finite integral over [0,∞)^k, with no elementary closed form for k≥3 (for k=1,2, C=1). For ",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proved elementary closed form (or rigorous high-precision evaluation with certified error bound) for C_{k,s} at a named k≥3, or a proof that no elem ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-153",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0410/A1-artifact",
+      "row_id": "ROW-2026-0410",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The second open boundary of Volume H states that monotonicity of p(k,n) in k is unsolved. Corollary 3.1.1 provides only asymptotic comparison of critical exponents (when α(k1)<α(k2) the ratio tends to",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of the monotonicity/complete ordering of p(k,n) in k for all n (or a named infinite family), or a verified counterexample pair at named (k,n)  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-154",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0411/A1-artifact",
+      "row_id": "ROW-2026-0411",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The fourth open boundary of Volume H notes that blockchain product families are only a small part of full union-closed families: at n=4 there are 17640 contexts with concept number 6, and product fami",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A complete isomorphism classification and standard-form/embedding-number theorem for a named general class of union-closed family / concept-number con ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-155",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0412/A1-artifact",
+      "row_id": "ROW-2026-0412",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The third outstanding account of Volume I notes that the stability radius of Theorem 5.2 is only a sufficient condition; it is unproven whether a finer support-polyhedron geometry can provide a necess",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A necessary-and-sufficient geometric/algebraic characterization of the stability radius (or exact equality-preservation threshold and compensating wei ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-156",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0413/A1-artifact",
+      "row_id": "ROW-2026-0413",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "The fifth open boundary of Volume H says the completeness/necessity boundary of general-position conditions is not delineated. Theorem 5.2 only proves that dropping the d+1-point common-sphere conditi",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A theorem characterizing weaker general-position conditions and the resulting sharp lower bound, and/or separating symbol-weight from positive-weight  ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-157",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0414/A1-artifact",
+      "row_id": "ROW-2026-0414",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume K §6.3 item (3) notes that Theorem 5.1 gives two open-neighborhood families with s=9 and d=3, but for d≥4 the empty-circle criterion for positive-weight supporting surfaces must be replaced by ",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proof of the complete achievable spectrum of positive-weight coverage numbers on open sets of general-position point sets for d≥4 (at stated s,d), w ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-158",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0415/A1-artifact",
+      "row_id": "ROW-2026-0415",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume K §6.3 item (4) notes that Theorem 5.2 handles only parameters where ceil(s/d)=ceil(s/h); when a configuration has decreasing capacity but strictly increasing covering number, and when the cove",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A complete classification (with proof and constructions) of how positive-weight coverage number behaves when capacity decreases under general-position ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-159",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0416/A1-artifact",
+      "row_id": "ROW-2026-0416",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume K §6.3 item (1) states that union-closed families with complement size (missing-layer size) six or more have no general classification; the upper bound for five missing layers depends on slot c",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A general structural classification and size/equality theorem for union-closed families with complement size m≥6 (with proof), or a verified family sh ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-160",
+      "kind": "B-artifact",
+      "deliverable_type": "artifact_bundle",
+      "task_id": "ROW-2026-0417/A1-artifact",
+      "row_id": "ROW-2026-0417",
+      "slot_id": "A1-artifact",
+      "state": "ARTIFACT_OPEN",
+      "statement": "Volume K §6.3 item (2) notes that the unified formula for five missing layers separates a special ternary-set counting term e(K); how to generalize e(K) as a locally irreducible triplet counting term ",
+      "do": "Produce the declared artifact (proof_or_witness_artifact): written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "accept": "the acceptance predicate must hold: A proved definition and exact formula for the generalized locally irreducible triplet/ternary counting term at stated higher missing layer m≥6, reprod ; attach acceptance_check_output plus the unedited stdout/stderr",
+      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
+      "effort_min": 60
+    },
+    {
+      "id": "WO-161",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0217/A1-artifact",
@@ -1812,21 +2288,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-128",
-      "kind": "B-artifact",
-      "deliverable_type": "artifact_bundle",
-      "task_id": "ROW-2026-0222/A1-artifact",
-      "row_id": "ROW-2026-0222",
-      "slot_id": "A1-artifact",
-      "state": "ARTIFACT_OPEN",
-      "statement": "- Source: volume G §8.7, register item eight; §8.6 blocking clause four. - Currently decidable: the item is registered as \"to be recomputed\"; the finite-window O(n²) bound of P1 may not leak into the ",
-      "do": "Produce the declared artifact (construction_artifact): the static check rerun on a clean clone, with the finite window stated and the O(n²) bound recomputed; the glo",
-      "accept": "the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acceptance is every clause check exiting ; attach acceptance_check_output plus the unedited stdout/stderr",
-      "forbidden": "A run cannot substitute for the artifact; the card is not runnable and must not be reported as runnable.",
-      "effort_min": 75
-    },
-    {
-      "id": "WO-129",
+      "id": "WO-162",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0225/A1-artifact",
@@ -1840,7 +2302,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-130",
+      "id": "WO-163",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0226/A1-artifact",
@@ -1854,7 +2316,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-131",
+      "id": "WO-164",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0214/A1-artifact",
@@ -1868,7 +2330,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-132",
+      "id": "WO-165",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0215/A1-artifact",
@@ -1882,7 +2344,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-133",
+      "id": "WO-166",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0216/A1-artifact",
@@ -1896,7 +2358,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-134",
+      "id": "WO-167",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0001",
@@ -1910,7 +2372,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-135",
+      "id": "WO-168",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0002",
@@ -1924,7 +2386,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-136",
+      "id": "WO-169",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0003",
@@ -1938,7 +2400,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-137",
+      "id": "WO-170",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0004",
@@ -1952,7 +2414,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-138",
+      "id": "WO-171",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0005",
@@ -1966,7 +2428,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-139",
+      "id": "WO-172",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0006",
@@ -1980,7 +2442,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-140",
+      "id": "WO-173",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0007",
@@ -1994,7 +2456,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-141",
+      "id": "WO-174",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0008",
@@ -2008,7 +2470,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-142",
+      "id": "WO-175",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0009",
@@ -2022,7 +2484,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-143",
+      "id": "WO-176",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0010",
@@ -2036,7 +2498,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-144",
+      "id": "WO-177",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0011",
@@ -2050,7 +2512,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-145",
+      "id": "WO-178",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0012",
@@ -2064,7 +2526,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-146",
+      "id": "WO-179",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0013",
@@ -2078,7 +2540,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-147",
+      "id": "WO-180",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0014",
@@ -2092,7 +2554,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-148",
+      "id": "WO-181",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0015",
@@ -2106,7 +2568,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-149",
+      "id": "WO-182",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0016",
@@ -2120,7 +2582,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-150",
+      "id": "WO-183",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0017",
@@ -2134,7 +2596,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-151",
+      "id": "WO-184",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0018",
@@ -2148,7 +2610,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-152",
+      "id": "WO-185",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0019",
@@ -2162,7 +2624,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-153",
+      "id": "WO-186",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0020",
@@ -2176,7 +2638,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-154",
+      "id": "WO-187",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0021",
@@ -2190,7 +2652,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-155",
+      "id": "WO-188",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0022",
@@ -2204,7 +2666,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-156",
+      "id": "WO-189",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0023",
@@ -2218,7 +2680,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-157",
+      "id": "WO-190",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0024",
@@ -2232,7 +2694,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-158",
+      "id": "WO-191",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0025",
@@ -2246,7 +2708,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-159",
+      "id": "WO-192",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0026",
@@ -2260,7 +2722,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-160",
+      "id": "WO-193",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0027",
@@ -2274,7 +2736,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-161",
+      "id": "WO-194",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0028",
@@ -2288,7 +2750,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-162",
+      "id": "WO-195",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0029",
@@ -2302,7 +2764,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-163",
+      "id": "WO-196",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0030",
@@ -2316,7 +2778,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-164",
+      "id": "WO-197",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0031",
@@ -2330,7 +2792,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-165",
+      "id": "WO-198",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0032",
@@ -2344,7 +2806,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-166",
+      "id": "WO-199",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0033",
@@ -2358,7 +2820,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-167",
+      "id": "WO-200",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0034",
@@ -2372,7 +2834,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-168",
+      "id": "WO-201",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0035",
@@ -2386,7 +2848,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-169",
+      "id": "WO-202",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0036",
@@ -2400,7 +2862,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-170",
+      "id": "WO-203",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0037",
@@ -2414,7 +2876,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-171",
+      "id": "WO-204",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0038",
@@ -2428,7 +2890,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-172",
+      "id": "WO-205",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0039",
@@ -2442,7 +2904,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-173",
+      "id": "WO-206",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0040",
@@ -2456,7 +2918,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-174",
+      "id": "WO-207",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0041",
@@ -2470,7 +2932,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-175",
+      "id": "WO-208",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0042",
@@ -2484,7 +2946,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-176",
+      "id": "WO-209",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0043",
@@ -2498,7 +2960,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-177",
+      "id": "WO-210",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0044",
@@ -2512,7 +2974,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-178",
+      "id": "WO-211",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0045",
@@ -2526,7 +2988,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-179",
+      "id": "WO-212",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0046",
@@ -2540,7 +3002,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-180",
+      "id": "WO-213",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0047",
@@ -2554,7 +3016,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-181",
+      "id": "WO-214",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0048",
@@ -2568,7 +3030,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-182",
+      "id": "WO-215",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0049",
@@ -2582,7 +3044,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-183",
+      "id": "WO-216",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0050",
@@ -2596,7 +3058,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-184",
+      "id": "WO-217",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0051",
@@ -2610,7 +3072,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-185",
+      "id": "WO-218",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0052",
@@ -2624,7 +3086,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-186",
+      "id": "WO-219",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0053",
@@ -2638,7 +3100,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-187",
+      "id": "WO-220",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0054",
@@ -2652,7 +3114,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-188",
+      "id": "WO-221",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0055",
@@ -2666,7 +3128,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-189",
+      "id": "WO-222",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0056",
@@ -2680,7 +3142,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-190",
+      "id": "WO-223",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0057",
@@ -2694,7 +3156,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-191",
+      "id": "WO-224",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0058",
@@ -2708,7 +3170,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-192",
+      "id": "WO-225",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0059",
@@ -2722,7 +3184,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-193",
+      "id": "WO-226",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0060",
@@ -2736,7 +3198,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-194",
+      "id": "WO-227",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0061",
@@ -2750,7 +3212,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-195",
+      "id": "WO-228",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0062",
@@ -2764,7 +3226,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-196",
+      "id": "WO-229",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0063",
@@ -2778,7 +3240,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-197",
+      "id": "WO-230",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0064",
@@ -2792,7 +3254,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-198",
+      "id": "WO-231",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0065",
@@ -2806,7 +3268,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-199",
+      "id": "WO-232",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0066",
@@ -2820,7 +3282,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-200",
+      "id": "WO-233",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0067",
@@ -2834,7 +3296,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-201",
+      "id": "WO-234",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0068",
@@ -2848,7 +3310,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-202",
+      "id": "WO-235",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0069",
@@ -2862,7 +3324,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-203",
+      "id": "WO-236",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0070",
@@ -2876,7 +3338,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-204",
+      "id": "WO-237",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0071",
@@ -2890,7 +3352,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-205",
+      "id": "WO-238",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0072",
@@ -2904,7 +3366,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-206",
+      "id": "WO-239",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0073",
@@ -2918,13 +3380,13 @@
       "effort_min": 90
     },
     {
-      "id": "WO-207",
+      "id": "WO-240",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0074",
       "row_id": "EXT-FC-0074",
       "slot_id": "LEAN",
-      "state": "ARTIFACT_STATED",
+      "state": "CLOSED",
       "statement": "theorem ame_3_exists {d : ℕ} (hd : 2 ≤ d) : ExistsAME 3 d",
       "do": "Prove the pinned upstream statement: Proof.lean with `theorem proof : target := by ...`, `lake build` exit 0, `#print axioms proof` inside the Lean core three. Statement supplied upstream (statement_sha256=0bc5f6d5071cb29f...); source: OpenQuantumProblem35.ame_3_exists (Google DeepMind Formal Conjectures).",
       "accept": "python tools/lean_stage_check.py EXT-FC-0074 <submission_dir> --root .  # exit 0 only on CLOSED",
@@ -2932,7 +3394,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-208",
+      "id": "WO-241",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0075",
@@ -2946,7 +3408,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-209",
+      "id": "WO-242",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0076",
@@ -2960,7 +3422,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-210",
+      "id": "WO-243",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0077",
@@ -2974,7 +3436,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-211",
+      "id": "WO-244",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0078",
@@ -2988,7 +3450,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-212",
+      "id": "WO-245",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0079",
@@ -3002,7 +3464,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-213",
+      "id": "WO-246",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0080",
@@ -3016,7 +3478,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-214",
+      "id": "WO-247",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0081",
@@ -3030,7 +3492,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-215",
+      "id": "WO-248",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0082",
@@ -3044,7 +3506,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-216",
+      "id": "WO-249",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0083",
@@ -3058,7 +3520,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-217",
+      "id": "WO-250",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0084",
@@ -3072,7 +3534,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-218",
+      "id": "WO-251",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0085",
@@ -3086,7 +3548,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-219",
+      "id": "WO-252",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0086",
@@ -3100,7 +3562,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-220",
+      "id": "WO-253",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0087",
@@ -3114,7 +3576,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-221",
+      "id": "WO-254",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0088",
@@ -3128,13 +3590,13 @@
       "effort_min": 90
     },
     {
-      "id": "WO-222",
+      "id": "WO-255",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0089",
       "row_id": "EXT-FC-0089",
       "slot_id": "LEAN",
-      "state": "ARTIFACT_STATED",
+      "state": "CLOSED",
       "statement": "theorem erdos_494.variants.product :\n    ∃ (A B : Finset ℂ), 3 < A.card ∧ A.card = B.card ∧ (0 : ℂ) ∉ A ∧ (0 : ℂ) ∉ B ∧\n      prodMultiset A 3 = prodMultiset B 3 ∧ A ≠ B",
       "do": "复核工单（外部平台已有证明，仅作验证劳动；本卡仍 OPEN）：重跑 LeftToSolve 已登记的 Lean 证明，并提交本册独立验证：Proof.lean with `theorem proof : target := by ...`，`lake build` exit 0，`#print axioms proof` 仅含 propext/Classical.choice/Quot.sound。外部条目：https://lefttosolve.com/p/Erdos494.erdos_494.variants.product；证明 PR：https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/43；核验时刻：2026-12-21T06:48:43Z。外部判词不改变本册任何状态，仍以本册 lean_stage_check 的 verified_by=lean 为唯一闭合依据；闭合价维持 10.0。原陈述：statement_sha256=fbd1083283fc22cd...；source: Erdos494.erdos_494.variants.product (Google DeepMind Formal Conjectures)。",
       "accept": "python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .  # exit 0 only on CLOSED",
@@ -3142,7 +3604,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-223",
+      "id": "WO-256",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0090",
@@ -3156,7 +3618,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-224",
+      "id": "WO-257",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0091",
@@ -3170,7 +3632,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-225",
+      "id": "WO-258",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0092",
@@ -3184,7 +3646,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-226",
+      "id": "WO-259",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0093",
@@ -3198,7 +3660,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-227",
+      "id": "WO-260",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0094",
@@ -3212,7 +3674,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-228",
+      "id": "WO-261",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0095",
@@ -3226,7 +3688,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-229",
+      "id": "WO-262",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0096",
@@ -3240,7 +3702,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-230",
+      "id": "WO-263",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0097",
@@ -3254,7 +3716,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-231",
+      "id": "WO-264",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0098",
@@ -3268,7 +3730,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-232",
+      "id": "WO-265",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0099",
@@ -3282,7 +3744,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-233",
+      "id": "WO-266",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0100",
@@ -3296,7 +3758,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-234",
+      "id": "WO-267",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0001",
@@ -3310,7 +3772,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-235",
+      "id": "WO-268",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0002",
@@ -3324,7 +3786,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-236",
+      "id": "WO-269",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0003",
@@ -3338,7 +3800,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-237",
+      "id": "WO-270",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0004",
@@ -3352,7 +3814,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-238",
+      "id": "WO-271",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0005",
@@ -3366,7 +3828,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-239",
+      "id": "WO-272",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0006",
@@ -3380,7 +3842,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-240",
+      "id": "WO-273",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0007",
@@ -3394,7 +3856,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-241",
+      "id": "WO-274",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0008",
@@ -3408,7 +3870,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-242",
+      "id": "WO-275",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0009",
@@ -3422,7 +3884,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-243",
+      "id": "WO-276",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0010",
@@ -3436,7 +3898,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-244",
+      "id": "WO-277",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0011",
@@ -3450,7 +3912,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-245",
+      "id": "WO-278",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0012",
@@ -3464,7 +3926,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-246",
+      "id": "WO-279",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0013",
@@ -3478,7 +3940,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-247",
+      "id": "WO-280",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0014",
@@ -3492,7 +3954,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-248",
+      "id": "WO-281",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0015",
@@ -3506,7 +3968,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-249",
+      "id": "WO-282",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0016",
@@ -3520,7 +3982,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-250",
+      "id": "WO-283",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0017",
@@ -3534,7 +3996,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-251",
+      "id": "WO-284",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0018",
@@ -3548,7 +4010,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-252",
+      "id": "WO-285",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0019",
@@ -3562,7 +4024,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-253",
+      "id": "WO-286",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0020",
@@ -3576,7 +4038,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-254",
+      "id": "WO-287",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0021",
@@ -3590,7 +4052,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-255",
+      "id": "WO-288",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0022",
@@ -3604,7 +4066,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-256",
+      "id": "WO-289",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0023",
@@ -3618,7 +4080,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-257",
+      "id": "WO-290",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0024",
@@ -3632,7 +4094,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-258",
+      "id": "WO-291",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0025",
@@ -3646,7 +4108,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-259",
+      "id": "WO-292",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0026",
@@ -3660,7 +4122,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-260",
+      "id": "WO-293",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0027",
@@ -3674,7 +4136,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-261",
+      "id": "WO-294",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0028",
@@ -3688,7 +4150,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-262",
+      "id": "WO-295",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0029",
@@ -3702,7 +4164,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-263",
+      "id": "WO-296",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0030",
@@ -3716,7 +4178,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-264",
+      "id": "WO-297",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0031",
@@ -3730,7 +4192,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-265",
+      "id": "WO-298",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0032",
@@ -3744,7 +4206,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-266",
+      "id": "WO-299",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0033",
@@ -3758,7 +4220,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-267",
+      "id": "WO-300",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0034",
@@ -3772,7 +4234,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-268",
+      "id": "WO-301",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0035",
@@ -3786,7 +4248,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-269",
+      "id": "WO-302",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0036",
@@ -3800,7 +4262,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-270",
+      "id": "WO-303",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0037",
@@ -3814,7 +4276,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-271",
+      "id": "WO-304",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0038",
@@ -3828,7 +4290,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-272",
+      "id": "WO-305",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0039",
@@ -3842,7 +4304,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-273",
+      "id": "WO-306",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0040",
@@ -3856,7 +4318,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-274",
+      "id": "WO-307",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0041",
@@ -3870,7 +4332,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-275",
+      "id": "WO-308",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0042",
@@ -3884,7 +4346,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-276",
+      "id": "WO-309",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0043",
@@ -3898,7 +4360,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-277",
+      "id": "WO-310",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0044",
@@ -3912,7 +4374,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-278",
+      "id": "WO-311",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0045",
@@ -3926,7 +4388,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-279",
+      "id": "WO-312",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0046",
@@ -3940,7 +4402,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-280",
+      "id": "WO-313",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0047",
@@ -3954,7 +4416,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-281",
+      "id": "WO-314",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0048",
@@ -3968,7 +4430,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-282",
+      "id": "WO-315",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0049",
@@ -3982,7 +4444,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-283",
+      "id": "WO-316",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0050",
@@ -3996,7 +4458,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-284",
+      "id": "WO-317",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0224/A1-artifact",
@@ -4010,7 +4472,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-285",
+      "id": "WO-318",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0229/A1-artifact",
@@ -4024,7 +4486,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-286",
+      "id": "WO-319",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0230/A1-artifact",
@@ -4038,7 +4500,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-287",
+      "id": "WO-320",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0232/A1-artifact",
@@ -4052,7 +4514,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-288",
+      "id": "WO-321",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0233/A1-artifact",
@@ -4066,7 +4528,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-289",
+      "id": "WO-322",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0234/A1-artifact",
@@ -4080,7 +4542,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-290",
+      "id": "WO-323",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0236/A1-artifact",
@@ -4094,7 +4556,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-291",
+      "id": "WO-324",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0237/A1-artifact",
@@ -4108,7 +4570,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-292",
+      "id": "WO-325",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0238/A1-artifact",
@@ -4122,7 +4584,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-293",
+      "id": "WO-326",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0239/A1-artifact",
@@ -4136,7 +4598,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-294",
+      "id": "WO-327",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0240/A1-artifact",
@@ -4150,7 +4612,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-295",
+      "id": "WO-328",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0241/A1-artifact",
@@ -4164,7 +4626,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-296",
+      "id": "WO-329",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0242/A1-artifact",
@@ -4178,7 +4640,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-297",
+      "id": "WO-330",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0246/A1-artifact",
@@ -4192,7 +4654,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-298",
+      "id": "WO-331",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0247/A1-artifact",
@@ -4206,7 +4668,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-299",
+      "id": "WO-332",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0248/A1-artifact",
@@ -4220,7 +4682,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-300",
+      "id": "WO-333",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0108-L1",
@@ -4234,7 +4696,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-301",
+      "id": "WO-334",
       "kind": "C-ratify-queue",
       "deliverable_type": "registrar_request",
       "task_id": null,
