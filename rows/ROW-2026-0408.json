@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0408",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-10: Fixed-concept-number count P_n(k) as a function of n: peak location and polynomiality",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "F 卷第六项开放边界：在概念数 k 给定后，背景计数 P_n(k) 随 n 的函数是什么仍未知。已知 n=4 时 P_4(6)=17640、P_4(7)=8784，但 n=5 的 2^25 矩阵不能直接枚举，P_5(k) 的闭式未知；即使只在最大桶附近，也没有 k 随 n 从 6 到 7 移动的一般公式。另一相关问题是：k 固定时 P_n(k) 是否为 n 的多项式。两端的桶容易（最大概念数 2^n 的桶为 n!，最少概念数 1 的桶恒为 1），中间桶规律仍未知；这与只给出总数的 Theorem 7.1 不同，需分离单个 k 的计数。",
+    "statement_en": "The sixth open boundary of Volume F asks for the function P_n(k) giving the number of n×n contexts with concept count k. Known values are P_4(6)=17640 and P_4(7)=8784, but the 2^25 matrices at n=5 cannot be enumerated directly and the closed form of P_5(k) is unknown; even near the maximum bucket no general formula is known for how k moves from 6 to 7 with n. A related question is whether P_n(k) is a polynomial in n for fixed k. The endpoint buckets are simple (concept count 2^n has count n!, concept count 1 has count 1), while intermediate buckets remain unknown; Theorem 7.1 gives only the total, not the count for a single k.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"background count as n given the number of concepts k\"",
+    "source_quote": "background count as n given the number of concepts k",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"background count as n given the number of concepts k\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-06.pdf",
+    "volume_pdf_sha256": "9d0c6d54cd661ad78de0860d25fb0c21e8abd04ab3a9f797af74e07df13d7b9f",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "F",
+      "cell": "QMO-10"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "F 卷第六项开放边界：在概念数 k 给定后，背景计数 P_n(k) 随 n 的函数是什么仍未知。已知 n=4 时 P_4(6)=17640、P_4(7)=8784，但 n=5 的 2^25 矩阵不能直接枚举，P_5(k) 的闭式未知；即使只在最大桶附近，也没有 k 随 n 从 6 到 7 移动的一般公式。另一相关问题是：k 固定时 P_n(k) 是否为 n 的多项式。两端的桶容易（最大概念数 2^n 的桶为 n!，最少概念数 1 的桶恒为 1），中间桶规律仍未知；这与只给出总数的 Theorem 7.1 不同，需分离单个 k 的计数。",
+    "statement_en": "The sixth open boundary of Volume F asks for the function P_n(k) giving the number of n×n contexts with concept count k. Known values are P_4(6)=17640 and P_4(7)=8784, but the 2^25 matrices at n=5 cannot be enumerated directly and the closed form of P_5(k) is unknown; even near the maximum bucket no general formula is known for how k moves from 6 to 7 with n. A related question is whether P_n(k) is a polynomial in n for fixed k. The endpoint buckets are simple (concept count 2^n has count n!, concept count 1 has count 1), while intermediate buckets remain unknown; Theorem 7.1 gives only the total, not the count for a single k.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"background count as n given the number of concepts k\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-10 @21e58e80; text track ATT-06",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-10: determine P_n(k) or its peak/polynomiality law for fixed k, or refute a proposed formula by exact enumeration at a named n.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of an exact formula or polynomiality/degree statement for P_n(k) (or its peak location) for fixed k / named families, with proof and exact verification; or an explicit disproof at a named n.",
+      "acceptance_sha256": "0c7356ec37ee4c9466d12aed3a7ac09a448ece9ae15697d4ef03b827cf10c049",
+      "material_debt": true,
+      "missing": [
+        "no formula or polynomiality proof artifact for P_n(k) beyond the n≤4 finite table"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "background count as n given the number of concepts k",
+          "sha256": "3f2230cd3fd7356de04d44e5c65569b38f9d8303c5f3ceb044ee454521fa66d3"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-10 at ATT-06:21e58e80; routed mathematics; material debt: true (missing no formula or polynomiality proof artifact for P_n(k) beyond the n≤4 finite table)."
+    }
+  ]
+}

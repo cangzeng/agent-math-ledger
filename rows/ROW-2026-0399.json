@@ -1,0 +1,88 @@
+{
+  "row_id": "ROW-2026-0399",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-01: Positive-weight linear-scalar cover number on general non-convex Pareto fronts",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "A 卷在结论第 (8) 条留问：覆盖一个非凸 Pareto 前沿上的全部 Pareto 点需要多少个正权线性标量？覆盖数与凸包层数或前沿上的非支撑点数之间是否存在统一上界？A 卷明确未给出结论。E 卷 §8.3 指出 R² 情形已由该卷处理：存在非支撑点时正权族无法覆盖全部 Pareto 点，只覆盖支撑点时沿凸多边形边走；更高维一般前沿的公式仍未建立。",
+    "statement_en": "Volume A, conclusion item (8), asks how many positive-weight linear scalars are required to cover all Pareto points of a non-convex Pareto front, and whether there is a unified upper bound in terms of convex-hull layers or non-support points. Volume A leaves this without a conclusion. Volume E §8.3 records that the planar R² case is settled there (non-support points make literal coverage by positive weights impossible; supported points reduce to a path formula), while the higher-dimensional general-front formula is left open.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-01.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"How many positive weighted linear scalars are required to cover all\"",
+    "source_quote": "How many positive weighted linear scalars are required to cover all",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-01.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"How many positive weighted linear scalars are required to cover all\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-01.pdf",
+    "volume_pdf_sha256": "468f91fe666e011a47111705626ca57c094953732ee7b29da0bd5ef7bcb3b7ec",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "A",
+      "cell": "QMO-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "A 卷在结论第 (8) 条留问：覆盖一个非凸 Pareto 前沿上的全部 Pareto 点需要多少个正权线性标量？覆盖数与凸包层数或前沿上的非支撑点数之间是否存在统一上界？A 卷明确未给出结论。E 卷 §8.3 指出 R² 情形已由该卷处理：存在非支撑点时正权族无法覆盖全部 Pareto 点，只覆盖支撑点时沿凸多边形边走；更高维一般前沿的公式仍未建立。",
+    "statement_en": "Volume A, conclusion item (8), asks how many positive-weight linear scalars are required to cover all Pareto points of a non-convex Pareto front, and whether there is a unified upper bound in terms of convex-hull layers or non-support points. Volume A leaves this without a conclusion. Volume E §8.3 records that the planar R² case is settled there (non-support points make literal coverage by positive weights impossible; supported points reduce to a path formula), while the higher-dimensional general-front formula is left open.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-01.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"How many positive weighted linear scalars are required to cover all\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-01 @21e58e80; text track ATT-01",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-01: determine the positive-weight linear-scalar cover number for general non-convex Pareto fronts, or disprove a proposed hull-layer / non-support-point bound with an explicit verified family.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of an exact formula or tight upper bound for the positive-weight linear-scalar cover number on general (at least R^n, n≥3) non-convex Pareto fronts, or an explicit family showing any proposed bound fails, with reproducible verification of the supporting separation facts.",
+      "acceptance_sha256": "a123285e8723bda15427a9587acd8d0d58831d73b3482358b6eb076ad0043ef3",
+      "material_debt": true,
+      "missing": [
+        "no general formula or tight bound artifact for R^n (n≥3)",
+        "planar R² case is already treated in Volume E §8.3"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-01.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "How many positive weighted linear scalars are required to cover all",
+          "sha256": "6c0fa5f70f1b50fc8bb73e17e63d84bab7fbd179f7456302b11832f21d369fcc"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-01 at ATT-01:21e58e80; routed mathematics; material debt: true (missing no general formula or tight bound artifact for R^n (n≥3); planar R² case is already treated in Volume E §8.3)."
+    }
+  ]
+}

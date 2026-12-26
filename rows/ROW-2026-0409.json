@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0409",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-11: Elementary closed form and high-precision values for the threshold-kernel critical constant C_{k,s} (k≥3)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "H 卷开放边界第一项：临界常数 C_{k,s} 只定义为 [0,∞)^k 上的正有限积分；H 卷没有给出 k≥3 的初等闭式（k=1,2 时 C=1）。k=3 时 C_{3,2}=∫_{[0,∞)^3} exp(-(xy+yz+zx)) dx dy dz 的数值与闭式不在该文证明范围内；给出闭式或高精度值需要特殊函数分析，被列为独立硬骨头。J 卷再次指出高维 k≥4 时的闭式与高精度同属未解。",
+    "statement_en": "The first open boundary of Volume H recalls that the critical constant C_{k,s} is defined only as a positive finite integral over [0,∞)^k, with no elementary closed form for k≥3 (for k=1,2, C=1). For k=3, the value and closed form of C_{3,2}=∫_{[0,∞)^3} exp(-(xy+yz+zx)) dx dy dz are outside the paper's proof; a closed form or high-precision value requires special-function analysis and is listed as an independent hard bone. Volume J repeats that closed forms/high-precision values for k≥4 are also open.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"This article does not provide an elementary closed form for k ≥3\"",
+    "source_quote": "This article does not provide an elementary closed form for k ≥3",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"This article does not provide an elementary closed form for k ≥3\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-08.pdf",
+    "volume_pdf_sha256": "c286c7699034a14064be24ad3a85ad76e90b6755697efe724d007ae8704d48ef",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "H",
+      "cell": "QMO-11"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "H 卷开放边界第一项：临界常数 C_{k,s} 只定义为 [0,∞)^k 上的正有限积分；H 卷没有给出 k≥3 的初等闭式（k=1,2 时 C=1）。k=3 时 C_{3,2}=∫_{[0,∞)^3} exp(-(xy+yz+zx)) dx dy dz 的数值与闭式不在该文证明范围内；给出闭式或高精度值需要特殊函数分析，被列为独立硬骨头。J 卷再次指出高维 k≥4 时的闭式与高精度同属未解。",
+    "statement_en": "The first open boundary of Volume H recalls that the critical constant C_{k,s} is defined only as a positive finite integral over [0,∞)^k, with no elementary closed form for k≥3 (for k=1,2, C=1). For k=3, the value and closed form of C_{3,2}=∫_{[0,∞)^3} exp(-(xy+yz+zx)) dx dy dz are outside the paper's proof; a closed form or high-precision value requires special-function analysis and is listed as an independent hard bone. Volume J repeats that closed forms/high-precision values for k≥4 are also open.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"This article does not provide an elementary closed form for k ≥3\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-11 @21e58e80; text track ATT-08",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-11: prove an elementary closed form or certified high-precision value for C_{k,s} at k≥3 (for example C_{3,2}), or prove impossibility for a named class.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proved elementary closed form (or rigorous high-precision evaluation with certified error bound) for C_{k,s} at a named k≥3, or a proof that no elementary closed form of the proposed class exists.",
+      "acceptance_sha256": "c137d61cf25e5cd32bcf029f41c1c4b14712a08f23bb209668912800f5035516",
+      "material_debt": true,
+      "missing": [
+        "no closed-form or certified high-precision artifact for C_{k,s} at k≥3"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "This article does not provide an elementary closed form for k ≥3",
+          "sha256": "a43f02cf39c55329d924ea8b7fd9ec44ff6b12b4fa6d46188f7ae5518702f8f2"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-11 at ATT-08:21e58e80; routed mathematics; material debt: true (missing no closed-form or certified high-precision artifact for C_{k,s} at k≥3)."
+    }
+  ]
+}

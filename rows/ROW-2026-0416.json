@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0416",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-18: General classification of union-closed families with complement size six or more",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "K 卷 §6.3 第一项：补集大小（缺失层大小）为六及以上的并闭族尚无一般分类；五缺失层规模上界依赖五个缺失集的槽计数，进入六缺失集后三元缺失集可成对出现，局部重叠结构更复杂，需要新的规模压缩引理。J 卷已指出四缺失完全分类后五缺失仍留一般极值问题，K 卷完成五缺失的十九类分类后把六及以上留作开放。",
+    "statement_en": "Volume K §6.3 item (1) states that union-closed families with complement size (missing-layer size) six or more have no general classification; the upper bound for five missing layers depends on slot counts of the five missing sets, and with six missing sets ternary missing sets can occur in pairs, making local overlaps more complex and requiring new size-compression lemmas. Volume J had left the general extremal problem for five missing sets after the four-missing classification, and Volume K completes the nineteen-class five-missing classification while leaving six-or-more open.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-11.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"no general classification for closed families with a complement size of six or\"",
+    "source_quote": "no general classification for closed families with a complement size of six or",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-11.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"no general classification for closed families with a complement size of six or\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-11.pdf",
+    "volume_pdf_sha256": "cd146be2904375101831ecf2aba526b6f68ff8701fab70eebcfa29229fac18a9",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "K",
+      "cell": "QMO-18"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "K 卷 §6.3 第一项：补集大小（缺失层大小）为六及以上的并闭族尚无一般分类；五缺失层规模上界依赖五个缺失集的槽计数，进入六缺失集后三元缺失集可成对出现，局部重叠结构更复杂，需要新的规模压缩引理。J 卷已指出四缺失完全分类后五缺失仍留一般极值问题，K 卷完成五缺失的十九类分类后把六及以上留作开放。",
+    "statement_en": "Volume K §6.3 item (1) states that union-closed families with complement size (missing-layer size) six or more have no general classification; the upper bound for five missing layers depends on slot counts of the five missing sets, and with six missing sets ternary missing sets can occur in pairs, making local overlaps more complex and requiring new size-compression lemmas. Volume J had left the general extremal problem for five missing sets after the four-missing classification, and Volume K completes the nineteen-class five-missing classification while leaving six-or-more open.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-11.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"no general classification for closed families with a complement size of six or\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-18 @21e58e80; text track ATT-11",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-18: classify union-closed families with complement size ≥6 and prove the corresponding size-compression theorem, or give a verified separating family.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A general structural classification and size/equality theorem for union-closed families with complement size m≥6 (with proof), or a verified family showing a proposed classification/compression lemma fails.",
+      "acceptance_sha256": "2d9c0baeb8850db6b2b9867c65e42b6cee3d47875d59221f7411f3271e7e00fe",
+      "material_debt": true,
+      "missing": [
+        "no classification or size-compression lemma for complement size ≥6"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-11.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "no general classification for closed families with a complement size of six or",
+          "sha256": "2199fabbd871b103541d361e021669cd758370d395a2e33878da53b72d339e57"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-18 at ATT-11:21e58e80; routed mathematics; material debt: true (missing no classification or size-compression lemma for complement size ≥6)."
+    }
+  ]
+}

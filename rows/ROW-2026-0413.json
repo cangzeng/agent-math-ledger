@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0413",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-15: Boundary of general-position conditions: weaker conditions and symbol-vs-positive-weight coverage",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "H 卷开放边界第五项：一般位置条件的完备性与必要性边界未刻画。Theorem 5.2 只证明去掉 d+1 点共球条件会使 ceil(s/d) 下界失效；本文没有回答是否存在更弱条件，允许少量共球而仍保持介于 1 与 ceil(s/d) 之间的下界。类似地，非一般位置点集上符号权覆盖与正权覆盖之间的差异仍未解决。",
+    "statement_en": "The fifth open boundary of Volume H says the completeness/necessity boundary of general-position conditions is not delineated. Theorem 5.2 only proves that dropping the d+1-point common-sphere condition invalidates the ceil(s/d) lower bound; the paper does not answer whether weaker conditions allowing a small number of shared spheres still preserve a lower bound between 1 and ceil(s/d). Likewise, the difference between symbol-weight covering and positive-weight covering on non-general-position point sets remains unresolved.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"boundary of the completeness and necessity of general location conditions\"",
+    "source_quote": "boundary of the completeness and necessity of general location conditions",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"boundary of the completeness and necessity of general location conditions\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-08.pdf",
+    "volume_pdf_sha256": "c286c7699034a14064be24ad3a85ad76e90b6755697efe724d007ae8704d48ef",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "H",
+      "cell": "QMO-15"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "H 卷开放边界第五项：一般位置条件的完备性与必要性边界未刻画。Theorem 5.2 只证明去掉 d+1 点共球条件会使 ceil(s/d) 下界失效；本文没有回答是否存在更弱条件，允许少量共球而仍保持介于 1 与 ceil(s/d) 之间的下界。类似地，非一般位置点集上符号权覆盖与正权覆盖之间的差异仍未解决。",
+    "statement_en": "The fifth open boundary of Volume H says the completeness/necessity boundary of general-position conditions is not delineated. Theorem 5.2 only proves that dropping the d+1-point common-sphere condition invalidates the ceil(s/d) lower bound; the paper does not answer whether weaker conditions allowing a small number of shared spheres still preserve a lower bound between 1 and ceil(s/d). Likewise, the difference between symbol-weight covering and positive-weight covering on non-general-position point sets remains unresolved.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"boundary of the completeness and necessity of general location conditions\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-15 @21e58e80; text track ATT-08",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-15: characterize the general-position boundary or separate symbol-weight and positive-weight coverage on non-general-position sets, with proof or verified witness.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A theorem characterizing weaker general-position conditions and the resulting sharp lower bound, and/or separating symbol-weight from positive-weight cover numbers on a named non-general-position class, with proof or verified witness.",
+      "acceptance_sha256": "20f636a11eca7add549e1735731befe8d5e9948495ac8b9f61d930c56f075a01",
+      "material_debt": true,
+      "missing": [
+        "no weaker-condition theorem or separation witness artifact"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-08.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "boundary of the completeness and necessity of general location conditions",
+          "sha256": "ecec712fdc54aacca8b858ed5a5b63c849d0ea9474cce8ee9e8cb17fdb8d0520"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-15 at ATT-08:21e58e80; routed mathematics; material debt: true (missing no weaker-condition theorem or separation witness artifact)."
+    }
+  ]
+}

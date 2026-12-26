@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0412",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-14: Exact stability radius for covering equality: necessary and sufficient condition",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "I 卷遗留账目第三项：Theorem 5.2 的稳定性半径只是一个充分条件，尚未证明更精细的支撑多面体几何能否给出必要且充分的半径。H 卷开放边界第六项也指出：小扰动下覆盖等号是否保持尚无证明；Theorem 5.1(3) 只保证支撑集仍为全部点且下界仍为 ceil(s/d)，扰动往往破坏原簇内精确对齐，覆盖数可能严格大于 ceil(s/d)，等号稳定的精确阈值与补偿权重构造是独立问题。J 卷也重复了同一必要充分半径问题。",
+    "statement_en": "The third outstanding account of Volume I notes that the stability radius of Theorem 5.2 is only a sufficient condition; it is unproven whether a finer support-polyhedron geometry can provide a necessary-and-sufficient radius. The sixth open boundary of Volume H likewise states that preservation of the covering equality under small perturbations is unproved: Theorem 5.1(3) only asserts that the support set remains all points and the lower bound remains ceil(s/d), while perturbations often disrupt exact within-cluster alignment and the cover number may become strictly larger; constructing exact thresholds and compensation weights is an independent problem. Volume J repeats the same necessary-and-sufficient radius question.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-09.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"the stability radius of Theorem 5.2 is a sufficient condition\"",
+    "source_quote": "the stability radius of Theorem 5.2 is a sufficient condition",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-09.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"the stability radius of Theorem 5.2 is a sufficient condition\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-09.pdf",
+    "volume_pdf_sha256": "cdd1a7b5abd3126a3752a0fb0683b45b13d1e376562d1c936edbd03e51d52744",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "I",
+      "cell": "QMO-14"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "I 卷遗留账目第三项：Theorem 5.2 的稳定性半径只是一个充分条件，尚未证明更精细的支撑多面体几何能否给出必要且充分的半径。H 卷开放边界第六项也指出：小扰动下覆盖等号是否保持尚无证明；Theorem 5.1(3) 只保证支撑集仍为全部点且下界仍为 ceil(s/d)，扰动往往破坏原簇内精确对齐，覆盖数可能严格大于 ceil(s/d)，等号稳定的精确阈值与补偿权重构造是独立问题。J 卷也重复了同一必要充分半径问题。",
+    "statement_en": "The third outstanding account of Volume I notes that the stability radius of Theorem 5.2 is only a sufficient condition; it is unproven whether a finer support-polyhedron geometry can provide a necessary-and-sufficient radius. The sixth open boundary of Volume H likewise states that preservation of the covering equality under small perturbations is unproved: Theorem 5.1(3) only asserts that the support set remains all points and the lower bound remains ceil(s/d), while perturbations often disrupt exact within-cluster alignment and the cover number may become strictly larger; constructing exact thresholds and compensation weights is an independent problem. Volume J repeats the same necessary-and-sufficient radius question.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-09.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"the stability radius of Theorem 5.2 is a sufficient condition\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-14 @21e58e80; text track ATT-09",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-14: characterize the exact necessary-and-sufficient stability radius / equality threshold under perturbations, or give a verified counterexample.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A necessary-and-sufficient geometric/algebraic characterization of the stability radius (or exact equality-preservation threshold and compensating weights) for positive-weight covering under perturbations, with proof; or a verified perturbation family showing a proposed radius fails.",
+      "acceptance_sha256": "aa7584730cf90e0141ad219a09c85261fbac056709e46f4252ffd22fbbe453d1",
+      "material_debt": true,
+      "missing": [
+        "no necessary-and-sufficient radius or exact threshold artifact"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-09.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "the stability radius of Theorem 5.2 is a sufficient condition",
+          "sha256": "8217a4a3e328079d2b8983fbccd62751be95aab84fbe2f9cac9543d66d6fc2d9"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-14 at ATT-09:21e58e80; routed mathematics; material debt: true (missing no necessary-and-sufficient radius or exact threshold artifact)."
+    }
+  ]
+}

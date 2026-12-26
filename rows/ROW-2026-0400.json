@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0400",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-02: Edge-deletion vs element-deletion costs for restoring acyclicity of a union of k partial orders",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "B 卷在结论第 (9) 条留问：对 k 个偏序的并图，在允许删除关系以恢复无环性时，最少删除边数与最少删除元素（删点）数之间的关系没有给出。该问题只要求对给定 k 偏序族确定两种恢复无环性的最小删除代价之间的关系。",
+    "statement_en": "Volume B, conclusion item (9), asks for the relation between the minimum number of deleted edges and the minimum number of deleted elements (vertices) when one is allowed to delete relations to restore acyclicity of the union of k partial orders; the volume does not give that relation.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-02.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"minimum number of deleted edges and the minimum number of deleted elements is not\"",
+    "source_quote": "minimum number of deleted edges and the minimum number of deleted elements is not",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-02.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"minimum number of deleted edges and the minimum number of deleted elements is not\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-02.pdf",
+    "volume_pdf_sha256": "8cecd500cd79a948bb6e541b3d11a10c5af4e7d7b55bf1ce74fdda0bcef11819",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "B",
+      "cell": "QMO-02"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "B 卷在结论第 (9) 条留问：对 k 个偏序的并图，在允许删除关系以恢复无环性时，最少删除边数与最少删除元素（删点）数之间的关系没有给出。该问题只要求对给定 k 偏序族确定两种恢复无环性的最小删除代价之间的关系。",
+    "statement_en": "Volume B, conclusion item (9), asks for the relation between the minimum number of deleted edges and the minimum number of deleted elements (vertices) when one is allowed to delete relations to restore acyclicity of the union of k partial orders; the volume does not give that relation.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-02.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"minimum number of deleted edges and the minimum number of deleted elements is not\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-02 @21e58e80; text track ATT-02",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-02: determine the relation between minimum edge deletions and minimum element deletions restoring acyclicity for k partial orders, or give a verified separating family.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of the exact relation (equality, inequalities with matching examples, or a complexity/characterisation theorem) between minimum edge deletions and minimum element deletions for k partial orders, or a verified family separating any proposed relation.",
+      "acceptance_sha256": "47e320b23bc7eddb9471a9f4b4635157d1025411823e2b01b44e26b3ce2e2dfb",
+      "material_debt": true,
+      "missing": [
+        "no relation or separating-family artifact for the edge-vs-element deletion costs"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-02.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "minimum number of deleted edges and the minimum number of deleted elements is not",
+          "sha256": "82a9d1387b6795f6ec07ea5c9f4176653119fb573dc75975146e4b149e5214a0"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-02 at ATT-02:21e58e80; routed mathematics; material debt: true (missing no relation or separating-family artifact for the edge-vs-element deletion costs)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0406",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-08: Feasible domain of pairwise distance tensors for four or more linear orders",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "F 卷开放边界第二项：Theorem 4.1 给出三个序的成对距离三元组可行域，但四个及以上序的成对距离张量（即完全图的边标号）可行域未解决。F 卷说明三序时每对元素只产生四种贡献，可化约到三维；更高阶张量的可行域仍缺刻画。",
+    "statement_en": "The second open boundary of Volume F notes that Theorem 4.1 gives the feasible domain for pairwise distance triplets of three orders, but the feasible domain for pairwise distance tensors of four or more orders (edge labels of a complete graph) is not solved. For three orders each pair of elements contributes only four possibilities reducible to three dimensions; the higher-order tensor domain remains uncharacterized.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"feasible domain for pairwise distance tensors of four or more orders\"",
+    "source_quote": "feasible domain for pairwise distance tensors of four or more orders",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"feasible domain for pairwise distance tensors of four or more orders\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-06.pdf",
+    "volume_pdf_sha256": "9d0c6d54cd661ad78de0860d25fb0c21e8abd04ab3a9f797af74e07df13d7b9f",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "F",
+      "cell": "QMO-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "F 卷开放边界第二项：Theorem 4.1 给出三个序的成对距离三元组可行域，但四个及以上序的成对距离张量（即完全图的边标号）可行域未解决。F 卷说明三序时每对元素只产生四种贡献，可化约到三维；更高阶张量的可行域仍缺刻画。",
+    "statement_en": "The second open boundary of Volume F notes that Theorem 4.1 gives the feasible domain for pairwise distance triplets of three orders, but the feasible domain for pairwise distance tensors of four or more orders (edge labels of a complete graph) is not solved. For three orders each pair of elements contributes only four possibilities reducible to three dimensions; the higher-order tensor domain remains uncharacterized.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"feasible domain for pairwise distance tensors of four or more orders\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-08 @21e58e80; text track ATT-06",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-08: characterize the feasible domain of pairwise distance tensors for k≥4 linear orders, or produce a verified separating tensor.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An exact characterization (inequalities/realizability criterion/algorithm with proof) of the feasible domain of pairwise distance tensors for k≥4 linear orders, or an explicit verified tensor in the interior/exterior separating a proposed characterization.",
+      "acceptance_sha256": "e63373d35ec1dba34e637cc3afaf4aae46925fc1b6bf6e940f870e6bfe31cb80",
+      "material_debt": true,
+      "missing": [
+        "no feasible-domain characterization or separating-tensor artifact for k≥4"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "feasible domain for pairwise distance tensors of four or more orders",
+          "sha256": "7996f5c3f302d1eb0990b5cac11455db9b3671c1059cc742e171b1033d363519"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-08 at ATT-06:21e58e80; routed mathematics; material debt: true (missing no feasible-domain characterization or separating-tensor artifact for k≥4)."
+    }
+  ]
+}

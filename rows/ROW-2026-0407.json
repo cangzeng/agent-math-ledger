@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0407",
+  "object_registration": {
+    "class": "S",
+    "name": "QMO-09: Condorcet/majority probability under non-uniform, correlated voter preference models",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "multi-order-ledger-corpus",
+    "field": "mathematics",
+    "text": "F 卷在讨论三选民公式的边界时指出：独立均匀分布是本文假设；如果选民按一维意识形态分布偏好，或选民之间存在相关性，则 T_i 的边缘分布不再由式 (5.1) 给出，积分公式需要重写。该问题是偏好模型假设的开放边界，不只是选民人数增加的问题。",
+    "statement_en": "Volume F, discussing the boundary of the three-voter formula, notes that independent uniformity is assumed: if voters follow a one-dimensional ideological preference distribution or are correlated, the marginal distribution of T_i is no longer given by equation (5.1), and the integral formula must be rewritten. This is an open boundary of the preference-model assumption, separate from merely increasing the number of voters.",
+    "source_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"voters prefer a one-dimensional distribution based on ideology or have correlations\"",
+    "source_quote": "voters prefer a one-dimensional distribution based on ideology or have correlations",
+    "source_frozen_at": "2026-12-26T11:36:47+08:00",
+    "volume_anchor": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"voters prefer a one-dimensional distribution based on ideology or have correlations\"",
+    "volume_pdf": "multi-order-ledger-corpus/attachments/ATT-06.pdf",
+    "volume_pdf_sha256": "9d0c6d54cd661ad78de0860d25fb0c21e8abd04ab3a9f797af74e07df13d7b9f",
+    "provenance": {
+      "corpus": "multi-order-ledger-corpus",
+      "commit": "21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+      "volume": "F",
+      "cell": "QMO-09"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "F 卷在讨论三选民公式的边界时指出：独立均匀分布是本文假设；如果选民按一维意识形态分布偏好，或选民之间存在相关性，则 T_i 的边缘分布不再由式 (5.1) 给出，积分公式需要重写。该问题是偏好模型假设的开放边界，不只是选民人数增加的问题。",
+    "statement_en": "Volume F, discussing the boundary of the three-voter formula, notes that independent uniformity is assumed: if voters follow a one-dimensional ideological preference distribution or are correlated, the marginal distribution of T_i is no longer given by equation (5.1), and the integral formula must be rewritten. This is an open boundary of the preference-model assumption, separate from merely increasing the number of voters.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2:\"voters prefer a one-dimensional distribution based on ideology or have correlations\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: multi-order-ledger-corpus QUESTIONS.md QMO-09 @21e58e80; text track ATT-06",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QMO-09: derive and prove a Condorcet/majority probability formula under a named non-uniform or correlated voter model, or refute a proposed formula.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proved integral/finite-sum or closed-form formula for the Condorcet/majority probability under a named non-uniform or correlated voter preference model, or a verified counterexample showing a proposed formula fails on a named distribution.",
+      "acceptance_sha256": "1f5a7d6e7c481822cf9305d4d0165dff7b39d0cdb40c76833c85451c22d9f637",
+      "material_debt": true,
+      "missing": [
+        "no formula or counterexample artifact for non-uniform/correlated preference models"
+      ],
+      "definition_refs": [
+        {
+          "source": "multi-order-ledger-corpus/attachments/text/ATT-06.md@21e58e80a97945c9f6ebf3958bbbd057e96012d2",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "voters prefer a one-dimensional distribution based on ideology or have correlations",
+          "sha256": "3c3445a0725ac365e703252f8ebfa8a3ced306869e9309f27082044a56075102"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-26T11:38:18+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "multi-order-ledger-corpus intake batch; QMO-09 at ATT-06:21e58e80; routed mathematics; material debt: true (missing no formula or counterexample artifact for non-uniform/correlated preference models)."
+    }
+  ]
+}
