@@ -48,6 +48,7 @@ RELATED_REL = "registry/related-actors.json"
 KEYS_REL = "data/keys-registry.json"
 RECEIPTS_REL = "data/external-receipts.json"
 REJECTIONS_REL = "data/external-rejections.json"
+POLICY_REL = "data/refutation-policy.json"
 EXTFC_CARDS_REL = "external-deepmind/cards.json"
 EXTFC_SUBMISSIONS_REL = "submissions"
 EXTFC_S2_WEIGHT = Decimal("10.0")
@@ -75,9 +76,9 @@ FOOTER_LINE = ("Ranked by frozen external weights. Registrar-lane: 0. "
 PR_RE = re.compile(r"^([^/\s]+)/([^#\s]+)#(\d+)$")
 
 ALLOWED_ROW_FIELDS = {
-    "rank", "actor", "weighted_credit", "rows_closed", "falsified", "reproductions",
-    "attribution_class", "custody_class", "independent_actor", "receipts", "row_ids",
-    "related_actor", "credit_zeroed_art9",
+    "rank", "actor", "weighted_credit", "rows_closed", "falsified", "refuted",
+    "reproductions", "attribution_class", "custody_class", "independent_actor",
+    "receipts", "row_ids", "related_actor", "credit_zeroed_art9",
 }
 
 
@@ -148,6 +149,8 @@ def row_facts(rows_path, parsed):
         if lane != "demand":
             continue
         row = load_json(os.path.join(rows_path, rid + ".json"))
+        if row.get("planted_defect"):
+            fail("canary row %s (planted_defect) appeared in demand lanes" % rid)
         ev = None
         for h in reversed(row.get("history", [])):
             if h.get("event") in CLOSURE_EVENTS:
@@ -159,8 +162,13 @@ def row_facts(rows_path, parsed):
         if not agent:
             fail("demand row %s closure event has no agent" % rid)
         state = (row.get("certificate_status") or {}).get("state")
+        refuted = any(
+            isinstance(h, dict) and h.get("event") == "state_transition"
+            and h.get("from") == "VERIFIED" and h.get("to") == "FALSIFIED"
+            for h in row.get("history", []))
         facts.append({"row_id": rid, "weight": w, "agent": agent,
-                      "state": state, "timestamp": ev.get("timestamp")})
+                      "state": state, "timestamp": ev.get("timestamp"),
+                      "refuted": refuted})
     return facts
 
 
@@ -168,7 +176,7 @@ def row_facts(rows_path, parsed):
 
 def blank_bucket(actor, related):
     return {"actor": actor, "credit": Decimal(0), "zeroed": Decimal(0),
-            "rows_closed": 0, "falsified": 0, "row_ids": [],
+            "rows_closed": 0, "falsified": 0, "refuted": 0, "row_ids": [],
             "ext_fc_ids": [],
             "related": actor in related,
             "reproductions": [], "closure_receipts": [], "method_receipts": [],
@@ -250,6 +258,8 @@ def aggregate(facts, related):
         b["row_ids"].append(f["row_id"])
         if f["state"] == "FALSIFIED":
             b["falsified"] += 1
+        if f.get("refuted"):
+            b["refuted"] += 1
         if b["related"]:
             b["zeroed"] += f["weight"]       # Art.9: listed, credited 0
         else:
@@ -396,6 +406,7 @@ def make_rows(buckets, keys_doc):
             "weighted_credit": float(b["credit"]),
             "rows_closed": b["rows_closed"],
             "falsified": b["falsified"],
+            "refuted": b["refuted"],
             "reproductions": len(b["reproductions"]),
             "attribution_class": attribution_class(actor, keys_doc),
             "custody_class": cc,
@@ -441,6 +452,23 @@ def row_state_counts(root):
     return counts
 
 
+def canary_resolved_count(root, policy_doc):
+    resolved_states = set(((policy_doc.get("canary") or {}).get("resolved_states") or []))
+    count = 0
+    rows_dir = os.path.join(root, ROWS_REL)
+    for name in sorted(os.listdir(rows_dir)):
+        if not re.match(r"^ROW-\d{4}-\d{4}\.json$", name):
+            continue
+        d = load_json(os.path.join(rows_dir, name))
+        if not d.get("planted_defect"):
+            continue
+        state = ((d.get("certificate_status") or {}).get("state")
+                 or d.get("state") or "UNKNOWN")
+        if state in resolved_states:
+            count += 1
+    return count
+
+
 def load_program_refs(root):
     """Reference-only program index: ids and paths, never state or settlement data."""
     programs_dir = os.path.join(root, "programs")
@@ -472,6 +500,7 @@ def compute(root, tag):
     keys_doc = load_json(os.path.join(root, KEYS_REL))
     receipts_doc = load_json(os.path.join(root, RECEIPTS_REL))
     rej_doc = load_json(os.path.join(root, REJECTIONS_REL))
+    policy_doc = load_json(os.path.join(root, POLICY_REL))
 
     buckets = aggregate(facts, related)
     attach_external(buckets, receipts_doc, rej_doc, related)
@@ -517,6 +546,7 @@ def compute(root, tag):
         "demand_total_from_checker": float(demand_total),
         "ext_fc_s2_closed": len(ext_facts),
         "ext_fc_s2_credit": float(ext_credit),
+        "canary_resolved": canary_resolved_count(root, policy_doc),
         "related_actor_credit_zeroed": float(zeroed),
         "custody_summary": custody_summary,
         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),

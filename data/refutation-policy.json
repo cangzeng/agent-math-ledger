@@ -1,0 +1,42 @@
+{
+  "schema": "aml-refutation-policy/v1",
+  "effective_date": "2026-12-26",
+  "reversal": {
+    "event": "state_transition",
+    "from": "VERIFIED",
+    "to": "FALSIFIED",
+    "requires_valid_refutation": true,
+    "required_fields": [
+      "timestamp",
+      "event",
+      "from",
+      "to",
+      "actor",
+      "agent",
+      "refuted_by",
+      "killed_closure_sha256",
+      "refutation_receipt_sha256",
+      "source"
+    ],
+    "actor_may_not_be_registrar": true,
+    "agent_must_equal_refuted_by": true,
+    "original_closure_retained": true,
+    "history_retained": true,
+    "credit_transfer": "full_row_credit_to_refuter",
+    "credit_agent_field": "agent",
+    "leaderboard_row": "kept_with_refuted_flag",
+    "forbid_certificate_role_on_reversal": "refutation",
+    "killed_closure_hash_rule": "sha256(canonical JSON: json.dumps(event, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8'))",
+    "source_hash_rule": "sha256(raw file bytes at source path)",
+    "legacy_grandfather": "Existing closure events without agent/actor are not rewritten; only new reversal state_transition events require both fields."
+  },
+  "canary": {
+    "field": "planted_defect",
+    "lane": "canary",
+    "credit_eligible": false,
+    "leaderboard_counter": "canary_resolved",
+    "resolved_states": [
+      "FALSIFIED"
+    ]
+  }
+}

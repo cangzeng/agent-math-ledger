@@ -19,11 +19,107 @@ TOPLEVEL_EXTRA = {"replaces", "planted_defect"}   # v0.3 whitelisted top-level f
 REGISTRAR = "registrar"
 BEACON_ID = "ROW-2026-0006"
 REG_EVENTS = ("registered", "beacon_registered", "registrar_own_claim_demoted")
+CLOSURE_EVENTS = ("state_transition", "Sigma trace closure",
+                  "certificate_closure", "alignment_closure")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def fail(msg):
     print(f"CHECK REJECT: {msg}"); sys.exit(1)
 
-def legal_transition(prev, nxt, marks):
+def canonical_sha256(obj):
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"),
+                     ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+def is_hex64(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+def is_reversal_event(h):
+    return (isinstance(h, dict) and h.get("event") == "state_transition"
+            and h.get("from") == "VERIFIED" and h.get("to") == "FALSIFIED")
+
+def is_refutation_reversal_row(r):
+    return any(is_reversal_event(h) for h in r.get("history", []))
+
+def killed_closure_before(history, idx):
+    for j in range(idx - 1, -1, -1):
+        h = history[j]
+        if isinstance(h, dict) and h.get("event") in CLOSURE_EVENTS:
+            return j, h
+    return None, None
+
+def safe_repo_path(root, rel):
+    if not isinstance(rel, str) or not rel.strip():
+        return None, "source must be a non-empty repo-relative path"
+    if rel != rel.strip() or rel.startswith(("/", "\\")) or ":" in rel:
+        return None, "source must be a clean repo-relative path"
+    parts = rel.replace("\\", "/").split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        return None, "source must not contain empty, '.' or '..' segments"
+    return os.path.join(root, *parts), "ok"
+
+def validate_reversal_payload(rid, row, idx, ev, root=None):
+    """Validate the refutation payload of a VERIFIED -> FALSIFIED event.
+
+    Returns (ok, reason).  The payload is pre-validated here and the boolean
+    result is passed to legal_transition as ctx.carries_valid_refutation, so
+    the state machine stays pure while the evidence binding and certificate
+    parity rules are checked at the same gate.
+    """
+    root = root or REPO_ROOT
+    errs = []
+    if not isinstance(ev, dict) or ev.get("event") != "state_transition":
+        return False, "event must be a state_transition"
+    if ev.get("from") != "VERIFIED" or ev.get("to") != "FALSIFIED":
+        return False, "reversal event must be from VERIFIED to FALSIFIED"
+    actor = ev.get("actor")
+    agent = ev.get("agent")
+    refuted_by = ev.get("refuted_by")
+    if not isinstance(actor, str) or not actor.strip():
+        errs.append("actor missing/empty")
+    elif actor.strip() == REGISTRAR:
+        errs.append("actor may not be registrar on a credit-bearing reversal")
+    if not isinstance(agent, str) or not agent.strip():
+        errs.append("agent missing/empty")
+    if not isinstance(refuted_by, str) or not refuted_by.strip():
+        errs.append("refuted_by missing/empty")
+    if (isinstance(agent, str) and isinstance(refuted_by, str)
+            and agent.strip() and refuted_by.strip()
+            and agent.strip() != refuted_by.strip()):
+        errs.append("agent must equal refuted_by")
+    history = row.get("history", [])
+    killed_idx, killed = killed_closure_before(history, idx)
+    if killed is None:
+        errs.append("no killed closure event before reversal")
+    else:
+        got = ev.get("killed_closure_sha256")
+        if not is_hex64(got):
+            errs.append("killed_closure_sha256 missing/not 64 lowercase hex")
+        elif got != canonical_sha256(killed):
+            errs.append("killed_closure_sha256 does not match the last closure event")
+    full, why = safe_repo_path(root, ev.get("source"))
+    if full is None:
+        errs.append(why)
+    elif not os.path.isfile(full):
+        errs.append("source file missing: %s" % ev.get("source"))
+    else:
+        got_receipt = ev.get("refutation_receipt_sha256")
+        actual = hashlib.sha256(open(full, "rb").read()).hexdigest()
+        if not is_hex64(got_receipt):
+            errs.append("refutation_receipt_sha256 missing/not 64 lowercase hex")
+        elif got_receipt != actual:
+            errs.append("refutation_receipt_sha256 does not match source bytes")
+    cs = row.get("certificate_status", {})
+    certs = cs.get("certificates", [])
+    if not certs:
+        errs.append("reversal row has no retained original certificate")
+    if any(isinstance(c, dict) and c.get("role") == "refutation" for c in certs):
+        errs.append("certificate_status.certificates must not add role=refutation on a reversal row")
+    if cs.get("state") != "FALSIFIED":
+        errs.append("certificate_status.state must be FALSIFIED for a reversal row")
+    return (not errs), ("; ".join(errs) if errs else "ok")
+
+def legal_transition(prev, nxt, marks, ctx=None):
     if prev is None:
         return nxt in STATES, "initial state must be legal"
     if prev == "SUSPENDED":
@@ -33,6 +129,10 @@ def legal_transition(prev, nxt, marks):
         if nxt == "SUSPENDED":
             has_dual = any("previously passed" in str(m) and "later undecidable" in str(m) for m in marks)
             return has_dual, "-> SUSPENDED requires dual marks"
+        if prev == "VERIFIED" and nxt == "FALSIFIED":
+            if ctx and ctx.get("carries_valid_refutation") is True:
+                return True, "VERIFIED->FALSIFIED by valid refutation"
+            return False, "VERIFIED->FALSIFIED requires valid refutation"
         return False, "no direct VERIFIED<->FALSIFIED"
     return False, "unknown previous state"
 
@@ -48,7 +148,8 @@ def load(rows_dir):
         rows[rid] = r
     return rows
 
-def base_check(rid, r):
+def base_check(rid, r, root=None):
+    root = root or REPO_ROOT
     allowed = set(SIX + ["row_id"]) | TOPLEVEL_EXTRA
     if not set(r.keys()) <= allowed: fail(f"{rid}: illegal top-level fields")
     if any(k not in r for k in SIX + ["row_id"]): fail(f"{rid}: missing six-field component")
@@ -64,13 +165,20 @@ def base_check(rid, r):
     if not str(hist[0].get("event", "")).startswith(REG_EVENTS):
         fail(f"{rid}: first history event must be a registration event")
     prev, marks = "SUSPENDED", []
-    for h in hist:
+    for idx, h in enumerate(hist):
         if "timestamp" not in h or "event" not in h: fail(f"{rid}: history entry lacks ts/event")
         ev = str(h.get("event", ""))
         if "reverif" in ev.lower() or "re-verif" in ev.lower():
             marks += [h.get("note", ""), h.get("source", "")]
         if ev == "state_transition":
-            ok, why = legal_transition(prev, h.get("to"), marks)
+            ctx = None
+            if h.get("from") == "VERIFIED" and h.get("to") == "FALSIFIED":
+                if prev != "VERIFIED":
+                    fail(f"{rid}: reversal event from=VERIFIED but previous state is {prev}")
+                ok_rev, why_rev = validate_reversal_payload(rid, r, idx, h, root=root)
+                if not ok_rev: fail(f"{rid}: invalid refutation reversal: {why_rev}")
+                ctx = {"carries_valid_refutation": True}
+            ok, why = legal_transition(prev, h.get("to"), marks, ctx)
             if not ok: fail(f"{rid}: illegal transition {prev}->{h.get('to')}: {why}")
             prev = h.get("to")
     if prev != cs["state"]:
@@ -91,7 +199,9 @@ def gate_conjecture(rows):
             if not pr.get("refutation_shape"): fail(f"{rid}: C-2 refutation_shape missing (essay-gate)")
     cnt = Counter()
     for rid, r in rows.items():
-        if r["object_registration"].get("lane") == "conjecture" and r["certificate_status"]["state"] == "SUSPENDED":
+        if (r["object_registration"].get("lane") == "conjecture"
+                and r["certificate_status"]["state"] == "SUSPENDED"
+                and not r.get("planted_defect")):
             claimant = next((str(h.get("actor", "?")) for h in r["history"]
                              if str(h.get("event", "")).startswith("registered")), "?")
             cnt[claimant] += 1
@@ -169,29 +279,46 @@ def registration_actor(r):
                  if str(h.get("event", "")).startswith(REG_EVENTS)), None)
 
 
+def row_weight(r, rows):
+    cs = r["certificate_status"]
+    certs = cs.get("certificates", [])
+    if is_refutation_reversal_row(r):
+        certs = [c for c in certs
+                 if not (isinstance(c, dict) and c.get("role") == "refutation")]
+    w = 0.0
+    for c in certs:
+        if isinstance(c, dict):
+            w = max(w, WEIGHTS.get(c.get("type", ""), 0))
+    ack = 0.0
+    for h in r["history"]:
+        if h.get("event") in ("alignment_closure", "repair-response") and h.get("accepted", True) is not False:
+            w2 = WEIGHTS.get(h.get("layer", "L2"), 0)
+            if h.get("event") == "repair-response":
+                ack = min(6.0, ack + w2)
+            else:
+                w = max(w, w2)
+    w += ack
+    gen, rr = 0, r
+    while rr.get("replaces") and rr["replaces"] in rows:
+        gen += 1; rr = rows[rr["replaces"]]
+    if gen: w *= 0.5 ** gen
+    return w
+
 def scoreboard(rows):
     if not rows: fail("rows/ is empty: an empty register cannot produce a valid scoreboard")
     if BEACON_ID not in rows: fail(f"beacon row {BEACON_ID} missing")
     demand = calibration = registrar = self_dealt = 0.0
+    canary = 0.0
+    canary_rows = 0
     for rid, r in rows.items():
-        cs = r["certificate_status"]; w = 0.0
-        for c in cs.get("certificates", []): w = max(w, WEIGHTS.get(c.get("type", ""), 0))
-        ack = 0.0
-        for h in r["history"]:
-            if h.get("event") in ("alignment_closure", "repair-response") and h.get("accepted", True) is not False:
-                w2 = WEIGHTS.get(h.get("layer", "L2"), 0)
-                if h.get("event") == "repair-response":
-                    ack = min(6.0, ack + w2)
-                else:
-                    w = max(w, w2)
-        w += ack
-        gen, rr = 0, r
-        while rr.get("replaces") and rr["replaces"] in rows:
-            gen += 1; rr = rows[rr["replaces"]]
-        if gen: w *= 0.5 ** gen
+        w = row_weight(r, rows)
+        if r.get("planted_defect"):
+            canary += w
+            canary_rows += 1
+            print(f"  {rid:32s} {'canary':11s} {w:5.1f}")
+            continue
         closure_actor = next((h.get("actor") for h in reversed(r["history"])
-                              if h.get("event") in ("state_transition", "Sigma trace closure",
-                                                    "certificate_closure", "alignment_closure")), None)
+                              if h.get("event") in CLOSURE_EVENTS), None)
         claimant = registration_actor(r)
         same_actor = bool(claimant and closure_actor and claimant == closure_actor
                           and closure_actor != REGISTRAR)
@@ -215,6 +342,7 @@ def scoreboard(rows):
     print(f"  CALIBRATION (L0+0)    : {calibration:5.1f}  (NOT demand evidence)")
     print(f"  REGISTRAR-AUTHORED    : {registrar:5.1f}  (excluded)")
     print(f"  SELF-DEALTING         : {self_dealt:5.1f}  (same-actor closure; excluded)")
+    print(f"  CANARY (display-only) : {canary:5.1f}  ({canary_rows} rows; credit ineligible)")
     return demand
 
 def main():
@@ -226,7 +354,7 @@ def main():
         if i + 1 < len(sys.argv): tag_spec = sys.argv[i + 1]
     rulebook_gate(tag_spec)
     rows = load(rows_dir)
-    for rid, r in rows.items(): base_check(rid, r)
+    for rid, r in rows.items(): base_check(rid, r, root=REPO_ROOT)
     gate_conjecture(rows); gate_duel(rows); gate_repair(rows)
     scoreboard(rows)
     print("CHECKER v0.3-MERGED DONE.")

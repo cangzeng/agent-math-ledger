@@ -490,3 +490,14 @@ jobs:
           python tools/constitution_text_check.py --selftest
           python -O tools/constitution_text_check.py --selftest
           python tools/constitution_text_check.py --root .
+
+      # 28. Refutation reversal and canary isolation: VERIFIED -> FALSIFIED
+      #     requires a bound refutation receipt and keeps original weight parity;
+      #     planted_defect rows are display-only and counted separately.
+      - name: Refutation-reversal and canary checks
+        run: |
+          python tools/refutation_check.py --selftest
+          python -O tools/refutation_check.py --selftest
+          python tools/refutation_check.py --poison
+          python -O tools/refutation_check.py --poison
+          python tools/refutation_check.py --root . --rows rows
