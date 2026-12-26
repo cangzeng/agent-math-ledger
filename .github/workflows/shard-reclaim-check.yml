@@ -1,0 +1,42 @@
+name: shard-reclaim-check
+
+# Minimal scheduled check for ROW-2026-0304 reservations:
+#   * a reservation older than 48h with no merged checkpoint receipt -> DUE_RECLAIM
+#   * a released shard older than 7 days with no successor/reservation -> DUE_FALLBACK
+# It never posts to Discussions and never changes policy or receipts. The
+# registrar still posts the public `reclaim <shard-id>` comment manually.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shard-reclaim-check
+  cancel-in-progress: false
+
+jobs:
+  reclaim-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Selftest reclaim checker
+        run: |
+          python3 tools/reclaim_check.py --selftest
+
+      - name: Check 48h reservation reclaim and 7d fallback
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tools/reclaim_check.py . \
+            --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --fail-on-due | tee -a "$GITHUB_STEP_SUMMARY"
