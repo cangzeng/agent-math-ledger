@@ -140,7 +140,7 @@ def verify_one(root, rel, timeout):
     if not isinstance(submitter, str) or not submitter.strip():
         return 'REFUSED', ['origin.json submitter must be a non-empty string'], {'rel': rel}
     try:
-        good, msgs, rec = mg.gate(root, rel, run=True, write_judge=False, timeout=timeout, require_v2=True)
+        good, msgs, rec = mg.gate(root, rel, run=True, write_judge=False, timeout=timeout, require_v3=True)
     except subprocess.TimeoutExpired:
         return 'HUMAN_QUEUE', ['pinned command exceeded %ds timeout' % timeout], {'rel': rel}
     except Exception as ex:
@@ -157,13 +157,19 @@ def verify_one(root, rel, timeout):
     h = str(fresh.get('stdout_sha256') or '')
     if not HEX64_RE.match(h):
         return 'REFUSED', ['fresh stdout_sha256 is not 64-hex'], {'rel': rel}
-    return 'PASS', [], {
+    info = {
         'rel': rel,
         'actor': submitter,
         'stdout_sha256': h,
         'exit_code': fresh.get('exit_code'),
         'state': fresh.get('state'),
     }
+    if fresh.get('stdout_match_class') is not None:
+        info['stdout_match_class'] = fresh.get('stdout_match_class')
+        info['stdout_raw_sha256'] = fresh.get('stdout_raw_sha256')
+        info['stdout_canon_sha256'] = fresh.get('stdout_canon_sha256')
+        info['canon_id'] = fresh.get('canon_id')
+    return 'PASS', [], info
 
 
 def selftest():
@@ -199,6 +205,8 @@ def selftest():
     assert mg.judge_diffs(base, dict(base, judged_at='2027-01-01T00:00:00Z')) == []
     assert mg.judge_diffs(base, dict(base, stdout_sha256='b' * 64)) == ['stdout_sha256']
     assert mg.judge_diffs(base, dict(base, closure_allowed=True)) == ['closure_allowed']
+    assert mg.judge_diffs(base, dict(base, stdout_match_class='normalization-event')) == ['stdout_match_class']
+    assert mg.judge_diffs(base, dict(base, stdout_raw_sha256='c' * 64)) == ['stdout_raw_sha256']
     print('SELFTEST OK')
 
 

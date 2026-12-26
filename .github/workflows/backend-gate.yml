@@ -464,3 +464,13 @@ jobs:
           python tools/custody_check.py --selftest
           python -O tools/custody_check.py --selftest
           python tools/custody_check.py --root .
+
+      # 25. Canon registry and dual-hash receipt canon selftests: canon files
+      #     are immutable byte-pinned implementations; the registry must
+      #     resolve and the canon selftest must pass before any v3 receipt.
+      - name: Canon registry and dual-hash selftests
+        run: |
+          python tools/canons/canon_lf_v1.py --selftest
+          python tools/canons_check.py --selftest
+          python -O tools/canons_check.py --selftest
+          python tools/canons_check.py --root .

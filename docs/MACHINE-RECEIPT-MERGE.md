@@ -24,7 +24,7 @@
 
 机器门只对触及 `submissions/*/method-*/**` 的 PR 运行；普通 S1/S2 单不进入自动合并队列，由既有 Lean/人审通道处理。
 
-`judge.json` 比对使用显式 canonical 字段集：`schema, state, verified_by, closure_allowed, task_id, method_id, pinned_command, pinned_environment, exit_code, stdout_sha256, scope, note, receipt_class, checkpoint, coverage_estimate, checkpoint_pricing, method_delta`。`judged_at` 是运行时间，不参与比对。新提交必须为 `aml-method-receipt/v2`（v1 只读兼容）；`checkpoint`/`method_delta` 的 extra canonical 字段由 `tools/method_gate.py` 生成并由 `method_gate_ci.py` 复跑比对；checkpoint 定价 CP-1..CP-5 见 `docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`。
+`judge.json` 比对使用显式 canonical 字段集：`schema, state, verified_by, closure_allowed, task_id, method_id, pinned_command, pinned_environment, exit_code, stdout_sha256, stdout_raw_sha256, stdout_canon_sha256, canon_id, canon_code_sha256, stdout_match_class, scope, note, receipt_class, checkpoint, coverage_estimate, checkpoint_pricing, method_delta`。`judged_at` 是运行时间，不参与比对。新提交必须为 `aml-method-receipt/v3`（带 §D 四字段；v1/v2 只读兼容）；`checkpoint`/`method_delta` 的 extra canonical 字段由 `tools/method_gate.py` 生成并由 `method_gate_ci.py` 复跑比对；checkpoint 定价 CP-1..CP-5 见 `docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md`。
 
 **长跑豁免**：钉死命令复跑预计超过 30 分钟的收据单退出自动队列；机器门 job 设 30 分钟硬超时，命令级超时为 1500 秒，超时转 `human-queue`，不使用步数估算。
 
