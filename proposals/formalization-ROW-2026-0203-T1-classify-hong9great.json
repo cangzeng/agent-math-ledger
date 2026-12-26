@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0203-T1-classify-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0203",
+    "slot_id": "T1-classify",
+    "obligation_quote": "Complete the topological classification of compact G2 manifolds, or exhibit the obstruction to a classification.",
+    "obligation_sha256": "389d4fb7c4aa6c60443916bede629ad37423e8cff39793b2e6462a15b8f8efb6"
+  },
+  "candidate_definition": {
+    "formal_language": "Dichotomous classification-contract language: 'complete classification' is fixed to one of two constructive senses (C1 building-block theorem with recognition procedure, or C2 decision procedure for equivalence); 'obstruction' is fixed to a demonstrated barrier theorem with checked hypotheses; a merely existential classification satisfies neither and is reported as such.",
+    "statement": "A classification deliverable for compact G2 manifolds is one of: (C1) a building-block theorem — every compact G2 manifold is obtained from a finite named list of constructions (Joyce resolutions, Kovalev-type twisted connected sums, and registered successors), with a decidable recognition procedure mapping any manifold in the frozen input encoding to its construction certificate; or (C2) a decision procedure — an algorithm that, given two compact G2 manifolds in the frozen encoding, decides topological equivalence. The alternative branch (OB) is an obstruction exhibit: a barrier theorem stating that no C1/C2 classification exists, with its hypotheses verified against the compact G2 category — the concrete template being undecidability of the homeomorphism problem via fundamental-group realizability (every finitely presented group realized by a closed 7-manifold; group isomorphism undecidable), with the G2-realization subproblem stated and either proven or explicitly open. A third outcome — classification exists but is ineffective — is excluded by construction: C1 requires the recognition procedure; an existence proof without one is reported as non-constructive and does not close the slot.",
+    "domain_and_quantifiers": "Universal over compact G2 manifolds in the frozen encoding: C1 covers each with a construction certificate; C2 decides each equivalence query. Existential per obstruction hypothesis: each template hypothesis is either proven or registered as open with its exact statement. The census vocabulary is the finite named constructions list, frozen as the C1 candidate set.",
+    "encoding": "frozen_encoding: reference to the register's encoding of volume E presentations; census: [{construction_name, reference, recognition_clause: string}]; C1_certificate: {manifold_digest: 64-hex, construction_index: int, recognition_transcript_sha256: 64-hex}; C2: {algorithm_ref: string, termination_proof_ref: string, equivalence_query_grammar: string}; OB: {barrier_theorem: string, hypotheses: [{statement, status: proven|open, evidence_ref}], template_ref: string}; deliverable digest binds the chosen branch and its components.",
+    "decision_interface": {
+      "input": "the chosen branch (C1/C2/OB) with its components, against the frozen census and encoding",
+      "verdict_conditions": [
+        "branch is exactly one of C1, C2, OB and its components parse against the encoding",
+        "C1: census is finite, named, referenced; recognition procedure terminates on the frozen encoding and its transcript hashes recompute; coverage claim quantified over the encoding",
+        "C2: termination proof referenced; query grammar matches the frozen encoding",
+        "OB: every template hypothesis carries status proven or open with evidence; the barrier theorem statement is precise enough to refute"
+      ],
+      "rejection_conditions": [
+        "census unbounded, unnamed, or recognition procedure missing/non-terminating",
+        "existence-only classification offered as C1 (no recognition procedure)",
+        "OB hypothesis left implicit or barrier statement not refutable",
+        "component digests mismatch, or two branches claimed simultaneously"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0203",
+      "locator": "protocol_slots[T1-classify]; proposition_registration anchors volume E §9.4.4 Proposition 9.6"
+    }
+  ],
+  "formalization_motivation": "'Complete the classification, or exhibit the obstruction' admits a soft third answer — an ineffective existence theorem. Fixing C1 to require a recognition procedure and OB to require checked hypotheses closes that escape hatch, so the slot's dichotomy is real: whichever branch lands, its negation is refutable by the stated rejection conditions.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior 'classification' claim without a recognition procedure or decision algorithm cannot be replayed under C1/C2 and would need re-issue in the matching branch."
+    ],
+    "assessment": "No classification deliverables exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Topological equivalence level (homeomorphism vs diffeomorphism vs homotopy).",
+      "handling": "Declared per deliverable in the frozen encoding; C1/C2/OB must state which equivalence level they address.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Census completeness — what counts as a principal construction.",
+      "handling": "The census is frozen with references; an escape (a manifold outside the census vocabulary) is a coverage counterexample per failure_and_refutation, forcing census revision or C1 reformulation.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "The G2-realization step in the OB template may fail.",
+      "handling": "Then the barrier is conditional and the report names the unproven hypothesis exactly; conditional barriers do not close the slot but are first-class exhibits.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "C1 is refuted by exhibiting a compact G2 manifold outside the census (coverage counterexample) or a recognition-transcript forgery; C2 by a non-terminating or incorrect equivalence decision; OB by proving the barrier hypotheses false or the theorem statement inconsistent with the category. Each branch's refutation is priced identically to its proof under the row's rules.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
