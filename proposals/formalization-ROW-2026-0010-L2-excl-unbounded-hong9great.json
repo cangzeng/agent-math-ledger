@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0010-L2-excl-unbounded-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0010",
+    "slot_id": "L2-excl-unbounded",
+    "obligation_quote": "For each weakened variant demonstrate failure or collapse; register the exclusion in L2 with the exact dropped premise.",
+    "obligation_sha256": "f710e5d1e8ca1d3dcbddcefdfa6453cf8ab1b79707e35770b9b78b238bc075eb"
+  },
+  "candidate_definition": {
+    "formal_language": "Structured exclusion-receipt language over the Unbounded Suspension statement: premises P1..Pn are fixed by the row's object registration; a weakened variant V_S is the statement with premise subset S dropped; the deliverable per variant is a typed exclusion receipt filed in L2.",
+    "statement": "An exclusion receipt for V_S is a tuple R_S = (S, class, witness, check) where S is the exact dropped premise set (non-empty, subset of {P1..Pn}); class is failure or collapse — failure means a counterstructure satisfying the retained premises with false conclusion is exhibited, collapse means an explicit reduction shows V_S equivalent to an already-excluded variant or to a trivial statement; witness is the construction or reduction, content-addressed; check is the verification command that replays the witness against the retained premises or the reduction target. The L2 layer closes when the census of principal weakened variants (singleton droppings first, then pairs, capped per the row's tier definition with the cap itself registered) has one receipt each, and no principal variant is unregistered.",
+    "domain_and_quantifiers": "Universal over principal weakened variants V_S: each carries exactly one exclusion receipt before L2 closes. Existential per receipt: the witness must be exhibited, not asserted. Universal over checkers: the check command replays deterministically from its pinned inputs and recomputes the receipt digest.",
+    "encoding": "S: sorted premise-id list from the frozen census; class: enum {failure, collapse}; witness: {kind: counterstructure|reduction, artifact_path: string, content_sha256: 64-hex}; check: {command: pinned-command-string, expected_stdout_sha256: 64-hex}; R_S digest = sha256(canonical_json({S, class, witness.content_sha256, check.expected_stdout_sha256})).",
+    "decision_interface": {
+      "input": "R_S plus the frozen premise census {P1..Pn}",
+      "verdict_conditions": [
+        "S is a non-empty subset of the census premises, sorted and hash-matching the census",
+        "class is failure with a counterstructure witness whose retained-premises check replays clean, or collapse with a reduction whose target is a registered excluded variant or a triviality proof",
+        "witness content sha256 recomputes from the artifact bytes; check command replays and its stdout hash matches",
+        "exactly one receipt per principal variant; census cap stated and itself registered"
+      ],
+      "rejection_conditions": [
+        "S references an unknown premise or duplicates the census hash",
+        "failure witness fails its retained-premises replay, or collapse reduction target is not registered",
+        "witness or check digests mismatch, or check replay is nondeterministic",
+        "two receipts for one variant, or a principal variant with no receipt, or an unregistered census cap"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0010",
+      "locator": "protocol_slots[L2-excl-unbounded]; premise census derives from the frozen statement in proposition_registration"
+    }
+  ],
+  "formalization_motivation": "The slot's obligation is a census with per-variant proof obligations; without a receipt shape, 'demonstrate failure or collapse' degrades into prose claims. This draft makes each exclusion a typed, replayable artifact keyed by the exact dropped premises, so the L2 layer's closure condition is itself checkable.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior exclusion claim filed without the dropped premise set or without a replayable witness cannot be replayed under this contract and would need re-issue as R_S."
+    ],
+    "assessment": "No exclusion receipts exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which variants count as principal (the census cap).",
+      "handling": "Declared per the row's tier definition; the cap is registered with the census so coverage claims are relative to a frozen set.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Failure vs collapse boundary for borderline reductions.",
+      "handling": "A reduction must name its target; if the target is neither registered-excluded nor trivial, the receipt is neither class and the variant stays open.",
+      "could_change_verdict": false
+    },
+    {
+      "ambiguity": "A variant resisting both failure and collapse within a search budget.",
+      "handling": "It is not excluded; it escalates with the search budget and methods recorded, per failure_and_refutation.",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "A receipt is refuted by exhibiting a retained-premises violation in a failure witness, an unregistered or broken reduction target in a collapse witness, or a digest/replay mismatch in the check. A variant that survives documented search without exclusion is escalated, never silently filed; survival claims carry the same witness discipline and are refutable by exhibiting the exclusion that was missed.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
