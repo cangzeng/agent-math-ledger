@@ -150,7 +150,7 @@ def extract_prior(root, rel):
     if not opts:
         return None
     nodes = status = None
-    if block.get('schema') == 'aml-method-receipt/v2' and block.get('receipt_class') == 'checkpoint':
+    if block.get('schema') in ('aml-method-receipt/v2', 'aml-method-receipt/v3') and block.get('receipt_class') == 'checkpoint':
         cp = block.get('checkpoint') or {}
         nodes = cp.get('nodes')
         status = cp.get('status')

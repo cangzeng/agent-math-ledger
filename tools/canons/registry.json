@@ -1,0 +1,12 @@
+{
+  "schema": "aml-canons/v1",
+  "canons": [
+    {
+      "canon_id": "canon-lf-v1",
+      "file": "tools/canons/canon_lf_v1.py",
+      "code_sha256": "d62ee61a54b12f46ab9be5f8c9bac6f274a0c170edc2e0d4666cd68f321cadf5",
+      "definition": "byte-level: b'\\r\\n' -> b'\\n'; remaining b'\\r' -> b'\\n'; all other bytes unchanged; BOM and trailing newlines preserved",
+      "frozen_at": "2026-12-26"
+    }
+  ]
+}

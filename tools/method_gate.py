@@ -4,9 +4,14 @@
 A method receipt is a documented, machine-reproducible method note. It records
 visibility/credit but NEVER closes a row and NEVER earns closure demand.
 
-Schema v2 (new submissions; v1 is grandfathered and still readable):
-  schema: aml-method-receipt/v2
+Schema v3 (new submissions; v1/v2 are grandfathered and still readable):
+  schema: aml-method-receipt/v3
   receipt_class: method_note | checkpoint | method_delta
+  v3 adds the dual-hash block: expected_stdout_raw_sha256,
+  expected_stdout_canon_sha256, canon_id, canon_code_sha256.  The existing
+  expected_stdout_sha256 field stays as a compatibility alias and must equal
+  expected_stdout_canon_sha256.  A canon module is resolved from
+  tools/canons/registry.json and its file hash is checked before use.
   - method_note: a normal S1-only method note.
   - checkpoint: adds `checkpoint` + `coverage_estimate`; enforces CP-1..CP-5
     (first checkpoint per verified identity/row/official shard free; later
@@ -40,9 +45,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import checkpoint_pricing as cp  # noqa: E402
 import coverage_estimate as cov  # noqa: E402
+import canons_check  # noqa: E402
 
 SCHEMA_V1 = 'aml-method-receipt/v1'
 SCHEMA_V2 = 'aml-method-receipt/v2'
+SCHEMA_V3 = 'aml-method-receipt/v3'
 SCHEMA = SCHEMA_V1  # backward-compatible export
 JUDGE_SCHEMA = 'aml-method-judge/v1'
 FENCE_RE = re.compile(r'```method-receipt\s*\n(.*?)\n```', re.S)
@@ -56,7 +63,8 @@ CANONICAL_JUDGE_FIELDS = (
     'schema', 'state', 'verified_by', 'closure_allowed', 'task_id', 'method_id',
     'pinned_command', 'pinned_environment', 'exit_code', 'stdout_sha256',
     'scope', 'note', 'receipt_class', 'checkpoint', 'coverage_estimate',
-    'checkpoint_pricing', 'method_delta',
+    'checkpoint_pricing', 'method_delta', 'stdout_raw_sha256',
+    'stdout_canon_sha256', 'canon_id', 'canon_code_sha256', 'stdout_match_class',
 )
 HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
 STATUSES = ('hit', 'budget_exhausted', 'exhausted')
@@ -156,8 +164,8 @@ def read_method_block(md_path):
     if not isinstance(doc, dict):
         return None, 'method-receipt block must be a JSON object'
     schema = doc.get('schema')
-    if schema not in (SCHEMA_V1, SCHEMA_V2):
-        return None, 'method-receipt schema must be %s or %s' % (SCHEMA_V1, SCHEMA_V2)
+    if schema not in (SCHEMA_V1, SCHEMA_V2, SCHEMA_V3):
+        return None, 'method-receipt schema must be %s, %s or %s' % (SCHEMA_V1, SCHEMA_V2, SCHEMA_V3)
     for key in REQUIRED:
         if doc.get(key) in (None, ''):
             return None, 'method-receipt missing %s' % key
@@ -166,10 +174,10 @@ def read_method_block(md_path):
     h = str(doc.get('expected_stdout_sha256') or '')
     if not _hex64(h):
         return None, 'expected_stdout_sha256 must be 64-hex lowercase'
-    if schema == SCHEMA_V2:
+    if schema in (SCHEMA_V2, SCHEMA_V3):
         rc = doc.get('receipt_class')
         if rc not in RECEIPT_CLASSES:
-            return None, 'v2 method-receipt needs receipt_class in %s' % ', '.join(RECEIPT_CLASSES)
+            return None, 'v2/v3 method-receipt needs receipt_class in %s' % ', '.join(RECEIPT_CLASSES)
         if rc == 'checkpoint':
             if 'checkpoint' not in doc or 'coverage_estimate' not in doc:
                 return None, 'checkpoint receipt needs checkpoint and coverage_estimate'
@@ -193,6 +201,14 @@ def read_method_block(md_path):
             errs = validate_delta_block(doc, doc.get('method_delta'))
             if errs:
                 return None, '; '.join(errs)
+    if schema == SCHEMA_V3:
+        for key in ('expected_stdout_raw_sha256', 'expected_stdout_canon_sha256', 'canon_code_sha256'):
+            if not _hex64(doc.get(key)):
+                return None, 'v3 method-receipt %s must be 64-hex lowercase' % key
+        if not isinstance(doc.get('canon_id'), str) or not doc['canon_id'].strip():
+            return None, 'v3 method-receipt needs a non-empty canon_id'
+        if doc.get('expected_stdout_sha256') != doc.get('expected_stdout_canon_sha256'):
+            return None, 'v3 expected_stdout_sha256 must equal expected_stdout_canon_sha256'
     return doc, None
 
 
@@ -224,7 +240,7 @@ def validate_submission(root, rel):
             errs.append('origin.json task_id %r != directory path %r' % (origin.get('task_id'), rel))
         if origin.get('origin_kind') != 'method_receipt':
             errs.append("origin.json origin_kind must be 'method_receipt'")
-    if method.get('schema') == SCHEMA_V2 and method.get('receipt_class') == 'method_delta':
+    if method.get('schema') in (SCHEMA_V2, SCHEMA_V3) and method.get('receipt_class') == 'method_delta':
         td = method['method_delta']
         tf = td.get('transcript_file')
         if isinstance(tf, str) and tf and not os.path.isabs(tf) and '..' not in tf.replace('\\', '/').split('/'):
@@ -407,24 +423,25 @@ def _verify_method_delta(root, rel, rec, timeout):
     }
 
 
-def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False):
+def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False, require_v3=False):
     rec, errs = validate_submission(root, rel)
     if errs:
         return False, errs, rec
     method = rec['method']
-    if require_v2 and method.get('schema') != SCHEMA_V2:
-        return False, ['new method receipts must use schema %s (v1 is grandfathered)' % SCHEMA_V2], rec
+    schema = method.get('schema')
+    if require_v3 and schema != SCHEMA_V3:
+        return False, ['new method receipts must use schema %s (v1/v2 are grandfathered)' % SCHEMA_V3], rec
+    if require_v2 and schema not in (SCHEMA_V2, SCHEMA_V3):
+        return False, ['method receipts must use schema %s or newer (v1 is grandfathered)' % SCHEMA_V2], rec
     cls = method.get('receipt_class')
     if not run:
         return True, ['STRUCTURE OK (run --run to execute pinned command)'], rec
     try:
-        rc, out_sha, stdout, stderr = run_command(root, method['pinned_command'], timeout)
+        rc, raw_sha, stdout, stderr = run_command(root, method['pinned_command'], timeout)
     except Exception as ex:
         return False, ['pinned command failed to run: %s' % ex], rec
     if rc != method['expected_exit_code']:
         return False, ['exit_code=%d != expected %d' % (rc, method['expected_exit_code'])], rec
-    if out_sha != method['expected_stdout_sha256']:
-        return False, ['stdout sha256=%s != expected %s' % (out_sha, method['expected_stdout_sha256'])], rec
 
     judge = {
         'schema': JUDGE_SCHEMA,
@@ -436,11 +453,46 @@ def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False)
         'pinned_command': method['pinned_command'],
         'pinned_environment': method['pinned_environment'],
         'exit_code': rc,
-        'stdout_sha256': out_sha,
         'judged_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'scope': method['scope'],
         'note': 'S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane.',
     }
+    if schema == SCHEMA_V3:
+        try:
+            canon_mod, _entry = canons_check.resolve(
+                root, method['canon_id'], method['canon_code_sha256'])
+        except Exception as ex:
+            return False, ['canon check failed: %s' % ex], rec
+        canon_sha = hashlib.sha256(canon_mod.normalize(stdout)).hexdigest()
+        exp_raw = method['expected_stdout_raw_sha256']
+        exp_canon = method['expected_stdout_canon_sha256']
+        if raw_sha == exp_raw and canon_sha == exp_canon:
+            match_class = 'exact'
+        elif canon_sha == exp_canon and raw_sha != exp_raw:
+            match_class = 'normalization-event'
+        elif raw_sha == exp_raw and canon_sha != exp_canon:
+            return False, ['canon-drift: raw stdout matches but canon mismatch (canon=%s expected=%s)'
+                           % (canon_sha, exp_canon)], rec
+        else:
+            return False, ['nondeterministic-candidate: stdout raw=%s canon=%s != expected raw=%s canon=%s'
+                           % (raw_sha, canon_sha, exp_raw, exp_canon)], rec
+        out_sha = canon_sha
+        judge.update({
+            'stdout_sha256': canon_sha,
+            'stdout_raw_sha256': raw_sha,
+            'stdout_canon_sha256': canon_sha,
+            'canon_id': method['canon_id'],
+            'canon_code_sha256': method['canon_code_sha256'],
+            'stdout_match_class': match_class,
+        })
+        if match_class == 'normalization-event':
+            judge['note'] += (' stdout_match_class=normalization-event: raw hash differs by newline '
+                              'normalization only (pass-with-flag).')
+    else:
+        out_sha = raw_sha
+        if out_sha != method['expected_stdout_sha256']:
+            return False, ['stdout sha256=%s != expected %s' % (out_sha, method['expected_stdout_sha256'])], rec
+        judge['stdout_sha256'] = out_sha
     if cls:
         judge['receipt_class'] = cls
     if cls == 'checkpoint':
@@ -465,7 +517,10 @@ def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False)
     if write_judge:
         with open(os.path.join(rec['dir'], 'judge.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(judge, f, ensure_ascii=False, indent=2); f.write('\n')
-    return True, ['METHOD RECORDED stdout_sha256=%s' % out_sha], rec
+    msg = 'METHOD RECORDED stdout_sha256=%s' % out_sha
+    if schema == SCHEMA_V3:
+        msg += ' stdout_match_class=%s' % judge['stdout_match_class']
+    return True, [msg], rec
 
 
 def poison(root):
@@ -537,6 +592,81 @@ def poison(root):
     case('poison: task_id mismatched', False, task_id='ROW-OTHER/method-good')
     case('poison: wrong expected stdout sha', False, good_sha='0' * 64)
 
+    # v3 dual-hash controls.  The canon directory is copied into each fixture
+    # root so the registry and file-hash pin are exercised exactly as in CI.
+    canon_src = os.path.join(HERE, 'canons')
+    canon_code_sha = hashlib.sha256(
+        open(os.path.join(canon_src, 'canon_lf_v1.py'), 'rb').read()).hexdigest()
+    sha = hashlib.sha256
+
+    def case_v3(label, expect_ok, *, out_expr, exp_raw, exp_canon, mutate=None,
+                want_class=None):
+        nonlocal ok
+        td = tempfile.mkdtemp(prefix='method-gate-v3-')
+        try:
+            os.makedirs(os.path.join(td, 'tools'))
+            shutil.copytree(canon_src, os.path.join(td, 'tools', 'canons'))
+            d = os.path.join(td, 'submissions', 'ROW-TEST', 'method-good')
+            os.makedirs(d)
+            cmd = 'python -c "import sys; sys.stdout.buffer.write(%s)"' % out_expr
+            block = {
+                'schema': SCHEMA_V3, 'receipt_class': 'method_note', 'method_id': 'method-good',
+                'pinned_command': cmd, 'pinned_environment': 'python3',
+                'expected_exit_code': 0,
+                'expected_stdout_sha256': exp_canon,
+                'expected_stdout_raw_sha256': exp_raw,
+                'expected_stdout_canon_sha256': exp_canon,
+                'canon_id': 'canon-lf-v1', 'canon_code_sha256': canon_code_sha,
+                'scope': 'fixture only; S1-only',
+            }
+            if mutate:
+                mutate(block)
+            with open(os.path.join(d, 'METHOD.md'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write('# fixture\n\n```method-receipt\n' + json.dumps(block, indent=2) + '\n```\n')
+            with open(os.path.join(d, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
+                json.dump({'origin_kind': 'method_receipt', 'task_id': 'ROW-TEST/method-good',
+                           'row_id': 'ROW-TEST', 'submitter': 'alice',
+                           'ed25519_fingerprint': 'a' * 64}, f)
+            good, msgs, rec = gate(td, 'ROW-TEST/method-good', run=True, require_v3=True)
+            if good and want_class is not None:
+                good = good and ((rec or {}).get('judge') or {}).get('stdout_match_class') == want_class
+            passed = (good == expect_ok)
+            ok = ok and passed
+            print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    ok_sha = sha(b'method-ok').hexdigest()
+    lf_canon = sha(b'a\nb\n').hexdigest()
+    case_v3('v3 dual-hash exact positive', True,
+            out_expr="b'method-ok'", exp_raw=ok_sha, exp_canon=ok_sha, want_class='exact')
+    case_v3('v3 normalization-event pass-with-flag', True,
+            out_expr='bytes([97,13,10,98,13,10])',
+            exp_raw=lf_canon, exp_canon=lf_canon, want_class='normalization-event')
+    case_v3('v3 canon-drift refused', False,
+            out_expr="b'method-ok'", exp_raw=ok_sha, exp_canon='0' * 64)
+    case_v3('v3 nondeterministic-candidate refused', False,
+            out_expr="b'method-ok'", exp_raw='0' * 64, exp_canon='0' * 64)
+    case_v3('v3 tampered canon_code_sha256 refused', False,
+            out_expr="b'method-ok'", exp_raw=ok_sha, exp_canon=ok_sha,
+            mutate=lambda b: b.update(canon_code_sha256='0' * 64))
+    case_v3('v3 missing canon_id refused', False,
+            out_expr="b'method-ok'", exp_raw=ok_sha, exp_canon=ok_sha,
+            mutate=lambda b: b.pop('canon_id'))
+    case_v3('v3 non-canonical alias mismatch refused', False,
+            out_expr="b'method-ok'", exp_raw=ok_sha, exp_canon=ok_sha,
+            mutate=lambda b: b.update(expected_stdout_sha256='0' * 64))
+    # A v2 receipt must not slip past the new-submission schema requirement.
+    td_v2 = tempfile.mkdtemp(prefix='method-gate-v3-downgrade-')
+    try:
+        make_fixture(td_v2, schema=SCHEMA_V2)
+        good_v2, _msgs, _rec = gate(td_v2, 'ROW-TEST/method-good', run=True, require_v3=True)
+        passed = (good_v2 is False)
+        ok = ok and passed
+        print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', 'v3 downgrade to v2 refused', ''))
+    finally:
+        shutil.rmtree(td_v2, ignore_errors=True)
+
     # v2 checkpoint fixture: run the tiny Costas dry-run once to obtain bytes.
     td0 = tempfile.mkdtemp(prefix='method-gate-cp-')
     try:
@@ -557,12 +687,15 @@ def poison(root):
     # v2 checkpoint cases use a configurable pinned_command (the tiny Costas
     # command), so they are built by the dedicated helper below.
     def case_v2_checkpoint(label, expect_ok, *, mutate_cp=None, mutate_cov=None,
-                           with_keys=True, fingerprint='a' * 64, submitter='alice'):
+                           with_keys=True, fingerprint='a' * 64, submitter='alice',
+                           v3=False):
         nonlocal ok
         td = tempfile.mkdtemp(prefix='method-gate-cp-')
         try:
             os.makedirs(os.path.join(td, 'tools'))
             shutil.copyfile(repo_tools, os.path.join(td, 'tools', 'costas_search.py'))
+            if v3:
+                shutil.copytree(canon_src, os.path.join(td, 'tools', 'canons'))
             if with_keys:
                 os.makedirs(os.path.join(td, 'data'))
                 with open(os.path.join(td, 'data', 'keys-registry.json'), 'w', encoding='utf-8') as f:
@@ -579,19 +712,28 @@ def poison(root):
             if mutate_cov:
                 mutate_cov(cv2)
             block = {
-                'schema': SCHEMA_V2, 'receipt_class': 'checkpoint', 'method_id': 'method-good',
+                'schema': SCHEMA_V3 if v3 else SCHEMA_V2,
+                'receipt_class': 'checkpoint', 'method_id': 'method-good',
                 'pinned_command': cmd, 'pinned_environment': 'python3',
                 'expected_exit_code': 0, 'expected_stdout_sha256': sha,
                 'scope': 'fixture only; S1-only', 'checkpoint': cp2,
                 'coverage_estimate': cv2,
             }
+            if v3:
+                block.update({
+                    'expected_stdout_raw_sha256': sha,
+                    'expected_stdout_canon_sha256': sha,
+                    'canon_id': 'canon-lf-v1',
+                    'canon_code_sha256': canon_code_sha,
+                })
             with open(os.path.join(d, 'METHOD.md'), 'w', encoding='utf-8', newline='\n') as f:
                 f.write('# fixture\n\n```method-receipt\n' + json.dumps(block, indent=2) + '\n```\n')
             with open(os.path.join(d, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
                 json.dump({'origin_kind': 'method_receipt', 'task_id': 'ROW-TEST/method-good',
                            'row_id': 'ROW-TEST', 'submitter': submitter,
                            'ed25519_fingerprint': fingerprint}, f)
-            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True, require_v2=True)
+            good, msgs, _ = gate(td, 'ROW-TEST/method-good', run=True,
+                                 require_v2=not v3, require_v3=v3)
             passed = (good == expect_ok)
             ok = ok and passed
             print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))
@@ -599,6 +741,7 @@ def poison(root):
             shutil.rmtree(td, ignore_errors=True)
 
     case_v2_checkpoint('v2 checkpoint positive', True)
+    case_v2_checkpoint('v3 checkpoint dual-hash positive', True, v3=True)
     case_v2_checkpoint('v2 checkpoint missing coverage refused', False,
                        mutate_cov=lambda c: c.pop('coverage_log10'))
     case_v2_checkpoint('v2 checkpoint tampered coverage refused', False,

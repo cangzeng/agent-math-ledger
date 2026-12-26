@@ -95,6 +95,13 @@ def validate_method(root, rel):
     h = str(judge.get('stdout_sha256') or '')
     if not HEX64_RE.match(h):
         raise ValueError('%s: stdout_sha256 must be 64-hex' % rel)
+    mc = judge.get('stdout_match_class')
+    if mc is not None:
+        if mc not in ('exact', 'normalization-event', 'canon-drift', 'nondeterministic-candidate'):
+            raise ValueError('%s: unknown stdout_match_class %r' % (rel, mc))
+        for k in ('stdout_raw_sha256', 'stdout_canon_sha256', 'canon_id', 'canon_code_sha256'):
+            if not judge.get(k):
+                raise ValueError('%s: v3 judge missing %s' % (rel, k))
     judged_at = str(judge.get('judged_at') or '')
     m = DATE_RE.match(judged_at)
     recorded_at = m.group(1) if m else '1970-01-01'
@@ -115,6 +122,10 @@ def validate_method(root, rel):
                 'closure_allowed=false; zero closure credit'
                 % (md.get('kind'), md.get('metric'), md.get('baseline_id'),
                    md.get('speedup'), h))
+    if mc is not None:
+        note += '; stdout_match_class=%s' % mc
+        if mc == 'normalization-event':
+            note += ' (pass-with-flag)'
     entry = {
         'actor': submitter.strip(),
         'kind': 'method_receipt',
@@ -127,6 +138,8 @@ def validate_method(root, rel):
     }
     if rc:
         entry['receipt_class'] = rc
+    if mc is not None:
+        entry['stdout_match_class'] = mc
     if rc == 'checkpoint':
         est = judge.get('coverage_estimate') or {}
         pr = judge.get('checkpoint_pricing') or {}
@@ -234,6 +247,31 @@ def selftest():
         assert e2['receipt_class'] == 'method_delta' and e2['speedup'] == 150.0
         assert e2['metric'] == 'nodes_per_second' and e2['delta_kind'] == 'encoding'
         assert e2['baseline_id'] == 'fixture-official-baseline'
+        # v3 flag survives into the ledger receipt row (separately countable).
+        rel3 = 'ROW-2026-0304/method-demo-flag'
+        d3 = os.path.join(tmp, 'submissions', rel3.replace('/', os.sep))
+        os.makedirs(d3)
+        with open(os.path.join(d3, 'METHOD.md'), 'w', encoding='utf-8') as f:
+            f.write('# demo flag\n')
+        with open(os.path.join(d3, 'origin.json'), 'w', encoding='utf-8') as f:
+            json.dump({'origin_kind': 'method_receipt', 'task_id': rel3,
+                       'submitter': 'alice'}, f)
+        with open(os.path.join(d3, 'judge.json'), 'w', encoding='utf-8') as f:
+            json.dump({'schema': 'aml-method-judge/v1', 'state': 'METHOD_RECORDED',
+                       'verified_by': 'command-output-hash', 'closure_allowed': False,
+                       'task_id': rel3, 'stdout_sha256': 'c' * 64,
+                       'judged_at': '2026-12-26T01:02:03Z',
+                       'stdout_match_class': 'normalization-event',
+                       'stdout_raw_sha256': 'c' * 64,
+                       'stdout_canon_sha256': 'd' * 64,
+                       'canon_id': 'canon-lf-v1',
+                       'canon_code_sha256': 'e' * 64}, f)
+        added_f, skipped_f, errors_f = record(tmp)
+        assert added_f == [rel3] and not errors_f, (added_f, skipped_f, errors_f)
+        doc = load_json(os.path.join(tmp, RECEIPTS_REL))
+        e3 = doc['receipts'][2]
+        assert e3['stdout_match_class'] == 'normalization-event'
+        assert 'pass-with-flag' in e3['note']
         os.remove(os.path.join(d, 'judge.json'))
         added3, skipped3, errors3 = record(tmp)
         # Directory without full required files is skipped by scan, not an error.

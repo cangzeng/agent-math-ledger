@@ -42,9 +42,9 @@ python tools/costas_search.py --n 32 --shard <s> --shards 8 --max-steps <B>
 5. 伪造 checkpoint hash 一经复算发现，按 refutation parity 记账并公示。
 6. **单身份分片上限（2026-12-25 生效）**：每个 verified identity 在 `ROW-2026-0304` 的 8 个官方 shard 中最多控制 2 个。新预约超过 2 个拒绝；存量收据 grandfather；当前 `hong9great` 保留 `S02`/`S03`、释放 `S00`/`S04`/`S06`。释放片按上述 successor 规则开放；释放后 7 天无 successor 预约/收据，登记官可重新开放给任何未超上限的 identity。副登记官不得复核自己控制或释放的分片 PR。边界由 `tools/shard_cap_check.py` 机检。
 
-## 4. Checkpoint 收据格式（v2，2026-12-24 起新提交）
+## 4. Checkpoint 收据格式（v2 基线；2026-12-26 起新提交要求 v3）
 
-新 checkpoint 必须走 `submissions/ROW-2026-0304/method-<slug>/METHOD.md` 的 `aml-method-receipt/v2` 块，并带 `checkpoint` 与 `coverage_estimate` 两个对象；`method_gate_ci` 拒绝新提交继续使用 v1（既有 v1 收据保持可读，grandfathered）。
+新 checkpoint 必须走 `submissions/ROW-2026-0304/method-<slug>/METHOD.md` 的 `aml-method-receipt/v3` 块：在下面的 v2 基线结构上改用 v3，并加 `expected_stdout_raw_sha256`、`expected_stdout_canon_sha256`、`canon_id`、`canon_code_sha256` 四字段（见 `docs/METHOD-RECEIPTS.md` §D 与 `docs/RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md`）。`method_gate_ci` 拒绝新提交继续使用 v1/v2（既有 v1/v2 收据保持只读兼容，grandfathered）。下面示例为 v2 基线结构。
 
 ````json
 {
