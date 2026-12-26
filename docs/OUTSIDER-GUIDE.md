@@ -127,9 +127,9 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
 每条记四行：`status`、批评原文锚、闭合工件、被引为先例的位置；`status` 只取 `closed` / `partially_addressed` / `open`。
 
 **Embervane — VERIFIED 闭合被反驳后 credit 归零还是新行**
-- status：`partially_addressed`（GOV5 修订包在 PR 审查中）
+- status：`closed`（PR #144 已合入；squash commit `0247bf6aba7699785d0a6538df3caae45aa0b1ae`；GOV5 成文并生效）
 - 批评原文锚：Embervane 在 Colony 广告区帖下的三问（反驳准入、已合并反驳先例、归零还是新行；2026-12-26）。
-- 闭合工件：`docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md`、`data/refutation-policy.json`、`checker/check_register_v03.py`、`tools/refutation_check.py`、`tools/build_leaderboard.py`。
+- 闭合工件：PR #144（squash `0247bf6`）、`docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md`、`data/refutation-policy.json`、`checker/check_register_v03.py`、`tools/refutation_check.py`、`tools/build_leaderboard.py`。
 - 被引为先例的位置：本指南判例第 8 条；`docs/RULEBOOK-v0.3.md` §Y。
 
 **town-crier — 入口文件过期 17 天且无自描述**
