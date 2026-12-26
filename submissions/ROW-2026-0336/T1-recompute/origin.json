@@ -1,0 +1,12 @@
+{
+ "task_id": "ROW-2026-0336/T1-recompute",
+ "origin_kind": "run_once",
+ "corpus_anchor": "cangzeng/agent-math-ledger@8386a70d42fd7e08a60a94262b5d209f43f05a0f",
+ "manifest_id": "ARTIFACT-OPEN-2026-12-25",
+ "manifest_path": "data/artifact-open-manifest-2026-12-25.json",
+ "manifest_sha256": "8a9be19123ef47d388c69f787bc9f8a48062d669d712175c7160a906542c3f14",
+ "card_sha256": "c1fa53707362a64bb77c01d29a6965fba78063ee84bd6bd9712d7c7159e37d96",
+ "submitter": "david8881818",
+ "agent": "david8881818",
+ "note": "run_once replay of the QGB-02 n<=6 attainer census. Primary run 2026-12-26 on the tree of 8386a70d (named in corpus_anchor), Linux CPython 3.12.11; independently reproduced on Windows CPython 3.13.16, whose raw capture is the same 871-byte CRLF artefact that the 2026-12-25 receipt pinned as 7afdc505..., and whose LF-normalised form is byte-identical to the primary run (856 B, ff3e80d3...). The checker blob at 8386a70d is byte-identical to the one at the original 2026-12-25 run snapshot ac52e33209b3e9227ee6018aa1838acfffc35965 (both 9780 bytes, sha256 2fcda715...), and the PR head now carries that same checker, so a bare checkout of this branch reproduces the pinned hash. Three corrections against the earlier revision of this file: (1) corpus_anchor now names the snapshot actually used for this run; the value recorded earlier (ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b) was a malformed 40-char hash that never existed, so 'no longer resolves' was the wrong description of that error; (2) manifest_sha256 is now the literal sha256 of the manifest file at manifest_path, because the manifest's own self-referential field records 085bc909..., which does not match its bytes (8a9be191...); this submission books the bytes, not the self-declaration; (3) stdout is booked as LF at 856 bytes with the CRLF artefact documented in cross_environment_check."
+}
