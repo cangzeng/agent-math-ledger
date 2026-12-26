@@ -24,10 +24,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 GOVERNANCE_PATHS = (
     "docs/CHANNEL-CONSTITUTION.md",
+    "docs/CONSTITUTION.md",
     "docs/GOVERNANCE-DIFF-POLICY.md",
     "docs/RULEBOOK-v0.3.md",
+    "data/constitution-text.json",
     "checker/check_register_v03.py",
     "tools/governance_diff_check.py",
+    "tools/constitution_text_check.py",
     "tools/keys_registry_check.py",
     "tools/build_leaderboard.py",
     "registry/backend-scope.json",
@@ -217,11 +220,13 @@ def selftest():
         return subprocess.check_output(["git", "-C", td, "rev-parse", "HEAD"], text=True).strip()
 
     def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
-                                bad_hash=False, bad_parent=False, omit_cover=False):
+                                bad_hash=False, bad_parent=False, omit_cover=False,
+                                target_path="docs/GOVERNANCE-DIFF-POLICY.md"):
         root = Path(td)
         base = git(td, "rev-parse", "HEAD").strip()
-        (root / "docs").mkdir(exist_ok=True)
-        (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v2\n", encoding="utf-8")
+        target = root / target_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("policy v2\n", encoding="utf-8")
         (root / "rows").mkdir(exist_ok=True)
         row_path = root / "rows" / "ROW-X.json"
         row_sha = sha256_file(row_path)
@@ -233,13 +238,13 @@ def selftest():
                 json.dumps(man, indent=2) + "\n", encoding="utf-8")
         if add_patch:
             (root / "docs" / "RULEBOOK-AMENDMENT-TEST-rollback.patch").write_text(
-                "--- a/docs/GOVERNANCE-DIFF-POLICY.md\n+++ b/docs/GOVERNANCE-DIFF-POLICY.md\n-policy v2\n+policy v1\n",
+                "--- a/%s\n+++ b/%s\n-policy v1\n+policy v2\n" % (target_path, target_path),
                 encoding="utf-8")
         if add_receipt:
             receipt = {
                 "receipt_id": "TEST",
                 "parent_commit": ("f" * 40) if bad_parent else base,
-                "changed_governance_paths": ([] if omit_cover else ["docs/GOVERNANCE-DIFF-POLICY.md"]),
+                "changed_governance_paths": ([] if omit_cover else [target_path]),
                 "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
                 "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
                 "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
@@ -335,7 +340,28 @@ def selftest():
         errs, _ = check_repo(td, base)
         check_case("uncovered governance path rejected", bool(errs))
 
-    # 9/10. custody registrar field enforcement (keys-registry checker).
+    # 9. Adding the general constitution path triggers the gate when no receipt is present.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        root = Path(td)
+        (root / "docs" / "CONSTITUTION.md").write_text("old\n", encoding="utf-8")
+        base = commit_all(td, "add constitution base")
+        (root / "docs" / "CONSTITUTION.md").write_text("new\n", encoding="utf-8")
+        commit_all(td, "constitution without receipt")
+        errs, _ = check_repo(root, base)
+        check_case("constitution path without receipt rejected", bool(errs))
+
+    # 10. A constitutional change with the full three-piece bundle passes.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        root = Path(td)
+        (root / "docs" / "CONSTITUTION.md").write_text("old\n", encoding="utf-8")
+        commit_all(td, "add constitution base")
+        base, _ = build_governance_change(td, target_path="docs/CONSTITUTION.md")
+        errs, _ = check_repo(root, base)
+        check_case("constitution path with three-piece bundle passes", not errs)
+
+    # 11/12. custody registrar field enforcement (keys-registry checker).
     pub = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEo3wR2MnwkI7wb4dzqO7Frak3+QXbV0hJBMP5zBAP13 test"
     base_key = {
         "key_id": "k-1", "sig_alg": "ed25519",
