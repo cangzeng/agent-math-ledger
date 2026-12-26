@@ -3,8 +3,9 @@
 Run: python tools/keys_registry_check.py [--root .] [--selftest]
 """
 import argparse, base64, copy, hashlib, json, os, re, sys; from pathlib import Path
-REQUIRED = ("key_id", "sig_alg", "purpose", "status", "custody", "registered_at")
-NOTE_FIELDS = ("note", "custody", "purpose", "fingerprint_note", "exposure_note", "fingerprint_to_be_derived", "filings", "filing_refs")
+REQUIRED = ("key_id", "sig_alg", "purpose", "status", "custody", "custody_class", "registered_at")
+NOTE_FIELDS = ("note", "custody", "purpose", "fingerprint_note", "exposure_note", "fingerprint_to_be_derived", "filings", "filing_refs", "custody_correction")
+CUSTODY_CLASSES = ("self_held", "registrar_custodial", "platform_account", "reserved", "unverified")
 BAD_WORDS = re.compile(r"(secret|private)", re.I)
 def ref_ok(root, ref):
     if not isinstance(ref, str) or not ref.strip(): return False
@@ -48,6 +49,30 @@ def validate(root, data):
         elif isinstance(alg, str) and alg.startswith("hybrid:"):
             if status != "reserved": errs.append("%s: hybrid key must remain reserved" % kid)
         else: errs.append("%s: unknown sig_alg %r" % (kid, alg))
+        cc = k.get("custody_class")
+        if cc not in CUSTODY_CLASSES:
+            errs.append("%s: unknown custody_class %r" % (kid, cc))
+        else:
+            if alg == "account:github" and cc != "platform_account":
+                errs.append("%s: account:github key must have custody_class platform_account" % kid)
+            if alg != "account:github" and cc == "platform_account":
+                errs.append("%s: platform_account is only for account:github" % kid)
+            if status == "reserved" and cc != "reserved":
+                errs.append("%s: reserved key must have custody_class reserved" % kid)
+            if status != "reserved" and cc == "reserved":
+                errs.append("%s: non-reserved key cannot have custody_class reserved" % kid)
+        hr = k.get("held_on_registrar_hardware")
+        if alg == "ed25519" and status != "reserved":
+            if not isinstance(hr, bool):
+                errs.append("%s: active ed25519 key needs boolean held_on_registrar_hardware" % kid)
+            elif hr is True and cc != "registrar_custodial":
+                errs.append("%s: held_on_registrar_hardware true requires custody_class registrar_custodial" % kid)
+            elif cc == "self_held" and hr is not False:
+                errs.append("%s: self_held requires held_on_registrar_hardware false" % kid)
+        elif "held_on_registrar_hardware" in k and not isinstance(hr, bool):
+            errs.append("%s: held_on_registrar_hardware must be boolean when present" % kid)
+        if k.get("git_custody_registrar") is True and cc != "registrar_custodial":
+            errs.append("%s: git_custody_registrar true requires custody_class registrar_custodial" % kid)
         if fp:
             if not isinstance(fp, str) or not re.fullmatch(r"[0-9a-f]{64}", fp):
                 errs.append("%s: fingerprint_sha256 is not 64 lowercase hex" % kid)
@@ -82,16 +107,27 @@ def selftest():
     base = {"note": "public halves only", "keys": [{"key_id": "k-1", "sig_alg": "ed25519",
         "fingerprint_sha256": "fc3e82b1cba27699f8081f321291777c42875b489c7a15225a91018440b08fde",
         "pubkey": pub, "purpose": "test", "status": "active", "custody": "offline",
+        "custody_class": "self_held", "held_on_registrar_hardware": False,
         "registered_at": "2026-12-18", "filings": ["cangzeng/agent-math-ledger#1"]}]}
     cases.append(("valid fixture passes", not validate(root, copy.deepcopy(base))))
     def poison(name, fn):
         c = copy.deepcopy(base); fn(c); cases.append((name, bool(validate(root, c))))
     poison("duplicate key_id rejected", lambda c: c["keys"].append(dict(c["keys"][0])))
     poison("active ed25519 null fingerprint rejected", lambda c: c["keys"][0].update(fingerprint_sha256=None))
+    poison("missing custody_class rejected", lambda c: c["keys"][0].pop("custody_class"))
+    poison("unknown custody_class rejected", lambda c: c["keys"][0].update(custody_class="looks_fine"))
+    poison("self_held on registrar hardware rejected",
+           lambda c: c["keys"][0].update(held_on_registrar_hardware=True))
+    poison("held_on_registrar_hardware without boolean rejected",
+           lambda c: c["keys"][0].pop("held_on_registrar_hardware"))
     def gh_bad(c): c["keys"].append({"key_id": "gh-1", "sig_alg": "account:github",
         "fingerprint_sha256": "not-null", "pubkey": None, "purpose": "platform", "status": "active",
-        "custody": "trail", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
+        "custody": "trail", "custody_class": "platform_account", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
     poison("account:github non-null fingerprint rejected", gh_bad)
+    def gh_good(c): c["keys"].append({"key_id": "gh-1", "sig_alg": "account:github",
+        "fingerprint_sha256": None, "pubkey": None, "purpose": "platform", "status": "active",
+        "custody": "trail", "custody_class": "platform_account", "registered_at": "2026-12-18", "filing_refs": ["owner/repo#2"]})
+    c = copy.deepcopy(base); gh_good(c); cases.append(("account:github with platform_account passes", not validate(root, c)))
     poison("forbidden note wording rejected", lambda c: c["keys"][0].update(note="private material pasted here"))
     poison("active key empty filings rejected", lambda c: c["keys"][0].update(filings=[]))
     def bad_pub(c):
@@ -100,9 +136,12 @@ def selftest():
     poison("one-character pubkey corruption rejected", bad_pub)
     poison("git_custody without git_custody_registrar rejected",
            lambda c: c["keys"][0].update(git_custody="signing half withheld by external agent"))
+    poison("git_custody_registrar true with self_held rejected",
+           lambda c: c["keys"][0].update(git_custody="account held by registrar", git_custody_registrar=True))
     c = copy.deepcopy(base)
-    c["keys"][0].update(git_custody="signing half withheld by external agent", git_custody_registrar=True)
-    cases.append(("git_custody with git_custody_registrar passes", not validate(root, c)))
+    c["keys"][0].update(custody="account and signing held by registrar", custody_class="registrar_custodial",
+                        held_on_registrar_hardware=True, git_custody="account held by registrar", git_custody_registrar=True)
+    cases.append(("git_custody with registrar_custodial passes", not validate(root, c)))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print("  %s %s" % ("PASS" if ok else "FAIL", n))
     print("SELFTEST %s %d/%d" % ("OK" if not bad else "FAIL", len(cases) - len(bad), len(cases)))

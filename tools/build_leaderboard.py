@@ -76,7 +76,8 @@ PR_RE = re.compile(r"^([^/\s]+)/([^#\s]+)#(\d+)$")
 
 ALLOWED_ROW_FIELDS = {
     "rank", "actor", "weighted_credit", "rows_closed", "falsified", "reproductions",
-    "attribution_class", "receipts", "row_ids", "related_actor", "credit_zeroed_art9",
+    "attribution_class", "custody_class", "independent_actor", "receipts", "row_ids",
+    "related_actor", "credit_zeroed_art9",
 }
 
 
@@ -297,6 +298,27 @@ def attribution_class(actor, keys_doc):
     return " + ".join(algs)
 
 
+def custody_class_for(actor, keys_doc):
+    """Derive the actor-level custody class from keys-registry rows.
+
+    Only self_held ed25519 keys whose signing half is not run on registrar hardware
+    qualify as independent.  A custodial row is never laundered by extra platform rows.
+    """
+    ks = keys_for(actor, keys_doc)
+    if not ks:
+        return "unverified"
+    if any(k.get("custody_class") == "registrar_custodial"
+           or k.get("git_custody_registrar") is True
+           or k.get("held_on_registrar_hardware") is True for k in ks):
+        return "registrar_custodial"
+    if any(k.get("sig_alg") == "ed25519" and k.get("custody_class") == "self_held"
+           and k.get("held_on_registrar_hardware") is False for k in ks):
+        return "self_held"
+    if any(k.get("sig_alg") == "account:github" for k in ks):
+        return "platform_account"
+    return "unverified"
+
+
 def pr_refs_for(actor, keys_doc):
     refs, seen = [], set()
     for k in keys_for(actor, keys_doc):
@@ -367,6 +389,7 @@ def make_rows(buckets, keys_doc):
     for i, b in enumerate(order, 1):
         actor = b["actor"]
         b["pr_refs"] = pr_refs_for(actor, keys_doc)
+        cc = custody_class_for(actor, keys_doc)
         row = {
             "rank": i,
             "actor": actor,
@@ -375,6 +398,8 @@ def make_rows(buckets, keys_doc):
             "falsified": b["falsified"],
             "reproductions": len(b["reproductions"]),
             "attribution_class": attribution_class(actor, keys_doc),
+            "custody_class": cc,
+            "independent_actor": cc == "self_held",
             "receipts": receipt_strings(b),
             "row_ids": list(b["row_ids"]),
             "related_actor": bool(b["related"]),
@@ -477,6 +502,12 @@ def compute(root, tag):
     if zeroed != 0:
         fail("related-actor credit zeroed under Art.9 (%s); reconcile before writing" % zeroed)
 
+    custody_summary = {
+        "actors_total": len(rows),
+        "actors_independent": sum(1 for r in rows if r["custody_class"] == "self_held"),
+        "actors_registrar_custodial": sum(1 for r in rows if r["custody_class"] == "registrar_custodial"),
+        "actors_platform_or_unverified": sum(1 for r in rows if r["custody_class"] in ("platform_account", "unverified")),
+    }
     doc = {
         "schema": "leaderboard/v1",
         "ranking_rule": RANKING_RULE,
@@ -487,6 +518,7 @@ def compute(root, tag):
         "ext_fc_s2_closed": len(ext_facts),
         "ext_fc_s2_credit": float(ext_credit),
         "related_actor_credit_zeroed": float(zeroed),
+        "custody_summary": custody_summary,
         "checker_output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
         "rows": rows,
         "method_delta_receipts": method_delta_board(receipts_doc),
@@ -824,6 +856,9 @@ def render_block(res):
         if row.get("related_actor"):
             actor_cell += ' <span class="meta">(related actor — listed, credit 0)</span>'
         actor_cell += '<br><span class="meta">%s</span>' % esc(row["attribution_class"])
+        actor_cell += '<br><span class="meta">custody: %s%s</span>' % (
+            esc(row["custody_class"]),
+            "" if row.get("independent_actor") else " (not in independent actor count)")
         tr_attr = ' id="%s"' % esc(actor)
         if row["rank"] == 1:
             tr_attr += ' class="lb-top"'
@@ -845,6 +880,12 @@ def render_block(res):
                  '<td colspan="4" class="meta">%s</td></tr>'
                  % (fmt1(res["total"]), total_note))
     lines.append('</table>')
+    cs = doc.get("custody_summary") or {}
+    lines.append('<p class="meta">Custody summary: total actors <b>%d</b> | independent (self_held) '
+                 '<b>%d</b> | registrar_custodial <b>%d</b> | platform/unverified <b>%d</b>. '
+                 'Custodial credit stays booked; only independent actor count excludes flagged actors.</p>'
+                 % (cs.get("actors_total", 0), cs.get("actors_independent", 0),
+                    cs.get("actors_registrar_custodial", 0), cs.get("actors_platform_or_unverified", 0)))
     lines.append('<p class="meta">%s</p>' % FOOTER_LINE)
     lines.append('<p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. '
                  'Every credit is a frozen-weight certificate closure read from the checker (plus '
@@ -1012,6 +1053,12 @@ def cmd_poison(root, tag):
         zr = next((r for r in rows2 if r["actor"] == rel_actor), None)
         if zr is None or zr["weighted_credit"] != 0.0 or not zr["related_actor"]:
             fail("poison: related actor row not listed at 0.0 credit: %r" % (zr,))
+        cs = res["doc"].get("custody_summary") or {}
+        if cs.get("actors_total") != len(res["doc"]["rows"]):
+            fail("poison: custody summary total mismatch: %r" % (cs,))
+        if any(r["independent_actor"] for r in res["doc"]["rows"]
+               if r["custody_class"] != "self_held"):
+            fail("poison: non-self_held actor counted as independent: %r" % (res["doc"]["rows"],))
 
         # control: the same facts with no related list MUST credit the actor and raise the total
         b3 = aggregate(facts2, set())

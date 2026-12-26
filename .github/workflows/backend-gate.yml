@@ -418,7 +418,7 @@ jobs:
           python tools/published_readings_stamp.py --selftest
           python -O tools/published_readings_stamp.py --selftest
           REF=HEAD
-          if git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
+          if [ "${{ github.event_name }}" != "pull_request" ] && git rev-parse --verify origin/main >/dev/null 2>&1; then REF=origin/main; fi
           python tools/published_readings_check.py --root . --ref "$REF"
 
       # 23. Governance-diff shape gate: a diff touching the explicit governance
@@ -437,3 +437,18 @@ jobs:
             fi
           fi
           python tools/governance_diff_check.py --root . --base "$BASE"
+
+      # 24. Read-side provenance: local anchors resolve to commits, pinned checker
+      #     blobs match, stdout line endings are declared, and custody annotations
+      #     agree with data/keys-registry.json.  Never settles a semantic verdict.
+      - name: Read-side provenance checks (anchors, line endings, custody)
+        run: |
+          python tools/anchor_resolve_check.py --selftest
+          python -O tools/anchor_resolve_check.py --selftest
+          python tools/anchor_resolve_check.py --root .
+          python tools/receipt_line_ending_check.py --selftest
+          python -O tools/receipt_line_ending_check.py --selftest
+          python tools/receipt_line_ending_check.py --root .
+          python tools/custody_check.py --selftest
+          python -O tools/custody_check.py --selftest
+          python tools/custody_check.py --root .
