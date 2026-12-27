@@ -1,0 +1,114 @@
+{
+  "row_id": "ROW-2026-0454",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-25: U §5 R-V5 — integer flow, denominator bounds and integrality gaps of rational kernels",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "有理核的整数流、分母界与整性间隙：是否存在 η 分母与二进分解之间的显式转换或反例？对小分母核枚举整数流上界，并与分数最优值比较。",
+    "statement_en": "For rational kernels, what are the integer-flow upper bounds, denominator bounds and integrality gaps: is there an explicit conversion of the η denominator to a binary decomposition or a counterexample, and how do integer-flow maxima compare with fractional optimal values?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-U.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −V 5 Integer flow, denominator bounds and integration gaps of\"",
+    "source_quote": "R −V 5 Integer flow, denominator bounds and integration gaps of",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-U.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −V 5 Integer flow, denominator bounds and integration gaps of\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-U.pdf",
+    "volume_pdf_sha256": "370ca8e50da9f234f8095660ab8957b5d3272251e08006553fa0b9d6da3beeb4",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "U",
+      "cell": "QPO-25"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "有理核的整数流、分母界与整性间隙：是否存在 η 分母与二进分解之间的显式转换或反例？对小分母核枚举整数流上界，并与分数最优值比较。",
+    "statement_en": "For rational kernels, what are the integer-flow upper bounds, denominator bounds and integrality gaps: is there an explicit conversion of the η denominator to a binary decomposition or a counterexample, and how do integer-flow maxima compare with fractional optimal values?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicit conversion or counterexample for η-denominator versus binary-decomposition, together with exact enumeration of integer-flow upper bounds for small-denominator kernels compared with fractional optimal values; a single example or floating-point comparison does not pay.",
+    "failure_branch_pays": "an explicit conversion or counterexample for η-denominator versus binary-decomposition, together with exact enumeration of integer-flow upper bounds for small-denominator kernels compared with fractional optimal values; a single example or floating-point comparison does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-U.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −V 5 Integer flow, denominator bounds and integration gaps of\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-U.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-25: integer flow, denominator bounds and integrality gaps of rational kernels (U §5 R-V5).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "an explicit conversion or counterexample for η-denominator versus binary-decomposition, together with exact enumeration of integer-flow upper bounds for small-denominator kernels compared with fractional optimal values; a single example or floating-point comparison does not pay.",
+      "acceptance_sha256": "6de34f0f9f951f716d7dd250cdcb230f7c217587bccdae6e2147f13b8430f682",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-25"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-U.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "R −V 5 Integer flow, denominator bounds and integration gaps of",
+          "sha256": "fbf2a631ba885d6d239297dee0e90efb0dcc72d58395f15ea31b3300e3d2bf00"
+        }
+      ],
+      "est_minutes": null
+    },
+    {
+      "id": "T1-recompute",
+      "class": "recompute",
+      "status": "open",
+      "task": "Run the bounded 2x2 rational-kernel integer/fractional flow calibration (1250 instances) and reproduce the expected final line.",
+      "pinned_command": "python3 checker/proof_order_u_integrality.py",
+      "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+      "expected_output": "RESULT: PO_U_INTEGRALITY_2x2 instances=1250 frac_gt_int=160 strict_floor_gap=12 max_gap=1/2 sha256=73a6005b99c2629c9128dc752a5dec9c48576eee100f3e16b19804f4be50dbe7",
+      "receipt": "data/run-proof.json#ROW-2026-0454/T1-recompute",
+      "receipt_note": "double run, stdout sha256 cf04876f92f3e49a..., exit 0",
+      "est_minutes": 1,
+      "material_debt": false,
+      "missing": [],
+      "expected_output_provenance": {
+        "source": "derivation",
+        "ref": "checker/proof_order_u_integrality.py",
+        "sha256_output": "005b457c73b22f36e4a8c73d43292d53ed1c759c8216b824e2750d92bd96f0dc",
+        "sha256_evidence": "245571712c1009d89d7cd849324135f9fe2169c0bdaa6ca7f791ce9b630e8469",
+        "note": "the checker enumerates all 2x2 kernels over {0,1/4,1/2,3/4,1} for w=u=(1,1) and (2,2), computes the fractional LP optimum by exact vertex enumeration and the integer-flow optimum by exhaustive integer search, and prints the RESULT line only after asserting integer <= fractional; bounded calibration for R-V5, not a general theorem"
+      }
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-25; math only; open item mined from ATT-U; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "receipt_filed",
+      "actor": "registrar",
+      "note": "Bounded calibration checker checker/proof_order_u_integrality.py run twice from repo root; stdout sha256 cf04876f92f3e49a..., exit 0; receipt data/run-proof.json#ROW-2026-0454/T1-recompute; A1-artifact remains open."
+    }
+  ]
+}

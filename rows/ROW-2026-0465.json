@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0465",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-36: X §4.2 R-U1 — complexity boundary of the identification set D",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "识别集 D 的复杂度边界：本文已证递归可判定 D 有界、WF(V) 为 Π1_1-完全；但允许把识别集换成 Δ1_1 或 Π1_1 类时，D 的精确上界虽可由有界性定理标准给出，尚未逐步展开核验。需固定一个复杂度层，给出上下界与归约。",
+    "statement_en": "For identification sets D at complexity levels such as Δ1_1 or Π1_1, what are the exact upper and lower bounds and reductions, and where is the boundary between decidable and definable identification?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The complexity boundary of the identification set: This article proves\"",
+    "source_quote": "The complexity boundary of the identification set: This article proves",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The complexity boundary of the identification set: This article proves\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-X.pdf",
+    "volume_pdf_sha256": "47f09697d9cda10444dd0732bc129c93408ba64dc14750871d4d76a0bfe621c2",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "X",
+      "cell": "QPO-36"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "识别集 D 的复杂度边界：本文已证递归可判定 D 有界、WF(V) 为 Π1_1-完全；但允许把识别集换成 Δ1_1 或 Π1_1 类时，D 的精确上界虽可由有界性定理标准给出，尚未逐步展开核验。需固定一个复杂度层，给出上下界与归约。",
+    "statement_en": "For identification sets D at complexity levels such as Δ1_1 or Π1_1, what are the exact upper and lower bounds and reductions, and where is the boundary between decidable and definable identification?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "for one fixed complexity level (Δ1_1 or Π1_1), upper and lower bounds with reductions for the identification set D, checking definition complexity, quantifier blocks and the rank upper bound; replacing 'decidable' by 'definable' must be tracked explicitly and the Π1_1-completeness theorem alone does not pay.",
+    "failure_branch_pays": "for one fixed complexity level (Δ1_1 or Π1_1), upper and lower bounds with reductions for the identification set D, checking definition complexity, quantifier blocks and the rank upper bound; replacing 'decidable' by 'definable' must be tracked explicitly and the Π1_1-completeness theorem alone does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The complexity boundary of the identification set: This article proves\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-X.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-36: complexity boundary of the identification set D (X §4.2 R-U1).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "for one fixed complexity level (Δ1_1 or Π1_1), upper and lower bounds with reductions for the identification set D, checking definition complexity, quantifier blocks and the rank upper bound; replacing 'decidable' by 'definable' must be tracked explicitly and the Π1_1-completeness theorem alone does not pay.",
+      "acceptance_sha256": "30d4d89319ce2477e53934814285c782327035842c2570ec03e8784e85ab3d7f",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-36"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The complexity boundary of the identification set: This article proves",
+          "sha256": "e8e89c1ebc91497f7b3182f51c3c5f2bb6f577a4c9b776ae3b8a9159b66e89a6"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-36; math only; open item mined from ATT-X; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

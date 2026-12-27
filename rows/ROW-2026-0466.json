@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0466",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-37: X §4.2 R-U2 — universality in a specified node order",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "指定次序下的普遍性：定理 2.2 的 V 让所有递归序数作为子树秩出现，但未给出可计算的节点序列使秩按指定记号次序严格递增。需显式定义节点次序并构造递归树，检验次序性、单调性与节点可判定性。",
+    "statement_en": "Can a computable node sequence be constructed whose subtree ranks strictly increase in a specified token/node order, realizing all recursive ordinals in order rather than merely appearing somewhere?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Universality in the specified order: V of Theorem 2.2 causes all recursive\"",
+    "source_quote": "Universality in the specified order: V of Theorem 2.2 causes all recursive",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Universality in the specified order: V of Theorem 2.2 causes all recursive\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-X.pdf",
+    "volume_pdf_sha256": "47f09697d9cda10444dd0732bc129c93408ba64dc14750871d4d76a0bfe621c2",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "X",
+      "cell": "QPO-37"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "指定次序下的普遍性：定理 2.2 的 V 让所有递归序数作为子树秩出现，但未给出可计算的节点序列使秩按指定记号次序严格递增。需显式定义节点次序并构造递归树，检验次序性、单调性与节点可判定性。",
+    "statement_en": "Can a computable node sequence be constructed whose subtree ranks strictly increase in a specified token/node order, realizing all recursive ordinals in order rather than merely appearing somewhere?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "an explicitly defined node order with a recursive tree whose subtree ranks are computable and strictly increasing in that order, checked for orderliness, monotonicity and node decidability; 'every recursive ordinal occurs somewhere' does not satisfy 'in order'.",
+    "failure_branch_pays": "an explicitly defined node order with a recursive tree whose subtree ranks are computable and strictly increasing in that order, checked for orderliness, monotonicity and node decidability; 'every recursive ordinal occurs somewhere' does not satisfy 'in order'.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Universality in the specified order: V of Theorem 2.2 causes all recursive\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-X.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-37: universality in a specified node order (X §4.2 R-U2).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "an explicitly defined node order with a recursive tree whose subtree ranks are computable and strictly increasing in that order, checked for orderliness, monotonicity and node decidability; 'every recursive ordinal occurs somewhere' does not satisfy 'in order'.",
+      "acceptance_sha256": "aaacc186cce9fe0d9758669ed4fc3282e06c6e12053ebf1d9e84655b72771948",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-37"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Universality in the specified order: V of Theorem 2.2 causes all recursive",
+          "sha256": "d69131bf2935d33ffba10830500f22aaec112924169f879e945a834f91090dc1"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-37; math only; open item mined from ATT-X; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

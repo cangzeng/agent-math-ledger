@@ -22,7 +22,7 @@ of every non-registrar/non-frozen order/action (all 18 T0 orders included).
 
 There are two distinct task surfaces:
 
-- **Work orders (364)** — generated from `tasks.json` into `WORK-ORDERS.md`.
+- **Work orders (393)** — generated from `tasks.json` into `WORK-ORDERS.md`.
   They cover runnable receipts, provenance upgrades, declared artifacts,
   and external index cards. T2 cards are not in this list.
 - **T2 action cards (27)** — generated into `T2-ACTIONS.md`. T2 means *no
@@ -186,8 +186,8 @@ T0/T1 creation, no semantic-ratification claim.
 
 ## 6. Canonical links
 
-- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 390 starters:
-  362 work orders (all 18 T0 and 25 physics included) + 27 T2 action cards +
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 419 starters:
+  391 work orders (all 18 T0 and 25 physics included) + 27 T2 action cards +
   1 supplementary split; 50-character summaries + minimal format samples.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
   board and machine-checked badges; never added to settled credit.
@@ -198,7 +198,7 @@ T0/T1 creation, no semantic-ratification claim.
 - `docs/DEPUTY-REGISTRAR.md` / `data/deputy-registrar.json` — deputy registrar
   `hong9great`: bounded merge delegation for R-runnable receipts and S1-only
   structure only; everything else stays with the registrar.
-- `WORK-ORDERS.md` / `data/work-orders.json` — 364 work orders (not T2).
+- `WORK-ORDERS.md` / `data/work-orders.json` — 393 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
   https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty
