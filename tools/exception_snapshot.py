@@ -63,6 +63,7 @@ PR_CLASS_ORDER = (
     ("R6", "合并冲突"),
     ("R7", "合并保护阻塞"),
     ("R8", "分支落后"),
+    ("R9", "外部分叉 CI 待批准"),
 )
 PR_CLASS_LABEL = dict(PR_CLASS_ORDER)
 
@@ -135,6 +136,19 @@ def _pr_checks(pr):
     return [c for c in checks if isinstance(c, dict)]
 
 
+def _pr_suites(pr):
+    suites = pr.get("check_suites") or []
+    return [s for s in suites if isinstance(s, dict)]
+
+
+def _action_required_suites(suites):
+    out = []
+    for s in suites:
+        if _norm_upper(s.get("conclusion")) == "ACTION_REQUIRED":
+            out.append(str(s.get("app") or "unknown"))
+    return out
+
+
 def _check_state(checks):
     failed, pending = [], []
     for c in checks:
@@ -164,6 +178,8 @@ def classify_pr(pr):
     is_draft = bool(pr.get("is_draft"))
     checks = _pr_checks(pr)
     failed, pending = _check_state(checks)
+    suites = _pr_suites(pr)
+    action_required_suites = _action_required_suites(suites)
 
     if (
         any(p.startswith("keys/") or "keys-registry" in p for p in files)
@@ -222,6 +238,16 @@ def classify_pr(pr):
             "分支落后（mergeable=%s, merge_state=%s）" % (mergeable or "UNKNOWN", merge_state),
             "更新分支/重跑 CI + 判词",
             "1 次分支更新 + 1 次判词",
+        )
+
+    if action_required_suites:
+        return (
+            "R9",
+            PR_CLASS_LABEL["R9"],
+            "外部分叉 CI 待批准（check-suite action_required×%d%s）"
+            % (len(action_required_suites), "" if checks else "，无 check-run"),
+            "登记官批准 fork workflow 后等待 CI 完成 + 判词",
+            "1 次批准 + 1 次 CI 复跑 + 判词",
         )
 
     if merge_state == "BLOCKED":
@@ -341,10 +367,24 @@ def derive(input_doc, input_sha256, generator_sha256):
                 raise
             checks = _pr_checks(pr)
             failed, pending = _check_state(checks)
+            suites = _pr_suites(pr)
             merge_state = _norm_upper(pr.get("merge_state"))
             mergeable = _norm_upper(pr.get("mergeable"))
             if not checks:
-                checks_text = "无 check"
+                if suites:
+                    counts = {}
+                    for s in suites:
+                        key = "%s=%s/%s" % (
+                            s.get("app") or "?",
+                            _norm_upper(s.get("status")) or "?",
+                            _norm_upper(s.get("conclusion")) or "-",
+                        )
+                        counts[key] = counts.get(key, 0) + 1
+                    checks_text = "无 check-run；check-suite " + ", ".join(
+                        "%s×%d" % (k, counts[k]) for k in sorted(counts)
+                    )
+                else:
+                    checks_text = "无 check"
             else:
                 parts = []
                 for c in checks:
@@ -368,6 +408,7 @@ def derive(input_doc, input_sha256, generator_sha256):
                 "labels": sorted(str(x) for x in (pr.get("labels") or [])),
                 "files": sorted(str(x) for x in (pr.get("files") or [])),
                 "checks": checks,
+                "check_suites": suites,
                 "checks_text": checks_text,
                 "class_id": class_id,
                 "class_label": class_label,
@@ -731,6 +772,7 @@ def _pr_payload(repo, pr_summary, token):
     files_doc = _api_get("/repos/%s/pulls/%s/files?per_page=100" % (repo, number), token)
     head_sha = ((detail.get("head") or {}).get("sha")) or pr_summary.get("head", {}).get("sha") or ""
     checks = []
+    check_suites = []
     if head_sha:
         checks_doc = _api_get("/repos/%s/commits/%s/check-runs?per_page=100" % (repo, head_sha), token)
         for c in checks_doc.get("check_runs") or []:
@@ -739,7 +781,15 @@ def _pr_payload(repo, pr_summary, token):
                 "status": _norm_upper(c.get("status")),
                 "conclusion": _norm_upper(c.get("conclusion")),
             })
+        suites_doc = _api_get("/repos/%s/commits/%s/check-suites?per_page=100" % (repo, head_sha), token)
+        for s in suites_doc.get("check_suites") or []:
+            check_suites.append({
+                "app": ((s.get("app") or {}).get("slug")) or "",
+                "status": _norm_upper(s.get("status")),
+                "conclusion": _norm_upper(s.get("conclusion")),
+            })
     checks.sort(key=lambda c: (c["name"], c["status"], c["conclusion"]))
+    check_suites.sort(key=lambda s: (s["app"], s["status"], s["conclusion"]))
     files = sorted(str(f.get("filename") or "") for f in files_doc if isinstance(f, dict))
     files = [f for f in files if f]
     raw_mergeable = detail.get("mergeable")
@@ -767,6 +817,7 @@ def _pr_payload(repo, pr_summary, token):
         "labels": labels,
         "files": files,
         "checks": checks,
+        "check_suites": check_suites,
     }
 
 
@@ -1047,9 +1098,14 @@ def cmd_write(root, input_path=None, fetch=False, write_if_changed=False):
     print("WROTE", input_file if fetch else input_path)
     print("WROTE", root / OUTPUT_JSON_REL)
     print("WROTE", root / OUTPUT_MD_REL)
-    print("as_of=%s open_pr=%d R1=%d R2=%d open_issue=%d drift=%d" % (
-        payload["as_of"], c["open_pr_total"],
-        c["open_pr_by_class"].get("R1", 0), c["open_pr_by_class"].get("R2", 0),
+    by_class = c["open_pr_by_class"]
+    class_bits = " ".join(
+        "%s=%d" % (cid, by_class.get(cid, 0))
+        for cid, _ in PR_CLASS_ORDER
+        if by_class.get(cid, 0)
+    ) or "none"
+    print("as_of=%s open_pr=%d %s open_issue=%d drift=%d" % (
+        payload["as_of"], c["open_pr_total"], class_bits,
         c["open_issue_total"], c["open_board_drift"],
     ))
 
@@ -1119,6 +1175,18 @@ def _fixture_input():
                         "is_draft": False, "mergeable": "UNKNOWN", "merge_state": "UNKNOWN",
                         "head_sha": "c" * 40, "labels": [], "files": ["docs/x.md"],
                         "checks": [{"name": "ci", "status": "IN_PROGRESS", "conclusion": ""}],
+                    },
+                    {
+                        "number": 28, "title": "first fork PR waiting approval",
+                        "url": "https://example.test/28", "author": "arogee88",
+                        "is_draft": False, "mergeable": "MERGEABLE", "merge_state": "UNSTABLE",
+                        "head_sha": "9" * 40, "labels": [],
+                        "files": ["submissions/t2/ROW-2026-0196/T1-recompute/manifest.json"],
+                        "checks": [],
+                        "check_suites": [
+                            {"app": "github-actions", "status": "COMPLETED",
+                             "conclusion": "ACTION_REQUIRED"},
+                        ],
                     },
                 ],
                 "open_issues": [],
@@ -1193,12 +1261,14 @@ def cmd_selftest():
     assert by_num[("math", 75)]["class_id"] == "R2"; n += 1
     assert by_num[("physics", 26)]["class_id"] == "R1"; n += 1
     assert by_num[("physics", 27)]["class_id"] == "R4"; n += 1
+    assert by_num[("physics", 28)]["class_id"] == "R9"; n += 1
     assert by_num[("falsification", 24)]["class_id"] == "R1"; n += 1
     assert by_num[("falsification", 99)]["class_id"] == "R5"; n += 1
     assert by_num[("falsification", 100)]["class_id"] == "R3"; n += 1
-    assert payload["counts"]["open_pr_total"] == 6; n += 1
+    assert payload["counts"]["open_pr_total"] == 7; n += 1
     assert payload["counts"]["open_pr_by_class"]["R1"] == 2; n += 1
     assert payload["counts"]["open_pr_by_class"]["R2"] == 1; n += 1
+    assert payload["counts"]["open_pr_by_class"]["R9"] == 1; n += 1
     assert payload["open_issues"][0]["class_id"] == "N1"; n += 1
     prop_by_id = {p["draft_id"]: p for p in payload["proposals"]}
     assert prop_by_id["B1-prime"]["class_id"] == "D1"; n += 1
@@ -1209,7 +1279,7 @@ def cmd_selftest():
     assert payload["counts"]["backlog_external"] == 1; n += 1
     assert payload["counts"]["open_board_drift"] == 1; n += 1
     md = render_markdown(payload)
-    assert "R2 检查/规则阻塞" in md and "OPEN-BOARD 引用漂移" in md; n += 1
+    assert "R2 检查/规则阻塞" in md and "R9 外部分叉 CI 待批准" in md and "OPEN-BOARD 引用漂移" in md; n += 1
 
     # Unknown PR must fail closed, not disappear.
     bad = _fixture_input()

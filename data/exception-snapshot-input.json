@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-27T04:01:10Z",
+  "captured_at": "2026-12-27T08:51:49Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "9845db03e104071571365f3e73dcd57b74b8b815",
-      "head_committed_at": "2026-12-27T04:00:34Z",
+      "head_sha": "af4f85cfc7f628f8175d02b96d79c050630731f6",
+      "head_committed_at": "2026-12-27T08:39:33Z",
       "open_prs": [
         {
           "number": 129,
@@ -28,6 +28,13 @@
           "checks": [
             {
               "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -59,181 +66,82 @@
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
-          ]
-        },
-        {
-          "number": 149,
-          "title": "T2-ACT-ROW-2026-0199-T1-reprove: delta-log contract for generalized reproof (hong9great)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/149",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "5097bc7428189f19586f469ad941f832fae32b44",
-          "created_at": "2026-12-27T01:06:56Z",
-          "updated_at": "2026-12-27T01:06:56Z",
-          "labels": [],
-          "files": [
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "data/published-readings.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
-            "tasks.json"
           ],
-          "checks": []
-        },
-        {
-          "number": 150,
-          "title": "T2-ACT-ROW-2026-0200-T1-recompute: three-valued recomputation certificate (hong9great)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/150",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "22e767340421d2dcef9405eb786b39d91fedf2f6",
-          "created_at": "2026-12-27T01:07:09Z",
-          "updated_at": "2026-12-27T01:07:09Z",
-          "labels": [],
-          "files": [
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "data/published-readings.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
-            "tasks.json"
-          ],
-          "checks": []
-        },
-        {
-          "number": 151,
-          "title": "T2-ACT-ROW-2026-0201-T1-construct: construct-or-obstruct dichotomy contract (hong9great)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/151",
-          "author": "hong9great",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "abfe9b9b5cb8901e33904d5e6d13f6c0782e3524",
-          "created_at": "2026-12-27T01:07:23Z",
-          "updated_at": "2026-12-27T01:07:23Z",
-          "labels": [],
-          "files": [
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "data/published-readings.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
-            "tasks.json"
-          ],
-          "checks": []
-        },
-        {
-          "number": 152,
-          "title": "T2-ACT-ROW-2026-0001-O1: artifact address resolves, timestamp agrees (candidate data)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/152",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "89f6f67c7053e8031f4a4ef1272ad81b0baae27c",
-          "created_at": "2026-12-27T01:32:09Z",
-          "updated_at": "2026-12-27T01:32:09Z",
-          "labels": [],
-          "files": [
-            "submissions/t2/ROW-2026-0001/O1/METHOD.md",
-            "submissions/t2/ROW-2026-0001/O1/http-headers.txt",
-            "submissions/t2/ROW-2026-0001/O1/judge.json",
-            "submissions/t2/ROW-2026-0001/O1/manifest.json",
-            "submissions/t2/ROW-2026-0001/O1/origin.json",
-            "submissions/t2/ROW-2026-0001/O1/zeros1.txt"
-          ],
-          "checks": [
+          "check_suites": [
             {
-              "name": "draft-shape",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
+              "app": "github-actions",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
           ]
         },
         {
-          "number": 154,
-          "title": "T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/154",
-          "author": "oliver6661818",
+          "number": 161,
+          "title": "ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/161",
+          "author": "arogee88",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "UNSTABLE",
+          "head_sha": "eedafe3b4c64eb3cfe77345c3ac255a29d184fc4",
+          "created_at": "2026-12-27T06:30:42Z",
+          "updated_at": "2026-12-27T06:30:42Z",
+          "labels": [],
+          "files": [
+            "docs/BOUNTY-T2-DATA-2026-12-25.md",
+            "submissions/t2/ROW-2026-0196/T1-recompute/manifest.json"
+          ],
+          "checks": [],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "ACTION_REQUIRED"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "ACTION_REQUIRED"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "ACTION_REQUIRED"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "ACTION_REQUIRED"
+            }
+          ]
+        },
+        {
+          "number": 162,
+          "title": "T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/162",
+          "author": "tinitbig",
           "is_draft": false,
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "CLEAN",
-          "head_sha": "511f2baa46dea722992d4cf9de07d648d364642f",
-          "created_at": "2026-12-27T02:07:55Z",
-          "updated_at": "2026-12-27T02:07:55Z",
+          "head_sha": "32bee3c971c625ebf4cd2c535ac3b78dae9ab8d5",
+          "created_at": "2026-12-27T07:36:09Z",
+          "updated_at": "2026-12-27T07:36:09Z",
           "labels": [],
           "files": [
-            "submissions/t2/ROW-2026-0001/O1/METHOD.md",
-            "submissions/t2/ROW-2026-0001/O1/RiemannHypothesis.lean.txt",
-            "submissions/t2/ROW-2026-0001/O1/http_headers.txt",
-            "submissions/t2/ROW-2026-0001/O1/judge.json",
-            "submissions/t2/ROW-2026-0001/O1/manifest.json",
-            "submissions/t2/ROW-2026-0001/O1/origin.json",
-            "submissions/t2/ROW-2026-0001/O1/resolution_record.json"
+            "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json"
           ],
           "checks": [
             {
               "name": "draft-shape",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
-            },
+            }
+          ],
+          "check_suites": [
             {
-              "name": "draft-shape",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
+              "app": "github-actions",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -390,9 +298,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "9845db03e104071571365f3e73dcd57b74b8b815",
-    "rows_count": 403,
-    "rows_digest": "e15b7a55e0fc13d340e7e112539555948b7fedd7e918cc06baa67c8e8e4b4c28",
+    "head_sha": "af4f85cfc7f628f8175d02b96d79c050630731f6",
+    "rows_count": 430,
+    "rows_digest": "82a2e4b3393b04df900e3455854b4bd63138ff30b6a124a7d21e10af54bd440d",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
@@ -525,42 +433,6 @@
         "draft_id": "B1-prime",
         "name": "B1′: Schur S(6) — target 538",
         "status": "draft",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/REJECTED-D1-muon-g-2.json",
-        "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
-        "draft_status": "REJECTED_DRAFT",
-        "draft_id": "D1",
-        "name": "D1: muon g-2 5σ anomaly / new-physics target",
-        "status": "rejected",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0130.v2.json",
-        "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
-        "status": "archived",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0131.v2.json",
-        "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
-        "status": "archived",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0132.v2.json",
-        "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
-        "status": "archived",
         "matched_rows": []
       },
       {
@@ -786,6 +658,42 @@
         "draft_id": "",
         "name": "",
         "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/REJECTED-D1-muon-g-2.json",
+        "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
+        "draft_status": "REJECTED_DRAFT",
+        "draft_id": "D1",
+        "name": "D1: muon g-2 5σ anomaly / new-physics target",
+        "status": "rejected",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0130.v2.json",
+        "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0131.v2.json",
+        "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0132.v2.json",
+        "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+        "status": "archived",
         "matched_rows": []
       },
       {
