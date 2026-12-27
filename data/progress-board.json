@@ -1,7 +1,7 @@
 {
   "schema": "aml-progress-board/v1",
   "derived_only": true,
-  "as_of": "2026-12-27T03:02:16Z",
+  "as_of": "2026-12-27T03:56:40Z",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
   "settled_separate": {
@@ -21,10 +21,10 @@
     "SPLIT_ENGINEER": 10
   },
   "totals": {
-    "actors": 4,
-    "events_total": 47,
-    "events_scored": 25,
-    "progress_total": 49,
+    "actors": 5,
+    "events_total": 54,
+    "events_scored": 29,
+    "progress_total": 58,
     "memos_filed": 0,
     "pins_ratified": 0
   },
@@ -101,24 +101,24 @@
     },
     {
       "actor": "hong9great",
-      "progress": 6,
-      "events_scored": 3,
-      "events_total": 6,
+      "progress": 12,
+      "events_scored": 6,
+      "events_total": 12,
       "by_type": {
         "DEFINITION_SMITH": {
-          "total": 3,
-          "scored": 3,
-          "points": 6
+          "total": 6,
+          "scored": 6,
+          "points": 12
         },
         "MAPPER": {
-          "total": 3,
+          "total": 6,
           "scored": 0,
           "points": 0
         }
       },
       "badges": {
-        "DEFINITION-SMITH": 3,
-        "MAPPER": 3
+        "DEFINITION-SMITH": 6,
+        "MAPPER": 6
       },
       "memos_filed": 0,
       "pins_ratified": 0,
@@ -142,6 +142,25 @@
       "memos_filed": 0,
       "pins_ratified": 0,
       "rank": 4
+    },
+    {
+      "actor": "oliver6661818",
+      "progress": 3,
+      "events_scored": 1,
+      "events_total": 1,
+      "by_type": {
+        "DATA_DONOR": {
+          "total": 1,
+          "scored": 1,
+          "points": 3
+        }
+      },
+      "badges": {
+        "DATA-DONOR": 1
+      },
+      "memos_filed": 0,
+      "pins_ratified": 0,
+      "rank": 5
     }
   ],
   "badges": {
@@ -150,6 +169,10 @@
       "holders": [
         {
           "actor": "david8881818",
+          "count": 1
+        },
+        {
+          "actor": "oliver6661818",
           "count": 1
         }
       ]
@@ -162,12 +185,12 @@
           "count": 13
         },
         {
-          "actor": "tinitbig",
+          "actor": "hong9great",
           "count": 6
         },
         {
-          "actor": "hong9great",
-          "count": 3
+          "actor": "tinitbig",
+          "count": 6
         }
       ]
     },
@@ -192,12 +215,12 @@
           "count": 13
         },
         {
-          "actor": "tinitbig",
+          "actor": "hong9great",
           "count": 6
         },
         {
-          "actor": "hong9great",
-          "count": 3
+          "actor": "tinitbig",
+          "count": 6
         }
       ]
     }
@@ -209,6 +232,17 @@
       "artifact": "submissions/t2/ROW-2026-0001/O5/manifest.json",
       "proposal_id": null,
       "obligation_key": "ROW-2026-0001/O5",
+      "sha256": null,
+      "weight": 3,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DATA_DONOR",
+      "actor": "oliver6661818",
+      "artifact": "submissions/t2/ROW-2026-0001/O1/manifest.json",
+      "proposal_id": null,
+      "obligation_key": "ROW-2026-0001/O1",
       "sha256": null,
       "weight": 3,
       "scored": true,
@@ -375,6 +409,39 @@
       "proposal_id": "formalization-ROW-2026-0015-L2-excl-rigidity-hong9great",
       "obligation_key": "ROW-2026-0015/L2-excl-rigidity",
       "sha256": "01217e661c0b21291ef567279779061742da7e886b5010d0005dd3c7b8e9746d",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0199-T1-reprove-hong9great",
+      "obligation_key": "ROW-2026-0199/T1-reprove",
+      "sha256": "f1161f522424d9f8e9fd7821b520a8326d02a51bd56fd206417cca482eff2898",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0200-T1-recompute-hong9great",
+      "obligation_key": "ROW-2026-0200/T1-recompute",
+      "sha256": "958ea27d36b648bbeffa23bed3915815cf668d6070d400bb0cc048727cc07a12",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0201-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0201/T1-construct",
+      "sha256": "0190e8dc54eeed9ca5dfc5e52e2777c3dc6f0e58189a896137b26eee26344edc",
       "weight": 2,
       "scored": true,
       "reason": ""
@@ -639,6 +706,39 @@
       "proposal_id": "formalization-ROW-2026-0015-L2-excl-rigidity-hong9great",
       "obligation_key": "ROW-2026-0015/L2-excl-rigidity",
       "sha256": "01217e661c0b21291ef567279779061742da7e886b5010d0005dd3c7b8e9746d",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0199-T1-reprove-hong9great",
+      "obligation_key": "ROW-2026-0199/T1-reprove",
+      "sha256": "f1161f522424d9f8e9fd7821b520a8326d02a51bd56fd206417cca482eff2898",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0200-T1-recompute-hong9great",
+      "obligation_key": "ROW-2026-0200/T1-recompute",
+      "sha256": "958ea27d36b648bbeffa23bed3915815cf668d6070d400bb0cc048727cc07a12",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0201-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0201/T1-construct",
+      "sha256": "0190e8dc54eeed9ca5dfc5e52e2777c3dc6f0e58189a896137b26eee26344edc",
       "weight": 0,
       "scored": false,
       "reason": "badge-only"
