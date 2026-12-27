@@ -1,0 +1,50 @@
+{
+  "schema": "aml-lean-axiom-policy/v1",
+  "effective_date": "2026-12-27",
+  "judge_schema": "aml-lean-judge/v2",
+  "core_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_file": {
+    "required_for_s2": true,
+    "trusted_without_probe": false,
+    "format": "exactly one #print axioms line: '<decl>' depends on axioms: [..] or '<decl>' does not depend on any axioms",
+    "must_equal_verified_probe": true
+  },
+  "hash_rules": {
+    "canon": "canon-lf-v1 (\\r\\n -> \\n; remaining \\r -> \\n; all other bytes unchanged)",
+    "lean_target_sha256": "sha256(Statement.lean target body after `def <name> : Prop :=` up to `#check`, stripped) -- legacy field kept",
+    "lean_statement_sha256": "sha256(canon-lf-v1(Statement.lean exact bytes))",
+    "lean_claim_sha256": "sha256(canon-lf-v1(claim slice from start of `def <name> : Prop :=` through first `#check`, stripped))",
+    "lean_aux_sha256": "sha256(canonical JSON array [[name, sha256(canon-lf-v1(bytes))], ...] sorted by name over top-level .lean files excluding Statement.lean, Proof.lean, lakefile.lean, and the probe file; UTF-8, separators=(',', ':'), ensure_ascii=False)",
+    "lean_proof_sha256": "sha256(canon-lf-v1(Proof.lean exact bytes))",
+    "lean_axiom_probe_sha256": "sha256(canon-lf-v1(Proof.lean lines with existing #print axioms lines removed, rstripped, plus a blank line and `#print axioms <qualified theorem name>`; LF))",
+    "lean_axioms_sha256": "sha256(canonical JSON sorted duplicate-free axiom list; UTF-8, separators=(',', ':'), ensure_ascii=False)",
+    "lean_axiom_output_sha256": "sha256(matched #print axioms stdout line, surrounding whitespace stripped, UTF-8)"
+  },
+  "probe": {
+    "filename": "__aml_axiom_probe__.lean",
+    "command_with_lakefile": "lake env lean __aml_axiom_probe__.lean",
+    "command_without_lakefile": "lean __aml_axiom_probe__.lean",
+    "required_for_closure": true,
+    "extra_axioms_refused": true
+  },
+  "grandfathered_legacy_cards": {
+    "EXT-FC-0040": "ARTIFACT_STATED",
+    "EXT-FC-0066": "ARTIFACT_STATED",
+    "EXT-FC-0077": "ARTIFACT_STATED",
+    "EXT-FC-0074": "CLOSED",
+    "EXT-FC-0075": "CLOSED",
+    "EXT-FC-0089": "CLOSED",
+    "EXT-FC-0090": "CLOSED"
+  },
+  "grandfathered_legacy_closed": [
+    "EXT-FC-0074",
+    "EXT-FC-0075",
+    "EXT-FC-0089",
+    "EXT-FC-0090"
+  ],
+  "legacy_grandfather": "Records without lean_judge_schema are accepted only for the seven pre-pin EXT-FC cards above and only at the listed state; no row bytes, certificates, judge files, historical credit or derived files are rewritten. Every new S2 submission requires lean_judge_schema=aml-lean-judge/v2."
+}

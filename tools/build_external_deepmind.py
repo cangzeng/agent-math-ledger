@@ -21,6 +21,11 @@ Usage:
 """
 import copy, hashlib, json, os, re, shutil, sys, tempfile
 
+try:
+    from canons.canon_lf_v1 import normalize as _canon_lf
+except Exception:  # imported from repository root
+    from tools.canons.canon_lf_v1 import normalize as _canon_lf
+
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 ROOT = ARGS[0] if ARGS else '.'
 CHECK = '--check' in sys.argv
@@ -30,6 +35,166 @@ SRC = os.path.join(BASE, 'source-extract.json')
 SUBMISSIONS = os.path.join(ROOT, 'submissions')
 EXPECTED_CARDS = 100
 ALLOWED_FIDELITY = ('strict', 'human-required')
+LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v2'
+CORE_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+LEGACY_LEAN_GRANDFATHER = {
+    'EXT-FC-0040', 'EXT-FC-0066', 'EXT-FC-0077',
+    'EXT-FC-0074', 'EXT-FC-0075', 'EXT-FC-0089', 'EXT-FC-0090',
+}
+PROBE_NAME = '__aml_axiom_probe__.lean'
+AX_DEP_RE = re.compile(r"^\s*'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
+AX_NONE_RE = re.compile(r"^\s*'([^']+)'\s+does not depend on any axioms\s*$")
+HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
+
+
+def _sha_bytes(b):
+    return hashlib.sha256(b or b'').hexdigest()
+
+
+def _sha_canon_file(path):
+    with open(path, 'rb') as f:
+        return _sha_bytes(_canon_lf(f.read()))
+
+
+def _canon_axioms_hash(axioms):
+    return sha(json.dumps(sorted(set(axioms)), ensure_ascii=False, separators=(',', ':')))
+
+
+def _theorem_identifier(pr, target):
+    pat = re.compile(
+        r"^\s*theorem\s+([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)"
+        r"\s*:\s*%s\b" % re.escape(target), re.M)
+    m = pat.search(pr)
+    if not m:
+        return None
+    name = m.group(1)
+    if '.' in name:
+        return name
+    stack = []
+    for line in pr[:m.start()].splitlines():
+        s = line.strip()
+        nm = re.match(r"^namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)\s*$", s)
+        em = re.match(r"^end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$", s)
+        if nm:
+            stack.append(nm.group(1))
+        elif em and stack:
+            if em.group(1):
+                if stack[-1] == em.group(1) or stack[-1].endswith('.' + em.group(1)):
+                    stack.pop()
+            else:
+                stack.pop()
+    return '.'.join(stack + [name]) if stack else name
+
+
+def _probe_bytes(pr, qname):
+    lines = [line for line in pr.splitlines()
+             if not re.match(r"^\s*#print axioms\b", line)]
+    text = '\n'.join(lines).rstrip() + '\n\n#print axioms ' + qname + '\n'
+    return _canon_lf(text.encode('utf-8'))
+
+
+def _aux_sha(sub):
+    entries = []
+    for name in sorted(os.listdir(sub)):
+        p = os.path.join(sub, name)
+        if (name.endswith('.lean') and name not in
+                ('Statement.lean', 'Proof.lean', 'lakefile.lean', PROBE_NAME)
+                and os.path.isfile(p)):
+            entries.append([name, _sha_canon_file(p)])
+    return sha(json.dumps(entries, ensure_ascii=False, separators=(',', ':')))
+
+
+def _parse_axioms_text(text):
+    hits = []
+    for raw in (text or '').splitlines():
+        line = raw.rstrip('\r')
+        m = AX_DEP_RE.match(line)
+        if m:
+            hits.append(sorted(set(x.strip() for x in m.group(2).split(',') if x.strip())))
+            continue
+        m = AX_NONE_RE.match(line)
+        if m:
+            hits.append([])
+    if len(hits) != 1:
+        return None
+    return hits[0]
+
+
+def _validate_v2_pins(judge, rec, st_text, target):
+    """Independently recompute the LEAN-AXIOM-PIN v2 fields from submission bytes."""
+    for k in ('lean_statement_sha256', 'lean_claim_sha256', 'lean_aux_sha256'):
+        if not isinstance(judge.get(k), str) or not HEX64_RE.match(judge.get(k) or ''):
+            return False, 'judge.%s missing or not 64-hex' % k, None
+    st_path = rec.get('statement_path')
+    if _sha_canon_file(st_path) != judge.get('lean_statement_sha256'):
+        return False, 'lean_statement_sha256 mismatch (Statement.lean changed)', None
+    m = re.search(r'^\s*def\s+([A-Za-z_][A-Za-z0-9_\']*)\s*:\s*Prop\s*:=', st_text, re.M)
+    end = st_text.find('#check', m.end())
+    claim = st_text[m.start():(end if end != -1 else len(st_text))].strip()
+    claim_sha = _sha_bytes(_canon_lf(claim.encode('utf-8')))
+    if claim_sha != judge.get('lean_claim_sha256'):
+        return False, 'lean_claim_sha256 mismatch (claim signature drifted)', None
+    sub = os.path.dirname(st_path)
+    if _aux_sha(sub) != judge.get('lean_aux_sha256'):
+        return False, 'lean_aux_sha256 mismatch (helper .lean sources drifted)', None
+    pins = {
+        'lean_judge_schema': LEAN_JUDGE_SCHEMA,
+        'lean_statement_sha256': judge['lean_statement_sha256'],
+        'lean_claim_sha256': judge['lean_claim_sha256'],
+        'lean_aux_sha256': judge['lean_aux_sha256'],
+    }
+    pr_path = os.path.join(sub, 'Proof.lean')
+    closed = judge.get('state') == 'CLOSED'
+    if os.path.isfile(pr_path):
+        pr_text = open(pr_path, encoding='utf-8', errors='replace').read()
+        qname = _theorem_identifier(pr_text, target)
+        if not qname:
+            return False, 'Proof.lean has no theorem for target %s' % target, None
+        if closed or judge.get('lean_proof_sha256'):
+            for k in ('lean_proof_sha256', 'lean_axiom_probe_sha256'):
+                if not isinstance(judge.get(k), str) or not HEX64_RE.match(judge.get(k) or ''):
+                    return False, 'judge.%s missing or not 64-hex' % k, None
+            if _sha_canon_file(pr_path) != judge.get('lean_proof_sha256'):
+                return False, 'lean_proof_sha256 mismatch (Proof.lean changed)', None
+            if _sha_bytes(_probe_bytes(pr_text, qname)) != judge.get('lean_axiom_probe_sha256'):
+                return False, 'lean_axiom_probe_sha256 mismatch (probe input drifted)', None
+            pins.update({
+                'lean_proof_sha256': judge['lean_proof_sha256'],
+                'lean_axiom_probe_sha256': judge['lean_axiom_probe_sha256'],
+            })
+        if closed or judge.get('lean_axioms') is not None:
+            for k in ('lean_axioms_sha256', 'lean_axiom_output_sha256'):
+                if not isinstance(judge.get(k), str) or not HEX64_RE.match(judge.get(k) or ''):
+                    return False, 'judge.%s missing or not 64-hex' % k, None
+            ax = judge.get('lean_axioms')
+            if not isinstance(ax, list) or not all(isinstance(a, str) for a in ax):
+                return False, 'judge.lean_axioms missing or not a string list', None
+            if sorted(ax) != ax or len(set(ax)) != len(ax):
+                return False, 'judge.lean_axioms must be a sorted duplicate-free list', None
+            extra = set(ax) - CORE_AXIOMS
+            if extra:
+                return False, 'judge.lean_axioms outside Lean core three: %s' % ', '.join(sorted(extra)), None
+            if _canon_axioms_hash(ax) != judge.get('lean_axioms_sha256'):
+                return False, 'lean_axioms_sha256 mismatch (canonical axiom set drifted)', None
+            ax_txt = os.path.join(sub, 'axioms.txt')
+            if not os.path.isfile(ax_txt):
+                return False, 'axioms.txt missing for v2 proof', None
+            declared = _parse_axioms_text(open(ax_txt, encoding='utf-8', errors='replace').read())
+            if declared is None or declared != ax:
+                return False, 'axioms.txt disagrees with judge.lean_axioms', None
+            cmd = judge.get('lean_axiom_cmd')
+            if cmd not in ('lake env lean ' + PROBE_NAME, 'lean ' + PROBE_NAME):
+                return False, 'lean_axiom_cmd missing or not a canonical probe command', None
+            pins.update({
+                'lean_axioms': ax,
+                'lean_axioms_sha256': judge['lean_axioms_sha256'],
+                'lean_axiom_output_sha256': judge['lean_axiom_output_sha256'],
+            })
+        elif closed:
+            return False, 'judge.lean_axioms missing for v2 CLOSED record', None
+    elif closed or judge.get('lean_proof_sha256'):
+        return False, 'Proof.lean missing for a v2 CLOSED record', None
+    return True, None, pins
 
 
 def sha(s):
@@ -309,6 +474,23 @@ def _overlay_decision(card, rec):
                        % (declared, computed)), None
     if origin.get('lean_target_sha256') and origin['lean_target_sha256'] != computed:
         return False, 'origin.lean_target_sha256 != recomputed target body hash', None
+    schema = judge.get('lean_judge_schema')
+    pins = None
+    if schema is None:
+        if dirname not in LEGACY_LEAN_GRANDFATHER:
+            return False, ('legacy judge without lean_judge_schema is only grandfathered for '
+                           'the seven pre-pin EXT-FC cards; refused for %s' % dirname), None
+    elif schema == LEAN_JUDGE_SCHEMA:
+        tm = re.search(r'^\s*def\s+([A-Za-z_][A-Za-z0-9_\']*)\s*:\s*Prop\s*:=', st_text, re.M)
+        if not tm:
+            return False, 'Statement.lean has no `def <name> : Prop :=`', None
+        okp, reasonp, pins = _validate_v2_pins(judge, rec, st_text, tm.group(1))
+        if not okp:
+            return False, reasonp, None
+        if state == 'CLOSED' and not (pins or {}).get('lean_axioms_sha256'):
+            return False, 'v2 CLOSED record lacks verified axiom-pin fields', None
+    else:
+        return False, 'unknown lean_judge_schema %r' % schema, None
     if state == 'ARTIFACT_STATED':
         return True, 'ARTIFACT_STATED (S1 only; no closure)', None
     closure = {
@@ -320,6 +502,8 @@ def _overlay_decision(card, rec):
         'judged_at': judge.get('judged_at'),
         'notes': list(judge.get('notes') or []),
     }
+    if pins:
+        closure.update(pins)
     return True, None, closure
 
 
@@ -651,19 +835,25 @@ def poison():
         print('%s  %-46s %s' % ('PASS' if good else 'FAIL', label,
                                  ('refused: ' + errs[0]) if errs else 'ACCEPTED (poison leaked)'))
 
-    # Overlay poison suite T1-T4 plus a positive control, in tempdir fixtures
-    # (never touching submissions/ on disk).
+    # Overlay poison suite T1-T11 plus positive controls, in tempdir fixtures
+    # (never touching submissions/ on disk).  LEAN-AXIOM-PIN v2 is the only
+    # accepted new schema; legacy schema is refused unless grandfathered.
     base_doc = copy.deepcopy(doc)
     base_cards = build_cards(base_doc)
     base_card = base_cards[0]
     good_sha = sha('True')
+    v2_stmt = 'def target : Prop := True\n#check target\n'
+    v2_proof = 'theorem proof : target := by\n  trivial\n'
+    v2_ax = "'proof' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
 
-    def run_overlay(label, *, state='CLOSED', closure_allowed=True,
+    def run_overlay(label, *, schema=LEAN_JUDGE_SCHEMA, state='CLOSED', closure_allowed=True,
                     verified_by='lean', judge_card='EXT-FC-0001',
                     origin_card='EXT-FC-0001', origin_stmt_sha=None,
-                    statement='def target : Prop := True\n#check target\n',
-                    judge_target_sha=None, s1_pass=True, s2_pass=True,
-                    expect_closed=False, expect_stated=False):
+                    statement=v2_stmt, judge_target_sha=None, s1_pass=True, s2_pass=True,
+                    expect_closed=False, expect_stated=False, write_proof=True,
+                    axioms_text=v2_ax, judge_axioms=None, omit_field=None,
+                    tamper_aux=False, tamper_statement_after=False,
+                    tamper_proof_after=False):
         td = tempfile.mkdtemp(prefix='extfc-overlay-poison-')
         try:
             sub = os.path.join(td, 'submissions', base_card['card_id'])
@@ -674,6 +864,16 @@ def poison():
                 'lean_target_sha256': good_sha,
                 'submitter': 'david8881818',
             }
+            st_path = os.path.join(sub, 'Statement.lean')
+            pr_path = os.path.join(sub, 'Proof.lean')
+            ax_path = os.path.join(sub, 'axioms.txt')
+            with open(st_path, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(statement)
+            if write_proof:
+                with open(pr_path, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(v2_proof)
+                with open(ax_path, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(axioms_text)
             judge = {
                 'card_id': judge_card,
                 'submission': 'EXT-FC-0001',
@@ -686,14 +886,44 @@ def poison():
                 'lean_target_sha256': good_sha if judge_target_sha is None else judge_target_sha,
                 'judged_at': '2026-12-20T09:14:18+08:00',
             }
+            if schema is not None:
+                judge['lean_judge_schema'] = schema
+            if schema == LEAN_JUDGE_SCHEMA:
+                m = re.search(r'^\s*def\s+([A-Za-z_][A-Za-z0-9_\']*)\s*:\s*Prop\s*:=', statement, re.M)
+                if m:
+                    judge['lean_statement_sha256'] = _sha_canon_file(st_path)
+                    end = statement.find('#check', m.end())
+                    claim = statement[m.start():(end if end != -1 else len(statement))].strip()
+                    judge['lean_claim_sha256'] = _sha_bytes(_canon_lf(claim.encode('utf-8')))
+                    judge['lean_aux_sha256'] = _aux_sha(sub)
+                if write_proof:
+                    judge['lean_proof_sha256'] = _sha_canon_file(pr_path)
+                    qname = _theorem_identifier(v2_proof, 'target') or 'proof'
+                    judge['lean_axiom_probe_sha256'] = _sha_bytes(_probe_bytes(v2_proof, qname))
+                    ax = sorted(set(judge_axioms if judge_axioms is not None else
+                                    ['propext', 'Classical.choice', 'Quot.sound']))
+                    judge['lean_axioms'] = ax
+                    judge['lean_axioms_sha256'] = _canon_axioms_hash(ax)
+                    judge['lean_axiom_output_sha256'] = sha(
+                        "'proof' depends on axioms: [propext, Classical.choice, Quot.sound]")
+                    judge['lean_axiom_cmd'] = 'lean ' + PROBE_NAME
+            if omit_field:
+                judge.pop(omit_field, None)
+            if tamper_aux:
+                with open(os.path.join(sub, 'Defs.lean'), 'w', encoding='utf-8', newline='\n') as f:
+                    f.write('def helper : Prop := True\n')
+            if tamper_statement_after:
+                with open(st_path, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write('-- changed after judge\n' + statement)
+            if tamper_proof_after:
+                with open(pr_path, 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(v2_proof + '-- changed after judge\n')
             with open(os.path.join(sub, 'origin.json'), 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(origin, f, ensure_ascii=False, indent=2)
                 f.write('\n')
             with open(os.path.join(sub, 'judge.json'), 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(judge, f, ensure_ascii=False, indent=2)
                 f.write('\n')
-            with open(os.path.join(sub, 'Statement.lean'), 'w', encoding='utf-8', newline='\n') as f:
-                f.write(statement)
             cards = build_cards(copy.deepcopy(base_doc))
             apply_overlays(cards, load_overlays(td))
             got = cards[0]
@@ -718,6 +948,13 @@ def poison():
         ('T2 overlay card_id mismatch', dict(judge_card='EXT-FC-0002'), False, 'card_id'),
         ('T3 Statement target hash drift', dict(statement='def target : Prop := False\n#check target\n'), False, 'lean_target_sha256'),
         ('T4 origin statement_sha256 rewritten', dict(origin_stmt_sha='0' * 64), False, 'statement_sha256'),
+        ('T5 legacy schema non-grandfathered refused', dict(schema=None), False, 'legacy'),
+        ('T6 v2 Statement file drift', dict(tamper_statement_after=True), False, 'lean_statement_sha256'),
+        ('T7 v2 helper Defs.lean drift', dict(tamper_aux=True), False, 'lean_aux_sha256'),
+        ('T8 v2 axiom outside core', dict(judge_axioms=['propext', 'sorryAx']), False, 'core three'),
+        ('T9 v2 axioms.txt disagrees', dict(axioms_text="'proof' depends on axioms: [propext]\n"), False, 'disagrees'),
+        ('T10 v2 missing claim hash', dict(omit_field='lean_claim_sha256'), False, 'lean_claim_sha256'),
+        ('T11 v2 Proof.lean drift', dict(tamper_proof_after=True), False, 'lean_proof_sha256'),
     ]
     for label, kw, expect_closed, needle in overlay_cases:
         good, got = run_overlay(label, expect_closed=expect_closed, **kw)
@@ -725,17 +962,17 @@ def poison():
         why = got.get('state'), got.get('overlay_refusal')
         print('%s  %-46s %s' % ('PASS' if good else 'FAIL', label,
                                  'state=%s refusal=%s' % why))
-    good, got = run_overlay('positive control: valid lean overlay closes',
+    good, got = run_overlay('positive control: valid v2 lean overlay closes',
                             expect_closed=True)
     ok = ok and good
     print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
-                             'positive control: valid lean overlay closes',
+                             'positive control: valid v2 lean overlay closes',
                              'state=%s verified_by=%s' % (got.get('state'),
                                                           (got.get('closure') or {}).get('verified_by'))))
     good, got = run_overlay('positive control: clean ARTIFACT_STATED lands stated',
                             state='ARTIFACT_STATED', closure_allowed=False,
                             verified_by='structure-only', s2_pass=False,
-                            expect_stated=True)
+                            write_proof=False, expect_stated=True)
     ok = ok and good
     print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
                              'positive control: clean ARTIFACT_STATED lands stated',
@@ -744,7 +981,8 @@ def poison():
                                 bool(got.get('closure')), got.get('overlay_refusal'))))
     good, got = run_overlay('poison: ARTIFACT_STATED with closure_allowed=true refused',
                             state='ARTIFACT_STATED', closure_allowed=True,
-                            verified_by='structure-only', s2_pass=False)
+                            verified_by='structure-only', s2_pass=False,
+                            write_proof=False)
     ok = ok and good
     print('%s  %-46s %s' % ('PASS' if good else 'FAIL',
                              'poison: ARTIFACT_STATED with closure_allowed=true refused',
