@@ -42,9 +42,10 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed   # unchange
   a row, never changes a tier, and never creates a receipt. Related actors are zeroed
   under Art.9 (`t2_credit_zeroed_art9`).
 - Ranking: `total_score` desc → `weighted_credit` desc → `rows_closed` desc → `actor` asc.
-  The table and stacked bar chart expose `total`, `closure`, and `T2 drafts` separately;
-  the cumulative-day chart remains closure-only because T2 drafts have no closure
-  timestamp.
+  The table and stacked bar chart expose `total`, `closure`, and `T2 drafts` separately.
+  The cumulative-day chart plots total contribution (closure + T2 drafts + work credit),
+  not closure only: T2 dates come from `data/t2-credit-dates.json` (first commit that added
+  the pinned artifact) and work entries use their `recorded_at`.
 - Seed entries at 2026-12-27: 15 landed deliverables, `t2_credit_total=68.0`
   (david8881818 2.0 / 1 data artifact; hong9great 36.0 / 6 research definitions;
   oliver6661818 2.0 / 1 data artifact; tinitbig 28.0 / 7 drafts). `total_credit` stays
@@ -98,15 +99,17 @@ same LEADERBOARD block:
 
 - numeric columns right-aligned with tabular figures; rank-1 row emphasised; per-actor
   row anchors (`#david8881818`, `#zambodotdev`, …) so a row can be quoted or linked;
-- two static inline SVG charts (restored/added 2026-12-27): a **credit-by-actor bar
-  chart** in rank order (bar length = `weighted_credit`; zero-credit rows remain visible)
-  and a **cumulative credit-history step chart** by UTC day, drawn from the
-  closure-event timestamps already read out of `rows/` and the EXT-FC cards (one step
-  line per credited actor; every point tooltipped date → cumulative). A
-  `closure_receipt` in `data/external-receipts.json` must carry a date equal to the
-  actor's first closure day — the generator refuses otherwise. The per-day points
-  (`date +delta → cumulative`) are printed under the chart so they can be read against
-  the receipts file;
+- two static inline SVG charts (restored/added 2026-12-27): a **total-score bar chart**
+  in rank order (bar length = `total_score`, stacked closure + T2 drafts + work credit;
+  zero-credit rows remain visible) and a **cumulative total-contribution step chart** by
+  UTC day, summing all three components (math/physics/falsification closures, EXT-FC S2,
+  T2 drafts, and work entries). Dates: closure timestamps; work `recorded_at`; T2
+  first-commit date from `data/t2-credit-dates.json`. One step line per credited actor;
+  every point tooltipped date → cumulative; the generator refuses an undated contribution
+  or any per-actor cumulative total that does not equal `total_score`. A
+  `closure_receipt` in `data/external-receipts.json` must carry a date equal to one of
+  the actor's closure days. The per-day points (`date +delta → cumulative`) are printed
+  under the chart so they can be read against the ledgers;
 - CSS-only dark mode via `@media (prefers-color-scheme: dark)`.
 
 Forbidden in this layer (any one reverts the chrome): JavaScript of any kind, counters

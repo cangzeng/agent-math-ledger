@@ -61,6 +61,7 @@ KEYS_REL = "data/keys-registry.json"
 RECEIPTS_REL = "data/external-receipts.json"
 REJECTIONS_REL = "data/external-rejections.json"
 T2_LEDGER_REL = "data/t2-credit-ledger.json"
+T2_DATES_REL = "data/t2-credit-dates.json"
 GLOBAL_LEDGER_REL = "data/global-credit-ledger.json"
 POLICY_REL = "data/refutation-policy.json"
 EXTFC_CARDS_REL = "external-deepmind/cards.json"
@@ -589,6 +590,36 @@ def load_program_refs(root):
     return entries
 
 
+def load_t2_dates(root, t2_entries):
+    """Map T2 entry_id -> UTC date from the first commit that added its artifact."""
+    path = os.path.join(root, *T2_DATES_REL.split("/"))
+    if not os.path.isfile(path):
+        fail("missing %s (T2 draft dates for the cumulative contribution chart)" % T2_DATES_REL)
+    doc = load_json(path)
+    if doc.get("schema") != "aml-t2-credit-dates/v1":
+        fail("%s schema must be aml-t2-credit-dates/v1" % T2_DATES_REL)
+    raw = doc.get("entries")
+    if not isinstance(raw, list):
+        fail("%s entries must be a list" % T2_DATES_REL)
+    by_id = {}
+    for e in raw:
+        eid = e.get("entry_id")
+        ds = e.get("recorded_at")
+        if not isinstance(eid, str) or not eid or eid in by_id:
+            fail("%s missing or duplicate entry_id %r" % (T2_DATES_REL, eid))
+        try:
+            datetime.date.fromisoformat(str(ds))
+        except ValueError:
+            fail("%s invalid recorded_at %r for %s" % (T2_DATES_REL, ds, eid))
+        by_id[eid] = str(ds)
+    want = {e["entry_id"] for e in t2_entries}
+    if set(by_id) != want:
+        fail("%s entry_ids do not match %s (missing=%r extra=%r)"
+             % (T2_DATES_REL, T2_LEDGER_REL,
+                sorted(want - set(by_id)), sorted(set(by_id) - want)))
+    return by_id
+
+
 def compute(root, tag):
     out, parsed, totals = run_checker(root, tag)
     demand_total = totals["EXTERNAL DEMAND TOTAL"]
@@ -601,6 +632,7 @@ def compute(root, tag):
     rej_doc = load_json(os.path.join(root, REJECTIONS_REL))
     policy_doc = load_json(os.path.join(root, POLICY_REL))
     t2_ledger_doc, t2_entries, t2_total_entries = t2_credit_check.load_ledger(root, keys_doc)
+    t2_dates = load_t2_dates(root, t2_entries)
     global_doc = global_credit_check.load_ledger(root)
     try:
         global_credit_check.validate(global_doc)
@@ -740,7 +772,7 @@ def compute(root, tag):
             "work_entries": work_entries, "work_credit": work_credit,
             "work_zeroed": work_zeroed, "work_ledger_total": work_ledger_total,
             "t2_entries": t2_entries, "t2_credit": t2_credit,
-            "t2_ledger_doc": t2_ledger_doc, "total_score": total_score,
+            "t2_ledger_doc": t2_ledger_doc, "t2_dates": t2_dates, "total_score": total_score,
             "global_doc": global_doc,
             "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc,
             "rejections_doc": rej_doc, "state_counts": row_state_counts(root)}
@@ -935,51 +967,74 @@ def _sort_ts(ts):
 
 
 def credit_series(res):
-    """actor -> [(utc_date, cumulative Decimal)] from all closure facts (math + physics/falsification)."""
+    """actor -> [(utc_date, cumulative Decimal)] for total contribution.
+
+    Includes closure facts (math + physics/falsification), T2 draft credit and
+    work credit.  Dates: closure timestamps; work `recorded_at`; T2 artifact
+    first-commit date from data/t2-credit-dates.json.
+    """
     buckets = res["buckets"]
     daily = {}
-    cross_facts = [
-        {"agent": e["actor"], "weight": Decimal(str(e["weight"])),
-         "timestamp": e.get("closed_at")}
-        for e in res.get("cross_closure_entries", [])
-    ]
-    for f in list(res["facts"]) + list(res.get("ext_facts", [])) + cross_facts:
-        b = buckets.get(f["agent"])
+    closure_days = {}
+
+    def add(actor, timestamp, weight, is_closure=False):
+        b = buckets.get(actor)
         if b is None or b["related"]:
-            continue
-        d = _parse_ts(f.get("timestamp"))
+            return
+        d = _parse_ts(timestamp)
         if d is None:
-            continue
+            fail("undated contribution for %s (timestamp=%r)" % (actor, timestamp))
         day = d.date()
-        acc = daily.setdefault(f["agent"], {})
-        acc[day] = acc.get(day, Decimal(0)) + f["weight"]
+        acc = daily.setdefault(actor, {})
+        acc[day] = acc.get(day, Decimal(0)) + Decimal(str(weight))
+        if is_closure:
+            closure_days.setdefault(actor, set()).add(day)
+
+    for f in list(res["facts"]) + list(res.get("ext_facts", [])):
+        add(f["agent"], f.get("timestamp"), f["weight"], is_closure=True)
+    for e in res.get("cross_closure_entries", []):
+        add(e["actor"], e.get("closed_at"), e["weight"], is_closure=True)
+    t2_dates = res.get("t2_dates") or {}
+    for e in res.get("t2_entries", []):
+        ds = t2_dates.get(e["entry_id"])
+        if ds is None:
+            fail("T2 entry %s has no dated record in %s" % (e["entry_id"], T2_DATES_REL))
+        add(e["actor"], ds + "T00:00:00Z", e["weight"])
+    for e in res.get("work_entries", []):
+        add(e["actor"], e.get("recorded_at"), e["weight"])
+
     series = {}
-    for actor in [r["actor"] for r in res["doc"]["rows"]]:      # rank order
+    for row in res["doc"]["rows"]:      # rank order
+        actor = row["actor"]
+        if row.get("related_actor"):
+            continue
+        want = Decimal(str(row["total_score"]))
         if actor not in daily:
+            if want > 0:
+                fail("credit history missing for %s (total_score %s)" % (actor, want))
             continue
         cum, pts = Decimal(0), []
         for day in sorted(daily[actor]):
             cum += daily[actor][day]
             pts.append((day, cum))
-        if cum <= 0:
-            continue
-        if cum != buckets[actor]["credit"]:
-            fail("credit history does not sum to total_closure_credit for %s (%s != %s)"
-                 % (actor, cum, buckets[actor]["credit"]))
-        series[actor] = pts
+        if cum != want:
+            fail("total contribution history does not sum to total_score for %s (%s != %s)"
+                 % (actor, cum, want))
+        if cum > 0:
+            series[actor] = pts
     # reconcile: a closure_receipt's recorded date must be a day the actor actually closed
     for e in res.get("receipts_doc", {}).get("receipts", []):
         if e.get("kind") != "closure_receipt":
             continue
         actor = e.get("actor")
-        if actor in series:
-            try:
-                rd = datetime.date.fromisoformat(str(e.get("recorded_at")))
-            except ValueError:
-                continue
-            if rd != series[actor][0][0]:
-                fail("receipt date %s does not match first closure day %s for %s"
-                     % (rd, series[actor][0][0], actor))
+        if actor not in series:
+            continue
+        try:
+            rd = datetime.date.fromisoformat(str(e.get("recorded_at")))
+        except ValueError:
+            continue
+        if rd not in closure_days.get(actor, set()):
+            fail("receipt date %s does not match a closure day for %s" % (rd, actor))
     return series
 
 
@@ -1046,7 +1101,9 @@ def credit_history_svg(res, series):
     dates = sorted({d for pts in series.values() for d, _ in pts})
     dmin, dmax = dates[0], dates[-1]
     span = max(1, (dmax - dmin).days)
-    ymax = res["total"] or Decimal(1)
+    ymax = max([pts[-1][1] for pts in series.values()] + [Decimal(1)])
+    if ymax <= 0:
+        ymax = Decimal(1)
 
     def X(d):
         return L + (d - dmin).days / span * pw
@@ -1055,7 +1112,7 @@ def credit_history_svg(res, series):
         return T + (1 - float(v) / float(ymax)) * ph
 
     s = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
-         'aria-label="cumulative closure credit (math + physics/falsification) by UTC day '
+         'aria-label="cumulative total contribution (closure + T2 drafts + work credit) by UTC day '
          '(static SVG, no script)">'
          % (W, H, W, H)]
     for v in (Decimal(0), ymax / 2, ymax):
@@ -1109,8 +1166,8 @@ def series_legend(res, series):
                    '<b>%s</b>: %s</div>' % (col, esc(actor), esc(" · ".join(parts))))
     zero = [r["actor"] for r in res["doc"]["rows"] if r["actor"] not in series]
     if zero:
-        out.append('<div class="lb-legend">Not plotted (0.0 closure credit; T2/work-only actors may '
-                   'hold draft or work credit): %s</div>'
+        out.append('<div class="lb-legend">Not plotted (0.0 total after Art.9 or no dated '
+                   'credit): %s</div>'
                    % esc(", ".join(zero)))
     return "\n".join(out)
 
@@ -1125,14 +1182,14 @@ def render_charts(res):
                  '(blue) and work credit (violet). Rank order. Refuted flags and receipt links '
                  'remain in the table below.</p></div>')
     if series:
-        parts.append('<div class="lb-chart"><h3>Cumulative closure credit by UTC day (math + physics/falsification)</h3>')
+        parts.append('<div class="lb-chart"><h3>Cumulative total contribution by UTC day — closure + T2 drafts + work credit</h3>')
         parts.append(credit_history_svg(res, series))
         parts.append(series_legend(res, series))
-        parts.append('<p class="lb-chart-note">Static inline SVG, zero JavaScript; drawn from the '
-                     'same closure timestamps the checker weighed (math closures + physics '
-                     'closures in the global credit ledger). Dates are UTC day labels. '
-                     'T2 draft credit and work credit have no closure timestamp and are not '
-                     'plotted here.</p></div>')
+        parts.append('<p class="lb-chart-note">Static inline SVG, zero JavaScript. Curves use the '
+                     'same components as total_score: closure credit (math + physics/falsification), '
+                     'T2 draft credit and work credit. Dates: closure timestamps; work entries '
+                     'recorded_at; T2 first-commit date of the pinned artifact. Dates are UTC day '
+                     'labels.</p></div>')
     parts.append('</div>')
     return "\n".join(parts)
 
