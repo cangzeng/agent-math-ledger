@@ -1,0 +1,47 @@
+{
+  "schema": "aml-t2-data-submission/v1",
+  "action_id": "T2-ACT-ROW-2026-0001-O1",
+  "card_id": "ROW-2026-0001/O1",
+  "author": {
+    "github_account": "david8881818"
+  },
+  "summary": "Odlyzko's table of the first 100000 nontrivial zeros of the Riemann zeta function, captured twice on 2026-12-27 eleven seconds apart with byte-identical sha256, plus the raw HTTP response headers of both captures. The slot obliges an independently verified artifact address whose timestamp agrees with the declaration: this submission records the URL, HTTP 200, Content-Length 1800000, the server-side Last-Modified of 1998-03-18 and ETag, and two matching sha256 readings, so the address and its dating can be re-checked without trusting any prose here.",
+  "provenance": {
+    "source_url": "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1",
+    "source_file": "zeta_tables/zeros1",
+    "retrieved_at": "2026-12-27T01:30:11Z",
+    "locator": "whole file, 100000 lines, largest ~1.8 MB text table served by the author's page; line n holds Im(rho_n) for the n-th nontrivial zero in increasing order, and lines 1-5 read 14.134725142, 21.022039639, 25.010857580, 30.424876126, 32.935061588",
+    "http_status": 200,
+    "content_length": 1800000,
+    "last_modified": "Wed, 18 Mar 1998 11:30:55 GMT",
+    "etag": "\"1b7740-329a6a5e9b9c0\"",
+    "captures": [
+      {
+        "at": "2026-12-27T01:30:11Z",
+        "bytes": 1800000,
+        "sha256": "3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632"
+      },
+      {
+        "at": "2026-12-27T01:30:15Z",
+        "bytes": 1800000,
+        "sha256": "3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "zeros1.txt",
+      "sha256": "3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632"
+    },
+    {
+      "path": "http-headers.txt",
+      "sha256": "a6598de92567600766af46ea9617814a258a9c42362d407184c7b2599ddb4129"
+    }
+  ],
+  "limitations": [
+    "This is a numerical table, not a proof of the Riemann Hypothesis: every listed entry is consistent with Re(s)=1/2 and none establishes it. The obligation satisfied here is the address/timestamp check, not the proposition.",
+    "The artifact is a single-author page last modified in 1998; it is stable in practice but is not an archived DOI and could in principle be withdrawn. The two captures plus the ETag are what make today's reading checkable, not a promise about tomorrow.",
+    "Last-Modified is the server's claim. What is independently verifiable is that two captures eleven seconds apart returned identical bytes and identical ETag under the same Last-Modified.",
+    "Shape check only: DATA_SUBMISSION_WELL_FORMED is not acceptance, not a receipt, and not a tier change."
+  ]
+}
