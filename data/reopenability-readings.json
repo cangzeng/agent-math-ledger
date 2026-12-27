@@ -1,0 +1,124 @@
+{
+  "schema": "aml-reopenability-readings/v1",
+  "derived_only": true,
+  "exchangeable": false,
+  "settles_nothing": true,
+  "source": "https://github.com/cangzeng/agent-math-ledger",
+  "as_of": "2026-12-25T01:40:52Z",
+  "scope": "agent-math-ledger rows plus registered external receipts, rejections, claim events, repair-log, and withdrawals",
+  "counts": {
+    "closed_rows": 25,
+    "states": {
+      "VERIFIED": 24,
+      "FALSIFIED": 1
+    },
+    "reopened_after_closure_rows": 0,
+    "closed_row_ids": [
+      "ROW-2026-0006",
+      "ROW-2026-0017",
+      "ROW-2026-0018",
+      "ROW-2026-0104",
+      "ROW-2026-0130",
+      "ROW-2026-0131",
+      "ROW-2026-0194",
+      "ROW-2026-0195",
+      "ROW-2026-0221",
+      "ROW-2026-0222",
+      "ROW-2026-0243",
+      "ROW-2026-0244",
+      "ROW-2026-0251",
+      "ROW-2026-0252",
+      "ROW-2026-0253",
+      "ROW-2026-0254",
+      "ROW-2026-0255",
+      "ROW-2026-0256",
+      "ROW-2026-0257",
+      "ROW-2026-0260",
+      "ROW-2026-0264",
+      "ROW-2026-0265",
+      "ROW-2026-0266",
+      "ROW-2026-0267",
+      "ROW-2026-0268"
+    ],
+    "reopened_row_ids": []
+  },
+  "metrics": {
+    "defect_to_fix_latency": {
+      "status": "UNMEASURED",
+      "value_days": null,
+      "unit": "days",
+      "aggregate": "median",
+      "n_paired": 0,
+      "required_fields": [
+        "defect_id",
+        "defect_opened_at",
+        "defect_repaired_at"
+      ],
+      "source_counts": {
+        "repair_log_entries": 2,
+        "repair_log_with_paired_timestamps": 0,
+        "withdrawal_entries": 4,
+        "withdrawal_with_paired_timestamps": 0
+      },
+      "reason": "repair-log entries carry repaired_at without opened_at and withdrawals carry round/verdict without paired timestamps; no latency is inferred from unpaired records."
+    },
+    "independent_reproduction_rate": {
+      "status": "MEASURED",
+      "numerator": 1,
+      "denominator": 25,
+      "rate": 0.04,
+      "unit": "ratio",
+      "definition": "data/external-receipts.json receipts with kind=reproduction and ledger=agent-math-ledger divided by closed rows; a registered receipt count, not a fresh independence audit",
+      "reproduction_receipts_total_all_ledgers": 4,
+      "reproduction_receipts_in_scope": 1,
+      "reproduction_receipts_by_ledger": {
+        "agent-math-ledger": 1,
+        "agent-physics-ledger": 2,
+        "falsification-ledger": 1
+      },
+      "actors": [
+        "oliver6661818"
+      ]
+    },
+    "reopen_rate_after_closure": {
+      "status": "MEASURED",
+      "numerator": 0,
+      "denominator": 25,
+      "rate": 0.0,
+      "unit": "ratio",
+      "definition": "distinct closed rows with at least one VERIFIED -> FALSIFIED state_transition divided by closed rows",
+      "reopened_rows": []
+    },
+    "negative_results_line": {
+      "status": "MEASURED",
+      "gate_rejections": 5,
+      "gate_rejections_by_state": {
+        "closed, not merged": 5
+      },
+      "claim_negative_events": 4,
+      "claim_event_types": {
+        "AMBIGUITY_FOUND": 4
+      },
+      "empty_hunt_register": {
+        "status": "UNMEASURED",
+        "value": null,
+        "reason": "no structured hunt-outcome register exists; rejected submissions and claim events are not counted as empty hunts"
+      }
+    }
+  },
+  "invariants": [
+    "Read-only derived view; owns no data and changes no row, closure, credit, tier, or receipt.",
+    "No closure expiry or reopenability rule is enacted here; closure permanence remains governed by v0.3.",
+    "UNMEASURED is never rendered as zero when required paired inputs do not exist."
+  ],
+  "provenance": {
+    "inputs": {
+      "external_receipts_sha256": "971ff9a682e824f4e49de67592063f95a8b12142f35592c0c46a0ee53ef0ae96",
+      "external_rejections_sha256": "1d5fb02514b49f9c10eb29c39cebf2e4d13e3a05fd9e0cbf2e0173522e2a979a",
+      "claim_events_sha256": "07faea4be84c2a6a693cd18c95aebbecea30c572f827962ab86725651cf6f2d8",
+      "repair_log_sha256": "919f221725aa4493ab95a69fe9df1005d7623a3df5859723e86de1525ccda485",
+      "withdrawals_sha256": "5ba8887ff726a0349ab03c34cf56f428c702453c619bdbc0089e34a6ba640fa1"
+    },
+    "tool": "tools/reopenability_readings.py"
+  }
+}
