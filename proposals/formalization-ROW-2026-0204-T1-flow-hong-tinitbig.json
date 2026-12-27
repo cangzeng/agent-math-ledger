@@ -1,0 +1,79 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0204-T1-flow-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0204",
+    "slot_id": "T1-flow",
+    "obligation_quote": "Determine the long-term behaviour of the Laplacian flow away from torsion-free structures.",
+    "obligation_sha256": "25640b501177f618fc94a9ae838a5122ee2cba1cc7f656406fb3ecf47dc60efc"
+  },
+  "candidate_definition": {
+    "formal_language": "Research-contract language for geometric flows: a long-term-behavior deliverable is one of three branches - a CLASSIFICATION (the behavior types are enumerated with deciding criteria), a SINGULARITY EXHIBIT (a finite-time singularity of a named type is constructed or shown to form from stated initial data), or a DICHOTOMY THEOREM (every flow in a declared class lands in one of two named behavior types, with the deciding criterion machine-checkable).",
+    "statement": "The slot asks for the long-term behavior of the Laplacian flow (of G2 structures) away from torsion-free structures. 'Determine' is fixed to a three-branch contract. (B1) CLASSIFICATION: a finite list of behavior types is declared - candidates: convergence to a torsion-free structure at infinite time (with rate), infinite-time existence with no convergence (with the obstruction exhibited), finite-time singularity of a named type (type I / type IIa / type IIb in the Lotay-Wei blow-up taxonomy, or a registered successor), or collapse to a lower-dimensional or degenerate geometry - together with a deciding criterion that maps any given flow in the declared class to exactly one type, and the criterion is checkable from the flow's own data (curvature integrals, torsion norms, rescaling limits) without external appeal. (B2) SINGULARITY EXHIBIT: an explicit initial G2 structure in the stated class is shown to form a finite-time singularity, with the blow-up rate class and the rescaling limit (if any) determined; the exhibit includes the analytic skeleton (apriori estimates used, where they fail) so the singularity is auditable. (B3) DICHOTOMY: for a declared class, every flow either exists for infinite time with a named asymptotic profile, or forms a finite-time singularity of a named type, and the boundary between the cases is stated as a checkable condition on the initial data. Each branch carries its declared class (how far 'away from torsion-free' the initial data may be: torsion norm bounds, Sobolev regularity, volume-normalization conventions) frozen from the volume.",
+    "domain_and_quantifiers": "Universal over flows in the declared initial-data class: the branch's claim applies to each (classification: each flow has exactly one type; dichotomy: each flow lands in exactly one side). Existential per singularity claim: the forming singularity is exhibited with its blow-up data, not asserted. Universal over checkers: the deciding criterion replays from the flow's recorded data (pinned norms, integrals, rescaling sequences) with digests that recompute.",
+    "encoding": "class_declaration: {torsion_bound, regularity, normalization, volume_ref, class_sha256}; B1: {behavior_types: [{name, deciding_criterion, criterion_check_ref}], completeness_proof_ref}; B2: {initial_data: {construction, data_sha256}, singularity: {formation_proof_ref, blowup_class, rescaling_limit, analytic_skeleton_ref}}; B3: {asymptotic_profile, singularity_type, boundary_condition: {statement, check_ref}, proof_ref}; digest binds branch and components.",
+    "decision_interface": {
+      "input": "the branch (B1/B2/B3) with components, against the frozen class declaration",
+      "verdict_conditions": [
+        "class declaration parses against the volume's conventions and its hash recomputes; 'away from torsion-free' is quantified, not gestured at",
+        "B1: every flow in the class is assigned exactly one type by the deciding criterion; the criterion checks from recorded flow data; completeness is proved, not sampled",
+        "B2: the initial data is explicit and its digest recomputes; the formation proof is complete; the blow-up class is named and the analytic skeleton lists every estimate used and where it fails",
+        "B3: both sides and the boundary condition are stated; the boundary condition is checkable on initial data alone; the proof covers the whole declared class",
+        "cross-branch consistency: no two branches claimed for the same row without a refutation event against the first"
+      ],
+      "rejection_conditions": [
+        "class declaration unquantified (no torsion bound or regularity stated) or hash mismatch",
+        "B1 with a deciding criterion that appeals to information not recorded from the flow, or completeness by example",
+        "B2 with non-explicit initial data, unnamed blow-up class, or missing analytic skeleton",
+        "B3 with an uncheckable boundary condition, or a class the proof does not cover",
+        "digest mismatch, or opposite-branch claim without refutation event"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0204",
+      "locator": "protocol_slots[T1-flow]; proposition_registration anchors volume A §8 Boundary 2"
+    }
+  ],
+  "formalization_motivation": "'Determine the long-term behavior' is a programmatic instruction, and programmatic slots fail when 'determine' is left to taste. Fixing three branches with a frozen class declaration forces two discipline wins: the initial-data class is quantified (how far away from torsion-free is a number, not a mood), and each branch's central claim is checkable from recorded flow data - so a future refutation knows exactly which recorded object to attack.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior 'long-term behavior' claim without a quantified initial-data class or without named behavior types cannot be replayed under this contract and would need re-issue in the matching branch."
+    ],
+    "assessment": "No flow deliverables exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which torsion quantity bounds 'away from torsion-free' (full torsion tensor vs divergence-free part vs a scalar norm).",
+      "handling": "Declared per deliverable in class_declaration with the volume's conventions cited; competing classes coexist keyed by class hash.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Blow-up taxonomy version (Lotay-Wei classes vs successors).",
+      "handling": "The taxonomy used is named and referenced; a successor taxonomy is a registered amendment, and the deliverable states which taxonomy its blow-up class belongs to.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Volume normalization under the flow (Laplacian flow preserves volume; rescaled variants do not).",
+      "handling": "The normalization convention is part of the frozen class declaration; two conventions are two classes, not contradictory claims.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "B1 is refuted by exhibiting a flow in the class the criterion mis-types or leaves unassigned. B2 is refuted by showing the exhibited initial data's singularity formation proof has a gap, or its blow-up class is wrong. B3 is refuted by exhibiting a flow crossing the boundary condition or lying in neither side. Each refutation is priced the same as the corresponding proof under the row's rules, and an overturned branch closes by reversal event with both records kept.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
