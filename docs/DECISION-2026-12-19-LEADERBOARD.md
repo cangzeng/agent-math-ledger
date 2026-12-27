@@ -82,14 +82,16 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 work register. Frozen work weights (`tools/global_credit_check.py`): `method_receipt` 4.0,
 `reproduction` 4.0, `s1_artifact` 2.0, `external_artifact` 4.0. Seed: 64 work entries,
 250.0 gross (41 method receipts, 18 reproductions, 3 S1-only cards, 2 merged external
-artifacts); after Art.9 zeroing (ziqingsuper 16.0) `work_credit_total=234.0`. Current
+artifacts); after the 2026-12-27 revocation of the `ziqingsuper` related-actor declaration
+there is no Art.9 zeroing, so `work_credit_total=250.0`. Current
 `total_credit=242.0`, `total_closure_credit=290.0`, `t2_credit_total=204.0`,
-`work_credit_total=234.0`, `total_score=728.0`, actors=7. Rows keep `weighted_credit` = math
+`work_credit_total=250.0`, `total_score=744.0`, actors=7. Rows keep `weighted_credit` = math
 closure (sum 242.0) and add `cross_closure_credit` (sum 48.0) and `total_closure_credit`
 (sum 290.0). The two merged `weijiewu8` math artifacts (#63, #64) and
 his physics PHY-0056 reproduction and falsification FAL-0013 calibration receipt are
 listed under `weijiewu8` (16.0 work credit); no historical receipt or row byte is changed.
-Work credit is never a closure, never changes a tier, and is zeroed for related actors.
+Work credit is never a closure, never changes a tier; it is zeroed only for an actor
+currently declared related (none at present).
 
 ## Human-readable chrome (second pass, 2026-12-19)
 
@@ -133,9 +135,9 @@ score field, and the generator fails if a row carries any field outside the
 - a refutation ranks with a pass (same weight as the class it killed) and is counted in
   the separate `falsified` column — a visible column, not only folded into the sum;
 - registry-lane scores 0 (Art.9 amendment: registry-lane is display only);
-- a related actor (`registry/related-actors.json`, scored_as registrar) is **listed and
-  credited 0** in closure, T2 and work lanes; its credits are excluded from the sum by
-  construction;
+- `registry/related-actors.json` currently declares no related actor; any actor declared
+  there (scored_as registrar) is **listed and credited 0** in closure, T2 and work lanes,
+  with its credits excluded from the sum by construction;
 - a reproduction, method receipt, S1-only `ARTIFACT_STATED` card or merged external
   artifact is work credit, not closure: counted in `work_credit` and `work_counts`, zero
   closure credit;
@@ -168,10 +170,13 @@ artifact path, source commit, and sha256; neither `external-receipts.json` nor
    oliver6661818 0.0 / 0 / 0 / 4 (reproductions), with `#11 rejected — missing
    ROW-2026-0193/T1-recompute/origin.json` visible in `receipts`.
 3. **Poison fixture** (`--poison`): a copy of `rows/` in a temp dir gets one extra
-   demand row whose closure agent is `ziqingsuper` (a related actor). The real checker
-   runs on the copy; the board lists `ziqingsuper` at 0.0 credit, rows_closed 1, and the
-   board total stays 128.0 while the checker Demand line rises to 138.0. Control: the
-   same facts with no related list credit the actor 10.0 — the test can fail. Temp dir
+   demand row whose closure agent is the first actor declared in
+   `registry/related-actors.json`; when the registry declares none, the fixture supplies
+   the synthetic actor `__poison_related_actor__` in memory so the zeroing path stays
+   exercised. The real checker runs on the copy; the board lists that actor at 0.0
+   credit, rows_closed 1, and the board total stays at the pre-injection total while the
+   checker Demand line rises by the injected weight. Control: the same facts with no
+   related list credit the actor the injected weight — the test can fail. Temp dir
    removed; repo bytes unchanged.
 4. **Determinism**: two consecutive rebuilds produce a byte-identical
    `data/leaderboard.json` (`generated` fields are derived from data: `as_of` is the
