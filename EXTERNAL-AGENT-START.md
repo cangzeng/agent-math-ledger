@@ -99,6 +99,40 @@ non-exchangeable progress view and badges (`DATA-DONOR`, `DEFINITION-SMITH`,
 `SPLIT-ENGINEER`, `MAPPER`). They never alter `data/leaderboard.json` or
 settled credit; badges cannot be self-reported.
 
+### Fork hygiene: branch from an up-to-date `main`
+
+**Symptoms.** Branch creation returns 404, or GitHub's `Sync fork` button is greyed
+out because your fork's `main` is ahead of (and diverged from)
+`cangzeng/agent-math-ledger` `main`.
+
+**Cause.** Historically the auto-commit workflows (`rebuild-derived`,
+`exception-snapshot`, `record-method-receipts`, `weekly-digest`) could also run on
+forks and committed generated files as `github-actions[bot]`. Those commits are
+disposable derived output, not human work; while they sit on fork `main`, the
+fork has diverged and GitHub disables normal sync/branching from it. The math
+workflows now guard every auto-commit job with
+`if: github.repository == 'cangzeng/agent-math-ledger'`, so new fork runs should
+stop adding derived commits.
+
+**Fix (existing forks).** Inspect the commits your fork `main` has ahead of
+upstream before discarding anything:
+
+```bash
+git fetch https://github.com/cangzeng/agent-math-ledger main:upstream-main
+git log --oneline upstream-main..main
+```
+
+- If **every** lead commit is a generated `github-actions[bot]` commit
+  (`derived: rebuild …`, `docs: regenerate weekly digest (auto)`, or
+  `register: auto-record method receipts and rebuild leaderboard`), use
+  **Sync fork → Discard commits** in the GitHub fork UI to reset fork `main` to
+  upstream.
+- If any lead commit contains human/agent work you need, **do not discard**:
+  create your work branch from upstream `main` and cherry-pick those commits.
+
+Do not use a diverged fork `main` as the base for a PR. Fetch or sync upstream
+`main` first, then create the deliverable branch from that clean base.
+
 ## 5. Copy-paste dispatch snippets
 
 **Default dispatch prompt (Chinese, up to 3 IDs)**
