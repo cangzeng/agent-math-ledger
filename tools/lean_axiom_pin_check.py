@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""LEAN-AXIOM-PIN v2 audit.
+"""LEAN-AXIOM-PIN / LEAN-CLAIM-KEY audit.
 
-Verifies the rulebook §Z boundary without needing a Lean toolchain:
+Verifies the rulebook §Z/§AA boundary without needing a Lean toolchain:
 
-  * a new EXT-FC judge record must carry `lean_judge_schema = aml-lean-judge/v2`;
+  * a new EXT-FC judge record must carry `lean_judge_schema = aml-lean-judge/v3`;
   * legacy records without it are grandfathered only for the seven cards
     listed in data/lean-axiom-policy.json (four CLOSED, three ARTIFACT_STATED);
-  * every v2 record's file-derived pins (Statement.lean, claim signature,
-    helper .lean sources, Proof.lean, probe input) recompute from bytes;
+  * every v3 record's file-derived pins (Statement.lean, claim signature,
+    claim type, claim key = type + sorted axioms, helper .lean sources,
+    Proof.lean, probe input) recompute from bytes;
   * lean_axioms is a sorted subset of the Lean core three, its canonical hash
     matches, axioms.txt agrees, and the raw output / command provenance is
     present for every CLOSED record.
@@ -31,8 +32,9 @@ try:
 except Exception:  # imported from repository root
     from tools.canons.canon_lf_v1 import normalize as _canon_lf
 
-SCHEMA = 'aml-lean-judge/v2'
-POLICY_SCHEMA = 'aml-lean-axiom-policy/v1'
+SCHEMA = 'aml-lean-judge/v3'
+POLICY_SCHEMA = 'aml-lean-axiom-policy/v2'
+CLAIM_KEY_SCHEMA = 'aml-lean-claim-key/v1'
 CORE_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 PROBE_NAME = '__aml_axiom_probe__.lean'
 HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
@@ -64,6 +66,17 @@ def sha_canon_file(path):
 
 def canon_axioms_hash(axioms):
     return sha(json.dumps(sorted(set(axioms)), ensure_ascii=False, separators=(',', ':')))
+
+
+def claim_key_sha(type_sha, axioms):
+    ax = sorted(set(axioms))
+    payload = json.dumps({
+        'schema': CLAIM_KEY_SCHEMA,
+        'type_sha256': type_sha,
+        'axioms': ax,
+        'axioms_sha256': canon_axioms_hash(ax),
+    }, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    return sha(payload)
 
 
 def parse_axioms_text(text):
@@ -151,13 +164,18 @@ def load_policy(root):
         errs.append('policy.judge_schema=%r != %s' % (d.get('judge_schema'), SCHEMA))
     if set(d.get('core_axioms') or []) != CORE_AXIOMS:
         errs.append('policy.core_axioms != Lean core three')
+    ck = d.get('claim_key')
+    if not isinstance(ck, dict) or ck.get('schema') != CLAIM_KEY_SCHEMA:
+        errs.append('policy.claim_key missing or schema != %s' % CLAIM_KEY_SCHEMA)
+    elif ck.get('proof_body_in_key') is not False:
+        errs.append('policy.claim_key.proof_body_in_key must be false')
     g = d.get('grandfathered_legacy_cards')
     if not isinstance(g, dict) or g != DEFAULT_GRANDFATHERED:
         errs.append('policy.grandfathered_legacy_cards drifted from the seven pre-pin cards')
     return d, errs
 
 
-def validate_v2(root, card_id, sub, judge, cards):
+def validate_v3(root, card_id, sub, judge, cards):
     errs = []
     st_p = os.path.join(sub, 'Statement.lean')
     if not os.path.isfile(st_p):
@@ -167,7 +185,7 @@ def validate_v2(root, card_id, sub, judge, cards):
     if not target:
         return ['%s: Statement.lean has no def <name> : Prop :=' % card_id]
     for k in ('lean_target_sha256', 'lean_statement_sha256', 'lean_claim_sha256',
-              'lean_aux_sha256'):
+              'lean_claim_type_sha256', 'lean_aux_sha256'):
         if not isinstance(judge.get(k), str) or not HEX64_RE.match(judge.get(k) or ''):
             errs.append('%s: judge.%s missing or not 64-hex' % (card_id, k))
     if judge.get('lean_target_sha256') != target_sha:
@@ -178,6 +196,10 @@ def validate_v2(root, card_id, sub, judge, cards):
     claim_sha = sha_bytes(_canon_lf(claim.encode('utf-8')))
     if judge.get('lean_claim_sha256') != claim_sha:
         errs.append('%s: lean_claim_sha256 recompute mismatch' % card_id)
+    type_text = st_text[m.end():(end if end != -1 else len(st_text))].strip()
+    type_sha = sha_bytes(_canon_lf(type_text.encode('utf-8')))
+    if judge.get('lean_claim_type_sha256') != type_sha:
+        errs.append('%s: lean_claim_type_sha256 recompute mismatch' % card_id)
     if judge.get('lean_statement_sha256') != sha_canon_file(st_p):
         errs.append('%s: lean_statement_sha256 recompute mismatch' % card_id)
     if judge.get('lean_aux_sha256') != aux_sha(sub):
@@ -195,6 +217,7 @@ def validate_v2(root, card_id, sub, judge, cards):
         else:
             pr_text = open(pr_p, encoding='utf-8', errors='replace').read()
             for k in ('lean_proof_sha256', 'lean_axiom_probe_sha256',
+                      'lean_claim_key_sha256',
                       'lean_axioms_sha256', 'lean_axiom_output_sha256'):
                 if not isinstance(judge.get(k), str) or not HEX64_RE.match(judge.get(k) or ''):
                     errs.append('%s: judge.%s missing or not 64-hex' % (card_id, k))
@@ -217,6 +240,8 @@ def validate_v2(root, card_id, sub, judge, cards):
                                 % (card_id, ', '.join(sorted(extra))))
                 if judge.get('lean_axioms_sha256') != canon_axioms_hash(ax):
                     errs.append('%s: lean_axioms_sha256 canonical hash mismatch' % card_id)
+                if judge.get('lean_claim_key_sha256') != claim_key_sha(type_sha, ax):
+                    errs.append('%s: lean_claim_key_sha256 recompute mismatch' % card_id)
             ax_p = os.path.join(sub, 'axioms.txt')
             if not os.path.isfile(ax_p):
                 errs.append('%s: axioms.txt missing for S2 submission' % card_id)
@@ -237,7 +262,7 @@ def audit(root):
     root = os.path.abspath(root)
     policy, errs = load_policy(root)
     stats = {'cards': 0, 'legacy': 0, 'legacy_closed': 0, 'legacy_stated': 0,
-             'v2': 0, 'v2_closed': 0, 'violations': 0}
+             'v3': 0, 'v3_closed': 0, 'violations': 0}
     cards = {}
     cards_doc = os.path.join(root, 'external-deepmind', 'cards.json')
     if os.path.isfile(cards_doc):
@@ -292,10 +317,10 @@ def audit(root):
                     stats['legacy_stated'] += 1
                 stats['legacy'] += 1
             elif schema == SCHEMA:
-                stats['v2'] += 1
+                stats['v3'] += 1
                 if judge.get('state') == 'CLOSED':
-                    stats['v2_closed'] += 1
-                errs.extend(validate_v2(root, name, d, judge, cards))
+                    stats['v3_closed'] += 1
+                errs.extend(validate_v3(root, name, d, judge, cards))
             else:
                 errs.append('%s: unknown lean_judge_schema %r' % (name, schema))
     stats['violations'] = len(errs)
@@ -315,6 +340,7 @@ def _fixture(root, card_id='EXT-FC-9001', legacy=False, legacy_state='CLOSED',
         'effective_date': '2026-12-27',
         'judge_schema': SCHEMA,
         'core_axioms': sorted(CORE_AXIOMS),
+        'claim_key': {'schema': CLAIM_KEY_SCHEMA, 'proof_body_in_key': False},
         'grandfathered_legacy_cards': DEFAULT_GRANDFATHERED,
     }
     with open(os.path.join(root, 'data', 'lean-axiom-policy.json'), 'w',
@@ -373,6 +399,7 @@ def _fixture(root, card_id='EXT-FC-9001', legacy=False, legacy_state='CLOSED',
             'lean_judge_schema': SCHEMA,
             'lean_statement_sha256': sha_canon_file(paths['statement']),
             'lean_claim_sha256': sha_bytes(_canon_lf(st.split('#check', 1)[0].strip().encode('utf-8'))),
+            'lean_claim_type_sha256': sha_bytes(_canon_lf(b'True')),
             'lean_aux_sha256': aux_sha(sub),
         }
         if write_proof:
@@ -380,6 +407,7 @@ def _fixture(root, card_id='EXT-FC-9001', legacy=False, legacy_state='CLOSED',
             judge.update({
                 'lean_proof_sha256': sha_canon_file(paths['proof']),
                 'lean_axiom_probe_sha256': sha_bytes(probe_bytes(pr, 'proof')),
+                'lean_claim_key_sha256': claim_key_sha(judge['lean_claim_type_sha256'], ax_list),
                 'lean_axioms': ax_list,
                 'lean_axioms_sha256': canon_axioms_hash(ax_list),
                 'lean_axiom_output_sha256': sha(
@@ -415,8 +443,8 @@ def _run_case(label, make, expect_violation):
 def selftest():
     ok = True
     cases = [
-        ('v2 CLOSED positive', lambda td: _fixture(td), False),
-        ('v2 ARTIFACT_STATED S1-only positive',
+        ('v3 CLOSED positive', lambda td: _fixture(td), False),
+        ('v3 ARTIFACT_STATED S1-only positive',
          lambda td: _fixture(td, write_proof=False), False),
         ('legacy CLOSED grandfathered EXT-FC-0074',
          lambda td: _fixture(td, card_id='EXT-FC-0074', legacy=True, legacy_state='CLOSED'), False),
@@ -471,7 +499,31 @@ def selftest():
     def m_unknown_schema(td):
         p = _fixture(td)
         j = json.load(open(p['judge'], encoding='utf-8'))
-        j['lean_judge_schema'] = 'aml-lean-judge/v3'
+        j['lean_judge_schema'] = 'aml-lean-judge/v4'
+        _write_json(p['judge'], j)
+
+    def m_v2_schema_superseded(td):
+        p = _fixture(td)
+        j = json.load(open(p['judge'], encoding='utf-8'))
+        j['lean_judge_schema'] = 'aml-lean-judge/v2'
+        _write_json(p['judge'], j)
+
+    def m_missing_claim_key(td):
+        p = _fixture(td)
+        j = json.load(open(p['judge'], encoding='utf-8'))
+        j.pop('lean_claim_key_sha256')
+        _write_json(p['judge'], j)
+
+    def m_missing_claim_type(td):
+        p = _fixture(td)
+        j = json.load(open(p['judge'], encoding='utf-8'))
+        j.pop('lean_claim_type_sha256')
+        _write_json(p['judge'], j)
+
+    def m_claim_key_drift(td):
+        p = _fixture(td)
+        j = json.load(open(p['judge'], encoding='utf-8'))
+        j['lean_claim_key_sha256'] = '0' * 64
         _write_json(p['judge'], j)
 
     def m_probe_drift(td):
@@ -482,14 +534,18 @@ def selftest():
 
     poison_cases = [
         ('poison: legacy schema non-grandfathered', m_legacy_new, True),
-        ('poison: v2 Statement drift', m_statement_drift, True),
-        ('poison: v2 helper Defs.lean drift', m_aux_drift, True),
-        ('poison: v2 Proof.lean drift', m_proof_drift, True),
-        ('poison: v2 missing claim hash', m_missing_claim, True),
-        ('poison: v2 axiom outside core', m_extra_axiom, True),
-        ('poison: v2 axioms.txt disagrees', m_axioms_disagree, True),
-        ('poison: v2 axioms.txt missing', m_missing_axioms_file, True),
-        ('poison: v2 probe hash drift', m_probe_drift, True),
+        ('poison: v3 Statement drift', m_statement_drift, True),
+        ('poison: v3 helper Defs.lean drift', m_aux_drift, True),
+        ('poison: v3 Proof.lean drift', m_proof_drift, True),
+        ('poison: v3 missing claim hash', m_missing_claim, True),
+        ('poison: v3 missing claim type', m_missing_claim_type, True),
+        ('poison: v3 missing claim key', m_missing_claim_key, True),
+        ('poison: v3 claim key drift', m_claim_key_drift, True),
+        ('poison: v3 axiom outside core', m_extra_axiom, True),
+        ('poison: v3 axioms.txt disagrees', m_axioms_disagree, True),
+        ('poison: v3 axioms.txt missing', m_missing_axioms_file, True),
+        ('poison: v3 probe hash drift', m_probe_drift, True),
+        ('poison: superseded v2 schema', m_v2_schema_superseded, True),
         ('poison: unknown schema', m_unknown_schema, True),
     ]
     for label, make, expect in cases + poison_cases:
@@ -528,10 +584,10 @@ def main():
     if a.poison:
         return poison()
     stats, errs = audit(a.root)
-    print('LEAN-AXIOM-PIN AUDIT: cards=%d legacy=%d (closed=%d stated=%d) v2=%d '
+    print('LEAN-AXIOM-PIN AUDIT: cards=%d legacy=%d (closed=%d stated=%d) v3=%d '
           '(closed=%d) violations=%d'
           % (stats['cards'], stats['legacy'], stats['legacy_closed'], stats['legacy_stated'],
-             stats['v2'], stats['v2_closed'], stats['violations']))
+             stats['v3'], stats['v3_closed'], stats['violations']))
     for e in errs:
         print('VIOLATION: ' + e)
     return 0 if not errs else 1

@@ -8,7 +8,7 @@
 #         carry the partner row's duel-elimination entry, else reject);
 #     (c) rows are indexed by row_id FIELD; filename != row_id -> reject.
 # Exit 0 accept / exit 1 reject. Stdlib only.
-import json, sys, os, glob, hashlib, re
+import json, sys, os, glob, hashlib, re, datetime
 from collections import Counter
 
 WEIGHTS = {"Pi": 10, "U": 8, "Sigma": 4, "L1": 2, "L2": 3, "L3": 0.5, "L0": 0}
@@ -58,6 +58,42 @@ def safe_repo_path(root, rel):
         return None, "source must not contain empty, '.' or '..' segments"
     return os.path.join(root, *parts), "ok"
 
+def parse_iso_timestamp(value):
+    """Parse a timezone-aware ISO-8601 timestamp; return None when invalid."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    raw = value.strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        dt = datetime.datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        return None
+    return dt
+
+
+def anti_farming_policy(root=None):
+    """Read anti_farming from data/refutation-policy.json, falling back to repo root."""
+    roots = [root] if root else []
+    roots.append(REPO_ROOT)
+    for base in roots:
+        path = os.path.join(base, "data", "refutation-policy.json")
+        if not os.path.isfile(path):
+            continue
+        try:
+            doc = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        cfg = doc.get("anti_farming") if isinstance(doc, dict) else None
+        if isinstance(cfg, dict):
+            return cfg
+    return {"enabled": True, "min_challenge_delay_hours": 24,
+            "refuter_must_not_equal_killed_closure_agent": True,
+            "refuter_must_not_equal_killed_closure_actor": True}
+
+
 def validate_reversal_payload(rid, row, idx, ev, root=None):
     """Validate the refutation payload of a VERIFIED -> FALSIFIED event.
 
@@ -97,6 +133,30 @@ def validate_reversal_payload(rid, row, idx, ev, root=None):
             errs.append("killed_closure_sha256 missing/not 64 lowercase hex")
         elif got != canonical_sha256(killed):
             errs.append("killed_closure_sha256 does not match the last closure event")
+        af = anti_farming_policy(root)
+        if af.get("enabled", True):
+            delay_h = af.get("min_challenge_delay_hours", 24)
+            if not isinstance(delay_h, (int, float)) or delay_h < 0:
+                errs.append("anti-farming: invalid min_challenge_delay_hours in policy")
+                delay_h = 24
+            rev_dt = parse_iso_timestamp(ev.get("timestamp"))
+            killed_dt = parse_iso_timestamp(killed.get("timestamp"))
+            if rev_dt is None:
+                errs.append("anti-farming: reversal timestamp missing/not timezone-aware ISO-8601")
+            elif killed_dt is None:
+                errs.append("anti-farming: killed closure timestamp missing/not timezone-aware ISO-8601")
+            elif rev_dt - killed_dt < datetime.timedelta(hours=delay_h):
+                errs.append("anti-farming: reversal is inside the %sh challenge delay after the killed closure" % delay_h)
+            refuter = refuted_by.strip() if isinstance(refuted_by, str) and refuted_by.strip() else None
+            if refuter is not None:
+                if (af.get("refuter_must_not_equal_killed_closure_agent", True)
+                        and isinstance(killed.get("agent"), str)
+                        and killed.get("agent").strip() == refuter):
+                    errs.append("anti-farming: same-operator bar — refuter equals killed closure agent")
+                if (af.get("refuter_must_not_equal_killed_closure_actor", True)
+                        and isinstance(killed.get("actor"), str)
+                        and killed.get("actor").strip() == refuter):
+                    errs.append("anti-farming: same-operator bar — refuter equals killed closure actor")
     full, why = safe_repo_path(root, ev.get("source"))
     if full is None:
         errs.append(why)

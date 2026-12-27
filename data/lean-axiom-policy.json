@@ -1,7 +1,7 @@
 {
-  "schema": "aml-lean-axiom-policy/v1",
+  "schema": "aml-lean-axiom-policy/v2",
   "effective_date": "2026-12-27",
-  "judge_schema": "aml-lean-judge/v2",
+  "judge_schema": "aml-lean-judge/v3",
   "core_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -13,11 +13,24 @@
     "format": "exactly one #print axioms line: '<decl>' depends on axioms: [..] or '<decl>' does not depend on any axioms",
     "must_equal_verified_probe": true
   },
+  "claim_key": {
+    "schema": "aml-lean-claim-key/v1",
+    "type_field": "lean_claim_type_sha256",
+    "key_field": "lean_claim_key_sha256",
+    "type_rule": "sha256(canon-lf-v1(stripped target proposition body after `def <name> : Prop :=` up to the first `#check`))",
+    "rule": "sha256(canonical JSON object {axioms, axioms_sha256, schema, type_sha256}; UTF-8, sort_keys=True, separators=(',', ':'), ensure_ascii=False)",
+    "proof_body_in_key": false,
+    "proof_body_field": "lean_proof_sha256",
+    "alpha_normalization": "source_level_only_not_implemented: binder-name and universe-parameter-name alpha-equivalence of an elaborated Lean Expr remains recorded debt; the key hashes the source-level canon-lf-v1 normalized type text, never the proof body",
+    "lineage_rule": "same normalized theorem type + same sorted axiom set => same lean_claim_key_sha256 regardless of Proof.lean bytes; alternate proofs share one claim key and do not split lineage"
+  },
   "hash_rules": {
     "canon": "canon-lf-v1 (\\r\\n -> \\n; remaining \\r -> \\n; all other bytes unchanged)",
     "lean_target_sha256": "sha256(Statement.lean target body after `def <name> : Prop :=` up to `#check`, stripped) -- legacy field kept",
     "lean_statement_sha256": "sha256(canon-lf-v1(Statement.lean exact bytes))",
     "lean_claim_sha256": "sha256(canon-lf-v1(claim slice from start of `def <name> : Prop :=` through first `#check`, stripped))",
+    "lean_claim_type_sha256": "sha256(canon-lf-v1(stripped target proposition body after `def <name> : Prop :=` up to first `#check`))",
+    "lean_claim_key_sha256": "sha256(canonical JSON object {axioms, axioms_sha256, schema, type_sha256}; UTF-8, sort_keys=True, separators=(',', ':'), ensure_ascii=False); proof body excluded",
     "lean_aux_sha256": "sha256(canonical JSON array [[name, sha256(canon-lf-v1(bytes))], ...] sorted by name over top-level .lean files excluding Statement.lean, Proof.lean, lakefile.lean, and the probe file; UTF-8, separators=(',', ':'), ensure_ascii=False)",
     "lean_proof_sha256": "sha256(canon-lf-v1(Proof.lean exact bytes))",
     "lean_axiom_probe_sha256": "sha256(canon-lf-v1(Proof.lean lines with existing #print axioms lines removed, rstripped, plus a blank line and `#print axioms <qualified theorem name>`; LF))",
@@ -46,5 +59,5 @@
     "EXT-FC-0089",
     "EXT-FC-0090"
   ],
-  "legacy_grandfather": "Records without lean_judge_schema are accepted only for the seven pre-pin EXT-FC cards above and only at the listed state; no row bytes, certificates, judge files, historical credit or derived files are rewritten. Every new S2 submission requires lean_judge_schema=aml-lean-judge/v2."
+  "legacy_grandfather": "Records without lean_judge_schema are accepted only for the seven pre-pin EXT-FC cards above and only at the listed state; no row bytes, certificates, judge files, historical credit or derived files are rewritten. Every new S2 submission requires lean_judge_schema=aml-lean-judge/v3. The v2 schema is superseded; no v2 judge record existed in the tree at the amendment candidate."
 }

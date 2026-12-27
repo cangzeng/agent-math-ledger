@@ -1,6 +1,6 @@
 {
-  "schema": "aml-refutation-policy/v1",
-  "effective_date": "2026-12-26",
+  "schema": "aml-refutation-policy/v2",
+  "effective_date": "2026-12-27",
   "reversal": {
     "event": "state_transition",
     "from": "VERIFIED",
@@ -29,6 +29,34 @@
     "killed_closure_hash_rule": "sha256(canonical JSON: json.dumps(event, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8'))",
     "source_hash_rule": "sha256(raw file bytes at source path)",
     "legacy_grandfather": "Existing closure events without agent/actor are not rewritten; only new reversal state_transition events require both fields."
+  },
+  "anti_farming": {
+    "enabled": true,
+    "delay_anchor": "last_closure_event_before_reversal",
+    "min_challenge_delay_hours": 24,
+    "refuter_must_not_equal_killed_closure_agent": true,
+    "refuter_must_not_equal_killed_closure_actor": true,
+    "same_operator_fields": [
+      "refuted_by",
+      "agent",
+      "killed_closure.agent",
+      "killed_closure.actor"
+    ],
+    "triviality_threshold": "not_implemented",
+    "rationale": "Two objective machine-checkable constraints: (1) a 24-hour challenge delay measured from the killed closure timestamp to the reversal timestamp; (2) same-operator bar forbidding the refuter from being the killed closure agent or actor. A subjective triviality threshold is deliberately not added because it cannot be checked mechanically without inventing a judge."
+  },
+  "flag_travel": {
+    "field": "refuted",
+    "must_accompany_credit": true,
+    "same_size_as_credit": true,
+    "summary_counter": "refuted_total",
+    "views": [
+      "data/leaderboard.json#total_refuted",
+      "data/leaderboard.json#rows[].refuted",
+      "index.html#SUMMARY",
+      "index.html#LEADERBOARD"
+    ],
+    "rule": "The refuted count and flag travel with weighted_credit in every derived view. In HTML the flag is rendered in the credit cell at the same font size and weight as the credit number; a tooltip or a separate page is insufficient."
   },
   "canary": {
     "field": "planted_defect",
