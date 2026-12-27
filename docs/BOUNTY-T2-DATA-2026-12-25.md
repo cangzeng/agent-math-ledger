@@ -20,8 +20,8 @@
 
 - 在 GitHub Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或 PR 中贴出线索；外部链接需附原始出处与访问日期，文件需附 sha256（或可复算的原始 URL）。
 - 只接受公开可核验来源；不接受口头转述、截图裁切或无法追溯的二手数字。
-- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。
-- 不触碰 `leaderboard.json`、既有 receipts 与两件悬置债。
+- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。自 2026-12-27 起，已合入 `main` 且通过校验的外部 T2 数据制品由登记官登记进 `data/t2-credit-ledger.json`，在排行榜计 **T2 draft credit**（`data_artifact` 每条 2.0，独立于 closure credit，不改变行状态或 tier）；提交者不要自行改榜或台账。
+- 不触碰 `leaderboard.json`、`data/t2-credit-ledger.json`、既有 receipts 与两件悬置债。
 
 ## 提交格式（形状预检，不是接受）
 
@@ -32,7 +32,7 @@ submissions/t2/<row_id>/<slot_id>/manifest.json
 submissions/t2/<row_id>/<slot_id>/<evidence files>
 ```
 
-`manifest.json` schema 为 `aml-t2-data-submission/v1`（`author.github_account` 为可选字段；填了才会在 `HALL-OF-PROGRESS.md` 的独立 progress 榜归属，未填不影响形状预检但不计 progress）：
+`manifest.json` schema 为 `aml-t2-data-submission/v1`（`author.github_account` 为形状预检可选字段，但 T2 draft credit 要求填写，并与外部 actor 的登记身份一致；未填不影响形状预检但不进入 T2 draft-credit ledger）：
 
 > **不要把下面示例原样复制成提交文件。** 示例中的 `your-github-account`、`https://example.org/record`、`original.pdf`、`<64-hex>`、`2026-12-25` 都是占位符，提交前必须替换为真实内容；`manifest.json` 文件本身必须是纯 JSON（不要复制首尾的 Markdown 代码围栏）。`files[].path` 相对 manifest 所在目录，`sha256` 为小写 64 位十六进制且与实际文件一致；若没有证据文件，至少提供可核验的 `source_url`。
 

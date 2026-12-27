@@ -20,6 +20,41 @@ certificate closed it. Its rows sum to the Demand line (`Σ weighted_credit =
 EXTERNAL DEMAND TOTAL`, asserted by the generator; a mismatch refuses to write). It is a
 statement of account, not a popularity list.
 
+## Scoring addendum — 2026-12-27: T2 draft deliverables earn separate draft credit
+
+HONG and TINIT were visible at 0.0 because they hold no ROW demand closure, not because
+of custody or independence. T2 definition and data work is real external work and can
+cost more compute than a short closure, so it now has its own credit lane:
+
+```
+total_score = total_credit (closure credit) + t2_credit_total
+total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed   # unchanged
+```
+
+- `data/t2-credit-ledger.json` (`aml-t2-credit-ledger/v1`) is the register-maintained,
+  hash-checked list of landed external T2 deliverables. Every entry names an action from
+  `data/t2-actions.json`, carries the artifact path and sha256, binds to an external
+  actor with an active registered ed25519 key (artifact fingerprints must match), and is
+  unique per `(actor, action_id)`.
+- Frozen lane weights: `data_artifact` 2.0, `split_proposal` 2.0, `formalization_rfp`
+  4.0, `formalization_compete` 6.0, `research_definition` 6.0.
+- T2 draft credit is **not closure credit**: it never enters `total_credit`, never closes
+  a row, never changes a tier, and never creates a receipt. Related actors are zeroed
+  under Art.9 (`t2_credit_zeroed_art9`).
+- Ranking: `total_score` desc → `weighted_credit` desc → `rows_closed` desc → `actor` asc.
+  The table and stacked bar chart expose `total`, `closure`, and `T2 drafts` separately;
+  the cumulative-day chart remains closure-only because T2 drafts have no closure
+  timestamp.
+- Seed entries at 2026-12-27: 15 landed deliverables, `t2_credit_total=68.0`
+  (david8881818 2.0 / 1 data artifact; hong9great 36.0 / 6 research definitions;
+  oliver6661818 2.0 / 1 data artifact; tinitbig 28.0 / 7 drafts). `total_credit` stays
+  242.0; `total_score=310.0`.
+- Boundary: only T2 deliverables under `proposals/` or `submissions/t2/` that landed on
+  `main` and pass their named validator are eligible. A T2 action's open PR is not
+  eligible until merged; `DRAFT_VALID` / `DATA_SUBMISSION_WELL_FORMED` remains a shape
+  verdict, not acceptance. Registrar-authored pilots (`cangzeng`) never earn external T2
+  credit. Entries are added only by the registrar after merge via `data/t2-credit-ledger.json`.
+
 ## Human-readable chrome (second pass, 2026-12-19)
 
 The visible layer may be styled; the data layer may not move. Everything added is static
@@ -47,9 +82,12 @@ is byte-identical before and after the chrome
 
 ## Ranking rule (the only rule)
 
-`weighted_credit` desc → `rows_closed` desc → `actor` asc (dictionary order). `rank` is
-1-based. There is no composite score field: the generator fails if a row carries any
-field outside the `leaderboard/v1` budget.
+`total_score` desc → `weighted_credit` desc → `rows_closed` desc → `actor` asc
+(dictionary order). `rank` is 1-based. Here `weighted_credit` is the closure-credit
+sub-account and `total_score = weighted_credit + t2_credit`; there is no other composite
+score field, and the generator fails if a row carries any field outside the
+`leaderboard/v1` budget. The 2026-12-27 T2 addendum above defines `t2_credit`; before
+that date `t2_credit=0` and the order was identical to `weighted_credit` desc.
 
 - credit = sum of the checker's demand-lane weights for rows closed by the actor;
 - a refutation ranks with a pass (same weight as the class it killed) and is counted in
