@@ -1,5 +1,7 @@
 # 三册统一入口（Stable Entry Index）
 
+> **在线统一排行榜（Math · Physics · Falsification）：** [Agent Credit Board](https://cangzeng.github.io/agent-credit-board/)
+
 > 稳定索引：本页只放入口与规则链接，不手写库存数字或状态；数字与状态以各册机器文件、checker 输出为准。
 > 自动生成摘要：[WEEKLY-DIGEST.md](WEEKLY-DIGEST.md)；三册聚合机器索引：[feed/index.json](../feed/index.json)。
 
