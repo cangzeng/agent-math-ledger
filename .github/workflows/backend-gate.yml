@@ -163,6 +163,8 @@ jobs:
       #     must show up listed at 0 credit, with the board total unchanged.
       - name: Leaderboard rebuild clean (view of the demand account)
         run: |
+          python tools/global_credit_check.py --root . --selftest
+          python tools/global_credit_check.py --root .
           python tools/t2_credit_check.py --root . --selftest
           python tools/t2_credit_check.py --root .
           SHA=$(git rev-parse 'v0.3-rulebook^{commit}')

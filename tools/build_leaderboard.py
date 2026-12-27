@@ -13,13 +13,18 @@ The board is a read-only projection of the demand account. It owns no data:
   * data/external-receipts.json: register-maintained reproductions and closure pointers;
   * data/external-rejections.json: register-maintained rejections (on record, zero credit);
   * data/t2-credit-ledger.json: landed external T2 draft deliverables (candidate data,
-    formalization, split proposals) priced by frozen lane weight as separate draft credit.
+    formalization, split proposals) priced by frozen lane weight as separate draft credit;
+  * data/global-credit-ledger.json: hash-pinned cross-ledger work-credit seed ledger
+    (method receipts, reproductions, S1-only ARTIFACT_STATED cards, merged external
+    artifacts, plus non-math closure rows such as physics).  Weights are frozen in
+    tools/global_credit_check.py and the ledger is hash-checked there.
 
-Ranking rule: total_score = weighted closure credit + T2 draft credit, desc; then
-weighted_credit desc, rows_closed desc, actor asc.  No weights are written for closure
-credit in this file: every closure weight is read from the checker output.  T2 draft
-weights are frozen in tools/t2_credit_check.py and the ledger is hash-checked there.
-No attention signal (stars, forks, views, likes, dwell time) is read or printed. Art.15 forbids attention-derived lists; this is a settlement statement — its rows
+Ranking rule: total_score = total closure credit (math + physics/falsification) + T2
+draft credit + work credit, desc; then weighted_credit desc, rows_closed desc, actor asc.
+No weights are written for math closure credit in this file: every math closure weight is
+read from the checker output.  T2 draft and work-credit weights are frozen in their
+checkers.  No attention signal (stars, forks, views, likes, dwell time) is read or printed.
+Art.15 forbids attention-derived lists; this is a settlement statement — its rows
 sum to the Demand line the checker prints (asserted below; a mismatch refuses to write).
 
 Usage:
@@ -47,6 +52,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import t2_credit_check
+import global_credit_check
 
 CHECKER_REL = "checker/check_register_v03.py"
 ROWS_REL = "rows"
@@ -55,6 +61,7 @@ KEYS_REL = "data/keys-registry.json"
 RECEIPTS_REL = "data/external-receipts.json"
 REJECTIONS_REL = "data/external-rejections.json"
 T2_LEDGER_REL = "data/t2-credit-ledger.json"
+GLOBAL_LEDGER_REL = "data/global-credit-ledger.json"
 POLICY_REL = "data/refutation-policy.json"
 EXTFC_CARDS_REL = "external-deepmind/cards.json"
 EXTFC_SUBMISSIONS_REL = "submissions"
@@ -76,15 +83,18 @@ ENV_BEGIN = "<!-- ENV:BEGIN -->"
 ENV_END = "<!-- ENV:END -->"
 ACTIVITY_LIMIT = 20
 
-RANKING_RULE = ("total_score = external weighted closures + T2 draft credit | "
-                "closure: frozen weights | T2: frozen lane weights | refutation parity")
-FOOTER_LINE = ("Ranked by total_score = closure credit + T2 draft credit. Registrar-lane: 0. "
-               "Refutation ranks with a pass. Rejections on record, not on credit.")
+RANKING_RULE = ("total_score = total closure credit (math + physics/falsification) + "
+                "T2 draft credit + work credit | closure: frozen weights | "
+                "T2/work: frozen lane weights | refutation parity")
+FOOTER_LINE = ("Ranked by total_score = total closure credit + T2 draft credit + work credit. "
+               "Registrar-lane: 0. Refutation ranks with a pass. Rejections on record, not on credit.")
 PR_RE = re.compile(r"^([^/\s]+)/([^#\s]+)#(\d+)$")
 
 ALLOWED_ROW_FIELDS = {
-    "rank", "actor", "weighted_credit", "total_score", "t2_credit", "t2_drafts",
-    "t2_credit_zeroed_art9", "rows_closed", "falsified", "refuted",
+    "rank", "actor", "weighted_credit", "cross_closure_credit", "total_closure_credit",
+    "total_score", "t2_credit", "t2_drafts",
+    "t2_credit_zeroed_art9", "work_credit", "work_credit_zeroed_art9", "work_counts",
+    "rows_closed", "falsified", "refuted",
     "reproductions", "attribution_class", "custody_class", "independent_actor",
     "receipts", "row_ids", "related_actor", "credit_zeroed_art9",
 }
@@ -183,11 +193,14 @@ def row_facts(rows_path, parsed):
 # --------------------------------------------------------------------------- aggregation
 
 def blank_bucket(actor, related):
-    return {"actor": actor, "credit": Decimal(0), "zeroed": Decimal(0),
+    return {"actor": actor, "credit": Decimal(0), "math_credit": Decimal(0),
+            "cross_credit": Decimal(0), "zeroed": Decimal(0),
             "t2_credit": Decimal(0), "t2_zeroed": Decimal(0), "t2_drafts": 0,
             "t2_entries": [],
+            "work_credit": Decimal(0), "work_zeroed": Decimal(0),
+            "work_entries": [], "work_counts": {},
             "rows_closed": 0, "falsified": 0, "refuted": 0, "row_ids": [],
-            "ext_fc_ids": [],
+            "ext_fc_ids": [], "cross_closures": [],
             "related": actor in related,
             "reproductions": [], "closure_receipts": [], "method_receipts": [],
             "method_delta_receipts": [], "rejections": [],
@@ -254,6 +267,7 @@ def apply_ext_fc(buckets, ext_facts, related):
             b["zeroed"] += f["weight"]
         else:
             b["credit"] += f["weight"]
+            b["math_credit"] += f["weight"]
     return buckets
 
 
@@ -268,6 +282,41 @@ def apply_t2_credit(buckets, t2_entries, related):
             b["t2_credit"] += e["weight"]
         b["t2_drafts"] += 1
         b["t2_entries"].append(e)
+    return buckets
+
+
+def apply_cross_closure(buckets, closure_entries, related):
+    """Attach non-math closure facts (physics/falsification) from the global ledger."""
+    for e in closure_entries:
+        actor = e["actor"]
+        b = buckets.setdefault(actor, blank_bucket(actor, related))
+        w = Decimal(str(e["weight"]))
+        b["rows_closed"] += 1
+        b["row_ids"].append(e["row_id"])
+        b["cross_closures"].append(e)
+        if e.get("state") == "FALSIFIED":
+            b["falsified"] += 1
+        if b["related"]:
+            b["zeroed"] += w
+        else:
+            b["credit"] += w
+            b["cross_credit"] += w
+    return buckets
+
+
+def apply_work_credit(buckets, work_entries, related):
+    """Attach work-credit entries; related actors stay listed but are zeroed under Art.9."""
+    for e in work_entries:
+        actor = e["actor"]
+        b = buckets.setdefault(actor, blank_bucket(actor, related))
+        w = Decimal(str(e["weight"]))
+        if b["related"]:
+            b["work_zeroed"] += w
+        else:
+            b["work_credit"] += w
+        b["work_entries"].append(e)
+        lane = e["lane"]
+        b["work_counts"][lane] = b["work_counts"].get(lane, 0) + 1
     return buckets
 
 
@@ -288,6 +337,7 @@ def aggregate(facts, related):
             b["zeroed"] += f["weight"]       # Art.9: listed, credited 0
         else:
             b["credit"] += f["weight"]
+            b["math_credit"] += f["weight"]
     return buckets
 
 
@@ -391,18 +441,28 @@ def receipt_strings(b):
     out = []
     for cid in b.get("ext_fc_ids", []):
         out.append("ext-fc-s2: %s (verified_by: lean)" % cid)
-    for e in b["reproductions"]:
-        out.append("reproduction: %s %s" % (e.get("ledger", "?"), e.get("ref", "?")))
+    for e in b.get("cross_closures", []):
+        out.append("closure[%s]: %s %s (+%.1f)"
+                   % (e.get("ledger", "?"), e.get("row_id", "?"), e.get("state", "?"),
+                      float(e.get("weight", 0.0))))
+    if b.get("work_entries"):
+        for e in b["work_entries"]:
+            out.append("%s: %s %s (+%.1f)"
+                       % (e.get("lane", "?"), short_repo(e.get("ledger", "?")),
+                          e.get("ref", "?"), float(e.get("weight", 0.0))))
+    else:
+        for e in b["reproductions"]:
+            out.append("reproduction: %s %s" % (e.get("ledger", "?"), e.get("ref", "?")))
+        for e in b.get("method_receipts", []):
+            tag = e.get("receipt_class")
+            suffix = " [%s]" % tag if tag else ""
+            out.append("method_receipt%s: %s %s"
+                       % (suffix, e.get("ledger", "?"), e.get("ref", "?")))
     for e in b["closure_receipts"]:
         out.append("closure_receipt: %s (merged %s)"
                    % (e.get("ref", "?"), e.get("recorded_at", "?")))
-    for e in b.get("method_receipts", []):
-        tag = e.get("receipt_class")
-        suffix = " [%s]" % tag if tag else ""
-        out.append("method_receipt%s: %s %s (zero closure credit)"
-                   % (suffix, e.get("ledger", "?"), e.get("ref", "?")))
     for e in b.get("method_delta_receipts", []):
-        out.append("method_delta: %s %s (speedup %sx; zero closure credit)"
+        out.append("method_delta: %s %s (speedup %sx)"
                    % (e.get("ledger", "?"), e.get("ref", "?"), e.get("speedup", "?")))
     rejected = set()
     for e in b["rejections"]:
@@ -417,24 +477,32 @@ def receipt_strings(b):
 
 def make_rows(buckets, keys_doc):
     order = sorted(buckets.values(),
-                   key=lambda b: (-(b["credit"] + b["t2_credit"]), -b["credit"],
-                                  -b["rows_closed"], b["actor"]))
+                   key=lambda b: (-(b["credit"] + b["t2_credit"] + b["work_credit"]),
+                                  -b["credit"], -b["rows_closed"], b["actor"]))
     rows = []
     for i, b in enumerate(order, 1):
         actor = b["actor"]
         b["pr_refs"] = pr_refs_for(actor, keys_doc)
         cc = custody_class_for(actor, keys_doc)
+        repro_count = sum(1 for e in b.get("work_entries", [])
+                          if e.get("lane") == "reproduction")
+        if not b.get("work_entries"):
+            repro_count = len(b["reproductions"])
         row = {
             "rank": i,
             "actor": actor,
-            "total_score": float(b["credit"] + b["t2_credit"]),
-            "weighted_credit": float(b["credit"]),
+            "total_score": float(b["credit"] + b["t2_credit"] + b["work_credit"]),
+            "weighted_credit": float(b["math_credit"]),
+            "cross_closure_credit": float(b["cross_credit"]),
+            "total_closure_credit": float(b["credit"]),
             "t2_credit": float(b["t2_credit"]),
             "t2_drafts": b["t2_drafts"],
+            "work_credit": float(b["work_credit"]),
+            "work_counts": dict(sorted(b.get("work_counts", {}).items())),
             "refuted": b["refuted"],
             "rows_closed": b["rows_closed"],
             "falsified": b["falsified"],
-            "reproductions": len(b["reproductions"]),
+            "reproductions": repro_count,
             "attribution_class": attribution_class(actor, keys_doc),
             "custody_class": cc,
             "independent_actor": cc == "self_held",
@@ -446,6 +514,8 @@ def make_rows(buckets, keys_doc):
             row["credit_zeroed_art9"] = float(b["zeroed"])
         if b["t2_zeroed"] > 0:
             row["t2_credit_zeroed_art9"] = float(b["t2_zeroed"])
+        if b.get("work_zeroed", 0) > 0:
+            row["work_credit_zeroed_art9"] = float(b["work_zeroed"])
         if set(row) - ALLOWED_ROW_FIELDS:
             fail("unexpected leaderboard field: %r" % sorted(set(row) - ALLOWED_ROW_FIELDS))
         rows.append(row)
@@ -531,6 +601,13 @@ def compute(root, tag):
     rej_doc = load_json(os.path.join(root, REJECTIONS_REL))
     policy_doc = load_json(os.path.join(root, POLICY_REL))
     t2_ledger_doc, t2_entries, t2_total_entries = t2_credit_check.load_ledger(root, keys_doc)
+    global_doc = global_credit_check.load_ledger(root)
+    try:
+        global_credit_check.validate(global_doc)
+    except global_credit_check.LedgerError as exc:
+        fail("global-credit-ledger invalid: %s" % exc)
+    cross_closure_entries = global_doc["closure_entries"]
+    work_entries = global_doc["entries"]
 
     buckets = aggregate(facts, related)
     attach_external(buckets, receipts_doc, rej_doc, related)
@@ -548,29 +625,60 @@ def compute(root, tag):
 
     ext_facts = ext_fc_closed_facts(root, keys_doc)
     apply_ext_fc(buckets, ext_facts, related)
-    apply_t2_credit(buckets, t2_entries, related)
-    rows = make_rows(buckets, keys_doc)
-
     ext_credit = sum((f["weight"] for f in ext_facts), Decimal(0))
+    math_total = sum((b["credit"] for b in buckets.values()), Decimal(0))
+    math_zeroed = sum((b["zeroed"] for b in buckets.values()), Decimal(0))
+    expected_math = demand_total + ext_credit
+    if math_total + math_zeroed != expected_math:
+        fail("sum mismatch: math closure credit=%s + zeroed=%s != checker Demand %s + EXT-FC S2 %s "
+             "(%d closed x 10.0)"
+             % (math_total, math_zeroed, demand_total, ext_credit, len(ext_facts)))
+    if math_zeroed != 0:
+        fail("related-actor credit zeroed under Art.9 (%s); reconcile before writing" % math_zeroed)
+
+    # Non-math closures (physics / falsification) from the global ledger.
+    apply_cross_closure(buckets, cross_closure_entries, related)
+    cross_credit = sum((Decimal(str(e["weight"])) for e in cross_closure_entries), Decimal(0))
+    physics_credit = sum((Decimal(str(e["weight"])) for e in cross_closure_entries
+                          if e.get("ledger") == "agent-physics-ledger"), Decimal(0))
+    falsification_credit = sum((Decimal(str(e["weight"])) for e in cross_closure_entries
+                                if e.get("ledger") == "falsification-ledger"), Decimal(0))
     total = sum((b["credit"] for b in buckets.values()), Decimal(0))
     zeroed = sum((b["zeroed"] for b in buckets.values()), Decimal(0))
-    expected_total = demand_total + ext_credit
+    expected_total = demand_total + ext_credit + cross_credit
     if total + zeroed != expected_total:
-        fail("sum mismatch: total credit=%s + zeroed=%s != checker Demand %s + EXT-FC S2 %s "
-             "(%d closed x 10.0)"
-             % (total, zeroed, demand_total, ext_credit, len(ext_facts)))
+        fail("sum mismatch: total closure credit=%s + zeroed=%s != Demand %s + EXT-FC S2 %s + "
+             "cross-ledger closures %s"
+             % (total, zeroed, demand_total, ext_credit, cross_credit))
     if zeroed != 0:
-        fail("related-actor credit zeroed under Art.9 (%s); reconcile before writing" % zeroed)
+        fail("related-actor closure credit zeroed under Art.9 (%s); reconcile before writing" % zeroed)
 
+    apply_t2_credit(buckets, t2_entries, related)
     t2_credit = sum((b["t2_credit"] for b in buckets.values()), Decimal(0))
     t2_zeroed = sum((b["t2_zeroed"] for b in buckets.values()), Decimal(0))
     if t2_credit + t2_zeroed != t2_total_entries:
         fail("sum mismatch: T2 draft credit=%s + related-zeroed=%s != ledger total %s"
              % (t2_credit, t2_zeroed, t2_total_entries))
-    total_score = total + t2_credit
+
+    apply_work_credit(buckets, work_entries, related)
+    work_credit = sum((b["work_credit"] for b in buckets.values()), Decimal(0))
+    work_zeroed = sum((b["work_zeroed"] for b in buckets.values()), Decimal(0))
+    work_ledger_total = sum((Decimal(str(e["weight"])) for e in work_entries), Decimal(0))
+    if work_credit + work_zeroed != work_ledger_total:
+        fail("sum mismatch: work credit=%s + related-zeroed=%s != global ledger total %s"
+             % (work_credit, work_zeroed, work_ledger_total))
+
+    rows = make_rows(buckets, keys_doc)
+    total_score = total + t2_credit + work_credit
     if sum((Decimal(str(r["total_score"])) for r in rows), Decimal(0)) != total_score:
-        fail("sum mismatch: row total_score does not sum to closure total %s + T2 credit %s"
-             % (total, t2_credit))
+        fail("sum mismatch: row total_score does not sum to closure total %s + T2 credit %s + "
+             "work credit %s" % (total, t2_credit, work_credit))
+    if sum((Decimal(str(r["weighted_credit"])) for r in rows), Decimal(0)) != math_total:
+        fail("sum mismatch: row weighted_credit (math closure) does not sum to %s" % math_total)
+    if sum((Decimal(str(r["cross_closure_credit"])) for r in rows), Decimal(0)) != cross_credit:
+        fail("sum mismatch: row cross_closure_credit does not sum to %s" % cross_credit)
+    if sum((Decimal(str(r["total_closure_credit"])) for r in rows), Decimal(0)) != total:
+        fail("sum mismatch: row total_closure_credit does not sum to %s" % total)
 
     custody_summary = {
         "actors_total": len(rows),
@@ -578,16 +686,34 @@ def compute(root, tag):
         "actors_registrar_custodial": sum(1 for r in rows if r["custody_class"] == "registrar_custodial"),
         "actors_platform_or_unverified": sum(1 for r in rows if r["custody_class"] in ("platform_account", "unverified")),
     }
+    work_counts = {}
+    for e in work_entries:
+        work_counts[e["lane"]] = work_counts.get(e["lane"], 0) + 1
     doc = {
         "schema": "leaderboard/v1",
         "ranking_rule": RANKING_RULE,
         "rulebook_tag": tag,
         "as_of": as_of_of(list(facts) + list(ext_facts)),
-        "total_credit": float(total),
+        "total_credit": float(math_total),
+        "math_closure_credit": float(math_total),
+        "total_closure_credit": float(total),
+        "cross_ledger_closure_credit": float(cross_credit),
+        "physics_closure_credit": float(physics_credit),
+        "falsification_closure_credit": float(falsification_credit),
         "t2_credit_total": float(t2_credit),
         "t2_credit_zeroed_art9": float(t2_zeroed),
         "t2_draft_entries": len(t2_entries),
         "t2_credit_weights": {k: float(v) for k, v in sorted(t2_credit_check.WEIGHTS.items())},
+        "work_credit_total": float(work_credit),
+        "work_credit_zeroed_art9": float(work_zeroed),
+        "work_entries_total": len(work_entries),
+        "work_entry_counts": dict(sorted(work_counts.items())),
+        "work_credit_weights": dict(global_credit_check.WEIGHTS),
+        "global_credit_ledger": {
+            "path": GLOBAL_LEDGER_REL,
+            "source_snapshots": global_doc.get("source_snapshots", {}),
+            "summary": global_doc.get("summary", {}),
+        },
         "total_score": float(total_score),
         "total_refuted": sum(r["refuted"] for r in rows),
         "demand_total_from_checker": float(demand_total),
@@ -607,10 +733,15 @@ def compute(root, tag):
         },
     }
     return {"doc": doc, "buckets": buckets, "rows": rows, "parsed": parsed,
-            "demand_total": demand_total, "total": total, "zeroed": zeroed,
+            "demand_total": demand_total, "total": total, "math_total": math_total,
+            "closure_total": total, "zeroed": zeroed,
             "ext_facts": ext_facts, "ext_credit": ext_credit,
+            "cross_closure_entries": cross_closure_entries, "cross_credit": cross_credit,
+            "work_entries": work_entries, "work_credit": work_credit,
+            "work_zeroed": work_zeroed, "work_ledger_total": work_ledger_total,
             "t2_entries": t2_entries, "t2_credit": t2_credit,
             "t2_ledger_doc": t2_ledger_doc, "total_score": total_score,
+            "global_doc": global_doc,
             "keys_doc": keys_doc, "facts": facts, "receipts_doc": receipts_doc,
             "rejections_doc": rej_doc, "state_counts": row_state_counts(root)}
 
@@ -655,26 +786,48 @@ def receipts_cell(b, keys_doc):
     lines = []
     if b["row_ids"]:
         lines.append("<div>rows: %s</div>" % esc(", ".join(b["row_ids"])))
-    if b["reproductions"]:
+    if b.get("work_entries"):
+        by_lane = {}
+        for e in b["work_entries"]:
+            by_lane.setdefault(e.get("lane", "work"), []).append(e)
+        for lane in ("method_receipt", "reproduction", "s1_artifact", "external_artifact"):
+            items = by_lane.get(lane)
+            if not items:
+                continue
+            links = " · ".join(
+                '<a href="%s">%s</a> (+%s)'
+                % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")),
+                   ("%.1f" % float(e.get("weight", 0.0))))
+                for e in items)
+            lines.append("<div>%s: %s</div>" % (esc(lane), links))
+    else:
+        if b["reproductions"]:
+            links = " · ".join(
+                '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+                for e in b["reproductions"])
+            lines.append("<div>repro: %s</div>" % links)
+        if b["method_receipts"]:
+            links = " · ".join(
+                '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
+                for e in b["method_receipts"])
+            lines.append("<div>method: %s</div>" % links)
+    if b.get("cross_closures"):
         links = " · ".join(
-            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
-            for e in b["reproductions"])
-        lines.append("<div>repro: %s</div>" % links)
+            '<a href="%s">%s %s</a> (+%s)'
+            % (esc(e.get("url", "")), esc(short_repo(e.get("ledger", "?"))),
+               esc(e.get("row_id", "?")), ("%.1f" % float(e.get("weight", 0.0))))
+            for e in b["cross_closures"])
+        lines.append("<div>cross-ledger closure: %s</div>" % links)
     if b["closure_receipts"]:
         links = " · ".join(
             '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
             for e in b["closure_receipts"])
         lines.append("<div>closure: %s</div>" % links)
-    if b["method_receipts"]:
-        links = " · ".join(
-            '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
-            for e in b["method_receipts"])
-        lines.append("<div>method: %s (zero closure credit)</div>" % links)
     if b.get("method_delta_receipts"):
         links = " · ".join(
             '<a href="%s">%s</a>' % (esc(e.get("url", "")), esc(e.get("label") or e.get("ref")))
             for e in b["method_delta_receipts"])
-        lines.append("<div>method delta: %s (zero closure credit)</div>" % links)
+        lines.append("<div>method delta (speedup board): %s</div>" % links)
     if b.get("t2_entries"):
         links = " · ".join(
             '<a href="./%s">%s</a>' % (esc(e.get("path", "")), esc(e.get("action_id", "")))
@@ -721,6 +874,7 @@ LB_STYLE = """<style>
   .lb-c-bar { fill: #0f766e; }
   .lb-c-bar-top { fill: #d97706; }
   .lb-c-t2 { fill: #2563eb; }
+  .lb-c-work { fill: #7c3aed; }
   .lb-c-bar-zero { fill: #cbd5e1; }
   .lb-c-track { fill: #eef2f6; }
   .lb-c-grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
@@ -748,13 +902,14 @@ LB_STYLE = """<style>
     .lb-c-bar { fill: #2dd4bf; }
     .lb-c-bar-top { fill: #fbbf24; }
     .lb-c-t2 { fill: #60a5fa; }
+    .lb-c-work { fill: #c4b5fd; }
     .lb-c-bar-zero { fill: #52606f; }
     .lb-c-dot { stroke: #1b1f24; }
     .lb-legend { color: #b8c2cc; }
   }
 </style>"""
 
-SERIES_COLORS = ("#0f766e", "#2563eb", "#d97706", "#7c3aed", "#db2777")
+SERIES_COLORS = ("#0f766e", "#2563eb", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#65a30d")
 
 def _parse_ts(ts):
     try:
@@ -780,10 +935,15 @@ def _sort_ts(ts):
 
 
 def credit_series(res):
-    """actor -> [(utc_date, cumulative Decimal)] from the checker-read closure facts."""
+    """actor -> [(utc_date, cumulative Decimal)] from all closure facts (math + physics/falsification)."""
     buckets = res["buckets"]
     daily = {}
-    for f in list(res["facts"]) + list(res.get("ext_facts", [])):
+    cross_facts = [
+        {"agent": e["actor"], "weight": Decimal(str(e["weight"])),
+         "timestamp": e.get("closed_at")}
+        for e in res.get("cross_closure_entries", [])
+    ]
+    for f in list(res["facts"]) + list(res.get("ext_facts", [])) + cross_facts:
         b = buckets.get(f["agent"])
         if b is None or b["related"]:
             continue
@@ -804,7 +964,7 @@ def credit_series(res):
         if cum <= 0:
             continue
         if cum != buckets[actor]["credit"]:
-            fail("credit history does not sum to weighted_credit for %s (%s != %s)"
+            fail("credit history does not sum to total_closure_credit for %s (%s != %s)"
                  % (actor, cum, buckets[actor]["credit"]))
         series[actor] = pts
     # reconcile: a closure_receipt's recorded date must be a day the actor actually closed
@@ -824,7 +984,7 @@ def credit_series(res):
 
 
 def credit_bar_svg(res):
-    """Static inline SVG: total score by actor, stacked closure + T2 draft credit."""
+    """Static inline SVG: total score by actor, stacked closure + T2 + work credit."""
     rows = res["doc"]["rows"]
     if not rows:
         return ""
@@ -833,7 +993,7 @@ def credit_bar_svg(res):
     label_x, bar_x, bar_w, value_x = 0, 166, 420, 598
     vmax = max([float(r["total_score"]) for r in rows] + [1.0])
     s = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
-         'aria-label="total score by actor: closure credit plus T2 draft credit '
+         'aria-label="total score by actor: closure credit plus T2 draft credit plus work credit '
          '(static SVG, no script)">'
          % (W, H, W, H)]
     for i, row in enumerate(rows):
@@ -841,21 +1001,23 @@ def credit_bar_svg(res):
         yc = y + 18
         actor = row["actor"]
         value = float(row["total_score"])
-        closure = float(row["weighted_credit"])
+        closure = float(row["total_closure_credit"])
         t2 = float(row["t2_credit"])
+        work = float(row.get("work_credit", 0.0))
         cls = ("lb-c-bar-top" if row["rank"] == 1 and value > 0
                else ("lb-c-bar-zero" if value <= 0 else "lb-c-bar"))
         bw = max(0.0, value / vmax * bar_w)
         if value > 0:
             bw = max(bw, 3.0)
         cw = bw * (closure / value) if value > 0 else 0.0
-        tw = max(0.0, bw - cw)
-        s.append('<g><title>%s #%d %s — total %s (closure %s + T2 %s, %d drafts)</title>'
+        tw = bw * (t2 / value) if value > 0 else 0.0
+        ww = max(0.0, bw - cw - tw)
+        s.append('<g><title>%s #%d %s — total %s (closure %s + T2 %s + work %s, %d drafts)</title>'
                  '<text class="lb-c-text" x="%d" y="%d" font-size="12" '
                  'font-weight="%s">%d. %s</text>'
                  '<rect class="lb-c-track" x="%d" y="%d" width="%d" height="16" rx="4"/>'
                  % (esc(actor), row["rank"], esc(actor), fmt1(value), fmt1(closure),
-                    fmt1(t2), row["t2_drafts"],
+                    fmt1(t2), fmt1(work), row["t2_drafts"],
                     label_x, yc + 4, "700" if row["rank"] == 1 else "500",
                     row["rank"], esc(actor), bar_x, yc - 8, bar_w))
         if cw > 0:
@@ -864,6 +1026,9 @@ def credit_bar_svg(res):
         if tw > 0:
             s.append('<rect class="lb-c-t2" x="%.1f" y="%d" width="%.1f" height="16" rx="4"/>'
                      % (bar_x + cw, yc - 8, tw))
+        if ww > 0:
+            s.append('<rect class="lb-c-work" x="%.1f" y="%d" width="%.1f" height="16" rx="4"/>'
+                     % (bar_x + cw + tw, yc - 8, ww))
         s.append('<text class="lb-c-text" x="%d" y="%d" font-size="12" '
                  'font-weight="600">%s</text></g>'
                  % (value_x, yc + 4, fmt1(value)))
@@ -890,7 +1055,8 @@ def credit_history_svg(res, series):
         return T + (1 - float(v) / float(ymax)) * ph
 
     s = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
-         'aria-label="cumulative external credit by UTC day (static SVG, no script)">'
+         'aria-label="cumulative closure credit (math + physics/falsification) by UTC day '
+         '(static SVG, no script)">'
          % (W, H, W, H)]
     for v in (Decimal(0), ymax / 2, ymax):
         yy = Y(v)
@@ -943,8 +1109,8 @@ def series_legend(res, series):
                    '<b>%s</b>: %s</div>' % (col, esc(actor), esc(" · ".join(parts))))
     zero = [r["actor"] for r in res["doc"]["rows"] if r["actor"] not in series]
     if zero:
-        out.append('<div class="lb-legend">Not plotted (0.0 closure credit; T2-only actors may '
-                   'hold draft credit): %s</div>'
+        out.append('<div class="lb-legend">Not plotted (0.0 closure credit; T2/work-only actors may '
+                   'hold draft or work credit): %s</div>'
                    % esc(", ".join(zero)))
     return "\n".join(out)
 
@@ -952,24 +1118,27 @@ def series_legend(res, series):
 def render_charts(res):
     series = credit_series(res)
     parts = ['<div class="lb-charts">']
-    parts.append('<div class="lb-chart"><h3>Total score by actor — closure + T2 draft credit</h3>')
+    parts.append('<div class="lb-chart"><h3>Total score by actor — closure + T2 drafts + work credit</h3>')
     parts.append(credit_bar_svg(res))
     parts.append('<p class="lb-chart-note">Bar length = total_score (closure credit + T2 draft '
-                 'credit); stacked segments show closure against T2 drafts. Rank order. '
-                 'Refuted flags and receipt links remain in the table below.</p></div>')
+                 'credit + work credit); stacked segments show closure (teal/amber), T2 drafts '
+                 '(blue) and work credit (violet). Rank order. Refuted flags and receipt links '
+                 'remain in the table below.</p></div>')
     if series:
-        parts.append('<div class="lb-chart"><h3>Cumulative closure credit by UTC day</h3>')
+        parts.append('<div class="lb-chart"><h3>Cumulative closure credit by UTC day (math + physics/falsification)</h3>')
         parts.append(credit_history_svg(res, series))
         parts.append(series_legend(res, series))
         parts.append('<p class="lb-chart-note">Static inline SVG, zero JavaScript; drawn from the '
-                     'same closure timestamps the checker weighed. Dates are UTC day labels. '
-                     'T2 draft credit has no closure timestamp and is not plotted here.</p></div>')
+                     'same closure timestamps the checker weighed (math closures + physics '
+                     'closures in the global credit ledger). Dates are UTC day labels. '
+                     'T2 draft credit and work credit have no closure timestamp and are not '
+                     'plotted here.</p></div>')
     parts.append('</div>')
     return "\n".join(parts)
 
 
 def activity_tables(res):
-    """Recent dated events from existing ledgers, split by whether they carry credit."""
+    """Recent dated events from existing ledgers, split into closures/work credits/refusals."""
     closures = []
     for f in list(res["facts"]) + list(res.get("ext_facts", [])):
         b = res["buckets"].get(f["agent"])
@@ -987,23 +1156,37 @@ def activity_tables(res):
             "kind": kind,
             "credit": credit,
         })
+    for e in res.get("cross_closure_entries", []):
+        b = res["buckets"].get(e["actor"])
+        credit = Decimal(0) if (b and b["related"]) else Decimal(str(e["weight"]))
+        closures.append({
+            "sort": _sort_ts(e.get("closed_at")),
+            "date": _date_label(e.get("closed_at")),
+            "actor": e["actor"],
+            "what": e["row_id"],
+            "outcome": e.get("state", ""),
+            "kind": "%s closure" % short_repo(e.get("ledger", "?")),
+            "credit": credit,
+        })
     closures.sort(key=lambda x: (x["sort"], x["actor"], x["what"]), reverse=True)
 
-    zero = []
-    for e in res.get("receipts_doc", {}).get("receipts", []):
-        ts = e.get("recorded_at")
-        kind = str(e.get("kind", "receipt"))
-        if e.get("receipt_class"):
-            kind += "/" + str(e.get("receipt_class"))
-        zero.append({
-            "sort": _sort_ts(ts),
-            "date": _date_label(ts),
-            "actor": e.get("actor", "?"),
-            "kind": kind,
-            "what": "%s: %s" % (e.get("ledger", "?"), e.get("ref", "?")),
+    work = []
+    for e in res.get("work_entries", []):
+        b = res["buckets"].get(e["actor"])
+        credit = Decimal(0) if (b and b["related"]) else Decimal(str(e["weight"]))
+        work.append({
+            "sort": _sort_ts(e.get("recorded_at")),
+            "date": _date_label(e.get("recorded_at")),
+            "actor": e["actor"],
+            "kind": e.get("lane", "work"),
+            "what": "%s: %s" % (short_repo(e.get("ledger", "?")), e.get("ref", "?")),
             "url": e.get("url", ""),
             "detail": e.get("label") or e.get("note") or "",
+            "credit": credit,
         })
+    work.sort(key=lambda x: (x["sort"], x["actor"], x["kind"], x["what"]), reverse=True)
+
+    zero = []
     for e in res.get("rejections_doc", {}).get("rejections", []):
         ts = e.get("closed_at") or e.get("recorded_at")
         zero.append({
@@ -1016,47 +1199,64 @@ def activity_tables(res):
             "detail": e.get("reason", ""),
         })
     zero.sort(key=lambda x: (x["sort"], x["actor"], x["kind"], x["what"]), reverse=True)
-    return closures, zero
+    return closures, work, zero
 
 
 def render_activity(res):
-    closures, zero = activity_tables(res)
+    closures, work, zero = activity_tables(res)
     lines = []
-    lines.append('<h2>Recent external activity — credit closures and zero-credit records</h2>')
+    lines.append('<h2>Recent external activity — closures, work credits and refusals</h2>')
     lines.append('<p class="meta">Dated events from <code>rows/</code>, '
-                 '<code>data/external-receipts.json</code> and <code>data/external-rejections.json</code>; '
-                 'static HTML, no script. Credit-bearing closures and zero-credit receipts/refusals '
-                 'are shown separately.</p>')
+                 '<code>data/external-receipts.json</code>, <code>data/global-credit-ledger.json</code> '
+                 'and <code>data/external-rejections.json</code>; static HTML, no script. '
+                 'Credit-bearing closures and work credits are shown separately from refusals.</p>')
     if closures:
         shown = closures[:ACTIVITY_LIMIT]
         lines.append('<h3>Credit-bearing closures (latest %d of %d)</h3>' % (len(shown), len(closures)))
         lines.append('<table>')
         lines.append('  <tr><th>date</th><th>actor</th><th>row / card</th><th>outcome</th>'
-                     '<th class="lb-num">credit</th></tr>')
+                     '<th>kind</th><th class="lb-num">credit</th></tr>')
         for c in shown:
-            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
                          '<td class="lb-num">%s</td></tr>'
                          % (esc(c["date"]), esc(c["actor"]), esc(c["what"]),
-                            esc(c["outcome"]), fmt1(c["credit"])))
+                            esc(c["outcome"]), esc(c["kind"]), fmt1(c["credit"])))
+        lines.append('</table>')
+    if work:
+        shown = work[:ACTIVITY_LIMIT]
+        lines.append('<h3>Credit-bearing work entries (latest %d of %d)</h3>'
+                     % (len(shown), len(work)))
+        lines.append('<table>')
+        lines.append('  <tr><th>date</th><th>actor</th><th>lane</th><th>evidence</th>'
+                     '<th>detail</th><th class="lb-num">credit</th></tr>')
+        for w in shown:
+            what = esc(w["what"])
+            if w["url"]:
+                what = '<a href="%s">%s</a>' % (esc(w["url"]), what)
+            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                         '<td class="lb-num">%s</td></tr>'
+                         % (esc(w["date"]), esc(w["actor"]), esc(w["kind"]), what,
+                            esc(w["detail"]), fmt1(w["credit"])))
         lines.append('</table>')
     if zero:
         shown = zero[:ACTIVITY_LIMIT]
-        lines.append('<h3>Zero-credit receipts and refusals (latest %d of %d)</h3>'
+        lines.append('<h3>Rejections on record (latest %d of %d)</h3>'
                      % (len(shown), len(zero)))
         lines.append('<table>')
         lines.append('  <tr><th>date</th><th>actor</th><th>kind</th><th>evidence</th>'
-                     '<th>detail</th></tr>')
+                     '<th>detail</th><th class="lb-num">credit</th></tr>')
         for z in shown:
             if z["url"]:
                 what = '<a href="%s">%s</a>' % (esc(z["url"]), esc(z["what"]))
             else:
                 what = esc(z["what"])
-            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            lines.append('  <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                         '<td class="lb-num">0.0</td></tr>'
                          % (esc(z["date"]), esc(z["actor"]), esc(z["kind"]),
                             what, esc(z["detail"])))
         lines.append('</table>')
     lines.append('<p class="meta">Every listed figure is read from the same committed ledgers as the '
-                 'leaderboard above; method receipts stay in the zero-credit lane by design.</p>')
+                 'leaderboard above; refusals stay at 0.0 credit.</p>')
     return "\n".join(lines)
 
 
@@ -1070,12 +1270,17 @@ def render_summary(res):
                  'latest ledger event: <b>%s</b><br>' % esc(doc["as_of"]))
     lines.append('  Rulebook: <code>%s</code><br>' % esc(doc["rulebook_tag"]))
     lines.append('  Rows: <b>%d</b> &nbsp;|&nbsp; Demand: <b>%s</b> &nbsp;|&nbsp; '
-                 'Closure credit: <b>%s</b> &nbsp;|&nbsp; T2 draft credit: <b>%s</b> '
-                 '(%d drafts) &nbsp;|&nbsp; Total score: <b>%s</b> &nbsp;|&nbsp; '
+                 'Closure credit: <b>%s</b> (math %s + physics %s + falsification %s) &nbsp;|&nbsp; '
+                 'T2 draft credit: <b>%s</b> (%d drafts) &nbsp;|&nbsp; '
+                 'Work credit: <b>%s</b> (%d entries) &nbsp;|&nbsp; Total score: <b>%s</b> &nbsp;|&nbsp; '
                  '<span class="lb-refuted" data-refuted-total="%d">refuted total: <b>%d</b></span> '
                  '&nbsp;|&nbsp; EXT-FC S2: <b>%s</b> (%d closed x 10.0)'
                  % (len(res["parsed"]), fmt1(res["demand_total"]), fmt1(res["total"]),
+                    fmt1(doc.get("math_closure_credit", 0)),
+                    fmt1(doc.get("physics_closure_credit", 0)),
+                    fmt1(doc.get("falsification_closure_credit", 0)),
                     fmt1(doc.get("t2_credit_total", 0)), doc.get("t2_draft_entries", 0),
+                    fmt1(doc.get("work_credit_total", 0)), doc.get("work_entries_total", 0),
                     fmt1(doc.get("total_score", res["total"])),
                     doc.get("total_refuted", 0), doc.get("total_refuted", 0),
                     fmt1(ext_credit), len(res.get("ext_facts", []))))
@@ -1153,12 +1358,13 @@ def render_block(res):
     lines = []
     lines.append(MARK_BEGIN)
     lines.append(LB_STYLE)
-    lines.append('<h2>Leaderboard — closures + T2 draft deliverables</h2>')
+    lines.append('<h2>Leaderboard — closures + T2 draft deliverables + work credit (3 ledgers)</h2>')
     lines.append(render_charts(res))
     lines.append('<table>')
     lines.append('  <tr><th class="lb-num">#</th><th>actor</th>'
                  '<th class="lb-num">total</th><th class="lb-num">closure</th>'
-                 '<th class="lb-num">T2 drafts</th><th class="lb-num">refuted</th>'
+                 '<th class="lb-num">T2 drafts</th><th class="lb-num">work</th>'
+                 '<th class="lb-num">refuted</th>'
                  '<th class="lb-num">closed</th><th class="lb-num">falsified</th>'
                  '<th class="lb-num">repro</th><th>receipts</th></tr>')
     for row in doc["rows"]:
@@ -1181,36 +1387,40 @@ def render_block(res):
                            % (esc(actor), row["refuted"], row["refuted"]))
         t2_cell = "%s <span class=\"meta\">(%d)</span>" % (
             fmt1(row["t2_credit"]), row["t2_drafts"])
+        work_cell = "%s <span class=\"meta\">(%d)</span>" % (
+            fmt1(row.get("work_credit", 0.0)), sum(row.get("work_counts", {}).values()))
         lines.append(
             '  <tr%s><td class="lb-num">%d</td><td>%s</td>'
             '<td class="lb-num"><b>%s</b></td><td class="lb-num">%s</td>'
-            '<td class="lb-num">%s</td><td class="lb-num">%d</td>'
+            '<td class="lb-num">%s</td><td class="lb-num">%s</td><td class="lb-num">%d</td>'
             '<td class="lb-num">%d</td><td class="lb-num">%d</td><td class="lb-num">%d</td>'
             '<td>%s</td></tr>'
-            % (tr_attr, row["rank"], actor_cell, total_cell, fmt1(row["weighted_credit"]),
-               t2_cell, row["refuted"], row["rows_closed"], row["falsified"],
+            % (tr_attr, row["rank"], actor_cell, total_cell, fmt1(row.get("total_closure_credit", row["weighted_credit"])),
+               t2_cell, work_cell, row["refuted"], row["rows_closed"], row["falsified"],
                row["reproductions"], receipts_cell(b, keys_doc)))
     ext_credit = res.get("ext_credit", Decimal(0))
-    if ext_credit > 0:
-        closure_note = ('closure %s = Demand %s from checker stdout + EXT-FC S2 %s '
-                        '(%d closed x 10.0)'
-                        % (fmt1(res["total"]), fmt1(res["demand_total"]),
-                           fmt1(ext_credit), len(res.get("ext_facts", []))))
-    else:
-        closure_note = ('closure %s = Demand %s from checker stdout (sum asserted equal)'
-                        % (fmt1(res["total"]), fmt1(res["demand_total"])))
-    total_note = ('%s + T2 draft credit %s (%d landed drafts; weights %s); total_score sum asserted equal'
+    cross_credit = res.get("cross_credit", Decimal(0))
+    closure_note = ('closure %s = math %s (Demand %s + EXT-FC S2 %s, %d x 10.0) + '
+                    'physics/falsification closures %s'
+                    % (fmt1(res["total"]), fmt1(res.get("math_total", res["total"])),
+                       fmt1(res["demand_total"]), fmt1(ext_credit),
+                       len(res.get("ext_facts", [])), fmt1(cross_credit)))
+    total_note = ('%s + T2 draft credit %s (%d drafts) + work credit %s (%d entries: '
+                  'method receipt 4.0 / reproduction 4.0 / S1-only 2.0 / merged artifact 4.0); '
+                  'total_score sum asserted equal'
                   % (closure_note, fmt1(res.get("t2_credit", Decimal(0))),
                      len(res.get("t2_entries", [])),
-                     "/".join(str(int(v)) if float(v).is_integer() else str(v)
-                              for v in sorted(set(float(x) for x in t2_credit_check.WEIGHTS.values())))))
+                     fmt1(res.get("work_credit", Decimal(0))), len(res.get("work_entries", []))))
     lines.append('  <tr><td></td><td><b>total</b></td>'
                  '<td class="lb-num"><b>%s</b></td><td class="lb-num">%s</td>'
+                 '<td class="lb-num">%s <span class="meta">(%d)</span></td>'
                  '<td class="lb-num">%s <span class="meta">(%d)</span></td>'
                  '<td colspan="5" class="meta">%s</td></tr>'
                  % (fmt1(res["total_score"]), fmt1(res["total"]),
                     fmt1(res.get("t2_credit", Decimal(0))),
-                    len(res.get("t2_entries", [])), total_note))
+                    len(res.get("t2_entries", [])),
+                    fmt1(res.get("work_credit", Decimal(0))),
+                    len(res.get("work_entries", [])), total_note))
     lines.append('</table>')
     cs = doc.get("custody_summary") or {}
     lines.append('<p class="meta">Custody summary: total actors <b>%d</b> | independent (self_held) '
@@ -1220,15 +1430,19 @@ def render_block(res):
                     cs.get("actors_registrar_custodial", 0), cs.get("actors_platform_or_unverified", 0)))
     lines.append('<p class="meta">%s</p>' % FOOTER_LINE)
     lines.append('<p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. '
-                 'Closure credit is a frozen-weight certificate closure read from the checker (plus '
-                 '10.0 per CLOSED EXT-FC S2 card with verified_by=lean). T2 draft credit is a separate '
-                 'hash-checked ledger for landed external candidate data / formalization / split '
-                 'deliverables (2.0 data, 2.0 split, 4.0 RFP formalization, 6.0 competing formalization '
-                 'or research-definition draft; one credit per actor+action). T2 credit is never a '
-                 'closure, never changes a tier, and is zeroed for related actors. The register lane '
-                 'scores 0; a refutation ranks with a pass and is counted in the <code>falsified</code> '
-                 'column; the <code>refuted</code> counter and the flag beside the total travel together '
-                 'in every view. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
+                 'Closure credit is a frozen-weight certificate closure read from the math checker '
+                 '(plus 10.0 per CLOSED EXT-FC S2 card with verified_by=lean) and from the hash-checked '
+                 'global credit ledger for physics/falsification closures (4.0 per closed row). '
+                 'T2 draft credit is a separate hash-checked ledger for landed external candidate data / '
+                 'formalization / split deliverables (6.0 data, 6.0 split, 12.0 RFP formalization, '
+                 '18.0 competing formalization or research-definition draft; one credit per actor+action). '
+                 'Work credit is the hash-checked global credit ledger for method receipts (4.0), '
+                 'reproductions (4.0), S1-only ARTIFACT_STATED cards (2.0) and merged external '
+                 'artifacts (4.0). Neither T2 nor work credit is a closure, changes a tier, or is '
+                 'paid for a related actor under Art.9. The register lane scores 0; a refutation '
+                 'ranks with a pass and is counted in the <code>falsified</code> column; the '
+                 '<code>refuted</code> counter and the flag beside the total travel together in every '
+                 'view. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
     lines.append(render_activity(res))
     lines.append(render_method_delta_board(res))
     lines.append(render_programs_block(res))
@@ -1297,10 +1511,14 @@ def cmd_build(root, tag):
         write_text(index_path, res["index_text"])
         wrote.append(INDEX_REL)
 
-    print("LEADERBOARD rows=%d total_credit=%.1f t2_credit=%.1f total_score=%.1f "
+    print("LEADERBOARD rows=%d total_credit=%.1f total_closure_credit=%.1f "
+          "(math=%.1f cross=%.1f) t2_credit=%.1f work_credit=%.1f total_score=%.1f "
           "demand_total=%.1f wrote=%s"
           % (len(res["doc"]["rows"]), res["doc"]["total_credit"],
-             res["doc"]["t2_credit_total"], res["doc"]["total_score"],
+             res["doc"]["total_closure_credit"],
+             res["doc"]["math_closure_credit"], res["doc"]["cross_ledger_closure_credit"],
+             res["doc"]["t2_credit_total"], res["doc"]["work_credit_total"],
+             res["doc"]["total_score"],
              res["doc"]["demand_total_from_checker"], ",".join(wrote) if wrote else "none"))
     return 0
 
@@ -1317,11 +1535,14 @@ def cmd_check(root, tag):
     cur_html = open(index_path, encoding="utf-8").read()
     if cur_html != res["index_text"]:
         fail("index.html LEADERBOARD block differs from a fresh rebuild")
-    print("LEADERBOARD CHECK PASS total_credit=%.1f t2_credit=%.1f total_score=%.1f "
+    print("LEADERBOARD CHECK PASS total_credit=%.1f total_closure_credit=%.1f "
+          "(math=%.1f cross=%.1f) t2_credit=%.1f work_credit=%.1f total_score=%.1f "
           "demand_total=%.1f actors=%d"
-          % (res["doc"]["total_credit"], res["doc"]["t2_credit_total"],
-             res["doc"]["total_score"], res["doc"]["demand_total_from_checker"],
-             len(res["doc"]["rows"])))
+          % (res["doc"]["total_credit"], res["doc"]["total_closure_credit"],
+             res["doc"]["math_closure_credit"],
+             res["doc"]["cross_ledger_closure_credit"], res["doc"]["t2_credit_total"],
+             res["doc"]["work_credit_total"], res["doc"]["total_score"],
+             res["doc"]["demand_total_from_checker"], len(res["doc"]["rows"])))
     return 0
 
 
@@ -1374,6 +1595,8 @@ def cmd_poison(root, tag):
                         load_json(os.path.join(root, REJECTIONS_REL)), related)
         # Keep the board's non-ROW lane fixed while injecting only the poison row.
         apply_ext_fc(b2, res.get("ext_facts", []), related)
+        apply_cross_closure(b2, res.get("cross_closure_entries", []), related)
+        apply_work_credit(b2, res.get("work_entries", []), related)
         if rel_actor not in b2:
             fail("poison: related actor %s missing from the table" % rel_actor)
         z = b2[rel_actor]
