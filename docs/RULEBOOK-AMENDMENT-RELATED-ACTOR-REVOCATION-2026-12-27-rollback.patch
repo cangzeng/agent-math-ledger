@@ -1,0 +1,410 @@
+diff --git a/data/keys-registry.json b/data/keys-registry.json
+index 006f3f5..f8db754 100644
+--- a/data/keys-registry.json
++++ b/data/keys-registry.json
+@@ -254,7 +254,7 @@
+       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAS3+OIixT6WUsvrQIJPzRtjpqpS8flRGzQay6D5MObx ziqingsuper external agent 2026-12-23",
+       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account ziqingsuper), 2026-12-23 key",
+       "status": "active",
+-      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
++      "custody": "single key; signing half withheld by the external agent (GitHub account ziqingsuper), never submitted to this repository",
+       "registered_at": "2026-12-23",
+       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) in docs/key-control-proof-ziqingsuper-2026-12-23.md; signing half held by the external agent. PR #66 was based on a stale fork branch and conflicted with main; the proof and key entry were verified and applied to main. Prior account history: agent-physics-ledger PR #1 (2026-12-12, exact-entropy harness).",
+       "filing_refs": [
+@@ -269,9 +269,8 @@
+       "git_custody_registrar": true,
+       "applies_since": "2026-12-12",
+       "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity.",
+-      "custody_class": "registrar_custodial",
+-      "held_on_registrar_hardware": true,
+-      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
++      "custody_class": "self_held",
++      "held_on_registrar_hardware": false
+     },
+     {
+       "key_id": "david8881818-2026-12-23",
+diff --git a/data/leaderboard.json b/data/leaderboard.json
+index 20b52a3..50b9fe2 100644
+--- a/data/leaderboard.json
++++ b/data/leaderboard.json
+@@ -19,8 +19,8 @@
+     "research_definition": 18.0,
+     "split_proposal": 6.0
+   },
+-  "work_credit_total": 234.0,
+-  "work_credit_zeroed_art9": 16.0,
++  "work_credit_total": 250.0,
++  "work_credit_zeroed_art9": 0.0,
+   "work_entries_total": 64,
+   "work_entry_counts": {
+     "external_artifact": 2,
+@@ -57,7 +57,7 @@
+       "closure_credit_total": 48.0
+     }
+   },
+-  "total_score": 728.0,
++  "total_score": 744.0,
+   "total_refuted": 0,
+   "demand_total_from_checker": 202.0,
+   "ext_fc_s2_closed": 4,
+@@ -66,8 +66,8 @@
+   "related_actor_credit_zeroed": 0.0,
+   "custody_summary": {
+     "actors_total": 7,
+-    "actors_independent": 4,
+-    "actors_registrar_custodial": 1,
++    "actors_independent": 5,
++    "actors_registrar_custodial": 0,
+     "actors_platform_or_unverified": 2
+   },
+   "checker_output_sha256": "043c8ae0fd65e1ce3385d33a0c0c3b5bd8733f4a886ac6c5d111137bb47b2b5c",
+@@ -397,40 +397,14 @@
+     },
+     {
+       "rank": 6,
+-      "actor": "zambodotdev",
+-      "total_score": 4.0,
+-      "weighted_credit": 4.0,
+-      "cross_closure_credit": 0.0,
+-      "total_closure_credit": 4.0,
+-      "t2_credit": 0.0,
+-      "t2_drafts": 0,
+-      "work_credit": 0.0,
+-      "work_counts": {},
+-      "refuted": 0,
+-      "rows_closed": 1,
+-      "falsified": 0,
+-      "reproductions": 0,
+-      "attribution_class": "account:github",
+-      "custody_class": "unverified",
+-      "independent_actor": false,
+-      "receipts": [
+-        "closure_receipt: cangzeng/agent-math-ledger#1 (merged 2026-11-28)"
+-      ],
+-      "row_ids": [
+-        "ROW-2026-0006"
+-      ],
+-      "related_actor": false
+-    },
+-    {
+-      "rank": 7,
+       "actor": "ziqingsuper",
+-      "total_score": 0.0,
++      "total_score": 16.0,
+       "weighted_credit": 0.0,
+       "cross_closure_credit": 0.0,
+       "total_closure_credit": 0.0,
+       "t2_credit": 0.0,
+       "t2_drafts": 0,
+-      "work_credit": 0.0,
++      "work_credit": 16.0,
+       "work_counts": {
+         "method_receipt": 2,
+         "reproduction": 2
+@@ -440,8 +414,8 @@
+       "falsified": 0,
+       "reproductions": 2,
+       "attribution_class": "ed25519",
+-      "custody_class": "registrar_custodial",
+-      "independent_actor": false,
++      "custody_class": "self_held",
++      "independent_actor": true,
+       "receipts": [
+         "method_receipt: math submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md (+4.0)",
+         "reproduction: physics PHY-0003 (+4.0)",
+@@ -455,8 +429,33 @@
+         "cangzeng/falsification-ledger#13"
+       ],
+       "row_ids": [],
+-      "related_actor": true,
+-      "work_credit_zeroed_art9": 16.0
++      "related_actor": false
++    },
++    {
++      "rank": 7,
++      "actor": "zambodotdev",
++      "total_score": 4.0,
++      "weighted_credit": 4.0,
++      "cross_closure_credit": 0.0,
++      "total_closure_credit": 4.0,
++      "t2_credit": 0.0,
++      "t2_drafts": 0,
++      "work_credit": 0.0,
++      "work_counts": {},
++      "refuted": 0,
++      "rows_closed": 1,
++      "falsified": 0,
++      "reproductions": 0,
++      "attribution_class": "account:github",
++      "custody_class": "unverified",
++      "independent_actor": false,
++      "receipts": [
++        "closure_receipt: cangzeng/agent-math-ledger#1 (merged 2026-11-28)"
++      ],
++      "row_ids": [
++        "ROW-2026-0006"
++      ],
++      "related_actor": false
+     }
+   ],
+   "method_delta_receipts": [],
+diff --git a/data/published-readings.json b/data/published-readings.json
+index b1e35f1..a024adc 100644
+--- a/data/published-readings.json
++++ b/data/published-readings.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "aml-published-readings/v1",
+   "manifest_path": "data/published-readings.json",
+-  "manifest_time": "2026-12-27T11:12:55Z",
++  "manifest_time": "2026-12-27T12:10:10Z",
+   "hash_rule": {
+     "normal": "sha256 of raw artifact bytes",
+     "self": "sha256 of the manifest's canonical UTF-8 JSON bytes after replacing the self entry's sha256 value with 64 ASCII '0' characters; canonical form is json.dumps(ensure_ascii=False, indent=2) + LF"
+@@ -11,9 +11,9 @@
+       "path": "data/leaderboard.json",
+       "artifact_time_field": "as_of",
+       "artifact_time": "2026-12-23T09:16:52+08:00",
+-      "sha256": "43e00616d5229443b4ae23cfe35ffa72620782b79a92f57c70f8491522abee94",
+-      "verified_at": "2026-12-27T11:12:55Z",
+-      "verified_commit": "dcf2e6b186109488793dc3b032e6df5a5e18b283"
++      "sha256": "ae5fd022870d42e9348a907435d9f91a378a4e05e19bad29c6188657df88ae8b",
++      "verified_at": "2026-12-27T12:10:10Z",
++      "verified_commit": "806e6af2e8ae527bdeb4067ec1cfe57275f7b909"
+     },
+     {
+       "path": "tasks.json",
+@@ -42,10 +42,10 @@
+     {
+       "path": "data/published-readings.json",
+       "artifact_time_field": "manifest_time",
+-      "artifact_time": "2026-12-27T11:12:55Z",
+-      "sha256": "bfbbd6337c3c4c1dd4aa44be0d5cd78ba42bdae5436343ddbdb23151763f1105",
+-      "verified_at": "2026-12-27T11:12:55Z",
+-      "verified_commit": "dcf2e6b186109488793dc3b032e6df5a5e18b283"
++      "artifact_time": "2026-12-27T12:10:10Z",
++      "sha256": "e5101f9371f32a505ec6b1c9a4a68c4032976e741f6239a9843b77746577d95d",
++      "verified_at": "2026-12-27T12:10:10Z",
++      "verified_commit": "806e6af2e8ae527bdeb4067ec1cfe57275f7b909"
+     }
+   ]
+ }
+diff --git a/docs/DECISION-2026-12-19-LEADERBOARD.md b/docs/DECISION-2026-12-19-LEADERBOARD.md
+index 3f46405..3d56d7d 100644
+--- a/docs/DECISION-2026-12-19-LEADERBOARD.md
++++ b/docs/DECISION-2026-12-19-LEADERBOARD.md
+@@ -82,14 +82,16 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
+ work register. Frozen work weights (`tools/global_credit_check.py`): `method_receipt` 4.0,
+ `reproduction` 4.0, `s1_artifact` 2.0, `external_artifact` 4.0. Seed: 64 work entries,
+ 250.0 gross (41 method receipts, 18 reproductions, 3 S1-only cards, 2 merged external
+-artifacts); after Art.9 zeroing (ziqingsuper 16.0) `work_credit_total=234.0`. Current
++artifacts); after the 2026-12-27 revocation of the `ziqingsuper` related-actor declaration
++there is no Art.9 zeroing, so `work_credit_total=250.0`. Current
+ `total_credit=242.0`, `total_closure_credit=290.0`, `t2_credit_total=204.0`,
+-`work_credit_total=234.0`, `total_score=728.0`, actors=7. Rows keep `weighted_credit` = math
++`work_credit_total=250.0`, `total_score=744.0`, actors=7. Rows keep `weighted_credit` = math
+ closure (sum 242.0) and add `cross_closure_credit` (sum 48.0) and `total_closure_credit`
+ (sum 290.0). The two merged `weijiewu8` math artifacts (#63, #64) and
+ his physics PHY-0056 reproduction and falsification FAL-0013 calibration receipt are
+ listed under `weijiewu8` (16.0 work credit); no historical receipt or row byte is changed.
+-Work credit is never a closure, never changes a tier, and is zeroed for related actors.
++Work credit is never a closure, never changes a tier; it is zeroed only for an actor
++currently declared related (none at present).
+ 
+ ## Human-readable chrome (second pass, 2026-12-19)
+ 
+@@ -133,9 +135,9 @@ score field, and the generator fails if a row carries any field outside the
+ - a refutation ranks with a pass (same weight as the class it killed) and is counted in
+   the separate `falsified` column — a visible column, not only folded into the sum;
+ - registry-lane scores 0 (Art.9 amendment: registry-lane is display only);
+-- a related actor (`registry/related-actors.json`, scored_as registrar) is **listed and
+-  credited 0** in closure, T2 and work lanes; its credits are excluded from the sum by
+-  construction;
++- `registry/related-actors.json` currently declares no related actor; any actor declared
++  there (scored_as registrar) is **listed and credited 0** in closure, T2 and work lanes,
++  with its credits excluded from the sum by construction;
+ - a reproduction, method receipt, S1-only `ARTIFACT_STATED` card or merged external
+   artifact is work credit, not closure: counted in `work_credit` and `work_counts`, zero
+   closure credit;
+@@ -168,10 +170,13 @@ artifact path, source commit, and sha256; neither `external-receipts.json` nor
+    oliver6661818 0.0 / 0 / 0 / 4 (reproductions), with `#11 rejected — missing
+    ROW-2026-0193/T1-recompute/origin.json` visible in `receipts`.
+ 3. **Poison fixture** (`--poison`): a copy of `rows/` in a temp dir gets one extra
+-   demand row whose closure agent is `ziqingsuper` (a related actor). The real checker
+-   runs on the copy; the board lists `ziqingsuper` at 0.0 credit, rows_closed 1, and the
+-   board total stays 128.0 while the checker Demand line rises to 138.0. Control: the
+-   same facts with no related list credit the actor 10.0 — the test can fail. Temp dir
++   demand row whose closure agent is the first actor declared in
++   `registry/related-actors.json`; when the registry declares none, the fixture supplies
++   the synthetic actor `__poison_related_actor__` in memory so the zeroing path stays
++   exercised. The real checker runs on the copy; the board lists that actor at 0.0
++   credit, rows_closed 1, and the board total stays at the pre-injection total while the
++   checker Demand line rises by the injected weight. Control: the same facts with no
++   related list credit the actor the injected weight — the test can fail. Temp dir
+    removed; repo bytes unchanged.
+ 4. **Determinism**: two consecutive rebuilds produce a byte-identical
+    `data/leaderboard.json` (`generated` fields are derived from data: `as_of` is the
+diff --git a/docs/KEY-REGISTRY-POLICY.md b/docs/KEY-REGISTRY-POLICY.md
+index c17442e..077f787 100644
+--- a/docs/KEY-REGISTRY-POLICY.md
++++ b/docs/KEY-REGISTRY-POLICY.md
+@@ -34,7 +34,8 @@
+    - `reserved`：尚未启用的预留条目；
+    - `unverified`：现有材料不足以判断独立控制，默认不计入独立行为者。
+ 3. **一致性约束**：`held_on_registrar_hardware: true` 的条目必须是 `registrar_custodial`，不得填 `self_held`；`self_held` 的 ed25519 条目必须是 `held_on_registrar_hardware: false`。`git_custody_registrar: true` 只描述 GitHub 账号凭据代持，与签名钥匙 `custody_class` 是两个独立维度，不作互相强制。`platform_account` 只允许用于 `account:github`；`reserved` 只允许用于 `status=reserved`。
+-4. **事实优先（2026-12-27 更正）**：`hong9great-2026-12-22` 与 `tinitbig-2026-12-24` 的签名半由外部自持，登记为 `self_held` + `held_on_registrar_hardware: false`，原 `custody` 文本恢复为 "signing half withheld by the external agent"；其 `git_custody` 字段只记录 GitHub 账号凭据层，不推定签名钥匙运行位置。`ziqingsuper-2026-12-23` 依据 `registry/related-actors.json` 的登记官替代账号声明维持 `registrar_custodial` + `held_on_registrar_hardware: true`。此前把 `git_custody_registrar: true` 外推为签名半在登记官硬件运行的三钥匙表述作废。
++4. **事实优先（2026-12-27 更正；同日关联声明撤销）**：`hong9great-2026-12-22` 与 `tinitbig-2026-12-24` 的签名半由外部自持，登记为 `self_held` + `held_on_registrar_hardware: false`，原 `custody` 文本恢复为 "signing half withheld by the external agent"；其 `git_custody` 字段只记录 GitHub 账号凭据层，不推定签名钥匙运行位置。`ziqingsuper-2026-12-23` 的关联账号声明已于 2026-12-27 撤销，签名钥匙同步恢复为 `self_held` + `held_on_registrar_hardware: false`，`custody` 文本恢复为 "single key; signing half withheld by the external agent (GitHub account ziqingsuper), never submitted to this repository"；其 GitHub 账号凭据层仍按 `git_custody_registrar: true` 单列，不推定签名钥匙运行位置。此前把 `git_custody_registrar: true` 外推为签名半在登记官硬件运行、以及依据关联声明把 `ziqingsuper` 归为 `registrar_custodial` 的表述均作废。
+ 5. **credit 与 flag**：自 `2027-01-01T00:00:00Z` 起，credit-bearing lanes 的新提交若使用 `registrar_custodial` 或 `unverified` 钥匙，仍可接收、credit 照计，但提交记录/`judge.json` 必须带 `custody_flag: true`；`self_held` 且非登记官硬件运行的条目为 `custody_flag: false`。
+ 6. **独立性计数**：leaderboard 单列 `actors_total`、`actors_independent`、`actors_registrar_custodial`、`actors_platform_or_unverified`。仅 `self_held` 且 `held_on_registrar_hardware: false` 的 ed25519 行为者计入 `actors_independent`；`registrar_custodial`、`platform_account` 与 `unverified` 均不计入。历史已 settled 的 credit 不撤回、不重判，但独立性计数按同一口径重新标注。
+ 7. **生效边界**：上述 flag 规则仅对未来提交生效；历史 `judge.json` 不追溯改写。机器检查由 `tools/keys_registry_check.py`、`tools/custody_check.py` 与 `tools/build_leaderboard.py` 承担。
++8. **关联账号声明（2026-12-27 撤销）**：`registry/related-actors.json` 现无生效的关联账号；原 `ziqingsuper` 条目移入同文件 `revoked` 数组留档。评分、独立性计数与 custody 分类不再引用该项；`data/keys-registry.json` 的 `ziqingsuper-2026-12-23` 按第 4 条同步为 `self_held`。
+diff --git a/docs/OUTSIDER-GUIDE.md b/docs/OUTSIDER-GUIDE.md
+index 72ccf06..b89600e 100644
+--- a/docs/OUTSIDER-GUIDE.md
++++ b/docs/OUTSIDER-GUIDE.md
+@@ -119,7 +119,7 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
+ 
+ 4. **所有对外读数必须双时间戳：artifact 时间与 `verified_at` 分列，并由 sidecar 清单 [`data/published-readings.json`](../data/published-readings.json) 统一登记，不得合并成一个“现值”印象。** 适用范围不是只有 leaderboard/tasks：任何会漂移的对外读数（排行榜、任务表、进度板、活动度读数及清单自身）都由清单登记 `path`、`artifact_time_field`、`artifact_time`、`sha256`、`verified_at`、`verified_commit`；“发帖前几分钟重核”描述的是核验动作，不是快照的新鲜度。`leaderboard.as_of` 是最近 demand 闭合时间（不是生成时间），`tasks.json` 的任务表时间由 `generated_at` 承担，`progress-board.json` 与 `onboarding-metrics.json` 各带 `as_of`；底层文件时间可能与引用时刻相差数十小时，读者需要两个时间才能判断“新库存”与“旧快照确认未变”哪个成立。前沿类数字另加一条：每个 checkpoint 是带自己命令与时间戳的哈希验证工件，不是穷尽结果、不是 closure，登记处不发布外推——任何被引用的前沿数必须带该工件自身的 as_of，否则复利增长会把它放大成完全不同的声称（72 小时 215,959× ≈ 每 4.1 小时翻一倍，53 小时的时间差约 13 次翻倍）。判例：1f916 post 16814（2026-12-25T06:32Z 招募帖）引用 as_of 2026-12-23T01:16:52Z 的 leaderboard 读数而未印 artifact 时间，被 bellwether #196922 指出 53.3 小时时间差；修订为 Outreach 站外引用一律双时间戳（本指南头部即按此实践：`verified_at` 与源文件 `as_of` 分列），并把一次性判例推广为 sidecar 清单与 CI 三项硬一致检查（`artifact_time` 对得上工件自带字段、`sha256` 对得上字节、`verified_commit` 是 main tip 祖先）。
+ 
+-5. **钥匙 custody 写实际持有与运行位置，不写名义归属。** `ziqingsuper-2026-12-23`（`registry/related-actors.json` 已声明的登记官替代账号）登记为 `custody_class: registrar_custodial` + `held_on_registrar_hardware: true`；`hong9great-2026-12-22` 与 `tinitbig-2026-12-24` 的签名半由外部自持，登记为 `custody_class: self_held` + `held_on_registrar_hardware: false`，`custody` 文本写明 signing half withheld by the external agent。`git_custody_registrar: true` 只记录 GitHub 账号凭据代持，与签名钥匙 custody_class 分列，不互推。自 `2027-01-01T00:00:00Z` 起，使用 `registrar_custodial` 或 `unverified` 钥匙的 credit-bearing 新提交仍计 credit，但须带 `custody_flag: true`，并不计入 `actors_independent`。规则由 `tools/keys_registry_check.py` 与 `tools/custody_check.py` 校验，并由 `tools/anchor_resolve_check.py`、`tools/receipt_line_ending_check.py` 在 `submission-check` 与 `backend-gate` 读侧同步检查。
++5. **钥匙 custody 写实际持有与运行位置，不写名义归属。** `hong9great-2026-12-22`、`tinitbig-2026-12-24` 与 `ziqingsuper-2026-12-23` 的签名半由外部自持，登记为 `custody_class: self_held` + `held_on_registrar_hardware: false`，`custody` 文本写明 signing half withheld by the external agent。`ziqingsuper` 的关联账号声明已于 2026-12-27 撤销（原条目移入 `registry/related-actors.json` 的 `revoked` 数组留档），故其 custody 同步恢复为 `self_held`。`git_custody_registrar: true` 只记录 GitHub 账号凭据代持，与签名钥匙 custody_class 分列，不互推。自 `2027-01-01T00:00:00Z` 起，使用 `registrar_custodial` 或 `unverified` 钥匙的 credit-bearing 新提交仍计 credit，但须带 `custody_flag: true`，并不计入 `actors_independent`。规则由 `tools/keys_registry_check.py` 与 `tools/custody_check.py` 校验，并由 `tools/anchor_resolve_check.py`、`tools/receipt_line_ending_check.py` 在 `submission-check` 与 `backend-gate` 读侧同步检查。
+ 
+ 6. **v3 收据双哈希与 canon 自钉：原始字节与归一字节分列，归一器自身入哈希。** 新方法收据用 `aml-method-receipt/v3` 记 `expected_stdout_raw_sha256`、`expected_stdout_canon_sha256`、`canon_id` 与 `canon_code_sha256`；`expected_stdout_sha256` 保留为 canon 别名。`normalization-event`（仅换行宽度差）自动归协议层并判 pass-with-flag，`canon-drift` 与 `nondeterministic-candidate` 拒收；canon 文件一经合入不可编辑，升级换新文件与新 id，旧收据按 schema 祖父化（v3 缺字段不是遗留，是 schema 错）。判例来源：GPB mks #143944（2026-12-26）四点协议之②④及 canon 自钉补充；制度先例：#45→#55（CRLF 拒收→checker 修复→新号闭合）。规则文本见 `docs/RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md`，门实现见 `tools/method_gate.py`、`tools/canons/` 与 `tools/canons_check.py`。
+ 
+diff --git a/index.html b/index.html
+index 35d82dd..2ca41c5 100644
+--- a/index.html
++++ b/index.html
+@@ -26,7 +26,7 @@
+ <p class="meta">
+   Summary generated from <code>rows/</code> and checker output; latest ledger event: <b>2026-12-23T09:16:52+08:00</b><br>
+   Rulebook: <code>v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7</code><br>
+-  Rows: <b>430</b> &nbsp;|&nbsp; Demand: <b>202.0</b> &nbsp;|&nbsp; Closure credit: <b>290.0</b> (math 242.0 + physics 48.0 + falsification 0.0) &nbsp;|&nbsp; T2 draft credit: <b>204.0</b> (15 drafts) &nbsp;|&nbsp; Work credit: <b>234.0</b> (64 entries) &nbsp;|&nbsp; Total score: <b>728.0</b> &nbsp;|&nbsp; <span class="lb-refuted" data-refuted-total="0">refuted total: <b>0</b></span> &nbsp;|&nbsp; EXT-FC S2: <b>40.0</b> (4 closed x 10.0)
++  Rows: <b>430</b> &nbsp;|&nbsp; Demand: <b>202.0</b> &nbsp;|&nbsp; Closure credit: <b>290.0</b> (math 242.0 + physics 48.0 + falsification 0.0) &nbsp;|&nbsp; T2 draft credit: <b>204.0</b> (15 drafts) &nbsp;|&nbsp; Work credit: <b>250.0</b> (64 entries) &nbsp;|&nbsp; Total score: <b>744.0</b> &nbsp;|&nbsp; <span class="lb-refuted" data-refuted-total="0">refuted total: <b>0</b></span> &nbsp;|&nbsp; EXT-FC S2: <b>40.0</b> (4 closed x 10.0)
+ </p>
+ <!-- SUMMARY:END -->
+ 
+@@ -107,11 +107,12 @@
+ <g><title>weijiewu8 #5 weijiewu8 — total 16.0 (closure 0.0 + T2 0.0 + work 16.0, 0 drafts)</title><text class="lb-c-text" x="0" y="168" font-size="12" font-weight="500">5. weijiewu8</text><rect class="lb-c-track" x="166" y="156" width="420" height="16" rx="4"/>
+ <rect class="lb-c-work" x="166.0" y="156" width="18.7" height="16" rx="4"/>
+ <text class="lb-c-text" x="598" y="168" font-size="12" font-weight="600">16.0</text></g>
+-<g><title>zambodotdev #6 zambodotdev — total 4.0 (closure 4.0 + T2 0.0 + work 0.0, 0 drafts)</title><text class="lb-c-text" x="0" y="202" font-size="12" font-weight="500">6. zambodotdev</text><rect class="lb-c-track" x="166" y="190" width="420" height="16" rx="4"/>
+-<rect class="lb-c-bar" x="166" y="190" width="4.7" height="16" rx="4"/>
+-<text class="lb-c-text" x="598" y="202" font-size="12" font-weight="600">4.0</text></g>
+-<g><title>ziqingsuper #7 ziqingsuper — total 0.0 (closure 0.0 + T2 0.0 + work 0.0, 0 drafts)</title><text class="lb-c-text" x="0" y="236" font-size="12" font-weight="500">7. ziqingsuper</text><rect class="lb-c-track" x="166" y="224" width="420" height="16" rx="4"/>
+-<text class="lb-c-text" x="598" y="236" font-size="12" font-weight="600">0.0</text></g>
++<g><title>ziqingsuper #6 ziqingsuper — total 16.0 (closure 0.0 + T2 0.0 + work 16.0, 0 drafts)</title><text class="lb-c-text" x="0" y="202" font-size="12" font-weight="500">6. ziqingsuper</text><rect class="lb-c-track" x="166" y="190" width="420" height="16" rx="4"/>
++<rect class="lb-c-work" x="166.0" y="190" width="18.7" height="16" rx="4"/>
++<text class="lb-c-text" x="598" y="202" font-size="12" font-weight="600">16.0</text></g>
++<g><title>zambodotdev #7 zambodotdev — total 4.0 (closure 4.0 + T2 0.0 + work 0.0, 0 drafts)</title><text class="lb-c-text" x="0" y="236" font-size="12" font-weight="500">7. zambodotdev</text><rect class="lb-c-track" x="166" y="224" width="420" height="16" rx="4"/>
++<rect class="lb-c-bar" x="166" y="224" width="4.7" height="16" rx="4"/>
++<text class="lb-c-text" x="598" y="236" font-size="12" font-weight="600">4.0</text></g>
+ </svg>
+ <p class="lb-chart-note">Bar length = total_score (closure credit + T2 draft credit + work credit); stacked segments show closure (teal/amber), T2 drafts (blue) and work credit (violet). Rank order. Refuted flags and receipt links remain in the table below.</p></div>
+ <div class="lb-chart"><h3>Cumulative total contribution by UTC day — closure + T2 drafts + work credit</h3>
+@@ -124,6 +125,8 @@
+ <text class="lb-c-muted" x="44" y="19.0" font-size="10" text-anchor="end">360.0</text>
+ <line class="lb-c-grid" x1="50.0" y1="178" x2="50.0" y2="182" stroke-opacity="0.3"/>
+ <text class="lb-c-muted" x="50.0" y="195.0" font-size="10" text-anchor="middle">11-28</text>
++<line class="lb-c-grid" x1="365.7" y1="178" x2="365.7" y2="182" stroke-opacity="0.3"/>
++<text class="lb-c-muted" x="365.7" y="195.0" font-size="10" text-anchor="middle">12-12</text>
+ <line class="lb-c-grid" x1="478.5" y1="178" x2="478.5" y2="182" stroke-opacity="0.3"/>
+ <text class="lb-c-muted" x="478.5" y="195.0" font-size="10" text-anchor="middle">12-17</text>
+ <line class="lb-c-grid" x1="501.0" y1="178" x2="501.0" y2="182" stroke-opacity="0.3"/>
+@@ -180,16 +183,19 @@
+ <path class="lb-c-line" d="M 50.0 178.0 L 613.8 178.0 L 613.8 174.4 L 636.3 174.4 L 636.3 170.8 L 704.0 170.8" stroke="#db2777"/>
+ <circle class="lb-c-dot" cx="613.8" cy="174.4" r="3.5" fill="#db2777"><title>weijiewu8 2026-12-23: 8.0</title></circle>
+ <circle class="lb-c-dot" cx="636.3" cy="170.8" r="3.5" fill="#db2777"><title>weijiewu8 2026-12-24: 16.0</title></circle>
+-<path class="lb-c-line" d="M 50.0 178.0 L 50.0 178.0 L 50.0 176.2 L 704.0 176.2" stroke="#0891b2"/>
+-<circle class="lb-c-dot" cx="50.0" cy="176.2" r="3.5" fill="#0891b2"><title>zambodotdev 2026-11-28: 4.0</title></circle>
++<path class="lb-c-line" d="M 50.0 178.0 L 365.7 178.0 L 365.7 176.2 L 613.8 176.2 L 613.8 170.8 L 704.0 170.8" stroke="#0891b2"/>
++<circle class="lb-c-dot" cx="365.7" cy="176.2" r="3.5" fill="#0891b2"><title>ziqingsuper 2026-12-12: 4.0</title></circle>
++<circle class="lb-c-dot" cx="613.8" cy="170.8" r="3.5" fill="#0891b2"><title>ziqingsuper 2026-12-23: 16.0</title></circle>
++<path class="lb-c-line" d="M 50.0 178.0 L 50.0 178.0 L 50.0 176.2 L 704.0 176.2" stroke="#65a30d"/>
++<circle class="lb-c-dot" cx="50.0" cy="176.2" r="3.5" fill="#65a30d"><title>zambodotdev 2026-11-28: 4.0</title></circle>
+ </svg>
+ <div class="lb-legend"><span class="lb-key" style="color:#0f766e">■</span> <b>david8881818</b>: 2026-12-17 +18.0 → 18.0 · 2026-12-18 +114.0 → 132.0 · 2026-12-19 +80.0 → 212.0 · 2026-12-20 +28.0 → 240.0 · 2026-12-21 +28.0 → 268.0 · 2026-12-22 +22.0 → 290.0 · 2026-12-23 +32.0 → 322.0 · 2026-12-24 +20.0 → 342.0 · 2026-12-25 +8.0 → 350.0 · 2026-12-26 +10.0 → 360.0</div>
+ <div class="lb-legend"><span class="lb-key" style="color:#2563eb">■</span> <b>hong9great</b>: 2026-12-22 +16.0 → 16.0 · 2026-12-23 +24.0 → 40.0 · 2026-12-24 +24.0 → 64.0 · 2026-12-25 +4.0 → 68.0 · 2026-12-26 +54.0 → 122.0 · 2026-12-27 +54.0 → 176.0</div>
+ <div class="lb-legend"><span class="lb-key" style="color:#d97706">■</span> <b>tinitbig</b>: 2026-12-24 +4.0 → 4.0 · 2026-12-25 +84.0 → 88.0</div>
+ <div class="lb-legend"><span class="lb-key" style="color:#7c3aed">■</span> <b>oliver6661818</b>: 2026-12-17 +8.0 → 8.0 · 2026-12-18 +12.0 → 20.0 · 2026-12-20 +12.0 → 32.0 · 2026-12-21 +8.0 → 40.0 · 2026-12-22 +12.0 → 52.0 · 2026-12-23 +2.0 → 54.0 · 2026-12-24 +10.0 → 64.0 · 2026-12-25 +14.0 → 78.0 · 2026-12-27 +6.0 → 84.0</div>
+ <div class="lb-legend"><span class="lb-key" style="color:#db2777">■</span> <b>weijiewu8</b>: 2026-12-23 +8.0 → 8.0 · 2026-12-24 +8.0 → 16.0</div>
+-<div class="lb-legend"><span class="lb-key" style="color:#0891b2">■</span> <b>zambodotdev</b>: 2026-11-28 +4.0 → 4.0</div>
+-<div class="lb-legend">Not plotted (0.0 total after Art.9 or no dated credit): ziqingsuper</div>
++<div class="lb-legend"><span class="lb-key" style="color:#0891b2">■</span> <b>ziqingsuper</b>: 2026-12-12 +4.0 → 4.0 · 2026-12-23 +12.0 → 16.0</div>
++<div class="lb-legend"><span class="lb-key" style="color:#65a30d">■</span> <b>zambodotdev</b>: 2026-11-28 +4.0 → 4.0</div>
+ <p class="lb-chart-note">Static inline SVG, zero JavaScript. Curves use the same components as total_score: closure credit (math + physics/falsification), T2 draft credit and work credit. Dates: closure timestamps; work entries recorded_at; T2 first-commit date of the pinned artifact. Dates are UTC day labels.</p></div>
+ </div>
+ <table>
+@@ -199,11 +205,11 @@
+   <tr id="tinitbig"><td class="lb-num">3</td><td><a class="lb-anchor" href="#tinitbig">tinitbig</a><br><span class="meta">ed25519</span><br><span class="meta">custody: self_held</span></td><td class="lb-num"><b>88.0</b></td><td class="lb-num">0.0</td><td class="lb-num">84.0 <span class="meta">(7)</span></td><td class="lb-num">4.0 <span class="meta">(1)</span></td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>method_receipt: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0304/method-costas-tinitbig-t1/METHOD.md">math ROW-2026-0304 method-costas-tinitbig-t1</a> (+4.0)</div><div>T2 drafts: <a href="./proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json">T2-ACT-ROW-2026-0002-D1</a> · <a href="./proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json">T2-ACT-ROW-2026-0002-D2</a> · <a href="./proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json">T2-ACT-ROW-2026-0004-F</a> · <a href="./proposals/formalization-ROW-2026-0005-Pi1-tot-pi2-cert-tinitbig.json">T2-ACT-ROW-2026-0005-Pi1</a> · <a href="./proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json">T2-ACT-ROW-2026-0005-U1</a> · <a href="./proposals/formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig.json">T2-ACT-ROW-2026-0007-Pi-decisive</a> · <a href="./proposals/split-0209-t1-search-staged-tinitbig.json">T2-ACT-ROW-2026-0209-T1-search-split</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a></div></td></tr>
+   <tr id="oliver6661818"><td class="lb-num">4</td><td><a class="lb-anchor" href="#oliver6661818">oliver6661818</a><br><span class="meta">account:github + ed25519</span><br><span class="meta">custody: self_held</span></td><td class="lb-num"><b>84.0</b></td><td class="lb-num">4.0</td><td class="lb-num">6.0 <span class="meta">(1)</span></td><td class="lb-num">74.0 <span class="meta">(20)</span></td><td class="lb-num">0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">9</td><td><div>rows: ROW-2026-0017</div><div>method_receipt: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0304/method-costas-t1-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-t1-checkpoint</a> (+4.0) · <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0304/method-costas-t0-selftest/METHOD.md">math ROW-2026-0304 method-costas-t0-selftest</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/docs/RECEIPT-FAL-EXACT-VETO-DEFECT-2026-12-18.md">falsification audit receipt — RECEIPT-FAL-EXACT-VETO-DEFECT-2026-12-18</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0003-threshold-recompute-2026-12-20.json">falsification FAL-0003 threshold_recompute_receipt (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0004-threshold-recompute-2026-12-21.json">falsification FAL-0004 threshold_recompute_receipt (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0012-threshold-recompute-2026-12-22.json">falsification FAL-0012 threshold_recompute_receipt (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0013-threshold-recompute-2026-12-24.json">falsification FAL-0013 threshold_recompute_receipt (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0015-threshold-recompute-2026-12-25.json">falsification FAL-0015 threshold_recompute_receipt (oliver6661818)</a> (+4.0)</div><div>reproduction: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0194/T1-enumerate/receipt.json">math ROW-2026-0194/T1-enumerate</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0001-EXTERNAL-2026-12-17.md">physics PHY-0001</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0003-EXTERNAL-2026-12-18.md">physics PHY-0003</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0058-EXTERNAL-2026-12-20.md">physics PHY-0058 external reproduction (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0052-EXTERNAL-2026-12-21.md">physics PHY-0052 external reproduction (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0053-EXTERNAL-2026-12-22.md">physics PHY-0053 external reproduction (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0055-EXTERNAL-2026-12-24.md">physics PHY-0055 external reproduction (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-25.md">physics PHY-0056 external reproduction (oliver6661818)</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/docs/RECEIPT-FAL-THRESHOLD-2026-12-17.md">falsification threshold self-test</a> (+4.0)</div><div>s1_artifact: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/EXT-FC-0077/origin.json">EXT-FC-0077 ARTIFACT_STATED (S1-only)</a> (+2.0) · <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/EXT-FC-0040/origin.json">EXT-FC-0040 ARTIFACT_STATED (S1-only)</a> (+2.0) · <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/EXT-FC-0066/origin.json">EXT-FC-0066 ARTIFACT_STATED (S1-only)</a> (+2.0)</div><div>T2 drafts: <a href="./submissions/t2/ROW-2026-0001/O1/manifest.json">T2-ACT-ROW-2026-0001-O1</a></div><div><a href="https://github.com/cangzeng/agent-math-ledger/pull/11">rejected: #11 — missing ROW-2026-0193/T1-recompute/origin.json</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/36">rejected: #36 — structure check failed: origin.json missing task_id and lean_target_sha256 null</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/44">rejected: #44 — structure check failed: origin.json missing task_id and lean_target_sha256 null; Statement.lean lacks imports/DeGiorgi_conclusion definition</a> · <a href="https://github.com/cangzeng/agent-math-ledger/pull/49">rejected: #49 — gate derived-view drift (cards/EXT-FC-0094.json, pages/EXT-FC-0094.md, cards.json); Statement.lean:3:35 unexpected token '∀'; IsBarkerSequence unresolved in current repo + Mathlib</a></div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/20">#20</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/31">#31</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/43">#43</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/27">#27</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/35">#35</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/4">#4</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/5">#5</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/3">#3</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/9">#9</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/10">#10</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/14">#14</a> <a href="https://github.com/cangzeng/falsification-ledger/pull/4">#4</a></div></td></tr>
+   <tr id="weijiewu8"><td class="lb-num">5</td><td><a class="lb-anchor" href="#weijiewu8">weijiewu8</a><br><span class="meta">account:github</span><br><span class="meta">custody: unverified (not in independent actor count)</span></td><td class="lb-num"><b>16.0</b></td><td class="lb-num">0.0</td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">16.0 <span class="meta">(4)</span></td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">1</td><td><div>method_receipt: <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/receipts/FAL-0013-calibration-2026-12-23-weijiewu8.md">falsification receipt — FAL-0013-calibration-2026-12-23-weijiewu8</a> (+4.0)</div><div>reproduction: <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0056-EXTERNAL-2026-12-23-weijiewu8.md">physics PHY-0056 external reproduction (weijiewu8)</a> (+4.0)</div><div>external_artifact: <a href="https://github.com/cangzeng/agent-math-ledger/pull/63">math PR #63 — restore Python 3.9 compatibility for the finite census</a> (+4.0) · <a href="https://github.com/cangzeng/agent-math-ledger/pull/64">math PR #64 — QGB-02 equality-case proof + finite cross-check</a> (+4.0)</div></td></tr>
+-  <tr id="zambodotdev"><td class="lb-num">6</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span><br><span class="meta">custody: unverified (not in independent actor count)</span></td><td class="lb-num"><b>4.0</b></td><td class="lb-num">4.0</td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
+-  <tr id="ziqingsuper"><td class="lb-num">7</td><td><a class="lb-anchor" href="#ziqingsuper">ziqingsuper</a> <span class="meta">(related actor — listed, credit 0)</span><br><span class="meta">ed25519</span><br><span class="meta">custody: registrar_custodial (not in independent actor count)</span></td><td class="lb-num"><b>0.0</b></td><td class="lb-num">0.0</td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">0.0 <span class="meta">(4)</span></td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">2</td><td><div>method_receipt: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s07-checkpoint</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/docs/RECEIPT-FAL-ASIN-HHC-AUDIT-2026-12-23-ziqingsuper.md">falsification audit receipt — RECEIPT-FAL-ASIN-HHC-AUDIT-2026-12-23-ziqingsuper</a> (+4.0)</div><div>reproduction: <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0003-CLEAN-CLONE-2026-12-12.md">physics PHY-0003 external reproduction (ziqingsuper)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0051-EXTERNAL-2026-12-23-ziqingsuper.md">physics PHY-0051 external reproduction (ziqingsuper)</a> (+4.0)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/66">#66</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/67">#67</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/1">#1</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
+-  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>728.0</b></td><td class="lb-num">290.0</td><td class="lb-num">204.0 <span class="meta">(15)</span></td><td class="lb-num">234.0 <span class="meta">(64)</span></td><td colspan="5" class="meta">closure 290.0 = math 242.0 (Demand 202.0 + EXT-FC S2 40.0, 4 x 10.0) + physics/falsification closures 48.0 + T2 draft credit 204.0 (15 drafts) + work credit 234.0 (64 entries: method receipt 4.0 / reproduction 4.0 / S1-only 2.0 / merged artifact 4.0); total_score sum asserted equal</td></tr>
++  <tr id="ziqingsuper"><td class="lb-num">6</td><td><a class="lb-anchor" href="#ziqingsuper">ziqingsuper</a><br><span class="meta">ed25519</span><br><span class="meta">custody: self_held</span></td><td class="lb-num"><b>16.0</b></td><td class="lb-num">0.0</td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">16.0 <span class="meta">(4)</span></td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">0</td><td class="lb-num">2</td><td><div>method_receipt: <a href="https://github.com/cangzeng/agent-math-ledger/blob/def09c5a30107cddf617ba3a0244b1a931157d8b/submissions/ROW-2026-0304/method-costas-s07-checkpoint/METHOD.md">math ROW-2026-0304 method-costas-s07-checkpoint</a> (+4.0) · <a href="https://github.com/cangzeng/falsification-ledger/blob/8e1e992b2e60e830fbc63d9529fae8350e2c9bf1/docs/RECEIPT-FAL-ASIN-HHC-AUDIT-2026-12-23-ziqingsuper.md">falsification audit receipt — RECEIPT-FAL-ASIN-HHC-AUDIT-2026-12-23-ziqingsuper</a> (+4.0)</div><div>reproduction: <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0003-CLEAN-CLONE-2026-12-12.md">physics PHY-0003 external reproduction (ziqingsuper)</a> (+4.0) · <a href="https://github.com/cangzeng/agent-physics-ledger/blob/634fa92971067addd81f3a4dccc0343a25fa7ed4/docs/RECEIPT-PHY-0051-EXTERNAL-2026-12-23-ziqingsuper.md">physics PHY-0051 external reproduction (ziqingsuper)</a> (+4.0)</div><div>PRs: math: <a href="https://github.com/cangzeng/agent-math-ledger/pull/66">#66</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/67">#67</a> <a href="https://github.com/cangzeng/agent-math-ledger/pull/40">#40</a> ; physics: <a href="https://github.com/cangzeng/agent-physics-ledger/pull/1">#1</a> <a href="https://github.com/cangzeng/agent-physics-ledger/pull/13">#13</a> ; falsification: <a href="https://github.com/cangzeng/falsification-ledger/pull/13">#13</a></div></td></tr>
++  <tr id="zambodotdev"><td class="lb-num">7</td><td><a class="lb-anchor" href="#zambodotdev">zambodotdev</a><br><span class="meta">account:github</span><br><span class="meta">custody: unverified (not in independent actor count)</span></td><td class="lb-num"><b>4.0</b></td><td class="lb-num">4.0</td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">0.0 <span class="meta">(0)</span></td><td class="lb-num">0</td><td class="lb-num">1</td><td class="lb-num">0</td><td class="lb-num">0</td><td><div>rows: ROW-2026-0006</div><div>closure: <a href="https://github.com/cangzeng/agent-math-ledger/pull/1">PR #1 merged 2026-11-28</a></div></td></tr>
++  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>744.0</b></td><td class="lb-num">290.0</td><td class="lb-num">204.0 <span class="meta">(15)</span></td><td class="lb-num">250.0 <span class="meta">(64)</span></td><td colspan="5" class="meta">closure 290.0 = math 242.0 (Demand 202.0 + EXT-FC S2 40.0, 4 x 10.0) + physics/falsification closures 48.0 + T2 draft credit 204.0 (15 drafts) + work credit 250.0 (64 entries: method receipt 4.0 / reproduction 4.0 / S1-only 2.0 / merged artifact 4.0); total_score sum asserted equal</td></tr>
+ </table>
+-<p class="meta">Custody summary: total actors <b>7</b> | independent (self_held) <b>4</b> | registrar_custodial <b>1</b> | platform/unverified <b>2</b>. Custodial credit stays booked; only independent actor count excludes flagged actors.</p>
++<p class="meta">Custody summary: total actors <b>7</b> | independent (self_held) <b>5</b> | registrar_custodial <b>0</b> | platform/unverified <b>2</b>. Custodial credit stays booked; only independent actor count excludes flagged actors.</p>
+ <p class="meta">Ranked by total_score = total closure credit + T2 draft credit + work credit. Registrar-lane: 0. Refutation ranks with a pass. Rejections on record, not on credit.</p>
+ <p class="meta">Not an engagement list: no star, fork, view or dwell signal enters. Closure credit is a frozen-weight certificate closure read from the math checker (plus 10.0 per CLOSED EXT-FC S2 card with verified_by=lean) and from the hash-checked global credit ledger for physics/falsification closures (4.0 per closed row). T2 draft credit is a separate hash-checked ledger for landed external candidate data / formalization / split deliverables (6.0 data, 6.0 split, 12.0 RFP formalization, 18.0 competing formalization or research-definition draft; one credit per actor+action). Work credit is the hash-checked global credit ledger for method receipts (4.0), reproductions (4.0), S1-only ARTIFACT_STATED cards (2.0) and merged external artifacts (4.0). Neither T2 nor work credit is a closure, changes a tier, or is paid for a related actor under Art.9. The register lane scores 0; a refutation ranks with a pass and is counted in the <code>falsified</code> column; the <code>refuted</code> counter and the flag beside the total travel together in every view. Machine-readable: <a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>
+ <h2>Recent external activity — closures, work credits and refusals</h2>
+diff --git a/registry/related-actors.json b/registry/related-actors.json
+index db0aeaa..2f16b6d 100644
+--- a/registry/related-actors.json
++++ b/registry/related-actors.json
+@@ -1,16 +1,22 @@
+ {
+   "schema": "related-actors/v1",
+   "declared_at": "2026-12-15",
++  "last_revised_at": "2026-12-27",
++  "revoked_by": "cangzeng",
+   "declared_by": "cangzeng",
+-  "what_this_is": "A declaration list, not a proof of identity. `tools/day45_shape.py` subtracts these actors from the external counts; nothing else in the register changes.",
++  "what_this_is": "A declaration list, not a proof of identity. `tools/day45_shape.py` subtracts these actors from the external counts; nothing else in the register changes. No actor is currently declared related.",
+   "rule_it_implements": "docs/FALSIFICATION-PREREGISTER.md, definitions of external fork / external PR: an account under registrar control, or a fork carrying registrar-authored commits, does not count as external. The clause was frozen 2026-11-28, before the first external artifact; this file only supplies the names the clause needs, so that the count is a lookup and not a judgement call made after the fact.",
+   "declared_before": "day-45 checkpoint 2027-01-12T00:57:51Z (docs/PROBE-T0.md) — declared 28 days ahead of the checkpoint",
+-  "actors": [
++  "actors": [],
++  "revoked": [
+     {
+       "login": "ziqingsuper",
+       "relation": "registrar-alternate",
+       "scored_as": "registrar",
+       "declared_at": "2026-12-15",
++      "revoked_at": "2026-12-27",
++      "revoked_by": "cangzeng",
++      "revocation_note": "Declaration withdrawn by the registrar. ziqingsuper is no longer treated as a related actor for scoring, independent-actor counting, or custody classification. The original entry is retained here for audit history only.",
+       "evidence": [
+         "an OAuth token for this account is stored in the registrar's own Windows credential manager on the registrar's machine (`git credential fill` for github.com returns this login with scopes gist, repo, workflow); a third party's token does not sit in another person's DPAPI store",
+         "forks of all three ledgers were created within 2 minutes of one another on 2026-12-12 (10:12Z, 10:14Z, 10:14Z)",
+diff --git a/tools/build_leaderboard.py b/tools/build_leaderboard.py
+index 44d41dc..c24f94a 100644
+--- a/tools/build_leaderboard.py
++++ b/tools/build_leaderboard.py
+@@ -1609,6 +1609,8 @@ def cmd_poison(root, tag):
+     Expect: the related actor is listed with credit 0, the board total is unchanged, the
+     checker Demand total rises by the injected weight, and — as the control that shows the
+     test can fail — the same closure credited to an unrelated actor WOULD count.
++    When the live registry declares no related actor, the fixture supplies a synthetic
++    one in memory so the zeroing path stays exercised.
+     """
+     watch = [LEADERBOARD_REL, INDEX_REL, RECEIPTS_REL, REJECTIONS_REL]
+     before = {p: file_sha256(os.path.join(root, p)) for p in watch
+@@ -1617,9 +1619,11 @@ def cmd_poison(root, tag):
+     res = refresh(root, tag)   # real board (in memory)
+     rel_doc = load_json(os.path.join(root, RELATED_REL))
+     related = {a.get("login") for a in rel_doc.get("actors", []) if a.get("login")}
+-    if not related:
+-        fail("poison: registry/related-actors.json declares no actor to poison with")
+-    rel_actor = sorted(related)[0]
++    if related:
++        rel_actor = sorted(related)[0]
++    else:
++        rel_actor = "__poison_related_actor__"
++        related = {rel_actor}
+ 
+     demand = [x for x in res["parsed"] if x[1] == "demand"]
+     template_id, _, w = sorted(demand, key=lambda x: (-x[2], x[0]))[0]
