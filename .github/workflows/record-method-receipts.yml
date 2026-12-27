@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   record:
+    if: github.repository == 'cangzeng/agent-math-ledger'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -36,6 +36,7 @@ concurrency:
 
 jobs:
   rebuild:
+    if: github.repository == 'cangzeng/agent-math-ledger'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
