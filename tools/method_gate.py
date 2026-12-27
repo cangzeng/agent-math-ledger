@@ -46,6 +46,7 @@ sys.path.insert(0, HERE)
 import checkpoint_pricing as cp  # noqa: E402
 import coverage_estimate as cov  # noqa: E402
 import canons_check  # noqa: E402
+import judge_verdict_v4 as jv4  # noqa: E402
 
 SCHEMA_V1 = 'aml-method-receipt/v1'
 SCHEMA_V2 = 'aml-method-receipt/v2'
@@ -423,7 +424,7 @@ def _verify_method_delta(root, rel, rec, timeout):
     }
 
 
-def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False, require_v3=False):
+def _gate_base(root, rel, run=False, write_judge=False, timeout=600, require_v2=False, require_v3=False):
     rec, errs = validate_submission(root, rel)
     if errs:
         return False, errs, rec
@@ -443,7 +444,7 @@ def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False,
     if rc != method['expected_exit_code']:
         return False, ['exit_code=%d != expected %d' % (rc, method['expected_exit_code'])], rec
 
-    judge = {
+    judge = jv4.attach({
         'schema': JUDGE_SCHEMA,
         'state': 'METHOD_RECORDED',
         'verified_by': 'command-output-hash',
@@ -456,7 +457,7 @@ def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False,
         'judged_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'scope': method['scope'],
         'note': 'S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane.',
-    }
+    }, 'PASS')
     if schema == SCHEMA_V3:
         try:
             canon_mod, _entry = canons_check.resolve(
@@ -521,6 +522,27 @@ def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False,
     if schema == SCHEMA_V3:
         msg += ' stdout_match_class=%s' % judge['stdout_match_class']
     return True, [msg], rec
+
+
+def gate(root, rel, run=False, write_judge=False, timeout=600, require_v2=False, require_v3=False):
+    """Wrap _gate_base and attach v4 tri-state verdict metadata on refusals."""
+    good, msgs, rec = _gate_base(root, rel, run=run, write_judge=write_judge,
+                                 timeout=timeout, require_v2=require_v2, require_v3=require_v3)
+    if good:
+        if isinstance(rec, dict) and isinstance(rec.get('judge'), dict):
+            jv4.attach(rec['judge'], 'PASS')
+        return good, msgs, rec
+    if isinstance(rec, dict):
+        text = ' '.join(msgs).lower()
+        if any(k in text for k in ('timed out', 'timeout', 'failed to run', 'could not', 'no canon')):
+            rec['judge_verdict'] = jv4.attach({}, 'UNDETERMINED', 'missing_data')
+        elif any(k in text for k in ('missing', 'unreadable', 'absent')):
+            rec['judge_verdict'] = jv4.attach({}, 'UNDETERMINED', 'missing_certificate')
+        elif any(k in text for k in ('nondeterministic', 'conflict', 'disagree', 'ambiguous')):
+            rec['judge_verdict'] = jv4.attach({}, 'UNDETERMINED', 'unresolved_conflict')
+        else:
+            rec['judge_verdict'] = jv4.attach({}, 'FAIL')
+    return good, msgs, rec
 
 
 def poison(root):

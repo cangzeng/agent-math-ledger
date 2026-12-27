@@ -12,7 +12,10 @@
       "state": "closed, not merged",
       "recorded_at": "2026-12-17",
       "closed_at": "2026-12-18",
-      "note": "gate refusal at submission-check; PR created 2026-12-17T09:11:21Z, closed 2026-12-18T02:38:46Z; also recorded in data/keys-registry.json (oliver6661818-github-account-2026-12-18 filing_refs)"
+      "note": "gate refusal at submission-check; PR created 2026-12-17T09:11:21Z, closed 2026-12-18T02:38:46Z; also recorded in data/keys-registry.json (oliver6661818-github-account-2026-12-18 filing_refs)",
+      "residual_class": "coverage_gap",
+      "address": "object",
+      "classification_basis": "required origin.json absent, so the gate could not reach row/target evaluation; resubmit the object with its origin manifest."
     },
     {
       "actor": "oliver6661818",
@@ -24,7 +27,10 @@
       "state": "closed, not merged",
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-21",
-      "note": "gate refusal at structure CI; statement_sha256 c305f291...; closed 2026-12-21T03:40:13Z"
+      "note": "gate refusal at structure CI; statement_sha256 c305f291...; closed 2026-12-21T03:40:13Z",
+      "residual_class": "coverage_gap",
+      "address": "object",
+      "classification_basis": "origin.json present but task_id and lean_target_sha256 absent, so target binding could not be evaluated; repair the object metadata and resubmit."
     },
     {
       "actor": "oliver6661818",
@@ -36,7 +42,10 @@
       "state": "closed, not merged",
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-22",
-      "note": "gate refusal at structure CI; verdict comment posted 2026-12-22; closed 2026-12-22T03:41:28Z"
+      "note": "gate refusal at structure CI; verdict comment posted 2026-12-22; closed 2026-12-22T03:41:28Z",
+      "residual_class": "implementation_drift",
+      "address": "object",
+      "classification_basis": "object present but deviates from the structure baseline: origin metadata missing and Statement.lean lacks imports/definition; fix the submitted object."
     },
     {
       "actor": "david8881818",
@@ -48,7 +57,10 @@
       "state": "closed, not merged",
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-22",
-      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:43:42Z; committed script sha256 aa26b9d6... vs recorded de474c1c...; actual stdout raw fff6daea... / LF af470d9b... vs recorded 957ee3a6..."
+      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:43:42Z; committed script sha256 aa26b9d6... vs recorded de474c1c...; actual stdout raw fff6daea... / LF af470d9b... vs recorded 957ee3a6...",
+      "residual_class": "implementation_drift",
+      "address": "object",
+      "classification_basis": "submitted receipt hashes disagree with the actual committed checker/stdout bytes; the object needs reissue, not a criterion change."
     },
     {
       "actor": "oliver6661818",
@@ -60,7 +72,10 @@
       "state": "closed, not merged",
       "recorded_at": "2026-12-22",
       "closed_at": "2026-12-22",
-      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:44:07Z; original verdict also cited missing S1-only CI track / S1-only lacking Proof.lean, superseded by the 2026-12-22 dual-track ARTIFACT_STATED change; this PR remains closed for Statement.lean syntax, unresolved IsBarkerSequence, and derived-view drift; after fixes a fresh PR can land as ARTIFACT_STATED (zero credit, no closure); prior 'lean_stage_check must exit 0' wording retracted in verdict"
+      "note": "verdict posted 2026-12-22; closed 2026-12-22T07:44:07Z; original verdict also cited missing S1-only CI track / S1-only lacking Proof.lean, superseded by the 2026-12-22 dual-track ARTIFACT_STATED change; this PR remains closed for Statement.lean syntax, unresolved IsBarkerSequence, and derived-view drift; after fixes a fresh PR can land as ARTIFACT_STATED (zero credit, no closure); prior 'lean_stage_check must exit 0' wording retracted in verdict",
+      "residual_class": "implementation_drift",
+      "address": "object",
+      "classification_basis": "Statement.lean syntax/unresolved identifier blocks the object; the same PR also carried derived-view drift in generated cards/pages (medium-side secondary note). Primary blocking failure classified at object."
     }
   ]
 }

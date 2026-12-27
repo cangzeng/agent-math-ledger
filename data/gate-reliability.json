@@ -1,0 +1,183 @@
+{
+  "schema": "aml-gate-reliability/v1",
+  "as_of": "2026-12-27",
+  "source": "data/gate-correlation.json",
+  "source_sha256": "e506e6221009659c89f84ff3b269571e82397c5f4175940f78e61f55e860162f",
+  "workflow_path": ".github/workflows/backend-gate.yml",
+  "workflow_named_steps_total": 55,
+  "workflow_sha256": "aeef82d37a7cccc21106dca6f85d006a0837dd03cc19b6cc43347ab2558568ad",
+  "nominal_scope": "declared_subset",
+  "scope_note": "This matrix declares 15 gate check units (not the full workflow-step count). The total number of named steps in .github/workflows/backend-gate.yml is computed separately and reported in data/gate-reliability.json; n_eff applies only to this declared 15-check subset.",
+  "nominal_n": 15,
+  "families": {
+    "hash-canon": {
+      "rho_declared": 0.6,
+      "rho_source": "declared",
+      "hard_upper": 1.6666666666666667,
+      "members": [
+        "canons-registry",
+        "lean-axiom-pin",
+        "receipt-lf"
+      ]
+    },
+    "registry-keys": {
+      "rho_declared": 0.5,
+      "rho_source": "declared",
+      "hard_upper": 2.0,
+      "members": [
+        "keys-registry",
+        "custody",
+        "leaderboard"
+      ]
+    }
+  },
+  "rho_bar": 0.031428571429,
+  "n_eff": 10.416667,
+  "inflation_factor": 1.44,
+  "sensitivity": {
+    "rho_delta": 0.1,
+    "n_eff_min": 11.029412,
+    "n_eff_max": 9.868421,
+    "span": 1.160991
+  },
+  "q": "UNMEASURED",
+  "v": "UNMEASURED",
+  "q_v_note": "q and v are UNMEASURED until labeled poison counts are supplied; UNMEASURED is never coerced to zero.",
+  "checks": [
+    {
+      "id": "canons-registry",
+      "tool": "tools/canons_check.py",
+      "family": "hash-canon",
+      "rho_declared": 0.6,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "lean-axiom-pin",
+      "tool": "tools/lean_axiom_pin_check.py",
+      "family": "hash-canon",
+      "rho_declared": 0.6,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "receipt-lf",
+      "tool": "tools/receipt_line_ending_check.py",
+      "family": "hash-canon",
+      "rho_declared": 0.6,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "keys-registry",
+      "tool": "tools/keys_registry_check.py",
+      "family": "registry-keys",
+      "rho_declared": 0.5,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "custody",
+      "tool": "tools/custody_check.py",
+      "family": "registry-keys",
+      "rho_declared": 0.5,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "leaderboard",
+      "tool": "tools/build_leaderboard.py",
+      "family": "registry-keys",
+      "rho_declared": 0.5,
+      "rho_source": "declared",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "row-schema",
+      "tool": "checker/check_register_v03.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "external-deepmind",
+      "tool": "tools/build_external_deepmind.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "published-readings",
+      "tool": "tools/published_readings_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "governance-diff",
+      "tool": "tools/governance_diff_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "refutation",
+      "tool": "tools/refutation_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "reopenability",
+      "tool": "tools/reopenability_readings.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "global-credit",
+      "tool": "tools/global_credit_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "t2-credit",
+      "tool": "tools/t2_credit_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    },
+    {
+      "id": "vacuity",
+      "tool": "tools/vacuity_check.py",
+      "family": "independent",
+      "rho_declared": 0.0,
+      "rho_source": "independent",
+      "q": "UNMEASURED",
+      "v": "UNMEASURED"
+    }
+  ]
+}

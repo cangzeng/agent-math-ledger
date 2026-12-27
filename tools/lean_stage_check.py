@@ -32,6 +32,13 @@ try:
     from canons.canon_lf_v1 import normalize as canon_lf_normalize
 except Exception:  # imported from repository root
     from tools.canons.canon_lf_v1 import normalize as canon_lf_normalize
+try:
+    import judge_verdict_v4 as jv4
+except Exception:
+    try:
+        from tools import judge_verdict_v4 as jv4
+    except Exception:
+        jv4 = None
 
 ARGS = sys.argv[1:]
 ROOT = '.'
@@ -257,7 +264,7 @@ def run_axiom_probe(sub, qname, pr_text):
     return True, parsed, None
 
 
-def judge(card, sub):
+def _judge_base(card, sub):
     r = {'card_id': card['card_id'], 'submission': sub, 's1': None, 's2': None,
          'state': 'ARTIFACT_OPEN', 'closure_allowed': False, 'verified_by': 'structure-only',
          'notes': [], 'lean_judge_schema': LEAN_JUDGE_SCHEMA}
@@ -408,6 +415,31 @@ def judge(card, sub):
         if r['s1']['pass'] and r['s2']['pass']:
             r['notes'].append('proof present but not compiled on this host: CLOSED requires --lean '
                               'with a real toolchain')
+    return r
+
+
+def judge(card, sub):
+    """Wrap the legacy v3 judge with aml-judge-verdict/v4 tri-state fields."""
+    r = _judge_base(card, sub)
+    if jv4 is not None:
+        state = r.get('state')
+        why = (((r.get('s1') or {}).get('why') or '') + ' ' +
+               ((r.get('s2') or {}).get('why') or '')).lower()
+        if state == 'CLOSED':
+            jv4.attach(r, 'PASS')
+        elif state == 'ARTIFACT_STATED':
+            if any(tok in why for tok in ('sorry', 'axioms outside', 'axioms.txt invalid')):
+                jv4.attach(r, 'FAIL')
+            else:
+                jv4.attach(r, 'UNDETERMINED', 'missing_certificate',
+                           'supply compiled Proof.lean plus core-three #print axioms output and rerun')
+        else:
+            if any(tok in why for tok in ('no lean toolchain', 'toolchain unavailable', 'timed out', 'timeout')):
+                jv4.attach(r, 'UNDETERMINED', 'missing_data')
+            elif any(tok in why for tok in ('missing', 'no `def', 'no #check')):
+                jv4.attach(r, 'UNDETERMINED', 'missing_certificate')
+            else:
+                jv4.attach(r, 'FAIL')
     return r
 
 
