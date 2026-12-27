@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0456",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-27: V §5 R-X1 — covering a non-r.e. truth class without all true Π0_1 sentences",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "不包含全部真 Π0_1 句子的非 r.e. 目标类 A⊆Truth，能否被可枚举验证系统族覆盖（只要求包含，不要求并集相等）？需证明强对角定理，或构造一个仍被 r.e. 定理并集包含的非 r.e. 目标。",
+    "statement_en": "Can a non-r.e. class A of true sentences that does not contain all true Π0_1 sentences be covered, by inclusion only, by an enumerable family of verification systems, or must every such class contain a true Π1 sentence outside their union?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-V.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The specific content of R −X1 is: if A ⊆Truth is not r.e. but does not contain all\"",
+    "source_quote": "The specific content of R −X1 is: if A ⊆Truth is not r.e. but does not contain all",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-V.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The specific content of R −X1 is: if A ⊆Truth is not r.e. but does not contain all\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-V.pdf",
+    "volume_pdf_sha256": "2b4dc5e9c67e96e6439616eadefcc57989186f8f1213701aba532aad9dcf1f01",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "V",
+      "cell": "QPO-27"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "不包含全部真 Π0_1 句子的非 r.e. 目标类 A⊆Truth，能否被可枚举验证系统族覆盖（只要求包含，不要求并集相等）？需证明强对角定理，或构造一个仍被 r.e. 定理并集包含的非 r.e. 目标。",
+    "statement_en": "Can a non-r.e. class A of true sentences that does not contain all true Π0_1 sentences be covered, by inclusion only, by an enumerable family of verification systems, or must every such class contain a true Π1 sentence outside their union?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a strong diagonal theorem producing, for every non-r.e. sentence class, a true Π1 sentence not proved by any enumerable family, or a non-r.e. target covered by the union of an enumerable verification family; checking syntactic closure and the θ∈A condition is required.",
+    "failure_branch_pays": "a strong diagonal theorem producing, for every non-r.e. sentence class, a true Π1 sentence not proved by any enumerable family, or a non-r.e. target covered by the union of an enumerable verification family; checking syntactic closure and the θ∈A condition is required.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-V.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The specific content of R −X1 is: if A ⊆Truth is not r.e. but does not contain all\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-V.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-27: covering a non-r.e. truth class without all true Π0_1 sentences (V §5 R-X1).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a strong diagonal theorem producing, for every non-r.e. sentence class, a true Π1 sentence not proved by any enumerable family, or a non-r.e. target covered by the union of an enumerable verification family; checking syntactic closure and the θ∈A condition is required.",
+      "acceptance_sha256": "4afc008affc21f2993a1ba4ca0cbb83b7273c0972167167b5b6f7cc86148641d",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-27"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-V.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The specific content of R −X1 is: if A ⊆Truth is not r.e. but does not contain all",
+          "sha256": "632b6c25a05ca8c83c1606866d2fffb8fae216042c4be008190b4796288063e9"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-27; math only; open item mined from ATT-V; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

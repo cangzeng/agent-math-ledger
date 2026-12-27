@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0448",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-19: T §6.1 R-T3 — n ≥ 5 full enumeration and minimum final period",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "n≥5 的全枚举与最小最终周期：本文只完整枚举 n≤4；n=5 共有 25·5^10=312,500,000 台机器，直接枚举约需一小时到两小时。关键缺口是结构周期 P 与最小最终周期之间的精确关系：n=4 只记录了 1,152 个偏移例子，尚无一般判据。",
+    "statement_en": "What is the exact relation between the structural period P and the minimum final period for n≥5 machines, and can the full n=5 enumeration be matched against a minimization criterion for P?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-T.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −T3 (n ≥5 Full enumeration and minimum final period): This article only fully\"",
+    "source_quote": "R −T3 (n ≥5 Full enumeration and minimum final period): This article only fully",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-T.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −T3 (n ≥5 Full enumeration and minimum final period): This article only fully\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-T.pdf",
+    "volume_pdf_sha256": "65e567868fff8bcf388aa2040ba87cf8511d6b93913e07b7612e28ec1f0e900e",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "T",
+      "cell": "QPO-19"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "n≥5 的全枚举与最小最终周期：本文只完整枚举 n≤4；n=5 共有 25·5^10=312,500,000 台机器，直接枚举约需一小时到两小时。关键缺口是结构周期 P 与最小最终周期之间的精确关系：n=4 只记录了 1,152 个偏移例子，尚无一般判据。",
+    "statement_en": "What is the exact relation between the structural period P and the minimum final period for n≥5 machines, and can the full n=5 enumeration be matched against a minimization criterion for P?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "either a minimization criterion for P whose predicted offset count matches the n=5 distribution with difference 0 and two-route sequence hashes equal, or a reproducible full n=5 enumeration with matching hashes; an unverified extrapolation from n=4 does not pay.",
+    "failure_branch_pays": "either a minimization criterion for P whose predicted offset count matches the n=5 distribution with difference 0 and two-route sequence hashes equal, or a reproducible full n=5 enumeration with matching hashes; an unverified extrapolation from n=4 does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-T.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"R −T3 (n ≥5 Full enumeration and minimum final period): This article only fully\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-T.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-19: n ≥ 5 full enumeration and minimum final period (T §6.1 R-T3).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "either a minimization criterion for P whose predicted offset count matches the n=5 distribution with difference 0 and two-route sequence hashes equal, or a reproducible full n=5 enumeration with matching hashes; an unverified extrapolation from n=4 does not pay.",
+      "acceptance_sha256": "5f7917e780ec524a477fc51ed517f2d88e38e61ffce9e5aac77aedef67463448",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-19"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-T.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "R −T3 (n ≥5 Full enumeration and minimum final period): This article only fully",
+          "sha256": "8eb4774d87ea7cbf224730cc374440885d6c9aad46b01d996488e06a8f65c080"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-19; math only; open item mined from ATT-T; material debt: true (missing receipt artifact)."
+    }
+  ]
+}

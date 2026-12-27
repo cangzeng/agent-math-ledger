@@ -1,0 +1,114 @@
+{
+  "row_id": "ROW-2026-0469",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-40: X §4.2 R-U5 — minimum state number of the complete deterministic model",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "完全确定模型的最小状态数：部分模型中下界 d+1 可达，而补上陷阱状态得到上界 d+2；d+2 是否为最小尚未证明，也可能存在 d+1 状态的完全自动机复用既有状态而不产生额外活动环。需证明 d+2 下界或构造 d+1 完全自动机。",
+    "statement_en": "For the complete deterministic model, is d+2 the minimum number of states for the polynomial-count language, or can a complete automaton with d+1 states reuse an existing state without creating extra active loops?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The minimum number of states of the complete model: in some models,\"",
+    "source_quote": "The minimum number of states of the complete model: in some models,",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The minimum number of states of the complete model: in some models,\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-X.pdf",
+    "volume_pdf_sha256": "47f09697d9cda10444dd0732bc129c93408ba64dc14750871d4d76a0bfe621c2",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "X",
+      "cell": "QPO-40"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "完全确定模型的最小状态数：部分模型中下界 d+1 可达，而补上陷阱状态得到上界 d+2；d+2 是否为最小尚未证明，也可能存在 d+1 状态的完全自动机复用既有状态而不产生额外活动环。需证明 d+2 下界或构造 d+1 完全自动机。",
+    "statement_en": "For the complete deterministic model, is d+2 the minimum number of states for the polynomial-count language, or can a complete automaton with d+1 states reuse an existing state without creating extra active loops?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "either a proof that every complete deterministic automaton for the polynomial-count language needs d+2 states, or an explicit complete automaton with d+1 states; the trap-state convention must be reported separately and reusing an existing state without extra active loops must be checked.",
+    "failure_branch_pays": "either a proof that every complete deterministic automaton for the polynomial-count language needs d+2 states, or an explicit complete automaton with d+1 states; the trap-state convention must be reported separately and reusing an existing state without extra active loops must be checked.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"The minimum number of states of the complete model: in some models,\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-X.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-40: minimum state number of the complete deterministic model (X §4.2 R-U5).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "either a proof that every complete deterministic automaton for the polynomial-count language needs d+2 states, or an explicit complete automaton with d+1 states; the trap-state convention must be reported separately and reusing an existing state without extra active loops must be checked.",
+      "acceptance_sha256": "84d1011b04868cabbaeeabb31e00f39afbc453c4e29b20278a889973929fde08",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-40"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The minimum number of states of the complete model: in some models,",
+          "sha256": "4b2b3b0ac668b0307b20e65d0114a91c5c9daf1b4f51193010ea149ee0dc0b86"
+        }
+      ],
+      "est_minutes": null
+    },
+    {
+      "id": "T1-recompute",
+      "class": "recompute",
+      "status": "open",
+      "task": "Run the exhaustive small complete-DFA boundary check for d=1,2,3 (1054472 DFAs at d+1 states) plus the explicit d+2 chain-plus-trap witnesses, reproducing the expected final line.",
+      "pinned_command": "python3 checker/proof_order_x_complete_automata.py",
+      "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+      "expected_output": "RESULT: PO_X_COMPLETE_DFA_SMALL exhaustive_dplus1=3/3 matching_dplus1=0 witness_dplus2=3/3 checked_total=1054472 sha256=b002197dc2221b748b8be584d66af6b235aa423c5e575a63ab612689381c2842",
+      "receipt": "data/run-proof.json#ROW-2026-0469/T1-recompute",
+      "receipt_note": "double run, stdout sha256 7543e4952840d0b6..., exit 0",
+      "est_minutes": 1,
+      "material_debt": false,
+      "missing": [],
+      "expected_output_provenance": {
+        "source": "derivation",
+        "ref": "checker/proof_order_x_complete_automata.py",
+        "sha256_output": "4a1f0c080ba80bd167b1c3dc36651cb672da1d965ecf59e24aa9cb264f83a928",
+        "sha256_evidence": "757912e1a8d041cc856e2a680a41bf149f2210bd710b974d2cb41bf1c78bf66b",
+        "note": "the checker exhaustively enumerates every complete deterministic binary DFA on d+1 states for d=1,2,3, compares the acceptance-count sequence on a sufficient recurrence window to C(N,d), verifies the explicit d+2 chain-plus-trap witness, and prints the RESULT line only after all assertions pass; bounded calibration for R-U5, not a general theorem"
+      }
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-40; math only; open item mined from ATT-X; material debt: true (missing receipt artifact)."
+    },
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "receipt_filed",
+      "actor": "registrar",
+      "note": "Bounded calibration checker checker/proof_order_x_complete_automata.py run twice from repo root; stdout sha256 7543e4952840d0b6..., exit 0; receipt data/run-proof.json#ROW-2026-0469/T1-recompute; A1-artifact remains open."
+    }
+  ]
+}

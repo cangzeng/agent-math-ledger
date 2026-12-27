@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0468",
+  "object_registration": {
+    "class": "S",
+    "name": "QPO-39: X §4.2 R-U4 — nondeterministic automata and ambiguity counting",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "proof-order-corpus",
+    "field": "mathematics",
+    "text": "非确定自动机与歧义计数：本文只处理部分确定自动机；非确定自动机的路径计数可能不同于不同接受词的计数。重启条件是定义歧义度与接受词去重计数，并重新推导终止秩公式，分别核对路径数与词数。",
+    "statement_en": "How should ambiguity and accepting-word deduplication be defined for nondeterministic automata, and does the terminal-rank formula re-derive once path counts are distinguished from distinct accepted word counts?",
+    "source_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Non-deterministic automata and ambiguity counting: This article\"",
+    "source_quote": "Non-deterministic automata and ambiguity counting: This article",
+    "source_frozen_at": "2026-12-27T16:22:25+08:00",
+    "volume_anchor": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Non-deterministic automata and ambiguity counting: This article\"",
+    "volume_pdf": "proof-order-corpus/attachments/ATT-X.pdf",
+    "volume_pdf_sha256": "47f09697d9cda10444dd0732bc129c93408ba64dc14750871d4d76a0bfe621c2",
+    "provenance": {
+      "corpus": "proof-order-corpus",
+      "commit": "d773cd5b1b712e6a733425d5922a3f691f666909",
+      "volume": "X",
+      "cell": "QPO-39"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "非确定自动机与歧义计数：本文只处理部分确定自动机；非确定自动机的路径计数可能不同于不同接受词的计数。重启条件是定义歧义度与接受词去重计数，并重新推导终止秩公式，分别核对路径数与词数。",
+    "statement_en": "How should ambiguity and accepting-word deduplication be defined for nondeterministic automata, and does the terminal-rank formula re-derive once path counts are distinguished from distinct accepted word counts?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a definition of ambiguity and accepting-word deduplication count for nondeterministic automata, with the terminal-rank formula re-derived and path counts distinguished from word counts; identifying the two counts does not pay.",
+    "failure_branch_pays": "a definition of ambiguity and accepting-word deduplication count for nondeterministic automata, with the terminal-rank formula re-derived and path counts distinguished from word counts; identifying the two counts does not pay.",
+    "source_anchor_zh": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909:\"Non-deterministic automata and ambiguity counting: This article\"",
+    "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: proof-order-corpus/attachments/text/ATT-X.md@d773cd5b; text track + PDF hashed in MANIFEST",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPO-39: nondeterministic automata and ambiguity counting (X §4.2 R-U4).",
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "a definition of ambiguity and accepting-word deduplication count for nondeterministic automata, with the terminal-rank formula re-derived and path counts distinguished from word counts; identifying the two counts does not pay.",
+      "acceptance_sha256": "f88c728811c2453dca85010f12950c52731b0c49094b7220d947bd1aea965ada",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling QPO-39"
+      ],
+      "definition_refs": [
+        {
+          "source": "proof-order-corpus/attachments/text/ATT-X.md@d773cd5b1b712e6a733425d5922a3f691f666909",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Non-deterministic automata and ambiguity counting: This article",
+          "sha256": "e707ad6e62c7ebbc0788526c3aa6807bd6c828402137ccfea514aa44ff6e3046"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact argument/witness"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T16:22:25+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "proof-order-corpus intake batch (T-Y, 27 math candidates); QPO-39; math only; open item mined from ATT-X; material debt: true (missing receipt artifact)."
+    }
+  ]
+}
