@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0421",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-04: Security of the noninteractive version",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "A 卷声明“We do not prove the security of the noninteractive version”，只把交互版本作为主模型；从 H(C) 推导挑战会集中挑战分布，需要额外损失因子。非交互版本的安全性仍开放（A §I.2、F §7.3、G §10.1）。",
+    "statement_en": "Paper A states: 'We do not prove the security of the noninteractive version and take' the interactive version as the main model; a noninteractive challenge derivation from H(C) concentrates the challenge distribution and needs an additional loss factor. Security of the noninteractive version remains open (A §I.2, F §7.3, G §10.1).",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"We do not prove the security of the noninteractive version and take\"",
+    "source_quote": "We do not prove the security of the noninteractive version and take",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"We do not prove the security of the noninteractive version and take\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-01.pdf",
+    "volume_pdf_sha256": "8e3780f682ec7dcee52d63ccc642d6aedcd81a6f5b8c8c3e97856c5e5a685d04",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "A",
+      "cell": "QRF-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "A 卷声明“We do not prove the security of the noninteractive version”，只把交互版本作为主模型；从 H(C) 推导挑战会集中挑战分布，需要额外损失因子。非交互版本的安全性仍开放（A §I.2、F §7.3、G §10.1）。",
+    "statement_en": "Paper A states: 'We do not prove the security of the noninteractive version and take' the interactive version as the main model; a noninteractive challenge derivation from H(C) concentrates the challenge distribution and needs an additional loss factor. Security of the noninteractive version remains open (A §I.2, F §7.3, G §10.1).",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"We do not prove the security of the noninteractive version and take\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-04 @0e0df78b; text track ATT-01",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-04: 非交互版本的安全性",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A security proof or an explicit attack for the noninteractive version in a stated model, including challenge distribution and advantage bound.",
+      "acceptance_sha256": "51026ab97987de755e54e0817f0667a6bca8b1613a3976085a9f933181988a0b",
+      "material_debt": true,
+      "missing": [
+        "no security proof or attack for the noninteractive version"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "We do not prove the security of the noninteractive version and take",
+          "sha256": "4dc65fff12812812b29bc58c17ba82f344ac7ddf44e411f3ae73f522e69833f7"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-04 at ATT-01:0e0df78b; routed mathematics; material debt: true (missing no security proof or attack for the noninteractive version)."
+    }
+  ]
+}
