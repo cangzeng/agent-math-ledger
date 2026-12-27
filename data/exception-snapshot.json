@@ -1,23 +1,23 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-27T03:07:53Z",
+  "as_of": "2026-12-27T04:01:10Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "127cc8cd5b002b14bce92b7be0f67118942291995981e71e26f24c413db0ea48",
+    "pinned_input_sha256": "3fa2266d8b5229ae918b8eeb4f539dd98e5673c23f7ac9e096d8f5217baf6e09",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 8,
+    "open_pr_total": 7,
     "open_pr_by_class": {
-      "R1": 5,
+      "R1": 3,
       "R2": 0,
       "R3": 0,
       "R4": 0,
       "R5": 0,
-      "R6": 3,
+      "R6": 4,
       "R7": 0,
       "R8": 0
     },
@@ -26,13 +26,13 @@
       "N1": 1,
       "I1": 10
     },
-    "proposal_total": 30,
+    "proposal_total": 33,
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
       "X1": 1,
       "A0": 3,
-      "P0": 24
+      "P0": 27
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -206,8 +206,8 @@
       "url": "https://github.com/cangzeng/agent-math-ledger/pull/152",
       "author": "david8881818",
       "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
+      "mergeable": "CONFLICTING",
+      "merge_state": "DIRTY",
       "head_sha": "89f6f67c7053e8031f4a4ef1272ad81b0baae27c",
       "labels": [],
       "files": [
@@ -241,11 +241,11 @@
         }
       ],
       "checks_text": "draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
+      "class_id": "R6",
+      "class_label": "合并冲突",
+      "blocker": "合并冲突（mergeable=CONFLICTING, merge_state=DIRTY）",
+      "action": "作者解冲突并更新分支 + 判词",
+      "cost": "1 次解冲突 + 1 次判词",
       "failed_checks": [],
       "pending_checks": []
     },
@@ -255,78 +255,6 @@
       "number": 154,
       "title": "T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record",
       "url": "https://github.com/cangzeng/agent-math-ledger/pull/154",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "511f2baa46dea722992d4cf9de07d648d364642f",
-      "labels": [],
-      "files": [
-        "submissions/t2/ROW-2026-0001/O1/METHOD.md",
-        "submissions/t2/ROW-2026-0001/O1/RiemannHypothesis.lean.txt",
-        "submissions/t2/ROW-2026-0001/O1/http_headers.txt",
-        "submissions/t2/ROW-2026-0001/O1/judge.json",
-        "submissions/t2/ROW-2026-0001/O1/manifest.json",
-        "submissions/t2/ROW-2026-0001/O1/origin.json",
-        "submissions/t2/ROW-2026-0001/O1/resolution_record.json"
-      ],
-      "checks": [
-        {
-          "name": "draft-shape",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "draft-shape",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "draft-shape=COMPLETED/SUCCESS, draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 155,
-      "title": "T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/155",
       "author": "oliver6661818",
       "is_draft": false,
       "mergeable": "MERGEABLE",
@@ -786,6 +714,19 @@
       "cost": "1 次分诊"
     },
     {
+      "path": "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
+      "sha256": "f1161f522424d9f8e9fd7821b520a8326d02a51bd56fd206417cca482eff2898",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
       "path": "proposals/formalization-ROW-2026-0199-T1-reprove.json",
       "sha256": "4df8888c829c5bbc42238c1d683f2cd8d615baca41312ab8e7e7f36b52c391e6",
       "draft_status": "",
@@ -799,8 +740,34 @@
       "cost": "1 次分诊"
     },
     {
+      "path": "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
+      "sha256": "958ea27d36b648bbeffa23bed3915815cf668d6070d400bb0cc048727cc07a12",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
       "path": "proposals/formalization-ROW-2026-0200-T1-recompute.json",
       "sha256": "011304649965f6f2e4a6848f52ea1869ebf86046f5487231b7478cb33c3fd110",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
+      "path": "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
+      "sha256": "0190e8dc54eeed9ca5dfc5e52e2777c3dc6f0e58189a896137b26eee26344edc",
       "draft_status": "",
       "draft_id": "",
       "name": "",
