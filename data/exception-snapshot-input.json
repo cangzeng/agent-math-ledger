@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-26T16:27:11Z",
+  "captured_at": "2026-12-27T03:07:53Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "31d464192279d1e76e3161be7af121a21768e66d",
-      "head_committed_at": "2026-12-26T13:43:55Z",
+      "head_sha": "edf041e9b969bdfcbe42f5a2497276a3750bbc48",
+      "head_committed_at": "2026-12-27T03:04:28Z",
       "open_prs": [
         {
           "number": 129,
@@ -56,6 +56,249 @@
           "checks": [
             {
               "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 149,
+          "title": "T2-ACT-ROW-2026-0199-T1-reprove: delta-log contract for generalized reproof (hong9great)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/149",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "CONFLICTING",
+          "merge_state": "DIRTY",
+          "head_sha": "5097bc7428189f19586f469ad941f832fae32b44",
+          "created_at": "2026-12-27T01:06:56Z",
+          "updated_at": "2026-12-27T01:06:56Z",
+          "labels": [],
+          "files": [
+            "data/exception-snapshot-input.json",
+            "data/exception-snapshot.json",
+            "data/published-readings.json",
+            "docs/EXCEPTION-SNAPSHOT.md",
+            "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
+            "tasks.json"
+          ],
+          "checks": []
+        },
+        {
+          "number": 150,
+          "title": "T2-ACT-ROW-2026-0200-T1-recompute: three-valued recomputation certificate (hong9great)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/150",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "CONFLICTING",
+          "merge_state": "DIRTY",
+          "head_sha": "22e767340421d2dcef9405eb786b39d91fedf2f6",
+          "created_at": "2026-12-27T01:07:09Z",
+          "updated_at": "2026-12-27T01:07:09Z",
+          "labels": [],
+          "files": [
+            "data/exception-snapshot-input.json",
+            "data/exception-snapshot.json",
+            "data/published-readings.json",
+            "docs/EXCEPTION-SNAPSHOT.md",
+            "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
+            "tasks.json"
+          ],
+          "checks": []
+        },
+        {
+          "number": 151,
+          "title": "T2-ACT-ROW-2026-0201-T1-construct: construct-or-obstruct dichotomy contract (hong9great)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/151",
+          "author": "hong9great",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "CONFLICTING",
+          "merge_state": "DIRTY",
+          "head_sha": "abfe9b9b5cb8901e33904d5e6d13f6c0782e3524",
+          "created_at": "2026-12-27T01:07:23Z",
+          "updated_at": "2026-12-27T01:07:23Z",
+          "labels": [],
+          "files": [
+            "data/exception-snapshot-input.json",
+            "data/exception-snapshot.json",
+            "data/published-readings.json",
+            "docs/EXCEPTION-SNAPSHOT.md",
+            "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
+            "tasks.json"
+          ],
+          "checks": []
+        },
+        {
+          "number": 152,
+          "title": "T2-ACT-ROW-2026-0001-O1: artifact address resolves, timestamp agrees (candidate data)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/152",
+          "author": "david8881818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "89f6f67c7053e8031f4a4ef1272ad81b0baae27c",
+          "created_at": "2026-12-27T01:32:09Z",
+          "updated_at": "2026-12-27T01:32:09Z",
+          "labels": [],
+          "files": [
+            "submissions/t2/ROW-2026-0001/O1/METHOD.md",
+            "submissions/t2/ROW-2026-0001/O1/http-headers.txt",
+            "submissions/t2/ROW-2026-0001/O1/judge.json",
+            "submissions/t2/ROW-2026-0001/O1/manifest.json",
+            "submissions/t2/ROW-2026-0001/O1/origin.json",
+            "submissions/t2/ROW-2026-0001/O1/zeros1.txt"
+          ],
+          "checks": [
+            {
+              "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 154,
+          "title": "T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/154",
+          "author": "oliver6661818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "511f2baa46dea722992d4cf9de07d648d364642f",
+          "created_at": "2026-12-27T02:07:55Z",
+          "updated_at": "2026-12-27T02:07:55Z",
+          "labels": [],
+          "files": [
+            "submissions/t2/ROW-2026-0001/O1/METHOD.md",
+            "submissions/t2/ROW-2026-0001/O1/RiemannHypothesis.lean.txt",
+            "submissions/t2/ROW-2026-0001/O1/http_headers.txt",
+            "submissions/t2/ROW-2026-0001/O1/judge.json",
+            "submissions/t2/ROW-2026-0001/O1/manifest.json",
+            "submissions/t2/ROW-2026-0001/O1/origin.json",
+            "submissions/t2/ROW-2026-0001/O1/resolution_record.json"
+          ],
+          "checks": [
+            {
+              "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 155,
+          "title": "T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/155",
+          "author": "oliver6661818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "511f2baa46dea722992d4cf9de07d648d364642f",
+          "created_at": "2026-12-27T02:09:27Z",
+          "updated_at": "2026-12-27T02:25:40Z",
+          "labels": [],
+          "files": [
+            "submissions/t2/ROW-2026-0001/O1/METHOD.md",
+            "submissions/t2/ROW-2026-0001/O1/RiemannHypothesis.lean.txt",
+            "submissions/t2/ROW-2026-0001/O1/http_headers.txt",
+            "submissions/t2/ROW-2026-0001/O1/judge.json",
+            "submissions/t2/ROW-2026-0001/O1/manifest.json",
+            "submissions/t2/ROW-2026-0001/O1/origin.json",
+            "submissions/t2/ROW-2026-0001/O1/resolution_record.json"
+          ],
+          "checks": [
+            {
+              "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -212,9 +455,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "31d464192279d1e76e3161be7af121a21768e66d",
-    "rows_count": 375,
-    "rows_digest": "2762b6aaaad73c772d82a89e225cadfb30de7c350415e627ccf8fb419f1c1ab4",
+    "head_sha": "edf041e9b969bdfcbe42f5a2497276a3750bbc48",
+    "rows_count": 403,
+    "rows_digest": "e15b7a55e0fc13d340e7e112539555948b7fedd7e918cc06baa67c8e8e4b4c28",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",

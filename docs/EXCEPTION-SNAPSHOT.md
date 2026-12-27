@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-26T16:27:11Z`
-> pinned input sha256: `f26d6cd9758dc4af5ac8a48b44b3da628a85a7f96fa584d3e94f08361c9460d4`
+> as_of: `2026-12-27T03:07:53Z`
+> pinned input sha256: `127cc8cd5b002b14bce92b7be0f67118942291995981e71e26f24c413db0ea48`
 > generator sha256: `cc4c27d8299f85cb03387fac5ad2ff0f10422f611d66a4498f0341b116dd3206`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,13 +12,13 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 2 |
-| R1 可合并外部收据 | 2 |
+| 开放 PR 合计 | 8 |
+| R1 可合并外部收据 | 5 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
-| R6 合并冲突 | 0 |
+| R6 合并冲突 | 3 |
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | 开放 issue 合计 | 11 |
@@ -32,12 +32,18 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（2 件）
+## 1. 当前开放 PR（8 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
 | R1 可合并外部收据 | math #129 `T2-ACT-ROW-2026-0002-D2: competing candidate definition (multicase env-binding) DRAFT_VALID` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | math #143 `canons: canon-lf-v1 equivalence vectors and property gate` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R6 合并冲突 | math #149 `T2-ACT-ROW-2026-0199-T1-reprove: delta-log contract for generalized reproof (hong9great)` | open / CONFLICTING / DIRTY；无 check | 合并冲突（mergeable=CONFLICTING, merge_state=DIRTY） | 作者解冲突并更新分支 + 判词 | 1 次解冲突 + 1 次判词 |
+| R6 合并冲突 | math #150 `T2-ACT-ROW-2026-0200-T1-recompute: three-valued recomputation certificate (hong9great)` | open / CONFLICTING / DIRTY；无 check | 合并冲突（mergeable=CONFLICTING, merge_state=DIRTY） | 作者解冲突并更新分支 + 判词 | 1 次解冲突 + 1 次判词 |
+| R6 合并冲突 | math #151 `T2-ACT-ROW-2026-0201-T1-construct: construct-or-obstruct dichotomy contract (hong9great)` | open / CONFLICTING / DIRTY；无 check | 合并冲突（mergeable=CONFLICTING, merge_state=DIRTY） | 作者解冲突并更新分支 + 判词 | 1 次解冲突 + 1 次判词 |
+| R1 可合并外部收据 | math #152 `T2-ACT-ROW-2026-0001-O1: artifact address resolves, timestamp agrees (candidate data)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #154 `T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS, draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #155 `T2-ACT-ROW-2026-0001-O1: independent artifact URL resolution + timestamp record` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS, draft-shape=COMPLETED/SUCCESS, lean-s2=COMPLETED/SKIPPED, lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（11 件）
 
