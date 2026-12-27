@@ -36,7 +36,6 @@ def actor_class(actor, doc):
     if not ks:
         return "unverified"
     if any(k.get("custody_class") == "registrar_custodial"
-           or k.get("git_custody_registrar") is True
            or k.get("held_on_registrar_hardware") is True for k in ks):
         return "registrar_custodial"
     if any(k.get("sig_alg") == "ed25519" and k.get("custody_class") == "self_held"
