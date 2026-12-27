@@ -55,6 +55,16 @@ total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed   # unchange
   verdict, not acceptance. Registrar-authored pilots (`cangzeng`) never earn external T2
   credit. Entries are added only by the registrar after merge via `data/t2-credit-ledger.json`.
 
+### Scoring update — 2026-12-27: T2 draft weights ×3
+
+Per `docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md`, the seed T2 lane weights
+above are superseded by a 3× schedule: `data_artifact` 6.0, `split_proposal` 6.0,
+`formalization_rfp` 12.0, `formalization_compete` 18.0, `research_definition` 18.0.
+`t2_credit_total` becomes 204.0 on the 15 seeded entries (hong9great 108.0;
+tinitbig 84.0; david8881818 6.0; oliver6661818 6.0), so `total_score=446.0`.
+Nothing else changes: T2 credit is still separate from `total_credit`, still never a
+closure, and receipts/reproductions/S1-only `ARTIFACT_STATED` remain zero-credit records.
+
 ## Human-readable chrome (second pass, 2026-12-19)
 
 The visible layer may be styled; the data layer may not move. Everything added is static

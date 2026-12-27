@@ -20,7 +20,7 @@
 
 - 在 GitHub Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或 PR 中贴出线索；外部链接需附原始出处与访问日期，文件需附 sha256（或可复算的原始 URL）。
 - 只接受公开可核验来源；不接受口头转述、截图裁切或无法追溯的二手数字。
-- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。自 2026-12-27 起，已合入 `main` 且通过校验的外部 T2 数据制品由登记官登记进 `data/t2-credit-ledger.json`，在排行榜计 **T2 draft credit**（`data_artifact` 每条 2.0，独立于 closure credit，不改变行状态或 tier）；提交者不要自行改榜或台账。
+- 公告文本与形状预检本身不记信用、不产生收据；制品被登记官复核并另行改行后，才进入正常 T2/T3 分诊或补 harness 流程。自 2026-12-27 起，已合入 `main` 且通过校验的外部 T2 数据制品由登记官登记进 `data/t2-credit-ledger.json`，在排行榜计 **T2 draft credit**（`data_artifact` 每条 6.0，3 倍于 2026-12-27 初版权重，独立于 closure credit，不改变行状态或 tier）；提交者不要自行改榜或台账。
 - 不触碰 `leaderboard.json`、`data/t2-credit-ledger.json`、既有 receipts 与两件悬置债。
 
 ## 提交格式（形状预检，不是接受）
