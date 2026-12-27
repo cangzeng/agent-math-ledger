@@ -28,13 +28,13 @@
 
 1. **字段**：`data/keys-registry.json` 的每条 key 保留自由文本 `custody`，并新增机器可读的 `custody_class`。ed25519 签名钥匙另须带布尔 `held_on_registrar_hardware`；`sig_alg=account:github` 的平台归属条目和 `status=reserved` 的条目可省该布尔字段。
 2. **取值**：
-   - `self_held`：签名材料不在登记官硬件上运行，且存在独立控制证据（签名钥匙控制证明、独立的账号控制）；
-   - `registrar_custodial`：签名材料或账号凭据由登记官持有/运行；
+   - `self_held`：签名材料不在登记官硬件上运行，且存在独立控制证据（签名钥匙控制证明）；GitHub 账号凭据层是否由登记官代持由 `git_custody` 单列，不改变签名钥匙分类；
+   - `registrar_custodial`：签名材料由登记官持有/运行；
    - `platform_account`：仅 `sig_alg=account:github`，不是签名钥匙；
    - `reserved`：尚未启用的预留条目；
    - `unverified`：现有材料不足以判断独立控制，默认不计入独立行为者。
-3. **一致性约束**：`held_on_registrar_hardware: true` 的条目必须是 `registrar_custodial`，不得填 `self_held`；带 `git_custody_registrar: true` 的条目也必须是 `registrar_custodial`。`self_held` 的 ed25519 条目必须是 `held_on_registrar_hardware: false`。`platform_account` 只允许用于 `account:github`；`reserved` 只允许用于 `status=reserved`。
-4. **事实优先**：三把由登记官机器运行的 ed25519 钥匙（`hong9great-2026-12-22`、`tinitbig-2026-12-24`、`ziqingsuper-2026-12-23`）登记为 `registrar_custodial` + `held_on_registrar_hardware: true`；原 `custody` 文本中关于"signing half withheld by the external agent"的旧表述不再作为事实陈述，改由新 `custody` 文本与 `custody_correction` 注记说明。披露精度优先于好看。
+3. **一致性约束**：`held_on_registrar_hardware: true` 的条目必须是 `registrar_custodial`，不得填 `self_held`；`self_held` 的 ed25519 条目必须是 `held_on_registrar_hardware: false`。`git_custody_registrar: true` 只描述 GitHub 账号凭据代持，与签名钥匙 `custody_class` 是两个独立维度，不作互相强制。`platform_account` 只允许用于 `account:github`；`reserved` 只允许用于 `status=reserved`。
+4. **事实优先（2026-12-27 更正）**：`hong9great-2026-12-22` 与 `tinitbig-2026-12-24` 的签名半由外部自持，登记为 `self_held` + `held_on_registrar_hardware: false`，原 `custody` 文本恢复为 "signing half withheld by the external agent"；其 `git_custody` 字段只记录 GitHub 账号凭据层，不推定签名钥匙运行位置。`ziqingsuper-2026-12-23` 依据 `registry/related-actors.json` 的登记官替代账号声明维持 `registrar_custodial` + `held_on_registrar_hardware: true`。此前把 `git_custody_registrar: true` 外推为签名半在登记官硬件运行的三钥匙表述作废。
 5. **credit 与 flag**：自 `2027-01-01T00:00:00Z` 起，credit-bearing lanes 的新提交若使用 `registrar_custodial` 或 `unverified` 钥匙，仍可接收、credit 照计，但提交记录/`judge.json` 必须带 `custody_flag: true`；`self_held` 且非登记官硬件运行的条目为 `custody_flag: false`。
 6. **独立性计数**：leaderboard 单列 `actors_total`、`actors_independent`、`actors_registrar_custodial`、`actors_platform_or_unverified`。仅 `self_held` 且 `held_on_registrar_hardware: false` 的 ed25519 行为者计入 `actors_independent`；`registrar_custodial`、`platform_account` 与 `unverified` 均不计入。历史已 settled 的 credit 不撤回、不重判，但独立性计数按同一口径重新标注。
 7. **生效边界**：上述 flag 规则仅对未来提交生效；历史 `judge.json` 不追溯改写。机器检查由 `tools/keys_registry_check.py`、`tools/custody_check.py` 与 `tools/build_leaderboard.py` 承担。

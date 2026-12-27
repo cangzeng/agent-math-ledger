@@ -71,8 +71,8 @@ def validate(root, data):
                 errs.append("%s: self_held requires held_on_registrar_hardware false" % kid)
         elif "held_on_registrar_hardware" in k and not isinstance(hr, bool):
             errs.append("%s: held_on_registrar_hardware must be boolean when present" % kid)
-        if k.get("git_custody_registrar") is True and cc != "registrar_custodial":
-            errs.append("%s: git_custody_registrar true requires custody_class registrar_custodial" % kid)
+        # git_custody_registrar describes the GitHub account credential layer only;
+        # it is independent from the ed25519 signing-key custody_class.
         if fp:
             if not isinstance(fp, str) or not re.fullmatch(r"[0-9a-f]{64}", fp):
                 errs.append("%s: fingerprint_sha256 is not 64 lowercase hex" % kid)
@@ -136,8 +136,10 @@ def selftest():
     poison("one-character pubkey corruption rejected", bad_pub)
     poison("git_custody without git_custody_registrar rejected",
            lambda c: c["keys"][0].update(git_custody="signing half withheld by external agent"))
-    poison("git_custody_registrar true with self_held rejected",
-           lambda c: c["keys"][0].update(git_custody="account held by registrar", git_custody_registrar=True))
+    c = copy.deepcopy(base)
+    c["keys"][0].update(git_custody="GitHub account credentials held by registrar",
+                        git_custody_registrar=True)
+    cases.append(("git_custody account layer with self_held signing key passes", not validate(root, c)))
     c = copy.deepcopy(base)
     c["keys"][0].update(custody="account and signing held by registrar", custody_class="registrar_custodial",
                         held_on_registrar_hardware=True, git_custody="account held by registrar", git_custody_registrar=True)
