@@ -70,11 +70,11 @@ total_score  = total_credit + t2_credit_total
 
 当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00` = `2026-12-23T01:16:52Z`，最近 demand 闭合时间，不是生成时间；本页核对时间 `verified_at=2026-12-27`）：
 `total_credit=242.0`，其中 `demand_total_from_checker=202.0`，`ext_fc_s2_closed=4`（4 × 10.0 = 40.0）；
-`t2_credit_total=68.0`（`t2_draft_entries=15`，来自 `data/t2-credit-ledger.json`）；`total_score=310.0`；
+`t2_credit_total=204.0`（`t2_draft_entries=15`，来自 `data/t2-credit-ledger.json`）；`total_score=446.0`；
 `sum(rows_closed)=27`（6 个 actor）。`tasks.json` 当前 `generated_at=2026-12-25T05:00:03Z`，`cards=367`、`admissible=11`。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` / `generated_at` 与字段为准。
 
 - closure credit 只来自两处：经 checker 的 ROW demand 权重，以及 Lean S2 `CLOSED` 的 10.0/卡；
-- `t2_credit_total` 来自 `data/t2-credit-ledger.json`：已合入、校验通过且哈希钉死的外部 T2 草案/数据工件，按 lane 固定权重计分（data 2.0 / split 2.0 / formalization_rfp 4.0 / formalization_compete 6.0 / research_definition 6.0）；同一 `(actor, action_id)` 只计一次，related actor 按 Art.9 归零。T2 draft credit 不是 closure，不改变行状态或 tier；
+- `t2_credit_total` 来自 `data/t2-credit-ledger.json`：已合入、校验通过且哈希钉死的外部 T2 草案/数据工件，按 lane 固定权重计分（data 6.0 / split 6.0 / formalization_rfp 12.0 / formalization_compete 18.0 / research_definition 18.0，3 倍于 2026-12-27 初版）；同一 `(actor, action_id)` 只计一次，related actor 按 Art.9 归零。T2 draft credit 不是 closure，不改变行状态或 tier；
 - 收据（`reproduction`、`closure_receipt` 展示指针、`method_receipt`）、拒收单、S1-only
   `ARTIFACT_STATED` 全部**记名不记钱**：改变声誉账与历史可见度，不改变 `total_credit` 或 `t2_credit_total`；
 - 截至 2026-12-25，`method_receipt` 13 条，全部零 credit——这些字与钱无关，是特性不是浪费。

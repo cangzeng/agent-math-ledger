@@ -363,15 +363,17 @@ def render_markdown(doc):
     lines.append('')
     lines.append('| lane | weight per landed deliverable |')
     lines.append('|---|---:|')
-    lines.append('| `data_artifact` | 2.0 |')
-    lines.append('| `split_proposal` | 2.0 |')
-    lines.append('| `formalization_rfp` | 4.0 |')
-    lines.append('| `formalization_compete` | 6.0 |')
-    lines.append('| `research_definition` | 6.0 |')
+    lines.append('| `data_artifact` | 6.0 |')
+    lines.append('| `split_proposal` | 6.0 |')
+    lines.append('| `formalization_rfp` | 12.0 |')
+    lines.append('| `formalization_compete` | 18.0 |')
+    lines.append('| `research_definition` | 18.0 |')
     lines.append('')
     lines.append('One credit per `(actor, action_id)`; artifacts must be on `main`, validator-valid, '
                  'author-bound to a registered external actor with an active ed25519 key, and hashed '
-                 'in the registrar ledger. See `docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md`.')
+                 'in the registrar ledger. See `docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md` '
+                 '(superseding the 2/2/4/6/6 seed weights in '
+                 '`docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md`).')
     lines.append('')
     lines.append('## Counts by lane')
     lines.append('')

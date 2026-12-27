@@ -33,16 +33,15 @@ ACTIONS_REL = "data/t2-actions.json"
 KEYS_REL = "data/keys-registry.json"
 SCHEMA = "aml-t2-credit-ledger/v1"
 
-# Frozen lane prices: draft work earns half of the smallest closure weight or less,
-# except research-contract / competition drafts, which price at the closure unit 6.0
-# because they carry the definition work that T1/T0 depend on.  These are draft-credit
-# units, not closure credit; they never enter total_credit or demand totals.
+# Frozen lane prices: 3x the 2026-12-27 seed schedule (T2-SCORING-3X-2026-12-27).
+# These are draft-credit units, not closure credit; they never enter total_credit
+# or demand totals.
 WEIGHTS = {
-    "data_artifact": Decimal("2.0"),
-    "split_proposal": Decimal("2.0"),
-    "formalization_rfp": Decimal("4.0"),
-    "formalization_compete": Decimal("6.0"),
-    "research_definition": Decimal("6.0"),
+    "data_artifact": Decimal("6.0"),
+    "split_proposal": Decimal("6.0"),
+    "formalization_rfp": Decimal("12.0"),
+    "formalization_compete": Decimal("18.0"),
+    "research_definition": Decimal("18.0"),
 }
 
 REQUIRED_ENTRY_FIELDS = {

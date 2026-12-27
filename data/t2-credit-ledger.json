@@ -1,13 +1,13 @@
 {
   "schema": "aml-t2-credit-ledger/v1",
-  "rule": "Landed external T2 draft deliverables earn separate draft credit on top of closure credit; not a closure, no tier change. Frozen lane weights; one credit per (actor, action_id); related actors are zeroed under Art.9.",
+  "rule": "Landed external T2 draft deliverables earn separate draft credit on top of closure credit; not a closure, no tier change. Frozen lane weights (3x seed schedule, T2-SCORING-3X-2026-12-27); one credit per (actor, action_id); related actors are zeroed under Art.9.",
   "effective": "2026-12-27",
   "weights": {
-    "data_artifact": 2.0,
-    "split_proposal": 2.0,
-    "formalization_rfp": 4.0,
-    "formalization_compete": 6.0,
-    "research_definition": 6.0
+    "data_artifact": 6.0,
+    "split_proposal": 6.0,
+    "formalization_rfp": 12.0,
+    "formalization_compete": 18.0,
+    "research_definition": 18.0
   },
   "entries": [
     {
@@ -19,7 +19,7 @@
       "path": "submissions/t2/ROW-2026-0001/O5/manifest.json",
       "sha256": "37b52c4ac608bb57a092a50bf100c238d2830da6292f70d5bec854c217ab342c",
       "fingerprint_sha256": null,
-      "weight": 2.0
+      "weight": 6.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0010-L2-excl-unbounded",
@@ -30,7 +30,7 @@
       "path": "proposals/formalization-ROW-2026-0010-L2-excl-unbounded-hong9great.json",
       "sha256": "bfc43f66bb9c886c5b921d52a1583363e9fb1d09d7c3088ee77c24818d29a710",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0015-L2-excl-rigidity",
@@ -41,7 +41,7 @@
       "path": "proposals/formalization-ROW-2026-0015-L2-excl-rigidity-hong9great.json",
       "sha256": "01217e661c0b21291ef567279779061742da7e886b5010d0005dd3c7b8e9746d",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0199-T1-reprove",
@@ -52,7 +52,7 @@
       "path": "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
       "sha256": "f1161f522424d9f8e9fd7821b520a8326d02a51bd56fd206417cca482eff2898",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0200-T1-recompute",
@@ -63,7 +63,7 @@
       "path": "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
       "sha256": "958ea27d36b648bbeffa23bed3915815cf668d6070d400bb0cc048727cc07a12",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0201-T1-construct",
@@ -74,7 +74,7 @@
       "path": "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
       "sha256": "0190e8dc54eeed9ca5dfc5e52e2777c3dc6f0e58189a896137b26eee26344edc",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0203-T1-classify",
@@ -85,7 +85,7 @@
       "path": "proposals/formalization-ROW-2026-0203-T1-classify-hong9great.json",
       "sha256": "2d5057365a2e8ac9082d32b39cafbc8535bae2eaa6d180038fb00acdc5c25a3b",
       "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:oliver6661818:T2-ACT-ROW-2026-0001-O1",
@@ -96,7 +96,7 @@
       "path": "submissions/t2/ROW-2026-0001/O1/manifest.json",
       "sha256": "75b2766c394e45f0b261fa467de1584968c6476d752bcd234a3f4b00b094b550",
       "fingerprint_sha256": "a2f68ab93f9b54cb49819379f94085040ad48d354ab943c52ae8743742c00e1e",
-      "weight": 2.0
+      "weight": 6.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0002-D1",
@@ -107,7 +107,7 @@
       "path": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "sha256": "5f0584ed63eb285d03b166447a1a07d674a6c28a5a74ddd51d7acd88d9a80be8",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 4.0
+      "weight": 12.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0002-D2",
@@ -118,7 +118,7 @@
       "path": "proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json",
       "sha256": "f93b28f99bfde3ab09b824aee5075ca5f01e6f8b28e0ea7e0ff5e3e90d967325",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 6.0
+      "weight": 18.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0004-F",
@@ -129,7 +129,7 @@
       "path": "proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json",
       "sha256": "1a56fff6d578cda7b1f9a211c1e0a66d852e59bd2c33854f2c41a07b5ac08aec",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 4.0
+      "weight": 12.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0005-Pi1",
@@ -140,7 +140,7 @@
       "path": "proposals/formalization-ROW-2026-0005-Pi1-tot-pi2-cert-tinitbig.json",
       "sha256": "f08cd1969346b89f8a38c82990fbee7c443df6b00475f010a9fab444e37c1236",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 4.0
+      "weight": 12.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0005-U1",
@@ -151,7 +151,7 @@
       "path": "proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json",
       "sha256": "5f0bb0ca3e543cce59081473c3abb2d17d26520ce0cfa38dae516c76ab2a8c65",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 4.0
+      "weight": 12.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0007-Pi-decisive",
@@ -162,7 +162,7 @@
       "path": "proposals/formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig.json",
       "sha256": "68000bae01fa4e5547f655b2811ba22c1d26bc03a399e75d6e93267b4136cdd7",
       "fingerprint_sha256": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2",
-      "weight": 4.0
+      "weight": 12.0
     },
     {
       "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0209-T1-search-split",
@@ -173,7 +173,7 @@
       "path": "proposals/split-0209-t1-search-staged-tinitbig.json",
       "sha256": "5ccd9ade2f77d2d3fe16aa1e41bd0a4d343b3f78b5b068435472d8fdde56cd32",
       "fingerprint_sha256": null,
-      "weight": 2.0
+      "weight": 6.0
     }
   ]
 }
