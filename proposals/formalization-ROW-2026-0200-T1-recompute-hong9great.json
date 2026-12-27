@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0200-T1-recompute-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0200",
+    "slot_id": "T1-recompute",
+    "obligation_quote": "Recompute the flux term in the volume functional with non-zero flux and check whether additivity of the rigidity conclusion survives.",
+    "obligation_sha256": "29c45c03ab883b997faac4071ae0d96bb8d57ce948538aad048fc98c5db77c1f"
+  },
+  "candidate_definition": {
+    "formal_language": "Perturbation-recomputation certificate language: a recompute under non-zero flux delivers the recomputed term, an explicit flux model, and a three-valued additivity verdict with the perturbation analysis that supports it.",
+    "statement": "A recompute certificate for this slot is a tuple R = (flux_model, recomputed_term, additivity_verdict, sensitivity) where flux_model declares the non-zero flux class used (form data, regularity, and the exact sense in which flux is 'non-zero', hash-pinned); recomputed_term is the volume functional's flux term recomputed under flux_model, with every intermediate integral or series step checkable (machine-verified where the row's lanes support it); additivity_verdict is exactly one of survives (the rigidity conclusion's additivity holds under flux_model, proved), fails (additivity breaks, with the breaking instance exhibited), or survives_modified (additivity holds in an explicitly stated modified form, with the modification proved necessary and sufficient); sensitivity records how the verdict responds across the declared flux-parameter range, including the zero-flux limit and whether it recovers the volume's original conclusion.",
+    "domain_and_quantifiers": "Universal over the declared flux-parameter range: the verdict is supported at every sampled point, and the limit behavior is stated. Existential for a fails verdict: one exhibited breaking instance suffices and is itself a complete answer. Universal over checkers: recomputed_term replays deterministically from flux_model and pinned formulas.",
+    "encoding": "flux_model: {form: string, regularity: string, nonzero_sense: string, parameters: object, model_sha256}; recomputed_term: {formula: string, derivation_steps_ref, term_sha256}; additivity_verdict: {value: survives|fails|survives_modified, proof_ref, breaking_instance: {construction, check_ref} | null, modified_form: string | null}; sensitivity: {range: object, samples: [{parameter_set, verdict}], zero_flux_limit: string}; R digest binds all component digests.",
+    "decision_interface": {
+      "input": "R against the row's frozen volume-functional definition",
+      "verdict_conditions": [
+        "flux_model parses, is genuinely non-zero in its declared sense, and its hash recomputes",
+        "recomputed_term replays from the pinned formulas and matches its declared digest; every step is checkable",
+        "additivity_verdict is one of the three values with its proof_ref; a fails verdict carries an exhibited, checkable breaking instance; a survives_modified verdict states the modification and proves necessity and sufficiency",
+        "sensitivity covers the declared range including the zero-flux limit, and the limit statement matches the volume's original conclusion where expected"
+      ],
+      "rejection_conditions": [
+        "flux_model zero in disguise (the 'non-zero' sense is trivial or evaded), or model digest mismatch",
+        "recomputed_term not replayable, or a derivation step admitted without check",
+        "verdict missing, or a fails verdict without an exhibited instance, or survives_modified without the necessity half",
+        "sensitivity silent on the zero-flux limit, or component digests mismatch"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0200",
+      "locator": "protocol_slots[T1-recompute]; proposition_registration anchors volume F §8.1 Proposition 8.1"
+    }
+  ],
+  "formalization_motivation": "The slot asks two questions (recompute the term; does additivity survive) and the second is three-valued. A certificate shape that forces the verdict field and the sensitivity to the zero-flux limit prevents the classic failure of recompute claims: a term computed at one flux value and a verdict generalized without evidence.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior recomputation without a declared flux model or without a three-valued verdict cannot be replayed under this contract and would need re-issue as R."
+    ],
+    "assessment": "No recompute certificates exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which flux classes count as 'non-zero flux' for this row.",
+      "handling": "Declared per certificate in flux_model; the register may later pin a canonical class by amendment. Competing models coexist keyed by model hash.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Boundary terms in the recomputation (what is held fixed when flux turns on).",
+      "handling": "flux_model must state the boundary/fixing data; two certificates with different fixing are different models, not contradictory verdicts.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "A flux parameter range where the verdict changes value.",
+      "handling": "sensitivity must locate any transition point within the declared range, or state that none was found under a documented search - transition claims are themselves checkable.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The certificate is refuted by exhibiting a flux value in the declared range where the verdict fails to hold, a breaking instance that does not break, a zero-flux limit that does not recover the original conclusion, or a replay mismatch in the recomputed term. A fails verdict that is later shown to be an artifact of the flux model does not erase the certificate; it closes under a new model version with both visible.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
