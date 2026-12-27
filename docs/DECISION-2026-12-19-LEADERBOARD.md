@@ -28,8 +28,10 @@ same LEADERBOARD block:
 
 - numeric columns right-aligned with tabular figures; rank-1 row emphasised; per-actor
   row anchors (`#david8881818`, `#zambodotdev`, …) so a row can be quoted or linked;
-- a static inline SVG **credit-history sparkline**: cumulative external credit by UTC
-  day, drawn from the closure-event timestamps already read out of `rows/` (one step
+- two static inline SVG charts (restored/added 2026-12-27): a **credit-by-actor bar
+  chart** in rank order (bar length = `weighted_credit`; zero-credit rows remain visible)
+  and a **cumulative credit-history step chart** by UTC day, drawn from the
+  closure-event timestamps already read out of `rows/` and the EXT-FC cards (one step
   line per credited actor; every point tooltipped date → cumulative). A
   `closure_receipt` in `data/external-receipts.json` must carry a date equal to the
   actor's first closure day — the generator refuses otherwise. The per-day points
