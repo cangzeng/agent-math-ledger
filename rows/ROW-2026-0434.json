@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0434",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-17: Threshold p=5, m=9",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "L §6.2(1)：p=5 时 m≥9 的精确阈值；m=9 时信息下界为 4、成对见证上界为 5。是否存在 F5^4 中九列在 {−1,0,1} 上线性无关（可分离集）是有限开放问题。",
+    "statement_en": "Paper L §6.2(1): precise threshold for p=5, m>=9; at m=9 the information lower bound is 4 and pair-witness upper bound is 5. Whether nine columns in F5^4 are {−1,0,1}-independent (a separable set) is a finite open problem.",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-12.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"(1) The precise threshold of the modulo five missing number m ≥9.\"",
+    "source_quote": "(1) The precise threshold of the modulo five missing number m ≥9.",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-12.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"(1) The precise threshold of the modulo five missing number m ≥9.\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-12.pdf",
+    "volume_pdf_sha256": "62882624952b070600b1e5402c8bca7ec7044bcd12856c3b96bbe16027c564ce",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "L",
+      "cell": "QRF-17"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "L §6.2(1)：p=5 时 m≥9 的精确阈值；m=9 时信息下界为 4、成对见证上界为 5。是否存在 F5^4 中九列在 {−1,0,1} 上线性无关（可分离集）是有限开放问题。",
+    "statement_en": "Paper L §6.2(1): precise threshold for p=5, m>=9; at m=9 the information lower bound is 4 and pair-witness upper bound is 5. Whether nine columns in F5^4 are {−1,0,1}-independent (a separable set) is a finite open problem.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-12.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"(1) The precise threshold of the modulo five missing number m ≥9.\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-17 @0e0df78b; text track ATT-12",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-17: p=5 时 m=9 的阈值",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit nine-column witness or an exhaustive proof that none exists, with reproducible checker output.",
+      "acceptance_sha256": "ddbce2ddd4ce3e25e72449c7429d722b5b65a0e3a9bcc35c98182457ee1b22a1",
+      "material_debt": true,
+      "missing": [
+        "no 9-column witness or exhaustive nonexistence proof at p=5, m=9"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-12.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "(1) The precise threshold of the modulo five missing number m ≥9.",
+          "sha256": "7ca77e4bc2d2e7947d43c2863cbee389cd046e351062d648b08a52e6ac0f0b84"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-17 at ATT-12:0e0df78b; routed mathematics; material debt: true (missing no 9-column witness or exhaustive nonexistence proof at p=5, m=9)."
+    }
+  ]
+}

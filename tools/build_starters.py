@@ -420,8 +420,8 @@ def selftest(root):
     doc = build_starters(root)
     c = doc['counts']
     assert c == {
-        'work_orders': 333, 't2_actions': 27, 'supplementary_actions': 1,
-        'total': 361, 't0_work_orders_included': 18,
+        'work_orders': 362, 't2_actions': 27, 'supplementary_actions': 1,
+        'total': 390, 't0_work_orders_included': 18,
         'excluded_t0_work_orders': 0, 'excluded_non_external_work_orders': 2,
     }, c
     audit = load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
@@ -436,7 +436,7 @@ def selftest(root):
     assert len(phy) == 25, len(phy)
     assert all(x['summary_zh'] and x['minimal_sample'] and x['sample_kind'] for x in doc['entries'])
     assert len(doc['entries']) == len({x['id'] for x in doc['entries']})
-    assert len(doc['entries']) == 361, len(doc['entries'])
+    assert len(doc['entries']) == 390, len(doc['entries'])
     print('WORK-ORDER-STARTERS-SELFTEST OK 6 checks')
 
 

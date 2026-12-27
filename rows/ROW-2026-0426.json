@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0426",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-09: Key recovery under noisy row models",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "B §S.4 第二个开放问题：含噪行模型下的密钥恢复复杂度。B §5.5 要求明确噪声分布、错误率与查询能力；F §7.1 与 G §10.1 仍把含噪行/坐标列为开放，需要概率模型。",
+    "statement_en": "Paper B §S.4 second open problem: key recovery complexity under noisy row models. Paper B §5.5 requires an explicit noise distribution, error rate and query power; Paper F §7.1 and G §10.1 still list noisy rows/coordinates as open, needing a probabilistic model.",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-02.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"second, the key recovery complexity under noisy row models;\"",
+    "source_quote": "second, the key recovery complexity under noisy row models;",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-02.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"second, the key recovery complexity under noisy row models;\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-02.pdf",
+    "volume_pdf_sha256": "276ba465b9d7cb1bb681207ed4bf5d7b85e2c87a06249a9235c6a7297962919e",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "B",
+      "cell": "QRF-09"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "B §S.4 第二个开放问题：含噪行模型下的密钥恢复复杂度。B §5.5 要求明确噪声分布、错误率与查询能力；F §7.1 与 G §10.1 仍把含噪行/坐标列为开放，需要概率模型。",
+    "statement_en": "Paper B §S.4 second open problem: key recovery complexity under noisy row models. Paper B §5.5 requires an explicit noise distribution, error rate and query power; Paper F §7.1 and G §10.1 still list noisy rows/coordinates as open, needing a probabilistic model.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-02.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"second, the key recovery complexity under noisy row models;\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-09 @0e0df78b; text track ATT-02",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-09: 含噪模型下的密钥恢复",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A specified noisy model with concrete attack or lower-bound theorem/experiment, reproducible; or a reduction separating noise models.",
+      "acceptance_sha256": "5bff189a0279898dc686c64b93f78f7ebd0e94731a1dc4b1eadb0a37cd22cccb",
+      "material_debt": true,
+      "missing": [
+        "no noise model with proved/reproducible key-recovery complexity"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-02.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "second, the key recovery complexity under noisy row models;",
+          "sha256": "7d137c513ff8588695ce643be72fcdd341be1cdc8dcd011e30e8a9efdb9a995a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-09 at ATT-02:0e0df78b; routed mathematics; material debt: true (missing no noise model with proved/reproducible key-recovery complexity)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0423",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-06: Two-sided key exchange",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "A §S.3 第三项：结合双方秘密的密钥交换仍开放；B 卷结论把“真正的双向密钥交换”列为未来工作；F/G 仍把密钥交换列为未解。",
+    "statement_en": "Paper A §S.3 third item: a key exchange combining secrets of both sides remains open; Paper B conclusion lists 'a genuinely two-sided key exchange' as future work; Papers F/G leave key exchange unresolved.",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"and commitment, and a key exchange combining secrets of both sides remains open.\"",
+    "source_quote": "and commitment, and a key exchange combining secrets of both sides remains open.",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"and commitment, and a key exchange combining secrets of both sides remains open.\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-01.pdf",
+    "volume_pdf_sha256": "8e3780f682ec7dcee52d63ccc642d6aedcd81a6f5b8c8c3e97856c5e5a685d04",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "A",
+      "cell": "QRF-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "A §S.3 第三项：结合双方秘密的密钥交换仍开放；B 卷结论把“真正的双向密钥交换”列为未来工作；F/G 仍把密钥交换列为未解。",
+    "statement_en": "Paper A §S.3 third item: a key exchange combining secrets of both sides remains open; Paper B conclusion lists 'a genuinely two-sided key exchange' as future work; Papers F/G leave key exchange unresolved.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"and commitment, and a key exchange combining secrets of both sides remains open.\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-06 @0e0df78b; text track ATT-01",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-06: 双向密钥交换",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A two-party key exchange protocol with a security proof in a stated model, or an explicit impossibility/attack result.",
+      "acceptance_sha256": "a1ad6522819b1db2ce9463f0451eba17ab203ad628f38c534996f0dfd7c213e7",
+      "material_debt": true,
+      "missing": [
+        "no two-sided key exchange construction or proof"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-01.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "and commitment, and a key exchange combining secrets of both sides remains open.",
+          "sha256": "7b0fb0dc87c176cdbf43f7e788744b13e81df59c1cdc9d11293b3167e085404d"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-06 at ATT-01:0e0df78b; routed mathematics; material debt: true (missing no two-sided key exchange construction or proof)."
+    }
+  ]
+}

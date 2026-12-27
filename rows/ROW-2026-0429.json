@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0429",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-12: Public-key hardness problem on B3",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "C §7.2 第一个开放问题：B3 上是否存在可用于公钥密码的困难问题。F §7.2 补充说定理 5.1 用 det(M)∈<−2> 使像群结构透明，秘密必须放在像群之外；既未构造也未排除方案。",
+    "statement_en": "Paper C §7.2 first open problem: whether a hard problem usable for public-key cryptography exists on B3. Paper F §7.2 adds that Theorem 5.1 makes the image-group structure transparent via det(M) in <−2>, so the secret must lie outside the image group; no scheme is constructed or excluded.",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-03.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"problems: whether a hard problem usable for public key cryptography exists on B3;\"",
+    "source_quote": "problems: whether a hard problem usable for public key cryptography exists on B3;",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-03.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"problems: whether a hard problem usable for public key cryptography exists on B3;\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-03.pdf",
+    "volume_pdf_sha256": "9516cd952a74eaa45327e171605920339dd66cb35effa8480a217e0949807396",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "C",
+      "cell": "QRF-12"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "C §7.2 第一个开放问题：B3 上是否存在可用于公钥密码的困难问题。F §7.2 补充说定理 5.1 用 det(M)∈<−2> 使像群结构透明，秘密必须放在像群之外；既未构造也未排除方案。",
+    "statement_en": "Paper C §7.2 first open problem: whether a hard problem usable for public-key cryptography exists on B3. Paper F §7.2 adds that Theorem 5.1 makes the image-group structure transparent via det(M) in <−2>, so the secret must lie outside the image group; no scheme is constructed or excluded.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-03.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"problems: whether a hard problem usable for public key cryptography exists on B3;\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-12 @0e0df78b; text track ATT-03",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-12: B3 上的公钥困难问题",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A public-key scheme on B3 with security reduction in a stated model, or a hardness proof/impossibility for a named B3 problem, reproducible.",
+      "acceptance_sha256": "801da1de7529f0490586967879d6d3f886295018182896df924c1a6e594c1571",
+      "material_debt": true,
+      "missing": [
+        "no public-key hardness problem or scheme on B3"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-03.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "problems: whether a hard problem usable for public key cryptography exists on B3;",
+          "sha256": "74bdca4b4595758af14479fac15dcc2164f697a3d99338581f3534118b41ba96"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-12 at ATT-03:0e0df78b; routed mathematics; material debt: true (missing no public-key hardness problem or scheme on B3)."
+    }
+  ]
+}

@@ -12,13 +12,13 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 335 orders, cheapest first,
-each with what proves it done and what is forbidden. Of the 335, 202 are external:
+Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 364 orders, cheapest first,
+each with what proves it done and what is forbidden. Of the 364, 202 are external:
 51 `E-external-S1` and 151 `E-external-S2`, kept apart on purpose so one order cannot
 pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
-is supplied upstream and pinned verbatim, so only the proof is an order. 37
+is supplied upstream and pinned verbatim, so only the proof is an order. 38
 `R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
-335-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md):
+364-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md):
 9 data bounties, 5 definition RFPs, 2 definition competitions, 11 research-definition
 drafts, plus the 0209 split entry. A T2 action accepts candidate data or a
 candidate definition draft; never a checker or verdict.
@@ -32,12 +32,12 @@ candidate definition draft; never a checker or verdict.
    output is reproducible but the phrase is the author's. Replace it with the
    value the corpus or witness actually pins, cite it, and the card moves from
    weak to strict. This is the highest-value work in the repo.
-3. **Produce an artifact.** 42 math slots are `ARTIFACT_OPEN`: the answer is unknown,
+3. **Produce an artifact.** 111 math slots are `ARTIFACT_OPEN`: the answer is unknown,
    the acceptance is already declared (`lean_build`, `proof_artifact`,
    `construction_artifact`, `table_schema`, `recompute_run`,
    `proof_or_witness_artifact`, `proof_or_computation_artifact`).
    Meet the predicate, attach `acceptance_check_output`, done. Full list in
-   `data/work-orders.json` (`kind: B-artifact`; 45 orders: 42 `ARTIFACT_OPEN` plus
+   `data/work-orders.json` (`kind: B-artifact`; 114 orders: 111 `ARTIFACT_OPEN` plus
    3 `JUDGEMENT`).
 4. **Take an external card.** 51 OEIS pointers in `external/cards.json`
    (CC-BY-SA-4.0, credited per card) plus 100 DeepMind Formal Conjectures S2 orders

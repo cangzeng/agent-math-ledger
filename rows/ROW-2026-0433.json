@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0433",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-16: Exact minimum number of diagonal linear functionals for general p, K",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "K §6.2 第一个开放边界：p≥5 且 |K|≥5 时对角线性泛函的最小个数仍开放；已知界 2≤m_p(n,K)≤|K| 与特例 p=5 到 m=8、p=7 的 m=5,6、p≤97 的 m=5。M §9 重申一般 p,K 阈值未定。",
+    "statement_en": "Paper K §6.2 first open boundary: the exact minimum number of diagonal linear functionals for p>=5 and |K|>=5 remains open; only bounds 2 <= m_p(n,K) <= |K| and special cases p=5 up to m=8, p=7 m=5,6, p<=97 m=5 are known. Paper M §9 repeats the general p,K threshold is undetermined.",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-11.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"The first is the exact minimum number of functional functions for p ≥5 and |K| ≥\"",
+    "source_quote": "The first is the exact minimum number of functional functions for p ≥5 and |K| ≥",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-11.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"The first is the exact minimum number of functional functions for p ≥5 and |K| ≥\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-11.pdf",
+    "volume_pdf_sha256": "324cd75be1698471aa5827fe845feff12580066fc3453595fbf2dea3d3fe4aac",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "K",
+      "cell": "QRF-16"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "K §6.2 第一个开放边界：p≥5 且 |K|≥5 时对角线性泛函的最小个数仍开放；已知界 2≤m_p(n,K)≤|K| 与特例 p=5 到 m=8、p=7 的 m=5,6、p≤97 的 m=5。M §9 重申一般 p,K 阈值未定。",
+    "statement_en": "Paper K §6.2 first open boundary: the exact minimum number of diagonal linear functionals for p>=5 and |K|>=5 remains open; only bounds 2 <= m_p(n,K) <= |K| and special cases p=5 up to m=8, p=7 m=5,6, p<=97 m=5 are known. Paper M §9 repeats the general p,K threshold is undetermined.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-11.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"The first is the exact minimum number of functional functions for p ≥5 and |K| ≥\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-16 @0e0df78b; text track ATT-11",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-16: 一般 p≥5、|K|≥5 的最小泛函数",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An exact value/formula for m_p(K) for a named (p,K) or matching lower/upper bound proof, with reproducible verification.",
+      "acceptance_sha256": "a95fb807b89c155c7ce5ee92ccc22723c33c33a53c632faee972ad2910e69756",
+      "material_debt": true,
+      "missing": [
+        "no exact threshold or matching bounds for general p>=5 and |K|>=5"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-11.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The first is the exact minimum number of functional functions for p ≥5 and |K| ≥",
+          "sha256": "8de80bc9be5c14f6fbc210671c6cd569b46c53cec9b9b0956d82e951a189c50f"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-16 at ATT-11:0e0df78b; routed mathematics; material debt: true (missing no exact threshold or matching bounds for general p>=5 and |K|>=5)."
+    }
+  ]
+}

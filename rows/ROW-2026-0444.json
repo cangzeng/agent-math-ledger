@@ -1,0 +1,114 @@
+{
+  "row_id": "ROW-2026-0444",
+  "object_registration": {
+    "class": "S",
+    "name": "QRF-27: Minimum-distance spectrum of rank-4/rank-5 determining sets",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "rigid-fusion-cryptography-corpus",
+    "field": "mathematics",
+    "text": "I §6.1 问题 D：秩 4、5 融合表决定集的极小 Hamming 距离谱尚未计算；文中只统计决定集的大小与个数。（对称正交矩阵的标量信道距离后由 K/L 处理。）",
+    "statement_en": "Paper I §6.1 Problem D: the minimum Hamming distance distribution for determining sets of fusion tables at ranks 4 and 5 has not been computed; only size and number of determining sets are counted. (For symmetric orthogonal matrices later K/L treat scalar-channel distance.)",
+    "source_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-09.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"for the fusion table determination set of ranks 4 and 5, but this article only counts the\"",
+    "source_quote": "for the fusion table determination set of ranks 4 and 5, but this article only counts the",
+    "source_frozen_at": "2026-12-27T10:45:14+08:00",
+    "volume_anchor": "rigid-fusion-cryptography-corpus/attachments/text/ATT-09.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"for the fusion table determination set of ranks 4 and 5, but this article only counts the\"",
+    "volume_pdf": "rigid-fusion-cryptography-corpus/attachments/ATT-09.pdf",
+    "volume_pdf_sha256": "56733f39ecfc840bba3c9338a3be0fbdbe6c6086214db60831b0b2a0735627e0",
+    "provenance": {
+      "corpus": "rigid-fusion-cryptography-corpus",
+      "commit": "0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+      "volume": "I",
+      "cell": "QRF-27"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "I §6.1 问题 D：秩 4、5 融合表决定集的极小 Hamming 距离谱尚未计算；文中只统计决定集的大小与个数。（对称正交矩阵的标量信道距离后由 K/L 处理。）",
+    "statement_en": "Paper I §6.1 Problem D: the minimum Hamming distance distribution for determining sets of fusion tables at ranks 4 and 5 has not been computed; only size and number of determining sets are counted. (For symmetric orthogonal matrices later K/L treat scalar-channel distance.)",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "rigid-fusion-cryptography-corpus/attachments/text/ATT-09.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588:\"for the fusion table determination set of ranks 4 and 5, but this article only counts the\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: rigid-fusion-cryptography-corpus QUESTIONS.md QRF-27 @0e0df78b; text track ATT-09",
+      "L1": "partial: proposition and artifact slot registered; rank-4/rank-5 distance-spectrum enumeration receipt attached in T1-recompute",
+      "L2": "partial: bounded rank-4 and rank-5 exhaustive double-run; the full A1-artifact closure review remains open",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QRF-27: 秩四、五融合表决定集的极小距离谱",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Exact minimum-distance spectrum for rank-4/rank-5 fusion-table determining sets, or a named subfamily, with reproducible enumeration or proof.",
+      "acceptance_sha256": "4f9af7ebd7a70a52d2cf283a7d8cd98e0755a221301a76174952f89034a9b773",
+      "material_debt": true,
+      "missing": [
+        "no minimum-distance spectrum for rank-4/rank-5 fusion-table determining sets"
+      ],
+      "definition_refs": [
+        {
+          "source": "rigid-fusion-cryptography-corpus/attachments/text/ATT-09.md@0e0df78bbb81fd2e029b6f9319d5ad6b4a81e588",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "for the fusion table determination set of ranks 4 and 5, but this article only counts the",
+          "sha256": "8f2e134386b812daf664ac7d5fbf00c38764d44307d4bb540ea5832ee5d9e534"
+        }
+      ],
+      "est_minutes": null
+    },
+    {
+      "id": "T1-recompute",
+      "class": "recompute",
+      "status": "open",
+      "task": "Run the exhaustive rank-4/rank-5 fusion-table determining-set minimum-distance spectrum enumeration and reproduce the expected final line.",
+      "pinned_command": "python3 checker/rigid_fusion_rank45_spectrum.py",
+      "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+      "expected_output": "RESULT: RFC_RANK45_DISTANCE_SPECTRUM r4_simple=88 r4_w=308 r5_simple=3724 r5_w=219260 sha256=723561de33529f6a699784879745abf9add80c7f4bf7fcad11f2c6b5cc933aee",
+      "receipt": "data/run-proof.json#ROW-2026-0444/T1-recompute",
+      "receipt_note": "double run, stdout sha256 2e48382b420c0d5b..., exit 0",
+      "est_minutes": 5,
+      "material_debt": false,
+      "missing": [],
+      "expected_output_provenance": {
+        "source": "derivation",
+        "ref": "checker/rigid_fusion_rank45_spectrum.py",
+        "sha256_output": "50390934134d1253abd2a53802d8a8265f985075b09a385185b5e3698e8c4252",
+        "sha256_evidence": "57601c9d74102a638a6ee7d292746276a07e95ad19b74b301fee0becf2c7c9da",
+        "note": "the checker outputs the sorted JSON spectrum then prints the RESULT line only after all theorem-count assertions pass; recompute from the script bytes"
+      }
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "rigid-fusion-cryptography-corpus intake batch; QRF-27 at ATT-09:0e0df78b; routed mathematics; material debt: true (missing no minimum-distance spectrum for rank-4/rank-5 fusion-table determining sets)."
+    },
+    {
+      "timestamp": "2026-12-27T10:53:54+08:00",
+      "event": "receipt_filed",
+      "actor": "registrar",
+      "note": "Bounded rank-4/rank-5 determination-set distance-spectrum checker checker/rigid_fusion_rank45_spectrum.py run twice from repo root; stdout sha256 2e48382b420c0d5b..., exit 0; receipt data/run-proof.json#ROW-2026-0444/T1-recompute; A1-artifact remains open."
+    }
+  ]
+}
