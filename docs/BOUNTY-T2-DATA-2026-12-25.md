@@ -34,6 +34,8 @@ submissions/t2/<row_id>/<slot_id>/<evidence files>
 
 `manifest.json` schema 为 `aml-t2-data-submission/v1`（`author.github_account` 为可选字段；填了才会在 `HALL-OF-PROGRESS.md` 的独立 progress 榜归属，未填不影响形状预检但不计 progress）：
 
+> **不要把下面示例原样复制成提交文件。** 示例中的 `your-github-account`、`https://example.org/record`、`original.pdf`、`<64-hex>`、`2026-12-25` 都是占位符，提交前必须替换为真实内容；`manifest.json` 文件本身必须是纯 JSON（不要复制首尾的 Markdown 代码围栏）。`files[].path` 相对 manifest 所在目录，`sha256` 为小写 64 位十六进制且与实际文件一致；若没有证据文件，至少提供可核验的 `source_url`。
+
 ```json
 {
   "schema": "aml-t2-data-submission/v1",
