@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0199-T1-reprove-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0199",
+    "slot_id": "T1-reprove",
+    "obligation_quote": "Repeat the link argument without the flat transverse cone, admitting a general hyper-Kaehler cone.",
+    "obligation_sha256": "d827a1f8effadf8e976131f9a5a7e7381951c26883e143aad16f56fae540f026"
+  },
+  "candidate_definition": {
+    "formal_language": "Delta-log reproof language: a generalized reproof is the original argument re-carried under a relaxed hypothesis, with an explicit accounting of every step of the original proof against the relaxation - survived verbatim, replaced by a named lemma, or shown inessential.",
+    "statement": "A generalized reproof certificate for this slot is a pair G = (proof_term, delta_log) where proof_term is a complete proof of the volume's statement under the generalized hypothesis (a general hyper-Kaehler cone in place of the flat transverse cone), machine-checkable in a declared proof system; and delta_log is an ordered accounting of the original argument's steps, one entry per step, each classified: survived (applies verbatim under the general cone, with the reason it survives stated), replaced (the step fails as written and a named replacement lemma is stated and proved), or inessential (the step was actually independent of the flatness hypothesis, with the dependency analysis shown). The delta_log is complete when its step count equals the frozen step census of the original argument (registered from the volume's proof, hashed).",
+    "domain_and_quantifiers": "Universal over the original argument's steps: each is accounted exactly once. Existential per replaced step: the replacement lemma is stated and proved, not asserted. Universal over checkers: proof_term checks in the declared system with the declared axiom/imports hash; delta_log digests recompute.",
+    "encoding": "proof_term: {system, version, axioms_sha256, term_sha256}; delta_log: [{step_index, original_claim: string, class: survived|replaced|inessential, reason: string, replacement_lemma: {statement, proof_sha256} | null}]; G digest binds proof_term digests and the canonical delta_log JSON.",
+    "decision_interface": {
+      "input": "G plus the frozen step census of the original argument",
+      "verdict_conditions": [
+        "proof_term checks end-to-end in the declared system against the stated axiom hash, proving the volume statement under the general-cone hypothesis",
+        "delta_log has exactly one entry per census step, indices complete and ordered",
+        "every replaced entry carries a stated and proved replacement lemma; every survived/inessential entry carries its reason",
+        "all digests recompute; the generalized hypothesis is exactly the one named in the slot (general hyper-Kaehler cone, flat transverse cone dropped)"
+      ],
+      "rejection_conditions": [
+        "proof_term fails to check, or silently reintroduces the flat transverse cone hypothesis",
+        "delta_log missing steps, double-counting, or a replaced entry whose lemma is missing or unproved",
+        "hypothesis drift: the reproof proves a different generalization than the slot names",
+        "digest mismatch or non-replayable components"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0199",
+      "locator": "protocol_slots[T1-reprove]; proposition_registration anchors volume M §9.4 Question 9.3"
+    }
+  ],
+  "formalization_motivation": "A generalized reprove is not a new proof alone - its value is the accounting of what the relaxation broke and what it spared. Without a delta-log, a 'reproof under weaker hypotheses' can smuggle the old hypothesis back in through a lemma; the census-and-accounting shape makes the generalization itself auditable.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior reproof claim without step accounting cannot be replayed under this contract and would need re-issue as G."
+    ],
+    "assessment": "No reproof certificates exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "The step census of the original argument is interpretation-dependent.",
+      "handling": "Frozen from the volume's printed proof with its derivation cited; competing censuses may coexist keyed by census id, each with its own delta_log.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether a step 'survives' may depend on unstated regularity of the general cone.",
+      "handling": "The reason field must state the exact property used (e.g. which curvature or completeness condition); if the general cone class lacks it, the entry must be replaced, not survived.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "A step that resists both survived and replaced classification.",
+      "handling": "Reported as blocked with the obstruction stated; the certificate is incomplete and the slot stays open - blocked steps are never silently classified.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "The certificate is refuted by exhibiting a census step whose classification is wrong (a 'survived' step that in fact uses flatness, or a 'replaced' lemma that does not prove what the step needs), or a proof_term that reintroduces the dropped hypothesis. A completed delta_log whose blocked steps later resolve updates the certificate by new version, keeping the old one visible.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
