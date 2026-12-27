@@ -31,19 +31,19 @@ Lean EXT-FC 车道有两条分支：**S1-only** 必须在提交里带 `judge.jso
 **S2** 的判词由 CI 在编译证明后写出，合并后以卡内 `closure` 记录为准。
 
 实例（PR #50）：钉死命令 `python tools/costas_search.py --n 32 --shard 2 --shards 8 --max-steps 100000000`，
-门复跑后复现 `stdout_sha256=e410b523…`，6,963,743 节点，合并入册，记 `method_receipt`（零 credit）。
+门复跑后复现 `stdout_sha256=e410b523…`，6,963,743 节点，合并入册，记 `method_receipt`（work credit 4.0，不是 closure）。
 
 ### 2. 一台状态机
 
 ```
 ARTIFACT_OPEN ──S1 过──→ ARTIFACT_STATED ──S2 过──→ CLOSED
 （无可用工件）          （题面已钉死，未证明）       （Lean 编译通过，verified_by=lean）
-                         零 credit                  10.0/卡
+                         work credit 2.0             closure credit 10.0/卡
 ```
 
-- **S1-only 有零信用双轨落卷路径**（2026-12-22 起生效）：合规 S1-only 可合并为 `ARTIFACT_STATED`
-  overlay，`closure_allowed=false`、`verified_by=structure-only`、`stage_progress=S1-STATED`，0.0 credit；
-  它证明题面可编译、结构完整，**不闭合卡，不计分**。
+- **S1-only 有双轨落卷路径**（2026-12-22 起生效）：合规 S1-only 可合并为 `ARTIFACT_STATED`
+  overlay，`closure_allowed=false`、`verified_by=structure-only`、`stage_progress=S1-STATED`；
+  自 2026-12-27 起计 2.0 work credit（不闭合卡，不是 closure credit）。
 - `closure_allowed=true` 有且只有一个入口：CI 亲自复验的 Lean S2 闭合（`state=CLOSED` 且
   `verified_by=lean`）；`CLOSED` 卡若 `verified_by` 不是 `lean`，排行榜车道直接拒绝。
 - 正反对照：
@@ -51,33 +51,34 @@ ARTIFACT_OPEN ──S1 过──→ ARTIFACT_STATED ──S2 过──→ CLOSED
     **不是“S1-only 必拒”**；同一张卡后来由 #56 交 S2 证明，合并为 `CLOSED`，+10.0。
   - #49（EXT-FC-0094/S1）因 derived-view 漂移、`Statement.lean` 语法错误与未解析标识符被拒；
     原判词中“S1-only 缺 CI 轨道 / 缺 `Proof.lean`”一条已被双轨改动取代，修好结构后可重新按
-    `ARTIFACT_STATED` 提交（仍零 credit）。#45 被拒的原因是**哈希/证明围栏不一致**：拒收记录写明
+    `ARTIFACT_STATED` 提交（计 2.0 work credit，仍不闭合）。#45 被拒的原因是**哈希/证明围栏不一致**：拒收记录写明
     committed checker sha256 与登记的 `script_sha256`/`stdout_sha256` 不匹配，proof 文档的 Reproduction
     fence 也损坏；原始 stdout 与 LF 化 stdout 都与登记哈希不符。修正提交 #55 已合并（`f2186f0`，2026-12-24），
     以 `VERIFIED` 闭合 `ROW-2026-0222/A1-artifact`；其 checker 对自身字节做 CRLF→LF 归一后求 hash，并强制
     stdout 使用 LF。这属于“拒收 → 归一化修复 → 先例留痕”的回路，不表示“非确定性搜索排序”可豁免。
   - #59（EXT-FC-0077/S1，oliver6661818）CI 输出 `PASS EXT-FC-0077: ARTIFACT_STATED (S1 only, no closure)`
-    后合并入册：`ARTIFACT_STATED`、`S1-STATED`、零 credit，卡未闭合。
+    后合并入册：`ARTIFACT_STATED`、`S1-STATED`，计 2.0 work credit，卡未闭合。
 
 ### 3. 一条经济
 
 排行榜的账目恒等式（`tools/build_leaderboard.py` 强制）：
 
 ```
-total_credit = demand_total_from_checker + 10.0 × ext_fc_s2_closed
-total_score  = total_credit + t2_credit_total
+math_closure         = demand_total_from_checker + 10.0 × ext_fc_s2_closed
+total_credit         = math_closure   # legacy field preserved; FAL ledger_probe reads it
+total_closure_credit = math_closure + physics/falsification closures (global-credit-ledger, 4.0/row)
+total_score          = total_closure_credit + t2_credit_total + work_credit
 ```
 
-当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00` = `2026-12-23T01:16:52Z`，最近 demand 闭合时间，不是生成时间；本页核对时间 `verified_at=2026-12-27`）：
-`total_credit=242.0`，其中 `demand_total_from_checker=202.0`，`ext_fc_s2_closed=4`（4 × 10.0 = 40.0）；
-`t2_credit_total=204.0`（`t2_draft_entries=15`，来自 `data/t2-credit-ledger.json`）；`total_score=446.0`；
-`sum(rows_closed)=27`（6 个 actor）。`tasks.json` 当前 `generated_at=2026-12-25T05:00:03Z`，`cards=367`、`admissible=11`。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` / `generated_at` 与字段为准。
+当前 [`data/leaderboard.json`](../data/leaderboard.json)（`as_of=2026-12-23T09:16:52+08:00` = `2026-12-23T01:16:52Z`，最近 math demand 闭合时间，不是生成时间；本页核对时间 `verified_at=2026-12-27`）：
+`total_credit=242.0`（math closure：`demand_total_from_checker=202.0`，`ext_fc_s2_closed=4`，4 × 10.0 = 40.0）；`total_closure_credit=290.0` = math closure `242.0` + physics closure `48.0`（12 closed × 4.0；falsification closure 0.0）；
+`t2_credit_total=204.0`（`t2_draft_entries=15`，来自 `data/t2-credit-ledger.json`）；`work_credit_total=234.0`（`work_entries_total=64`，gross 250.0，Art.9 zeroed 16.0，来自 `data/global-credit-ledger.json`）；`total_score=728.0`；`sum(rows_closed)=39`（7 个 actor）。行级 `weighted_credit` 只装 math closure（合计 242.0），另设 `cross_closure_credit`（合计 48.0）与 `total_closure_credit`（合计 290.0）。`tasks.json` 当前 `generated_at=2026-12-27T10:08:21.647928+00:00`，`cards=445`、`admissible=15`。不要在导览正文里抄数替代重算；以 JSON 的 `as_of` / `generated_at` 与字段为准。
 
-- closure credit 只来自两处：经 checker 的 ROW demand 权重，以及 Lean S2 `CLOSED` 的 10.0/卡；
+- closure credit 来自三处：经 math checker 的 ROW demand 权重、Lean S2 `CLOSED` 的 10.0/卡，以及 `data/global-credit-ledger.json` 的 non-math closure entries（physics/falsification 每行 4.0）；
 - `t2_credit_total` 来自 `data/t2-credit-ledger.json`：已合入、校验通过且哈希钉死的外部 T2 草案/数据工件，按 lane 固定权重计分（data 6.0 / split 6.0 / formalization_rfp 12.0 / formalization_compete 18.0 / research_definition 18.0，3 倍于 2026-12-27 初版）；同一 `(actor, action_id)` 只计一次，related actor 按 Art.9 归零。T2 draft credit 不是 closure，不改变行状态或 tier；
-- 收据（`reproduction`、`closure_receipt` 展示指针、`method_receipt`）、拒收单、S1-only
-  `ARTIFACT_STATED` 全部**记名不记钱**：改变声誉账与历史可见度，不改变 `total_credit` 或 `t2_credit_total`；
-- 截至 2026-12-25，`method_receipt` 13 条，全部零 credit——这些字与钱无关，是特性不是浪费。
+- `work_credit_total` 来自 `data/global-credit-ledger.json`（`global-credit-ledger/v1`）：`method_receipt` 4.0、`reproduction` 4.0、S1-only `ARTIFACT_STATED` 2.0、merged external artifact 4.0；权重冻结在 `tools/global_credit_check.py`，按 `(ledger, artifact)` 去重，closure receipt 不重复计分，related actor 按 Art.9 归零。work credit 不是 closure，不改变行状态或 tier；
+- 2026-12-27 起 `method_receipt`、`reproduction`、S1-only `ARTIFACT_STATED` 不再“记名不记钱”，改记 work credit；historical `operation` 收据原文不改写。`data/external-receipts.json` 仍保留展示指针，并作为 global ledger 的去重来源之一。
+- `weijiewu8`（Wu Weijie）的 4 件已合入工作已入账：math #63/#64（各 4.0 external_artifact）、physics PHY-0056 reproduction（4.0）、falsification FAL-0013 calibration（4.0），合计 16.0 work credit。
 
 ## 60 秒实例：#50 的一生
 
@@ -92,8 +93,11 @@ total_score  = total_credit + t2_credit_total
 
 ## 三个最常见误读
 
-1. **“收据为什么不计分？”** 收据证明的是“过程发生过且可复现”，不是“命题成立了”；S1-only
-   `ARTIFACT_STATED` 同理，题面编译通过不等于证明存在。若过程可计分，刷过程即可套利，信用即废。
+1. **“收据计什么分？”** 自 2026-12-27 `RULEBOOK-AMENDMENT-UNIFIED-WORK-CREDIT-2026-12-27` 起，
+   `method_receipt`、`reproduction`、S1-only `ARTIFACT_STATED` 与 merged external artifact 计入
+   **work credit**（不是 closure credit）：收据证明“过程发生过且可复现”，S1-only 证明题面/工件已陈述，
+   但都不闭合行、不改变 tier；在 `data/leaderboard.json` 中由 `work_credit` 与 `work_counts` 单列。
+   刷收据的边界由去重（`(ledger, artifact)` 唯一）、合并前门禁、sha256 锚定和 Art.9 归零控制。
 2. **“拒收为什么也是资产？”** 拒收单记名入册（#45 哈希不可复现、#49 结构漂移），向全体人口标出死线；
    负结果记账，人口才不靠猜规矩。拒收不等于永久封杀：#36 的卡后来由 #56 闭合，#49 修好后可重投
    S1-only；#55 已合并闭合，故 #45 的拒收单保留在历史账中，但不再是“仍待修复”状态。

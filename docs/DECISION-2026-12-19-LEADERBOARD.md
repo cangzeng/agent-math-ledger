@@ -61,9 +61,34 @@ Per `docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md`, the seed T2 lane weig
 above are superseded by a 3× schedule: `data_artifact` 6.0, `split_proposal` 6.0,
 `formalization_rfp` 12.0, `formalization_compete` 18.0, `research_definition` 18.0.
 `t2_credit_total` becomes 204.0 on the 15 seeded entries (hong9great 108.0;
-tinitbig 84.0; david8881818 6.0; oliver6661818 6.0), so `total_score=446.0`.
-Nothing else changes: T2 credit is still separate from `total_credit`, still never a
-closure, and receipts/reproductions/S1-only `ARTIFACT_STATED` remain zero-credit records.
+tinitbig 84.0; david8881818 6.0; oliver6661818 6.0), so the T2-only total was 446.0.
+T2 credit is still not closure credit, still never closes a row or changes a tier.
+
+### Scoring update — 2026-12-27: unified work credit across three ledgers
+
+Per `docs/RULEBOOK-AMENDMENT-UNIFIED-WORK-CREDIT-2026-12-27.md`, the zero-credit boundary
+for `method_receipt`, `reproduction` and S1-only `ARTIFACT_STATED` is superseded. The
+leaderboard now joins three ledgers:
+
+```
+total_credit         = math closure 242.0 (Demand 202.0 + EXT-FC S2 40.0)
+                       # legacy field preserved; FAL ledger_probe reads it
+total_closure_credit = math closure 242.0 + physics/falsification closures 48.0 (12 x 4.0)
+total_score          = total_closure_credit + t2_credit_total + work_credit
+```
+
+`data/global-credit-ledger.json` (`global-credit-ledger/v1`) is the hash-pinned, cross-ledger
+work register. Frozen work weights (`tools/global_credit_check.py`): `method_receipt` 4.0,
+`reproduction` 4.0, `s1_artifact` 2.0, `external_artifact` 4.0. Seed: 64 work entries,
+250.0 gross (41 method receipts, 18 reproductions, 3 S1-only cards, 2 merged external
+artifacts); after Art.9 zeroing (ziqingsuper 16.0) `work_credit_total=234.0`. Current
+`total_credit=242.0`, `total_closure_credit=290.0`, `t2_credit_total=204.0`,
+`work_credit_total=234.0`, `total_score=728.0`, actors=7. Rows keep `weighted_credit` = math
+closure (sum 242.0) and add `cross_closure_credit` (sum 48.0) and `total_closure_credit`
+(sum 290.0). The two merged `weijiewu8` math artifacts (#63, #64) and
+his physics PHY-0056 reproduction and falsification FAL-0013 calibration receipt are
+listed under `weijiewu8` (16.0 work credit); no historical receipt or row byte is changed.
+Work credit is never a closure, never changes a tier, and is zeroed for related actors.
 
 ## Human-readable chrome (second pass, 2026-12-19)
 
@@ -93,33 +118,43 @@ is byte-identical before and after the chrome
 ## Ranking rule (the only rule)
 
 `total_score` desc → `weighted_credit` desc → `rows_closed` desc → `actor` asc
-(dictionary order). `rank` is 1-based. Here `weighted_credit` is the closure-credit
-sub-account and `total_score = weighted_credit + t2_credit`; there is no other composite
+(dictionary order). `rank` is 1-based. Here `weighted_credit` is the total closure-credit
+sub-account (math + physics/falsification) and
+`total_score = weighted_credit + t2_credit + work_credit`; there is no other composite
 score field, and the generator fails if a row carries any field outside the
-`leaderboard/v1` budget. The 2026-12-27 T2 addendum above defines `t2_credit`; before
-that date `t2_credit=0` and the order was identical to `weighted_credit` desc.
+`leaderboard/v1` budget. The 2026-12-27 amendments above define `t2_credit` and
+`work_credit`; before those dates both were 0.
 
-- credit = sum of the checker's demand-lane weights for rows closed by the actor;
+- credit = sum of the checker's demand-lane weights for math rows + EXT-FC S2 closures,
+  plus non-math closure rows from the hash-checked global ledger;
 - a refutation ranks with a pass (same weight as the class it killed) and is counted in
   the separate `falsified` column — a visible column, not only folded into the sum;
 - registry-lane scores 0 (Art.9 amendment: registry-lane is display only);
 - a related actor (`registry/related-actors.json`, scored_as registrar) is **listed and
-  credited 0**; its closures are excluded from the sum by construction;
-- a reproduction is a receipt, not a closure: counted in `reproductions`, zero credit;
+  credited 0** in closure, T2 and work lanes; its credits are excluded from the sum by
+  construction;
+- a reproduction, method receipt, S1-only `ARTIFACT_STATED` card or merged external
+  artifact is work credit, not closure: counted in `work_credit` and `work_counts`, zero
+  closure credit;
 - a rejection is kept on record, visible in `receipts`, zero credit.
 
-Weights are never written in the generator: they come from the checker's stdout.
+Weights are never written in the generator: math closure weights come from the checker's
+stdout, T2 weights are frozen in `tools/t2_credit_check.py`, work weights and
+non-math closure units are frozen in `tools/global_credit_check.py`.
 Attribution class comes from `data/keys-registry.json` (`account:github + ed25519` when
 both an account entry and an ed25519 key are on file; `account:github` otherwise).
 
-## The two register-maintained inputs
+## The register-maintained inputs
 
 | file | what | expected size |
 |---|---|---|
-| `data/external-receipts.json` | reproductions (independent re-runs, zero credit) and closure_receipt pointers (PR links for closures already counted from `rows/`) | small; one entry per receipt |
+| `data/external-receipts.json` | math display pointers for reproductions and closure receipts; the global ledger deduplicates against these paths | small; one entry per receipt |
 | `data/external-rejections.json` | submissions rejected at the gate (on record, zero credit) | tiny (≤ 5) |
+| `data/global-credit-ledger.json` | hash-pinned cross-ledger work entries (method receipts, reproductions, S1-only cards, merged external artifacts) and non-math closure rows | 64 work entries + 12 closure rows at seed |
 
-Neither file can add credit: credit exists only in the checker's demand lane.
+Only the global ledger can add work credit, and only after the registrar pins the merged
+artifact path, source commit, and sha256; neither `external-receipts.json` nor
+`external-rejections.json` adds credit by itself.
 
 ## Acceptance (all machine-checked)
 
