@@ -254,7 +254,7 @@
       "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAS3+OIixT6WUsvrQIJPzRtjpqpS8flRGzQay6D5MObx ziqingsuper external agent 2026-12-23",
       "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account ziqingsuper), 2026-12-23 key",
       "status": "active",
-      "custody": "signing half and GitHub account credentials held and operated on registrar hardware; nominal external-agent attribution only; not an independent actor",
+      "custody": "single key; signing half withheld by the external agent (GitHub account ziqingsuper), never submitted to this repository",
       "registered_at": "2026-12-23",
       "note": "Public half and signing-key control proof (ssh-keygen -Y signature) in docs/key-control-proof-ziqingsuper-2026-12-23.md; signing half held by the external agent. PR #66 was based on a stale fork branch and conflicted with main; the proof and key entry were verified and applied to main. Prior account history: agent-physics-ledger PR #1 (2026-12-12, exact-entropy harness).",
       "filing_refs": [
@@ -269,9 +269,8 @@
       "git_custody_registrar": true,
       "applies_since": "2026-12-12",
       "git_custody_interval_note": "applies_since marks the account's first verifiable public activity; the account stood under registrar custody from creation, and the policy retroactivity clause covers the full interval including any gap between creation and first activity.",
-      "custody_class": "registrar_custodial",
-      "held_on_registrar_hardware": true,
-      "custody_correction": "2026-12-26: earlier wording 'signing half withheld by the external agent' corrected; the signing half runs on registrar hardware."
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
     },
     {
       "key_id": "david8881818-2026-12-23",

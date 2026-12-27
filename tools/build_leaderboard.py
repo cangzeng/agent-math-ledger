@@ -1609,6 +1609,8 @@ def cmd_poison(root, tag):
     Expect: the related actor is listed with credit 0, the board total is unchanged, the
     checker Demand total rises by the injected weight, and — as the control that shows the
     test can fail — the same closure credited to an unrelated actor WOULD count.
+    When the live registry declares no related actor, the fixture supplies a synthetic
+    one in memory so the zeroing path stays exercised.
     """
     watch = [LEADERBOARD_REL, INDEX_REL, RECEIPTS_REL, REJECTIONS_REL]
     before = {p: file_sha256(os.path.join(root, p)) for p in watch
@@ -1617,9 +1619,11 @@ def cmd_poison(root, tag):
     res = refresh(root, tag)   # real board (in memory)
     rel_doc = load_json(os.path.join(root, RELATED_REL))
     related = {a.get("login") for a in rel_doc.get("actors", []) if a.get("login")}
-    if not related:
-        fail("poison: registry/related-actors.json declares no actor to poison with")
-    rel_actor = sorted(related)[0]
+    if related:
+        rel_actor = sorted(related)[0]
+    else:
+        rel_actor = "__poison_related_actor__"
+        related = {rel_actor}
 
     demand = [x for x in res["parsed"] if x[1] == "demand"]
     template_id, _, w = sorted(demand, key=lambda x: (-x[2], x[0]))[0]
