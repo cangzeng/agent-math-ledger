@@ -514,3 +514,15 @@ jobs:
           python tools/lean_axiom_pin_check.py --poison
           python -O tools/lean_axiom_pin_check.py --poison
           python tools/lean_axiom_pin_check.py --root .
+
+      # 30. Reopenability readings (P2A, derived and non-settling): closed rows,
+      #     VERIFIED -> FALSIFIED reopen rate, reproduction receipts, visible
+      #     negative results, and UNMEASURED (not zero) defect-to-fix latency.
+      #     Enacts no closure-expiry rule and changes no credit or row.
+      - name: Reopenability readings (derived, non-settling)
+        run: |
+          python tools/reopenability_readings.py --selftest
+          python -O tools/reopenability_readings.py --selftest
+          python tools/reopenability_readings.py --poison
+          python -O tools/reopenability_readings.py --poison
+          python tools/reopenability_readings.py . --check
