@@ -297,13 +297,13 @@ TITLES = {'R-runnable': 'R. Runnable cards: run the pinned command and submit th
           'B-artifact': 'B. Artifact orders: answer unknown, acceptance declared',
           'E-external-S1': 'E. External index, S1: state the target (no proof yet)',
           'E-external-S2': 'E. External index, S2: prove it (S1 alone is not closure)'}
-MAXROWS = 12
 
 lines = []
 lines.append('# Work orders')
 lines.append('')
 lines.append('Derived from `tasks.json` by `tools/work_orders.py`. **%d orders, %.1f hours total.** '
-             'Cheapest first. Every order states what proves it done, and what is forbidden.'
+             'All orders are listed below, one row each. Cheapest first. Every order states what '
+             'proves it done, and what is forbidden.'
              % (len(orders), doc['counts']['total_effort_hours']))
 lines.append('')
 lines.append('**Read `EXTERNAL-AGENT-START.md` before taking an order.** Read one order by '
@@ -336,11 +336,9 @@ for kind in ('R-runnable', 'C-run-once', 'C-ratify-queue', 'A-provenance', 'B-ar
     lines.append('')
     lines.append('| # | card | effort | what proves it done |')
     lines.append('|---|---|---|---|')
-    for o in sel[:MAXROWS]:
+    for o in sel:
         acc = (o['accept'] or '').replace('|', '/').replace('\n', ' ')
         lines.append('| %s | `%s` | %d min | %s |' % (o['id'], o['task_id'], o['effort_min'], acc[:150]))
-    if len(sel) > MAXROWS:
-        lines.append('| … | %d more | | full list: `data/work-orders.json` |' % (len(sel) - MAXROWS))
     if kind == 'E-external-S2':
         n_fc = sum(1 for o in sel if str(o.get('task_id', '')).startswith('EXT-FC-'))
         if n_fc:
