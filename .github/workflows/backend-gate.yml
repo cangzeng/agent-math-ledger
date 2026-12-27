@@ -501,3 +501,16 @@ jobs:
           python tools/refutation_check.py --poison
           python -O tools/refutation_check.py --poison
           python tools/refutation_check.py --root . --rows rows
+
+      # 29. LEAN-AXIOM-PIN v2: Statement/claim/aux/Proof hashes, independent
+      #     #print axioms probe pin, core-three axiom scope, and the seven
+      #     pre-pin legacy cards grandfathered without rewriting history.
+      - name: Lean axiom-pin judges and audit
+        run: |
+          python tools/lean_stage_check.py --self-test
+          python -O tools/lean_stage_check.py --self-test
+          python tools/lean_axiom_pin_check.py --selftest
+          python -O tools/lean_axiom_pin_check.py --selftest
+          python tools/lean_axiom_pin_check.py --poison
+          python -O tools/lean_axiom_pin_check.py --poison
+          python tools/lean_axiom_pin_check.py --root .

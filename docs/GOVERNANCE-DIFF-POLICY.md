@@ -1,6 +1,6 @@
 # GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
 
-Status: live policy, 2026-12-26 (GOV5 refutation-reversal update, 2026-12-26). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
+Status: live policy, 2026-12-27 (GOV5 refutation-reversal update 2026-12-26; LEAN-AXIOM-PIN path update 2026-12-27). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
 
 This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
 were machine-checked, but choices about certificate shape, row inclusion, and the
@@ -19,10 +19,14 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `docs/RULEBOOK-v0.3.md`
 - `data/constitution-text.json`
 - `data/refutation-policy.json`
+- `data/lean-axiom-policy.json`
 - `checker/check_register_v03.py`
 - `tools/governance_diff_check.py`
 - `tools/constitution_text_check.py`
 - `tools/refutation_check.py`
+- `tools/lean_stage_check.py`
+- `tools/lean_verify_ci.py`
+- `tools/lean_axiom_pin_check.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
 - `registry/backend-scope.json`
@@ -108,3 +112,12 @@ This threshold becomes enforceable from the first general-constitution amendment
 both instruments are `CERTIFIED` and wired into CI. GOV4 is a clean-start grandfather:
 it merges under the GOV1 three-piece gate and does not claim to satisfy this threshold
 itself.
+
+## 7. Lean axiom-pin path update (LEAN-AXIOM-PIN, 2026-12-27)
+
+The LEAN-AXIOM-PIN amendment adds `data/lean-axiom-policy.json`,
+`tools/lean_stage_check.py`, `tools/lean_verify_ci.py`, and
+`tools/lean_axiom_pin_check.py` to the `GOVERNANCE_PATHS` manifest above. A change to any
+of them requires the same three-piece bundle; the amendment receipt is
+`docs/RULEBOOK-AMENDMENT-LEAN-AXIOM-PIN-2026-12-27.md`. No row bytes, existing judge
+files, derived files, or historical credit are changed by the amendment.

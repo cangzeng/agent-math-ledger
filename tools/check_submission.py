@@ -30,6 +30,9 @@ import tempfile
 
 FORBIDDEN = ("sorry", "axiom", "admit")
 RUNTIME_KEYS = ("pinned_command", "pinned_environment", "exit_code", "stdout")
+CORE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+AX_DEP_RE = re.compile(r"^\s*'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
+AX_NONE_RE = re.compile(r"^\s*'([^']+)'\s+does not depend on any axioms\s*$")
 
 
 def err(path, msg):
@@ -68,6 +71,34 @@ def check_lean(d, rel, origin):
             err(os.path.join(d, "origin.json"), "lean lane needs %s" % key)
             ok = False
     return ok
+
+
+def check_lean_axioms(d):
+    """LEAN-AXIOM-PIN v2: every S2 proof needs a parseable core-only axioms.txt."""
+    p = os.path.join(d, "axioms.txt")
+    if not os.path.isfile(p):
+        err(p, "S2 proof needs axioms.txt with the #print axioms output (LEAN-AXIOM-PIN v2)")
+        return False
+    hits = []
+    with open(p, "r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.rstrip("\r\n")
+            m = AX_DEP_RE.match(line)
+            if m:
+                hits.append([x.strip() for x in m.group(2).split(",") if x.strip()])
+                continue
+            m = AX_NONE_RE.match(line)
+            if m:
+                hits.append([])
+    if len(hits) != 1:
+        err(p, "axioms.txt must contain exactly one #print axioms line, found %d" % len(hits))
+        return False
+    extra = set(hits[0]) - CORE_AXIOMS
+    if extra:
+        err(p, "axioms.txt names axioms outside the Lean core three: %s"
+            % ", ".join(sorted(extra)))
+        return False
+    return True
 
 
 def check_run_once(d, rel, origin, receipt):
@@ -182,6 +213,8 @@ def main():
 
         if lean:
             if not check_lean(d, rel, origin):
+                failures += 1
+            if os.path.isfile(os.path.join(d, "Proof.lean")) and not check_lean_axioms(d):
                 failures += 1
         else:
             receipt, e = load_json(os.path.join(d, "receipt.json"))

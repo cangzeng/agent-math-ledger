@@ -316,3 +316,80 @@ fixtures) and `tools/build_leaderboard.py` (credit transfer, `refuted` flag,
 policy: `data/refutation-policy.json`.  No existing row bytes or historical
 credit are changed; the first reversal and first canary remain unobserved
 events, not claimed readings.
+
+---
+
+## §Z Lean axiom-scope and claim-signature pin (LEAN-AXIOM-PIN) — 2026-12-27
+
+### Z.1 Scope and judge schema
+
+Every EXT-FC Lean judge record produced for a submission on or after
+2026-12-27 carries `lean_judge_schema = "aml-lean-judge/v2"`.  A record without
+this field is legacy and is grandfathered only for the seven pre-existing cards
+listed in `data/lean-axiom-policy.json`: `EXT-FC-0040`, `EXT-FC-0066`,
+`EXT-FC-0077` (ARTIFACT_STATED) and `EXT-FC-0074`, `EXT-FC-0075`,
+`EXT-FC-0089`, `EXT-FC-0090` (CLOSED).  No new legacy record may close or
+state.  Existing judge files, row bytes, certificates, historical credit and
+derived files are not rewritten.
+
+### Z.2 Pinned fields
+
+A v2 judge record pins all of the following, in addition to the legacy
+`lean_target_sha256` (unchanged definition: sha256 of the stripped target body
+after `def <name> : Prop :=` up to `#check`):
+
+- `lean_statement_sha256`: sha256 of canon-lf-v1-normalized exact bytes of
+  `Statement.lean` (covers imports and definitions outside the target body);
+- `lean_claim_sha256`: sha256 of canon-lf-v1-normalized claim slice from the
+  start of `def <name> : Prop :=` through the first `#check`, stripped;
+- `lean_aux_sha256`: sha256 of the canonical JSON array
+  `[[name, sha256(canon-lf-v1(bytes))], ...]`, sorted by filename, over
+  top-level `.lean` files other than `Statement.lean`, `Proof.lean`,
+  `lakefile.lean` and the probe file (helper definitions such as `Defs.lean`
+  are part of the assumption surface and cannot drift silently);
+- `lean_proof_sha256`: sha256 of canon-lf-v1-normalized exact bytes of
+  `Proof.lean`;
+- `lean_axiom_probe_sha256`: sha256 of the canon-lf-v1-normalized probe input,
+  built from `Proof.lean` with any pre-existing `#print axioms` lines removed
+  and a single `#print axioms <qualified theorem name>` appended;
+- on a compiled verdict only: `lean_axioms` (sorted duplicate-free axiom-name
+  list), `lean_axioms_sha256` (sha256 of the canonical JSON list),
+  `lean_axiom_output_sha256` (sha256 of the matched `#print axioms` stdout line,
+  stripped), and `lean_axiom_cmd` (the probe command actually executed; this is
+  provenance and is not part of the CI/local comparable verdict fields).
+
+The canonicalizer is the immutable `tools/canons/canon_lf_v1.py`
+(`canon-lf-v1`).  Hash rules are recorded machine-readably in
+`data/lean-axiom-policy.json`.
+
+### Z.3 Axiom-scope verification
+
+1. `axioms.txt` is required for every S2 submission (any submission containing
+   `Proof.lean`) and must contain exactly one parseable `#print axioms` line:
+   `'<decl>' depends on axioms: [..]` or `'<decl>' does not depend on any
+   axioms`.  It is never trusted without the compiled probe.
+2. On `--lean`, after the proof builds, the judge writes
+   `__aml_axiom_probe__.lean`, runs `lake env lean __aml_axiom_probe__.lean`
+   (or `lean __aml_axiom_probe__.lean` when no lakefile is present), requires
+   exactly one output line for the theorem identifier, and deletes the probe.
+3. Every axiom name reported by Lean must lie in the Lean core three
+   `CORE_AXIOMS = {propext, Classical.choice, Quot.sound}`.  Any name outside
+   that set refuses S2.  The reported set must equal the set declared in
+   `axioms.txt`; a disagreement refuses S2.
+4. Without a Lean toolchain the record may remain structure-only
+   `ARTIFACT_STATED` with `closure_allowed = false`; it can never close.
+
+### Z.4 Non-retroactivity and enforcement status
+
+Enforced by `tools/lean_stage_check.py` (judge, probe, selftest),
+`tools/lean_verify_ci.py` (`KEEP_FIELDS`, `classify_judge`),
+`tools/build_external_deepmind.py` (independent recomputation of every
+file-derived pin; legacy schema refused for non-grandfathered cards),
+`tools/check_submission.py` (S2 requires valid core-only `axioms.txt`), and
+`tools/lean_axiom_pin_check.py` (`--selftest`, `--poison`, `--root .`), wired
+in `backend-gate` step 29.  `data/lean-axiom-policy.json`,
+`tools/lean_stage_check.py`, `tools/lean_verify_ci.py` and
+`tools/lean_axiom_pin_check.py` are governance paths.  At the merge candidate
+the audit reads `cards=7 legacy=7 (closed=4 stated=3) v2=0 (closed=0)
+violations=0`; the first v2 submission remains an unobserved event, not claimed
+data.
