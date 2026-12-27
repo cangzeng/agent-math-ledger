@@ -66,3 +66,10 @@ python3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O1 \
 通过只返回 `DATA_SUBMISSION_WELL_FORMED`，不是接受、不是 receipt。提交入口为 GitHub
 Issues（label `help wanted`，标题前缀 `[T2 bounty]`）或直接 PR；Discussions 受
 `docs/CHANNEL-CONSTITUTION.md` 的范围限制，不用于这 9 条 T2 卡。
+
+## T2-ACT-ROW-2026-0196-T1-recompute
+
+- **Summary**: Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界
+- **Source**: original.pdf (page 10, Table 4.1)
+- **Retrieved At**: 2023-10-01
+- **Limitations**: Table 4.1 的 C, ε, κ, s0 未转录，s1 无数字上界
