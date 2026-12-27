@@ -56,17 +56,19 @@ lean_lib Statement where
   roots := #[`Statement]
 '''
 CARD_RE = re.compile(r'^EXT-FC-\d{4}$')
-LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v2'
+LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v3'
 KEEP_FIELDS = ('card_id', 's1', 's2', 'state', 'closure_allowed', 'verified_by',
                'notes', 'lean_target_sha256', 'lean_judge_schema',
-               'lean_statement_sha256', 'lean_claim_sha256', 'lean_aux_sha256',
+               'lean_statement_sha256', 'lean_claim_sha256', 'lean_claim_type_sha256',
+               'lean_claim_key_sha256', 'lean_aux_sha256',
                'lean_proof_sha256', 'lean_axiom_probe_sha256', 'lean_axioms',
                'lean_axioms_sha256', 'lean_axiom_output_sha256')
 # `lean_axiom_cmd` is recorded in the judge receipt but excluded from the
 # verdict comparison: `lake env lean` versus `lean` is a host-launcher detail,
 # not a claim about the submission.  The probe input and output hashes above
 # are the comparable pins.
-HASH_FIELDS = ('lean_statement_sha256', 'lean_claim_sha256', 'lean_aux_sha256',
+HASH_FIELDS = ('lean_statement_sha256', 'lean_claim_sha256', 'lean_claim_type_sha256',
+               'lean_claim_key_sha256', 'lean_aux_sha256',
                'lean_proof_sha256', 'lean_axiom_probe_sha256',
                'lean_axioms_sha256', 'lean_axiom_output_sha256')
 
@@ -202,10 +204,10 @@ def comparable(judge):
 
 
 def classify_judge(judge):
-    """Dual-track CI acceptance: CLOSED needs Lean + LEAN-AXIOM-PIN v2; ARTIFACT_STATED is zero-credit."""
+    """Dual-track CI acceptance: CLOSED needs Lean + LEAN-CLAIM-KEY v3; ARTIFACT_STATED is zero-credit."""
     state = judge.get('state')
     if judge.get('lean_judge_schema') != LEAN_JUDGE_SCHEMA:
-        return None, ('judge refused: lean_judge_schema=%r != %s (LEAN-AXIOM-PIN v2 required)'
+        return None, ('judge refused: lean_judge_schema=%r != %s (LEAN-CLAIM-KEY v3 required)'
                       % (judge.get('lean_judge_schema'), LEAN_JUDGE_SCHEMA))
     if state == 'CLOSED':
         if judge.get('verified_by') != 'lean' or judge.get('closure_allowed') is not True:
@@ -221,7 +223,7 @@ def classify_judge(judge):
             return None, 'judge refused: CLOSED missing lean_axioms list'
         if not isinstance(judge.get('lean_axiom_cmd'), str) or not judge['lean_axiom_cmd'].strip():
             return None, 'judge refused: CLOSED missing lean_axiom_cmd provenance'
-        return 'CLOSED', 'CLOSED verified_by=lean (lean-axiom-pin v2)'
+        return 'CLOSED', 'CLOSED verified_by=lean (lean-claim-key v3)'
     if state == 'ARTIFACT_STATED':
         s1 = judge.get('s1') or {}
         s2 = judge.get('s2') or {}
@@ -232,11 +234,14 @@ def classify_judge(judge):
                           'verified_by=%r s1.pass=%r s2.pass=%r'
                           % (judge.get('closure_allowed'), judge.get('verified_by'),
                              s1.get('pass'), s2.get('pass')))
-        missing = [k for k in ('lean_statement_sha256', 'lean_claim_sha256', 'lean_aux_sha256')
+        missing = [k for k in ('lean_statement_sha256', 'lean_claim_sha256',
+                               'lean_claim_type_sha256', 'lean_aux_sha256')
                    if not _is_hex64(judge.get(k))]
         if missing:
-            return None, ('judge refused: ARTIFACT_STATED missing axiom-pin fields: '
+            return None, ('judge refused: ARTIFACT_STATED missing claim-key fields: '
                           + ', '.join(missing))
+        if judge.get('lean_claim_key_sha256') is not None and not _is_hex64(judge.get('lean_claim_key_sha256')):
+            return None, 'judge refused: ARTIFACT_STATED lean_claim_key_sha256 is not 64-hex'
         return 'ARTIFACT_STATED', 'ARTIFACT_STATED (S1 only, no closure)'
     return None, ('judge refused: state=%r verified_by=%r closure_allowed=%r %s'
                   % (judge.get('state'), judge.get('verified_by'),

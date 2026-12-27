@@ -32,6 +32,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -39,7 +40,7 @@ from pathlib import Path
 POLICY_REL = "data/refutation-policy.json"
 CHECKER_REL = "checker/check_register_v03.py"
 LEADERBOARD_REL = "data/leaderboard.json"
-POLICY_SCHEMA = "aml-refutation-policy/v1"
+POLICY_SCHEMA = "aml-refutation-policy/v2"
 
 
 def repo_root():
@@ -105,6 +106,38 @@ def validate_policy(policy):
                   "killed_closure_sha256", "refutation_receipt_sha256", "source"):
         if not isinstance(required, list) or field not in required:
             errs.append("reversal.required_fields missing %s" % field)
+    af = policy.get("anti_farming")
+    if not isinstance(af, dict):
+        errs.append("policy.anti_farming must be an object")
+    else:
+        if af.get("enabled") is not True:
+            errs.append("anti_farming.enabled must be true")
+        delay = af.get("min_challenge_delay_hours")
+        if not isinstance(delay, int) or isinstance(delay, bool) or delay < 1:
+            errs.append("anti_farming.min_challenge_delay_hours must be a positive integer")
+        if af.get("delay_anchor") != "last_closure_event_before_reversal":
+            errs.append("anti_farming.delay_anchor must be last_closure_event_before_reversal")
+        if af.get("refuter_must_not_equal_killed_closure_agent") is not True:
+            errs.append("anti_farming.refuter_must_not_equal_killed_closure_agent must be true")
+        if af.get("refuter_must_not_equal_killed_closure_actor") is not True:
+            errs.append("anti_farming.refuter_must_not_equal_killed_closure_actor must be true")
+        if af.get("triviality_threshold") != "not_implemented":
+            errs.append("anti_farming.triviality_threshold must remain not_implemented")
+    ft = policy.get("flag_travel")
+    if not isinstance(ft, dict):
+        errs.append("policy.flag_travel must be an object")
+    else:
+        if ft.get("field") != "refuted":
+            errs.append("flag_travel.field must be refuted")
+        if ft.get("must_accompany_credit") is not True:
+            errs.append("flag_travel.must_accompany_credit must be true")
+        if ft.get("same_size_as_credit") is not True:
+            errs.append("flag_travel.same_size_as_credit must be true")
+        if ft.get("summary_counter") != "refuted_total":
+            errs.append("flag_travel.summary_counter must be refuted_total")
+        views = ft.get("views")
+        if not isinstance(views, list) or not views:
+            errs.append("flag_travel.views must be a non-empty list")
     canary = policy.get("canary")
     if not isinstance(canary, dict):
         errs.append("policy.canary must be an object")
@@ -204,13 +237,55 @@ def audit_leaderboard(root, policy, expected_resolved):
             if r.get("planted_defect"):
                 canary_ids.add(r.get("row_id") or p.stem)
     ledger_ids = set()
+    refuted_sum = 0
+    reversed_actors = {}
+    rev_rows = rows_dir.is_dir() and {
+        (load_json(p).get("row_id") or p.stem)
+        for p in sorted(rows_dir.glob("*.json"))
+        if reversal_events(load_json(p))
+    } or set()
     for lb_row in doc.get("rows", []):
-        if isinstance(lb_row, dict):
-            ledger_ids.update(lb_row.get("row_ids") or [])
+        if not isinstance(lb_row, dict):
+            continue
+        ledger_ids.update(lb_row.get("row_ids") or [])
+        cnt = lb_row.get("refuted")
+        if not isinstance(cnt, int) or isinstance(cnt, bool) or cnt < 0:
+            errors.append("%s: row %r missing non-negative integer refuted field"
+                          % (LEADERBOARD_REL, lb_row.get("actor")))
+            continue
+        refuted_sum += cnt
+        if cnt:
+            reversed_actors[lb_row.get("actor")] = cnt
+        # flag-travel: a row containing a reversal must carry a non-zero refuted count.
+        if cnt == 0 and (set(lb_row.get("row_ids") or []) & rev_rows):
+            errors.append("%s: row %r contains a reversal but refuted=0"
+                          % (LEADERBOARD_REL, lb_row.get("actor")))
+    total_refuted = doc.get("total_refuted")
+    if not isinstance(total_refuted, int) or isinstance(total_refuted, bool):
+        errors.append("%s: total_refuted missing/not integer" % LEADERBOARD_REL)
+    elif total_refuted != refuted_sum:
+        errors.append("%s: total_refuted=%r != sum(rows[].refuted)=%d"
+                      % (LEADERBOARD_REL, total_refuted, refuted_sum))
     leaked = sorted(canary_ids & ledger_ids)
     if leaked:
         errors.append("%s: canary row_ids leaked into leaderboard: %s"
                       % (LEADERBOARD_REL, ", ".join(leaked)))
+    # HTML flag-travel: summary counter and per-actor credit-cell flag.
+    index_path = root / "index.html"
+    if index_path.exists():
+        html = index_path.read_text(encoding="utf-8")
+        m = re.search(r'data-refuted-total="(\d+)"', html)
+        if not m:
+            errors.append("index.html: refuted_total flag missing from summary/leaderboard view")
+        elif int(m.group(1)) != refuted_sum:
+            errors.append("index.html: data-refuted-total=%s != %d"
+                          % (m.group(1), refuted_sum))
+        for actor, cnt in sorted(reversed_actors.items()):
+            pat = (r'<td class="lb-num">[^<]*<span class="lb-refuted" '
+                   r'data-refuted-actor="%s" data-refuted-count="%d">refuted: %d</span></td>'
+                   % (re.escape(str(actor)), cnt, cnt))
+            if not re.search(pat, html):
+                errors.append("index.html: refuted flag for %r missing beside credit" % actor)
     return errors
 
 
@@ -261,28 +336,39 @@ def make_fixture(rid="ROW-2026-9001"):
     }
 
 
-def add_reversal_fixture(root, row):
+def add_reversal_fixture(root, row, refuter="bob", rev_ts="2026-12-23T00:00:00Z",
+                         closure_agent="alice", closure_actor="alice"):
     root = Path(root)
     ev_dir = root / "evidence"
     ev_dir.mkdir(parents=True, exist_ok=True)
     src = ev_dir / "refutation.md"
     src.write_text("refutation fixture: counterexample to the fixture proof\n", encoding="utf-8")
     killed = row["history"][-1]
+    if closure_agent is None:
+        killed.pop("agent", None)
+    else:
+        killed["agent"] = closure_agent
+    if closure_actor is None:
+        killed.pop("actor", None)
+    else:
+        killed["actor"] = closure_actor
     killed_sha = hashlib.sha256(
         json.dumps(killed, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
     rev = {
-        "timestamp": "2026-12-23T00:00:00Z",
+        "timestamp": rev_ts,
         "event": "state_transition",
         "from": "VERIFIED",
         "to": "FALSIFIED",
         "actor": "external",
-        "agent": "bob",
-        "refuted_by": "bob",
+        "agent": refuter,
+        "refuted_by": refuter,
         "killed_closure_sha256": killed_sha,
         "refutation_receipt_sha256": sha256_file(src),
         "source": "evidence/refutation.md",
     }
+    if rev_ts is None:
+        rev.pop("timestamp")
     row["history"].append(rev)
     return rev, src
 
@@ -364,6 +450,27 @@ def selftest():
                           lambda r: r["certificate_status"]["certificates"].append(
                               {"type": "Pi", "role": "refutation", "task_id": "poison"}))
 
+        def build_reversal_case(**kw):
+            r = copy.deepcopy(make_fixture())
+            add_reversal_fixture(root, r, **kw)
+            return r
+        ok_delay, why_delay = base_check_passes(
+            checker, build_reversal_case(rev_ts="2026-12-23T00:00:00Z"), root)
+        check_case("anti-farming: exact 24h delay accepted", ok_delay)
+        if not ok_delay:
+            print("  exact delay failed: %s" % why_delay)
+        ok_short, _ = base_check_passes(
+            checker, build_reversal_case(rev_ts="2026-12-22T23:59:59Z"), root)
+        check_case("anti-farming: reversal inside 24h delay rejected", not ok_short)
+        ok_same_agent, _ = base_check_passes(
+            checker, build_reversal_case(closure_agent="bob"), root)
+        check_case("anti-farming: refuter equals killed closure agent rejected", not ok_same_agent)
+        ok_same_actor, _ = base_check_passes(
+            checker, build_reversal_case(closure_agent="alice", closure_actor="bob"), root)
+        check_case("anti-farming: refuter equals killed closure actor rejected", not ok_same_actor)
+        ok_no_ts, _ = base_check_passes(checker, build_reversal_case(rev_ts=None), root)
+        check_case("anti-farming: missing reversal timestamp rejected", not ok_no_ts)
+
         # Full-state parity: reversal keeps original Sigma weight, not an inflated Pi weight.
         r2 = copy.deepcopy(row)
         ok2, _ = base_check_passes(checker, r2, root)
@@ -394,7 +501,8 @@ def selftest():
         (root / "rows").mkdir(parents=True, exist_ok=True)
         (root / "rows" / (canary["row_id"] + ".json")).write_text(
             json.dumps(canary), encoding="utf-8")
-        lb = {"canary_resolved": 1, "rows": [{"actor": "alice", "row_ids": []}]}
+        lb = {"canary_resolved": 1, "total_refuted": 0,
+              "rows": [{"actor": "alice", "row_ids": [], "refuted": 0}]}
         (root / LEADERBOARD_REL).parent.mkdir(parents=True, exist_ok=True)
         (root / LEADERBOARD_REL).write_text(json.dumps(lb), encoding="utf-8")
         errs_ok = audit_leaderboard(root, policy, 1)
@@ -405,6 +513,26 @@ def selftest():
         (root / LEADERBOARD_REL).write_text(json.dumps(lb_bad), encoding="utf-8")
         errs_bad = audit_leaderboard(root, policy, 1)
         check_case("leaderboard canary mismatch/leak rejected", len(errs_bad) == 2)
+
+        # Flag-travel: top-level counter, row field, and HTML credit-cell badge.
+        lb_ft = {"canary_resolved": 1, "total_refuted": 1,
+                 "rows": [{"actor": "alice", "row_ids": [], "refuted": 1}]}
+        (root / LEADERBOARD_REL).write_text(json.dumps(lb_ft), encoding="utf-8")
+        html_good = (
+            '<span class="lb-refuted" data-refuted-total="1">refuted total: <b>1</b></span>'
+            '<td class="lb-num">4.0 <span class="lb-refuted" data-refuted-actor="alice" '
+            'data-refuted-count="1">refuted: 1</span></td>')
+        (root / "index.html").write_text(html_good, encoding="utf-8")
+        check_case("flag-travel: summary and credit-cell flag accepted",
+                   not audit_leaderboard(root, policy, 1))
+        lb_ft_bad = copy.deepcopy(lb_ft)
+        lb_ft_bad["total_refuted"] = 0
+        (root / LEADERBOARD_REL).write_text(json.dumps(lb_ft_bad), encoding="utf-8")
+        (root / "index.html").write_text(
+            '<span class="lb-refuted" data-refuted-total="0">refuted total: <b>0</b></span>',
+            encoding="utf-8")
+        errs_ft = audit_leaderboard(root, policy, 1)
+        check_case("flag-travel: missing credit-cell flag rejected", len(errs_ft) >= 3)
 
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases:

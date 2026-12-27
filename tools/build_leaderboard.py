@@ -404,9 +404,9 @@ def make_rows(buckets, keys_doc):
             "rank": i,
             "actor": actor,
             "weighted_credit": float(b["credit"]),
+            "refuted": b["refuted"],
             "rows_closed": b["rows_closed"],
             "falsified": b["falsified"],
-            "refuted": b["refuted"],
             "reproductions": len(b["reproductions"]),
             "attribution_class": attribution_class(actor, keys_doc),
             "custody_class": cc,
@@ -543,6 +543,7 @@ def compute(root, tag):
         "rulebook_tag": tag,
         "as_of": as_of_of(list(facts) + list(ext_facts)),
         "total_credit": float(total),
+        "total_refuted": sum(r["refuted"] for r in rows),
         "demand_total_from_checker": float(demand_total),
         "ext_fc_s2_closed": len(ext_facts),
         "ext_fc_s2_credit": float(ext_credit),
@@ -654,6 +655,7 @@ def fmt1(d):
 
 LB_STYLE = """<style>
   .lb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lb-refuted { font-size: inherit; font-weight: inherit; color: #8a1c1c; }
   tr.lb-top td { font-weight: 600; background: #f4f6f8; }
   tr[id] { scroll-margin-top: 1em; }
   a.lb-anchor { color: inherit; text-decoration: none; }
@@ -669,6 +671,7 @@ LB_STYLE = """<style>
     .meta { color: #a0a0a0; }
     .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
     tr.lb-top td { background: #1b1f24; }
+    .lb-refuted { color: #ff8a8a; }
   }
 </style>"""
 
@@ -797,8 +800,11 @@ def render_summary(res):
                  'latest ledger event: <b>%s</b><br>' % esc(doc["as_of"]))
     lines.append('  Rulebook: <code>%s</code><br>' % esc(doc["rulebook_tag"]))
     lines.append('  Rows: <b>%d</b> &nbsp;|&nbsp; Demand: <b>%s</b> &nbsp;|&nbsp; '
-                 'Total credit: <b>%s</b> &nbsp;|&nbsp; EXT-FC S2: <b>%s</b> (%d closed x 10.0)'
+                 'Total credit: <b>%s</b> &nbsp;|&nbsp; '
+                 '<span class="lb-refuted" data-refuted-total="%d">refuted total: <b>%d</b></span> '
+                 '&nbsp;|&nbsp; EXT-FC S2: <b>%s</b> (%d closed x 10.0)'
                  % (len(res["parsed"]), fmt1(res["demand_total"]), fmt1(res["total"]),
+                    doc.get("total_refuted", 0), doc.get("total_refuted", 0),
                     fmt1(ext_credit), len(res.get("ext_facts", []))))
     lines.append('</p>')
     lines.append(SUMMARY_END)
@@ -877,6 +883,7 @@ def render_block(res):
     lines.append('<h2>Leaderboard — external weighted closures</h2>')
     lines.append('<table>')
     lines.append('  <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th>'
+                 '<th class="lb-num">refuted</th>'
                  '<th class="lb-num">closed</th><th class="lb-num">falsified</th>'
                  '<th class="lb-num">repro</th><th>receipts</th></tr>')
     for row in doc["rows"]:
@@ -892,12 +899,19 @@ def render_block(res):
         tr_attr = ' id="%s"' % esc(actor)
         if row["rank"] == 1:
             tr_attr += ' class="lb-top"'
+        credit_cell = fmt1(row["weighted_credit"])
+        if row.get("refuted"):
+            credit_cell += (' <span class="lb-refuted" data-refuted-actor="%s" '
+                            'data-refuted-count="%d">refuted: %d</span>'
+                            % (esc(actor), row["refuted"], row["refuted"]))
         lines.append(
-            '  <tr%s><td class="lb-num">%d</td><td>%s</td><td class="lb-num">%s</td>'
+            '  <tr%s><td class="lb-num">%d</td><td>%s</td>'
+            '<td class="lb-num">%s</td><td class="lb-num">%d</td>'
             '<td class="lb-num">%d</td><td class="lb-num">%d</td><td class="lb-num">%d</td>'
             '<td>%s</td></tr>'
-            % (tr_attr, row["rank"], actor_cell, fmt1(row["weighted_credit"]), row["rows_closed"],
-               row["falsified"], row["reproductions"], receipts_cell(b, keys_doc)))
+            % (tr_attr, row["rank"], actor_cell, credit_cell, row["refuted"],
+               row["rows_closed"], row["falsified"], row["reproductions"],
+               receipts_cell(b, keys_doc)))
     ext_credit = res.get("ext_credit", Decimal(0))
     if ext_credit > 0:
         total_note = ('= Demand %s from checker stdout + EXT-FC S2 %s (%d closed x 10.0) '
@@ -907,7 +921,7 @@ def render_block(res):
     else:
         total_note = '= Demand %s from checker stdout (sum asserted equal)' % fmt1(res["demand_total"])
     lines.append('  <tr><td></td><td><b>total</b></td><td class="lb-num"><b>%s</b></td>'
-                 '<td colspan="4" class="meta">%s</td></tr>'
+                 '<td colspan="5" class="meta">%s</td></tr>'
                  % (fmt1(res["total"]), total_note))
     lines.append('</table>')
     cs = doc.get("custody_summary") or {}
@@ -921,7 +935,8 @@ def render_block(res):
                  'Every credit is a frozen-weight certificate closure read from the checker (plus '
                  '10.0 per CLOSED EXT-FC S2 card with verified_by=lean); the '
                  'register lane scores 0; a refutation ranks with a pass and is counted in the '
-                 '<code>falsified</code> column. Machine-readable: '
+                 '<code>falsified</code> column; the <code>refuted</code> counter and the flag '
+                 'beside the credit travel together in every view. Machine-readable: '
                  '<a href="./data/leaderboard.json">data/leaderboard.json</a>.</p>')
     lines.append(render_activity(res))
     lines.append(render_method_delta_board(res))

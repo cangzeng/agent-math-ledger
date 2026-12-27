@@ -315,7 +315,8 @@ fixtures) and `tools/build_leaderboard.py` (credit transfer, `refuted` flag,
 `canary_resolved`, canary refusal), wired in `backend-gate`.  Machine-readable
 policy: `data/refutation-policy.json`.  No existing row bytes or historical
 credit are changed; the first reversal and first canary remain unobserved
-events, not claimed readings.
+events, not claimed readings.  Extended by §AA (2026-12-27): Y.5 anti-farming,
+Y.6 flag travel.
 
 ---
 
@@ -392,4 +393,89 @@ in `backend-gate` step 29.  `data/lean-axiom-policy.json`,
 `tools/lean_axiom_pin_check.py` are governance paths.  At the merge candidate
 the audit reads `cards=7 legacy=7 (closed=4 stated=3) v2=0 (closed=0)
 violations=0`; the first v2 submission remains an unobserved event, not claimed
-data.
+data.  Superseded schema note: §AA (2026-12-27) raises the judge schema to
+`aml-lean-judge/v3` and adds the claim-key fields; all other §Z rules continue.
+
+---
+
+## §AA External-integrity amendment — refutation anti-farming, flag travel, Lean claim key v3 — 2026-12-27
+
+### AA.1 GOV5 anti-farming supplement (extends §Y)
+
+`data/refutation-policy.json` schema moves to `aml-refutation-policy/v2` with an
+explicit `anti_farming` block.  A new `VERIFIED -> FALSIFIED` reversal must satisfy
+two objective, machine-checkable constraints in addition to the §Y payload:
+
+1. **Challenge delay.**  The reversal `timestamp` must be at least 24 hours after
+   the `timestamp` of the last closure-class event before the reversal (the same
+   `killed_closure_sha256` anchor).  Both timestamps must be timezone-aware
+   ISO-8601; a reversal inside the delay is refused.
+2. **Same-operator bar.**  The refuter (`refuted_by`, equal to `agent`) may not
+   equal either the killed closure event's `agent` or its `actor` when that field
+   is present.  A self-refutation from the closure side is refused.
+
+Policy field `triviality_threshold` is explicitly `not_implemented`: a subjective
+threshold is not added without a mechanical judge.  Enforcement lives in
+`checker/check_register_v03.py::validate_reversal_payload` and
+`tools/refutation_check.py` (R1/R2 plus selftest and poison fixtures).  No row
+bytes change; observed candidate reading remains `reversals=0`.
+
+### AA.2 Flag travel (extends §Y.2)
+
+The `refuted` flag travels with `weighted_credit` in every derived view:
+
+- `data/leaderboard.json` carries `rows[].refuted` and top-level
+  `total_refuted`;
+- the HTML summary carries a same-line `data-refuted-total` marker and the
+  leaderboard credit cell carries `<span class="lb-refuted"
+  data-refuted-actor="..." data-refuted-count="...">refuted: N</span>` at the
+  same font size and weight as the credit number (a tooltip or separate page is
+  not sufficient); the table also exposes a `refuted` column;
+- `tools/refutation_check.py` audits total/row consistency and the HTML
+  credit-cell marker; `tools/build_leaderboard.py` regenerates both views.
+
+At the candidate the counter is `total_refuted=0`; no historical credit changes.
+
+### AA.3 LEAN-CLAIM-KEY v3 (supersedes the §Z judge schema v2)
+
+New judges carry `lean_judge_schema = "aml-lean-judge/v3"`; policy is
+`data/lean-axiom-policy.json` schema `aml-lean-axiom-policy/v2`.  In addition to
+the §Z pins, a v3 record pins:
+
+- `lean_claim_type_sha256`: sha256 of canon-lf-v1-normalized, stripped target
+  proposition body after `def <name> : Prop :=` up to the first `#check`;
+- `lean_claim_key_sha256`: sha256 of the canonical JSON object
+  `{"axioms": [...], "axioms_sha256": "...", "schema": "aml-lean-claim-key/v1",
+  "type_sha256": "..."}` (UTF-8, sorted keys, compact separators), where
+  `axioms` is the sorted duplicate-free axiom-name list.
+
+`Proof.lean` remains pinned separately by `lean_proof_sha256`; the proof body
+never enters the claim key.  Two proofs of the same normalized theorem type with
+the same sorted axiom set therefore share one claim key and do not split claim
+lineage when the proof is replaced.  S1-only records carry the claim type hash
+but no claim key (the axiom set is unknown until S2); S2 structure-only and
+compiled records carry the claim key, and on `--lean` the compiled probe's axiom
+set must equal the declared set and the claim key is recomputed from it.
+`aml-lean-judge/v2` is superseded and not grandfathered; the seven pre-pin legacy
+cards keep their existing grandfather states.
+
+**Boundary / recorded debt.**  Full Lean 4 `Expr` alpha-equivalence modulo
+binder names and universe-parameter names is not implemented in this amendment.
+The key is source-level canon-lf-v1 normalized type text, never the proof body;
+`data/lean-axiom-policy.json` records `alpha_normalization` as source-level-only
+debt rather than claiming binder/universe normalization.
+
+### AA.4 Enforcement status
+
+- Rulebook: §Y plus this §AA; policy files `data/refutation-policy.json`
+  (`aml-refutation-policy/v2`) and `data/lean-axiom-policy.json`
+  (`aml-lean-axiom-policy/v2`).
+- Checkers: `checker/check_register_v03.py`, `tools/refutation_check.py`,
+  `tools/build_leaderboard.py`, `tools/lean_stage_check.py`,
+  `tools/lean_verify_ci.py`, `tools/lean_axiom_pin_check.py`,
+  `tools/build_external_deepmind.py`, `tools/check_submission.py`.
+- Candidate readings: `rows=403 reversals=0 canaries=0 canary_resolved=0
+  total_credit=242.0 total_refuted=0`; Lean audit `cards=7 legacy=7 (closed=4
+  stated=3) v3=0 (closed=0) violations=0`; derived DeepMind files 204 checked.
+- No existing row bytes, judge files, certificates, or historical credit are
+  rewritten; first v3 judge and first reversal remain unobserved events.

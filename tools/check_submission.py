@@ -74,10 +74,10 @@ def check_lean(d, rel, origin):
 
 
 def check_lean_axioms(d):
-    """LEAN-AXIOM-PIN v2: every S2 proof needs a parseable core-only axioms.txt."""
+    """LEAN-CLAIM-KEY v3: every S2 proof needs a parseable core-only axioms.txt."""
     p = os.path.join(d, "axioms.txt")
     if not os.path.isfile(p):
-        err(p, "S2 proof needs axioms.txt with the #print axioms output (LEAN-AXIOM-PIN v2)")
+        err(p, "S2 proof needs axioms.txt with the #print axioms output (LEAN-CLAIM-KEY v3)")
         return False
     hits = []
     with open(p, "r", encoding="utf-8", errors="replace") as f:

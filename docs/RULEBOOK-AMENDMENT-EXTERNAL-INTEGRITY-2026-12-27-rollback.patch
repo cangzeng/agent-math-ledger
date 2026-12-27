@@ -1,0 +1,85 @@
+diff --git a/data/leaderboard.json b/data/leaderboard.json
+index cd10d65..96c9e52 100644
+--- a/data/leaderboard.json
++++ b/data/leaderboard.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "leaderboard/v1",
+   "ranking_rule": "external weighted closures only | registrar-lane 0 | refutation parity | frozen weights",
+-  "rulebook_tag": "v0.3-rulebook@c6d3a19f025bdf3119c7b34ffbf8b41fb828b0ae",
++  "rulebook_tag": "v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7",
+   "as_of": "2026-12-23T09:16:52+08:00",
+   "total_credit": 242.0,
+   "total_refuted": 0,
+@@ -16,7 +16,7 @@
+     "actors_registrar_custodial": 3,
+     "actors_platform_or_unverified": 1
+   },
+-  "checker_output_sha256": "4555fe1b60134a4f970f7fdae525227b015377ea2d8e71c207e416452d2c6fc4",
++  "checker_output_sha256": "91da0869467ad6701a39fe2de41de1bbdab5815de6ad3be6d81c264e976947ae",
+   "rows": [
+     {
+       "rank": 1,
+diff --git a/data/published-readings.json b/data/published-readings.json
+index b370389..e795166 100644
+--- a/data/published-readings.json
++++ b/data/published-readings.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "aml-published-readings/v1",
+   "manifest_path": "data/published-readings.json",
+-  "manifest_time": "2026-12-27T04:21:44Z",
++  "manifest_time": "2026-12-27T04:27:43Z",
+   "hash_rule": {
+     "normal": "sha256 of raw artifact bytes",
+     "self": "sha256 of the manifest's canonical UTF-8 JSON bytes after replacing the self entry's sha256 value with 64 ASCII '0' characters; canonical form is json.dumps(ensure_ascii=False, indent=2) + LF"
+@@ -11,8 +11,8 @@
+       "path": "data/leaderboard.json",
+       "artifact_time_field": "as_of",
+       "artifact_time": "2026-12-23T09:16:52+08:00",
+-      "sha256": "4cb17edfb51fe46d20662c4766055fdcf10f1418ba31b84af455def079d0ff20",
+-      "verified_at": "2026-12-27T04:21:44Z",
++      "sha256": "f1621f48c221e1fe6ee44c92ea8ff7efa932daa81d17982e3264f4ad0a48687f",
++      "verified_at": "2026-12-27T04:27:43Z",
+       "verified_commit": "37100e2cfd2a4c39148f0a3cf17df1dc5cc93991"
+     },
+     {
+@@ -42,9 +42,9 @@
+     {
+       "path": "data/published-readings.json",
+       "artifact_time_field": "manifest_time",
+-      "artifact_time": "2026-12-27T04:21:44Z",
+-      "sha256": "ce85e643083e0863415c73131d1caf389f87de4f793cd43e211fb54672b8c718",
+-      "verified_at": "2026-12-27T04:21:44Z",
++      "artifact_time": "2026-12-27T04:27:43Z",
++      "sha256": "20af3eb423f8db71ab975d91aab15ec2b07f569c211cf37eaabb1a88a0679ed8",
++      "verified_at": "2026-12-27T04:27:43Z",
+       "verified_commit": "37100e2cfd2a4c39148f0a3cf17df1dc5cc93991"
+     }
+   ]
+diff --git a/docs/RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md b/docs/RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md
+index c1b9cd7..6f0488b 100644
+--- a/docs/RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md
++++ b/docs/RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md
+@@ -59,7 +59,7 @@ Candidate readings measured in this tree:
+ - `python tools/lean_axiom_pin_check.py --selftest`: `SELFTEST OK 18/18`;
+   `--poison`: `POISON OK`; `--root .`:
+   `cards=7 legacy=7 (closed=4 stated=3) v3=0 (closed=0) violations=0`
+-- `python tools/build_leaderboard.py --rulebook-tag v0.3-rulebook@c6d3a19f025bdf3119c7b34ffbf8b41fb828b0ae --check`: pass
++- `python tools/build_leaderboard.py --rulebook-tag v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7 --check`: pass
+ - `python tools/build_external_deepmind.py . --check`: `CHECK OK: 204 derived files`
+ 
+ No existing row bytes, judge files, certificates, or historical credit are
+diff --git a/index.html b/index.html
+index 59af8d5..b264409 100644
+--- a/index.html
++++ b/index.html
+@@ -25,7 +25,7 @@
+ <!-- SUMMARY:BEGIN -->
+ <p class="meta">
+   Summary generated from <code>rows/</code> and checker output; latest ledger event: <b>2026-12-23T09:16:52+08:00</b><br>
+-  Rulebook: <code>v0.3-rulebook@c6d3a19f025bdf3119c7b34ffbf8b41fb828b0ae</code><br>
++  Rulebook: <code>v0.3-rulebook@e2ecbf2f991ab081b5565a88e69ff5f607650ef7</code><br>
+   Rows: <b>403</b> &nbsp;|&nbsp; Demand: <b>202.0</b> &nbsp;|&nbsp; Total credit: <b>242.0</b> &nbsp;|&nbsp; <span class="lb-refuted" data-refuted-total="0">refuted total: <b>0</b></span> &nbsp;|&nbsp; EXT-FC S2: <b>40.0</b> (4 closed x 10.0)
+ </p>
+ <!-- SUMMARY:END -->

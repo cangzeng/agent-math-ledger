@@ -14,11 +14,13 @@ The state follows the weaker stage:
   S1 pass, S2 fail    -> ARTIFACT_STATED    (stated, not proved: never runnable, never closed)
   both pass           -> CLOSED
 
-LEAN-AXIOM-PIN v2 (2026-12-27): a judge record pins the claim signature, the full
-Statement.lean, helper `.lean` sources and Proof.lean; on a compiled verdict it also
-runs an independent `#print axioms` probe and pins the raw output line and the
-canonical axiom set.  `axioms.txt` is required for every S2 submission and is never
-trusted without the probe.  See docs/RULEBOOK-v0.3.md §Z.
+LEAN-CLAIM-KEY v3 (2026-12-27): a judge record pins the claim signature, the
+canonical claim type, the claim key over (type + sorted `#print axioms` set;
+proof body excluded), the full Statement.lean, helper `.lean` sources and
+Proof.lean; on a compiled verdict it also runs an independent `#print axioms`
+probe and pins the raw output line and the canonical axiom set.  `axioms.txt`
+is required for every S2 submission and is never trusted without the probe.
+See docs/RULEBOOK-v0.3.md §Z and §AA.
 
 Usage:
   python tools/lean_stage_check.py <card_id> <submission_dir> [--root .] [--lean]
@@ -38,7 +40,8 @@ if '--root' in ARGS:
 USE_LEAN = '--lean' in ARGS
 RECEIPT = ARGS[ARGS.index('--receipt') + 1] if '--receipt' in ARGS else None
 CORE_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
-LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v2'
+LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v3'
+CLAIM_KEY_SCHEMA = 'aml-lean-claim-key/v1'
 PROBE_NAME = '__aml_axiom_probe__.lean'
 AX_DEP_RE = re.compile(r"^\s*'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
 AX_NONE_RE = re.compile(r"^\s*'([^']+)'\s+does not depend on any axioms\s*$")
@@ -67,6 +70,18 @@ def sha_canon_file(path):
 
 def canon_axioms_hash(axioms):
     payload = json.dumps(sorted(set(axioms)), ensure_ascii=False, separators=(',', ':'))
+    return sha(payload)
+
+
+def claim_key_sha(type_sha, axioms):
+    """Claim key = normalized theorem type + sorted axiom list; proof body excluded."""
+    ax = sorted(set(axioms))
+    payload = json.dumps({
+        'schema': CLAIM_KEY_SCHEMA,
+        'type_sha256': type_sha,
+        'axioms': ax,
+        'axioms_sha256': canon_axioms_hash(ax),
+    }, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return sha(payload)
 
 
@@ -290,6 +305,7 @@ def judge(card, sub):
     body = body.split('#check')[0]
     tsha = sha(body.strip())
     r['lean_target_sha256'] = tsha
+    r['lean_claim_type_sha256'] = sha_canon_text(body.strip())
     declared = origin.get('lean_target_sha256')
     if declared and declared != tsha:
         r['s1'] = {'pass': False,
@@ -327,7 +343,7 @@ def judge(card, sub):
     ax_p = os.path.join(sub, 'axioms.txt')
     if not os.path.isfile(ax_p):
         r['s2'] = {'pass': False, 'why': 'axioms.txt missing: #print axioms output is required '
-                                         'for every S2 submission (LEAN-AXIOM-PIN v2)'}
+                                         'for every S2 submission (LEAN-CLAIM-KEY v3)'}
         r['state'] = 'ARTIFACT_STATED' if origins_ok else 'ARTIFACT_OPEN'
         return r
     declared_ax, ax_err = parse_axioms_output(
@@ -343,6 +359,8 @@ def judge(card, sub):
         r['state'] = 'ARTIFACT_STATED' if origins_ok else 'ARTIFACT_OPEN'
         return r
     r['notes'].append('axioms.txt parsed and restricted to the Lean core three')
+    r['lean_claim_key_sha256'] = claim_key_sha(
+        r['lean_claim_type_sha256'], declared_ax['axioms'])
 
     if USE_LEAN:
         ok, detail = lean_build(sub)
@@ -451,6 +469,8 @@ def self_test():
             good = good and r['lean_judge_schema'] == LEAN_JUDGE_SCHEMA and \
                 len(r.get('lean_statement_sha256', '')) == 64 and \
                 len(r.get('lean_claim_sha256', '')) == 64 and \
+                len(r.get('lean_claim_type_sha256', '')) == 64 and \
+                len(r.get('lean_claim_key_sha256', '')) == 64 and \
                 len(r.get('lean_aux_sha256', '')) == 64 and \
                 len(r.get('lean_proof_sha256', '')) == 64 and \
                 len(r.get('lean_axiom_probe_sha256', '')) == 64
@@ -468,6 +488,25 @@ def self_test():
         print('FAIL  structure-only closed a card')
     else:
         print('PASS  structure-only never closes (closure requires --lean)')
+
+    # claim key: type + sorted axioms, proof body excluded; alternate proof shares key
+    alt_pr = 'theorem proof : target := by\n  exact True.intro\n'
+    d_alt = mk('altproof', st_ok, alt_pr, good_ax)
+    r_alt = judge(card, d_alt)
+    d_type = mk('alttype', 'def target : Prop := (1 = 1)\n#check target\n',
+                good_pr, good_ax)
+    r_type = judge(card, d_type)
+    good_claim = (
+        r.get('lean_claim_key_sha256') == r_alt.get('lean_claim_key_sha256')
+        and r.get('lean_claim_type_sha256') == r_alt.get('lean_claim_type_sha256')
+        and r.get('lean_proof_sha256') != r_alt.get('lean_proof_sha256')
+        and r.get('lean_claim_key_sha256') != r_type.get('lean_claim_key_sha256')
+        and r.get('lean_claim_key_sha256') == claim_key_sha(
+            r.get('lean_claim_type_sha256'), sorted(CORE_AXIOMS))
+    )
+    ok_all = ok_all and good_claim
+    print('%s  claim key excludes proof body and changes with type' %
+          ('PASS' if good_claim else 'FAIL'))
 
     # parser and namespace resolution checks
     parsed, err = parse_axioms_output("'proof' depends on axioms: [propext, Quot.sound]\n")
