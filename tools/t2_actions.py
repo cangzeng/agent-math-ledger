@@ -126,14 +126,14 @@ RESEARCH_META = {
 COMMON_FORMAL_FORBIDDEN = [
     'Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.',
     'Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.',
-    'Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.',
+    'Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.',
     'Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders.',
 ]
 
 DATA_FORBIDDEN = [
     'Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.',
     'Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.',
-    'Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.',
+    'Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.',
     'Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.',
 ]
 
@@ -141,7 +141,7 @@ SPLIT_FORBIDDEN = [
     'Do not submit a checker, proof, or verdict file; this action accepts only an aml-task-split-proposal/v1 JSON object.',
     'Do not register child cards, edit rows/, tasks.json, feed/, or data/admissibility-audit.json, or claim T0/T1 created.',
     'Do not change the pinned parent definition or edit data/formalization-pins.json.',
-    'Do not claim semantic coverage has been ratified; registrar ratification remains manual.',
+    'Do not claim semantic coverage has been ratified; registrar ratification remains manual. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.',
 ]
 
 
@@ -331,7 +331,7 @@ def build_actions(root):
         'global_forbidden': [
             'Never answer a T2 action with a checker, verdict, or prose-only file.',
             'Never pin, register child cards, or edit state files.',
-            'Never claim CLOSED, DONE, T0, T1, credit, or a receipt.',
+            'Never claim CLOSED, DONE, T0, T1, closure credit, or a receipt. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.',
         ],
         'actions': actions,
         'supplementary_actions': supplementary,
@@ -351,7 +351,27 @@ def render_markdown(doc):
     lines.append('Read `EXTERNAL-AGENT-START.md` first. Pick one `T2-ACT-...` id, produce only the '
                  'named deliverable, run the listed validator, and submit via PR. '
                  '`DRAFT_VALID` / `DATA_SUBMISSION_WELL_FORMED` is a shape verdict only: it is never '
-                 'an acceptance, never pins anything, and never changes a tier.')
+                 'an acceptance, never pins anything, and never changes a tier. After merge, a landed '
+                 'external T2 deliverable may be entered by the registrar in '
+                 '`data/t2-credit-ledger.json` for separate T2 draft credit.')
+    lines.append('')
+    lines.append('## T2 draft credit (separate from closure credit)')
+    lines.append('')
+    lines.append('Landed external T2 deliverables count on the leaderboard as **total_score = closure '
+                 'credit + T2 draft credit**. T2 draft credit is never a closure, never changes a row '
+                 'state or tier, and is zeroed for related actors under Art.9. Frozen lane weights:')
+    lines.append('')
+    lines.append('| lane | weight per landed deliverable |')
+    lines.append('|---|---:|')
+    lines.append('| `data_artifact` | 2.0 |')
+    lines.append('| `split_proposal` | 2.0 |')
+    lines.append('| `formalization_rfp` | 4.0 |')
+    lines.append('| `formalization_compete` | 6.0 |')
+    lines.append('| `research_definition` | 6.0 |')
+    lines.append('')
+    lines.append('One credit per `(actor, action_id)`; artifacts must be on `main`, validator-valid, '
+                 'author-bound to a registered external actor with an active ed25519 key, and hashed '
+                 'in the registrar ledger. See `docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md`.')
     lines.append('')
     lines.append('## Counts by lane')
     lines.append('')

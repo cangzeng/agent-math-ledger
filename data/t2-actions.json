@@ -21,7 +21,7 @@
   "global_forbidden": [
     "Never answer a T2 action with a checker, verdict, or prose-only file.",
     "Never pin, register child cards, or edit state files.",
-    "Never claim CLOSED, DONE, T0, T1, credit, or a receipt."
+    "Never claim CLOSED, DONE, T0, T1, closure credit, or a receipt. T2 draft credit is awarded only by the registrar hash-checked ledger after merge."
   ],
   "actions": [
     {
@@ -50,7 +50,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O1/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -84,7 +84,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O5/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -118,7 +118,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O6/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -152,7 +152,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -184,7 +184,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -217,7 +217,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -249,7 +249,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -281,7 +281,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -313,7 +313,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0007/Consistency/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -347,7 +347,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -379,7 +379,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -411,7 +411,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -443,7 +443,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0196/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -477,7 +477,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0197/T1-table/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -511,7 +511,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0198/T1-search/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -545,7 +545,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -577,7 +577,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -609,7 +609,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -641,7 +641,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0202/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -675,7 +675,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -707,7 +707,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -739,7 +739,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -771,7 +771,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -803,7 +803,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -835,7 +835,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -872,7 +872,7 @@
       "forbidden": [
         "Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.",
         "Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.",
-        "Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.",
+        "Do not claim the card is T0/T1/CLOSED, that the data has been accepted, or that closure credit has been earned; the registrar reviews after submission. T2 draft credit is awarded only by the registrar hash-checked ledger after merge.",
         "Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json."
       ],
       "submission": "PR to main adding submissions/t2/ROW-2026-0211/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
@@ -906,7 +906,7 @@
       "forbidden": [
         "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
         "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
-        "Do not claim CLOSED, DONE, T0, T1, credit, or a receipt; DRAFT_VALID is a candidate definition draft only.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
@@ -935,7 +935,7 @@
         "Do not submit a checker, proof, or verdict file; this action accepts only an aml-task-split-proposal/v1 JSON object.",
         "Do not register child cards, edit rows/, tasks.json, feed/, or data/admissibility-audit.json, or claim T0/T1 created.",
         "Do not change the pinned parent definition or edit data/formalization-pins.json.",
-        "Do not claim semantic coverage has been ratified; registrar ratification remains manual."
+        "Do not claim semantic coverage has been ratified; registrar ratification remains manual. T2 draft credit is awarded only by the registrar hash-checked ledger after merge."
       ],
       "submission": "PR to main adding only the split proposal file; include the raw judge output and the Agent trailer.",
       "authority": "registrar",
