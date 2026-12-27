@@ -1,0 +1,86 @@
+{
+  "schema": "aml-registrar-constellation/v1",
+  "updated": "2026-12-28",
+  "charter": "docs/RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28.md",
+  "layer": "rulebook_amendment_not_constitution",
+  "activation": {
+    "threshold": 800,
+    "comparison": "gt",
+    "metric": "leaderboard.custody_summary.actors_independent",
+    "metric_source": "data/leaderboard.json",
+    "metric_path": [
+      "custody_summary",
+      "actors_independent"
+    ],
+    "observed_at_authoring": 5,
+    "observed_actors_total_at_authoring": 7,
+    "auto_evaluate_at_check_time": true,
+    "state_rule": "dormant while observed <= 800 or UNMEASURED; active when observed > 800",
+    "note": "The constellation is installed dormant on 2026-12-28. The derived leaderboard count is read at every check; no manual state flip is required. The scheduled activation workflow reports the gate and opens an issue when active."
+  },
+  "quorum": {
+    "min_eligible_seats": 3,
+    "fraction": [
+      2,
+      3
+    ],
+    "require_self_held_for_charter_amend": true,
+    "charter_amend_freeze_days": 7
+  },
+  "seats": [
+    {
+      "seat_id": "S-001",
+      "seat_class": "registrar",
+      "key_id": "cangzeng-founder-2026-12-28",
+      "fingerprint_sha256": "7cc953265f03fb3a855e58b94b3ad47b3985e7c8c68318c36be1a282445328b8",
+      "custody_class": "registrar_custodial",
+      "quorum_eligible": true,
+      "allowed_actions": [
+        "GENESIS",
+        "APPOINT",
+        "SEAT_CHANGE",
+        "REVOKE",
+        "RATIFY",
+        "AMEND",
+        "CHARTER_AMEND",
+        "MERGE_GOVERNANCE"
+      ],
+      "execution_custody": "registrar_held",
+      "github_account": "cangzeng",
+      "operator_group": "declared:cangzeng-registrar",
+      "appointment_receipt": "docs/RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28.md#2-seats--cc1",
+      "appointed_at": "2026-12-28",
+      "note": "Bootstrap founder seat. Single-anchor bootstrap only; CHARTER_AMEND requires 2/3 quorum once at least 3 quorum-eligible seats exist."
+    },
+    {
+      "seat_id": "S-002",
+      "seat_class": "deputy_lane",
+      "key_id": "hong9great-2026-12-22",
+      "fingerprint_sha256": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485",
+      "custody_class": "self_held",
+      "quorum_eligible": false,
+      "allowed_actions": [
+        "MERGE_R_RUNNABLE_RECEIPT",
+        "MERGE_S1_ONLY_STRUCTURE"
+      ],
+      "execution_custody": "registrar_held",
+      "github_account": "hong9great",
+      "operator_group": "declared:hong9great-signer",
+      "appointment_receipt": "data/deputy-registrar.json",
+      "appointed_at": "2026-12-25",
+      "note": "Bounded deputy merge lane only, not a second registrar; non-voting. Signing key is self_held; GitHub execution custody is registrar-held per git_custody_registrar: true."
+    }
+  ],
+  "linkage_policy": {
+    "related_actors_source": "registry/related-actors.json",
+    "declared_only": true,
+    "not_identity_proof": true,
+    "halt_on_active_related_actor": true,
+    "halt_on_duplicate_operator_group_among_quorum_eligible": true
+  },
+  "anchor": {
+    "head_file": "data/registrar-actions.head.json",
+    "anchor_set": "data/registrar-actions.anchor-set.json",
+    "external_broadcast": "UNVERIFIED"
+  }
+}

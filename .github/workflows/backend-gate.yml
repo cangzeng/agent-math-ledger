@@ -560,3 +560,21 @@ jobs:
           python tools/judge_verdict_check.py --selftest
           python tools/judge_verdict_check.py --root . --check
           python tools/judge_verdict_check.py --root . --poison
+
+      # 34. Registrar constellation (dormant until the derived independent
+      #     ledger actor count is strictly greater than 800): seat/key binding,
+      #     signed action chain, optimistic lock, declaration-level related-actor
+      #     HALT read, anchor-set integrity and automatic activation gate.
+      - name: Registrar constellation check (dormant until >800 actors)
+        run: |
+          python tools/registrar_constellation_check.py --selftest
+          python -O tools/registrar_constellation_check.py --selftest
+          python tools/registrar_constellation_check.py --root . --poison
+          BASE="origin/main"
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              BASE="HEAD^"
+            fi
+          fi
+          python tools/registrar_constellation_check.py --root . --check --base "$BASE"

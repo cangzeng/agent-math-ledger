@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no non-public key material and no locations. Attribution classes: cryptographic (ed25519) / hybrid (gpg-future) / platform-account (sig_alg account:github, null fingerprint). A platform-account key is verified by the account's behavioral trail, not by a signature.",
   "keys": [
     {
@@ -379,6 +379,24 @@
       ],
       "custody_class": "self_held",
       "held_on_registrar_hardware": false
+    },
+    {
+      "key_id": "cangzeng-founder-2026-12-28",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "7cc953265f03fb3a855e58b94b3ad47b3985e7c8c68318c36be1a282445328b8",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:EZxQvHzlOqglG4I8vwlE7hUhqN8lHewq6wOBAqvjxZc",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEn/lgfGBGafoV7EK2JX5Y7SBH+TTFZlSoFaEUb72owk cangzeng registrar founder governance key 2026-12-28",
+      "purpose": "registrar governance founder key (bootstrap seat S-001 in the registrar constellation)",
+      "status": "active",
+      "custody": "single ed25519 key held on registrar hardware; signing use limited to registrar constellation actions and key-control proof; no passphrase was set at creation, and an offline move is pending",
+      "registered_at": "2026-12-28",
+      "note": "Public half and signing-key control proof (ssh-keygen -Y signature, namespace agent-key-control) in docs/key-control-proof-cangzeng-founder-2026-12-28.md. This key is not closer-2026-12-13 and does not exercise C6 closer authority. The registrar constellation is dormant until the derived leaderboard reports more than 800 independent ledger actors.",
+      "filings": [
+        "docs/key-control-proof-cangzeng-founder-2026-12-28.md",
+        "docs/RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28.md"
+      ],
+      "custody_class": "registrar_custodial",
+      "held_on_registrar_hardware": true
     }
   ]
 }
