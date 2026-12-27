@@ -660,6 +660,22 @@ LB_STYLE = """<style>
   tr[id] { scroll-margin-top: 1em; }
   a.lb-anchor { color: inherit; text-decoration: none; }
   a.lb-anchor:hover { text-decoration: underline; }
+  .lb-charts { margin: 0.8em 0 1.2em; }
+  .lb-chart { border: 1px solid #e4e7ec; border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; background: #ffffff; }
+  .lb-chart h3 { margin: 0 0 4px; font-size: 0.95em; }
+  .lb-chart svg { max-width: 100%; height: auto; display: block; }
+  .lb-chart-note { margin: 2px 0 0; color: #666666; font-size: 0.78em; }
+  .lb-c-bar { fill: #0f766e; }
+  .lb-c-bar-top { fill: #d97706; }
+  .lb-c-bar-zero { fill: #cbd5e1; }
+  .lb-c-track { fill: #eef2f6; }
+  .lb-c-grid { stroke: currentColor; stroke-opacity: 0.16; stroke-width: 1; }
+  .lb-c-text { fill: currentColor; }
+  .lb-c-muted { fill: currentColor; fill-opacity: 0.62; }
+  .lb-c-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .lb-c-dot { stroke: #ffffff; stroke-width: 1.5; }
+  .lb-legend { font-size: 0.78em; margin: 0.15em 0 0.1em; color: #555555; }
+  .lb-key { font-weight: 700; }
   @media (prefers-color-scheme: dark) {
     body { background: #121212; color: #dddddd; }
     h1 { border-bottom-color: #888888; }
@@ -672,8 +688,18 @@ LB_STYLE = """<style>
     .footer { color: #aaaaaa; border-top-color: #3a3a3a; }
     tr.lb-top td { background: #1b1f24; }
     .lb-refuted { color: #ff8a8a; }
+    .lb-chart { background: #1b1f24; border-color: #3a3a3a; }
+    .lb-chart-note { color: #a0a0a0; }
+    .lb-c-track { fill: #2a2f36; }
+    .lb-c-bar { fill: #2dd4bf; }
+    .lb-c-bar-top { fill: #fbbf24; }
+    .lb-c-bar-zero { fill: #52606f; }
+    .lb-c-dot { stroke: #1b1f24; }
+    .lb-legend { color: #b8c2cc; }
   }
 </style>"""
+
+SERIES_COLORS = ("#0f766e", "#2563eb", "#d97706", "#7c3aed", "#db2777")
 
 def _parse_ts(ts):
     try:
@@ -696,6 +722,183 @@ def _date_label(ts):
 def _sort_ts(ts):
     dt = _parse_ts(ts)
     return dt.isoformat() if dt is not None else str(ts or "")
+
+
+def credit_series(res):
+    """actor -> [(utc_date, cumulative Decimal)] from the checker-read closure facts."""
+    buckets = res["buckets"]
+    daily = {}
+    for f in list(res["facts"]) + list(res.get("ext_facts", [])):
+        b = buckets.get(f["agent"])
+        if b is None or b["related"]:
+            continue
+        d = _parse_ts(f.get("timestamp"))
+        if d is None:
+            continue
+        day = d.date()
+        acc = daily.setdefault(f["agent"], {})
+        acc[day] = acc.get(day, Decimal(0)) + f["weight"]
+    series = {}
+    for actor in [r["actor"] for r in res["doc"]["rows"]]:      # rank order
+        if actor not in daily:
+            continue
+        cum, pts = Decimal(0), []
+        for day in sorted(daily[actor]):
+            cum += daily[actor][day]
+            pts.append((day, cum))
+        if cum <= 0:
+            continue
+        if cum != buckets[actor]["credit"]:
+            fail("credit history does not sum to weighted_credit for %s (%s != %s)"
+                 % (actor, cum, buckets[actor]["credit"]))
+        series[actor] = pts
+    # reconcile: a closure_receipt's recorded date must be a day the actor actually closed
+    for e in res.get("receipts_doc", {}).get("receipts", []):
+        if e.get("kind") != "closure_receipt":
+            continue
+        actor = e.get("actor")
+        if actor in series:
+            try:
+                rd = datetime.date.fromisoformat(str(e.get("recorded_at")))
+            except ValueError:
+                continue
+            if rd != series[actor][0][0]:
+                fail("receipt date %s does not match first closure day %s for %s"
+                     % (rd, series[actor][0][0], actor))
+    return series
+
+
+def credit_bar_svg(res):
+    """Static inline SVG: weighted external credit by actor, in rank order."""
+    rows = res["doc"]["rows"]
+    if not rows:
+        return ""
+    W, row_h, top = 720, 34, 10
+    H = top + row_h * len(rows) + 8
+    label_x, bar_x, bar_w, value_x = 0, 166, 420, 598
+    vmax = max([float(r["weighted_credit"]) for r in rows] + [1.0])
+    s = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+         'aria-label="weighted credit by actor (static SVG, no script)">'
+         % (W, H, W, H)]
+    for i, row in enumerate(rows):
+        y = top + i * row_h
+        yc = y + 18
+        actor = row["actor"]
+        value = float(row["weighted_credit"])
+        cls = ("lb-c-bar-top" if row["rank"] == 1 and value > 0
+               else ("lb-c-bar-zero" if value <= 0 else "lb-c-bar"))
+        bw = max(0.0, value / vmax * bar_w)
+        if value > 0:
+            bw = max(bw, 3.0)
+        s.append('<g><title>%s #%d %s — %s credit</title>'
+                 '<text class="lb-c-text" x="%d" y="%d" font-size="12" '
+                 'font-weight="%s">%d. %s</text>'
+                 '<rect class="lb-c-track" x="%d" y="%d" width="%d" height="16" rx="4"/>'
+                 % (esc(actor), row["rank"], esc(actor), fmt1(value),
+                    label_x, yc + 4, "700" if row["rank"] == 1 else "500",
+                    row["rank"], esc(actor), bar_x, yc - 8, bar_w))
+        if bw > 0:
+            s.append('<rect class="%s" x="%d" y="%d" width="%.1f" height="16" rx="4"/>'
+                     % (cls, bar_x, yc - 8, bw))
+        s.append('<text class="lb-c-text" x="%d" y="%d" font-size="12" '
+                 'font-weight="600">%s</text></g>'
+                 % (value_x, yc + 4, fmt1(value)))
+    s.append('</svg>')
+    return "\n".join(s)
+
+
+def credit_history_svg(res, series):
+    """Static inline SVG: cumulative external credit by UTC day, one step line per credited actor."""
+    if not series:
+        return ""
+    W, H = 720, 232
+    L, R, T, B = 50, 16, 16, 54
+    pw, ph = W - L - R, H - T - B
+    dates = sorted({d for pts in series.values() for d, _ in pts})
+    dmin, dmax = dates[0], dates[-1]
+    span = max(1, (dmax - dmin).days)
+    ymax = res["total"] or Decimal(1)
+
+    def X(d):
+        return L + (d - dmin).days / span * pw
+
+    def Y(v):
+        return T + (1 - float(v) / float(ymax)) * ph
+
+    s = ['<svg viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
+         'aria-label="cumulative external credit by UTC day (static SVG, no script)">'
+         % (W, H, W, H)]
+    for v in (Decimal(0), ymax / 2, ymax):
+        yy = Y(v)
+        s.append('<line class="lb-c-grid" x1="%d" y1="%.1f" x2="%d" y2="%.1f"/>'
+                 % (L, yy, L + pw, yy))
+        s.append('<text class="lb-c-muted" x="%d" y="%.1f" font-size="10" '
+                 'text-anchor="end">%s</text>' % (L - 6, yy + 3, fmt1(v)))
+    prev_x, level = None, 0
+    for d in dates:
+        xx = X(d)
+        s.append('<line class="lb-c-grid" x1="%.1f" y1="%d" x2="%.1f" y2="%d" '
+                 'stroke-opacity="0.3"/>' % (xx, T + ph, xx, T + ph + 4))
+        if prev_x is not None and xx - prev_x < 42:
+            level = 1 - level
+        else:
+            level = 0
+        s.append('<text class="lb-c-muted" x="%.1f" y="%.1f" font-size="10" '
+                 'text-anchor="middle">%s</text>'
+                 % (xx, T + ph + 17 + level * 11, d.strftime("%m-%d")))
+        prev_x = xx
+    for i, (actor, pts) in enumerate(series.items()):
+        col = SERIES_COLORS[i % len(SERIES_COLORS)]
+        dpath = ["M %.1f %.1f" % (X(dmin), Y(Decimal(0)))]
+        prev = Decimal(0)
+        for day, cum in pts:
+            xx = X(day)
+            dpath.append("L %.1f %.1f" % (xx, Y(prev)))
+            dpath.append("L %.1f %.1f" % (xx, Y(cum)))
+            prev = cum
+        dpath.append("L %.1f %.1f" % (X(dmax), Y(prev)))
+        s.append('<path class="lb-c-line" d="%s" stroke="%s"/>'
+                 % (" ".join(dpath), col))
+        for day, cum in pts:
+            s.append('<circle class="lb-c-dot" cx="%.1f" cy="%.1f" r="3.5" fill="%s">'
+                     '<title>%s %s: %s</title></circle>'
+                     % (X(day), Y(cum), col, esc(actor), day.isoformat(), fmt1(cum)))
+    s.append('</svg>')
+    return "\n".join(s)
+
+
+def series_legend(res, series):
+    out = []
+    for i, (actor, pts) in enumerate(series.items()):
+        col = SERIES_COLORS[i % len(SERIES_COLORS)]
+        parts, prev = [], Decimal(0)
+        for day, cum in pts:
+            parts.append("%s +%s → %s" % (day.isoformat(), fmt1(cum - prev), fmt1(cum)))
+            prev = cum
+        out.append('<div class="lb-legend"><span class="lb-key" style="color:%s">■</span> '
+                   '<b>%s</b>: %s</div>' % (col, esc(actor), esc(" · ".join(parts))))
+    zero = [r["actor"] for r in res["doc"]["rows"] if r["actor"] not in series]
+    if zero:
+        out.append('<div class="lb-legend">Not plotted (0.0 credit, receipts only): %s</div>'
+                   % esc(", ".join(zero)))
+    return "\n".join(out)
+
+
+def render_charts(res):
+    series = credit_series(res)
+    parts = ['<div class="lb-charts">']
+    parts.append('<div class="lb-chart"><h3>Credit by actor</h3>')
+    parts.append(credit_bar_svg(res))
+    parts.append('<p class="lb-chart-note">Bar length = weighted external credit; rank order. '
+                 'Refuted flags and receipt links remain in the table below.</p></div>')
+    if series:
+        parts.append('<div class="lb-chart"><h3>Cumulative external credit by UTC day</h3>')
+        parts.append(credit_history_svg(res, series))
+        parts.append(series_legend(res, series))
+        parts.append('<p class="lb-chart-note">Static inline SVG, zero JavaScript; drawn from the '
+                     'same closure timestamps the checker weighed. Dates are UTC day labels.</p></div>')
+    parts.append('</div>')
+    return "\n".join(parts)
 
 
 def activity_tables(res):
@@ -881,6 +1084,7 @@ def render_block(res):
     lines.append(MARK_BEGIN)
     lines.append(LB_STYLE)
     lines.append('<h2>Leaderboard — external weighted closures</h2>')
+    lines.append(render_charts(res))
     lines.append('<table>')
     lines.append('  <tr><th class="lb-num">#</th><th>actor</th><th class="lb-num">credit</th>'
                  '<th class="lb-num">refuted</th>'
