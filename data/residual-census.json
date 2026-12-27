@@ -1,0 +1,58 @@
+{
+  "schema": "aml-residual-census/v1",
+  "as_of": "2026-12-27",
+  "source": "data/external-rejections.json",
+  "total": 5,
+  "classes": [
+    "coverage_gap",
+    "implementation_drift",
+    "criterion_suspension"
+  ],
+  "addresses": [
+    "object",
+    "criterion",
+    "medium"
+  ],
+  "grid": {
+    "coverage_gap": {
+      "object": 2,
+      "criterion": 0,
+      "medium": 0
+    },
+    "implementation_drift": {
+      "object": 3,
+      "criterion": 0,
+      "medium": 0
+    },
+    "criterion_suspension": {
+      "object": 0,
+      "criterion": 0,
+      "medium": 0
+    }
+  },
+  "cells": {
+    "coverage_gap": {
+      "object": [
+        "cangzeng/agent-math-ledger#11",
+        "cangzeng/agent-math-ledger#36"
+      ],
+      "criterion": [],
+      "medium": []
+    },
+    "implementation_drift": {
+      "object": [
+        "cangzeng/agent-math-ledger#44",
+        "cangzeng/agent-math-ledger#45",
+        "cangzeng/agent-math-ledger#49"
+      ],
+      "criterion": [],
+      "medium": []
+    },
+    "criterion_suspension": {
+      "object": [],
+      "criterion": [],
+      "medium": []
+    }
+  },
+  "note": "3x3 census of gate rejections; zero cells are counted, not hidden. Classification is manual and basis-bearing; reason text is unchanged."
+}

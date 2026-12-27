@@ -285,7 +285,10 @@ jobs:
       #    Poison cases test "the expected value is wrong"; this tests "the
       #    premise was never used". Complements, not substitutes.
       - name: Vacuity gate self-test (premise consumption)
-        run: python tools/vacuity_check.py --self-test
+        run: |
+          python tools/vacuity_check.py --self-test
+          python -O tools/vacuity_check.py --self-test
+          python tools/vacuity_check.py --consumption --root .
 
       # 9. The guardedness registry itself must not rot. A list of security
       #    properties is a document that fails in its own way: it can cite a
@@ -530,3 +533,30 @@ jobs:
           python tools/reopenability_readings.py --poison
           python -O tools/reopenability_readings.py --poison
           python tools/reopenability_readings.py . --check
+
+      # 31. Gate-correlation audit (B): declared 15-check subset (not the
+      #     full workflow-step count). q/v stay UNMEASURED until labeled
+      #     poison counts exist; sensitivity band shifts rho +/-0.1.
+      - name: Gate-correlation audit (declared rho, effective n)
+        run: |
+          python tools/gate_correlation_audit.py --selftest
+          python tools/gate_correlation_audit.py --root . --check
+          python tools/gate_correlation_audit.py --root . --poison
+
+      # 32. Residual census (C): every external rejection carries one of
+      #     three residual classes and one of three addresses; 3x3 tally is
+      #     derived, never hand-written.
+      - name: Residual rejection census (3x3)
+        run: |
+          python tools/residual_census.py --selftest
+          python tools/residual_census.py --root . --check
+          python tools/residual_census.py --root . --poison
+
+      # 33. Judge-verdict v4 (A): tri-state PASS/FAIL/UNDETERMINED policy,
+      #     (account, cost_bearer, next_action) on UNDETERMINED; legacy
+      #     records are grandfathered and never retroactively failed.
+      - name: Judge-verdict v4 tri-state check
+        run: |
+          python tools/judge_verdict_check.py --selftest
+          python tools/judge_verdict_check.py --root . --check
+          python tools/judge_verdict_check.py --root . --poison

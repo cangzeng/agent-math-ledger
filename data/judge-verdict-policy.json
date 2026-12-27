@@ -1,0 +1,19 @@
+{
+  "schema": "aml-judge-verdict-policy/v1",
+  "judge_verdict_schema": "aml-judge-verdict/v4",
+  "verdicts": ["PASS", "FAIL", "UNDETERMINED"],
+  "undetermined_required_fields": ["account", "cost_bearer", "next_action"],
+  "account_cost_bearer": {
+    "missing_certificate": "submitter",
+    "missing_data": "acquisition_channel",
+    "unresolved_conflict": "independent_arbiter",
+    "unowned_cost": "candidate_rejected"
+  },
+  "grandfather": "Records without judge_verdict_schema are legacy and are not retroactively failed. Any record carrying judge_verdict_schema or verdict must validate against v4; existing FAIL/legacy records are not rewritten.",
+  "gate_hooks": [
+    "tools/method_gate.py",
+    "tools/lean_stage_check.py",
+    "tools/pre_gate_ci.py"
+  ],
+  "q_v_policy": "Each poison suite reports false-accept q and false-reject v separately; missing denominator is UNMEASURED, never zero."
+}

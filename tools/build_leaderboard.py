@@ -1538,12 +1538,84 @@ def inject_environment(html, block):
 
 # --------------------------------------------------------------------------- modes
 
+def two_ledger_error(res):
+    """D invariant: settled closure credit and reading lanes stay separate.
+
+    The JSON keeps closure fields (weighted_credit/cross_closure_credit/
+    total_closure_credit) structurally distinct from reading-lane fields
+    (t2_credit/work_credit); the table gives each lane its own header and the
+    reading columns carry a count annotation while the closure column is a bare
+    number. Returns None when compliant, else an error string.
+    """
+    doc = res.get("doc") or {}
+    rows = doc.get("rows")
+    if not isinstance(rows, list) or not rows:
+        return "leaderboard has no actor rows"
+    settled = ("weighted_credit", "cross_closure_credit", "total_closure_credit")
+    reading = ("t2_credit", "work_credit")
+    for row in rows:
+        for k in settled + reading + ("total_score",):
+            if k not in row:
+                return "row %r missing ledger field %s" % (row.get("actor"), k)
+        if abs((row["weighted_credit"] + row["cross_closure_credit"]) - row["total_closure_credit"]) > 1e-9:
+            return "row %r total_closure_credit mismatch" % row.get("actor")
+        if abs((row["total_closure_credit"] + row["t2_credit"] + row["work_credit"]) - row["total_score"]) > 1e-9:
+            return "row %r total_score does not sum separate lanes" % row.get("actor")
+    for k in ("math_closure_credit", "cross_ledger_closure_credit", "total_closure_credit",
+              "t2_credit_total", "work_credit_total", "total_score"):
+        if k not in doc:
+            return "leaderboard document missing ledger field %s" % k
+    if abs((doc["math_closure_credit"] + doc["cross_ledger_closure_credit"]) - doc["total_closure_credit"]) > 1e-9:
+        return "document total_closure_credit mismatch"
+    if abs((doc["total_closure_credit"] + doc["t2_credit_total"] + doc["work_credit_total"]) - doc["total_score"]) > 1e-9:
+        return "document total_score does not sum separate lanes"
+    block = res.get("block") or ""
+    required_headers = ['<th class="lb-num">total</th>', '<th class="lb-num">closure</th>',
+                        '<th class="lb-num">T2 drafts</th>', '<th class="lb-num">work</th>']
+    for h in required_headers:
+        if block.count(h) != 1:
+            return "leaderboard table must contain exactly one %s header" % h
+    header_line = next((ln for ln in block.splitlines() if all(h in ln for h in required_headers)), "")
+    if not header_line:
+        return "leaderboard table header row missing"
+    htexts = re.findall(r'<th[^>]*>(.*?)</th>', header_line)
+    if len(htexts) != len(set(htexts)):
+        return "leaderboard table has duplicate header labels (lanes merged)"
+    start = block.index(header_line)
+    end = block.index("</table>", start)
+    table = block[start:end]
+    row_lines = [ln for ln in table.splitlines() if '<a class="lb-anchor"' in ln]
+    if not row_lines:
+        return "leaderboard table has no actor rows"
+    for ln in row_lines:
+        cells = re.findall(r'<td[^>]*>(.*?)</td>', ln)
+        if len(cells) < 6:
+            return "leaderboard table row has fewer than 6 cells"
+        closure_cell = re.sub(r'<[^>]+>', '', cells[3]).strip()
+        if not re.fullmatch(r'-?\d+(?:\.\d+)?', closure_cell):
+            return "closure column must be a bare numeric credit, got %r" % closure_cell
+        for idx, label in ((4, "T2 drafts"), (5, "work")):
+            plain = re.sub(r'<[^>]+>', ' ', cells[idx])
+            if not re.search(r'\(\d+\)', plain):
+                return "%s column lacks its reading count annotation" % label
+    summary = res.get("summary") or ""
+    for label in ("Closure credit:", "T2 draft credit:", "Work credit:", "Total score:"):
+        if label not in summary:
+            return "summary missing separate label %s" % label
+    if "Total credit:" in summary:
+        return "summary merges lanes under Total credit:"
+    return None
+
+
 def refresh(root, tag):
     res = compute(root, tag)
     res["block"] = render_block(res)
     res["summary"] = render_summary(res)
     res["environment"] = render_environment(res)
     res["json_text"] = dump_text(res["doc"])
+    err = two_ledger_error(res)
+    if err:
+        fail("two-ledger separation invariant failed: " + err)
     index_path = os.path.join(root, INDEX_REL)
     html = open(index_path, encoding="utf-8").read()
     html = inject_summary(html, res["summary"])
@@ -1617,6 +1689,18 @@ def cmd_poison(root, tag):
               if os.path.exists(os.path.join(root, p))}
 
     res = refresh(root, tag)   # real board (in memory)
+    # D invariant poison: merging a reading lane into settled credit or a
+    # table header must be caught by two_ledger_error.
+    probe = dict(res)
+    probe["doc"] = json.loads(json.dumps(res["doc"]))
+    probe["doc"]["rows"][0]["weighted_credit"] += probe["doc"]["rows"][0]["t2_credit"]
+    if not two_ledger_error(probe):
+        fail("poison: two-ledger invariant missed a merged row credit")
+    probe2 = dict(res)
+    probe2["block"] = res["block"].replace('<th class="lb-num">T2 drafts</th>',
+                                            '<th class="lb-num">closure</th>', 1)
+    if not two_ledger_error(probe2):
+        fail("poison: two-ledger invariant missed merged table headers")
     rel_doc = load_json(os.path.join(root, RELATED_REL))
     related = {a.get("login") for a in rel_doc.get("actors", []) if a.get("login")}
     if related:

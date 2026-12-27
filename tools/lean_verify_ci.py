@@ -26,6 +26,14 @@ import shutil
 import subprocess
 import sys
 
+try:
+    import judge_verdict_v4 as jv4
+except Exception:
+    try:
+        from tools import judge_verdict_v4 as jv4
+    except Exception:
+        jv4 = None
+
 DEFAULT_TOOLCHAIN = 'leanprover/lean4:v4.34.1'
 DEFAULT_LAKEFILE = '''import Lake
 open Lake DSL
@@ -205,6 +213,10 @@ def comparable(judge):
 
 def classify_judge(judge):
     """Dual-track CI acceptance: CLOSED needs Lean + LEAN-CLAIM-KEY v3; ARTIFACT_STATED is zero-credit."""
+    if jv4 is not None:
+        verrs, vstatus = jv4.validate_record(judge)
+        if vstatus == 'invalid':
+            return None, ('judge refused: aml-judge-verdict/v4 invalid: ' + '; '.join(verrs))
     state = judge.get('state')
     if judge.get('lean_judge_schema') != LEAN_JUDGE_SCHEMA:
         return None, ('judge refused: lean_judge_schema=%r != %s (LEAN-CLAIM-KEY v3 required)'

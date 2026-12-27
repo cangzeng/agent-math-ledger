@@ -18,6 +18,39 @@ import sys
 SCHEMA = 'aml-pre-gate/v1'
 EXT_FC_RE = re.compile(r'^EXT-FC-\d{4}$')
 
+try:
+    import judge_verdict_v4 as jv4
+except Exception:
+    try:
+        from tools import judge_verdict_v4 as jv4
+    except Exception:
+        jv4 = None
+
+
+def tri_state(verdict):
+    """Map legacy pre-gate verdicts onto PASS / FAIL / UNDETERMINED."""
+    if verdict == 'PASS':
+        rec = {'verdict': 'PASS', 'undetermined': None}
+    elif verdict == 'REFUSED':
+        rec = {'verdict': 'FAIL', 'undetermined': None}
+    elif verdict == 'HUMAN_QUEUE':
+        rec = {'verdict': 'UNDETERMINED', 'undetermined': {
+            'account': 'unresolved_conflict',
+            'cost_bearer': 'independent_arbiter',
+            'next_action': 'route the scope conflict to an independent arbiter'}}
+    else:
+        rec = {'verdict': 'UNDETERMINED', 'undetermined': {
+            'account': 'missing_data',
+            'cost_bearer': 'acquisition_channel',
+            'next_action': 'inspect runner error and rerun the gate'}}
+    if jv4 is not None:
+        if rec['verdict'] == 'UNDETERMINED':
+            acct = rec['undetermined']['account']
+            return jv4.attach({}, 'UNDETERMINED', acct, rec['undetermined']['next_action'])
+        return jv4.attach({}, rec['verdict'])
+    rec['judge_verdict_schema'] = 'aml-judge-verdict/v4'
+    return rec
+
 
 def classify_check(returncode, stdout, stderr):
     """Classify check_submission.py output without guessing from exit code alone."""
@@ -103,6 +136,10 @@ def selftest():
     assert ok and lean
     ok, _reason, lean = evaluate_scope('pull_request', [('M', 'tools/method_gate.py')])
     assert not ok and not lean
+    assert tri_state('PASS')['verdict'] == 'PASS'
+    assert tri_state('REFUSED')['verdict'] == 'FAIL'
+    assert tri_state('ERROR')['verdict'] == 'UNDETERMINED'
+    assert tri_state('HUMAN_QUEUE')['verdict'] == 'UNDETERMINED'
     print('SELFTEST OK')
 
 
@@ -139,9 +176,13 @@ def main():
                            capture_output=True, text=True)
         head_sha = p.stdout.strip() if p.returncode == 0 else ''
 
+    tri = tri_state(verdict)
     result = {
         'schema': SCHEMA,
         'verdict': verdict,
+        'verdict_tri': tri.get('verdict'),
+        'judge_verdict_schema': tri.get('judge_verdict_schema'),
+        'undetermined': tri.get('undetermined'),
         'reason': reason,
         'exit_code': rc,
         'head_sha': head_sha,

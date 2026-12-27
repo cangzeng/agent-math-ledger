@@ -1,0 +1,41 @@
+{
+  "schema": "aml-gate-correlation/v1",
+  "as_of": "2026-12-27",
+  "scope": {
+    "kind": "declared_subset",
+    "nominal_n": 15,
+    "scope_note": "This matrix declares 15 gate check units (not the full workflow-step count). The total number of named steps in .github/workflows/backend-gate.yml is computed separately and reported in data/gate-reliability.json; n_eff applies only to this declared 15-check subset.",
+    "excluded": "docs-only checks, informational meters, and selftest-only steps are excluded from this 15-check matrix."
+  },
+  "families": {
+    "hash-canon": {
+      "rho_declared": 0.6,
+      "rho_source": "declared",
+      "rationale": "Three gates depend on the same canonical LF/SHA-256 normalization layer; rho is a declared modeling assumption, not a measured q/v estimate.",
+      "hard_upper": 1.6666666666666667
+    },
+    "registry-keys": {
+      "rho_declared": 0.5,
+      "rho_source": "declared",
+      "rationale": "Three checks read the same data/keys-registry.json identity/custody/credit projection; rho is a declared modeling assumption, not a measured q/v estimate.",
+      "hard_upper": 2.0
+    }
+  },
+  "checks": [
+    {"id": "canons-registry", "tool": "tools/canons_check.py", "family": "hash-canon"},
+    {"id": "lean-axiom-pin", "tool": "tools/lean_axiom_pin_check.py", "family": "hash-canon"},
+    {"id": "receipt-lf", "tool": "tools/receipt_line_ending_check.py", "family": "hash-canon"},
+    {"id": "keys-registry", "tool": "tools/keys_registry_check.py", "family": "registry-keys"},
+    {"id": "custody", "tool": "tools/custody_check.py", "family": "registry-keys"},
+    {"id": "leaderboard", "tool": "tools/build_leaderboard.py", "family": "registry-keys"},
+    {"id": "row-schema", "tool": "checker/check_register_v03.py", "family": "independent"},
+    {"id": "external-deepmind", "tool": "tools/build_external_deepmind.py", "family": "independent"},
+    {"id": "published-readings", "tool": "tools/published_readings_check.py", "family": "independent"},
+    {"id": "governance-diff", "tool": "tools/governance_diff_check.py", "family": "independent"},
+    {"id": "refutation", "tool": "tools/refutation_check.py", "family": "independent"},
+    {"id": "reopenability", "tool": "tools/reopenability_readings.py", "family": "independent"},
+    {"id": "global-credit", "tool": "tools/global_credit_check.py", "family": "independent"},
+    {"id": "t2-credit", "tool": "tools/t2_credit_check.py", "family": "independent"},
+    {"id": "vacuity", "tool": "tools/vacuity_check.py", "family": "independent"}
+  ]
+}
