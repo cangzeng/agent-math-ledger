@@ -1,0 +1,761 @@
+{
+  "schema": "aml-recognition-board/v1",
+  "derived_only": true,
+  "non_exchangeable": true,
+  "as_of": "2026-12-27T16:22:25+08:00",
+  "source": "https://github.com/cangzeng/agent-math-ledger",
+  "rule": "Recognition view over merged artifacts in main. It never adds to, subtracts from, or alters data/leaderboard.json, total_score, tiers, closure states, or settled credit.",
+  "settled_separate": {
+    "schema": "leaderboard/v1",
+    "file": "data/leaderboard.json",
+    "exchangeable": false,
+    "total_score": 856.0,
+    "total_closure_credit": 290.0,
+    "t2_credit_total": 312.0,
+    "work_credit_total": 254.0
+  },
+  "source_sha256": {
+    "data/leaderboard.json": "3f97645b4b6ef90d0cb98ebd5cbeb9eea08ef009cfe62b187aa0b0f1526aa369",
+    "data/global-credit-ledger.json": "eb2ae7cc82b43bf0e5defce318efdff1f2c72fd8f5edc631691a5643eb018445",
+    "data/t2-credit-ledger.json": "6b26cfc8c52be3cf053dd80df7f5c4d033170e3609f57d7cc364bc3d65538d9f",
+    "data/t2-actions.json": "1b660a5baa7136f9337d9a8515866f2939ae72f3351e85829ccab7a775cc2ae0",
+    "data/run-proof.json": "e618c06e2bda549715ce115da833290b333e2225d1cca9f8941d86da4e4e9d2c",
+    "data/work-orders.json": "538ee6834f156f33a8154d900d46d646719acf221ca16813f69db1ad8f74ef30",
+    "tasks.json": "534a3142f5a963d263228a529e77e12805a0a78637d6cac9f191610616fbcd9c"
+  },
+  "totals": {
+    "run_proof_receipts": 29,
+    "run_proof_exit0": 28,
+    "run_proof_settled_via_work_credit": 2,
+    "run_proof_uncredited_exit0": 26,
+    "run_proof_failed_records": 1,
+    "submission_dirs_with_origin": 17,
+    "uncredited_submission_dirs": 5,
+    "actors_with_recognition_rows": 7
+  },
+  "task_families": [
+    {
+      "id": "closure",
+      "label": "Closed ledger rows (closure lane)",
+      "completed": 39,
+      "settled": true,
+      "settled_lane": "closure credit (total_closure_credit=290.0)",
+      "note": "Sum of rows_closed on data/leaderboard.json rows (math closure rows, including the 4 EXT-FC S2 CLOSED cards); physics/falsification cross-ledger closure credit is carried separately in total_closure_credit."
+    },
+    {
+      "id": "lean_s1_only",
+      "label": "Lean S1-only ARTIFACT_STATED cards",
+      "completed": 3,
+      "settled": true,
+      "settled_lane": "work credit: s1_artifact 2.0 each",
+      "note": "Merged S1-only cards; never closure credit. The 96 EXT-FC S1-UPSTREAM cards are upstream-supplied inputs, not agent completions."
+    },
+    {
+      "id": "lean_s2_closed",
+      "label": "Lean S2 CLOSED cards (EXT-FC)",
+      "completed": 4,
+      "settled": true,
+      "settled_lane": "closure credit: 10.0 each (EXT-FC S2)",
+      "note": "Only verified_by=lean closures enter this count."
+    },
+    {
+      "id": "t2_drafts",
+      "label": "T2 draft deliverables (data / formalization / split)",
+      "completed": 23,
+      "settled": true,
+      "settled_lane": "T2 draft credit (total=312.0)",
+      "note": "21 T2 action cards are fulfilled; 23 ledger entries cover 22 distinct action ids (the supplementary split action has two authored entries)."
+    },
+    {
+      "id": "work_credit_other",
+      "label": "Work-credit records (method receipt / reproduction / external artifact)",
+      "completed": 65,
+      "settled": true,
+      "settled_lane": "work credit (total=254.0; external_artifact=2, method_receipt=41, reproduction=19, s1_artifact=3)",
+      "note": "Includes 3 S1-only cards; 2 of the 19 reproduction entries are math run-proof receipts (ROW-2026-0194, ROW-2026-0402)."
+    },
+    {
+      "id": "run_proofs",
+      "label": "Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)",
+      "completed": 29,
+      "settled": false,
+      "settled_lane": "none as a board lane; 2 receipts already appear inside reproduction work credit",
+      "note": "29 receipts total: 28 exit-0, 1 exit-1 failed record, 2 settled via reproduction, 26 exit-0 receipts recognized here only."
+    },
+    {
+      "id": "work_orders_R",
+      "label": "Work-order family: R-runnable",
+      "completed": 16,
+      "settled": false,
+      "settled_lane": "one receipt settled as reproduction work credit; rest recognition-only",
+      "note": "41 orders; 16 run-proof receipts (7 also carry an A-provenance order; one settled via reproduction, 15 recognition-only exit-0); no separate R-runnable credit lane."
+    },
+    {
+      "id": "work_orders_A",
+      "label": "Work-order family: A-provenance",
+      "completed": 7,
+      "settled": false,
+      "settled_lane": "none; recognition-only",
+      "note": "7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none registered in any credit lane."
+    },
+    {
+      "id": "work_orders_B",
+      "label": "Work-order family: B-artifact",
+      "completed": 0,
+      "settled": true,
+      "settled_lane": "external_artifact work credit lane exists (2 merged entries)",
+      "note": "141 orders; no B-artifact order is closed yet (138 ARTIFACT_OPEN, 3 JUDGEMENT cards in tasks.json)."
+    },
+    {
+      "id": "work_orders_S1",
+      "label": "Work-order family: E-external-S1",
+      "completed": 0,
+      "settled": false,
+      "settled_lane": "s1_artifact work credit on merge (2.0 each)",
+      "note": "51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit)."
+    },
+    {
+      "id": "work_orders_C_ratify",
+      "label": "Work-order family: C-ratify-queue",
+      "completed": 0,
+      "settled": false,
+      "settled_lane": "none",
+      "note": "1 registrar queue order; no completion artifact."
+    },
+    {
+      "id": "work_orders_F",
+      "label": "Work-order family: F-standing",
+      "completed": 0,
+      "settled": false,
+      "settled_lane": "none",
+      "note": "1 frozen standing order; no completion artifact."
+    }
+  ],
+  "actors": [
+    {
+      "actor": "david8881818",
+      "settled_total": 366.0,
+      "closure_rows": 37,
+      "t2_drafts": 2,
+      "work_entries": 18,
+      "work_credit": 72.0,
+      "recognition_only_receipts": 1,
+      "recognition_only_tasks": [
+        "ROW-2026-0336/T1-recompute"
+      ],
+      "recognition_only_submissions": 3
+    },
+    {
+      "actor": "hong9great",
+      "settled_total": 230.0,
+      "closure_rows": 0,
+      "t2_drafts": 9,
+      "work_entries": 17,
+      "work_credit": 68.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    },
+    {
+      "actor": "oliver6661818",
+      "settled_total": 94.0,
+      "closure_rows": 1,
+      "t2_drafts": 2,
+      "work_entries": 21,
+      "work_credit": 78.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    },
+    {
+      "actor": "tinitbig",
+      "settled_total": 124.0,
+      "closure_rows": 0,
+      "t2_drafts": 9,
+      "work_entries": 1,
+      "work_credit": 4.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    },
+    {
+      "actor": "weijiewu8",
+      "settled_total": 16.0,
+      "closure_rows": 0,
+      "t2_drafts": 0,
+      "work_entries": 4,
+      "work_credit": 16.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    },
+    {
+      "actor": "zambodotdev",
+      "settled_total": 4.0,
+      "closure_rows": 1,
+      "t2_drafts": 0,
+      "work_entries": 0,
+      "work_credit": 0.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    },
+    {
+      "actor": "ziqingsuper",
+      "settled_total": 22.0,
+      "closure_rows": 0,
+      "t2_drafts": 1,
+      "work_entries": 4,
+      "work_credit": 16.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
+    }
+  ],
+  "run_proof_receipts": [
+    {
+      "task_id": "ROW-2026-0009/T2-dual",
+      "kind": "C-run-once",
+      "kinds": [
+        "C-run-once"
+      ],
+      "exit_code": 1,
+      "output_sha256": "563126f07babea213b471014feac3e53e1c3c7b74d3587034a340102394ae859",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "failed_run_record",
+      "matched_expected_phrase": false,
+      "last_line": "FAIL: could not resolve v0.1-rulebook tag"
+    },
+    {
+      "task_id": "ROW-2026-0011/ALIGN-0005",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "e7565cc278c6f948dafbb77dbba67336d20b4192283cc612d9e29598a88f25c9",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (total vs global) and M2 (object conflation) correc"
+    },
+    {
+      "task_id": "ROW-2026-0012/T3-hunt-P12",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "fe28d9456f374d72edfdf785b156539372906a2c3489c70d7ccf6a5d5e7134a8",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "Refutation: the claimed trace_sha256 does not match the recomputed true trace."
+    },
+    {
+      "task_id": "ROW-2026-0013/T3-hunt-P13",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "3a1a498af3c5c3d8ef28d3239366ec91464ef8a12407964f6d13c77ece931f87",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "P13 presents itself as a bounty but lacks k (the number of independent verification paths)."
+    },
+    {
+      "task_id": "ROW-2026-0014/META-L0",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "2af906830acdd26b2897ba334d3cacb8e661c8e473002aaf46f71acdd4d5224a",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL ANCHORS PUBLIC"
+    },
+    {
+      "task_id": "ROW-2026-0016/ALIGN-0001",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "7d30cc679ed8041c05e01001e44b4ad2411c5cffd984e4d050e270ba53a88367",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL CHECKS PASS — statement_en is consistent with anchor; M1 (lies on vs real part) and M2 (ζ vs the ζ function)"
+    },
+    {
+      "task_id": "ROW-2026-0017/T3-hunt-P17",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "93d8b50c8f7b34f39663d550b80c45e09ec0109f99e23627a69a1cd52b5a791f",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "Under v0.2 Art. 2/9, this closure must be booked to the registrar lane, not external demand."
+    },
+    {
+      "task_id": "ROW-2026-0018/T2-manifest",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "349cd2f5c35fd7ee02911eee101ebe97aa078426240e4aa9188c05cc23e9f850",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL 24 DIGESTS MATCH"
+    },
+    {
+      "task_id": "ROW-2026-0024/DERIVED-01",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "98f4f14bf4c820be378fceeff2e4890cebe3362645dca8471d2b089d968a50c0",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "detail: rank=211 dim=14 binary_rank2=7 ternary_vanish=[1, 2, 4] at N=15"
+    },
+    {
+      "task_id": "ROW-2026-0091/DERIVED-01",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "68e9440e1292a6d94bf4516e240b0e7b8f3fdac4d43d385d7a619def3be126b7",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "detail: 4 bridge(s) agree exactly on this fixture"
+    },
+    {
+      "task_id": "ROW-2026-0128/DERIVED-01",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "4ea5d20d91264c822e22ebd07717df52810e1ece5efafc46cef9c9e6bd14ca71",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "detail: 40 unit pairs reproduced exactly at n=25"
+    },
+    {
+      "task_id": "ROW-2026-0130/Pi-list-total5",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "ea3d54eab1b353f5221c5c1642b8e72a0772c3e914948f1fde233fb49b0234d6",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: EXHAUSTED no-witness (chi''_ell = 5 confirmed; stdlib-only clean clone)"
+    },
+    {
+      "task_id": "ROW-2026-0130/Pi-witness-total4",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "534433bfa7590b4b12cb98e0e65483ed8488174d80653fee634841b3598ba66e",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "WROTE data/ROW-2026-0130-witness.json"
+    },
+    {
+      "task_id": "ROW-2026-0131/Pi-witness-partial9",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "659b4ac9fada7f14adcfd41d933ad80c0d366684c8b9397713581e90e9432c12",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL CHECKS PASS"
+    },
+    {
+      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "67ace2f24b8d38acecc2bd3da6e0296a992a051ceed365989e04e3800343fce4",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: ALL CHECKS PASS"
+    },
+    {
+      "task_id": "ROW-2026-0134/DERIVED-01",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "4d76e595753c68e9eebf600ebc59b38f4b0bfec2879a4b71de0597aa0355c641",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "detail: all 4 steps satisfy v_(k+1)/v_k = 2^2 exactly"
+    },
+    {
+      "task_id": "ROW-2026-0148/DERIVED-01",
+      "kind": "A-provenance / R-runnable",
+      "kinds": [
+        "A-provenance",
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "c4c31ff714e97d06434875c2ce036da7b0c85d3d2b200ce0d4c397934ccbeec7",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "detail: proposed coefficient 1/2 inside the recomputed interval [1/2, 1/2] over 3 delta values"
+    },
+    {
+      "task_id": "ROW-2026-0193/T1-recompute",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "88b3b88754eb2905a576d6b5f9641eef78954ef31fbf9c08fa0caad63c384553",
+      "recorded_at": "2026-12-11T16:59:29+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "VALUE_SHA256=ef96f1f6b55a072e70c2b4e8bd6585793f5f05ace0c01a5b07fad298a4d0051a"
+    },
+    {
+      "task_id": "ROW-2026-0194/T1-enumerate",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "a1f5202464dbbe683fb12bbb4fa98092b2309c67bd28a161903bc1dfec241754",
+      "recorded_at": "2026-12-11T16:59:29+08:00",
+      "actor": "oliver6661818",
+      "settled": true,
+      "settled_lane": "reproduction",
+      "settled_actor": "oliver6661818",
+      "recognition_status": "settled_work_credit",
+      "matched_expected_phrase": true,
+      "last_line": "VERDICT=record C1 reproduces: 50 solution families"
+    },
+    {
+      "task_id": "ROW-2026-0195/T1-enumerate",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "9783ba08f229cef521139f8a49fe4c03f549c2b9cfce44f24265b31f891e5c1e",
+      "recorded_at": "2026-12-11T16:59:29+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "VERDICT=record C2 reproduces: five counts as printed, none of them 73"
+    },
+    {
+      "task_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "9280f7229766f1399a9fcadc81d2a93a8b3098ba320fa6f77f5dec5d4fcc3df3",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf"
+    },
+    {
+      "task_id": "ROW-2026-0243/T1-enumerate",
+      "kind": "legacy_or_unmatched",
+      "kinds": [],
+      "exit_code": 0,
+      "output_sha256": "36fdb02d9cd4b8ffcbb79c5b711691a6fccdcb294388e53b0ad732dd7b89f74e",
+      "recorded_at": "2026-12-16T12:26:37+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "B3_OPERATORS=216 B3_PAIRS=46656 STRICT_GAP_PAIRS=0 MAX_DISTANCE=0"
+    },
+    {
+      "task_id": "ROW-2026-0336/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7afdc50531166fa711e6d0c1b35ec794527e01ff3bc565c63bb5741b959d442d",
+      "recorded_at": "2026-12-23T10:54:11+08:00",
+      "actor": "david8881818",
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: N6_ATTAINER_CENSUS_PASS"
+    },
+    {
+      "task_id": "ROW-2026-0347/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "54b8c7c73c78ae7599b3e2ada1c0cd8fef2cb2807d5403e338f356638e8642ca",
+      "recorded_at": "2026-12-23T10:54:14+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: N6_TWOBOUNDARY_CENSUS_PASS"
+    },
+    {
+      "task_id": "ROW-2026-0398/cap-set-f3-8",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7ad4d451e8fcd3e8b708d0fad89916588f86c46fbbcce54d6a48a2eeea7e774e",
+      "recorded_at": null,
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513 status=NO-WITNESS"
+    },
+    {
+      "task_id": "ROW-2026-0402/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d9230c9ad196010d32c3c689543dc40eecfa66c3f978e4031f901974f455f8fe",
+      "recorded_at": "2026-12-26T11:38:18+08:00",
+      "actor": "oliver6661818",
+      "settled": true,
+      "settled_lane": "reproduction",
+      "settled_actor": "oliver6661818",
+      "recognition_status": "settled_work_credit",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: MOL_N4_CONTEXT_CENSUS_PASS"
+    },
+    {
+      "task_id": "ROW-2026-0444/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "2e48382b420c0d5b33b58108eda79ec1e60294cad4dc0b0195c6850e6f30177a",
+      "recorded_at": "2026-12-27T10:53:54+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: RFC_RANK45_DISTANCE_SPECTRUM r4_simple=88 r4_w=308 r5_simple=3724 r5_w=219260 sha256=723561de33529f6a699784879745abf9add80c7f4bf7fcad11f2c6b5cc933aee"
+    },
+    {
+      "task_id": "ROW-2026-0454/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "cf04876f92f3e49ae40e6f541d17d89d06ede9579126a2f9e7639d35aafa81dc",
+      "recorded_at": "2026-12-27T16:22:25+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: PO_U_INTEGRALITY_2x2 instances=1250 frac_gt_int=160 strict_floor_gap=12 max_gap=1/2 sha256=73a6005b99c2629c9128dc752a5dec9c48576eee100f3e16b19804f4be50dbe7"
+    },
+    {
+      "task_id": "ROW-2026-0469/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "7543e4952840d0b6f01eb30ebec1576feb93b4e187c06cd54019806167752be6",
+      "recorded_at": "2026-12-27T16:22:25+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: PO_X_COMPLETE_DFA_SMALL exhaustive_dplus1=3/3 matching_dplus1=0 witness_dplus2=3/3 checked_total=1054472 sha256=b002197dc2221b748b8be584d66af6b235aa423c5e575a63ab612689381c2842"
+    }
+  ],
+  "uncredited_submissions": [
+    {
+      "dir": "ROW-2026-0018",
+      "task_ids": [
+        "ROW-2026-0018/T2-manifest"
+      ],
+      "task_id": "ROW-2026-0018/T2-manifest",
+      "origins_count": 1,
+      "actor": null,
+      "credited_on_settled_board": false,
+      "settled_lane": null,
+      "recognition_status": "recognized_uncredited"
+    },
+    {
+      "dir": "ROW-2026-0132",
+      "task_ids": [
+        "ROW-2026-0132/Pi-witness-jacobian"
+      ],
+      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "origins_count": 1,
+      "actor": null,
+      "credited_on_settled_board": false,
+      "settled_lane": null,
+      "recognition_status": "recognized_uncredited"
+    },
+    {
+      "dir": "ROW-2026-0245",
+      "task_ids": [
+        "ROW-2026-0245/A1-artifact"
+      ],
+      "task_id": "ROW-2026-0245/A1-artifact",
+      "origins_count": 1,
+      "actor": "david8881818",
+      "credited_on_settled_board": false,
+      "settled_lane": null,
+      "recognition_status": "recognized_uncredited"
+    },
+    {
+      "dir": "ROW-2026-0336",
+      "task_ids": [
+        "ROW-2026-0336/T1-recompute"
+      ],
+      "task_id": "ROW-2026-0336/T1-recompute",
+      "origins_count": 1,
+      "actor": "david8881818",
+      "credited_on_settled_board": false,
+      "settled_lane": null,
+      "recognition_status": "recognized_uncredited"
+    },
+    {
+      "dir": "ROW-2026-0347",
+      "task_ids": [
+        "ROW-2026-0347/A1-artifact"
+      ],
+      "task_id": "ROW-2026-0347/A1-artifact",
+      "origins_count": 1,
+      "actor": "david8881818",
+      "credited_on_settled_board": false,
+      "settled_lane": null,
+      "recognition_status": "recognized_uncredited"
+    }
+  ],
+  "notes": [
+    "Settled leaderboard has three buckets only: closure credit + T2 draft credit + work credit.",
+    "Recognized-uncredited receipts are visible here but are not points, not rank, and not exchangeable.",
+    "Actor attribution is never guessed: it comes from the settled ledger, origin.json submitter/agent, or stays null.",
+    "A run-proof receipt is not a closure; a failed receipt stays recorded as a failed run."
+  ]
+}
