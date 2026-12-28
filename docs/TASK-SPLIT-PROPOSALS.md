@@ -192,21 +192,23 @@ python -O tools/task_split_check.py --selftest
 - 塔 `T_M` 每层 `Z^r`，转移映射恒为 `M`；`lim¹ T_M = coker δ`；
 - `Pruefer` 和式为 `lim¹ T_M ≅ ⊕_{i:|λ_i|≥2} Z_{|λ_i|}/Z`。
 
-样机拆解（`proposals/split-ROW-2026-0209-T1-search.json`）机检结果：
+样机拆解（`proposals/split-ROW-2026-0209-T1-search.json`）机检结果（提案机检时点）：
 
 ```text
 TASK-SPLIT SPLIT_DRAFT_VALID parent=ROW-2026-0209/T1-search pin=pin-0209-t1-search-2026-12-25 children=3 semantic_ratification_required=true children_registered=false t0_created=false
 ```
 
+2026-12-28 登记动作已单独落地：`C1-enumerate-2x2-box2` 注册为 T0（clean-clone run-proof 通过，`data/run-proof.json`），`C2-counterexample-certificate-verifier` 注册为 T2 研究定义卡并生成 OPEN T2 action，`C3-small-r-decision` 仍未注册；详见 `docs/REGISTRATION-2026-12-28-0209-CHILDREN.md`。提案文件本身未改。
+
 三个子项：
 
 | child_id | tier | 内容 | 状态 |
 |---|---|---|---|
-| `C1-enumerate-2x2-box2` | `T0_CANDIDATE` | 枚举 `[-2,2]` 内 2×2、互异整数特征值、`|λ|≥1`、GL_2(Z)-不可对角化的矩阵 | 命令 `python checker/pruefer_matrix_enum.py --r 2 --bound 2`，期望输出 `PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5...`；仅候选，未注册 |
-| `C2-counterexample-certificate-verifier` | `T2` | 实现反例证书 `(M, Lambda, W)` 的验证器，拒绝截断/启发式证据 | 缺 `cert_schema`、缺 `lim¹` 非同构验证器 |
-| `C3-small-r-decision` | `T3` | 对有限盒 `S_B` 决定是否所有 `M` 满足 `Phi(M)` | 需证明或认证穷尽，不能由枚举冒充 |
+| `C1-enumerate-2x2-box2` | `T0` | 枚举 `[-2,2]` 内 2×2、互异整数特征值、`|λ|≥1`、GL_2(Z)-不可对角化的矩阵 | 已注册为 T0（2026-12-28，clean-clone run-proof 通过）；命令 `python3 checker/pruefer_matrix_enum.py --r 2 --bound 2`，期望输出 `PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5...`；`claim_ceiling=NO_CLAIM` |
+| `C2-counterexample-certificate-verifier` | `T2` | 实现反例证书 `(M, Lambda, W)` 的验证器，拒绝截断/启发式证据 | 已注册为 T2 研究定义卡（2026-12-28，OPEN action `T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier`）；缺 `cert_schema`、缺 `lim¹` 非同构验证器，缺有限障碍与截断一致性的区分 |
+| `C3-small-r-decision` | `T3` | 对有限盒 `S_B` 决定是否所有 `M` 满足 `Phi(M)` | 未注册；需证明或认证穷尽，不能由枚举冒充 |
 
-样机的 `coverage.logical_relation` 是 `PARTIAL`，`partial_only=true`：它明确声称“这只是拆解入口”，不声称三个子项合起来已覆盖父义务，且 `C1` 只是 `T0_CANDIDATE`，没有子卡注册、没有 tier 变化、没有收据。
+样机的 `coverage.logical_relation` 是 `PARTIAL`，`partial_only=true`：它明确声称“这只是拆解入口”，不声称三个子项合起来已覆盖父义务。提案本身没有子卡注册、没有 tier 变化、没有收据；后续 C1/C2 登记（2026-12-28）见 `docs/REGISTRATION-2026-12-28-0209-CHILDREN.md`，父槽 `T1-search` 仍保持开放与 material debt。
 
 ## 7. 提交与边界
 

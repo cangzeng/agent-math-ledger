@@ -1,10 +1,10 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-28T06:35:37Z",
+  "as_of": "2026-12-28T06:59:17Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "e7730a207239f9945614e2fc10553b19eae3185938fc5e9c8ece532a90e9427c",
+    "pinned_input_sha256": "5bb6cebbc8794496acd0776a36e70b59dd84a9504467ecc5a753c4de18890f77",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
@@ -22,10 +22,10 @@
       "R8": 0,
       "R9": 1
     },
-    "open_issue_total": 6,
+    "open_issue_total": 8,
     "open_issue_by_class": {
       "N1": 1,
-      "I1": 5
+      "I1": 7
     },
     "proposal_total": 39,
     "proposal_by_class": {
@@ -447,6 +447,36 @@
       "author": "cangzeng",
       "created_at": "2026-12-25T10:25:51Z",
       "updated_at": "2026-12-25T10:26:32Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 199,
+      "title": "[T0 runnable] ROW-2026-0209/C1-enumerate-2x2-box2 — Pruefer 2x2 enumeration calibration",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/199",
+      "author": "cangzeng",
+      "created_at": "2026-12-28T06:57:43Z",
+      "updated_at": "2026-12-28T06:57:43Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 200,
+      "title": "[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/200",
+      "author": "cangzeng",
+      "created_at": "2026-12-28T06:57:43Z",
+      "updated_at": "2026-12-28T06:57:43Z",
       "class_id": "I1",
       "class_label": "待分诊 issue",
       "blocker": "未识别为锚点；不改变任何行状态",
@@ -957,7 +987,9 @@
       "draft_status": "",
       "draft_id": "",
       "name": "",
-      "matched_rows": [],
+      "matched_rows": [
+        "ROW-2026-0209"
+      ],
       "class_id": "P0",
       "class_label": "其他提案文件",
       "blocker": "非 DRAFT/REJECTED，需人工核对",

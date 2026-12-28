@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-28T06:35:37Z",
+  "captured_at": "2026-12-28T06:59:17Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "399398098cd98e93a29988129b306f34b86e5134",
-      "head_committed_at": "2026-12-28T05:59:25Z",
+      "head_sha": "22ea58df7355389aa19d3f6003eb540547a7136c",
+      "head_committed_at": "2026-12-28T06:40:25Z",
       "open_prs": [
         {
           "number": 129,
@@ -277,6 +277,31 @@
           "updated_at": "2026-12-25T10:26:32Z",
           "labels": [],
           "body": "Public invitation log for the four `initial_invitation_targets` in `data/formalization-seats.json` under `docs/DECISION-2026-12-25-EXAM-SEATS.md`.\n\nSeats are a named interface over the existing formalization lane, not a new ledger and not a verdict source. A seat does not change `rows/`, tiers, tasks, receipts, or credit; there is no payment and no weight. Work product is a draft-layer `review_memo` / `selection_rationale` (or, where no proposal exists yet, a candidate `aml-formalization-proposal/v1` through the existing gate), with pin state reserved to `data/formalization-pins.json`.\n\nEach seat has one named invitation comment below. The comment id is recorded in `data/formalization-seats.json` as `invited.via_issue_comment_id`; `invited.at` is the platform comment timestamp. A seat stays `INVITED` until the invitee claims it (`INVITED -> SEATED`, claim handle equal to the invited handle); 14 days of silence moves it to `EXPIRED`, with no follow-up invitation. `0209` stays `PRE_PINNED` and frozen.\n\nStart here: `docs/DECISION-2026-12-25-EXAM-SEATS.md`, `docs/FORMALIZATION-EXAMINER.md`, `docs/FORMALIZATION-PROPOSALS.md`."
+        },
+        {
+          "number": 199,
+          "title": "[T0 runnable] ROW-2026-0209/C1-enumerate-2x2-box2 — Pruefer 2x2 enumeration calibration",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/199",
+          "author": "cangzeng",
+          "created_at": "2026-12-28T06:57:43Z",
+          "updated_at": "2026-12-28T06:57:43Z",
+          "labels": [
+            "good first issue",
+            "help wanted"
+          ],
+          "body": "**T0 runnable card — calibration only (`claim_ceiling=NO_CLAIM`).** This issue is a dispatch entry for a clean-clone receipt; it does not close the parent theorem.\n\n`ROW-2026-0209/C1-enumerate-2x2-box2` is registered (2026-12-28) as a T0 child of `ROW-2026-0209/T1-search` under `split-0209-t1-search-pilot` (`pin-0209-t1-search-2026-12-25`). It is `ADMISSIBLE` in `tasks.json`, with a clean-clone run-proof in `data/run-proof.json`.\n\n## What to run\nFrom a clean clone (no `.git` needed) at the repo root:\n\n```bash\npython3 checker/pruefer_matrix_enum.py --r 2 --bound 2\n```\n\nExpected last line (frozen):\n\n```text\nPRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf\n```\n\n## What to submit\nUse the standard R-runnable receipt flow described in `WORK-ORDERS.md` for `ROW-2026-0209/C1-enumerate-2x2-box2` / `WORK-ORDER-STARTERS.md`. Paste the raw stdout/stderr and exit code, with the clean-commit hash and command as declared. The target card id is `ROW-2026-0209/C1-enumerate-2x2-box2`.\n\n## Boundary\n- `NO_CLAIM`: the enumeration count/hash calibrates the 2x2 bounded box only; it does not prove or refute the Pruefer-summand formula for all `r`.\n- Do not submit a checker, a verdict, a tier change, or a CLOSED claim for the parent `ROW-2026-0209/T1-search`.\n- Do not edit `rows/`, `tasks.json`, `feed/`, `data/admissibility-audit.json`, or ledger/credit files.\n"
+        },
+        {
+          "number": 200,
+          "title": "[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/200",
+          "author": "cangzeng",
+          "created_at": "2026-12-28T06:57:43Z",
+          "updated_at": "2026-12-28T06:57:43Z",
+          "labels": [
+            "help wanted"
+          ],
+          "body": "**T2 research-definition action — candidate definition only; `claim_ceiling=NO_CLAIM`.** Not a work order; no checker, no verdict, no tier change.\n\n`T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier` is an OPEN action for `ROW-2026-0209/C2-counterexample-certificate-verifier`, a T2 child registered 2026-12-28 under `split-0209-t1-search-pilot` (`pin-0209-t1-search-2026-12-25`).\n\n## The obligation (verbatim)\n> Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.\n\n## What to produce\nOne `aml-formalization-proposal/v1` candidate definition draft at:\n\n```text\nproposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json\n```\n\nIt must pin down a `cert_schema` / obstruction format for `(M, Lambda, W)`, define how `M` belongs to `S_B`, and distinguish a finite non-isomorphism obstruction from finite-truncation agreement. It is a research-contract draft, not a checker or verdict.\n\nMissing today:\n- `counterexample cert_schema and obstruction format are not yet pinned`\n- `no verifier for lim1 T_M non-isomorphism is implemented`\n- `must distinguish a finite obstruction from a finite-truncation agreement`\n\n## Validate (shape only)\n```bash\npython3 tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json\n```\n\nPass condition: exit 0 and state `DRAFT_VALID`; `NOT ratified, NOT pinned, changes_row_state=false`. Paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- Do not submit a checker, verdict, or prose-only file; this action accepts only an `aml-formalization-proposal/v1` draft.\n- Do not pin, register child cards, edit state files, or claim T0/T1/CLOSED/acceptance/receipt.\n- Do not submit to fulfilled or withdrawn actions; only this OPEN action is dispatchable here.\n"
         }
       ]
     },
@@ -362,9 +387,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "e5a349a7143c59d03b5bd4c40220c0a11aa9ebab",
+    "head_sha": "38ab66e5085bb7cc03a25226ae537b1afd7b8ca9",
     "rows_count": 430,
-    "rows_digest": "82a2e4b3393b04df900e3455854b4bd63138ff30b6a124a7d21e10af54bd440d",
+    "rows_digest": "12bd0b6b52bfb2050612fb4bf4f45e57f782b77597aaece926a862e3c13caee1",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",
@@ -830,7 +855,9 @@
         "draft_id": "",
         "name": "",
         "status": "other",
-        "matched_rows": []
+        "matched_rows": [
+          "ROW-2026-0209"
+        ]
       }
     ]
   }

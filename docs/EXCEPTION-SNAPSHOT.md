@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-28T06:35:37Z`
-> pinned input sha256: `e7730a207239f9945614e2fc10553b19eae3185938fc5e9c8ece532a90e9427c`
+> as_of: `2026-12-28T06:59:17Z`
+> pinned input sha256: `5bb6cebbc8794496acd0776a36e70b59dd84a9504467ecc5a753c4de18890f77`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -22,9 +22,9 @@
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | R9 外部分叉 CI 待批准 | 1 |
-| 开放 issue 合计 | 6 |
+| 开放 issue 合计 | 8 |
 | N1 锚点 issue | 1 |
-| I1 待分诊 issue | 5 |
+| I1 待分诊 issue | 7 |
 | D1 待登记候选 | 1 |
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
@@ -46,7 +46,7 @@
 | R1 可合并外部收据 | physics #33 `phy: close PHY-0076 SG3 (CAPD pendulum s2(t=2) interval Taylor, 2026-12-28)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | falsification #29 `fal: FAL-0030 threshold/probe receipt on clean 2026-12-28 snapshots` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
-## 2. 开放 issue（6 件）
+## 2. 开放 issue（8 件）
 
 | 类 | 条目 | 处理 | 代价 |
 |---|---|---|---|
@@ -56,6 +56,8 @@
 | I1 待分诊 issue | math #95 `[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #96 `[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #199 `[T0 runnable] ROW-2026-0209/C1-enumerate-2x2-box2 — Pruefer 2x2 enumeration calibration` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #200 `[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
 ## 3. 提案与草稿（39 个文件）
 
@@ -99,7 +101,7 @@
 | A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-oliver-chain.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-staged-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
-| P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对；命中行：ROW-2026-0209 | 人工核对 | 1 次分诊 |
 
 ## 4. 锚点、状态漂移与冻结包
 

@@ -8,17 +8,16 @@
   "CLOSED": "closed, outside the denominator"
  },
  "counts": {
-  "T0": 11,
-  "T1": 0,
-  "T2": 27,
+  "T0": 12,
+  "J": 76,
   "T3": 226,
-  "CLOSED": 23,
-  "J": 76
+  "T2": 28,
+  "CLOSED": 23
  },
  "by_fix_kind": {
-  "none": 110,
+  "none": 111,
   "data": 5,
-  "definition": 248
+  "definition": 249
  },
  "by_residual_code": {
   "TRANSPORT": 0,
@@ -26,15 +25,15 @@
   "DERIVED_DRAFT": 28,
   "NO_DATA": 5,
   "NO_EXPRESSION": 0,
-  "NO_DEFINITION": 220,
+  "NO_DEFINITION": 221,
   "J_LAYER": 76,
   "NO_META_RESOURCE": 0,
   "NO_DECIDER": 0
  },
  "task_surface": {
-  "cards": 264,
-  "solvable": 11,
-  "share": 4.2,
+  "cards": 266,
+  "solvable": 12,
+  "share": 4.5,
   "excluded": {
    "judgement": 76,
    "closed": 23
@@ -4608,6 +4607,28 @@
     "PDF 等价锚（外部源以 repo 锚为准，本条 N/A 并注明）"
    ],
    "blocking": "an open question mined from the corpus; no frozen command or verifier stands behind the obligation",
+   "surface": "task",
+   "residual_code": "NO_DEFINITION"
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0209",
+   "card_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
+   "tier": "T0",
+   "fix_kind": "none",
+   "reason": null,
+   "blocking": "",
+   "surface": "task",
+   "residual_code": null
+  },
+  {
+   "register": "math",
+   "row_id": "ROW-2026-0209",
+   "card_id": "ROW-2026-0209/C2-counterexample-certificate-verifier",
+   "tier": "T2",
+   "fix_kind": "definition",
+   "reason": "no pinned_command in the row slot; no expected_output / expected hash declared; MATERIAL_DEBT: missing counterexample cert_schema and obstruction format are not yet pinned, no verifier for lim1 T_M non-isomorphism is implemented, must distinguish a finite obstruction from a finite-truncation agreement",
+   "blocking": "no artifact stands behind the obligation (Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.); a checker written today would produce a verdict nobody has earned",
    "surface": "task",
    "residual_code": "NO_DEFINITION"
   }
