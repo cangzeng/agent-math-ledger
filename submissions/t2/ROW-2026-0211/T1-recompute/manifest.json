@@ -1,0 +1,36 @@
+{
+ "schema": "aml-t2-data-submission/v1",
+ "action_id": "T2-ACT-ROW-2026-0211-T1-recompute",
+ "card_id": "ROW-2026-0211/T1-recompute",
+ "author": {
+  "github_account": "ziqingsuper"
+ },
+ "summary": "Registered sampling family ZQF-0211-01 (dyadic torus-grid tower): integer transition matrices on H1, Smith invariant factors and divisibility pattern against depth 0..8, with a recomputable generator.",
+ "provenance": {
+  "source_file": "rows/ROW-2026-0211.json (slot T1-recompute) + family.json (submitter-registered family)",
+  "retrieved_at": "2026-12-28T03:55Z",
+  "locator": "slot task: 'For a registered sampling family, give the integer transition matrices on H1 and compute the Smith divisibility pattern against depth.'"
+ },
+ "family_registration": "ZQF-0211-01 (see family.json; submitter-declared registration)",
+ "files": [
+  {
+   "path": "family.json",
+   "sha256": "b8ff7ecd64f86830255e481bf28551fa24c7320d774e4616c33a481bbc6de5b8"
+  },
+  {
+   "path": "compute_h1_smith.py",
+   "sha256": "f164e4f7162036fa8782b9ef3116ee47117176b4e557a7335e682a111f22c65a"
+  },
+  {
+   "path": "transition_matrices.json",
+   "sha256": "2943640d360464d39ccb41c01334b2919ee70edf41214dbc62dd62ac485cd971"
+  }
+ ],
+ "limitations": [
+  "submitter-declared family registration, not a volume-named family",
+  "SNF computed by an in-generator integer row/column-op routine, not an external CAS",
+  "depth range 0..8 as declared; no claim beyond depth 8",
+  "shape submission only: no tier change, no closure claim"
+ ],
+ "honest_boundary": "Shape submission only: matrices and Smith factors are recomputed from the registered family's stated homology convention; the SNF is computed by an integer row/column-op routine included in the generator, not by an external CAS. No tier change, no closure claim."
+}

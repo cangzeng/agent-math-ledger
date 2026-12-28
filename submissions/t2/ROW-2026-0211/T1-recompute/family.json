@@ -1,0 +1,22 @@
+{
+  "family_id": "ZQF-0211-01",
+  "kind": "sampling_tower",
+  "levels": {
+    "definition": "G_d = C_{2^d} square of cycles (2-dim grid torus graph), d = 0..8",
+    "vertex_set": "Z/2^d x Z/2^d",
+    "edges": "grid edges: (i,j)-(i+1,j) and (i,j)-(i,j+1), indices mod 2^d"
+  },
+  "bonding_maps": {
+    "definition": "G_{d+1} -> G_d : coordinatewise reduction mod 2^d",
+    "cover_degree": 4,
+    "note": "2:1 cover per coordinate; regular cover with deck group (Z/2)^2"
+  },
+  "homology": {
+    "group": "H_1(G_d; Z) = Z^2 for all d",
+    "basis": "meridian and longitude grid loops",
+    "induced_map": "multiplication by 2 on each basis element (lifting a loop across the double cover doubles its class)",
+    "convention": "integer coefficients; no reduced homology"
+  },
+  "registration_note": "Candidate family registered by the submitter per the slot text 'For a registered sampling family'. This is a submitter-declared registration, not a claim that the volume names this family.",
+  "observation": "b_1 = 2 constant across the tower while the depth-d composite cokernel torsion exponent is 2^d (unbounded): this tower exhibits the bounded-Betti / unbounded-torsion pattern. Recorded as an observation only; ROW-2026-0206 has its own hypotheses and pinning requirements."
+}
