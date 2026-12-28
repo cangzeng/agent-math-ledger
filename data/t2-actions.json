@@ -2,7 +2,7 @@
   "schema": "aml-t2-actions/v1",
   "derived_only": true,
   "source": "https://github.com/cangzeng/agent-math-ledger",
-  "rule": "T2 means no pinned command and no declared output. These are action cards for candidate data or candidate definitions, never checkers or verdicts. Only a registrar pins or changes a tier.",
+  "rule": "T2 means no pinned command and no declared output. These are action cards for candidate data or candidate definitions, never checkers or verdicts. Only a registrar pins or changes a tier. action.status is derived from data/t2-credit-ledger.json; withdrawn is a registrar shelf action, never fulfillment.",
   "counts": {
     "actions": 27,
     "by_lane": {
@@ -15,6 +15,11 @@
       "data-missing": 9,
       "definition-a": 7,
       "definition-b": 11
+    },
+    "by_status": {
+      "fulfilled": 21,
+      "open": 5,
+      "withdrawn": 1
     },
     "supplementary_actions": 1
   },
@@ -56,7 +61,17 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O1/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:oliver6661818:T2-ACT-ROW-2026-0001-O1",
+          "actor": "oliver6661818",
+          "path": "submissions/t2/ROW-2026-0001/O1/manifest.json",
+          "sha256": "75b2766c394e45f0b261fa467de1584968c6476d752bcd234a3f4b00b094b550",
+          "weight": 6.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0001-O5",
@@ -90,7 +105,17 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O5/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:david8881818:T2-ACT-ROW-2026-0001-O5",
+          "actor": "david8881818",
+          "path": "submissions/t2/ROW-2026-0001/O5/manifest.json",
+          "sha256": "37b52c4ac608bb57a092a50bf100c238d2830da6292f70d5bec854c217ab342c",
+          "weight": 6.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0001-O6",
@@ -124,7 +149,8 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0001/O6/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0002-D1",
@@ -156,7 +182,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 45
+      "effort_min": 45,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0002-D1",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
+          "sha256": "5f0584ed63eb285d03b166447a1a07d674a6c28a5a74ddd51d7acd88d9a80be8",
+          "weight": 12.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0002-D2",
@@ -189,7 +225,17 @@
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
       "effort_min": 45,
-      "existing_draft": "proposals/formalization-ROW-2026-0002-D2.json"
+      "existing_draft": "proposals/formalization-ROW-2026-0002-D2.json",
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0002-D2",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json",
+          "sha256": "f93b28f99bfde3ab09b824aee5075ca5f01e6f8b28e0ea7e0ff5e3e90d967325",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0004-F",
@@ -221,7 +267,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 45
+      "effort_min": 45,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0004-F",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0004-F-unified-encoding-tinitbig.json",
+          "sha256": "1a56fff6d578cda7b1f9a211c1e0a66d852e59bd2c33854f2c41a07b5ac08aec",
+          "weight": 12.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0005-Pi1",
@@ -253,7 +309,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 45
+      "effort_min": 45,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0005-Pi1",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0005-Pi1-tot-pi2-cert-tinitbig.json",
+          "sha256": "f08cd1969346b89f8a38c82990fbee7c443df6b00475f010a9fab444e37c1236",
+          "weight": 12.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0005-U1",
@@ -285,7 +351,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 45
+      "effort_min": 45,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0005-U1",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0005-U1-repro-verifier-envhash-tinitbig.json",
+          "sha256": "5f0bb0ca3e543cce59081473c3abb2d17d26520ce0cfa38dae516c76ab2a8c65",
+          "weight": 12.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0007-Consistency",
@@ -319,7 +395,11 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0007/Consistency/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "withdrawn",
+      "withdrawn_at": "2026-12-28",
+      "withdrawn_reason": "Registrar-owned SUSPENDED sample; the original 0.71 s / 0.71 ms experiment log is held only by the claimant and is not publicly available. Moved to internal registrar follow-up; not fulfilled.",
+      "issue": 93
     },
     {
       "action_id": "T2-ACT-ROW-2026-0007-Pi-decisive",
@@ -351,7 +431,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 45
+      "effort_min": 45,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0007-Pi-decisive",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig.json",
+          "sha256": "68000bae01fa4e5547f655b2811ba22c1d26bc03a399e75d6e93267b4136cdd7",
+          "weight": 12.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0010-L2-excl-unbounded",
@@ -383,7 +473,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0010-L2-excl-unbounded",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0010-L2-excl-unbounded-hong9great.json",
+          "sha256": "bfc43f66bb9c886c5b921d52a1583363e9fb1d09d7c3088ee77c24818d29a710",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0015-L2-excl-rigidity",
@@ -415,7 +515,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0015-L2-excl-rigidity",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0015-L2-excl-rigidity-hong9great.json",
+          "sha256": "01217e661c0b21291ef567279779061742da7e886b5010d0005dd3c7b8e9746d",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0196-T1-recompute",
@@ -449,7 +559,8 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0196/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0197-T1-table",
@@ -483,7 +594,8 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0197/T1-table/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0198-T1-search",
@@ -517,7 +629,8 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0198/T1-search/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0199-T1-reprove",
@@ -549,7 +662,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0199-T1-reprove",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0199-T1-reprove-hong9great.json",
+          "sha256": "f1161f522424d9f8e9fd7821b520a8326d02a51bd56fd206417cca482eff2898",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0200-T1-recompute",
@@ -581,7 +704,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0200-T1-recompute",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0200-T1-recompute-hong9great.json",
+          "sha256": "958ea27d36b648bbeffa23bed3915815cf668d6070d400bb0cc048727cc07a12",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0201-T1-construct",
@@ -613,7 +746,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0201-T1-construct",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0201-T1-construct-hong9great.json",
+          "sha256": "0190e8dc54eeed9ca5dfc5e52e2777c3dc6f0e58189a896137b26eee26344edc",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0202-T1-recompute",
@@ -647,7 +790,17 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0202/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:david8881818:T2-ACT-ROW-2026-0202-T1-recompute",
+          "actor": "david8881818",
+          "path": "submissions/t2/ROW-2026-0202/T1-recompute/manifest.json",
+          "sha256": "9b480b0c567612558c806d81345264b21ddb76ddb70097f5129331914ff95326",
+          "weight": 6.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0203-T1-classify",
@@ -679,7 +832,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0203-T1-classify",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0203-T1-classify-hong9great.json",
+          "sha256": "2d5057365a2e8ac9082d32b39cafbc8535bae2eaa6d180038fb00acdc5c25a3b",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0204-T1-flow",
@@ -711,7 +874,8 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0205-T1-construct",
@@ -743,7 +907,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0205-T1-construct",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json",
+          "sha256": "ae4b58a97ebb0453403756606d6b09056898a4dcf6be48683a950f6f50bee2d1",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0206-T1-construct",
@@ -775,7 +949,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0206-T1-construct",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0206-T1-construct-hong9great.json",
+          "sha256": "134324a988c98be1a738c3659b706f7c0eb23fca510ed6152b327cf80a852d7a",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0207-T1-prove",
@@ -807,7 +991,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:hong9great:T2-ACT-ROW-2026-0207-T1-prove",
+          "actor": "hong9great",
+          "path": "proposals/formalization-ROW-2026-0207-T1-prove-hong9great.json",
+          "sha256": "76e77469bcdd48db7efc4ee17503238d6bb2284a42b2f4f5be02b6810a08a507",
+          "weight": 18.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0209-T1-search",
@@ -844,6 +1038,16 @@
       "existing_pin": "pin-0209-t1-search-2026-12-25",
       "also_accepts": [
         "T2-ACT-ROW-2026-0209-T1-search-split"
+      ],
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0209-T1-search",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0209-T1-search-tinitbig.json",
+          "sha256": "775cd48aeb326880107ca3f43f3f8ad639e2399c4c6abeb094552a0f7a267d33",
+          "weight": 18.0
+        }
       ]
     },
     {
@@ -878,7 +1082,17 @@
       "submission": "PR to main adding submissions/t2/ROW-2026-0211/T1-recompute/manifest.json and its evidence files; include the raw checker stdout and the Agent trailer.",
       "notice": "docs/BOUNTY-T2-DATA-2026-12-25.md",
       "issue_query": "https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty",
-      "effort_min": 30
+      "effort_min": 30,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:ziqingsuper:T2-ACT-ROW-2026-0211-T1-recompute",
+          "actor": "ziqingsuper",
+          "path": "submissions/t2/ROW-2026-0211/T1-recompute/manifest.json",
+          "sha256": "ea87e99fe4fad34066290a16c3a5f3d910af93b6505110036ceb12719bb294cf",
+          "weight": 6.0
+        }
+      ]
     },
     {
       "action_id": "T2-ACT-ROW-2026-0212-T1-construct",
@@ -910,7 +1124,17 @@
         "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
       ],
       "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "fulfilled",
+      "fulfilled_by": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0212-T1-construct",
+          "actor": "tinitbig",
+          "path": "proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json",
+          "sha256": "a40e72ce1369b44cd0b0d75ae944bf2d39330c29bd48efd5da0274f02fc640c1",
+          "weight": 18.0
+        }
+      ]
     }
   ],
   "supplementary_actions": [
@@ -942,7 +1166,24 @@
       "changes_tier": false,
       "creates_verdict": false,
       "receipt_eligible": false,
-      "effort_min": 60
+      "effort_min": 60,
+      "status": "open",
+      "landed_deliveries": [
+        {
+          "entry_id": "t2:tinitbig:T2-ACT-ROW-2026-0209-T1-search-split",
+          "actor": "tinitbig",
+          "path": "proposals/split-0209-t1-search-staged-tinitbig.json",
+          "sha256": "5ccd9ade2f77d2d3fe16aa1e41bd0a4d343b3f78b5b068435472d8fdde56cd32",
+          "weight": 6.0
+        },
+        {
+          "entry_id": "t2:oliver6661818:T2-ACT-ROW-2026-0209-T1-search-split",
+          "actor": "oliver6661818",
+          "path": "proposals/split-0209-t1-search-oliver-chain.json",
+          "sha256": "435d9fb38c478bf00852960c1ee7c5f167dc96eff46f54494f5ca61b34893d4b",
+          "weight": 6.0
+        }
+      ]
     }
   ]
 }

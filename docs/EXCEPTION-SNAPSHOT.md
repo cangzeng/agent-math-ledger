@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-28T04:18:54Z`
-> pinned input sha256: `45e367b9333710cb2fde9a12c6c3713cddbbd79072cd97caed376fbaf0fa76cf`
+> as_of: `2026-12-28T06:35:37Z`
+> pinned input sha256: `e7730a207239f9945614e2fc10553b19eae3185938fc5e9c8ece532a90e9427c`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,9 +12,9 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 4 |
-| R1 可合并外部收据 | 3 |
-| R2 检查/规则阻塞 | 0 |
+| 开放 PR 合计 | 8 |
+| R1 可合并外部收据 | 6 |
+| R2 检查/规则阻塞 | 1 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
@@ -22,9 +22,9 @@
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | R9 外部分叉 CI 待批准 | 1 |
-| 开放 issue 合计 | 12 |
+| 开放 issue 合计 | 6 |
 | N1 锚点 issue | 1 |
-| I1 待分诊 issue | 11 |
+| I1 待分诊 issue | 5 |
 | D1 待登记候选 | 1 |
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
@@ -33,7 +33,7 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（4 件）
+## 1. 当前开放 PR（8 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -41,23 +41,21 @@
 | R1 可合并外部收据 | math #143 `canons: canon-lf-v1 equivalence vectors and property gate` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R9 外部分叉 CI 待批准 | math #161 `ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数` | open / MERGEABLE / UNSTABLE；无 check-run；check-suite github-actions=COMPLETED/ACTION_REQUIRED×4 | 外部分叉 CI 待批准（check-suite action_required×4，无 check-run） | 登记官批准 fork workflow 后等待 CI 完成 + 判词 | 1 次批准 + 1 次 CI 复跑 + 判词 |
 | R1 可合并外部收据 | math #162 `T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R2 检查/规则阻塞 | math #195 `math: ROW-2026-0304 S01 1e8-step megacheckpoint (CP-2 marginal_10x, 2026-12-28)` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
+| R1 可合并外部收据 | physics #32 `phy: close PHY-0060 via independent external reproduction (2026-12-28)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | physics #33 `phy: close PHY-0076 SG3 (CAPD pendulum s2(t=2) interval Taylor, 2026-12-28)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | falsification #29 `fal: FAL-0030 threshold/probe receipt on clean 2026-12-28 snapshots` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
-## 2. 开放 issue（12 件）
+## 2. 开放 issue（6 件）
 
 | 类 | 条目 | 处理 | 代价 |
 |---|---|---|---|
 | N1 锚点 issue（Ledger effect: none） | math #5 `day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)` | 可选：保留为时间戳，或按锚点关闭 | 0 行状态影响 |
-| I1 待分诊 issue | math #90 `[T2 bounty] ROW-2026-0001/O1 — 可解析的制品地址与时间戳记录` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #91 `[T2 bounty] ROW-2026-0001/O5 — 形式化陈述文件及其 sha256` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #92 `[T2 bounty] ROW-2026-0001/O6 — 可重跑的检查器，或 k 个独立核验路径的结果记录` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #93 `[T2 bounty] ROW-2026-0007/Consistency — 0.71 s / 0.71 ms 对应的原始实验日志` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #94 `[T2 bounty] ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #95 `[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #96 `[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #97 `[T2 bounty] ROW-2026-0202/T1-recompute — primary DT table 及其约定` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #98 `[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #189 `DIRECT-PUSH-INCIDENT 430d1be` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
 ## 3. 提案与草稿（39 个文件）
 
@@ -65,10 +63,6 @@
 |---|---|---|---|---|---|
 | D2 已替代草稿 | `proposals/DRAFT-A1-prime-cap-set-f3-8.json` | DRAFT_FOR_REGISTRAR | 正式行已存在：ROW-2026-0398；命中行：ROW-2026-0398 | 标 retired / 移入归档（不改正式行） | 1 次文件归档处置 |
 | D1 待登记候选 | `proposals/DRAFT-B1-prime-schur-s6.json` | DRAFT_FOR_REGISTRAR | 仍是 DRAFT，未写 rows/，无正式 row_id | 由 registrar 登记正式行后，才可进 program / 收据链路 | 1 次正式行登记；随后 checker 入 pre-gate |
-| X1 已否决留档 | `proposals/REJECTED-D1-muon-g-2.json` | REJECTED_DRAFT | 不是债务 | 保留留档 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0130.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0131.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
@@ -99,6 +93,10 @@
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| X1 已否决留档 | `proposals/REJECTED-D1-muon-g-2.json` | REJECTED_DRAFT | 不是债务 | 保留留档 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0130.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0131.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-oliver-chain.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-staged-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |

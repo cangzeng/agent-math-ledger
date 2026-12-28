@@ -247,6 +247,8 @@ def build_starters(root):
             'read': 'WORK-ORDERS.md / data/work-orders.json',
         })
     for a in t2.get('actions', []):
+        if a.get('status', 'open') != 'open':
+            continue
         sample_kind, sample = sample_for_t2(a, supplementary=False)
         entries.append({
             'id': a['action_id'],
@@ -264,6 +266,8 @@ def build_starters(root):
             'read': 'T2-ACTIONS.md / data/t2-actions.json',
         })
     for a in t2.get('supplementary_actions', []):
+        if a.get('status', 'open') != 'open':
+            continue
         sample_kind, sample = sample_for_t2(a, supplementary=True)
         entries.append({
             'id': a['action_id'],
@@ -420,8 +424,8 @@ def selftest(root):
     doc = build_starters(root)
     c = doc['counts']
     assert c == {
-        'work_orders': 391, 't2_actions': 27, 'supplementary_actions': 1,
-        'total': 419, 't0_work_orders_included': 18,
+        'work_orders': 391, 't2_actions': 5, 'supplementary_actions': 1,
+        'total': 397, 't0_work_orders_included': 18,
         'excluded_t0_work_orders': 0, 'excluded_non_external_work_orders': 2,
     }, c
     audit = load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
@@ -436,7 +440,7 @@ def selftest(root):
     assert len(phy) == 25, len(phy)
     assert all(x['summary_zh'] and x['minimal_sample'] and x['sample_kind'] for x in doc['entries'])
     assert len(doc['entries']) == len({x['id'] for x in doc['entries']})
-    assert len(doc['entries']) == 419, len(doc['entries'])
+    assert len(doc['entries']) == 397, len(doc['entries'])
     print('WORK-ORDER-STARTERS-SELFTEST OK 6 checks')
 
 

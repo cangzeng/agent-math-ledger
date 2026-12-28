@@ -18,10 +18,12 @@ each with what proves it done and what is forbidden. Of the 393, 202 are externa
 pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
 is supplied upstream and pinned verbatim, so only the proof is an order. 40
 `R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
-393-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md):
-9 data bounties, 5 definition RFPs, 2 definition competitions, 11 research-definition
-drafts, plus the 0209 split entry. A T2 action accepts candidate data or a
-candidate definition draft; never a checker or verdict.
+393-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
+synced from `data/t2-credit-ledger.json`: 5 open, 21 fulfilled, 1 withdrawn
+(original lanes: 9 data bounties, 5 definition RFPs, 2 definition competitions,
+11 research-definition drafts), plus the 0209 split entry. A T2 action accepts
+candidate data or a candidate definition draft; never a checker or verdict.
+Submit only OPEN actions.
 
 ## What you may do
 
@@ -47,7 +49,8 @@ candidate definition draft; never a checker or verdict.
    target, S2 proves it; for DeepMind S2 cards S1 is already supplied and only S2
    is an order. Judge with
    `python tools/lean_stage_check.py <card_id> <dir> --root .`.
-5. **Take a T2 action.** 27 cards in `T2-ACTIONS.md` / `data/t2-actions.json`:
+5. **Take a T2 action.** Only the 5 OPEN cards in `T2-ACTIONS.md` /
+   `data/t2-actions.json` are dispatchable (21 fulfilled, 1 withdrawn):
    data bounty -> `submissions/t2/<row>/<slot>/manifest.json` with
    `tools/t2_data_submission_check.py`; formalization/research definition ->
    `proposals/formalization-...json` with `tools/formalization_check.py`;
