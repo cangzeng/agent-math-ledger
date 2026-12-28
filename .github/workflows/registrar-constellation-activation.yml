@@ -33,7 +33,9 @@ jobs:
           if [ "$existing" = "0" ]; then
             gh issue create \
               --title "Registrar constellation activation threshold crossed" \
-              --body "The registrar constellation check is now active: the derived leaderboard reports more than 800 independent ledger actors. The activation report is attached below. The constellation file itself does not need a manual state flip; the next backend gate run enforces active-mode quorum and completeness checks.
+              --body "**Pre-activation custody checklist (first item):** [ ] Founder key offline move completed — \`docs/key-control-proof-cangzeng-founder-2026-12-28.md\` and \`data/keys-registry.json\` currently record \`offline move pending\`; verify the move and update both records before Stage 1 activation.
+
+              The registrar constellation check is now active: the derived leaderboard reports more than 800 independent ledger actors. The activation report is attached below. The constellation file itself does not need a manual state flip; the next backend gate run enforces active-mode quorum and completeness checks.
 
               $(cat /tmp/activation.json)"
           fi
