@@ -123,6 +123,20 @@ RESEARCH_META = {
     'ROW-2026-0212/T1-construct': '为二维窗口等距采样常阈值例子写研究定义草案；构造本身开放。',
 }
 
+# Registrar action of 2026-12-28: this slot is not externally solvable.  It is
+# withdrawn from the public bounty shelf rather than marked fulfilled.
+WITHDRAWN_META = {
+    'T2-ACT-ROW-2026-0007-Consistency': {
+        'withdrawn_at': '2026-12-28',
+        'withdrawn_reason': (
+            'Registrar-owned SUSPENDED sample; the original 0.71 s / 0.71 ms '
+            'experiment log is held only by the claimant and is not publicly '
+            'available. Moved to internal registrar follow-up; not fulfilled.'
+        ),
+        'issue': 93,
+    },
+}
+
 COMMON_FORMAL_FORBIDDEN = [
     'Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.',
     'Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.',
@@ -176,8 +190,71 @@ def load_sources(root):
     return t2, rows
 
 
+def load_credit_ledger(root):
+    """Read the registrar T2 credit ledger and index entries by action_id."""
+    path = os.path.join(root, 'data', 't2-credit-ledger.json')
+    ledger = _load_json(path)
+    if ledger.get('schema') != 'aml-t2-credit-ledger/v1':
+        raise ValueError('unexpected t2-credit-ledger schema: %r' % ledger.get('schema'))
+    entries = ledger.get('entries')
+    if not isinstance(entries, list):
+        raise ValueError('t2-credit-ledger entries must be a list')
+    by_action = {}
+    for e in entries:
+        aid = e.get('action_id')
+        if not isinstance(aid, str) or not aid:
+            raise ValueError('t2-credit-ledger entry missing action_id')
+        by_action.setdefault(aid, []).append(e)
+    return by_action
+
+
+def _entry_summary(entries):
+    return [{
+        'entry_id': e.get('entry_id'),
+        'actor': e.get('actor'),
+        'path': e.get('path'),
+        'sha256': e.get('sha256'),
+        'weight': e.get('weight'),
+    } for e in entries]
+
+
+def _apply_status(action, entries):
+    aid = action['action_id']
+    if aid in WITHDRAWN_META:
+        if entries:
+            raise ValueError('withdrawn action %s also has ledger entries' % aid)
+        meta = WITHDRAWN_META[aid]
+        action.update({
+            'status': 'withdrawn',
+            'withdrawn_at': meta['withdrawn_at'],
+            'withdrawn_reason': meta['withdrawn_reason'],
+            'issue': meta['issue'],
+        })
+        return action
+    if entries:
+        action.update({
+            'status': 'fulfilled',
+            'fulfilled_by': _entry_summary(entries),
+        })
+    else:
+        action['status'] = 'open'
+    return action
+
+
+def _apply_supplementary_status(action, entries):
+    """The split lane is competitive coexistence: repeated landed drafts do not close it."""
+    aid = action['action_id']
+    if aid in WITHDRAWN_META:
+        raise ValueError('supplementary action cannot be withdrawn here: %s' % aid)
+    action['status'] = 'open'
+    if entries:
+        action['landed_deliveries'] = _entry_summary(entries)
+    return action
+
+
 def build_actions(root):
     t2, rows = load_sources(root)
+    ledger_by_action = load_credit_ledger(root)
     known = set(DATA_META) | set(FORMAL_META) | set(RESEARCH_META)
     got = set(c['card_id'] for c in t2)
     if got != known:
@@ -314,6 +391,19 @@ def build_actions(root):
     by_triage_class = {}
     for a in actions:
         by_triage_class[a['triage_class']] = by_triage_class.get(a['triage_class'], 0) + 1
+
+    known_action_ids = {a['action_id'] for a in actions + supplementary}
+    unknown_ledger_ids = sorted(set(ledger_by_action) - known_action_ids)
+    if unknown_ledger_ids:
+        raise ValueError('t2-credit-ledger references unknown action_id(s): %s' % unknown_ledger_ids)
+    for a in actions:
+        _apply_status(a, ledger_by_action.get(a['action_id'], []))
+    for a in supplementary:
+        _apply_supplementary_status(a, ledger_by_action.get(a['action_id'], []))
+
+    by_status = {}
+    for a in actions:
+        by_status[a['status']] = by_status.get(a['status'], 0) + 1
     doc = {
         'schema': SCHEMA,
         'derived_only': True,
@@ -321,11 +411,13 @@ def build_actions(root):
         'rule': (
             'T2 means no pinned command and no declared output. These are action cards for '
             'candidate data or candidate definitions, never checkers or verdicts. Only a '
-            'registrar pins or changes a tier.'),
+            'registrar pins or changes a tier. action.status is derived from '
+            'data/t2-credit-ledger.json; withdrawn is a registrar shelf action, never fulfillment.'),
         'counts': {
             'actions': len(actions),
             'by_lane': dict(sorted(by_lane.items())),
             'by_triage_class': dict(sorted(by_triage_class.items())),
+            'by_status': dict(sorted(by_status.items())),
             'supplementary_actions': len(supplementary),
         },
         'global_forbidden': [
@@ -343,13 +435,20 @@ def render_markdown(doc):
     lines = []
     lines.append('# T2 action cards')
     lines.append('')
+    st = doc['counts'].get('by_status', {})
+    open_n = st.get('open', 0)
+    fulfilled_n = st.get('fulfilled', 0)
+    withdrawn_n = st.get('withdrawn', 0)
     lines.append('Generated by `tools/t2_actions.py` from `data/admissibility-audit.json`, `rows/`, '
-                 'and the lane metadata. **%d actions** — these are not work orders: T2 cards have '
-                 'no runnable command, so a checker or verdict is always the wrong deliverable.'
-                 % doc['counts']['actions'])
+                 'lane metadata, and `data/t2-credit-ledger.json`. **%d actions — %d open, %d fulfilled, '
+                 '%d withdrawn** — these are not work orders: T2 cards have no runnable command, so a '
+                 'checker or verdict is always the wrong deliverable.'
+                 % (doc['counts']['actions'], open_n, fulfilled_n, withdrawn_n))
     lines.append('')
-    lines.append('Read `EXTERNAL-AGENT-START.md` first. Pick one `T2-ACT-...` id, produce only the '
-                 'named deliverable, run the listed validator, and submit via PR. '
+    lines.append('**Submit only OPEN actions.** Fulfilled actions already have at least one landed, '
+                 'ledger-hashed T2 deliverable; withdrawn actions were removed from the public shelf '
+                 'by the registrar and are not fulfillment claims. Pick one OPEN `T2-ACT-...` id, '
+                 'produce only the named deliverable, run the listed validator, and submit via PR. '
                  '`DRAFT_VALID` / `DATA_SUBMISSION_WELL_FORMED` is a shape verdict only: it is never '
                  'an acceptance, never pins anything, and never changes a tier. After merge, a landed '
                  'external T2 deliverable may be entered by the registrar in '
@@ -375,10 +474,10 @@ def render_markdown(doc):
                  '(superseding the 2/2/4/6/6 seed weights in '
                  '`docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md`).')
     lines.append('')
-    lines.append('## Counts by lane')
+    lines.append('## Counts by lane and status')
     lines.append('')
-    lines.append('| lane | actions | accepted deliverable |')
-    lines.append('|---|---:|---|')
+    lines.append('| lane | open | fulfilled | withdrawn | total | accepted deliverable |')
+    lines.append('|---|---:|---:|---:|---:|---|')
     titles = {
         'data_artifact': '`aml-t2-data-submission/v1` manifest plus evidence files',
         'formalization_rfp': '`aml-formalization-proposal/v1` candidate definition draft',
@@ -386,11 +485,16 @@ def render_markdown(doc):
         'research_definition': '`aml-formalization-proposal/v1` research-contract draft',
     }
     for lane in ('data_artifact', 'formalization_rfp', 'formalization_compete', 'research_definition'):
-        n = doc['counts']['by_lane'].get(lane, 0)
-        if n:
-            lines.append('| `%s` | %d | %s |' % (lane, n, titles[lane]))
-    lines.append('| `split_proposal` | %d supplementary | `aml-task-split-proposal/v1` draft (0209 only) |'
-                 % doc['counts']['supplementary_actions'])
+        sel = [a for a in doc['actions'] if a['lane'] == lane]
+        if sel:
+            lines.append('| `%s` | %d | %d | %d | %d | %s |' % (
+                lane,
+                sum(1 for a in sel if a['status'] == 'open'),
+                sum(1 for a in sel if a['status'] == 'fulfilled'),
+                sum(1 for a in sel if a['status'] == 'withdrawn'),
+                len(sel), titles[lane]))
+    lines.append('| `split_proposal` | %d supplementary | 0 | 0 | %d | `aml-task-split-proposal/v1` draft (0209 only) |'
+                 % (doc['counts']['supplementary_actions'], doc['counts']['supplementary_actions']))
     lines.append('')
     lines.append('## The six-field dispatch contract')
     lines.append('')
@@ -415,10 +519,10 @@ def render_markdown(doc):
         ('research_definition', 'Research definition actions: competing research-contract drafts'),
     )
     for lane, title in sections:
-        sel = [a for a in doc['actions'] if a['lane'] == lane]
+        sel = [a for a in doc['actions'] if a['lane'] == lane and a['status'] == 'open']
         if not sel:
             continue
-        lines.append('## %s (%d)' % (title, len(sel)))
+        lines.append('## OPEN — %s (%d)' % (title, len(sel)))
         lines.append('')
         lines.append('| action_id | card_id | deliverable | validate_command |')
         lines.append('|---|---|---|---|')
@@ -431,36 +535,65 @@ def render_markdown(doc):
             lines.append('Data bounty notice: `docs/BOUNTY-T2-DATA-2026-12-25.md`. '
                          'Public issue tracker query: %s' % ISSUE_QUERY)
             lines.append('')
+    fulfilled = [a for a in doc['actions'] if a['status'] == 'fulfilled']
+    if fulfilled:
+        lines.append('## FULFILLED actions (%d) — do not submit again' % len(fulfilled))
+        lines.append('')
+        lines.append('Each row has at least one landed deliverable in `data/t2-credit-ledger.json`. '
+                     'The ledger entry, not this table, is the credit authority.')
+        lines.append('')
+        lines.append('| action_id | card_id | lane | fulfilled_by |')
+        lines.append('|---|---|---|---|')
+        for a in fulfilled:
+            who = '; '.join(
+                '%s (`%s`, `%s`, weight %s)' % (
+                    e.get('actor'), e.get('entry_id'), e.get('path'), e.get('weight'))
+                for e in a.get('fulfilled_by', []))
+            who = who.replace('|', '/').replace('\n', ' ')
+            lines.append('| `%s` | `%s` | `%s` | %s |' % (
+                a['action_id'], a['card_id'], a['lane'], who))
+        lines.append('')
+    withdrawn = [a for a in doc['actions'] if a['status'] == 'withdrawn']
+    if withdrawn:
+        lines.append('## WITHDRAWN actions (%d) — do not submit' % len(withdrawn))
+        lines.append('')
+        lines.append('| action_id | card_id | issue | reason |')
+        lines.append('|---|---|---:|---|')
+        for a in withdrawn:
+            reason = a.get('withdrawn_reason', '').replace('|', '/').replace('\n', ' ')
+            lines.append('| `%s` | `%s` | #%s | %s |' % (
+                a['action_id'], a['card_id'], a.get('issue'), reason))
+        lines.append('')
     for a in doc['supplementary_actions']:
-        lines.append('## Supplementary action: 0209 task split (%s)' % a['action_id'])
+        lines.append('## Supplementary action: 0209 task split (%s) — status=%s'
+                     % (a['action_id'], a.get('status', 'open')))
         lines.append('')
         lines.append('- card: `%s`' % a['card_id'])
         lines.append('- parent: `%s`; pin: `pin-0209-t1-search-2026-12-25`' % a['parent_action_id'])
         lines.append('- deliverable: `%s` — %s' % (a['deliverable_type'], a['deliverable']))
         lines.append('- validator: `%s`' % a['validate_command'])
         lines.append('- pass condition: %s' % a['pass_condition'])
+        landed = a.get('landed_deliveries') or []
+        if landed:
+            lines.append('- landed deliverables (lane remains open to competing proposals): %s' % '; '.join(
+                '%s (`%s`, weight %s)' % (e.get('actor'), e.get('entry_id'), e.get('weight'))
+                for e in landed))
         lines.append('- forbidden:')
         for x in a['forbidden']:
             lines.append('  - %s' % x)
         lines.append('')
     lines.append('## Copy-paste dispatch examples')
     lines.append('')
-    lines.append('Formalization action:')
+    lines.append('Data artifact action (an OPEN example):')
     lines.append('')
     lines.append('```text')
-    lines.append('You take T2-ACT-ROW-2026-0004-F. Read T2-ACTIONS.md and EXTERNAL-AGENT-START.md.')
-    lines.append('Deliverable: aml-formalization-proposal/v1 candidate definition draft at')
-    lines.append('proposals/formalization-ROW-2026-0004-F-<slug>.json. Run the validator in the action card.')
-    lines.append('Deliver only that draft; no checker, no pin, no child cards, no CLOSED/DONE claim.')
-    lines.append('```')
-    lines.append('')
-    lines.append('Data artifact action:')
-    lines.append('')
-    lines.append('```text')
-    lines.append('You take T2-ACT-ROW-2026-0001-O1. Deliver submissions/t2/ROW-2026-0001/O1/manifest.json')
+    lines.append('You take T2-ACT-ROW-2026-0197-T1-table. Deliver submissions/t2/ROW-2026-0197/T1-table/manifest.json')
     lines.append('plus evidence files. Only source_url/source_file, retrieved_at, sha256 and locator;')
     lines.append('no checker, no verdict, no tier change. Run the action card validator and paste raw output.')
     lines.append('```')
+    lines.append('')
+    lines.append('No formalization action is OPEN in this snapshot; do not submit to the FULFILLED '
+                 'formalization cards listed above.')
     lines.append('')
     lines.append('0209 split action:')
     lines.append('')
@@ -517,8 +650,25 @@ def selftest(root):
         'data-missing': 9, 'definition-a': 7, 'definition-b': 11,
     }, doc['counts']
     checks += 1
+    assert doc['counts']['by_status'] == {
+        'fulfilled': 21, 'open': 5, 'withdrawn': 1,
+    }, doc['counts']
+    checks += 1
     ids = [a['action_id'] for a in doc['actions']]
     assert len(ids) == len(set(ids)) == 27
+    checks += 1
+    open_ids = {a['action_id'] for a in doc['actions'] if a['status'] == 'open'}
+    assert open_ids == {
+        'T2-ACT-ROW-2026-0001-O6',
+        'T2-ACT-ROW-2026-0196-T1-recompute',
+        'T2-ACT-ROW-2026-0197-T1-table',
+        'T2-ACT-ROW-2026-0198-T1-search',
+        'T2-ACT-ROW-2026-0204-T1-flow',
+    }, sorted(open_ids)
+    checks += 1
+    assert [a['action_id'] for a in doc['actions'] if a['status'] == 'withdrawn'] == [
+        'T2-ACT-ROW-2026-0007-Consistency'
+    ]
     checks += 1
     assert len(doc['supplementary_actions']) == 1
     checks += 1
@@ -528,10 +678,19 @@ def selftest(root):
         assert a['validate_command'] and a['pass_condition'] and a['forbidden']
         assert a['deliverable_type'] in ('aml-t2-data-submission/v1', 'aml-formalization-proposal/v1')
         assert a['triage_class'] in ('definition-a', 'definition-b', 'data-missing')
+        assert a['status'] in ('open', 'fulfilled', 'withdrawn')
+        if a['status'] == 'fulfilled':
+            assert a.get('fulfilled_by'), a['action_id']
+        else:
+            assert not a.get('fulfilled_by'), a['action_id']
+        if a['status'] == 'withdrawn':
+            assert a.get('withdrawn_reason') and a.get('issue') == 93, a['action_id']
         checks += 1
     for a in doc['supplementary_actions']:
         assert a['deliverable_type'] == 'aml-task-split-proposal/v1'
         assert a['changes_tier'] is False and a['creates_verdict'] is False
+        assert a['status'] == 'open'
+        assert len(a.get('landed_deliveries') or []) == 2
         checks += 1
     print('T2-ACTIONS-SELFTEST OK (%d checks)' % checks)
     return 0

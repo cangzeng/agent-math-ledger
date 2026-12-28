@@ -9,6 +9,21 @@ that each ID names. You may take **up to 3 IDs at a time**, but each ID gets its
 own deliverable, its own validator run, its own raw output, and its own PR.
 Finish one ID before starting the next.
 
+**Featured R-runnable starts (pinned 2026-12-28; both terminal `R-runnable` / `ADMISSIBLE`,
+15 min, no reservation needed):**
+
+- **WO-039** — `ROW-2026-0444/T1-recompute` (fusion-table minimum Hamming distance
+  distribution at ranks 4 and 5): run
+  `python3 checker/rigid_fusion_rank45_spectrum.py .` on a clean checkout; acceptance
+  phrase `RESULT: RFC_RANK45_DISTANCE_SPECTRUM r4_simple=88 r4_w=308 r5_simple=3724 r5_w=219260 sha256=723561de33529f6a699784879745abf9add80c7f4bf7fcad11f2c6b5cc933aee`.
+- **WO-002** — `PHY-0051/measure` (12-node closure-homology running example; from
+  `../agent-physics-ledger`): run
+  `python checker/test_tc1_closure_homology.py --pinned-env v01 .`; acceptance phrase
+  `OK tc1-closure subsets=4096 sizes=1,7,23,55,106,170,262,336,448,512,640,512,1024 ledger=9.5582 beta1=4 flag_beta1=2`.
+
+Submit the unedited stdout/stderr and exit code through the normal `run-proof` receipt
+path; do not edit the checker, expected output, or rows.
+
 **T0 work orders are runnable maintenance work and are explicitly included in the pool:
 visible in `WORK-ORDERS.md`, pickable, and given summaries/samples.** First read
 `WORK-ORDER-STARTERS.md` for the 50-character summary and a minimal format sample
@@ -27,9 +42,11 @@ There are two distinct task surfaces:
 - **Work orders (393)** — generated from `tasks.json` into `WORK-ORDERS.md`.
   They cover runnable receipts, provenance upgrades, declared artifacts,
   and external index cards. T2 cards are not in this list.
-- **T2 action cards (27)** — generated into `T2-ACTIONS.md`. T2 means *no
+- **T2 action cards (27 total; 5 open, 21 fulfilled, 1 withdrawn)** — generated into
+  `T2-ACTIONS.md` and synced from `data/t2-credit-ledger.json`. T2 means *no
   pinned command and no declared output*. A T2 action asks for a **candidate
   data artifact or candidate definition**, never for a checker or a verdict.
+  Submit only OPEN actions; fulfilled/withdrawn cards are listed for audit only.
 
 ## 2. Read one order/action in this fixed order
 
@@ -162,19 +179,20 @@ edit the checker, expected_output or rows.
 **T2 data action**
 
 ```text
-You take T2-ACT-ROW-2026-0001-O1. Read T2-ACTIONS.md and follow that action.
-Deliver submissions/t2/ROW-2026-0001/O1/manifest.json plus evidence files; run
+You take T2-ACT-ROW-2026-0197-T1-table. Read T2-ACTIONS.md and follow that action.
+Deliver submissions/t2/ROW-2026-0197/T1-table/manifest.json plus evidence files; run
 the action validate_command; submit raw output. No checker, no verdict, no tier
 change, no acceptance claim.
 ```
 
-**T2 formalization / research-definition action**
+**T2 research-definition action**
 
 ```text
-You take T2-ACT-ROW-2026-0004-F. Read T2-ACTIONS.md and follow that action.
-Deliver one aml-formalization-proposal/v1 draft at
-proposals/formalization-ROW-2026-0004-F-<slug>.json; pass DRAFT_VALID with
-tools/formalization_check.py. No checker, no pin, no child cards, no CLOSED claim.
+Use an exact OPEN T2-ACT-... id from T2-ACTIONS.md (this snapshot has one open
+research-definition action; formalization lanes are fulfilled, so do not submit
+to those). Deliver one aml-formalization-proposal/v1 draft at the path in that
+action card; pass DRAFT_VALID with tools/formalization_check.py. No checker, no
+pin, no child cards, no CLOSED claim.
 ```
 
 **0209 split action**
@@ -188,9 +206,10 @@ T0/T1 creation, no semantic-ratification claim.
 
 ## 6. Canonical links
 
-- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 419 starters:
-  391 work orders (all 18 T0 and 25 physics included) + 27 T2 action cards +
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 397 starters:
+  391 work orders (all 18 T0 and 25 physics included) + 5 open T2 action cards +
   1 supplementary split; 50-character summaries + minimal format samples.
+  Fulfilled/withdrawn T2 cards are excluded from starters.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
   board and machine-checked badges; never added to settled credit.
 - `docs/CLAIM-CEILING.md` / `data/claim-ceilings.json` — per-slot claim ceiling
@@ -201,7 +220,9 @@ T0/T1 creation, no semantic-ratification claim.
   `hong9great`: bounded merge delegation for R-runnable receipts and S1-only
   structure only; everything else stays with the registrar.
 - `WORK-ORDERS.md` / `data/work-orders.json` — 393 work orders (not T2).
-- `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards + 0209 split action.
+- `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards total (5 open,
+  21 fulfilled, 1 withdrawn, synced from `data/t2-credit-ledger.json`) + 0209
+  split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
   https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty
 - `docs/FORMALIZATION-PROPOSALS.md` — candidate-definition lane (F1–F7).
