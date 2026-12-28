@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0209-T1-search-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0209",
+    "slot_id": "T1-search",
+    "obligation_quote": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+    "obligation_sha256": "40513d2bf07347e8fbd3f658dca636ab1b51c369fbc3dd05cd86046dd9628ee9"
+  },
+  "candidate_definition": {
+    "formal_language": "Search-contract language with pinned formula and canon enumeration: the deliverable is a search certificate consisting of the pinned Pruefer summand formula (or a registered competing reading), a canonical enumeration of the search space, the test command, and a counterexample serialization format; a run that finds no counterexample is a complete negative result, not a failure.",
+    "statement": "A search certificate S = (formula_pin, space_canon, test_command, counterexample_format, run_receipts) where formula_pin binds the exact Pruefer summand formula tested - the registrar-pinned candidate definition, or a competing reading registered under its own pin with an in-certificate equivalence-or-difference note; space_canon defines the canonical enumeration of non-diagonalisable integer matrices with distinct eigenvalues (entry bound, dimension range, enumeration order as a total computable order, dedup rule - a matrix and its conjugates are enumerated once by a stated normal form); test_command is the pinned executable that evaluates the formula on each enumerated matrix and applies the counterexample predicate; counterexample_format is the exact serialization of a found counterexample (matrix entries, its normal form, the formula's predicted vs actual values, the canon hash of the run prefix up to the find); run_receipts is the set of completed run records, each carrying the covered prefix bounds and the stdout hash - a no-find run over a declared prefix is a negative result of record, priced the same as a find under the row's rules.",
+    "domain_and_quantifiers": "Universal over the enumerated prefix: every matrix in the covered range is tested (the receipt states the prefix bounds; no skipped indices). Existential per counterexample: one found and serialized counterexample settles the search in the positive direction. Universal over checkers: the enumeration, the formula evaluation, and the predicate are deterministic from the pinned inputs and recompute their digests.",
+    "encoding": "formula_pin: {definition_ref, pin_sha256}; space_canon: {entry_bound, dims, order: string, normal_form: string, canon_sha256}; test_command: {command: string, expected_stdout_sha256}; counterexample_format: {fields: [matrix_entries, normal_form, predicted, actual, prefix_hash]}; run_receipts: [{run_id, prefix_from, prefix_to, result: none|counterexample, stdout_sha256}]; S digest binds all components.",
+    "decision_interface": {
+      "input": "S plus, for verification, a replay of any run receipt's prefix",
+      "verdict_conditions": [
+        "formula pin recomputes and names the pinned or a registered competing reading",
+        "space canon is a total order with a stated normal form; test command replays and its stdout hash matches the receipt",
+        "every receipt's prefix is complete (bounds stated, no gaps between consecutive receipts of the same run family)",
+        "counterexample, if claimed, serializes in the declared format with matching predicted/actual values"
+      ],
+      "rejection_conditions": [
+        "unpinned formula (a reading silently substituted between runs), or canon order not total",
+        "receipt with gaps in the prefix coverage, or replay output mismatch",
+        "counterexample missing any declared format field, or predicted/actual not reproducible from the pinned formula",
+        "digest mismatch"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0209",
+      "locator": "protocol_slots[T1-search]; class enumerate; proposition_registration anchors volume B2 §6.6 Conjecture 6.9; the registrar-pinned candidate definition is pin-0209-t1-search-2026-12-25"
+    }
+  ],
+  "formalization_motivation": "The slot says 'print any counterexample', which tempts partial runs to read as progress. The contract makes the search space a canon with prefix-complete receipts, so a no-find run is a priced negative result with exact coverage, and a find is a serialized object any third party can replay from the same canon - the enumeration order and the normal form do the anti-duplication work that prose cannot.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior test run without a pinned formula, a canon, or prefix-complete receipts cannot be replayed under this contract and would need re-issue as S."
+    ],
+    "assessment": "No search certificates exist for this row; additive only. Coexists with the pinned candidate definition by pin separation."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which exact formula the pinned candidate definition states, and whether a competing reading differs.",
+      "handling": "The pin names it; a competing reading is registered under its own pin with an explicit equivalence-or-difference note - two pins never silently merge.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "The enumeration normal form (conjugacy, sign, transpose symmetries).",
+      "handling": "Declared in the canon; a normal-form change is a new canon version, and receipts state which canon version they cover.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Entry bound and dimension range choices.",
+      "handling": "Declared per search family; multiple families (different bounds) coexist, each with its own prefix-complete receipts.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "A counterexample is refuted by replaying the prefix to its find index and showing the formula values match (no counterexample). A no-find receipt is refuted by exhibiting an untested index inside its claimed prefix. Either refutation closes the affected receipts by reversal event with records kept; the canon version and pin remain visible for the corrected resubmission.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
