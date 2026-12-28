@@ -1,0 +1,761 @@
+{
+  "schema": "aml-gate-registry/v1",
+  "as_of": "2026-12-28",
+  "workflow_sha256": "50422a1c86ae2aca73f4a7f2a07b32d8d1dd58c5e31d144cc010086b9248a3c8",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Poison test (failure path must be live)",
+      "tool": "checker/backend_gate.py",
+      "detector_class": "shape",
+      "projection": "只验 backend_gate 在少供给时能拒绝，看不见真实数据分布下误收与误拒率",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test (failure path must be live)）",
+        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 2,
+      "name": "Admissibility snapshot (drift gate)",
+      "tool": "checker/backend_gate.py",
+      "detector_class": "shape",
+      "projection": "只比对当前行准入分布与基线快照，看不见单行证明内容是否真实",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Admissibility snapshot (drift gate)）",
+        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 3,
+      "name": "Feed audit (clean-clone executability)",
+      "tool": "tools/audit_feed.py",
+      "detector_class": "doc",
+      "projection": "只检查卡片引用文件存在与可执行声明，看不见卡片外的未登记假设",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/audit_feed.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（audit_feed.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed audit (clean-clone executability)）",
+        "error_attribution": "失败输出由 tools/audit_feed.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 4,
+      "name": "Reproduce the flagship witness",
+      "tool": "checker/exhaustive_total_coloring.py",
+      "detector_class": "shape",
+      "projection": "只复算一张旗舰卡片的见证哈希，看不见其他卡片或证明的数学正确性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/exhaustive_total_coloring.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exhaustive_total_coloring.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reproduce the flagship witness）",
+        "error_attribution": "失败输出由 checker/exhaustive_total_coloring.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 5,
+      "name": "Provenance gate (expected_output cannot be authored, only cited)",
+      "tool": "tools/provenance_selftest.py",
+      "detector_class": "semantic",
+      "projection": "只验 expected_output 的来源与哈希绑定，看不见来源本身选得是否恰当",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/provenance_selftest.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（provenance_selftest.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Provenance gate (expected_output cannot be authored, only cited)）",
+        "error_attribution": "失败输出由 tools/provenance_selftest.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 6,
+      "name": "Feed consistency (every row on the table, once)",
+      "tool": "tools/feed_check.py",
+      "detector_class": "doc",
+      "projection": "只核对每行在 feed 出现且仅出现一次，看不见 feed 与原始 rows 的语义漂移",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/feed_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（feed_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed consistency (every row on the table, once)）",
+        "error_attribution": "失败输出由 tools/feed_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 7,
+      "name": "Row schema check (v0.3)",
+      "tool": "checker/check_register_v03.py",
+      "detector_class": "shape",
+      "projection": "只验 row 的 v0.3 结构与字段语法，看不见数学陈述真假与证据质量",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/check_register_v03.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_register_v03.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Row schema check (v0.3)）",
+        "error_attribution": "失败输出由 checker/check_register_v03.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 8,
+      "name": "Confluence scope (declared / evidenced / missing)",
+      "tool": "checker/confluence_gate.py",
+      "detector_class": "semantic",
+      "projection": "只检查声明/证据/缺失的汇合范围记录，看不见未申报的关键配对",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence scope (declared / evidenced / missing)）",
+        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 9,
+      "name": "Confluence gate self-test (it must be able to fail)",
+      "tool": "checker/confluence_gate.py",
+      "detector_class": "shape",
+      "projection": "只验 confluence_gate 对坏样本能失败，看不见线上 scope 是否完备",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence gate self-test (it must be able to fail)）",
+        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 10,
+      "name": "Residual code self-test (principle codes are declared, never inferred)",
+      "tool": "tools/residual_code.py",
+      "detector_class": "semantic",
+      "projection": "只验残差码常量声明与自测，看不见实际拒收理由是否被正确归类",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_code.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_code.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual code self-test (principle codes are declared, never inferred)）",
+        "error_attribution": "失败输出由 tools/residual_code.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 11,
+      "name": "External pages rebuild clean (derived files are derived)",
+      "tool": "tools/build_external_pages.py",
+      "detector_class": "shape",
+      "projection": "只验 external/ 页面可由源数据重建且 diff 为空，看不见页面叙述是否清楚",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_pages.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages rebuild clean (derived files are derived)）",
+        "error_attribution": "失败输出由 tools/build_external_pages.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 12,
+      "name": "External pages complete (no thin page, no orphan)",
+      "tool": "tools/check_external_pages.py",
+      "detector_class": "doc",
+      "projection": "只查页面无薄页无孤儿，看不见页面内容与源陈述的语义一致性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/check_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_external_pages.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages complete (no thin page, no orphan)）",
+        "error_attribution": "失败输出由 tools/check_external_pages.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 13,
+      "name": "DeepMind S2 index rebuild clean (derived files are derived)",
+      "tool": "tools/build_external_deepmind.py",
+      "detector_class": "shape",
+      "projection": "只验 S2 索引可重建与毒例拒绝，看不见索引外开放问题的覆盖",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_deepmind.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_deepmind.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（DeepMind S2 index rebuild clean (derived files are derived)）",
+        "error_attribution": "失败输出由 tools/build_external_deepmind.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 14,
+      "name": "Leaderboard rebuild clean (view of the demand account)",
+      "tool": "tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py",
+      "detector_class": "semantic",
+      "projection": "只验积分榜可由账本重建且校验通过，看不见定价规则是否公平或激励是否扭曲",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（global_credit_check.py、t2_credit_check.py、build_leaderboard.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Leaderboard rebuild clean (view of the demand account)）",
+        "error_attribution": "失败输出由 tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 15,
+      "name": "Checkpoint pricing and method-delta gates (selftests)",
+      "tool": "tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py",
+      "detector_class": "semantic",
+      "projection": "只验定价/方法门自测与登记一致性，看不见实际算力成本假设是否成立",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（coverage_estimate.py、checkpoint_pricing.py、method_gate.py、method_gate_ci.py、record_method_receipts.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Checkpoint pricing and method-delta gates (selftests)）",
+        "error_attribution": "失败输出由 tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 16,
+      "name": "Dual-path promotion gate (selftests and registry check)",
+      "tool": "tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py",
+      "detector_class": "semantic",
+      "projection": "只验双路独立实现与注册表状态，看不见两条实现是否共享同一盲点",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（decomposition_check.py、decomposition_check_alt.py、programs_check.py、dual_path_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Dual-path promotion gate (selftests and registry check)）",
+        "error_attribution": "失败输出由 tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 17,
+      "name": "Formalization proposal gate (draft-only, never ratifies)",
+      "tool": "tools/formalization_check.py",
+      "detector_class": "doc",
+      "projection": "只验草案格式与 draft-only 语义，看不见形式化提案的数学价值",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/formalization_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（formalization_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Formalization proposal gate (draft-only, never ratifies)）",
+        "error_attribution": "失败输出由 tools/formalization_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 18,
+      "name": "Task-split proposal gate (draft-only, never registers children)",
+      "tool": "tools/task_split_check.py",
+      "detector_class": "doc",
+      "projection": "只验拆题草案结构与未自动登记，看不见拆子题是否真等价",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/task_split_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（task_split_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Task-split proposal gate (draft-only, never registers children)）",
+        "error_attribution": "失败输出由 tools/task_split_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 19,
+      "name": "T2 action cards and data manifest shape gate (draft-only)",
+      "tool": "tools/t2_actions.py; tools/t2_data_submission_check.py",
+      "detector_class": "shape",
+      "projection": "只验行动卡与数据 manifest 结构，看不见悬赏任务是否可解",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/t2_actions.py; tools/t2_data_submission_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（t2_actions.py、t2_data_submission_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（T2 action cards and data manifest shape gate (draft-only)）",
+        "error_attribution": "失败输出由 tools/t2_actions.py; tools/t2_data_submission_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 20,
+      "name": "Progress board and HALL-OF-PROGRESS (non-exchangeable view)",
+      "tool": "tools/build_progress_board.py",
+      "detector_class": "doc",
+      "projection": "只验进度板可重建且一致，看不见进度积分的因果贡献",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_progress_board.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_progress_board.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Progress board and HALL-OF-PROGRESS (non-exchangeable view)）",
+        "error_attribution": "失败输出由 tools/build_progress_board.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 21,
+      "name": "Work-order starters (non-T0 summaries and samples)",
+      "tool": "tools/build_starters.py",
+      "detector_class": "doc",
+      "projection": "只验工单样本与摘要可重建，看不见外部 agent 是否真能读懂",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_starters.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_starters.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Work-order starters (non-T0 summaries and samples)）",
+        "error_attribution": "失败输出由 tools/build_starters.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 22,
+      "name": "Claim ceiling and negative event stream (zero settlement)",
+      "tool": "tools/claim_ceiling_check.py; tools/claim_event_check.py",
+      "detector_class": "semantic",
+      "projection": "只验声明上限与负事件流零结算格式，看不见声明是否过度",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/claim_ceiling_check.py; tools/claim_event_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（claim_ceiling_check.py、claim_event_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Claim ceiling and negative event stream (zero settlement)）",
+        "error_attribution": "失败输出由 tools/claim_ceiling_check.py; tools/claim_event_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 23,
+      "name": "Review queue and 48h SLA (mark only, no verdict)",
+      "tool": "tools/sla_check.py",
+      "detector_class": "doc",
+      "projection": "只验队列状态与 SLA 标记，看不见被标记的复核是否实质完成",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/sla_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（sla_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Review queue and 48h SLA (mark only, no verdict)）",
+        "error_attribution": "失败输出由 tools/sla_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 24,
+      "name": "Deputy registrar scope (bounded delegation, not ratification)",
+      "tool": "tools/deputy_registrar_check.py",
+      "detector_class": "semantic",
+      "projection": "只验副登记官权限边界与自测，看不见具体裁决是否越权",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/deputy_registrar_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（deputy_registrar_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Deputy registrar scope (bounded delegation, not ratification)）",
+        "error_attribution": "失败输出由 tools/deputy_registrar_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 25,
+      "name": "Shard cap decision (ROW-2026-0304, <=2/8 with transition)",
+      "tool": "tools/shard_cap_check.py",
+      "detector_class": "semantic",
+      "projection": "只验分片上限登记与迁移规则，看不见分片分配的实际公平性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/shard_cap_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shard_cap_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard cap decision (ROW-2026-0304, <=2/8 with transition)）",
+        "error_attribution": "失败输出由 tools/shard_cap_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 26,
+      "name": "Exception snapshot (derived, pinned input, offline check)",
+      "tool": "tools/exception_snapshot.py",
+      "detector_class": "doc",
+      "projection": "只验派生快照与钉死输入离线一致，看不见例外是否应被批准",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/exception_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exception_snapshot.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Exception snapshot (derived, pinned input, offline check)）",
+        "error_attribution": "失败输出由 tools/exception_snapshot.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 27,
+      "name": "Vacuity gate self-test (premise consumption)",
+      "tool": "tools/vacuity_check.py",
+      "detector_class": "semantic",
+      "projection": "只验前提消耗检查器能拒绝空洞证明，看不见真实证明的前提使用",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/vacuity_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（vacuity_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Vacuity gate self-test (premise consumption)）",
+        "error_attribution": "失败输出由 tools/vacuity_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 28,
+      "name": "Guardedness registry audit (the list must not rot)",
+      "tool": "tools/guardedness_audit.py",
+      "detector_class": "doc",
+      "projection": "只验受监护登记表不腐坏，看不见受监护对象的实际风险",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/guardedness_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guardedness_audit.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Guardedness registry audit (the list must not rot)）",
+        "error_attribution": "失败输出由 tools/guardedness_audit.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 29,
+      "name": "Registrar presence (liveness, informational)",
+      "tool": "tools/registrar_presence.py",
+      "detector_class": "doc",
+      "projection": "只记录登记官活跃时间窗，看不见其裁决质量或身份真实性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_presence.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar presence (liveness, informational)）",
+        "error_attribution": "失败输出由 tools/registrar_presence.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 30,
+      "name": "Environment drift (bootstrap layer, informational)",
+      "tool": "tools/env_drift_check.py",
+      "detector_class": "shape",
+      "projection": "只比对引导层环境清单与当前快照，看不见环境外依赖",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Environment drift (bootstrap layer, informational)）",
+        "error_attribution": "失败输出由 tools/env_drift_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 31,
+      "name": "Poison test for the two new instruments (they must be able to fail)",
+      "tool": "tools/env_drift_check.py; tools/registrar_presence.py",
+      "detector_class": "shape",
+      "projection": "只验两个新工具对坏输入能失败，看不见它们在真实分布上的漏报",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py; tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py、registrar_presence.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test for the two new instruments (they must be able to fail)）",
+        "error_attribution": "失败输出由 tools/env_drift_check.py; tools/registrar_presence.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 32,
+      "name": "Write-uniqueness guard self-test (duplicate writes refused)",
+      "tool": "tools/guard_dupe.py",
+      "detector_class": "shape",
+      "projection": "只验重复写入拒绝自测，看不见并发进程间的真实竞态面",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/guard_dupe.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guard_dupe.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Write-uniqueness guard self-test (duplicate writes refused)）",
+        "error_attribution": "失败输出由 tools/guard_dupe.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 33,
+      "name": "Supply meter (informational, never a target)",
+      "tool": "tools/supply_meter.py",
+      "detector_class": "doc",
+      "projection": "只统计供给量读数，看不见供给质量或任务难度",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/supply_meter.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（supply_meter.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Supply meter (informational, never a target)）",
+        "error_attribution": "失败输出由 tools/supply_meter.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 34,
+      "name": "Iteration meter (informational, weekly accounting)",
+      "tool": "tools/iteration_snapshot.py",
+      "detector_class": "doc",
+      "projection": "只统计每周迭代增量，看不见增量是否带来可验证进展",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/iteration_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（iteration_snapshot.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Iteration meter (informational, weekly accounting)）",
+        "error_attribution": "失败输出由 tools/iteration_snapshot.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 35,
+      "name": "Receipt shape lint (informational; poison cases must fail)",
+      "tool": "tools/shape_lint.py",
+      "detector_class": "shape",
+      "projection": "只检查收据 JSON 形状与毒例，看不见收据所载证明的数学对错",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/shape_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shape_lint.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Receipt shape lint (informational; poison cases must fail)）",
+        "error_attribution": "失败输出由 tools/shape_lint.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 36,
+      "name": "Rules balance lint (bureaucratization detector)",
+      "tool": "tools/rules_lint.py",
+      "detector_class": "doc",
+      "projection": "只测规则文本的官僚化风险，看不见规则解释在个案中的偏差",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/rules_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（rules_lint.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Rules balance lint (bureaucratization detector)）",
+        "error_attribution": "失败输出由 tools/rules_lint.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 37,
+      "name": "Anchor batch root recompute (read side)",
+      "tool": "tools/verify_anchor.py",
+      "detector_class": "shape",
+      "projection": "只从读侧复算锚定批根哈希，看不见链上广播是否真实发生",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/verify_anchor.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（verify_anchor.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor batch root recompute (read side)）",
+        "error_attribution": "失败输出由 tools/verify_anchor.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 38,
+      "name": "Anchor sender write-side selftest",
+      "tool": "tools/anchor_sender.py",
+      "detector_class": "shape",
+      "projection": "只验发送器离线自测，看不见真实密钥控制与链上状态",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_sender.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_sender.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor sender write-side selftest）",
+        "error_attribution": "失败输出由 tools/anchor_sender.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 39,
+      "name": "Shard reclaim check selftest",
+      "tool": "tools/reclaim_check.py",
+      "detector_class": "shape",
+      "projection": "只验回收检查器自测，看不见实际分片回收是否按期执行",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/reclaim_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reclaim_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard reclaim check selftest）",
+        "error_attribution": "失败输出由 tools/reclaim_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 40,
+      "name": "ARTIFACT_OPEN frozen batch manifest (read-only inventory)",
+      "tool": "tools/artifact_open_manifest_check.py",
+      "detector_class": "doc",
+      "projection": "只验冻结批次清单与只读库存一致，看不见清单外新增工件",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/artifact_open_manifest_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（artifact_open_manifest_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（ARTIFACT_OPEN frozen batch manifest (read-only inventory)）",
+        "error_attribution": "失败输出由 tools/artifact_open_manifest_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 41,
+      "name": "Entry pointer and derived-view consistency",
+      "tool": "tools/entry_pointer_check.py",
+      "detector_class": "doc",
+      "projection": "只验入口指针与派生视图一致，看不见入口指向的内容是否完整",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/entry_pointer_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（entry_pointer_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Entry pointer and derived-view consistency）",
+        "error_attribution": "失败输出由 tools/entry_pointer_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 42,
+      "name": "Definition-examination seats gate",
+      "tool": "tools/exam_seats_check.py",
+      "detector_class": "semantic",
+      "projection": "只验定义考试席位资格与注册表，看不见考题本身是否有效",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/exam_seats_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exam_seats_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Definition-examination seats gate）",
+        "error_attribution": "失败输出由 tools/exam_seats_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 43,
+      "name": "Onboarding activity metrics (non-settling, censored-aware)",
+      "tool": "tools/onboarding_metrics.py",
+      "detector_class": "doc",
+      "projection": "只统计新人活动且截尾处理，看不见活动背后是否产生真实贡献",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/onboarding_metrics.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（onboarding_metrics.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Onboarding activity metrics (non-settling, censored-aware)）",
+        "error_attribution": "失败输出由 tools/onboarding_metrics.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 44,
+      "name": "Published readings timestamp-pair sidecar",
+      "tool": "tools/published_readings_check.py; tools/published_readings_stamp.py",
+      "detector_class": "shape",
+      "projection": "只验已发布读数的哈希与时间戳对，看不见读数本身是否被正确解释",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/published_readings_check.py; tools/published_readings_stamp.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（published_readings_check.py、published_readings_stamp.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Published readings timestamp-pair sidecar）",
+        "error_attribution": "失败输出由 tools/published_readings_check.py; tools/published_readings_stamp.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 45,
+      "name": "Governance-diff shape gate (three-piece bundle)",
+      "tool": "tools/governance_diff_check.py",
+      "detector_class": "semantic",
+      "projection": "只验治理改动三件套形状，看不见修正案内容是否正当",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/governance_diff_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（governance_diff_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Governance-diff shape gate (three-piece bundle)）",
+        "error_attribution": "失败输出由 tools/governance_diff_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 46,
+      "name": "Read-side provenance checks (anchors, line endings, custody)",
+      "tool": "tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py",
+      "detector_class": "shape",
+      "projection": "只验锚点、换行、custody 读侧一致性，看不见链上事件真实性与密钥持有",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_resolve_check.py、receipt_line_ending_check.py、custody_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Read-side provenance checks (anchors, line endings, custody)）",
+        "error_attribution": "失败输出由 tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 47,
+      "name": "Canon registry and dual-hash selftests",
+      "tool": "tools/canons/canon_lf_v1.py; tools/canons_check.py",
+      "detector_class": "shape",
+      "projection": "只比对 canon 字节与属性行为，看不见定义漂移的语义维度",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/canons/canon_lf_v1.py; tools/canons_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（canon_lf_v1.py、canons_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Canon registry and dual-hash selftests）",
+        "error_attribution": "失败输出由 tools/canons/canon_lf_v1.py; tools/canons_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 48,
+      "name": "Direct-push allowlist audit selftests",
+      "tool": "tools/direct_push_whitelist_check.py",
+      "detector_class": "doc",
+      "projection": "只验直推白名单审计自测，看不见白名单外绕过路径",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/direct_push_whitelist_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（direct_push_whitelist_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Direct-push allowlist audit selftests）",
+        "error_attribution": "失败输出由 tools/direct_push_whitelist_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 49,
+      "name": "Constitution text single-source check",
+      "tool": "tools/constitution_text_check.py",
+      "detector_class": "semantic",
+      "projection": "只验宪法文本 JSON 与 Markdown 渲染一致，看不见条款解释的争议",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/constitution_text_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（constitution_text_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Constitution text single-source check）",
+        "error_attribution": "失败输出由 tools/constitution_text_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 50,
+      "name": "Refutation-reversal and canary checks",
+      "tool": "tools/refutation_check.py",
+      "detector_class": "semantic",
+      "projection": "只验反证撤回收据与 canary 隔离，看不见反证理由是否充分",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/refutation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（refutation_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Refutation-reversal and canary checks）",
+        "error_attribution": "失败输出由 tools/refutation_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 51,
+      "name": "Lean axiom-pin judges and audit",
+      "tool": "tools/lean_stage_check.py; tools/lean_axiom_pin_check.py",
+      "detector_class": "shape",
+      "projection": "只验 Lean 声明类型哈希与公理集合，看不见证明正文的数学思想",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/lean_stage_check.py; tools/lean_axiom_pin_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（lean_stage_check.py、lean_axiom_pin_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Lean axiom-pin judges and audit）",
+        "error_attribution": "失败输出由 tools/lean_stage_check.py; tools/lean_axiom_pin_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 52,
+      "name": "Reopenability readings (derived, non-settling)",
+      "tool": "tools/reopenability_readings.py",
+      "detector_class": "semantic",
+      "projection": "只统计可重开性派生读数，看不见重开个案的具体理由",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/reopenability_readings.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reopenability_readings.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reopenability readings (derived, non-settling)）",
+        "error_attribution": "失败输出由 tools/reopenability_readings.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 53,
+      "name": "Gate-correlation audit (declared rho, effective n)",
+      "tool": "tools/gate_correlation_audit.py",
+      "detector_class": "semantic",
+      "projection": "只测声明子集的门间相关结构与有效门数，看不见单门覆盖空洞",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_correlation_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_correlation_audit.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-correlation audit (declared rho, effective n)）",
+        "error_attribution": "失败输出由 tools/gate_correlation_audit.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 54,
+      "name": "Residual rejection census (3x3)",
+      "tool": "tools/residual_census.py",
+      "detector_class": "semantic",
+      "projection": "只数残差分类 3x3 网格，看不见残差背后的根因",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_census.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_census.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual rejection census (3x3)）",
+        "error_attribution": "失败输出由 tools/residual_census.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 55,
+      "name": "Judge-verdict v4 tri-state check",
+      "tool": "tools/judge_verdict_check.py",
+      "detector_class": "semantic",
+      "projection": "只验判词三态语法与结构，看不见判词的语义正确性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/judge_verdict_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（judge_verdict_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Judge-verdict v4 tri-state check）",
+        "error_attribution": "失败输出由 tools/judge_verdict_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 56,
+      "name": "Registrar constellation check (dormant until >800 actors)",
+      "tool": "tools/registrar_constellation_check.py",
+      "detector_class": "semantic",
+      "projection": "只验星座登记、签名链与激活门槛，看不见休眠期后的实际共谋风险",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_constellation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_constellation_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar constellation check (dormant until >800 actors)）",
+        "error_attribution": "失败输出由 tools/registrar_constellation_check.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 57,
+      "name": "Gate-intake and status-golden check",
+      "tool": "tools/gate_intake_check.py; tools/build_status.py",
+      "detector_class": "doc",
+      "projection": "只看注册表与工作流文本和状态读数一致性，看不见门本身的检测质量与漏报率",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_intake_check.py; tools/build_status.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_intake_check.py、build_status.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-intake and status-golden check）",
+        "error_attribution": "失败输出由 tools/gate_intake_check.py; tools/build_status.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 58,
+      "name": "Halting-certificate audit",
+      "tool": "tools/halting_certificate_check.py",
+      "detector_class": "shape",
+      "projection": "只看登记、类型与期限字段的 schema 和到期边界，看不见债务是否真实解除",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/halting_certificate_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（halting_certificate_check.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Halting-certificate audit）",
+        "error_attribution": "失败输出由 tools/halting_certificate_check.py 报出，指向本步骤的具体违规项"
+      }
+    }
+  ]
+}

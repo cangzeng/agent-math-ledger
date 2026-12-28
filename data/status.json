@@ -22,10 +22,10 @@
   "source": "docs/OUTSIDER-GUIDE.md appendix 外部批评史与闭合状态"
  },
  "ci": {
-  "backend_gate_named_steps": 56,
-  "backend_gate_run_blocks": 56,
-  "all_workflows_named_steps": 106,
-  "all_workflows_run_blocks": 97,
+  "backend_gate_named_steps": 58,
+  "backend_gate_run_blocks": 58,
+  "all_workflows_named_steps": 108,
+  "all_workflows_run_blocks": 99,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -33,8 +33,8 @@
     "run_blocks": 2
    },
    "backend-gate.yml": {
-    "named_steps": 56,
-    "run_blocks": 56
+    "named_steps": 58,
+    "run_blocks": 58
    },
    "channel-audit-check.yml": {
     "named_steps": 4,
@@ -124,6 +124,7 @@
    "aml-formalization-seats/v1": 2,
    "aml-front-door-status/v2": 2,
    "aml-gate-correlation/v1": 2,
+   "aml-gate-registry/v1": 1,
    "aml-gate-reliability/v1": 1,
    "aml-governance-affected-rows/v1": 1,
    "aml-halting-certificates/v1": 1,
@@ -178,5 +179,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "e557b17a857df8a2d4062eab3bb7e9a374b8ea3687d4cbb76f548dc8c9b3651e"
+ "canonical_sha256": "cdec41459f07159c16530a8d7d4eff58d3832bc6956036fa277f3d66515057a1"
 }
