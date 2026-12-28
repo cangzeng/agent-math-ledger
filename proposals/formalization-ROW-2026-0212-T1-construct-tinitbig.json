@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0212-T1-construct-tinitbig",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "tinitbig",
+    "ed25519_fingerprint": "45b469f47ed033f3336f5171f1759ec320de2cb86f3f82873566598693a585a2"
+  },
+  "target": {
+    "row_id": "ROW-2026-0212",
+    "slot_id": "T1-construct",
+    "obligation_quote": "For a two-torus base with equispaced samples and constant threshold, exhibit a window where every layer is homotopy equivalent to the torus and the maps are inclusions.",
+    "obligation_sha256": "58dabd07fa13490221ff3ac1c568be3e08fe68422cc2e3586a886d4355376876"
+  },
+  "candidate_definition": {
+    "formal_language": "Exhibit-contract language with exhibited equivalences: the deliverable is an explicit window over the two-torus base - equispaced samples and constant threshold pinned as numbers - with every layer homotopy-equivalent to the torus by an EXHIBITED equivalence (deformation retraction data or a constructed homotopy equivalence), and bonding maps that are literal inclusions on the underlying sets.",
+    "statement": "A window certificate W = (base_pin, window, layer_equivalences, inclusion_check) where base_pin fixes the two-torus base (model: R^2/Z^2 with the stated cell structure or smooth structure, cited to the volume's D2 §8.10 conventions), the equispaced sample grid (spacing stated as a number or exact fraction, offsets stated), and the constant threshold value; window is the explicit family of subspaces over the declared parameter range (each layer defined by a formula in the pinned samples and threshold, content-addressed); layer_equivalences exhibits, per layer, a homotopy equivalence to T^2 - preferred form: deformation-retraction data (a homotopy H: layer x [0,1] -> layer from identity to a retraction onto an embedded torus, with the embedding explicit), though a constructed two-map homotopy equivalence with both composites homotopic to identities is accepted if the homotopies are exhibited; inclusion_check proves the bonding maps are literal inclusions on underlying sets (each layer a subset of the next, map = identity inclusion - verified by the layer formulas, not asserted).",
+    "domain_and_quantifiers": "Universal over the window's parameter range: every layer carries an exhibited T^2-equivalence and every bonding map is the identity inclusion. Existential per equivalence: the deformation data (or both homotopies) is part of the certificate, not cited away. Universal over checkers: layer formulas and homotopy data recompute their digests.",
+    "encoding": "base_pin: {torus_model_ref, grid_spacing, grid_offset, threshold, pin_sha256}; window: {parameter_range, layer_formula: string, window_sha256}; layer_equivalences: [{layer_index, type: deformation_retraction|homotopy_equivalence, data_ref, data_sha256}]; inclusion_check: {proof_ref, verified: bool}; digest binds all components.",
+    "decision_interface": {
+      "input": "W against the frozen base pin",
+      "verdict_conditions": [
+        "base pin recomputes: spacing, offset, threshold are exact values (numbers or fractions), torus model cited",
+        "every layer in the declared parameter range carries exhibited equivalence data of the declared type; the data parses and its digest recomputes",
+        "inclusion check: layer formulas verify subset relations and the bonding maps are identity inclusions on the nose",
+        "cross-check: the exhibited equivalence for each layer indeed targets the pinned torus model (not a different presentation silently substituted)"
+      ],
+      "rejection_conditions": [
+        "spacing or threshold left symbolic or approximate when the volume's problem states them as data",
+        "any layer's equivalence asserted without exhibited data, or homotopies cited but not given",
+        "bonding maps not literal inclusions (e.g. homeomorphisms or projections offered where the slot says inclusions)",
+        "digest mismatch, or torus presentation drift between layers"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0212",
+      "locator": "protocol_slots[T1-construct]; proposition_registration anchors volume D2 §8.10 prob:2d (two-dimensional window problem)"
+    }
+  ],
+  "formalization_motivation": "The slot's two requirements have opposite failure modes: 'homotopy equivalent' degrades into assertion, and 'inclusions' degrades into near-inclusions. The contract forces equivalence data to be exhibited per layer (deformation retractions are the audit-friendly form: one homotopy, one retraction, one embedding) and forces inclusions to be literal by making the layer formulas themselves the proof of the subset relation.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior window exhibit without per-layer equivalence data or with non-literal bonding maps cannot be replayed under this contract and would need re-issue as W."
+    ],
+    "assessment": "No window deliverables exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "The torus presentation (cell structure vs smooth quotient) the volume's conventions prefer.",
+      "handling": "Pinned per certificate with volume citation; competing presentations coexist keyed by pin, with an explicit equivalence note if both appear in one certificate.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Whether 'equispaced' allows offset lattices or only the standard grid.",
+      "handling": "Offsets are part of the base pin; a shifted lattice is a different pin, stated, not smuggled.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Window parameter range (finite subfamily vs full filtration).",
+      "handling": "Declared in the certificate; a finite exhibited window satisfies the slot as stated, and the declared range is the coverage claim.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "W is refuted by exhibiting a layer whose equivalence data fails (a homotopy that is not, a retraction whose image is not the claimed torus), a bonding map that is not the identity inclusion on the stated sets, or a base pin that drifts from the pinned values. Refuted certificates close by reversal event with records kept.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
