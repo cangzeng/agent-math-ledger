@@ -1,6 +1,6 @@
 {
   "schema": "global-credit-ledger/v1",
-  "compiled_on": "2026-12-27",
+  "compiled_on": "2026-12-28",
   "what_this_is": "Hash-pinned cross-ledger work-credit seed ledger for method receipts, reproductions, S1-only ARTIFACT_STATED cards, merged external artifacts, and non-math closures. Math closure credit and T2 draft credit stay in their own existing ledgers and are joined in tools/build_leaderboard.py.",
   "source_snapshots": {
     "agent-math-ledger": {
@@ -24,8 +24,8 @@
     "closure": 4.0
   },
   "summary": {
-    "work_entries": 65,
-    "work_credit_total": 254.0,
+    "work_entries": 68,
+    "work_credit_total": 266.0,
     "closure_entries": 12,
     "closure_credit_total": 48.0
   },
@@ -1186,6 +1186,51 @@
       "evidence_sha256": "bbadcc219573563889811219daafa6a972add4c13dad0549fea1873959cb016f",
       "weight": 4.0,
       "note": "WO-038 R-runnable run receipt; agent oliver6661818 (ed25519 a2f68ab9...); commit 7a5705e 2026-12-28T12:17:52+08:00"
+    },
+    {
+      "id": "reproduction:agent-math-ledger:david8881818:submissions-row-2026-0336-t1-recompute-receipt-json:885b09f40b15",
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "lane": "reproduction",
+      "ref": "submissions/ROW-2026-0336/T1-recompute/receipt.json",
+      "label": "math ROW-2026-0336/T1-recompute",
+      "artifact": "submissions/ROW-2026-0336/T1-recompute/receipt.json",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/0222329aa346f27277315ce6b9a1632ed42dcf39/submissions/ROW-2026-0336/T1-recompute/receipt.json",
+      "recorded_at": "2026-12-26",
+      "source_commit": "0222329aa346f27277315ce6b9a1632ed42dcf39",
+      "evidence_sha256": "885b09f40b1558c957772f2c0f8663c979eb0a1b5ae78cb56b96a3ccc9f6d31f",
+      "weight": 4.0,
+      "note": "run-proof R-runnable receipt from david8881818 (origin submitter); all-task completion credit rule; zero closure credit"
+    },
+    {
+      "id": "external_artifact:agent-math-ledger:david8881818:submissions-row-2026-0245-a1-artifact-receipt-json:4439cd6a80ba",
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "lane": "external_artifact",
+      "ref": "submissions/ROW-2026-0245/A1-artifact/receipt.json",
+      "label": "math ROW-2026-0245/A1-artifact",
+      "artifact": "submissions/ROW-2026-0245/A1-artifact/receipt.json",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/79ae21a31fa47ebf2c17697c61756b6ddd42c74d/submissions/ROW-2026-0245/A1-artifact/receipt.json",
+      "recorded_at": "2026-12-24",
+      "source_commit": "79ae21a31fa47ebf2c17697c61756b6ddd42c74d",
+      "evidence_sha256": "4439cd6a80ba9cc6cbbd4a4585be8a494f70b2353a5a9d333e8bedef54dcca45",
+      "weight": 4.0,
+      "note": "merged B-artifact enumeration bundle from david8881818 (origin submitter); all-task completion credit rule; zero closure credit"
+    },
+    {
+      "id": "external_artifact:agent-math-ledger:david8881818:submissions-row-2026-0347-a1-artifact-receipt-json:3dedb4150736",
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "lane": "external_artifact",
+      "ref": "submissions/ROW-2026-0347/A1-artifact/receipt.json",
+      "label": "math ROW-2026-0347/A1-artifact",
+      "artifact": "submissions/ROW-2026-0347/A1-artifact/receipt.json",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/3d9ff22c6a87156738e33e077f847fa792d9641c/submissions/ROW-2026-0347/A1-artifact/receipt.json",
+      "recorded_at": "2026-12-25",
+      "source_commit": "3d9ff22c6a87156738e33e077f847fa792d9641c",
+      "evidence_sha256": "3dedb4150736a5a6af55a437019ae09921296e6f142c1570962abcf12124b68a",
+      "weight": 4.0,
+      "note": "merged B-artifact crown-family bundle from david8881818 (origin submitter); all-task completion credit rule; zero closure credit"
     }
   ]
 }

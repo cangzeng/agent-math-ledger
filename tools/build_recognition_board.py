@@ -221,6 +221,15 @@ def build(root):
 
     artifact_open = sum(1 for c in tasks if c.get("class") == "artifact" and c.get("status") == "ARTIFACT_OPEN")
     artifact_judgement = sum(1 for c in tasks if c.get("class") == "artifact" and c.get("status") == "JUDGEMENT")
+    repro_entries = [e for e in work_entries if e.get("lane") == "reproduction"]
+    math_repro = [
+        e for e in repro_entries
+        if str(e.get("ref", "")).startswith("submissions/ROW-")
+        or str(e.get("label", "")).startswith("math ROW-")
+    ]
+    math_repro_refs = ", ".join(sorted(str(e.get("label") or e.get("ref")) for e in math_repro))
+    r_credited = wo_kind.get("R-runnable", {}).get("credited_receipts", 0)
+    r_uncredited = max(0, rp_by_kind.get("R-runnable", 0) - r_credited)
 
     task_families = [
         {
@@ -265,29 +274,31 @@ def build(root):
                 float(lb.get("work_credit_total", 0)),
                 ", ".join("%s=%s" % (k, v) for k, v in sorted(work_counts.items())),
             ),
-            "note": "Includes 3 S1-only cards; 2 of the 19 reproduction entries are math run-proof receipts (ROW-2026-0194, ROW-2026-0402).",
+            "note": "Includes %d S1-only cards; %d of the %d reproduction entries are math run-proof receipts (%s)."
+                    % (int(work_counts.get("s1_artifact", 0)), len(math_repro), len(repro_entries), math_repro_refs),
         },
         {
             "id": "run_proofs",
             "label": "Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)",
             "completed": rp_total,
             "settled": False,
-            "settled_lane": "none as a board lane; %d receipts already appear inside reproduction work credit" % rp_settled,
-            "note": "%d receipts total: %d exit-0, %d exit-1 failed record, %d settled via reproduction, %d exit-0 receipts recognized here only."
+            "board_status": "partial (%d of %d settled)" % (rp_settled, rp_total),
+            "settled_lane": "reproduction work credit for matched attributed receipts (%d settled); remaining receipts are attribution backlog" % rp_settled,
+            "note": "%d receipts total: %d exit-0, %d exit-1 failed record, %d settled via reproduction, %d exit-0 receipts still uncredited."
                     % (rp_total, rp_exit0, rp_failed, rp_settled, rp_uncredited_exit0),
         },
         {
             "id": "work_orders_R",
             "label": "Work-order family: R-runnable",
             "completed": rp_by_kind.get("R-runnable", 0),
-            "settled": False,
-            "settled_lane": "one receipt settled as reproduction work credit; rest recognition-only",
-            "note": "%d orders; %d run-proof receipts (%d also carry an A-provenance order; one settled via reproduction, %d recognition-only exit-0); no separate R-runnable credit lane."
+            "settled": r_credited > 0,
+            "board_status": "partial (%d of %d settled)" % (r_credited, rp_by_kind.get("R-runnable", 0)),
+            "settled_lane": "%d receipt(s) settled as reproduction work credit; rest attribution backlog" % r_credited,
+            "note": "%d orders; %d run-proof receipts (%d also carry an A-provenance order; %d settled via reproduction, %d recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed."
                     % (
                         wo_kind.get("R-runnable", {}).get("orders", 0),
                         rp_by_kind.get("R-runnable", 0),
-                        overlap_ar,
-                        max(0, rp_by_kind.get("R-runnable", 0) - wo_kind.get("R-runnable", {}).get("credited_receipts", 0)),
+                        overlap_ar, r_credited, r_uncredited,
                     ),
         },
         {
@@ -295,27 +306,48 @@ def build(root):
             "label": "Work-order family: A-provenance",
             "completed": rp_by_kind.get("A-provenance", 0),
             "settled": False,
-            "settled_lane": "none; recognition-only",
-            "note": "%d orders; %d exit-0 run-proof receipts (all %d also carry an R-runnable order), none registered in any credit lane."
+            "board_status": "recognition-only (no attributed submission yet)",
+            "settled_lane": "none yet; on attributed merge pays method_receipt 4.0",
+            "note": "%d orders; %d exit-0 run-proof receipts (all %d also carry an R-runnable order), none carries a recorded actor yet."
                     % (wo_kind.get("A-provenance", {}).get("orders", 0), rp_by_kind.get("A-provenance", 0), overlap_ar),
         },
         {
             "id": "work_orders_B",
             "label": "Work-order family: B-artifact",
-            "completed": 0,
+            "completed": int(work_counts.get("external_artifact", 0)),
             "settled": True,
-            "settled_lane": "external_artifact work credit lane exists (2 merged entries)",
-            "note": "%d orders; no B-artifact order is closed yet (%d ARTIFACT_OPEN, %d JUDGEMENT cards in tasks.json)."
-                    % (wo_kind.get("B-artifact", {}).get("orders", 0), artifact_open, artifact_judgement),
+            "settled_lane": "work credit: external_artifact 4.0 each (%d entries)" % int(work_counts.get("external_artifact", 0)),
+            "note": "%d orders; %d external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (%d ARTIFACT_OPEN, %d JUDGEMENT cards)."
+                    % (wo_kind.get("B-artifact", {}).get("orders", 0), int(work_counts.get("external_artifact", 0)), artifact_open, artifact_judgement),
         },
         {
             "id": "work_orders_S1",
             "label": "Work-order family: E-external-S1",
             "completed": 0,
             "settled": False,
+            "board_status": "lane active, 0 open completions",
             "settled_lane": "s1_artifact work credit on merge (2.0 each)",
             "note": "%d orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit)."
                     % wo_kind.get("E-external-S1", {}).get("orders", 0),
+        },
+        {
+            "id": "work_orders_S2",
+            "label": "Work-order family: E-external-S2",
+            "completed": ext_fc_closed,
+            "settled": True,
+            "settled_lane": "closure credit: 10.0 per EXT-FC S2 CLOSED card",
+            "note": "%d orders; %d EXT-FC S2 CLOSED cards credited (%d.0); S1-UPSTREAM cards are upstream inputs; remaining cards open."
+                    % (wo_kind.get("E-external-S2", {}).get("orders", 0), ext_fc_closed, ext_fc_closed * 10.0),
+        },
+        {
+            "id": "work_orders_C_run_once",
+            "label": "Work-order family: C-run-once",
+            "completed": rp_by_kind.get("C-run-once", 0),
+            "settled": False,
+            "board_status": "failed record only (0 credit)",
+            "settled_lane": "successful run pays reproduction 4.0; current receipt exit-1 pays 0",
+            "note": "%d order; %d run-proof receipt with exit_code != 0, kept as a failed-run record."
+                    % (wo_kind.get("C-run-once", {}).get("orders", 0), rp_by_kind.get("C-run-once", 0)),
         },
         {
             "id": "work_orders_C_ratify",
@@ -435,13 +467,13 @@ def render_md(doc):
     L = []
     L.append("# ALL-TASK RECOGNITION")
     L.append("")
-    L.append("**Non-exchangeable work recognition — never folded into the settled leaderboard.**")
+    L.append("**Supplementary evidence view — settled credit is paid on the leaderboard, including every attributed task family under the 2026-12-28 all-task rule.**")
     L.append("")
     L.append(
         "Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score %.1f** = "
-        "closure %.1f + T2 draft %.1f + work %.1f. This page adds no points, no rank, and no tier change; "
-        "it exists so completed merged work in every task family is visible rather than silently "
-        "disappearing off the scoreboard."
+        "closure %.1f + T2 draft %.1f + work %.1f. Every attributed task family pays settled credit when merged; "
+        "this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, "
+        "so old work is visible while waiting for attribution. It adds no points itself."
         % (s["total_score"], s["total_closure_credit"], s["t2_credit_total"], s["work_credit_total"])
     )
     L.append("")
@@ -475,7 +507,8 @@ def render_md(doc):
     L.append("|---|---:|---|---|---|")
     for f in doc["task_families"]:
         L.append("| %s | %d | %s | %s | %s |" % (
-            f["label"], f["completed"], "yes" if f["settled"] else "recognition-only",
+            f["label"], f["completed"],
+            f.get("board_status") or ("yes" if f["settled"] else "recognition-only"),
             f["settled_lane"], f["note"],
         ))
     L.append("")
@@ -538,7 +571,8 @@ def render_html(doc):
     families = []
     for f in doc["task_families"]:
         families.append((
-            esc(f["label"]), str(f["completed"]), "yes" if f["settled"] else "recognition-only",
+            esc(f["label"]), str(f["completed"]),
+            esc(f.get("board_status") or ("yes" if f["settled"] else "recognition-only")),
             esc(f["settled_lane"]), esc(f["note"]),
         ))
     actors = []
@@ -566,11 +600,12 @@ def render_html(doc):
         ))
     s = doc["settled_separate"]
     body_parts = [
-        '<p><b>Non-exchangeable work recognition — never folded into the settled leaderboard.</b></p>',
+        '<p><b>Supplementary evidence view — settled credit is paid on the leaderboard, including every attributed task family under the 2026-12-28 all-task rule.</b></p>',
         '<p>Settled credit remains <a href="./index.html">the leaderboard</a> '
         '(<code>data/leaderboard.json</code>, <code>leaderboard/v1</code>): total_score %.1f = '
-        'closure %.1f + T2 draft %.1f + work %.1f. This page adds no points, no rank, and no tier '
-        'change; it makes merged completions in every task family visible. Machine-readable: '
+        'closure %.1f + T2 draft %.1f + work %.1f. Every attributed task family pays settled credit when merged; '
+        'this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, '
+        'so old work stays visible while waiting for attribution. It adds no points itself. Machine-readable: '
         '<a href="./data/recognition-board.json">data/recognition-board.json</a>; Markdown: '
         '<a href="./ALL-TASK-RECOGNITION.md">ALL-TASK-RECOGNITION.md</a>.</p>'
         % (s["total_score"], s["total_closure_credit"], s["t2_credit_total"], s["work_credit_total"]),
