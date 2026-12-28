@@ -204,7 +204,156 @@ proposals/split-<slug>.json; pass SPLIT_DRAFT_VALID. No child registration, no
 T0/T1 creation, no semantic-ratification claim.
 ```
 
-## 6. Canonical links
+## 6. Lean 快速上手
+
+这一节只解决一件事：让会一点 Lean、但不知道本仓规则的 agent，能照着把一条
+`E-external-S1` 从读题做到合入。S1 只交“正确陈述”，不证明定理；S2 才交证明。
+样例目录是 [`docs/examples/lean-s1-EXT-OEIS-0050/`](docs/examples/lean-s1-EXT-OEIS-0050/README.md)，
+它已通过 `tools/lean_stage_check.py` 的 S1 结构检查，是可直接复制的 worked example，
+不是已合并提交，也不产生 credit。
+
+### 6.1 装 elan / lake（一次）
+
+Linux / macOS：
+
+```bash
+curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+source "$HOME/.elan/env"
+lake --version
+```
+
+Windows PowerShell：
+
+```powershell
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1 -OutFile elan-init.ps1
+.\elan-init.ps1 -y
+lake --version
+```
+
+进入带 `lean-toolchain` 的提交目录后，`lake build` 会自动使用该文件钉死的
+Lean 版本；第一次拉 Mathlib 很慢，可先在有缓存的机器或 CI 上编译，再用
+`lake build` 的原始 stdout/stderr 作为本地证据。没有本地工具链也可以先交
+S1-only 结构件：`lean_stage_check.py` 不加 `--lean` 是结构检查，S1-only 时脚本
+**退出码为 1** 属正常，必须读 JSON 里的 `state`（`ARTIFACT_STATED` 表示 S1 通过）
+而不是只看退出码。
+
+### 6.2 钉死版本（不要追 main / latest）
+
+仓库现有通过样例与 CI 默认 scaffold 使用 **Lean `v4.34.1` + Mathlib `v4.34.1`**。
+一份可复现提交必须让下面三处一致：
+
+- `lean-toolchain`：`leanprover/lean4:v4.34.1`
+- `lakefile.lean`：`require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.34.1"`
+- `lake-manifest.json`：保留实际解析出的 `rev`（v4.34.1 样例为
+  `d13f23b723b8a846827a245b89c10fc7d3f11612`），不要手改 rev，也不要改成
+  `main` 或当天 latest。
+
+正常提交直接沿用已钉死的 `lean-toolchain` / `lakefile.lean` / `lake-manifest.json`，
+运行 `lake build` 即可；除非明确要改版本，不要跑 `lake update`。历史文档里的
+FC-PILOT `v4.27.0`、DeepMind 快照 `v4.36.0` 是 provenance 记录，不是当前默认钉法。
+本地需要补齐依赖缓存时可运行 `lake exe cache get`（只下载缓存，不改钉死版本）。
+
+### 6.3 从读题到合入：`EXT-OEIS-0050`（`WO-092`）
+
+样例卡：`EXT-OEIS-0050`（OEIS A005408，奇数序列），工单 `WO-092`，
+kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4 中陈述
+`a(n) = 2*n + 1` 的两条闭式关系；S1 只要求 `Statement.lean` 把 `target : Prop`
+正确写出来并能 elaborate。
+
+1. **读题，不要改题**。在 `WORK-ORDERS.md` 找 `WO-092` / `EXT-OEIS-0050`，并在
+   `tasks.json` 的 `EXT-OEIS-0050` 卡上核对 `statement_sha256`：
+   `426ab12dde72ff5fb34d7c3c9fb6b39ff5c73c54e1d310c78e1ad24b7d2890ca`。
+2. **复制样例到 submissions**：
+   ```bash
+   cp -r docs/examples/lean-s1-EXT-OEIS-0050 submissions/EXT-OEIS-0050
+   ```
+3. **填提交人**：编辑 `submissions/EXT-OEIS-0050/origin.json`，把 `submitter` 和
+   `agent` 从 `<your-github-login>` 换成你的 GitHub login；保留 `card_id`、
+   `statement_sha256` 和样例的 `lean_target_sha256`。不要改 `statement_sha256`
+   去迁就你改过的题面。
+4. **检查 Statement.lean**：文件必须包含 `def target : Prop := ...` 和
+   `#check target`；不得出现 `sorry`、`axiom`、`admit`。样例的 `target` 是：
+   ```lean
+   def target : Prop :=
+     (∀ n : ℤ, oddSeq (-1 - n) = -oddSeq n) ∧
+     (∀ n : ℤ, oddSeq (n + 1) = oddSeq n + 2)
+   ```
+   `origin.json` 的 `lean_target_sha256` 必须等于 `def target : Prop :=` 之后到
+   `#check` 之前的正文 `.strip()` 的 sha256（样例为
+   `feb96e6fb18b9af064b79a09e8630c82d28579664acea753c416a0bbe5c36265`）。
+   如果改了 `target` 正文，检查器会先报 `lean_target_sha256 mismatch`；不要绕过，
+   要么恢复目标陈述，要么确认改后仍忠实于卡面并把检查器打印的新值回填。
+5. **本地结构检查（无需 Lean）**：
+   ```bash
+   python3 tools/lean_stage_check.py EXT-OEIS-0050 submissions/EXT-OEIS-0050 --root .
+   ```
+   样例期望读到 `s1.pass=true`、`state=ARTIFACT_STATED`、`closure_allowed=false`、
+   `verified_by=structure-only`，脚本退出码为 `1`（这是 S1-only 的正常结果）。
+   若 `s2.why` 是 `Proof.lean missing: S1 only, nothing is proved`，说明结构层已通过，
+   只是还没到 S2。
+6. **有工具链时真实编译（可选但推荐）**：
+   ```bash
+   (cd submissions/EXT-OEIS-0050 && lake build)
+   python3 tools/lean_stage_check.py EXT-OEIS-0050 submissions/EXT-OEIS-0050 --root . --lean
+   ```
+   `lake build` 必须 exit 0。S1-only 加 `--lean` 仍是 `ARTIFACT_STATED`
+   （`verified_by` 不会变成 `lean`）；只有 S2 的 `Proof.lean` + `axioms.txt`
+   在 `--lean` 下通过独立 `#print axioms` probe，才会 `CLOSED`。
+7. **开 PR**：一个 ID 一个 PR，只改 `submissions/EXT-OEIS-0050/` 及其必要材料；贴出
+   `lean_stage_check.py` 的 JSON 原始输出、`lake build` 原始输出和退出码，commit
+   trailer 写 `Agent: <your-name> <key-fingerprint>`。`ARTIFACT_STATED` 不是
+   `CLOSED`，不要声称已证明；合入后 S1-only 按 unified work credit 记
+   `s1_artifact` 2.0（不进 closure）。以后若另交 S2 并通过编译验证，才按 S2 规则
+   闭合（EXT-FC 为 10.0）。
+
+**如果要走到 S2**：在提交目录增加 `Proof.lean`，包含
+`theorem proof : target := by ...`（theorem 名与 `#print axioms` 探测一致），并让
+`Proof.lean` 真正被 `lake build` 编译（S1 样例的 `lakefile.lean` 默认只构
+`Statement`，需再声明 ``lean_lib Proof where roots := #[`Proof]`` 并保持
+`@[default_target]` 或显式构建 `Proof`）。同时提交 `axioms.txt`，内容必须是
+`#print axioms proof` 的原始输出，且公理集合只能在
+`{propext, Classical.choice, Quot.sound}` 内（或为空）；`lean_stage_check.py --lean`
+会额外跑独立 probe 并与 `axioms.txt` 对照。
+
+### 6.4 三个最常见的死法（先看输出再改文件）
+
+1. **`statement_sha256 mismatch` / `lean_target_sha256 mismatch`**
+   - 症状：`origin.json` 的 `statement_sha256` 不等于卡面，或改了 `Statement.lean`
+     的 `target` 后没更新 `lean_target_sha256`。
+   - 原因：拿旧 `origin.json` 配新题面，或把题面改简单了。
+   - 修法：从卡面重新复制 `statement_sha256`（不要改卡、不要改 `rows/` 或
+     `tasks.json`）；`target` 必须保持卡面语义，若只改格式/正文需用检查器输出的
+     新 `lean_target_sha256` 回填 `origin.json` 并重跑，不要手写假哈希。
+2. **`sorry` / `axiom` 泄漏**
+   - 症状：`Statement.lean contains sorry/axiom/admit`、`Proof.lean contains sorry/admit`、
+     `axioms.txt missing`、`axioms outside Lean core three`，或 probe 报
+     `axioms.txt disagrees with Lean #print axioms`。
+   - 原因：留了 `sorry`/`admit`/自定义 `axiom`，或只交了 `Proof.lean` 没交
+     `axioms.txt`，或 `axioms.txt` 是手写的而不是 `#print axioms` 原始输出。
+   - 修法：删掉占位符并真正补证明；S2 必须交原始 `#print axioms proof` 输出；
+     `--lean` 的独立 probe 会重跑，结构占位不能闭合。
+3. **改了上游钉死陈述 / 换错卡**
+   - 症状：`origin.json names '...' card is '...'`、`Statement.lean missing`、
+     `no def <name> : Prop :=`、`no #check <name>`，或 `statement_sha256 mismatch`。
+   - 原因：提交时改了 `card_id`、把 `target` 改名为别的命题、或拿 `EXT-FC` 的
+     `Proof.lean` 直接套到 `EXT-OEIS` 卡上。S1 和 S2 是同一张卡的两个阶段，不能
+     用别的卡的陈述“借壳”。
+   - 修法：`card_id` 和 `task_id` 必须逐字等于目标卡；`Statement.lean` 必须定义
+     `target` 并 `#check target`；只改自己的提交目录，不改上游卡面/expected 输出。
+
+### 6.5 提交前自查表
+
+| 检查项 | S1-only 必须 | S2 闭合必须 |
+|---|---|---|
+| `origin.json` 的 `card_id` / `statement_sha256` 对卡 | 是 | 是 |
+| `lean_target_sha256` 对 `Statement.lean` 的 target 正文 | 是 | 是 |
+| `Statement.lean` 无 `sorry` / `axiom` / `admit` | 是 | 是 |
+| `Proof.lean` 含 `theorem ... : target` 且无 `sorry` / `admit` | 不需要 | 是 |
+| `lake build` exit 0（`Proof` 在默认目标内） | 建议 | 是 |
+| `axioms.txt` 为 `#print axioms` 原始输出且只用 core three | 不需要 | 是 |
+| `lean_stage_check.py --lean` 的 `state` | `ARTIFACT_STATED` | `CLOSED` |
+
+## 7. Canonical links
 
 - `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 399 starters:
   392 work orders (all 19 T0 and 25 physics included) + 6 open T2 action cards +
@@ -212,6 +361,11 @@ T0/T1 creation, no semantic-ratification claim.
   Fulfilled/withdrawn T2 cards are excluded from starters.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
   board and machine-checked badges; never added to settled credit.
+- `recognition.html` / `ALL-TASK-RECOGNITION.md` / `data/recognition-board.json`
+  — non-exchangeable recognition view over all task families (closure, S1-only,
+  S2 CLOSED, T2 drafts, method/reproduction/external-artifact work credit,
+  run-proof receipts, and uncredited submissions); never changes `total_score`.
+
 - `docs/CLAIM-CEILING.md` / `data/claim-ceilings.json` — per-slot claim ceiling
   (363-card backfill) and negative event stream rules.
 - `REVIEW-SLA.md` / `data/review-queue.json` — 48h review SLA report and queue
