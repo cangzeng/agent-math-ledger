@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-28T07:04:15Z",
+  "captured_at": "2026-12-28T17:52:55Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "22ea58df7355389aa19d3f6003eb540547a7136c",
-      "head_committed_at": "2026-12-28T06:40:25Z",
+      "head_sha": "ddecf8f1f11188f08ec7f95e303e77de736bd466",
+      "head_committed_at": "2026-12-28T13:13:40Z",
       "open_prs": [
         {
           "number": 129,
@@ -148,44 +148,24 @@
           ]
         },
         {
-          "number": 195,
-          "title": "math: ROW-2026-0304 S01 1e8-step megacheckpoint (CP-2 marginal_10x, 2026-12-28)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/195",
-          "author": "david8881818",
+          "number": 207,
+          "title": "T2-ACT-ROW-2026-0209-C2: counterexample certificate research-definition draft (DRAFT_VALID)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/207",
+          "author": "oliver6661818",
           "is_draft": false,
           "state": "open",
           "mergeable": "MERGEABLE",
-          "merge_state": "UNSTABLE",
-          "head_sha": "b90c76a20257ff14f9ccf49684431d97deb18cd5",
-          "created_at": "2026-12-28T04:40:24Z",
-          "updated_at": "2026-12-28T05:15:11Z",
-          "labels": [
-            "human-queue"
-          ],
+          "merge_state": "CLEAN",
+          "head_sha": "ded1ebad9768f3b189c39c6572ed4c6aea247db7",
+          "created_at": "2026-12-28T10:57:29Z",
+          "updated_at": "2026-12-28T10:57:29Z",
+          "labels": [],
           "files": [
-            "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/METHOD.md",
-            "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/checkpoint-S01-mega.json",
-            "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/judge.json",
-            "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/origin.json"
+            "proposals/formalization-ROW-2026-0209-C2-pruefer-torsion-cycle-draft.json"
           ],
           "checks": [
             {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "method-gate",
-              "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
+              "name": "draft-shape",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -194,13 +174,34 @@
             {
               "app": "github-actions",
               "status": "COMPLETED",
-              "conclusion": "FAILURE"
-            },
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 213,
+          "title": "front-door v3: build_status --published-reading aligns with published-readings manifest (tinitbig)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/213",
+          "author": "tinitbig",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "e9dd6823fa49af381b8d104bc6a728e840f6998c",
+          "created_at": "2026-12-28T12:54:01Z",
+          "updated_at": "2026-12-28T12:54:01Z",
+          "labels": [],
+          "files": [
+            "tools/build_status.py"
+          ],
+          "checks": [
             {
-              "app": "github-actions",
+              "name": "gate",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
-            },
+            }
+          ],
+          "check_suites": [
             {
               "app": "github-actions",
               "status": "COMPLETED",
@@ -209,50 +210,36 @@
           ]
         },
         {
-          "number": 201,
-          "title": "feat: register 0209 split children C1 (T0) and C2 (T2)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/201",
-          "author": "cangzeng",
+          "number": 214,
+          "title": "first-comment SOP + reply card: outreach craft to tool (tinitbig)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/214",
+          "author": "tinitbig",
           "is_draft": false,
           "state": "open",
-          "mergeable": "CONFLICTING",
-          "merge_state": "DIRTY",
-          "head_sha": "91e5be93335eddeb066d1071fc6eac2c7aca0c5f",
-          "created_at": "2026-12-28T07:01:41Z",
-          "updated_at": "2026-12-28T07:01:41Z",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "817c1ab7b37ac7d8e23fe114fa355f82f6370cf9",
+          "created_at": "2026-12-28T13:03:46Z",
+          "updated_at": "2026-12-28T13:03:46Z",
           "labels": [],
           "files": [
-            ".github/workflows/backend-gate.yml",
-            "AGENTS.md",
             "EXTERNAL-AGENT-START.md",
-            "README.md",
-            "T2-ACTIONS.md",
-            "WORK-ORDER-STARTERS.md",
-            "WORK-ORDERS.md",
-            "data/admissibility-audit.json",
-            "data/claim-ceilings.json",
-            "data/exception-snapshot-input.json",
-            "data/exception-snapshot.json",
-            "data/published-readings.json",
-            "data/run-proof.json",
-            "data/t2-actions.json",
-            "data/work-order-starters.json",
-            "data/work-orders.json",
-            "docs/EXCEPTION-SNAPSHOT.md",
-            "docs/REGISTRATION-2026-12-28-0209-CHILDREN.md",
-            "docs/T2-TRIAGE-2026-12-25.md",
-            "docs/TASK-SPLIT-PROPOSALS.md",
-            "feed/index.json",
-            "feed/math.json",
-            "feed/on-the-table.csv",
-            "rows/ROW-2026-0209.json",
-            "tasks.json",
-            "tools/build_starters.py",
-            "tools/t2_actions.py",
-            "tools/work_orders.py"
+            "docs/REPLY-CARD.md"
           ],
-          "checks": [],
-          "check_suites": []
+          "checks": [
+            {
+              "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
         }
       ],
       "open_issues": [
@@ -354,86 +341,23 @@
     "physics": {
       "repo": "cangzeng/agent-physics-ledger",
       "default_branch": "main",
-      "head_sha": "7e870178043020df73dec6f4c66f50cee2449893",
-      "head_committed_at": "2026-12-27T13:40:50Z",
-      "open_prs": [
-        {
-          "number": 32,
-          "title": "phy: close PHY-0060 via independent external reproduction (2026-12-28)",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/32",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "c1b7cbfe6af86b803dc49ec82ccb5e31c7267e50",
-          "created_at": "2026-12-28T04:29:47Z",
-          "updated_at": "2026-12-28T04:29:47Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0060-EXTERNAL-2026-12-28-david8881818.md",
-            "rows/PHY-0060.json"
-          ],
-          "checks": [],
-          "check_suites": []
-        },
-        {
-          "number": 33,
-          "title": "phy: close PHY-0076 SG3 (CAPD pendulum s2(t=2) interval Taylor, 2026-12-28)",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/33",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "c3d4971124cc2816e2709a74b18a60020544d0a3",
-          "created_at": "2026-12-28T04:43:21Z",
-          "updated_at": "2026-12-28T04:43:21Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0076-SG3-CLOSURE-2026-12-28-david8881818.md",
-            "rows/PHY-0076.json"
-          ],
-          "checks": [],
-          "check_suites": []
-        }
-      ],
+      "head_sha": "3378bbefe88584adbf13a6fcbccaf7b9738a6c3f",
+      "head_committed_at": "2026-12-28T12:11:59Z",
+      "open_prs": [],
       "open_issues": []
     },
     "falsification": {
       "repo": "cangzeng/falsification-ledger",
       "default_branch": "main",
-      "head_sha": "12ccc305ae05f2eb6f65c541932a597d9598f2df",
-      "head_committed_at": "2026-12-27T13:42:17Z",
-      "open_prs": [
-        {
-          "number": 29,
-          "title": "fal: FAL-0030 threshold/probe receipt on clean 2026-12-28 snapshots",
-          "url": "https://github.com/cangzeng/falsification-ledger/pull/29",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "4aa81b4a4cac5def68751d8bc654faabb4de83b9",
-          "created_at": "2026-12-28T04:28:18Z",
-          "updated_at": "2026-12-28T04:28:18Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-FAL-0030-LEDGER-PROBE-2026-12-28.md",
-            "receipts/FAL-0030-threshold-recompute-2026-12-28.json",
-            "rows/FAL-0030.json"
-          ],
-          "checks": [],
-          "check_suites": []
-        }
-      ],
+      "head_sha": "ab56fc69460b8a91154b0a02efd4e052d9fa48b3",
+      "head_committed_at": "2026-12-28T12:13:42Z",
+      "open_prs": [],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "91e5be93335eddeb066d1071fc6eac2c7aca0c5f",
+    "head_sha": "ddecf8f1f11188f08ec7f95e303e77de736bd466",
     "rows_count": 430,
     "rows_digest": "12bd0b6b52bfb2050612fb4bf4f45e57f782b77597aaece926a862e3c13caee1",
     "backlog": {
@@ -568,6 +492,42 @@
         "draft_id": "B1-prime",
         "name": "B1′: Schur S(6) — target 538",
         "status": "draft",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/REJECTED-D1-muon-g-2.json",
+        "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
+        "draft_status": "REJECTED_DRAFT",
+        "draft_id": "D1",
+        "name": "D1: muon g-2 5σ anomaly / new-physics target",
+        "status": "rejected",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0130.v2.json",
+        "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0131.v2.json",
+        "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+        "status": "archived",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/ROW-2026-0132.v2.json",
+        "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+        "status": "archived",
         "matched_rows": []
       },
       {
@@ -838,42 +798,6 @@
         "draft_id": "",
         "name": "",
         "status": "other",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/REJECTED-D1-muon-g-2.json",
-        "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
-        "draft_status": "REJECTED_DRAFT",
-        "draft_id": "D1",
-        "name": "D1: muon g-2 5σ anomaly / new-physics target",
-        "status": "rejected",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0130.v2.json",
-        "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
-        "status": "archived",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0131.v2.json",
-        "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
-        "status": "archived",
-        "matched_rows": []
-      },
-      {
-        "path": "proposals/ROW-2026-0132.v2.json",
-        "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
-        "draft_status": "",
-        "draft_id": "",
-        "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
-        "status": "archived",
         "matched_rows": []
       },
       {

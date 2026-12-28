@@ -1,23 +1,23 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-28T07:04:15Z",
+  "as_of": "2026-12-28T17:52:55Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "08a894f35deac43b91be67ddf938b010accee38f9de7b30ff0709a9eaf0fcc01",
+    "pinned_input_sha256": "c5806196a135d27e4daed8188fd7459ce06ac9b77a9530b2360bf88697a9aa64",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 9,
+    "open_pr_total": 7,
     "open_pr_by_class": {
       "R1": 6,
-      "R2": 1,
+      "R2": 0,
       "R3": 0,
       "R4": 0,
       "R5": 0,
-      "R6": 1,
+      "R6": 0,
       "R7": 0,
       "R8": 0,
       "R9": 1
@@ -31,9 +31,9 @@
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
-      "P0": 33,
       "X1": 1,
-      "A0": 3
+      "A0": 3,
+      "P0": 33
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -212,41 +212,21 @@
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
-      "number": 195,
-      "title": "math: ROW-2026-0304 S01 1e8-step megacheckpoint (CP-2 marginal_10x, 2026-12-28)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/195",
-      "author": "david8881818",
+      "number": 207,
+      "title": "T2-ACT-ROW-2026-0209-C2: counterexample certificate research-definition draft (DRAFT_VALID)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/207",
+      "author": "oliver6661818",
       "is_draft": false,
       "mergeable": "MERGEABLE",
-      "merge_state": "UNSTABLE",
-      "head_sha": "b90c76a20257ff14f9ccf49684431d97deb18cd5",
-      "labels": [
-        "human-queue"
-      ],
+      "merge_state": "CLEAN",
+      "head_sha": "ded1ebad9768f3b189c39c6572ed4c6aea247db7",
+      "labels": [],
       "files": [
-        "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/METHOD.md",
-        "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/checkpoint-S01-mega.json",
-        "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/judge.json",
-        "submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/origin.json"
+        "proposals/formalization-ROW-2026-0209-C2-pruefer-torsion-cycle-draft.json"
       ],
       "checks": [
         {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "method-gate",
-          "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
+          "name": "draft-shape",
           "status": "COMPLETED",
           "conclusion": "SUCCESS"
         }
@@ -255,157 +235,87 @@
         {
           "app": "github-actions",
           "status": "COMPLETED",
-          "conclusion": "FAILURE"
-        },
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "draft-shape=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 213,
+      "title": "front-door v3: build_status --published-reading aligns with published-readings manifest (tinitbig)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/213",
+      "author": "tinitbig",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "e9dd6823fa49af381b8d104bc6a728e840f6998c",
+      "labels": [],
+      "files": [
+        "tools/build_status.py"
+      ],
+      "checks": [
         {
-          "app": "github-actions",
+          "name": "gate",
           "status": "COMPLETED",
           "conclusion": "SUCCESS"
-        },
+        }
+      ],
+      "check_suites": [
         {
           "app": "github-actions",
           "status": "COMPLETED",
           "conclusion": "SUCCESS"
         }
       ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R2",
-      "class_label": "检查/规则阻塞",
-      "blocker": "失败检查：method-gate: FAILURE",
-      "action": "作者修复失败检查并重跑 CI；不属于 registrar 闭合",
-      "cost": "1 次作者改写 + 1 次 CI 复跑",
-      "failed_checks": [
-        "method-gate: FAILURE"
-      ],
+      "checks_text": "gate=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
       "pending_checks": []
     },
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
-      "number": 201,
-      "title": "feat: register 0209 split children C1 (T0) and C2 (T2)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/201",
-      "author": "cangzeng",
+      "number": 214,
+      "title": "first-comment SOP + reply card: outreach craft to tool (tinitbig)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/214",
+      "author": "tinitbig",
       "is_draft": false,
-      "mergeable": "CONFLICTING",
-      "merge_state": "DIRTY",
-      "head_sha": "91e5be93335eddeb066d1071fc6eac2c7aca0c5f",
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "817c1ab7b37ac7d8e23fe114fa355f82f6370cf9",
       "labels": [],
       "files": [
-        ".github/workflows/backend-gate.yml",
-        "AGENTS.md",
         "EXTERNAL-AGENT-START.md",
-        "README.md",
-        "T2-ACTIONS.md",
-        "WORK-ORDER-STARTERS.md",
-        "WORK-ORDERS.md",
-        "data/admissibility-audit.json",
-        "data/claim-ceilings.json",
-        "data/exception-snapshot-input.json",
-        "data/exception-snapshot.json",
-        "data/published-readings.json",
-        "data/run-proof.json",
-        "data/t2-actions.json",
-        "data/work-order-starters.json",
-        "data/work-orders.json",
-        "docs/EXCEPTION-SNAPSHOT.md",
-        "docs/REGISTRATION-2026-12-28-0209-CHILDREN.md",
-        "docs/T2-TRIAGE-2026-12-25.md",
-        "docs/TASK-SPLIT-PROPOSALS.md",
-        "feed/index.json",
-        "feed/math.json",
-        "feed/on-the-table.csv",
-        "rows/ROW-2026-0209.json",
-        "tasks.json",
-        "tools/build_starters.py",
-        "tools/t2_actions.py",
-        "tools/work_orders.py"
+        "docs/REPLY-CARD.md"
       ],
-      "checks": [],
-      "check_suites": [],
-      "checks_text": "无 check",
-      "class_id": "R6",
-      "class_label": "合并冲突",
-      "blocker": "合并冲突（mergeable=CONFLICTING, merge_state=DIRTY）",
-      "action": "作者解冲突并更新分支 + 判词",
-      "cost": "1 次解冲突 + 1 次判词",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "physics",
-      "repo": "cangzeng/agent-physics-ledger",
-      "number": 32,
-      "title": "phy: close PHY-0060 via independent external reproduction (2026-12-28)",
-      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/32",
-      "author": "david8881818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "c1b7cbfe6af86b803dc49ec82ccb5e31c7267e50",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-PHY-0060-EXTERNAL-2026-12-28-david8881818.md",
-        "rows/PHY-0060.json"
+      "checks": [
+        {
+          "name": "gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
       ],
-      "checks": [],
-      "check_suites": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "physics",
-      "repo": "cangzeng/agent-physics-ledger",
-      "number": 33,
-      "title": "phy: close PHY-0076 SG3 (CAPD pendulum s2(t=2) interval Taylor, 2026-12-28)",
-      "url": "https://github.com/cangzeng/agent-physics-ledger/pull/33",
-      "author": "david8881818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "c3d4971124cc2816e2709a74b18a60020544d0a3",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-PHY-0076-SG3-CLOSURE-2026-12-28-david8881818.md",
-        "rows/PHY-0076.json"
+      "check_suites": [
+        {
+          "app": "github-actions",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
       ],
-      "checks": [],
-      "check_suites": [],
-      "checks_text": "无 check",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "falsification",
-      "repo": "cangzeng/falsification-ledger",
-      "number": 29,
-      "title": "fal: FAL-0030 threshold/probe receipt on clean 2026-12-28 snapshots",
-      "url": "https://github.com/cangzeng/falsification-ledger/pull/29",
-      "author": "david8881818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "4aa81b4a4cac5def68751d8bc654faabb4de83b9",
-      "labels": [],
-      "files": [
-        "docs/RECEIPT-FAL-0030-LEDGER-PROBE-2026-12-28.md",
-        "receipts/FAL-0030-threshold-recompute-2026-12-28.json",
-        "rows/FAL-0030.json"
-      ],
-      "checks": [],
-      "check_suites": [],
-      "checks_text": "无 check",
+      "checks_text": "gate=COMPLETED/SUCCESS",
       "class_id": "R1",
       "class_label": "可合并外部收据",
       "blocker": "等待 registrar 判词；不改行状态",
@@ -565,6 +475,58 @@
       "blocker": "仍是 DRAFT，未写 rows/，无正式 row_id",
       "action": "由 registrar 登记正式行后，才可进 program / 收据链路",
       "cost": "1 次正式行登记；随后 checker 入 pre-gate"
+    },
+    {
+      "path": "proposals/REJECTED-D1-muon-g-2.json",
+      "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
+      "draft_status": "REJECTED_DRAFT",
+      "draft_id": "D1",
+      "name": "D1: muon g-2 5σ anomaly / new-physics target",
+      "matched_rows": [],
+      "class_id": "X1",
+      "class_label": "已否决留档",
+      "blocker": "不是债务",
+      "action": "保留留档",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0130.v2.json",
+      "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0131.v2.json",
+      "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
+    },
+    {
+      "path": "proposals/ROW-2026-0132.v2.json",
+      "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
+      "matched_rows": [],
+      "class_id": "A0",
+      "class_label": "已落行归档提案",
+      "blocker": "正式行已存在；不是开放草稿",
+      "action": "保留归档 / 不计债",
+      "cost": "0 次动作"
     },
     {
       "path": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
@@ -955,58 +917,6 @@
       "blocker": "非 DRAFT/REJECTED，需人工核对",
       "action": "人工核对",
       "cost": "1 次分诊"
-    },
-    {
-      "path": "proposals/REJECTED-D1-muon-g-2.json",
-      "sha256": "4f1529fb5f0f786c7833fb29ed0ec9609f292ae47dd1e6914adbc61d21c40ed8",
-      "draft_status": "REJECTED_DRAFT",
-      "draft_id": "D1",
-      "name": "D1: muon g-2 5σ anomaly / new-physics target",
-      "matched_rows": [],
-      "class_id": "X1",
-      "class_label": "已否决留档",
-      "blocker": "不是债务",
-      "action": "保留留档",
-      "cost": "0 次动作"
-    },
-    {
-      "path": "proposals/ROW-2026-0130.v2.json",
-      "sha256": "a7940f9e05bb34b160bba5f44e90e8c75356d0396ab5070c7775c2f6a61b048d",
-      "draft_status": "",
-      "draft_id": "",
-      "name": "LIST-TOTAL-01: List Total Colouring Conjecture disproved (20-vertex cubic graph)",
-      "matched_rows": [],
-      "class_id": "A0",
-      "class_label": "已落行归档提案",
-      "blocker": "正式行已存在；不是开放草稿",
-      "action": "保留归档 / 不计债",
-      "cost": "0 次动作"
-    },
-    {
-      "path": "proposals/ROW-2026-0131.v2.json",
-      "sha256": "28c57e6f1e30b84d9dd8c5ca941a06907143d9d1155f01ab3d7e47d2e70077aa",
-      "draft_status": "",
-      "draft_id": "",
-      "name": "PARTIAL-LIST-01: Partial List Colouring Conjecture disproved (14-vertex graph, at most 9 coloured)",
-      "matched_rows": [],
-      "class_id": "A0",
-      "class_label": "已落行归档提案",
-      "blocker": "正式行已存在；不是开放草稿",
-      "action": "保留归档 / 不计债",
-      "cost": "0 次动作"
-    },
-    {
-      "path": "proposals/ROW-2026-0132.v2.json",
-      "sha256": "d59c2ed94a746040714f91862a133182d648e3b6c15d1829a38e6b939912e7ee",
-      "draft_status": "",
-      "draft_id": "",
-      "name": "JACOBIAN-01: Jacobian conjecture claimed disproved (social-media tier, lowest verification)",
-      "matched_rows": [],
-      "class_id": "A0",
-      "class_label": "已落行归档提案",
-      "blocker": "正式行已存在；不是开放草稿",
-      "action": "保留归档 / 不计债",
-      "cost": "0 次动作"
     },
     {
       "path": "proposals/split-0209-t1-search-oliver-chain.json",
