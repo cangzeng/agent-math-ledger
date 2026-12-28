@@ -21,8 +21,12 @@ state_transition in rows/:
 
 Run:
   python tools/refutation_check.py --root . --rows rows
+  python tools/refutation_check.py --root . --rows rows --json
   python tools/refutation_check.py --selftest
   python tools/refutation_check.py --poison
+
+The structured checker result carries `scope`, naming the model family over
+which this refutation audit verdict is decidable.
 """
 import argparse
 import contextlib
@@ -41,6 +45,12 @@ POLICY_REL = "data/refutation-policy.json"
 CHECKER_REL = "checker/check_register_v03.py"
 LEADERBOARD_REL = "data/leaderboard.json"
 POLICY_SCHEMA = "aml-refutation-policy/v2"
+CHECK_SCHEMA = "aml-refutation-check/v1"
+REFUTATION_VERDICT_SCOPE = (
+    "decidable over refutation-reversal and canary-isolation audit model family "
+    "(R1-R4 payload, anti-farming, flag travel, canary isolation); "
+    "claims contracted to certificate scope"
+)
 
 
 def repo_root():
@@ -210,7 +220,8 @@ def audit_rows(root, rows_dir, policy, checker):
             if policy.get("canary", {}).get("credit_eligible") is not False:
                 errors.append("%s: canary credit_eligible policy not false" % rid)
     return {"errors": errors, "reversals": reversals, "canaries": canaries,
-            "canary_resolved": resolved, "rows": len(list(rows_dir.glob("*.json")))}
+            "canary_resolved": resolved, "rows": len(list(rows_dir.glob("*.json"))),
+            "scope": REFUTATION_VERDICT_SCOPE}
 
 
 def audit_leaderboard(root, policy, expected_resolved):
@@ -289,12 +300,20 @@ def audit_leaderboard(root, policy, expected_resolved):
     return errors
 
 
-def run_repo(root, rows_dir=None):
+def run_repo(root, rows_dir=None, as_json=False):
     root = Path(root)
     rows_dir = Path(rows_dir) if rows_dir else root / "rows"
     policy_path = root / POLICY_REL
     if not policy_path.exists():
-        print("REFUTATION CHECK FAIL: missing %s" % POLICY_REL)
+        if as_json:
+            print(json.dumps({
+                "schema": CHECK_SCHEMA,
+                "status": "FAIL",
+                "scope": REFUTATION_VERDICT_SCOPE,
+                "errors": ["missing %s" % POLICY_REL],
+            }, ensure_ascii=False, indent=2))
+        else:
+            print("REFUTATION CHECK FAIL: missing %s" % POLICY_REL)
         return 1
     policy = load_json(policy_path)
     errors = validate_policy(policy)
@@ -302,6 +321,20 @@ def run_repo(root, rows_dir=None):
     res = audit_rows(root, rows_dir, policy, checker)
     errors.extend(res["errors"])
     errors.extend(audit_leaderboard(root, policy, res["canary_resolved"]))
+    result = {
+        "schema": CHECK_SCHEMA,
+        "status": "FAIL" if errors else "PASS",
+        "policy": policy.get("schema"),
+        "scope": REFUTATION_VERDICT_SCOPE,
+        "rows": res["rows"],
+        "reversals": res["reversals"],
+        "canaries": res["canaries"],
+        "canary_resolved": res["canary_resolved"],
+        "errors": errors,
+    }
+    if as_json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 1 if errors else 0
     if errors:
         for err in errors:
             print("REFUTATION CHECK FAIL: %s" % err)
@@ -507,6 +540,9 @@ def selftest():
         (root / LEADERBOARD_REL).write_text(json.dumps(lb), encoding="utf-8")
         errs_ok = audit_leaderboard(root, policy, 1)
         check_case("leaderboard canary counter matches", not errs_ok)
+        scope_res = audit_rows(root, root / "rows", policy, checker)
+        check_case("refutation verdict carries scope",
+                   scope_res.get("scope") == REFUTATION_VERDICT_SCOPE)
         lb_bad = copy.deepcopy(lb)
         lb_bad["canary_resolved"] = 0
         lb_bad["rows"][0]["row_ids"] = [canary["row_id"]]
@@ -546,12 +582,14 @@ def main():
     ap = argparse.ArgumentParser(description="audit refutation reversals and canary isolation")
     ap.add_argument("--root", default=str(repo_root()))
     ap.add_argument("--rows", default=None)
+    ap.add_argument("--json", action="store_true",
+                    help="emit the aml-refutation-check/v1 JSON result with scope")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--poison", action="store_true")
     args = ap.parse_args()
     if args.selftest or args.poison:
         return selftest()
-    return run_repo(args.root, args.rows)
+    return run_repo(args.root, args.rows, as_json=args.json)
 
 
 if __name__ == "__main__":

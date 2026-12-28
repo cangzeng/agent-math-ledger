@@ -1,0 +1,83 @@
+{
+  "schema": "aml-halting-certificates/v1",
+  "scope_note": "Curated register for unresolved debt that is currently waiting or blocked. It is not the work-order inventory: work orders are supply and are not converted into debt by bulk. Closed items are retained only when closed_at is recorded.",
+  "items": [
+    {
+      "target_id": "PR-195",
+      "target_kind": "pull_request",
+      "repo": "cangzeng/agent-math-ledger",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/195",
+      "observed_state": "waiting_author",
+      "channel": "type_II_obstruction",
+      "bound": null,
+      "obstruction": {
+        "object": "author must update submissions/ROW-2026-0304/method-costas-s01-megacheckpoint/METHOD.md from aml-method-receipt/v2 to v3, rerun tools/method_gate.py --run --write-judge, and update judge.json",
+        "owner": "david8881818",
+        "unblock_condition": "PR #195 carries a valid aml-method-receipt/v3 METHOD.md and matching judge.json; human-queue is removed only after method-gate is green"
+      },
+      "scope": "ROW-2026-0304 S01 method receipt judgement in cangzeng/agent-math-ledger PR #195 (human-queue)",
+      "downgrade": "keep PR open; do not merge the v2 receipt under the v3 rule",
+      "classification": "todo",
+      "negative_closure": "none",
+      "rupture": null
+    },
+    {
+      "target_id": "ISSUE-94",
+      "target_kind": "issue",
+      "repo": "cangzeng/agent-math-ledger",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/94",
+      "observed_state": "waiting_window",
+      "channel": "type_I_height_bound",
+      "bound": {
+        "deadline": "2026-12-29T16:56:00+08:00",
+        "max_steps": null,
+        "renew_by": null,
+        "trigger": "48h observation window recorded in docs/BOUNTY-T2-DATA-2026-12-25.md"
+      },
+      "obstruction": null,
+      "scope": "T2 data bounty ROW-2026-0196/T1-recompute observation window and issue #94",
+      "downgrade": "after the deadline, reclassify or close the bounty; do not leave it as an open waiting card",
+      "classification": "todo",
+      "negative_closure": "none",
+      "rupture": null
+    },
+    {
+      "target_id": "ANCHOR-REGISTRAR-ACTIONS-2026-12-28",
+      "target_kind": "local_queue",
+      "source_ref": "data/registrar-actions.anchor-set.json#batch=registrar-actions-2026-12-28",
+      "observed_state": "waiting_heartbeat",
+      "channel": "type_I_height_bound",
+      "bound": {
+        "deadline": "2026-12-30T10:50:35+08:00",
+        "max_steps": null,
+        "renew_by": "2026-12-29T22:52:11+08:00",
+        "trigger": "48h timelock with 36h heartbeat; last heartbeat 2026-12-28T10:52:11+08:00"
+      },
+      "obstruction": null,
+      "scope": "local .anchor queue batch registrar-actions-2026-12-28 (anchor-set only; no chain broadcast)",
+      "downgrade": "renew the heartbeat before renew_by or drop the queued batch before broadcast",
+      "classification": "todo",
+      "negative_closure": "none",
+      "rupture": null
+    },
+    {
+      "target_id": "EXT-02",
+      "target_kind": "pull_request",
+      "repo": "cangzeng/agent-scale-rehearsal",
+      "url": "https://github.com/cangzeng/agent-scale-rehearsal/pull/1",
+      "observed_state": "draft",
+      "channel": "type_II_obstruction",
+      "bound": null,
+      "obstruction": {
+        "object": "DRAFT extension 02 partition-survival has measured=null, no sim/ code, and no freeze receipt",
+        "owner": "EXT-02 lane / registrar",
+        "unblock_condition": "complete measured fields, add sim/ code, review, then freeze; v1.0 files stay byte-identical until then"
+      },
+      "scope": "agent-scale-rehearsal PR #1 (draft/ext-02-partition-survival, ae71bec) extension-only preregistration",
+      "downgrade": "keep parked as draft; exclude from the 12-30 broadcast shelf until measured fields and freeze exist",
+      "classification": "todo",
+      "negative_closure": "none",
+      "rupture": null
+    }
+  ]
+}
