@@ -1,0 +1,127 @@
+name: submission-selfcheck
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "Submission lane to validate"
+        required: true
+        type: choice
+        options:
+          - t2_data
+          - formalization
+          - split
+          - run_receipt
+        default: t2_data
+      card:
+        description: "T2 card id for t2_data lane, e.g. ROW-2026-0209/C2-counterexample-certificate-verifier"
+        required: false
+        default: ""
+      path:
+        description: "Repo-relative manifest/proposal path (required for formalization and split; optional override for t2_data)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout upstream tools from main
+        uses: actions/checkout@v4
+        with:
+          repository: cangzeng/agent-math-ledger
+          ref: main
+          path: .
+
+      - name: Checkout submission ref
+        uses: actions/checkout@v4
+        with:
+          path: _sub
+          fetch-depth: 0
+
+      - name: Overlay changed submission files
+        id: overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C _sub fetch --no-tags https://github.com/cangzeng/agent-math-ledger.git main:refs/remotes/upstream/main
+          BASE="$(git -C _sub merge-base refs/remotes/upstream/main HEAD)"
+          mapfile -d '' -t FILES < <(git -C _sub diff --name-only -z --diff-filter=ACMR "$BASE" HEAD -- submissions proposals)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "No changed files under submissions/ or proposals/ on this ref; selfcheck skipped."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Changed files on this ref:"
+          printf '  %s\n' "${FILES[@]}"
+          for f in "${FILES[@]}"; do
+            case "$f" in
+              ../*|/*|*'..'*) echo "Refusing unsafe path: $f" >&2; exit 1 ;;
+              submissions/*|proposals/*) ;;
+              *) echo "Refusing path outside submissions/ or proposals/: $f" >&2; exit 1 ;;
+            esac
+            mkdir -p "$(dirname "$f")"
+            cp "_sub/$f" "$f"
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "Only files changed on this ref are overlaid; other submissions/proposals stay at upstream main."
+
+      - name: Validate changed submission files
+        if: steps.overlay.outputs.changed == 'true'
+        shell: bash
+        env:
+          INPUT_LANE: ${{ inputs.lane }}
+          INPUT_CARD: ${{ inputs.card }}
+          INPUT_PATH: ${{ inputs.path }}
+        run: |
+          set -euo pipefail
+          clean_ref() {
+            local v="$1" label="$2"
+            if [ -z "$v" ]; then echo "$label is required" >&2; exit 1; fi
+            case "$v" in
+              /*|*'..'*|*$'\n'*|*' '*|*$'\t'*) echo "$label has unsafe characters: $v" >&2; exit 1 ;;
+            esac
+            if ! [[ "$v" =~ ^[A-Za-z0-9._/-]+$ ]]; then echo "$label has invalid characters: $v" >&2; exit 1; fi
+          }
+          echo "lane=$INPUT_LANE"
+          python3 tools/check_submission.py --root .
+          case "$INPUT_LANE" in
+            t2_data)
+              clean_ref "$INPUT_CARD" "card"
+              TARGET="${INPUT_PATH:-submissions/t2/${INPUT_CARD}/manifest.json}"
+              clean_ref "$TARGET" "path"
+              if ! [[ "$TARGET" =~ ^submissions/t2/[^/]+/[^/]+/manifest\.json$ ]]; then
+                echo "t2_data path must be submissions/t2/<ROW>/<slot>/manifest.json: $TARGET" >&2
+                exit 1
+              fi
+              python3 tools/t2_data_submission_check.py --root . --card "$INPUT_CARD" --manifest "$TARGET"
+              ;;
+            formalization)
+              clean_ref "$INPUT_PATH" "path"
+              if ! [[ "$INPUT_PATH" =~ ^proposals/[^/]+\.json$ ]]; then
+                echo "formalization path must be proposals/<file>.json: $INPUT_PATH" >&2
+                exit 1
+              fi
+              python3 tools/formalization_check.py --root . --proposal "$INPUT_PATH"
+              ;;
+            split)
+              clean_ref "$INPUT_PATH" "path"
+              if ! [[ "$INPUT_PATH" =~ ^proposals/[^/]+\.json$ ]]; then
+                echo "split path must be proposals/<file>.json: $INPUT_PATH" >&2
+                exit 1
+              fi
+              python3 tools/task_split_check.py --root . --proposal "$INPUT_PATH"
+              ;;
+            run_receipt)
+              python3 tools/receipt_line_ending_check.py --root .
+              python3 tools/custody_check.py --root .
+              ;;
+            *)
+              echo "unknown lane: $INPUT_LANE" >&2
+              exit 1
+              ;;
+          esac
+          echo "SELFCHECK DONE (fork-side shape check; authority = upstream PR CI + registrar)"
