@@ -1,0 +1,10 @@
+# ROW-2026-0202 / T1-recompute -- primary degree table for the quintic threefold.
+# Column meanings and conventions are spelled out in METHOD.md section 2.
+# Source A (DT-native, degrees one and two): arXiv:math/0601203 Corollary 3.3 + explicit reduced DT formulas.
+# Source B (GW/GV numbers, d=1..4): arXiv:2211.00788v2 section 1.2 table.
+# Fields are tab-separated; one row per degree d.
+d	GW_d (reduced, genus 0)	GV_d	DT statement in the source's normalisation
+1	2875	2875	2875 -- Source A: Z'_DT(Y,L) = 2875 q/(1-q)^2, q-coefficient 2875; degree-one GW/DT correspondence proved (Corollary 3.3)
+2	4876875/8	609250	GW/DT correspondence proved for beta = 2L (Corollary 3.3); Source A prints Z'_DT(Y,2L) = 609250 q/(1-q)^2 * 2875 * (-2q^3)/((1+q)^4(1-q)^2)
+3	8564575000/27	317206375	no DT statement in Source A: it says the method does not reach degree three and higher
+4	15517926796875/64	242467530000	no DT statement in Source A: it says the method does not reach degree three and higher

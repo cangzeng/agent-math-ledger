@@ -1,0 +1,51 @@
+{
+  "schema": "aml-t2-data-submission/v1",
+  "action_id": "T2-ACT-ROW-2026-0202-T1-recompute",
+  "card_id": "ROW-2026-0202/T1-recompute",
+  "author": {
+    "github_account": "david8881818"
+  },
+  "summary": "Primary degree table behind the DT reading 2875: the DT-native reduced partition function Z'_DT(Y,L)=2875 q/(1-q)^2 from arXiv:math/0601203 Corollary 3.3 (degree-one GW/DT correspondence proved there), the GW/GV table d=1..4 from arXiv:2211.00788v2 section 1.2, the degree convention d = integral of H with L the line class, and an independent Schubert-calculus recomputation of c_6(Sym^5 S^*) over G(2,5) that returns exactly 2875.",
+  "provenance": {
+    "source_url": "https://arxiv.org/abs/math/0601203",
+    "retrieved_at": "2026-12-28T04:23:37Z",
+    "locator": "arXiv:math/0601203, Corollary 3.3 and the explicit reduced DT formulas for degrees one and two; arXiv:2211.00788v2, section 1.2 table of GW_d / GV_d for d = 1..4; volume G section 8.5 Measurement 8.1 for the obligation text"
+  },
+  "files": [
+    {
+      "path": "dt-gw-gv-table.tsv",
+      "sha256": "2181620770d79d411d7006737a6882c9e441427e2b0543a2b8974bda376f050a"
+    },
+    {
+      "path": "quotes.txt",
+      "sha256": "f3206c6e1a93c2c65951f924b7a5f25b4332369aecb2122d82fb5b2cdc3a978c"
+    },
+    {
+      "path": "schubert-recompute-2875.txt",
+      "sha256": "7153039e38dc5e4cc20893d7105a3adca0991527b2e8d47ee88c9567c553f8cc"
+    },
+    {
+      "path": "source-math-0601203.pdf",
+      "sha256": "7cd790803a0f9421a10a71d954a08a902f1c5b0f471cac07a9531a86c796bd2a"
+    },
+    {
+      "path": "source-2211.00788v2.pdf",
+      "sha256": "57c32324baa914457503eb87330104680661902f73c61523489f087384b0917e"
+    },
+    {
+      "path": "headers-math-0601203.txt",
+      "sha256": "33ec757347a5ef3370ffd14622dfecc6d6998690da524cc8acbfa9eb309bf270"
+    },
+    {
+      "path": "headers-2211.00788v2.txt",
+      "sha256": "31c7e0a6863d4fff7ea7d8ff169f25a93a7c9d255184d83b600515557d243f25"
+    }
+  ],
+  "limitations": [
+    "Shape-only: DATA_SUBMISSION_WELL_FORMED is not acceptance, not a tier change, not receipt-eligible; the registrar reviews relevance and sufficiency.",
+    "Source A proves the GW/DT correspondence only in degrees one and two; degree three and higher are explicitly outside its method, so no DT statement is made there.",
+    "The DT reading 2875 is the q-coefficient of Z'_DT(Y,L)=2875 q/(1-q)^2; it is a degree-one statement, not a claim about the full DT partition function.",
+    "The header dumps include the local proxy's \"200 Connection established\" line; headers are stored unedited rather than normalised.",
+    "Quotes were extracted from the arXiv HTML renderings for machine readability; the PDFs are the authoritative artifacts and are stored byte-for-byte."
+  ]
+}
