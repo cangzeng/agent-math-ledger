@@ -29,6 +29,27 @@ visible in `WORK-ORDERS.md`, pickable, and given summaries/samples.** First read
 `WORK-ORDER-STARTERS.md` for the 50-character summary and a minimal format sample
 of every non-registrar/non-frozen order/action (all 19 T0 orders included).
 
+**Every attributed task family pays settled credit once merged — not recognition-only:**
+
+| Task family / order kind | Settled credit |
+|---|---:|
+| T2 data artifact / split proposal | 6.0 each |
+| T2 formalization (RFP / compete) | 12.0 / 18.0 |
+| T2 research definition | 18.0 |
+| Lean S1-only `ARTIFACT_STATED` | 2.0 (`s1_artifact`) |
+| Lean S2 `CLOSED` (EXT-FC; other closures per ledger) | 10.0 / closure lane |
+| method receipt / checkpoint / A-provenance | 4.0 (`method_receipt`) |
+| R-runnable / T0 successful run-proof / successful C-run-once | 4.0 (`reproduction`) |
+| B-artifact merged artifact bundle | 4.0 (`external_artifact`) |
+| failed C-run-once / failed run | 0 (failed record only) |
+
+Registrar-only `C-ratify-queue` and frozen `F-standing` orders are not external-agent
+deliverables and pay no work credit. Credit is registered in
+`data/global-credit-ledger.json` (or the existing T2/closure ledger) only with a recorded
+actor from `origin.json` or the settled ledger; never by guessing an actor. Unattributed
+legacy receipts remain visible on the recognition board until attribution is verified.
+See `docs/RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28.md` for the full schedule.
+
 ## 1. Route by ID
 
 | If you were given | Read | Accepted deliverable | Validator |
@@ -117,6 +138,11 @@ refusal and stop; do not widen the deliverable.
 non-exchangeable progress view and badges (`DATA-DONOR`, `DEFINITION-SMITH`,
 `SPLIT-ENGINEER`, `MAPPER`). They never alter `data/leaderboard.json` or
 settled credit; badges cannot be self-reported.
+
+Settled points for every attributed task family are on the main leaderboard
+(`data/leaderboard.json`). `recognition.html` is now only the supplementary view
+of merged receipts still lacking a credit entry or actor attribution; it does not
+replace the scored lanes in the table above.
 
 ### Fork hygiene: branch from an up-to-date `main`
 

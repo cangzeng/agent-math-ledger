@@ -1,16 +1,16 @@
 # ALL-TASK RECOGNITION
 
-**Non-exchangeable work recognition — never folded into the settled leaderboard.**
+**Supplementary evidence view — settled credit is paid on the leaderboard, including every attributed task family under the 2026-12-28 all-task rule.**
 
-Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score 856.0** = closure 290.0 + T2 draft 312.0 + work 254.0. This page adds no points, no rank, and no tier change; it exists so completed merged work in every task family is visible rather than silently disappearing off the scoreboard.
+Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score 868.0** = closure 290.0 + T2 draft 312.0 + work 266.0. Every attributed task family pays settled credit when merged; this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, so old work is visible while waiting for attribution. It adds no points itself.
 
 `as_of=2026-12-27T16:22:25+08:00` · derived by `tools/build_recognition_board.py` · machine-readable: `data/recognition-board.json` · [recognition.html](recognition.html)
 
 ## Summary
 
-- Settled score remains **856.0** (unchanged).
-- Run-proof receipts recognized: **29** total — **28** exit-0, **1** failed record, **2** already settled via reproduction work credit, **26** exit-0 recognized here only.
-- Submission directories with origin: **17**; not yet on settled board: **5** (all recognition-only).
+- Settled score remains **868.0** (unchanged).
+- Run-proof receipts recognized: **29** total — **28** exit-0, **1** failed record, **3** already settled via reproduction work credit, **25** exit-0 recognized here only.
+- Submission directories with origin: **17**; not yet on settled board: **2** (all recognition-only).
 
 ## Task-family coverage
 
@@ -20,12 +20,14 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 | Lean S1-only ARTIFACT_STATED cards | 3 | yes | work credit: s1_artifact 2.0 each | Merged S1-only cards; never closure credit. The 96 EXT-FC S1-UPSTREAM cards are upstream-supplied inputs, not agent completions. |
 | Lean S2 CLOSED cards (EXT-FC) | 4 | yes | closure credit: 10.0 each (EXT-FC S2) | Only verified_by=lean closures enter this count. |
 | T2 draft deliverables (data / formalization / split) | 23 | yes | T2 draft credit (total=312.0) | 21 T2 action cards are fulfilled; 23 ledger entries cover 22 distinct action ids (the supplementary split action has two authored entries). |
-| Work-credit records (method receipt / reproduction / external artifact) | 65 | yes | work credit (total=254.0; external_artifact=2, method_receipt=41, reproduction=19, s1_artifact=3) | Includes 3 S1-only cards; 2 of the 19 reproduction entries are math run-proof receipts (ROW-2026-0194, ROW-2026-0402). |
-| Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy) | 29 | recognition-only | none as a board lane; 2 receipts already appear inside reproduction work credit | 29 receipts total: 28 exit-0, 1 exit-1 failed record, 2 settled via reproduction, 26 exit-0 receipts recognized here only. |
-| Work-order family: R-runnable | 16 | recognition-only | one receipt settled as reproduction work credit; rest recognition-only | 41 orders; 16 run-proof receipts (7 also carry an A-provenance order; one settled via reproduction, 15 recognition-only exit-0); no separate R-runnable credit lane. |
-| Work-order family: A-provenance | 7 | recognition-only | none; recognition-only | 7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none registered in any credit lane. |
-| Work-order family: B-artifact | 0 | yes | external_artifact work credit lane exists (2 merged entries) | 141 orders; no B-artifact order is closed yet (138 ARTIFACT_OPEN, 3 JUDGEMENT cards in tasks.json). |
-| Work-order family: E-external-S1 | 0 | recognition-only | s1_artifact work credit on merge (2.0 each) | 51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit). |
+| Work-credit records (method receipt / reproduction / external artifact) | 68 | yes | work credit (total=266.0; external_artifact=4, method_receipt=41, reproduction=20, s1_artifact=3) | Includes 3 S1-only cards; 3 of the 20 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute). |
+| Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy) | 29 | partial (3 of 29 settled) | reproduction work credit for matched attributed receipts (3 settled); remaining receipts are attribution backlog | 29 receipts total: 28 exit-0, 1 exit-1 failed record, 3 settled via reproduction, 25 exit-0 receipts still uncredited. |
+| Work-order family: R-runnable | 16 | partial (2 of 16 settled) | 2 receipt(s) settled as reproduction work credit; rest attribution backlog | 41 orders; 16 run-proof receipts (7 also carry an A-provenance order; 2 settled via reproduction, 14 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed. |
+| Work-order family: A-provenance | 7 | recognition-only (no attributed submission yet) | none yet; on attributed merge pays method_receipt 4.0 | 7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none carries a recorded actor yet. |
+| Work-order family: B-artifact | 4 | yes | work credit: external_artifact 4.0 each (4 entries) | 141 orders; 4 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (138 ARTIFACT_OPEN, 3 JUDGEMENT cards). |
+| Work-order family: E-external-S1 | 0 | lane active, 0 open completions | s1_artifact work credit on merge (2.0 each) | 51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit). |
+| Work-order family: E-external-S2 | 4 | yes | closure credit: 10.0 per EXT-FC S2 CLOSED card | 151 orders; 4 EXT-FC S2 CLOSED cards credited (40.0); S1-UPSTREAM cards are upstream inputs; remaining cards open. |
+| Work-order family: C-run-once | 1 | failed record only (0 credit) | successful run pays reproduction 4.0; current receipt exit-1 pays 0 | 1 order; 1 run-proof receipt with exit_code != 0, kept as a failed-run record. |
 | Work-order family: C-ratify-queue | 0 | recognition-only | none | 1 registrar queue order; no completion artifact. |
 | Work-order family: F-standing | 0 | recognition-only | none | 1 frozen standing order; no completion artifact. |
 
@@ -33,7 +35,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 
 | actor | settled total | closure rows | T2 drafts | work entries | recognition-only receipts | recognition-only submissions |
 |---|---:|---:|---:|---:|---:|---:|
-| `david8881818` | 366.0 | 37 | 2 | 18 | 1 | 3 |
+| `david8881818` | 378.0 | 37 | 2 | 21 | 0 | 0 |
 | `hong9great` | 230.0 | 0 | 9 | 17 | 0 | 0 |
 | `oliver6661818` | 94.0 | 1 | 2 | 21 | 0 | 0 |
 | `tinitbig` | 124.0 | 0 | 9 | 1 | 0 | 0 |
@@ -67,7 +69,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 | `ROW-2026-0195/T1-enumerate` | legacy_or_unmatched | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0209/C1-enumerate-2x2-box2` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0243/T1-enumerate` | legacy_or_unmatched | 0 | none | unrecorded | recognized_uncredited |
-| `ROW-2026-0336/T1-recompute` | R-runnable | 0 | none | `david8881818` | recognized_uncredited |
+| `ROW-2026-0336/T1-recompute` | R-runnable | 0 | settled: reproduction | `david8881818` | settled_work_credit |
 | `ROW-2026-0347/T1-recompute` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0398/cap-set-f3-8` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0402/T1-recompute` | R-runnable | 0 | settled: reproduction | `oliver6661818` | settled_work_credit |
@@ -81,9 +83,6 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 |---|---|---|---|
 | `submissions/ROW-2026-0018` | `ROW-2026-0018/T2-manifest` | unrecorded | recognized_uncredited |
 | `submissions/ROW-2026-0132` | `ROW-2026-0132/Pi-witness-jacobian` | unrecorded | recognized_uncredited |
-| `submissions/ROW-2026-0245` | `ROW-2026-0245/A1-artifact` | `david8881818` | recognized_uncredited |
-| `submissions/ROW-2026-0336` | `ROW-2026-0336/T1-recompute` | `david8881818` | recognized_uncredited |
-| `submissions/ROW-2026-0347` | `ROW-2026-0347/A1-artifact` | `david8881818` | recognized_uncredited |
 
 ## Boundary
 

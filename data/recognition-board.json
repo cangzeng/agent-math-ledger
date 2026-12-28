@@ -9,14 +9,14 @@
     "schema": "leaderboard/v1",
     "file": "data/leaderboard.json",
     "exchangeable": false,
-    "total_score": 856.0,
+    "total_score": 868.0,
     "total_closure_credit": 290.0,
     "t2_credit_total": 312.0,
-    "work_credit_total": 254.0
+    "work_credit_total": 266.0
   },
   "source_sha256": {
-    "data/leaderboard.json": "3f97645b4b6ef90d0cb98ebd5cbeb9eea08ef009cfe62b187aa0b0f1526aa369",
-    "data/global-credit-ledger.json": "eb2ae7cc82b43bf0e5defce318efdff1f2c72fd8f5edc631691a5643eb018445",
+    "data/leaderboard.json": "57e89d8f2626a0411763af45a37a969fd34a5b3590f253fb1669cc83e816bf0a",
+    "data/global-credit-ledger.json": "4d68bdece9428ff31cdf6042785d9244bccfd614eeb3887a475910af58e914be",
     "data/t2-credit-ledger.json": "6b26cfc8c52be3cf053dd80df7f5c4d033170e3609f57d7cc364bc3d65538d9f",
     "data/t2-actions.json": "1b660a5baa7136f9337d9a8515866f2939ae72f3351e85829ccab7a775cc2ae0",
     "data/run-proof.json": "e618c06e2bda549715ce115da833290b333e2225d1cca9f8941d86da4e4e9d2c",
@@ -26,11 +26,11 @@
   "totals": {
     "run_proof_receipts": 29,
     "run_proof_exit0": 28,
-    "run_proof_settled_via_work_credit": 2,
-    "run_proof_uncredited_exit0": 26,
+    "run_proof_settled_via_work_credit": 3,
+    "run_proof_uncredited_exit0": 25,
     "run_proof_failed_records": 1,
     "submission_dirs_with_origin": 17,
-    "uncredited_submission_dirs": 5,
+    "uncredited_submission_dirs": 2,
     "actors_with_recognition_rows": 7
   },
   "task_families": [
@@ -69,50 +69,71 @@
     {
       "id": "work_credit_other",
       "label": "Work-credit records (method receipt / reproduction / external artifact)",
-      "completed": 65,
+      "completed": 68,
       "settled": true,
-      "settled_lane": "work credit (total=254.0; external_artifact=2, method_receipt=41, reproduction=19, s1_artifact=3)",
-      "note": "Includes 3 S1-only cards; 2 of the 19 reproduction entries are math run-proof receipts (ROW-2026-0194, ROW-2026-0402)."
+      "settled_lane": "work credit (total=266.0; external_artifact=4, method_receipt=41, reproduction=20, s1_artifact=3)",
+      "note": "Includes 3 S1-only cards; 3 of the 20 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute)."
     },
     {
       "id": "run_proofs",
       "label": "Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)",
       "completed": 29,
       "settled": false,
-      "settled_lane": "none as a board lane; 2 receipts already appear inside reproduction work credit",
-      "note": "29 receipts total: 28 exit-0, 1 exit-1 failed record, 2 settled via reproduction, 26 exit-0 receipts recognized here only."
+      "board_status": "partial (3 of 29 settled)",
+      "settled_lane": "reproduction work credit for matched attributed receipts (3 settled); remaining receipts are attribution backlog",
+      "note": "29 receipts total: 28 exit-0, 1 exit-1 failed record, 3 settled via reproduction, 25 exit-0 receipts still uncredited."
     },
     {
       "id": "work_orders_R",
       "label": "Work-order family: R-runnable",
       "completed": 16,
-      "settled": false,
-      "settled_lane": "one receipt settled as reproduction work credit; rest recognition-only",
-      "note": "41 orders; 16 run-proof receipts (7 also carry an A-provenance order; one settled via reproduction, 15 recognition-only exit-0); no separate R-runnable credit lane."
+      "settled": true,
+      "board_status": "partial (2 of 16 settled)",
+      "settled_lane": "2 receipt(s) settled as reproduction work credit; rest attribution backlog",
+      "note": "41 orders; 16 run-proof receipts (7 also carry an A-provenance order; 2 settled via reproduction, 14 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed."
     },
     {
       "id": "work_orders_A",
       "label": "Work-order family: A-provenance",
       "completed": 7,
       "settled": false,
-      "settled_lane": "none; recognition-only",
-      "note": "7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none registered in any credit lane."
+      "board_status": "recognition-only (no attributed submission yet)",
+      "settled_lane": "none yet; on attributed merge pays method_receipt 4.0",
+      "note": "7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none carries a recorded actor yet."
     },
     {
       "id": "work_orders_B",
       "label": "Work-order family: B-artifact",
-      "completed": 0,
+      "completed": 4,
       "settled": true,
-      "settled_lane": "external_artifact work credit lane exists (2 merged entries)",
-      "note": "141 orders; no B-artifact order is closed yet (138 ARTIFACT_OPEN, 3 JUDGEMENT cards in tasks.json)."
+      "settled_lane": "work credit: external_artifact 4.0 each (4 entries)",
+      "note": "141 orders; 4 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (138 ARTIFACT_OPEN, 3 JUDGEMENT cards)."
     },
     {
       "id": "work_orders_S1",
       "label": "Work-order family: E-external-S1",
       "completed": 0,
       "settled": false,
+      "board_status": "lane active, 0 open completions",
       "settled_lane": "s1_artifact work credit on merge (2.0 each)",
       "note": "51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit)."
+    },
+    {
+      "id": "work_orders_S2",
+      "label": "Work-order family: E-external-S2",
+      "completed": 4,
+      "settled": true,
+      "settled_lane": "closure credit: 10.0 per EXT-FC S2 CLOSED card",
+      "note": "151 orders; 4 EXT-FC S2 CLOSED cards credited (40.0); S1-UPSTREAM cards are upstream inputs; remaining cards open."
+    },
+    {
+      "id": "work_orders_C_run_once",
+      "label": "Work-order family: C-run-once",
+      "completed": 1,
+      "settled": false,
+      "board_status": "failed record only (0 credit)",
+      "settled_lane": "successful run pays reproduction 4.0; current receipt exit-1 pays 0",
+      "note": "1 order; 1 run-proof receipt with exit_code != 0, kept as a failed-run record."
     },
     {
       "id": "work_orders_C_ratify",
@@ -134,16 +155,14 @@
   "actors": [
     {
       "actor": "david8881818",
-      "settled_total": 366.0,
+      "settled_total": 378.0,
       "closure_rows": 37,
       "t2_drafts": 2,
-      "work_entries": 18,
-      "work_credit": 72.0,
-      "recognition_only_receipts": 1,
-      "recognition_only_tasks": [
-        "ROW-2026-0336/T1-recompute"
-      ],
-      "recognition_only_submissions": 3
+      "work_entries": 21,
+      "work_credit": 84.0,
+      "recognition_only_receipts": 0,
+      "recognition_only_tasks": [],
+      "recognition_only_submissions": 0
     },
     {
       "actor": "hong9great",
@@ -580,10 +599,10 @@
       "output_sha256": "7afdc50531166fa711e6d0c1b35ec794527e01ff3bc565c63bb5741b959d442d",
       "recorded_at": "2026-12-23T10:54:11+08:00",
       "actor": "david8881818",
-      "settled": false,
-      "settled_lane": null,
-      "settled_actor": null,
-      "recognition_status": "recognized_uncredited",
+      "settled": true,
+      "settled_lane": "reproduction",
+      "settled_actor": "david8881818",
+      "recognition_status": "settled_work_credit",
       "matched_expected_phrase": true,
       "last_line": "RESULT: N6_ATTAINER_CENSUS_PASS"
     },
@@ -711,42 +730,6 @@
       "task_id": "ROW-2026-0132/Pi-witness-jacobian",
       "origins_count": 1,
       "actor": null,
-      "credited_on_settled_board": false,
-      "settled_lane": null,
-      "recognition_status": "recognized_uncredited"
-    },
-    {
-      "dir": "ROW-2026-0245",
-      "task_ids": [
-        "ROW-2026-0245/A1-artifact"
-      ],
-      "task_id": "ROW-2026-0245/A1-artifact",
-      "origins_count": 1,
-      "actor": "david8881818",
-      "credited_on_settled_board": false,
-      "settled_lane": null,
-      "recognition_status": "recognized_uncredited"
-    },
-    {
-      "dir": "ROW-2026-0336",
-      "task_ids": [
-        "ROW-2026-0336/T1-recompute"
-      ],
-      "task_id": "ROW-2026-0336/T1-recompute",
-      "origins_count": 1,
-      "actor": "david8881818",
-      "credited_on_settled_board": false,
-      "settled_lane": null,
-      "recognition_status": "recognized_uncredited"
-    },
-    {
-      "dir": "ROW-2026-0347",
-      "task_ids": [
-        "ROW-2026-0347/A1-artifact"
-      ],
-      "task_id": "ROW-2026-0347/A1-artifact",
-      "origins_count": 1,
-      "actor": "david8881818",
       "credited_on_settled_board": false,
       "settled_lane": null,
       "recognition_status": "recognized_uncredited"

@@ -98,6 +98,10 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
    **work credit**（不是 closure credit）：收据证明“过程发生过且可复现”，S1-only 证明题面/工件已陈述，
    但都不闭合行、不改变 tier；在 `data/leaderboard.json` 中由 `work_credit` 与 `work_counts` 单列。
    刷收据的边界由去重（`(ledger, artifact)` 唯一）、合并前门禁、sha256 锚定和 Art.9 归零控制。
+   自 2026-12-28 `RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28` 起，所有有归属且已合并的
+   外部队列都进结算分：R-runnable / T0 成功 run-proof 与成功的 C-run-once 记 `reproduction` 4.0，
+   A-provenance 记 `method_receipt` 4.0，B-artifact 工件记 `external_artifact` 4.0；失败 run 仍为 0 分
+   但保留记录。无 actor 的旧回执只在 `recognition.html` 展示，核实归属后才入账。
 2. **“拒收为什么也是资产？”** 拒收单记名入册（#45 哈希不可复现、#49 结构漂移），向全体人口标出死线；
    负结果记账，人口才不靠猜规矩。拒收不等于永久封杀：#36 的卡后来由 #56 闭合，#49 修好后可重投
    S1-only；#55 已合并闭合，故 #45 的拒收单保留在历史账中，但不再是“仍待修复”状态。
