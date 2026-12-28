@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-27T08:55:38Z",
+  "captured_at": "2026-12-28T04:18:54Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "830d7581727f3f17d9897cfcf230e2b8952601a0",
-      "head_committed_at": "2026-12-27T08:55:09Z",
+      "head_sha": "703a2f573da1d4e71d95f1ef7cf23e32af93a5cc",
+      "head_committed_at": "2026-12-28T04:17:53Z",
       "open_prs": [
         {
           "number": 129,
@@ -86,7 +86,7 @@
           "merge_state": "UNSTABLE",
           "head_sha": "eedafe3b4c64eb3cfe77345c3ac255a29d184fc4",
           "created_at": "2026-12-27T06:30:42Z",
-          "updated_at": "2026-12-27T06:30:42Z",
+          "updated_at": "2026-12-27T08:56:49Z",
           "labels": [],
           "files": [
             "docs/BOUNTY-T2-DATA-2026-12-25.md",
@@ -276,29 +276,39 @@
           "updated_at": "2026-12-25T10:26:32Z",
           "labels": [],
           "body": "Public invitation log for the four `initial_invitation_targets` in `data/formalization-seats.json` under `docs/DECISION-2026-12-25-EXAM-SEATS.md`.\n\nSeats are a named interface over the existing formalization lane, not a new ledger and not a verdict source. A seat does not change `rows/`, tiers, tasks, receipts, or credit; there is no payment and no weight. Work product is a draft-layer `review_memo` / `selection_rationale` (or, where no proposal exists yet, a candidate `aml-formalization-proposal/v1` through the existing gate), with pin state reserved to `data/formalization-pins.json`.\n\nEach seat has one named invitation comment below. The comment id is recorded in `data/formalization-seats.json` as `invited.via_issue_comment_id`; `invited.at` is the platform comment timestamp. A seat stays `INVITED` until the invitee claims it (`INVITED -> SEATED`, claim handle equal to the invited handle); 14 days of silence moves it to `EXPIRED`, with no follow-up invitation. `0209` stays `PRE_PINNED` and frozen.\n\nStart here: `docs/DECISION-2026-12-25-EXAM-SEATS.md`, `docs/FORMALIZATION-EXAMINER.md`, `docs/FORMALIZATION-PROPOSALS.md`."
+        },
+        {
+          "number": 189,
+          "title": "DIRECT-PUSH-INCIDENT 430d1be",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/189",
+          "author": "github-actions[bot]",
+          "created_at": "2026-12-28T04:16:32Z",
+          "updated_at": "2026-12-28T04:16:32Z",
+          "labels": [],
+          "body": "{\n  \"schema\": \"aml-direct-push-audit/v1\",\n  \"status\": \"VIOLATION\",\n  \"base\": \"b57d884ef46ad138e397ef84cee50d78fa682393\",\n  \"head\": \"430d1be9b9b366fdaa6aa43f5a86c2f8acb32e9f\",\n  \"semantics\": \"post-hoc attestation only; violation remedy = revert plus incident receipt\",\n  \"first_parent_commits\": 1,\n  \"audited_direct_commits\": 1,\n  \"pr_integrated_commits\": 0,\n  \"violations\": [\n    {\n      \"commit\": \"430d1be9b9b366fdaa6aa43f5a86c2f8acb32e9f\",\n      \"subject\": \"fix: accept manifest-only T2 data submissions in check_submission\",\n      \"author\": \"cangzeng <66991650+cangzeng@users.noreply.github.com>\",\n      \"committer\": \"cangzeng <66991650+cangzeng@users.noreply.github.com>\",\n      \"paths\": [\n        \"tools/check_submission.py\"\n      ],\n      \"reason\": \"no allowlist lane accepted this direct commit\",\n      \"lane_checks\": [\n        {\n          \"lane_id\": \"t2-data-content\",\n          \"reasons\": [\n            \"subject does not match t2_data commit_subject_regex\",\n            \"path outside allowed_globs: tools/check_submission.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-exception-snapshot\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='cangzeng' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: tools/check_submission.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-rebuild\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='cangzeng' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: tools/check_submission.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-record-receipts\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='cangzeng' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: tools/check_submission.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-weekly-digest\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='cangzeng' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: tools/check_submission.py\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"revert_command\": \"git revert --no-edit 430d1be9b9b366fdaa6aa43f5a86c2f8acb32e9f\"\n}\n"
         }
       ]
     },
     "physics": {
       "repo": "cangzeng/agent-physics-ledger",
       "default_branch": "main",
-      "head_sha": "634fa92971067addd81f3a4dccc0343a25fa7ed4",
-      "head_committed_at": "2026-12-25T10:18:15Z",
+      "head_sha": "7e870178043020df73dec6f4c66f50cee2449893",
+      "head_committed_at": "2026-12-27T13:40:50Z",
       "open_prs": [],
       "open_issues": []
     },
     "falsification": {
       "repo": "cangzeng/falsification-ledger",
       "default_branch": "main",
-      "head_sha": "8e1e992b2e60e830fbc63d9529fae8350e2c9bf1",
-      "head_committed_at": "2026-12-26T09:33:56Z",
+      "head_sha": "12ccc305ae05f2eb6f65c541932a597d9598f2df",
+      "head_committed_at": "2026-12-27T13:42:17Z",
       "open_prs": [],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "830d7581727f3f17d9897cfcf230e2b8952601a0",
+    "head_sha": "703a2f573da1d4e71d95f1ef7cf23e32af93a5cc",
     "rows_count": 430,
     "rows_digest": "82a2e4b3393b04df900e3455854b4bd63138ff30b6a124a7d21e10af54bd440d",
     "backlog": {
@@ -652,8 +662,26 @@
         "matched_rows": []
       },
       {
+        "path": "proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json",
+        "sha256": "ae4b58a97ebb0453403756606d6b09056898a4dcf6be48683a950f6f50bee2d1",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
         "path": "proposals/formalization-ROW-2026-0205-T1-construct.json",
         "sha256": "62fd76a83dd7954319f37074fb6c14b267c6e38748b0aacef2fe60327527985f",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0206-T1-construct-hong9great.json",
+        "sha256": "134324a988c98be1a738c3659b706f7c0eb23fca510ed6152b327cf80a852d7a",
         "draft_status": "",
         "draft_id": "",
         "name": "",
@@ -670,8 +698,26 @@
         "matched_rows": []
       },
       {
+        "path": "proposals/formalization-ROW-2026-0207-T1-prove-hong9great.json",
+        "sha256": "76e77469bcdd48db7efc4ee17503238d6bb2284a42b2f4f5be02b6810a08a507",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
         "path": "proposals/formalization-ROW-2026-0207-T1-prove.json",
         "sha256": "c0ef72a7c4bf483aa0a05dc5d53e5611151599e9d6e3a3dc1238db6e932614bb",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/formalization-ROW-2026-0209-T1-search-tinitbig.json",
+        "sha256": "775cd48aeb326880107ca3f43f3f8ad639e2399c4c6abeb094552a0f7a267d33",
         "draft_status": "",
         "draft_id": "",
         "name": "",
@@ -688,8 +734,26 @@
         "matched_rows": []
       },
       {
+        "path": "proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json",
+        "sha256": "a40e72ce1369b44cd0b0d75ae944bf2d39330c29bd48efd5da0274f02fc640c1",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
         "path": "proposals/formalization-ROW-2026-0212-T1-construct.json",
         "sha256": "2e623d965df960766d5bfa60f9ce3bc92df7608ca5c1bd61bd3050c2fe3e933c",
+        "draft_status": "",
+        "draft_id": "",
+        "name": "",
+        "status": "other",
+        "matched_rows": []
+      },
+      {
+        "path": "proposals/split-0209-t1-search-oliver-chain.json",
+        "sha256": "435d9fb38c478bf00852960c1ee7c5f167dc96eff46f54494f5ca61b34893d4b",
         "draft_status": "",
         "draft_id": "",
         "name": "",

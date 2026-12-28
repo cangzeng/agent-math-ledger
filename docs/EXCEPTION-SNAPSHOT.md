@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-27T08:55:38Z`
-> pinned input sha256: `39723cf6e4f6c21c575e1db4b9b5b550a3529c0190152691547203d347bb099e`
+> as_of: `2026-12-28T04:18:54Z`
+> pinned input sha256: `45e367b9333710cb2fde9a12c6c3713cddbbd79072cd97caed376fbaf0fa76cf`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -22,14 +22,14 @@
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | R9 外部分叉 CI 待批准 | 1 |
-| 开放 issue 合计 | 11 |
+| 开放 issue 合计 | 12 |
 | N1 锚点 issue | 1 |
-| I1 待分诊 issue | 10 |
+| I1 待分诊 issue | 11 |
 | D1 待登记候选 | 1 |
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
 | A0 已落行归档提案 | 3 |
-| P0 其他提案文件 | 27 |
+| P0 其他提案文件 | 33 |
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
@@ -42,7 +42,7 @@
 | R9 外部分叉 CI 待批准 | math #161 `ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数` | open / MERGEABLE / UNSTABLE；无 check-run；check-suite github-actions=COMPLETED/ACTION_REQUIRED×4 | 外部分叉 CI 待批准（check-suite action_required×4，无 check-run） | 登记官批准 fork workflow 后等待 CI 完成 + 判词 | 1 次批准 + 1 次 CI 复跑 + 判词 |
 | R1 可合并外部收据 | math #162 `T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
-## 2. 开放 issue（11 件）
+## 2. 开放 issue（12 件）
 
 | 类 | 条目 | 处理 | 代价 |
 |---|---|---|---|
@@ -57,8 +57,9 @@
 | I1 待分诊 issue | math #97 `[T2 bounty] ROW-2026-0202/T1-recompute — primary DT table 及其约定` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #98 `[T2 bounty] ROW-2026-0211/T1-recompute — 具体 sampled family 的整数转移矩阵` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #189 `DIRECT-PUSH-INCIDENT 430d1be` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
-## 3. 提案与草稿（33 个文件）
+## 3. 提案与草稿（39 个文件）
 
 | 类 | 文件 | 实测状态 | 说明 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -88,11 +89,17 @@
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0204-T1-flow.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0205-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0206-T1-construct-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0206-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0207-T1-prove-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0207-T1-prove.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0209-T1-search-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/split-0209-t1-search-oliver-chain.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-staged-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 
