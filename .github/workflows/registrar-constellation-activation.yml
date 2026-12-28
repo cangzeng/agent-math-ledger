@@ -1,0 +1,39 @@
+name: registrar-constellation-activation
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch-activation-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Read the automatic activation gate
+        id: gate
+        run: |
+          python tools/registrar_constellation_check.py --root . --activation-report --json > /tmp/activation.json
+          cat /tmp/activation.json
+          STATE=$(python -c 'import json; print(json.load(open("/tmp/activation.json"))["mode"])')
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+      - name: Open one activation issue after the threshold is crossed
+        if: steps.gate.outputs.state == 'active'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "Registrar constellation activation threshold crossed" --json number --jq 'length')
+          if [ "$existing" = "0" ]; then
+            gh issue create \
+              --title "Registrar constellation activation threshold crossed" \
+              --body "The registrar constellation check is now active: the derived leaderboard reports more than 800 independent ledger actors. The activation report is attached below. The constellation file itself does not need a manual state flip; the next backend gate run enforces active-mode quorum and completeness checks.
+
+              $(cat /tmp/activation.json)"
+          fi

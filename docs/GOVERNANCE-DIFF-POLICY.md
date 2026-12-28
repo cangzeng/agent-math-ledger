@@ -1,6 +1,6 @@
 # GOVERNANCE-DIFF-POLICY — 治理 diff 也是工件
 
-Status: live policy, 2026-12-27 (GOV5 refutation-reversal update 2026-12-26; LEAN-AXIOM-PIN path update 2026-12-27). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
+Status: live policy, 2026-12-28 (GOV5 refutation-reversal update 2026-12-26; LEAN-AXIOM-PIN path update 2026-12-27; registrar-constellation dormant-path update 2026-12-28). First receipt: `docs/RULEBOOK-AMENDMENT-GOV1.md`.
 
 This policy closes the governance-layer gap behind the prose-zero-weight rule: verdicts
 were machine-checked, but choices about certificate shape, row inclusion, and the
@@ -29,8 +29,20 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `tools/lean_axiom_pin_check.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
+- `tools/registrar_constellation_check.py`
+- `data/registrar-constellation.json`
+- `data/registrar-actions.jsonl`
+- `data/registrar-actions.head.json`
+- `data/registrar-actions.anchor-set.json`
 - `registry/backend-scope.json`
 - `registry/gate-baseline.json`
+
+The 2026-12-28 registrar-constellation paths (`tools/registrar_constellation_check.py`,
+`data/registrar-constellation.json`, `data/registrar-actions.jsonl`,
+`data/registrar-actions.head.json`, `data/registrar-actions.anchor-set.json`) are in the
+same explicit manifest. The constellation itself is dormant until the derived leaderboard
+reports more than 800 independent ledger actors; dormant state does not relax this
+three-piece governance threshold for any diff that touches the manifest.
 
 Amendment receipts (`docs/RULEBOOK-AMENDMENT-*.md`) and ordinary rows, submissions,
 proposals, and documentation outside the manifest do not by themselves trigger this

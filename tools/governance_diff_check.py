@@ -39,6 +39,11 @@ GOVERNANCE_PATHS = (
     "tools/lean_axiom_pin_check.py",
     "tools/keys_registry_check.py",
     "tools/build_leaderboard.py",
+    "tools/registrar_constellation_check.py",
+    "data/registrar-constellation.json",
+    "data/registrar-actions.jsonl",
+    "data/registrar-actions.head.json",
+    "data/registrar-actions.anchor-set.json",
     "registry/backend-scope.json",
     "registry/gate-baseline.json",
 )
