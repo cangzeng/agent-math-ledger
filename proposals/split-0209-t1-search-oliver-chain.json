@@ -1,0 +1,114 @@
+{
+  "schema": "aml-task-split-proposal/v1",
+  "proposal_id": "split-0209-t1-search-oliver-chain",
+  "author": {
+    "github_account": "oliver6661818"
+  },
+  "parent": {
+    "pin_id": "pin-0209-t1-search-2026-12-25",
+    "row_id": "ROW-2026-0209",
+    "slot_id": "T1-search",
+    "definition_proposal_id": "form-0209-t1-search-pruefer",
+    "obligation_quote": "Test the Pruefer summand formula on non-diagonalisable integer matrices with distinct eigenvalues; print any counterexample.",
+    "obligation_sha256": "40513d2bf07347e8fbd3f658dca636ab1b51c369fbc3dd05cd86046dd9628ee9",
+    "source_anchor": "rows/ROW-2026-0209.json#protocol_slots[id=T1-search].task"
+  },
+  "children": [
+    {
+      "child_id": "0209-ch1-splitting-roots",
+      "statement": "在已 pin 的 GL_r(Z)-非对角化读取下，定义并实现候选矩阵的前置判定：特征多项式在 Z 上完全分裂为互异一次因子且各 |lambda_i|>=1、矩阵元全在 [-B,B]。缺失：尚无实现与规范化的根表编码契约。",
+      "target_tier": "T2",
+      "missing": [
+        "no implementation of char-poly split/integer-root check under the pinned reading",
+        "canonical eigenvalue list encoding not pinned"
+      ],
+      "dependencies": [],
+      "coverage_role": "AND"
+    },
+    {
+      "child_id": "0209-ch2-glz-obstruction-cert",
+      "statement": "定义 GL_r(Z)-非对角化性阻碍证书的字段格式：由本原整数特征向量矩阵的整格像指数（r 阶子式 gcd > 1 或 Eigenvalue 0 情形的分块处理）给出可复核不变量；缺失：证书 schema 未钉死、边缘特征值 0 的处理尚未写成判据。",
+      "target_tier": "T2",
+      "missing": [
+        "obstruction certificate schema not pinned",
+        "eigenvalue 0 / repeated-cofactor edge cases not specified"
+      ],
+      "dependencies": [
+        "0209-ch1-splitting-roots"
+      ],
+      "coverage_role": "AND"
+    },
+    {
+      "child_id": "0209-ch3-pruefer-predicted-invariants",
+      "statement": "对已 pin 的 Pruefer 和式 Φ(M) 的右端 ⊕_{|lambda_i|>=2} Z_{|lambda_i|} 给出 Smith 不变因子规范化表示（含合并重数），作为与 lim¹ 比对的目标串。缺失：Z_m 直和的规范不变量渲染契约未定义。",
+      "target_tier": "T2",
+      "missing": [
+        "Smith-normal-form canonical string for the direct sum not yet pinned"
+      ],
+      "dependencies": [],
+      "coverage_role": "AND"
+    },
+    {
+      "child_id": "0209-ch4-lim1-coker-delta",
+      "statement": "给出已 pin 的塔 T_M（层 Z^r、转移 M）的 lim¹ T_M=coker(delta) 的有限表示：显式矩阵 delta_n 与截断稳定性判据，并输出 SNF 不变量与 Φ(M) 比对的目标串比较。缺失：delta 的显式有限矩阵表示与稳定性论证尚未成文。",
+      "target_tier": "T2",
+      "missing": [
+        "explicit finite matrix presentation of delta and truncation-stability argument not yet written"
+      ],
+      "dependencies": [
+        "0209-ch3-pruefer-predicted-invariants"
+      ],
+      "coverage_role": "AND"
+    },
+    {
+      "child_id": "0209-ch5-bounded-box-decision",
+      "statement": "对已登记的 (r,B) 盒 S_B 逐个 M 判定 Φ(M) 是否成立；若找到反例必须附 ch2 证书；若穷尽则给 certified exhaustion 报告（不是数值启发）。缺失：需要真实证明或可核验穷尽。",
+      "target_tier": "T3",
+      "missing": [
+        "requires a proof or a certified exhaustion not available at proposal time",
+        "no theorem yet covers all GL_r(Z)-non-diagonalisable distinct-eigenvalue M"
+      ],
+      "dependencies": [
+        "0209-ch1-splitting-roots",
+        "0209-ch2-glz-obstruction-cert",
+        "0209-ch4-lim1-coker-delta"
+      ],
+      "coverage_role": "AND"
+    },
+    {
+      "child_id": "0209-ch6-general-r-structure",
+      "statement": "给出适用于全部 r>=2 的结构性结论：要么证明在已 pin 阅读下 Φ(M) 恒成立，要么构造可验证的无限反例族，并说明与 ch5 有限盒结果的一致性。缺失：这是开放数学工作，尚无证明或反例构造。",
+      "target_tier": "T3",
+      "missing": [
+        "open mathematical work: no proof and no infinite counterexample family currently"
+      ],
+      "dependencies": [
+        "0209-ch5-bounded-box-decision"
+      ],
+      "coverage_role": "CONTRIBUTES"
+    }
+  ],
+  "coverage": {
+    "claim": "ch1..ch4 各自是可机检的接口草案（判定前置、阻碍证书、Pruefer 预测不变量、lim¹ 的有限 coker 表示），ch5=小盒判定，ch6=全 r 结构定理；AND(ch1..ch5) 只覆盖小盒搜索，ch6 单独贡献，整体为 PARTIAL，须由登记官核签语义覆盖性。",
+    "semantics": "若 ch1 正确列举 S_B 成员、ch2 证书可靠判定 GL_r(Z)-非对角化、ch4 正确把 lim¹ T_M 化为 coker δ 的 SNF、ch3 正确渲染 Φ 右端，则 ch5 的判定才有意义；任一环节缺证据则 ch5 不得宣称结论。T2 子项不携带 pinned_command 或 expected_output。",
+    "logical_relation": "PARTIAL",
+    "partial_only": true,
+    "registrar_must_ratify_semantics": true,
+    "unproved_assumptions": [
+      "the pinned reading is GL_r(Z)-non-diagonalisable as fixed by pin-0209-t1-search-2026-12-25",
+      "lim^1 T_M = coker(delta) for the pinned tower (M acting on Z^r) is treated as the parent definition's reading and not re-proved here",
+      "a finite obstruction invariant via eigenvector-lattice index exists and suffices for all r>=2 (not proven)",
+      "ch5 ch6 can in principle be decided; no claim is made that any bounded box yields or fails to yield a counterexample"
+    ]
+  },
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  },
+  "status": "SPLIT_DRAFT",
+  "note": "Competing split draft for the pinned parent definition pin-0209-t1-search-2026-12-25; all children T2/T3 (no T0/T1 candidate files claimed, no checker submitted)."
+}
