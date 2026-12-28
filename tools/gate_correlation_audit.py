@@ -145,10 +145,12 @@ def compute_report(root, decl):
     src_sha = hashlib.sha256(open(src_p, 'rb').read()).hexdigest()
     delta = 0.1
     fams = decl['families']
-    lo_over = {f: max(0.0, float(v['rho_declared']) - delta) for f, v in fams.items()}
-    hi_over = {f: min(0.99, float(v['rho_declared']) + delta) for f, v in fams.items()}
-    lo_neff, _ = n_eff_from_matrix(matrix_for(decl, lo_over))
-    hi_neff, _ = n_eff_from_matrix(matrix_for(decl, hi_over))
+    low_rho_over = {f: max(0.0, float(v['rho_declared']) - delta) for f, v in fams.items()}
+    high_rho_over = {f: min(0.99, float(v['rho_declared']) + delta) for f, v in fams.items()}
+    n_eff_at_low_rho, _ = n_eff_from_matrix(matrix_for(decl, low_rho_over))
+    n_eff_at_high_rho, _ = n_eff_from_matrix(matrix_for(decl, high_rho_over))
+    n_eff_min = min(n_eff_at_low_rho, n_eff_at_high_rho)
+    n_eff_max = max(n_eff_at_low_rho, n_eff_at_high_rho)
     qv = {}
     for c in decl['checks']:
         qv[c['id']] = {'q': c.get('q', 'UNMEASURED'), 'v': c.get('v', 'UNMEASURED')}
@@ -176,9 +178,9 @@ def compute_report(root, decl):
         'inflation_factor': round(n / n_eff, 6) if n_eff else None,
         'sensitivity': {
             'rho_delta': delta,
-            'n_eff_min': round(lo_neff, 6),
-            'n_eff_max': round(hi_neff, 6),
-            'span': round(abs(hi_neff - lo_neff), 6),
+            'n_eff_min': round(n_eff_min, 6),
+            'n_eff_max': round(n_eff_max, 6),
+            'span': round(abs(n_eff_max - n_eff_min), 6),
         },
         'q': 'UNMEASURED',
         'v': 'UNMEASURED',
@@ -249,7 +251,8 @@ def selftest():
     mat = [[1, .6, .6, 0], [.6, 1, .6, 0], [.6, .6, 1, 0], [0, 0, 0, 1]]
     ne, rb = n_eff_from_matrix(mat)
     ck('block matrix 3+1 formula', abs(rb - (3.6 / 12.0)) < 1e-12 and abs(ne - 4 / (1 + 3 * 0.3)) < 1e-12)
-    decl = load_json(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), DECL_REL))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    decl = load_json(os.path.join(root, DECL_REL))
     errs = validate_declaration(decl)
     ck('repo declaration valid', not errs)
     rep1 = n_eff_from_matrix(matrix_for(decl))[0]
@@ -258,6 +261,10 @@ def selftest():
     lo_n = n_eff_from_matrix(matrix_for(decl, lo))[0]
     hi_n = n_eff_from_matrix(matrix_for(decl, hi))[0]
     ck('sensitivity brackets nominal', hi_n < rep1 < lo_n)
+    rep = compute_report(root, decl)
+    sens = rep['sensitivity']
+    ck('sensitivity min/max labels ordered', sens['n_eff_min'] <= rep['n_eff'] <= sens['n_eff_max']
+       and abs(sens['n_eff_min'] - hi_n) < 1e-6 and abs(sens['n_eff_max'] - lo_n) < 1e-6)
     passed = sum(1 for _n, ok in cases if ok)
     for n, ok in cases:
         print('%s  %s' % ('PASS' if ok else 'FAIL', n))
