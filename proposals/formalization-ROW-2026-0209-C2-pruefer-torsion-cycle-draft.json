@@ -1,0 +1,91 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0209-C2-pruefer-torsion-cycle-draft",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "oliver6661818",
+    "ed25519_fingerprint": "a2f68ab93f9b54cb49819379f94085040ad48d354ab943c52ae8743742c00e1e"
+  },
+  "target": {
+    "row_id": "ROW-2026-0209",
+    "slot_id": "C2-counterexample-certificate-verifier",
+    "obligation_quote": "Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.",
+    "obligation_sha256": "b28882e4f2278d8656bc42e0c912447d2ee3281dcd91cfce11015bdb1907f664",
+    "source_anchor": "rows/ROW-2026-0209.json#protocol_slots[id=C2-counterexample-certificate-verifier].task"
+  },
+  "candidate_definition": {
+    "formal_language": "声明式反例证书契约（有限整数矩阵与有限模态集合上的精确不变量判据），候选定义草稿，非 checker 实现",
+    "statement": "设 pin-0209-t1-search-2026-12-25 已固定搜索域 S_B（r>=2、元素在 [-B,B] 内、特征多项式在 Z 上完全分裂为互异整数根 lambda_i、|lambda_i|>=1、且在 GL_r(Z) 上不可对角化）与塔 T_M=(Z^r, M)。一个反例证书三元组 (M, Lambda, W) 被本契约判为有效，当且仅当：(1) M 经精确整数运算验证属于 S_B（特征多项式精确因式分解得到互异整数根并与 Lambda 排序后逐项相等、|lambda_i|>=1、元素均在 [-B,B] 内）；(2) GL_r(Z) 非对角化由有限精确整数不变量证明：对每个特征值 lambda_i 取本原整数核向量 v_i（满足 (M-lambda_i I)v_i=0 且分量 gcd=1 的精确向量），矩阵 E=[v_1,...,v_r] 的所有 r 阶子式绝对值的 gcd 记为 idx(E)；idx(E)>1 当且仅当这些本原特征向量不构成 Z^r 的基，即不存在 P∈GL_r(Z) 使 P^{-1}MP 对角；(3) W 给出一个有限模态周期环障碍 O_m(M)：取整数 m 满足 2<=m 且 m^r <= 10^7（有限状态集资源上界），在有穷集合 S_m=(Z/mZ)^r（基数恰为 m^r）上考虑自映射 f_m(x)=M x mod m，W 声明其周期环点集 P(f_m)={x∈S_m : 存在 k>=1 使 f_m^k(x)=x} 的基数 N_L=|P(f_m)|，并给出按 f_m 轨道逐项枚举的有穷整数清单摘要 sha256；N_L 是有穷状态集上的精确值，不需要也不允许对无限塔 T_M 做截断。(4) 预测值 N_P 由 W 声明的显式闭式公式从 Lambda 与 m 算出（候选公式 N_P = ∏_{i:|lambda_i|>=2} gcd(|lambda_i|, m)，|lambda_i|=1 项贡献因子 1 故省略），仅当 N_L != N_P 时 W 构成候选非同构障碍。截断一致、部分层吻合、数值启发或仅给出有限前缀的矩阵序列一律判 rejected。",
+    "domain_and_quantifiers": "全称量词：对任意满足 S_B 的 M、给定的 m（2<=m 且 m^r<=10^7）与精确枚举 P(f_m) 全部轨道所得 N_L，判定条件 N_L != N_P 是有限整数不等式；若 idx(E)=1 或 N_L=N_P 或任一前置条件不满足，则该证书不通过。存在量词仅出现在反例有效性层：要证明某 M 是父义务的反例，需存在这样的有限证书 W 且其父 pin 所要求的群同构判定把 N_L != N_P 映射为 ¬Φ(M)，该映射是本候选定义显式声明的接口而非本契约自行证明的定理。",
+    "encoding": "UTF-8 JSON（RFC 8259）证书 W，字段固定：schema='pruefer-counterexample-witness/v1'、M（r×r 行主序整数数组）、Lambda（非降序整数数组）、m（整数 2<=m 且 m^r<=10^7）、idx_E（正整数）、pred_formula_id（固定字符串 'prod-gcd-abs-lambda-m/v1'）、N_P（非负整数）、N_L（非负整数）、periodic_cycle_summary_sha256（对按字典序排序的所有周期元素坐标列表 canonical_json 的小写 64 位 sha256）。canonical_json 规则为键字典序排序、无多余空白、不转义非 ASCII 之外的字符且不做 Unicode 归一；整数无上限位宽限制（任意精度整数）。禁止携带 expected_output、verdict 或 checker 代码字段；W 只携带有限数据。",
+    "decision_interface": {
+      "input": "候选三元组 (M, Lambda, W)：M 为 r×r 整数矩阵、Lambda 为整数数组、W 为上述 schema 的 UTF-8 JSON 对象（含 B 或默认由 manifest 声明的 B）",
+      "verdict_conditions": [
+        "M 为 r×r 整数矩阵且 r>=2，所有元素绝对值 <=B（B 为正整数），特征多项式 det(xI-M) 的判别式精确为正整数平方、两根互异且恰为 Lambda 中的整数，所有 |lambda_i|>=1",
+        "每个 lambda_i 的本原整数核向量 v_i 经精确矩阵乘法复核 (M-lambda_i I)v_i=0 且 gcd 分量为 1；E=[v_1,...,v_r] 的所有 r 阶子式绝对值 gcd 等于 idx_E 且 idx_E>1",
+        "W.schema、pred_formula_id 与全部字段名逐字匹配 schema；m 为整数且 2<=m 且 m^r<=10^7",
+        "按闭式 prod_{i:|lambda_i|>=2} gcd(|lambda_i|, m) 精确重算得 N_P，与 W.N_P 相等；N_L 为小于等于 m^r 的非负整数",
+        "在有限集合 S_m=(Z/mZ)^r 上按确定性规则（对每个 x∈S_m 迭代 f_m 直至回到某已访问点，步数<=m^r 保证终止）精确判定 x 是否在周期环上，得到 P(f_m) 与 N_L=|P(f_m)|，其排序坐标列表的 canonical_json sha256 等于 W.periodic_cycle_summary_sha256，且 W.N_L==N_L",
+        "N_L != N_P（有限整数不等式成立，W 才构成候选障碍）"
+      ],
+      "rejection_conditions": [
+        "M 元素越出 [-B,B]、特征多项式不可在 Z 上完全分裂为互异根、根含重根或 |lambda_i|<1、Lambda 与精确特征值不符",
+        "存在本原整数特征向量构成 Z^r 的基（idx_E==1，即 GL_r(Z) 可 diagonalise）或特征向量恒等式复核失败",
+        "N_L == N_P（无有限障碍差异）或 N_L 超出 0..m^r",
+        "W 字段缺失、pred_formula_id 非约定标识、哈希摘要不符，或 m^r 超出资源上界 10^7",
+        "W 仅提供有限层截断（如前 N 层 A_n 的同构或特征多项式一致）、有限前缀序列吻合、浮点近似谱半径、随机模拟或统计启发，而没有完整 P(f_m) 周期环枚举摘要"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0209",
+      "locator": "protocol_slots[id=C2-counterexample-certificate-verifier]（status=open，task 原文逐字绑定）"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/REGISTRATION-2026-12-28-0209-CHILDREN.md",
+      "locator": "C2 注册条目：deliverable 为 aml-formalization-proposal/v1 研究契约草稿，不交 checker/verdict"
+    },
+    {
+      "kind": "file",
+      "ref": "proposals/formalization-ROW-2026-0209-T1-search.json",
+      "locator": "父 pin 定义 pin-0209-t1-search-2026-12-25：S_B 域、GL_r(Z) 非对角化与 Φ(M) 公式"
+    }
+  ],
+  "formalization_motivation": "C2 义务的核心难点是把'有限非同构障碍'与'有限截断一致'在定义层彻底分开。现有 pin 要求若 W 只检查有限截断或启发式就判 rejected，但没有给出什么样的有限量有资格充当 ¬Φ(M) 的候选障碍。本候选给出一条完全在有穷集合 S_m=(Z/mZ)^r 上闭合的判据：自映射 f_m 在基数恰为 m^r 的有限集合上作用，其周期环点集 P(f_m) 可用有穷步迭代精确枚举（每点迭代不超过 m^r 步必终止），其基数 N_L 不依赖任何截断层数 N，因此从计算定义上不存在'截断到第 N 层恰好一致'的情形。同时把 S_B 前置校验（特征值整数分裂、|λ|>=1、用本原核向量矩阵 r 阶子式 gcd>1 精确证明 GL_r(Z) 不可对角化）写成有限整数恒等式，保证整个证书的接受判据不依赖外部证明器或随机性。对 N_L != N_P 与 ¬Φ(M) 之间的数学语义联系不做偷换：显式声明它只是候选障碍条件，最终语义等价关系需要登记官在 pin 时确认。",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "只给出有限塔层一致报告或数值启发证据的旧格式材料在本契约下会被拒收（这正是义务要求的区分），不追溯改写任何既有收据"
+    ],
+    "assessment": "C2 slot 当前 status=open，尚无已挣得的 C2 收据；本草案不追溯影响任何既有收据，也不改变 T1-search 或 C1 子卡的状态与层级。若未来被 pin，只约束按本定义提交的新证书。"
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "父 pin 的 Z_{|lambda_i|}/Z 记法与 m 阶元素计数之间的精确闭式关系。本候选暂用 prod_{|lambda_i|>=2} gcd(|lambda_i|, m) 作为候选预测闭式；该闭式是否在 pin 的群模型下严格等于目标障碍预测，需由登记官在 pin 时核签。",
+      "handling": "将 pred_formula_id 固化为 'prod-gcd-abs-lambda-m/v1' 作为可寻址的显式版本，任何公式修改都必须改 pred_formula_id 并另交修订提案，不允许同一公式 id 下暗改公式。",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "有限模态周期环基数 N_L 是塔/映射层面的不变量；它与极限群 lim¹ T_M 自身作为抽象群的同构类之间的关系（一个群同构未必诱导模 m 塔同构）。",
+      "handling": "在本候选定义中把 N_L != N_P 明确定义为候选有限障碍判据，并声明它与 ¬Φ(M) 的语义绑定属于待 pin 确认的接口假设，不冒充已证明定理。",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "资源上界 m^r<=10^7 会拒绝模数很大但原本可证伪反例的合法证书。",
+      "handling": "上界仅作有限资源护栏并写进契约固定值，使得 m 的选择本身成为判据的一部分；任何放宽上界须另作加法修订或修订提案。",
+      "could_change_verdict": true
+    }
+  ],
+  "failure_and_refutation": "本候选定义在以下任一情形下失效或被证伪：(a) 某 M 实际在 GL_r(Z) 上可对角化但 idx_E>1 仍成立（即本原核向量矩阵子式 gcd 判据实现与数学事实不符）——判据本身等价于本原特征向量不成 Z^r 基，若发现反例立即证伪该编码；(b) 有限集合 S_m 上存在周期点 x∉P(f_m) 枚举遗漏，导致 N_L 不等于周期环实际基数；(c) 存在满足全部接受条件的 W（N_L != N_P 且摘要吻合），但按父 pin 的 Φ(M) 模型极限群实际与预测同构——这说明候选障碍条件 N_L != N_P 不足以推出 ¬Φ(M)，此时本候选的障碍判据被证伪，应当被拒或修订，而绝不能降级接受截断证据。",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
