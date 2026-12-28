@@ -15,6 +15,7 @@ theorem is true, never closes a row, and never merges anything.
 Lanes. A submission directory is one of:
   lean      contains *.lean            -> needs origin.json{statement_sha256, lean_target_sha256}
   run_once  contains receipt.json only -> needs origin.json{origin_kind: run_once, task_id, one anchor}
+  t2_data   submissions/t2/.../manifest.json only -> aml-t2-data-submission/v1; shape checked by t2_data_submission_check.py
 The run_once lane was documented ("submit receipt.json alone") but not checkable, so a
 conforming run_once submission failed the layout rule. That is what made this file
 necessary; see docs/PROTOCOL-run_once-2026-12-12.md for the report.
@@ -33,6 +34,7 @@ RUNTIME_KEYS = ("pinned_command", "pinned_environment", "exit_code", "stdout")
 CORE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AX_DEP_RE = re.compile(r"^\s*'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
 AX_NONE_RE = re.compile(r"^\s*'([^']+)'\s+does not depend on any axioms\s*$")
+T2_DATA_SCHEMA = "aml-t2-data-submission/v1"
 
 
 def err(path, msg):
@@ -133,6 +135,23 @@ def check_run_once(d, rel, origin, receipt):
     return ok
 
 
+def check_t2_data(d, rel):
+    """T2 data lane: manifest-only directory under submissions/t2/."""
+    ok = True
+    p = os.path.join(d, "manifest.json")
+    doc, e = load_json(p)
+    if doc is None:
+        err(p, "t2 data lane needs parseable manifest.json (%s)" % (e or "absent"))
+        ok = False
+    elif not isinstance(doc, dict) or doc.get("schema") != T2_DATA_SCHEMA:
+        err(p, "t2 data manifest schema must be %s" % T2_DATA_SCHEMA)
+        ok = False
+    if not rel.startswith("t2/"):
+        err(d, "manifest.json channel belongs under submissions/t2/<row>/<slot>/")
+        ok = False
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".", help="repository root (default: .)")
@@ -163,12 +182,32 @@ def main():
         lean = [f for f in sorted(os.listdir(d)) if f.endswith(".lean")]
         has_receipt = os.path.isfile(os.path.join(d, "receipt.json"))
         has_method = os.path.isfile(os.path.join(d, "METHOD.md"))
+        has_manifest = os.path.isfile(os.path.join(d, "manifest.json"))
         origin_path = os.path.join(d, "origin.json")
+        manifest_only_t2 = (rel.startswith("t2/") and has_manifest
+                            and not lean and not has_receipt and not has_method)
 
-        print("-- %s (lean=%d receipt=%s method=%s)" % (rel, len(lean), has_receipt, has_method))
+        print("-- %s (lean=%d receipt=%s method=%s%st2_data=%s)" % (
+            rel, len(lean), has_receipt, has_method,
+            " " if has_manifest else " ", "True" if manifest_only_t2 else "False"))
+
+        if manifest_only_t2:
+            if not check_t2_data(d, rel):
+                failures += 1
+            if os.path.isfile(origin_path):
+                origin, e = load_json(origin_path)
+                if origin is None:
+                    err(origin_path, "unreadable origin.json (%s)" % e)
+                    failures += 1
+                elif origin.get("task_id") != rel:
+                    err(origin_path, "task_id %r does not match the directory path %r"
+                        % (origin.get("task_id"), rel))
+                    failures += 1
+            continue
 
         if not lean and not has_receipt and not has_method:
-            err(d, "neither a .lean file, receipt.json nor METHOD.md — nothing to judge")
+            err(d, "neither a .lean file, receipt.json, METHOD.md nor a t2 manifest.json — "
+                  "nothing to judge")
             failures += 1
             continue
 
@@ -265,6 +304,32 @@ def poison():
     run_case("poison: missing origin.json", False, with_origin=False)
     run_case("poison: task_id mismatch", False, task_id="ROW-OTHER/method-good")
     run_case("poison: missing judge.json", False, with_judge=False)
+
+    def run_t2_case(label, expect_pass, *, schema=T2_DATA_SCHEMA, with_origin=False, task_id="t2/ROW-TEST/T1-recompute"):
+        nonlocal ok
+        td = tempfile.mkdtemp(prefix="check-submission-poison-")
+        try:
+            d = os.path.join(td, "submissions", "t2", "ROW-TEST", "T1-recompute")
+            os.makedirs(d)
+            with open(os.path.join(d, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
+                json.dump({"schema": schema, "author": {"github_account": "tester"}}, f)
+                f.write("\n")
+            if with_origin:
+                with open(os.path.join(d, "origin.json"), "w", encoding="utf-8", newline="\n") as f:
+                    json.dump({"task_id": task_id}, f)
+                    f.write("\n")
+            p = subprocess.run([sys.executable, os.path.abspath(__file__), "--root", td],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            passed = (p.returncode == 0) == expect_pass
+            ok = ok and passed
+            print("%s  %-44s rc=%d" % ("PASS" if passed else "FAIL", label, p.returncode))
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
+
+    run_t2_case("positive control: manifest-only t2 data lane", True)
+    run_t2_case("positive control: t2 data with matching origin", True, with_origin=True)
+    run_t2_case("poison: t2 manifest wrong schema", False, schema="wrong/v1")
+    run_t2_case("poison: t2 origin task_id mismatch", False, with_origin=True, task_id="t2/ROW-OTHER/T1-recompute")
     print("METHOD-POISON", "OK" if ok else "BROKEN")
     return 0 if ok else 1
 

@@ -1,7 +1,7 @@
 {
   "schema": "aml-progress-board/v1",
   "derived_only": true,
-  "as_of": "2026-12-28T02:41:32Z",
+  "as_of": "2026-12-28T04:19:34Z",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
   "settled_separate": {
@@ -21,10 +21,10 @@
     "SPLIT_ENGINEER": 10
   },
   "totals": {
-    "actors": 5,
-    "events_total": 55,
-    "events_scored": 30,
-    "progress_total": 59,
+    "actors": 6,
+    "events_total": 66,
+    "events_scored": 36,
+    "progress_total": 72,
     "memos_filed": 0,
     "pins_ratified": 0
   },
@@ -69,15 +69,40 @@
       "rank": 1
     },
     {
-      "actor": "tinitbig",
-      "progress": 13,
-      "events_scored": 7,
-      "events_total": 13,
+      "actor": "hong9great",
+      "progress": 18,
+      "events_scored": 9,
+      "events_total": 18,
       "by_type": {
         "DEFINITION_SMITH": {
-          "total": 6,
-          "scored": 6,
-          "points": 12
+          "total": 9,
+          "scored": 9,
+          "points": 18
+        },
+        "MAPPER": {
+          "total": 9,
+          "scored": 0,
+          "points": 0
+        }
+      },
+      "badges": {
+        "DEFINITION-SMITH": 9,
+        "MAPPER": 9
+      },
+      "memos_filed": 0,
+      "pins_ratified": 0,
+      "rank": 2
+    },
+    {
+      "actor": "tinitbig",
+      "progress": 17,
+      "events_scored": 9,
+      "events_total": 17,
+      "by_type": {
+        "DEFINITION_SMITH": {
+          "total": 8,
+          "scored": 8,
+          "points": 16
         },
         "SPLIT_ENGINEER": {
           "total": 1,
@@ -85,40 +110,15 @@
           "points": 1
         },
         "MAPPER": {
-          "total": 6,
+          "total": 8,
           "scored": 0,
           "points": 0
         }
       },
       "badges": {
-        "DEFINITION-SMITH": 6,
-        "MAPPER": 6,
+        "DEFINITION-SMITH": 8,
+        "MAPPER": 8,
         "SPLIT-ENGINEER": 1
-      },
-      "memos_filed": 0,
-      "pins_ratified": 0,
-      "rank": 2
-    },
-    {
-      "actor": "hong9great",
-      "progress": 12,
-      "events_scored": 6,
-      "events_total": 12,
-      "by_type": {
-        "DEFINITION_SMITH": {
-          "total": 6,
-          "scored": 6,
-          "points": 12
-        },
-        "MAPPER": {
-          "total": 6,
-          "scored": 0,
-          "points": 0
-        }
-      },
-      "badges": {
-        "DEFINITION-SMITH": 6,
-        "MAPPER": 6
       },
       "memos_filed": 0,
       "pins_ratified": 0,
@@ -167,6 +167,25 @@
       "memos_filed": 0,
       "pins_ratified": 0,
       "rank": 5
+    },
+    {
+      "actor": "ziqingsuper",
+      "progress": 3,
+      "events_scored": 1,
+      "events_total": 1,
+      "by_type": {
+        "DATA_DONOR": {
+          "total": 1,
+          "scored": 1,
+          "points": 3
+        }
+      },
+      "badges": {
+        "DATA-DONOR": 1
+      },
+      "memos_filed": 0,
+      "pins_ratified": 0,
+      "rank": 6
     }
   ],
   "badges": {
@@ -180,6 +199,10 @@
         {
           "actor": "oliver6661818",
           "count": 1
+        },
+        {
+          "actor": "ziqingsuper",
+          "count": 1
         }
       ]
     },
@@ -192,11 +215,11 @@
         },
         {
           "actor": "hong9great",
-          "count": 6
+          "count": 9
         },
         {
           "actor": "tinitbig",
-          "count": 6
+          "count": 8
         }
       ]
     },
@@ -226,11 +249,11 @@
         },
         {
           "actor": "hong9great",
-          "count": 6
+          "count": 9
         },
         {
           "actor": "tinitbig",
-          "count": 6
+          "count": 8
         }
       ]
     }
@@ -253,6 +276,17 @@
       "artifact": "submissions/t2/ROW-2026-0001/O1/manifest.json",
       "proposal_id": null,
       "obligation_key": "ROW-2026-0001/O1",
+      "sha256": null,
+      "weight": 3,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DATA_DONOR",
+      "actor": "ziqingsuper",
+      "artifact": "submissions/t2/ROW-2026-0211/T1-recompute/manifest.json",
+      "proposal_id": null,
+      "obligation_key": "ROW-2026-0211/T1-recompute",
       "sha256": null,
       "weight": 3,
       "scored": true,
@@ -469,6 +503,39 @@
     },
     {
       "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0205-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0205/T1-construct",
+      "sha256": "ae4b58a97ebb0453403756606d6b09056898a4dcf6be48683a950f6f50bee2d1",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0206-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0206-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0206/T1-construct",
+      "sha256": "134324a988c98be1a738c3659b706f7c0eb23fca510ed6152b327cf80a852d7a",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0207-T1-prove-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0207-T1-prove-hong9great",
+      "obligation_key": "ROW-2026-0207/T1-prove",
+      "sha256": "76e77469bcdd48db7efc4ee17503238d6bb2284a42b2f4f5be02b6810a08a507",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
       "actor": "tinitbig",
       "artifact": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "proposal_id": "formalization-ROW-2026-0002-D1-decisive-cert-tinitbig",
@@ -534,6 +601,28 @@
       "reason": ""
     },
     {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0209-T1-search-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0209-T1-search-tinitbig",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "775cd48aeb326880107ca3f43f3f8ad639e2399c4c6abeb094552a0f7a267d33",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0212-T1-construct-tinitbig",
+      "obligation_key": "ROW-2026-0212/T1-construct",
+      "sha256": "a40e72ce1369b44cd0b0d75ae944bf2d39330c29bd48efd5da0274f02fc640c1",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
       "type": "SPLIT_ENGINEER",
       "actor": "cangzeng",
       "artifact": "proposals/split-ROW-2026-0209-T1-search.json",
@@ -550,7 +639,7 @@
       "artifact": "proposals/split-0209-t1-search-oliver-chain.json",
       "proposal_id": "split-0209-t1-search-oliver-chain",
       "obligation_key": "ROW-2026-0209/T1-search",
-      "sha256": "3054deb2aaebf6dc5f3613b476f203399822df550bbc9d27eaeca33c7d717199",
+      "sha256": "435d9fb38c478bf00852960c1ee7c5f167dc96eff46f54494f5ca61b34893d4b",
       "weight": 1,
       "scored": true,
       "reason": ""
@@ -777,6 +866,39 @@
     },
     {
       "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0205-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0205/T1-construct",
+      "sha256": "ae4b58a97ebb0453403756606d6b09056898a4dcf6be48683a950f6f50bee2d1",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0206-T1-construct-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0206-T1-construct-hong9great",
+      "obligation_key": "ROW-2026-0206/T1-construct",
+      "sha256": "134324a988c98be1a738c3659b706f7c0eb23fca510ed6152b327cf80a852d7a",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "hong9great",
+      "artifact": "proposals/formalization-ROW-2026-0207-T1-prove-hong9great.json",
+      "proposal_id": "formalization-ROW-2026-0207-T1-prove-hong9great",
+      "obligation_key": "ROW-2026-0207/T1-prove",
+      "sha256": "76e77469bcdd48db7efc4ee17503238d6bb2284a42b2f4f5be02b6810a08a507",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
       "actor": "tinitbig",
       "artifact": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "proposal_id": "formalization-ROW-2026-0002-D1-decisive-cert-tinitbig",
@@ -837,6 +959,28 @@
       "proposal_id": "formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig",
       "obligation_key": "ROW-2026-0007/Pi-decisive",
       "sha256": "68000bae01fa4e5547f655b2811ba22c1d26bc03a399e75d6e93267b4136cdd7",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0209-T1-search-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0209-T1-search-tinitbig",
+      "obligation_key": "ROW-2026-0209/T1-search",
+      "sha256": "775cd48aeb326880107ca3f43f3f8ad639e2399c4c6abeb094552a0f7a267d33",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0212-T1-construct-tinitbig",
+      "obligation_key": "ROW-2026-0212/T1-construct",
+      "sha256": "a40e72ce1369b44cd0b0d75ae944bf2d39330c29bd48efd5da0274f02fc640c1",
       "weight": 0,
       "scored": false,
       "reason": "badge-only"
