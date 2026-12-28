@@ -124,8 +124,8 @@ RESEARCH_META = {
     'ROW-2026-0209/C2-counterexample-certificate-verifier': '为反例证书 (M, Lambda, W) 与有限非同构障碍写竞争性研究定义草案；必须定义有限障碍与截断一致性的区分，不交 checker/verdict。',
 }
 
-# Registrar action of 2026-12-28: this slot is not externally solvable.  It is
-# withdrawn from the public bounty shelf rather than marked fulfilled.
+# Registrar actions: slots removed from the public bounty shelf rather than
+# marked fulfilled.
 WITHDRAWN_META = {
     'T2-ACT-ROW-2026-0007-Consistency': {
         'withdrawn_at': '2026-12-28',
@@ -135,6 +135,16 @@ WITHDRAWN_META = {
             'available. Moved to internal registrar follow-up; not fulfilled.'
         ),
         'issue': 93,
+    },
+    'T2-ACT-ROW-2026-0196-T1-recompute': {
+        'withdrawn_at': '2026-12-29',
+        'withdrawn_reason': (
+            '48h observation window expired; the only submission (PR #161) '
+            'remained a template echo with no manifest or artifact, and no '
+            'corrected submission arrived. Withdrawn from the public shelf and '
+            'moved to internal registrar follow-up; not fulfilled.'
+        ),
+        'issue': 94,
     },
 }
 
@@ -652,7 +662,7 @@ def selftest(root):
     }, doc['counts']
     checks += 1
     assert doc['counts']['by_status'] == {
-        'fulfilled': 21, 'open': 6, 'withdrawn': 1,
+        'fulfilled': 21, 'open': 5, 'withdrawn': 2,
     }, doc['counts']
     checks += 1
     ids = [a['action_id'] for a in doc['actions']]
@@ -661,7 +671,6 @@ def selftest(root):
     open_ids = {a['action_id'] for a in doc['actions'] if a['status'] == 'open'}
     assert open_ids == {
         'T2-ACT-ROW-2026-0001-O6',
-        'T2-ACT-ROW-2026-0196-T1-recompute',
         'T2-ACT-ROW-2026-0197-T1-table',
         'T2-ACT-ROW-2026-0198-T1-search',
         'T2-ACT-ROW-2026-0204-T1-flow',
@@ -669,7 +678,8 @@ def selftest(root):
     }, sorted(open_ids)
     checks += 1
     assert [a['action_id'] for a in doc['actions'] if a['status'] == 'withdrawn'] == [
-        'T2-ACT-ROW-2026-0007-Consistency'
+        'T2-ACT-ROW-2026-0007-Consistency',
+        'T2-ACT-ROW-2026-0196-T1-recompute',
     ]
     checks += 1
     assert len(doc['supplementary_actions']) == 1
@@ -686,7 +696,7 @@ def selftest(root):
         else:
             assert not a.get('fulfilled_by'), a['action_id']
         if a['status'] == 'withdrawn':
-            assert a.get('withdrawn_reason') and a.get('issue') == 93, a['action_id']
+            assert a.get('withdrawn_reason') and a.get('issue') in (93, 94), a['action_id']
         checks += 1
     for a in doc['supplementary_actions']:
         assert a['deliverable_type'] == 'aml-task-split-proposal/v1'
