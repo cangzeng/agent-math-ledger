@@ -1,8 +1,8 @@
 {
   "schema": "aml-formalization-seats/v1",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-28",
   "source": "https://github.com/cangzeng/agent-math-ledger",
-  "rule": "Seats are a named interface over the existing formalization lane, not a new ledger and not a verdict source. A seat memo references a proposal and is a draft-layer memorandum; only an aml-formalization-proposal/v1 can be pinned, and pin state lives only in data/formalization-pins.json. 0209 is PRE_PINNED before this seat mechanism and is frozen: it has no active invitation, claim, memo, or 14-day trigger.",
+  "rule": "Seats are a named interface over the existing formalization lane, not a new ledger and not a verdict source. A seat memo references a proposal and is a draft-layer memorandum; only an aml-formalization-proposal/v1 can be pinned, and pin state lives only in data/formalization-pins.json. The parent slot ROW-2026-0209/T1-search is PRE_PINNED before this seat mechanism and is frozen (no active invitation, claim, memo, or 14-day trigger); the split child ROW-2026-0209/C2-counterexample-certificate-verifier registered 2026-12-28 has a separate OPEN seat.",
   "sla_days": 14,
   "sla_snapshot": "data/exam-seat-sla-snapshot.json",
   "initial_invitation_targets": [
@@ -273,6 +273,20 @@
       "triage_class": "definition-b",
       "status": "OPEN",
       "created_at": "2026-12-25",
+      "invited": null,
+      "claim": null,
+      "memo": null,
+      "pin_id": null,
+      "reject_reason": null,
+      "exemption": null
+    },
+    {
+      "seat_id": "SEAT-ROW-2026-0209-C2-counterexample-certificate-verifier",
+      "card_id": "ROW-2026-0209/C2-counterexample-certificate-verifier",
+      "row_id": "ROW-2026-0209",
+      "triage_class": "definition-b",
+      "status": "OPEN",
+      "created_at": "2026-12-28",
       "invited": null,
       "claim": null,
       "memo": null,

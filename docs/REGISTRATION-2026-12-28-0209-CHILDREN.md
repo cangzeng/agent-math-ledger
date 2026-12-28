@@ -42,4 +42,5 @@
 - `data/t2-actions.json` / `T2-ACTIONS.md` (28 actions: 6 open, 21 fulfilled, 1 withdrawn)
 - `data/work-orders.json` / `WORK-ORDERS.md` (394 orders: 41 R-runnable)
 - `data/work-order-starters.json` / `WORK-ORDER-STARTERS.md` (399 entries: 392 work orders + 6 open T2 + 1 supplementary)
+- `data/formalization-seats.json` (seat `SEAT-ROW-2026-0209-C2-counterexample-certificate-verifier`, status `OPEN`; 19 seats for 19 definition cards) and `data/exam-seat-sla-snapshot.json` (`as_of=2026-12-28`)
 - `feed/` (math cards 443; feed check and audit check zero violations)
