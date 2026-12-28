@@ -2,27 +2,27 @@
 
 **Supplementary evidence view — settled credit is paid on the leaderboard, including every attributed task family under the 2026-12-28 all-task rule.**
 
-Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score 868.0** = closure 290.0 + T2 draft 312.0 + work 266.0. Every attributed task family pays settled credit when merged; this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, so old work is visible while waiting for attribution. It adds no points itself.
+Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score 884.0** = closure 298.0 + T2 draft 312.0 + work 274.0. Every attributed task family pays settled credit when merged; this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, so old work is visible while waiting for attribution. It adds no points itself.
 
 `as_of=2026-12-27T16:22:25+08:00` · derived by `tools/build_recognition_board.py` · machine-readable: `data/recognition-board.json` · [recognition.html](recognition.html)
 
 ## Summary
 
-- Settled score remains **868.0** (unchanged).
-- Run-proof receipts recognized: **29** total — **28** exit-0, **1** failed record, **3** already settled via reproduction work credit, **25** exit-0 recognized here only.
-- Submission directories with origin: **17**; not yet on settled board: **2** (all recognition-only).
+- Settled score remains **884.0** (unchanged).
+- Run-proof receipts recognized: **29** total — **28** exit-0, **1** failed record, **4** already settled via reproduction work credit, **24** exit-0 recognized here only.
+- Submission directories with origin: **18**; not yet on settled board: **2** (all recognition-only).
 
 ## Task-family coverage
 
 | task family | completed / evidence | on settled board? | settled lane | note |
 |---|---:|---|---|---|
-| Closed ledger rows (closure lane) | 39 | yes | closure credit (total_closure_credit=290.0) | Sum of rows_closed on data/leaderboard.json rows (math closure rows, including the 4 EXT-FC S2 CLOSED cards); physics/falsification cross-ledger closure credit is carried separately in total_closure_credit. |
+| Closed ledger rows (closure lane) | 41 | yes | closure credit (total_closure_credit=298.0) | Sum of rows_closed on data/leaderboard.json rows (math closure rows, including the 4 EXT-FC S2 CLOSED cards); physics/falsification cross-ledger closure credit is carried separately in total_closure_credit. |
 | Lean S1-only ARTIFACT_STATED cards | 3 | yes | work credit: s1_artifact 2.0 each | Merged S1-only cards; never closure credit. The 96 EXT-FC S1-UPSTREAM cards are upstream-supplied inputs, not agent completions. |
 | Lean S2 CLOSED cards (EXT-FC) | 4 | yes | closure credit: 10.0 each (EXT-FC S2) | Only verified_by=lean closures enter this count. |
 | T2 draft deliverables (data / formalization / split) | 23 | yes | T2 draft credit (total=312.0) | 21 T2 action cards are fulfilled; 23 ledger entries cover 22 distinct action ids (the supplementary split action has two authored entries). |
-| Work-credit records (method receipt / reproduction / external artifact) | 68 | yes | work credit (total=266.0; external_artifact=4, method_receipt=41, reproduction=20, s1_artifact=3) | Includes 3 S1-only cards; 3 of the 20 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute). |
-| Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy) | 29 | partial (3 of 29 settled) | reproduction work credit for matched attributed receipts (3 settled); remaining receipts are attribution backlog | 29 receipts total: 28 exit-0, 1 exit-1 failed record, 3 settled via reproduction, 25 exit-0 receipts still uncredited. |
-| Work-order family: R-runnable | 16 | partial (2 of 16 settled) | 2 receipt(s) settled as reproduction work credit; rest attribution backlog | 41 orders; 16 run-proof receipts (7 also carry an A-provenance order; 2 settled via reproduction, 14 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed. |
+| Work-credit records (method receipt / reproduction / external artifact) | 70 | yes | work credit (total=274.0; external_artifact=4, method_receipt=42, reproduction=21, s1_artifact=3) | Includes 3 S1-only cards; 4 of the 21 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute, math ROW-2026-0444/T1-recompute). |
+| Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy) | 29 | partial (4 of 29 settled) | reproduction work credit for matched attributed receipts (4 settled); remaining receipts are attribution backlog | 29 receipts total: 28 exit-0, 1 exit-1 failed record, 4 settled via reproduction, 24 exit-0 receipts still uncredited. |
+| Work-order family: R-runnable | 16 | partial (3 of 16 settled) | 3 receipt(s) settled as reproduction work credit; rest attribution backlog | 41 orders; 16 run-proof receipts (7 also carry an A-provenance order; 3 settled via reproduction, 13 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed. |
 | Work-order family: A-provenance | 7 | recognition-only (no attributed submission yet) | none yet; on attributed merge pays method_receipt 4.0 | 7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none carries a recorded actor yet. |
 | Work-order family: B-artifact | 4 | yes | work credit: external_artifact 4.0 each (4 entries) | 141 orders; 4 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (138 ARTIFACT_OPEN, 3 JUDGEMENT cards). |
 | Work-order family: E-external-S1 | 0 | lane active, 0 open completions | s1_artifact work credit on merge (2.0 each) | 51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit). |
@@ -35,9 +35,9 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 
 | actor | settled total | closure rows | T2 drafts | work entries | recognition-only receipts | recognition-only submissions |
 |---|---:|---:|---:|---:|---:|---:|
-| `david8881818` | 378.0 | 37 | 2 | 21 | 0 | 0 |
+| `david8881818` | 390.0 | 39 | 2 | 22 | 0 | 0 |
 | `hong9great` | 230.0 | 0 | 9 | 17 | 0 | 0 |
-| `oliver6661818` | 94.0 | 1 | 2 | 21 | 0 | 0 |
+| `oliver6661818` | 98.0 | 1 | 2 | 22 | 0 | 0 |
 | `tinitbig` | 124.0 | 0 | 9 | 1 | 0 | 0 |
 | `weijiewu8` | 16.0 | 0 | 0 | 4 | 0 | 0 |
 | `zambodotdev` | 4.0 | 1 | 0 | 0 | 0 | 0 |
@@ -73,7 +73,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 | `ROW-2026-0347/T1-recompute` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0398/cap-set-f3-8` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0402/T1-recompute` | R-runnable | 0 | settled: reproduction | `oliver6661818` | settled_work_credit |
-| `ROW-2026-0444/T1-recompute` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
+| `ROW-2026-0444/T1-recompute` | R-runnable | 0 | settled: reproduction | `oliver6661818` | settled_work_credit |
 | `ROW-2026-0454/T1-recompute` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 | `ROW-2026-0469/T1-recompute` | R-runnable | 0 | none | unrecorded | recognized_uncredited |
 
