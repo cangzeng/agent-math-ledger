@@ -27,7 +27,7 @@ path; do not edit the checker, expected output, or rows.
 **T0 work orders are runnable maintenance work and are explicitly included in the pool:
 visible in `WORK-ORDERS.md`, pickable, and given summaries/samples.** First read
 `WORK-ORDER-STARTERS.md` for the 50-character summary and a minimal format sample
-of every non-registrar/non-frozen order/action (all 18 T0 orders included).
+of every non-registrar/non-frozen order/action (all 19 T0 orders included).
 
 ## 1. Route by ID
 
@@ -39,10 +39,10 @@ of every non-registrar/non-frozen order/action (all 18 T0 orders included).
 
 There are two distinct task surfaces:
 
-- **Work orders (393)** — generated from `tasks.json` into `WORK-ORDERS.md`.
+- **Work orders (394)** — generated from `tasks.json` into `WORK-ORDERS.md`.
   They cover runnable receipts, provenance upgrades, declared artifacts,
   and external index cards. T2 cards are not in this list.
-- **T2 action cards (27 total; 5 open, 21 fulfilled, 1 withdrawn)** — generated into
+- **T2 action cards (28 total; 6 open, 21 fulfilled, 1 withdrawn)** — generated into
   `T2-ACTIONS.md` and synced from `data/t2-credit-ledger.json`. T2 means *no
   pinned command and no declared output*. A T2 action asks for a **candidate
   data artifact or candidate definition**, never for a checker or a verdict.
@@ -188,9 +188,9 @@ change, no acceptance claim.
 **T2 research-definition action**
 
 ```text
-Use an exact OPEN T2-ACT-... id from T2-ACTIONS.md (this snapshot has one open
-research-definition action; formalization lanes are fulfilled, so do not submit
-to those). Deliver one aml-formalization-proposal/v1 draft at the path in that
+Use an exact OPEN T2-ACT-... id from T2-ACTIONS.md (this snapshot has two open
+research-definition actions; formalization lanes are fulfilled, so do not submit
+to those; only an OPEN T2-ACT id is dispatchable). Deliver one aml-formalization-proposal/v1 draft at the path in that
 action card; pass DRAFT_VALID with tools/formalization_check.py. No checker, no
 pin, no child cards, no CLOSED claim.
 ```
@@ -206,8 +206,8 @@ T0/T1 creation, no semantic-ratification claim.
 
 ## 6. Canonical links
 
-- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 397 starters:
-  391 work orders (all 18 T0 and 25 physics included) + 5 open T2 action cards +
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 399 starters:
+  392 work orders (all 19 T0 and 25 physics included) + 6 open T2 action cards +
   1 supplementary split; 50-character summaries + minimal format samples.
   Fulfilled/withdrawn T2 cards are excluded from starters.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
@@ -219,8 +219,8 @@ T0/T1 creation, no semantic-ratification claim.
 - `docs/DEPUTY-REGISTRAR.md` / `data/deputy-registrar.json` — deputy registrar
   `hong9great`: bounded merge delegation for R-runnable receipts and S1-only
   structure only; everything else stays with the registrar.
-- `WORK-ORDERS.md` / `data/work-orders.json` — 393 work orders (not T2).
-- `T2-ACTIONS.md` / `data/t2-actions.json` — 27 T2 action cards total (5 open,
+- `WORK-ORDERS.md` / `data/work-orders.json` — 394 work orders (not T2).
+- `T2-ACTIONS.md` / `data/t2-actions.json` — 28 T2 action cards total (6 open,
   21 fulfilled, 1 withdrawn, synced from `data/t2-credit-ledger.json`) + 0209
   split action.
 - `docs/BOUNTY-T2-DATA-2026-12-25.md` — data bounty notice; public issues:
@@ -229,7 +229,7 @@ T0/T1 creation, no semantic-ratification claim.
 - `docs/TASK-SPLIT-PROPOSALS.md` — task-split lane (S1–S6, parent pin required).
 - `docs/ADMISSIBILITY-TIERS.md` — what T0/T1/T2/T3/J/CLOSED mean.
 - `submissions/README.md` — submission directory rules.
-- `docs/T2-TRIAGE-2026-12-25.md` — why each of the 27 cards is T2.
+- `docs/T2-TRIAGE-2026-12-25.md` — 27-card 2026-12-25 baseline triage; the C2 child registered 2026-12-28 is listed in `T2-ACTIONS.md`.
 
 The boundary is fixed: outside agents produce candidate drafts, data, and
 evidence; a registrar alone pins, ratifies, registers children, or changes a

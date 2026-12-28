@@ -11,7 +11,7 @@
   "counts": {
     "CALIBRATION_ONLY": 3,
     "FULL_CLOSURE": 23,
-    "NO_CLAIM": 329,
+    "NO_CLAIM": 331,
     "WITNESS_REQUIRED": 8
   },
   "by_tier": {
@@ -23,10 +23,11 @@
     },
     "T0": {
       "CALIBRATION_ONLY": 3,
-      "WITNESS_REQUIRED": 8
+      "WITNESS_REQUIRED": 8,
+      "NO_CLAIM": 1
     },
     "T2": {
-      "NO_CLAIM": 27
+      "NO_CLAIM": 28
     },
     "T3": {
       "NO_CLAIM": 226
@@ -2976,6 +2977,22 @@
       "tier": "T3",
       "claim_ceiling": "NO_CLAIM",
       "rationale": "T3: no fixed deciding command or waits on external data; candidate/research only"
+    },
+    {
+      "card_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
+      "row_id": "ROW-2026-0209",
+      "register": "math",
+      "tier": "T0",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T0: clean-clone enumeration calibration only (92 matrices, list hash pinned); the run does not close the Pruefer-summand theorem"
+    },
+    {
+      "card_id": "ROW-2026-0209/C2-counterexample-certificate-verifier",
+      "row_id": "ROW-2026-0209",
+      "register": "math",
+      "tier": "T2",
+      "claim_ceiling": "NO_CLAIM",
+      "rationale": "T2: definition/command missing; candidate definition/split only, no closure claim"
     }
   ]
 }

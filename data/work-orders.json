@@ -1,7 +1,7 @@
 {
   "schema": "aml-work-orders/v1",
   "derived_only": true,
-  "generated_at": "2026-12-27T08:25:02.212948+00:00",
+  "generated_at": "2026-12-28T06:54:58.555417+00:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "note": "Derived from tasks.json. An order is an invitation with a stated acceptance, not an assignment. Cheapest first. If an order cannot be done honestly, say so in the PR and leave the card alone.",
   "dispatch_contract": {
@@ -18,10 +18,10 @@
     "rule": "Take one order by id, produce only its deliverable_type, run accept, and never self-close. T2 cards are not in this file; use T2-ACTIONS.md."
   },
   "counts": {
-    "orders": 393,
+    "orders": 394,
     "by_kind": {
       "C-run-once": 1,
-      "R-runnable": 40,
+      "R-runnable": 41,
       "E-external-S1": 51,
       "A-provenance": 7,
       "B-artifact": 141,
@@ -29,7 +29,7 @@
       "C-ratify-queue": 1,
       "F-standing": 1
     },
-    "total_effort_hours": 426.5
+    "total_effort_hours": 426.8
   },
   "acceptance_gate": "python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal",
   "orders": [
@@ -513,6 +513,20 @@
       "id": "WO-035",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
+      "task_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
+      "row_id": "ROW-2026-0209",
+      "slot_id": "C1-enumerate-2x2-box2",
+      "state": "ADMISSIBLE",
+      "statement": "- Source: B2 §6.6 \"An unproved conjecture\", Conjecture 6.9. - Currently decidable: Theorem λ_N covers the case all eigenvalues coincide; Theorem diagonal covers the diagonalisable case; a zero eigenva",
+      "do": "Run the pinned command on a clean checkout: python3 checker/pruefer_matrix_enum.py --r 2 --bound 2 . If it exits 0 and prints the declared phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure verbatim and leave the card alone.",
+      "accept": "exit 0 and output contains 'PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf'; receipt format: python tools/run_proof.py <clean-root>",
+      "forbidden": "Do not edit expected_output, the checker, or the frozen inputs to make the run pass; an edited receipt is a failed submission.",
+      "effort_min": 15
+    },
+    {
+      "id": "WO-036",
+      "kind": "R-runnable",
+      "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0336/T1-recompute",
       "row_id": "ROW-2026-0336",
       "slot_id": "T1-recompute",
@@ -524,7 +538,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-036",
+      "id": "WO-037",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0347/T1-recompute",
@@ -538,7 +552,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-037",
+      "id": "WO-038",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0398/cap-set-f3-8",
@@ -552,7 +566,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-038",
+      "id": "WO-039",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0402/T1-recompute",
@@ -566,7 +580,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-039",
+      "id": "WO-040",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0444/T1-recompute",
@@ -580,7 +594,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-040",
+      "id": "WO-041",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0454/T1-recompute",
@@ -594,7 +608,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-041",
+      "id": "WO-042",
       "kind": "R-runnable",
       "deliverable_type": "run_receipt",
       "task_id": "ROW-2026-0469/T1-recompute",
@@ -608,7 +622,7 @@
       "effort_min": 15
     },
     {
-      "id": "WO-042",
+      "id": "WO-043",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0001",
@@ -622,7 +636,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-043",
+      "id": "WO-044",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0002",
@@ -636,7 +650,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-044",
+      "id": "WO-045",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0003",
@@ -650,7 +664,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-045",
+      "id": "WO-046",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0004",
@@ -664,7 +678,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-046",
+      "id": "WO-047",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0005",
@@ -678,7 +692,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-047",
+      "id": "WO-048",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0006",
@@ -692,7 +706,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-048",
+      "id": "WO-049",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0007",
@@ -706,7 +720,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-049",
+      "id": "WO-050",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0008",
@@ -720,7 +734,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-050",
+      "id": "WO-051",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0009",
@@ -734,7 +748,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-051",
+      "id": "WO-052",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0010",
@@ -748,7 +762,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-052",
+      "id": "WO-053",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0011",
@@ -762,7 +776,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-053",
+      "id": "WO-054",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0012",
@@ -776,7 +790,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-054",
+      "id": "WO-055",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0013",
@@ -790,7 +804,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-055",
+      "id": "WO-056",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0014",
@@ -804,7 +818,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-056",
+      "id": "WO-057",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0015",
@@ -818,7 +832,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-057",
+      "id": "WO-058",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0016",
@@ -832,7 +846,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-058",
+      "id": "WO-059",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0017",
@@ -846,7 +860,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-059",
+      "id": "WO-060",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0018",
@@ -860,7 +874,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-060",
+      "id": "WO-061",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0019",
@@ -874,7 +888,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-061",
+      "id": "WO-062",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0020",
@@ -888,7 +902,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-062",
+      "id": "WO-063",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0021",
@@ -902,7 +916,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-063",
+      "id": "WO-064",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0022",
@@ -916,7 +930,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-064",
+      "id": "WO-065",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0023",
@@ -930,7 +944,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-065",
+      "id": "WO-066",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0024",
@@ -944,7 +958,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-066",
+      "id": "WO-067",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0025",
@@ -958,7 +972,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-067",
+      "id": "WO-068",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0026",
@@ -972,7 +986,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-068",
+      "id": "WO-069",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0027",
@@ -986,7 +1000,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-069",
+      "id": "WO-070",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0028",
@@ -1000,7 +1014,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-070",
+      "id": "WO-071",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0029",
@@ -1014,7 +1028,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-071",
+      "id": "WO-072",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0030",
@@ -1028,7 +1042,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-072",
+      "id": "WO-073",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0031",
@@ -1042,7 +1056,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-073",
+      "id": "WO-074",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0032",
@@ -1056,7 +1070,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-074",
+      "id": "WO-075",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0033",
@@ -1070,7 +1084,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-075",
+      "id": "WO-076",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0034",
@@ -1084,7 +1098,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-076",
+      "id": "WO-077",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0035",
@@ -1098,7 +1112,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-077",
+      "id": "WO-078",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0036",
@@ -1112,7 +1126,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-078",
+      "id": "WO-079",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0037",
@@ -1126,7 +1140,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-079",
+      "id": "WO-080",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0038",
@@ -1140,7 +1154,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-080",
+      "id": "WO-081",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0039",
@@ -1154,7 +1168,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-081",
+      "id": "WO-082",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0040",
@@ -1168,7 +1182,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-082",
+      "id": "WO-083",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0041",
@@ -1182,7 +1196,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-083",
+      "id": "WO-084",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0042",
@@ -1196,7 +1210,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-084",
+      "id": "WO-085",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0043",
@@ -1210,7 +1224,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-085",
+      "id": "WO-086",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0044",
@@ -1224,7 +1238,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-086",
+      "id": "WO-087",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0045",
@@ -1238,7 +1252,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-087",
+      "id": "WO-088",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0046",
@@ -1252,7 +1266,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-088",
+      "id": "WO-089",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0047",
@@ -1266,7 +1280,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-089",
+      "id": "WO-090",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0048",
@@ -1280,7 +1294,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-090",
+      "id": "WO-091",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0049",
@@ -1294,7 +1308,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-091",
+      "id": "WO-092",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0050",
@@ -1308,7 +1322,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-092",
+      "id": "WO-093",
       "kind": "E-external-S1",
       "deliverable_type": "lean_statement_bundle",
       "task_id": "EXT-OEIS-0108-L1",
@@ -1322,7 +1336,7 @@
       "effort_min": 25
     },
     {
-      "id": "WO-093",
+      "id": "WO-094",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0012/T3-hunt-P12",
@@ -1336,7 +1350,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-094",
+      "id": "WO-095",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0013/T3-hunt-P13",
@@ -1350,7 +1364,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-095",
+      "id": "WO-096",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0024/DERIVED-01",
@@ -1364,7 +1378,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-096",
+      "id": "WO-097",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0091/DERIVED-01",
@@ -1378,7 +1392,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-097",
+      "id": "WO-098",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0128/DERIVED-01",
@@ -1392,7 +1406,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-098",
+      "id": "WO-099",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0134/DERIVED-01",
@@ -1406,7 +1420,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-099",
+      "id": "WO-100",
       "kind": "A-provenance",
       "deliverable_type": "provenance_upgrade",
       "task_id": "ROW-2026-0148/DERIVED-01",
@@ -1420,7 +1434,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-100",
+      "id": "WO-101",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0218/A1-artifact",
@@ -1434,7 +1448,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-101",
+      "id": "WO-102",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0235/A1-artifact",
@@ -1448,7 +1462,7 @@
       "effort_min": 30
     },
     {
-      "id": "WO-102",
+      "id": "WO-103",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0227/A1-artifact",
@@ -1462,7 +1476,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-103",
+      "id": "WO-104",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0228/A1-artifact",
@@ -1476,7 +1490,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-104",
+      "id": "WO-105",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0231/A1-artifact",
@@ -1490,7 +1504,7 @@
       "effort_min": 40
     },
     {
-      "id": "WO-105",
+      "id": "WO-106",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0219/A1-artifact",
@@ -1504,7 +1518,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-106",
+      "id": "WO-107",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0220/A1-artifact",
@@ -1518,7 +1532,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-107",
+      "id": "WO-108",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0223/A1-artifact",
@@ -1532,7 +1546,7 @@
       "effort_min": 45
     },
     {
-      "id": "WO-108",
+      "id": "WO-109",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0245/A1-artifact",
@@ -1546,7 +1560,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-109",
+      "id": "WO-110",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0249/A1-artifact",
@@ -1560,7 +1574,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-110",
+      "id": "WO-111",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0250/A1-artifact",
@@ -1574,7 +1588,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-111",
+      "id": "WO-112",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0258/A1-artifact",
@@ -1588,7 +1602,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-112",
+      "id": "WO-113",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0259/A1-artifact",
@@ -1602,7 +1616,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-113",
+      "id": "WO-114",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0261/A1-artifact",
@@ -1616,7 +1630,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-114",
+      "id": "WO-115",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0262/A1-artifact",
@@ -1630,7 +1644,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-115",
+      "id": "WO-116",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0263/A1-artifact",
@@ -1644,7 +1658,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-116",
+      "id": "WO-117",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0269/A1-artifact",
@@ -1658,7 +1672,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-117",
+      "id": "WO-118",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0270/A1-artifact",
@@ -1672,7 +1686,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-118",
+      "id": "WO-119",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0271/A1-artifact",
@@ -1686,7 +1700,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-119",
+      "id": "WO-120",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0272/A1-artifact",
@@ -1700,7 +1714,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-120",
+      "id": "WO-121",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0273/A1-artifact",
@@ -1714,7 +1728,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-121",
+      "id": "WO-122",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0274/A1-artifact",
@@ -1728,7 +1742,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-122",
+      "id": "WO-123",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0275/A1-artifact",
@@ -1742,7 +1756,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-123",
+      "id": "WO-124",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0276/A1-artifact",
@@ -1756,7 +1770,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-124",
+      "id": "WO-125",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0277/A1-artifact",
@@ -1770,7 +1784,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-125",
+      "id": "WO-126",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0278/A1-artifact",
@@ -1784,7 +1798,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-126",
+      "id": "WO-127",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0279/A1-artifact",
@@ -1798,7 +1812,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-127",
+      "id": "WO-128",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0280/A1-artifact",
@@ -1812,7 +1826,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-128",
+      "id": "WO-129",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0281/A1-artifact",
@@ -1826,7 +1840,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-129",
+      "id": "WO-130",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0282/A1-artifact",
@@ -1840,7 +1854,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-130",
+      "id": "WO-131",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0283/A1-artifact",
@@ -1854,7 +1868,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-131",
+      "id": "WO-132",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0284/A1-artifact",
@@ -1868,7 +1882,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-132",
+      "id": "WO-133",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0335/A1-artifact",
@@ -1882,7 +1896,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-133",
+      "id": "WO-134",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0336/A1-artifact",
@@ -1896,7 +1910,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-134",
+      "id": "WO-135",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0337/A1-artifact",
@@ -1910,7 +1924,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-135",
+      "id": "WO-136",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0338/A1-artifact",
@@ -1924,7 +1938,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-136",
+      "id": "WO-137",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0339/A1-artifact",
@@ -1938,7 +1952,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-137",
+      "id": "WO-138",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0340/A1-artifact",
@@ -1952,7 +1966,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-138",
+      "id": "WO-139",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0341/A1-artifact",
@@ -1966,7 +1980,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-139",
+      "id": "WO-140",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0342/A1-artifact",
@@ -1980,7 +1994,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-140",
+      "id": "WO-141",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0343/A1-artifact",
@@ -1994,7 +2008,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-141",
+      "id": "WO-142",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0344/A1-artifact",
@@ -2008,7 +2022,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-142",
+      "id": "WO-143",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0345/A1-artifact",
@@ -2022,7 +2036,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-143",
+      "id": "WO-144",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0346/A1-artifact",
@@ -2036,7 +2050,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-144",
+      "id": "WO-145",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0347/A1-artifact",
@@ -2050,7 +2064,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-145",
+      "id": "WO-146",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0399/A1-artifact",
@@ -2064,7 +2078,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-146",
+      "id": "WO-147",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0400/A1-artifact",
@@ -2078,7 +2092,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-147",
+      "id": "WO-148",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0401/A1-artifact",
@@ -2092,7 +2106,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-148",
+      "id": "WO-149",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0402/A1-artifact",
@@ -2106,7 +2120,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-149",
+      "id": "WO-150",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0403/A1-artifact",
@@ -2120,7 +2134,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-150",
+      "id": "WO-151",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0404/A1-artifact",
@@ -2134,7 +2148,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-151",
+      "id": "WO-152",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0405/A1-artifact",
@@ -2148,7 +2162,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-152",
+      "id": "WO-153",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0406/A1-artifact",
@@ -2162,7 +2176,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-153",
+      "id": "WO-154",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0407/A1-artifact",
@@ -2176,7 +2190,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-154",
+      "id": "WO-155",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0408/A1-artifact",
@@ -2190,7 +2204,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-155",
+      "id": "WO-156",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0409/A1-artifact",
@@ -2204,7 +2218,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-156",
+      "id": "WO-157",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0410/A1-artifact",
@@ -2218,7 +2232,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-157",
+      "id": "WO-158",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0411/A1-artifact",
@@ -2232,7 +2246,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-158",
+      "id": "WO-159",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0412/A1-artifact",
@@ -2246,7 +2260,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-159",
+      "id": "WO-160",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0413/A1-artifact",
@@ -2260,7 +2274,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-160",
+      "id": "WO-161",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0414/A1-artifact",
@@ -2274,7 +2288,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-161",
+      "id": "WO-162",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0415/A1-artifact",
@@ -2288,7 +2302,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-162",
+      "id": "WO-163",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0416/A1-artifact",
@@ -2302,7 +2316,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-163",
+      "id": "WO-164",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0417/A1-artifact",
@@ -2316,7 +2330,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-164",
+      "id": "WO-165",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0418/A1-artifact",
@@ -2330,7 +2344,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-165",
+      "id": "WO-166",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0419/A1-artifact",
@@ -2344,7 +2358,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-166",
+      "id": "WO-167",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0420/A1-artifact",
@@ -2358,7 +2372,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-167",
+      "id": "WO-168",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0421/A1-artifact",
@@ -2372,7 +2386,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-168",
+      "id": "WO-169",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0422/A1-artifact",
@@ -2386,7 +2400,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-169",
+      "id": "WO-170",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0423/A1-artifact",
@@ -2400,7 +2414,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-170",
+      "id": "WO-171",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0424/A1-artifact",
@@ -2414,7 +2428,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-171",
+      "id": "WO-172",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0425/A1-artifact",
@@ -2428,7 +2442,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-172",
+      "id": "WO-173",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0426/A1-artifact",
@@ -2442,7 +2456,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-173",
+      "id": "WO-174",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0427/A1-artifact",
@@ -2456,7 +2470,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-174",
+      "id": "WO-175",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0428/A1-artifact",
@@ -2470,7 +2484,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-175",
+      "id": "WO-176",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0429/A1-artifact",
@@ -2484,7 +2498,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-176",
+      "id": "WO-177",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0430/A1-artifact",
@@ -2498,7 +2512,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-177",
+      "id": "WO-178",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0431/A1-artifact",
@@ -2512,7 +2526,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-178",
+      "id": "WO-179",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0432/A1-artifact",
@@ -2526,7 +2540,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-179",
+      "id": "WO-180",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0433/A1-artifact",
@@ -2540,7 +2554,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-180",
+      "id": "WO-181",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0434/A1-artifact",
@@ -2554,7 +2568,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-181",
+      "id": "WO-182",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0435/A1-artifact",
@@ -2568,7 +2582,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-182",
+      "id": "WO-183",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0436/A1-artifact",
@@ -2582,7 +2596,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-183",
+      "id": "WO-184",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0437/A1-artifact",
@@ -2596,7 +2610,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-184",
+      "id": "WO-185",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0438/A1-artifact",
@@ -2610,7 +2624,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-185",
+      "id": "WO-186",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0439/A1-artifact",
@@ -2624,7 +2638,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-186",
+      "id": "WO-187",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0440/A1-artifact",
@@ -2638,7 +2652,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-187",
+      "id": "WO-188",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0441/A1-artifact",
@@ -2652,7 +2666,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-188",
+      "id": "WO-189",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0442/A1-artifact",
@@ -2666,7 +2680,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-189",
+      "id": "WO-190",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0443/A1-artifact",
@@ -2680,7 +2694,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-190",
+      "id": "WO-191",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0444/A1-artifact",
@@ -2694,7 +2708,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-191",
+      "id": "WO-192",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0445/A1-artifact",
@@ -2708,7 +2722,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-192",
+      "id": "WO-193",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0446/A1-artifact",
@@ -2722,7 +2736,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-193",
+      "id": "WO-194",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0447/A1-artifact",
@@ -2736,7 +2750,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-194",
+      "id": "WO-195",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0448/A1-artifact",
@@ -2750,7 +2764,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-195",
+      "id": "WO-196",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0449/A1-artifact",
@@ -2764,7 +2778,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-196",
+      "id": "WO-197",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0450/A1-artifact",
@@ -2778,7 +2792,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-197",
+      "id": "WO-198",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0451/A1-artifact",
@@ -2792,7 +2806,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-198",
+      "id": "WO-199",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0452/A1-artifact",
@@ -2806,7 +2820,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-199",
+      "id": "WO-200",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0453/A1-artifact",
@@ -2820,7 +2834,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-200",
+      "id": "WO-201",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0454/A1-artifact",
@@ -2834,7 +2848,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-201",
+      "id": "WO-202",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0455/A1-artifact",
@@ -2848,7 +2862,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-202",
+      "id": "WO-203",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0456/A1-artifact",
@@ -2862,7 +2876,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-203",
+      "id": "WO-204",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0457/A1-artifact",
@@ -2876,7 +2890,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-204",
+      "id": "WO-205",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0458/A1-artifact",
@@ -2890,7 +2904,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-205",
+      "id": "WO-206",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0459/A1-artifact",
@@ -2904,7 +2918,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-206",
+      "id": "WO-207",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0460/A1-artifact",
@@ -2918,7 +2932,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-207",
+      "id": "WO-208",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0461/A1-artifact",
@@ -2932,7 +2946,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-208",
+      "id": "WO-209",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0462/A1-artifact",
@@ -2946,7 +2960,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-209",
+      "id": "WO-210",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0463/A1-artifact",
@@ -2960,7 +2974,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-210",
+      "id": "WO-211",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0464/A1-artifact",
@@ -2974,7 +2988,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-211",
+      "id": "WO-212",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0465/A1-artifact",
@@ -2988,7 +3002,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-212",
+      "id": "WO-213",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0466/A1-artifact",
@@ -3002,7 +3016,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-213",
+      "id": "WO-214",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0467/A1-artifact",
@@ -3016,7 +3030,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-214",
+      "id": "WO-215",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0468/A1-artifact",
@@ -3030,7 +3044,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-215",
+      "id": "WO-216",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0469/A1-artifact",
@@ -3044,7 +3058,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-216",
+      "id": "WO-217",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0470/A1-artifact",
@@ -3058,7 +3072,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-217",
+      "id": "WO-218",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0471/A1-artifact",
@@ -3072,7 +3086,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-218",
+      "id": "WO-219",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0472/A1-artifact",
@@ -3086,7 +3100,7 @@
       "effort_min": 60
     },
     {
-      "id": "WO-219",
+      "id": "WO-220",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0217/A1-artifact",
@@ -3100,7 +3114,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-220",
+      "id": "WO-221",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0225/A1-artifact",
@@ -3114,7 +3128,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-221",
+      "id": "WO-222",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0226/A1-artifact",
@@ -3128,7 +3142,7 @@
       "effort_min": 75
     },
     {
-      "id": "WO-222",
+      "id": "WO-223",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0214/A1-artifact",
@@ -3142,7 +3156,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-223",
+      "id": "WO-224",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0215/A1-artifact",
@@ -3156,7 +3170,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-224",
+      "id": "WO-225",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0216/A1-artifact",
@@ -3170,7 +3184,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-225",
+      "id": "WO-226",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0001",
@@ -3184,7 +3198,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-226",
+      "id": "WO-227",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0002",
@@ -3198,7 +3212,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-227",
+      "id": "WO-228",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0003",
@@ -3212,7 +3226,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-228",
+      "id": "WO-229",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0004",
@@ -3226,7 +3240,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-229",
+      "id": "WO-230",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0005",
@@ -3240,7 +3254,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-230",
+      "id": "WO-231",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0006",
@@ -3254,7 +3268,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-231",
+      "id": "WO-232",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0007",
@@ -3268,7 +3282,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-232",
+      "id": "WO-233",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0008",
@@ -3282,7 +3296,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-233",
+      "id": "WO-234",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0009",
@@ -3296,7 +3310,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-234",
+      "id": "WO-235",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0010",
@@ -3310,7 +3324,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-235",
+      "id": "WO-236",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0011",
@@ -3324,7 +3338,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-236",
+      "id": "WO-237",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0012",
@@ -3338,7 +3352,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-237",
+      "id": "WO-238",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0013",
@@ -3352,7 +3366,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-238",
+      "id": "WO-239",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0014",
@@ -3366,7 +3380,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-239",
+      "id": "WO-240",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0015",
@@ -3380,7 +3394,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-240",
+      "id": "WO-241",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0016",
@@ -3394,7 +3408,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-241",
+      "id": "WO-242",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0017",
@@ -3408,7 +3422,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-242",
+      "id": "WO-243",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0018",
@@ -3422,7 +3436,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-243",
+      "id": "WO-244",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0019",
@@ -3436,7 +3450,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-244",
+      "id": "WO-245",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0020",
@@ -3450,7 +3464,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-245",
+      "id": "WO-246",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0021",
@@ -3464,7 +3478,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-246",
+      "id": "WO-247",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0022",
@@ -3478,7 +3492,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-247",
+      "id": "WO-248",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0023",
@@ -3492,7 +3506,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-248",
+      "id": "WO-249",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0024",
@@ -3506,7 +3520,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-249",
+      "id": "WO-250",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0025",
@@ -3520,7 +3534,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-250",
+      "id": "WO-251",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0026",
@@ -3534,7 +3548,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-251",
+      "id": "WO-252",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0027",
@@ -3548,7 +3562,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-252",
+      "id": "WO-253",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0028",
@@ -3562,7 +3576,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-253",
+      "id": "WO-254",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0029",
@@ -3576,7 +3590,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-254",
+      "id": "WO-255",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0030",
@@ -3590,7 +3604,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-255",
+      "id": "WO-256",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0031",
@@ -3604,7 +3618,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-256",
+      "id": "WO-257",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0032",
@@ -3618,7 +3632,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-257",
+      "id": "WO-258",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0033",
@@ -3632,7 +3646,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-258",
+      "id": "WO-259",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0034",
@@ -3646,7 +3660,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-259",
+      "id": "WO-260",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0035",
@@ -3660,7 +3674,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-260",
+      "id": "WO-261",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0036",
@@ -3674,7 +3688,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-261",
+      "id": "WO-262",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0037",
@@ -3688,7 +3702,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-262",
+      "id": "WO-263",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0038",
@@ -3702,7 +3716,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-263",
+      "id": "WO-264",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0039",
@@ -3716,7 +3730,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-264",
+      "id": "WO-265",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0040",
@@ -3730,7 +3744,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-265",
+      "id": "WO-266",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0041",
@@ -3744,7 +3758,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-266",
+      "id": "WO-267",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0042",
@@ -3758,7 +3772,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-267",
+      "id": "WO-268",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0043",
@@ -3772,7 +3786,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-268",
+      "id": "WO-269",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0044",
@@ -3786,7 +3800,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-269",
+      "id": "WO-270",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0045",
@@ -3800,7 +3814,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-270",
+      "id": "WO-271",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0046",
@@ -3814,7 +3828,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-271",
+      "id": "WO-272",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0047",
@@ -3828,7 +3842,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-272",
+      "id": "WO-273",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0048",
@@ -3842,7 +3856,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-273",
+      "id": "WO-274",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0049",
@@ -3856,7 +3870,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-274",
+      "id": "WO-275",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0050",
@@ -3870,7 +3884,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-275",
+      "id": "WO-276",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0051",
@@ -3884,7 +3898,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-276",
+      "id": "WO-277",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0052",
@@ -3898,7 +3912,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-277",
+      "id": "WO-278",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0053",
@@ -3912,7 +3926,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-278",
+      "id": "WO-279",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0054",
@@ -3926,7 +3940,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-279",
+      "id": "WO-280",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0055",
@@ -3940,7 +3954,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-280",
+      "id": "WO-281",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0056",
@@ -3954,7 +3968,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-281",
+      "id": "WO-282",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0057",
@@ -3968,7 +3982,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-282",
+      "id": "WO-283",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0058",
@@ -3982,7 +3996,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-283",
+      "id": "WO-284",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0059",
@@ -3996,7 +4010,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-284",
+      "id": "WO-285",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0060",
@@ -4010,7 +4024,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-285",
+      "id": "WO-286",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0061",
@@ -4024,7 +4038,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-286",
+      "id": "WO-287",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0062",
@@ -4038,7 +4052,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-287",
+      "id": "WO-288",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0063",
@@ -4052,7 +4066,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-288",
+      "id": "WO-289",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0064",
@@ -4066,7 +4080,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-289",
+      "id": "WO-290",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0065",
@@ -4080,7 +4094,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-290",
+      "id": "WO-291",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0066",
@@ -4094,7 +4108,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-291",
+      "id": "WO-292",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0067",
@@ -4108,7 +4122,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-292",
+      "id": "WO-293",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0068",
@@ -4122,7 +4136,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-293",
+      "id": "WO-294",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0069",
@@ -4136,7 +4150,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-294",
+      "id": "WO-295",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0070",
@@ -4150,7 +4164,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-295",
+      "id": "WO-296",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0071",
@@ -4164,7 +4178,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-296",
+      "id": "WO-297",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0072",
@@ -4178,7 +4192,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-297",
+      "id": "WO-298",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0073",
@@ -4192,7 +4206,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-298",
+      "id": "WO-299",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0074",
@@ -4206,7 +4220,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-299",
+      "id": "WO-300",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0075",
@@ -4220,7 +4234,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-300",
+      "id": "WO-301",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0076",
@@ -4234,7 +4248,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-301",
+      "id": "WO-302",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0077",
@@ -4248,7 +4262,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-302",
+      "id": "WO-303",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0078",
@@ -4262,7 +4276,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-303",
+      "id": "WO-304",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0079",
@@ -4276,7 +4290,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-304",
+      "id": "WO-305",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0080",
@@ -4290,7 +4304,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-305",
+      "id": "WO-306",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0081",
@@ -4304,7 +4318,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-306",
+      "id": "WO-307",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0082",
@@ -4318,7 +4332,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-307",
+      "id": "WO-308",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0083",
@@ -4332,7 +4346,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-308",
+      "id": "WO-309",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0084",
@@ -4346,7 +4360,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-309",
+      "id": "WO-310",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0085",
@@ -4360,7 +4374,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-310",
+      "id": "WO-311",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0086",
@@ -4374,7 +4388,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-311",
+      "id": "WO-312",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0087",
@@ -4388,7 +4402,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-312",
+      "id": "WO-313",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0088",
@@ -4402,7 +4416,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-313",
+      "id": "WO-314",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0089",
@@ -4416,7 +4430,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-314",
+      "id": "WO-315",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0090",
@@ -4430,7 +4444,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-315",
+      "id": "WO-316",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0091",
@@ -4444,7 +4458,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-316",
+      "id": "WO-317",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0092",
@@ -4458,7 +4472,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-317",
+      "id": "WO-318",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0093",
@@ -4472,7 +4486,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-318",
+      "id": "WO-319",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0094",
@@ -4486,7 +4500,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-319",
+      "id": "WO-320",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0095",
@@ -4500,7 +4514,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-320",
+      "id": "WO-321",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0096",
@@ -4514,7 +4528,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-321",
+      "id": "WO-322",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0097",
@@ -4528,7 +4542,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-322",
+      "id": "WO-323",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0098",
@@ -4542,7 +4556,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-323",
+      "id": "WO-324",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0099",
@@ -4556,7 +4570,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-324",
+      "id": "WO-325",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-FC-0100",
@@ -4570,7 +4584,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-325",
+      "id": "WO-326",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0001",
@@ -4584,7 +4598,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-326",
+      "id": "WO-327",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0002",
@@ -4598,7 +4612,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-327",
+      "id": "WO-328",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0003",
@@ -4612,7 +4626,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-328",
+      "id": "WO-329",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0004",
@@ -4626,7 +4640,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-329",
+      "id": "WO-330",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0005",
@@ -4640,7 +4654,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-330",
+      "id": "WO-331",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0006",
@@ -4654,7 +4668,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-331",
+      "id": "WO-332",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0007",
@@ -4668,7 +4682,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-332",
+      "id": "WO-333",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0008",
@@ -4682,7 +4696,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-333",
+      "id": "WO-334",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0009",
@@ -4696,7 +4710,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-334",
+      "id": "WO-335",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0010",
@@ -4710,7 +4724,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-335",
+      "id": "WO-336",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0011",
@@ -4724,7 +4738,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-336",
+      "id": "WO-337",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0012",
@@ -4738,7 +4752,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-337",
+      "id": "WO-338",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0013",
@@ -4752,7 +4766,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-338",
+      "id": "WO-339",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0014",
@@ -4766,7 +4780,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-339",
+      "id": "WO-340",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0015",
@@ -4780,7 +4794,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-340",
+      "id": "WO-341",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0016",
@@ -4794,7 +4808,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-341",
+      "id": "WO-342",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0017",
@@ -4808,7 +4822,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-342",
+      "id": "WO-343",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0018",
@@ -4822,7 +4836,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-343",
+      "id": "WO-344",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0019",
@@ -4836,7 +4850,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-344",
+      "id": "WO-345",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0020",
@@ -4850,7 +4864,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-345",
+      "id": "WO-346",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0021",
@@ -4864,7 +4878,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-346",
+      "id": "WO-347",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0022",
@@ -4878,7 +4892,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-347",
+      "id": "WO-348",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0023",
@@ -4892,7 +4906,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-348",
+      "id": "WO-349",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0024",
@@ -4906,7 +4920,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-349",
+      "id": "WO-350",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0025",
@@ -4920,7 +4934,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-350",
+      "id": "WO-351",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0026",
@@ -4934,7 +4948,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-351",
+      "id": "WO-352",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0027",
@@ -4948,7 +4962,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-352",
+      "id": "WO-353",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0028",
@@ -4962,7 +4976,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-353",
+      "id": "WO-354",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0029",
@@ -4976,7 +4990,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-354",
+      "id": "WO-355",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0030",
@@ -4990,7 +5004,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-355",
+      "id": "WO-356",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0031",
@@ -5004,7 +5018,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-356",
+      "id": "WO-357",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0032",
@@ -5018,7 +5032,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-357",
+      "id": "WO-358",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0033",
@@ -5032,7 +5046,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-358",
+      "id": "WO-359",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0034",
@@ -5046,7 +5060,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-359",
+      "id": "WO-360",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0035",
@@ -5060,7 +5074,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-360",
+      "id": "WO-361",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0036",
@@ -5074,7 +5088,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-361",
+      "id": "WO-362",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0037",
@@ -5088,7 +5102,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-362",
+      "id": "WO-363",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0038",
@@ -5102,7 +5116,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-363",
+      "id": "WO-364",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0039",
@@ -5116,7 +5130,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-364",
+      "id": "WO-365",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0040",
@@ -5130,7 +5144,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-365",
+      "id": "WO-366",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0041",
@@ -5144,7 +5158,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-366",
+      "id": "WO-367",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0042",
@@ -5158,7 +5172,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-367",
+      "id": "WO-368",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0043",
@@ -5172,7 +5186,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-368",
+      "id": "WO-369",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0044",
@@ -5186,7 +5200,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-369",
+      "id": "WO-370",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0045",
@@ -5200,7 +5214,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-370",
+      "id": "WO-371",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0046",
@@ -5214,7 +5228,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-371",
+      "id": "WO-372",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0047",
@@ -5228,7 +5242,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-372",
+      "id": "WO-373",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0048",
@@ -5242,7 +5256,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-373",
+      "id": "WO-374",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0049",
@@ -5256,7 +5270,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-374",
+      "id": "WO-375",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0050",
@@ -5270,7 +5284,7 @@
       "effort_min": 90
     },
     {
-      "id": "WO-375",
+      "id": "WO-376",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0224/A1-artifact",
@@ -5284,7 +5298,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-376",
+      "id": "WO-377",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0229/A1-artifact",
@@ -5298,7 +5312,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-377",
+      "id": "WO-378",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0230/A1-artifact",
@@ -5312,7 +5326,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-378",
+      "id": "WO-379",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0232/A1-artifact",
@@ -5326,7 +5340,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-379",
+      "id": "WO-380",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0233/A1-artifact",
@@ -5340,7 +5354,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-380",
+      "id": "WO-381",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0234/A1-artifact",
@@ -5354,7 +5368,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-381",
+      "id": "WO-382",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0236/A1-artifact",
@@ -5368,7 +5382,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-382",
+      "id": "WO-383",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0237/A1-artifact",
@@ -5382,7 +5396,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-383",
+      "id": "WO-384",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0238/A1-artifact",
@@ -5396,7 +5410,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-384",
+      "id": "WO-385",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0239/A1-artifact",
@@ -5410,7 +5424,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-385",
+      "id": "WO-386",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0240/A1-artifact",
@@ -5424,7 +5438,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-386",
+      "id": "WO-387",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0241/A1-artifact",
@@ -5438,7 +5452,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-387",
+      "id": "WO-388",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0242/A1-artifact",
@@ -5452,7 +5466,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-388",
+      "id": "WO-389",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0246/A1-artifact",
@@ -5466,7 +5480,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-389",
+      "id": "WO-390",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0247/A1-artifact",
@@ -5480,7 +5494,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-390",
+      "id": "WO-391",
       "kind": "B-artifact",
       "deliverable_type": "artifact_bundle",
       "task_id": "ROW-2026-0248/A1-artifact",
@@ -5494,7 +5508,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-391",
+      "id": "WO-392",
       "kind": "E-external-S2",
       "deliverable_type": "lean_proof_bundle",
       "task_id": "EXT-OEIS-0108-L1",
@@ -5508,7 +5522,7 @@
       "effort_min": 120
     },
     {
-      "id": "WO-392",
+      "id": "WO-393",
       "kind": "C-ratify-queue",
       "deliverable_type": "registrar_request",
       "task_id": null,

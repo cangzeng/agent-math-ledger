@@ -3,7 +3,7 @@
 
 Scope is the full exposed pool: all work orders (including T0 and the physics
 R-runnable orders), minus the registrar-only `C-ratify-queue` and the frozen
-`F-standing`; plus all 27 T2 action cards and the 1 supplementary 0209 split
+`F-standing`; plus all 28 T2 action cards and the 1 supplementary 0209 split
 action. T0 work orders are included with summaries and samples, not excluded.
 
 Samples are format skeletons only.  They are NOT expected_output, NOT
@@ -40,7 +40,7 @@ GROUP_TITLES = {
     'T2/data_artifact': 'T2 data bounty — manifest + evidence (9)',
     'T2/formalization_rfp': 'T2 formalization RFP — candidate definition draft (5)',
     'T2/formalization_compete': 'T2 formalization competition — competing draft (2)',
-    'T2/research_definition': 'T2 research definition — candidate research contract (11)',
+    'T2/research_definition': 'T2 research definition — candidate research contract (12)',
     'T2/supplementary_split': 'T2 supplementary — 0209 split proposal (1)',
 }
 
@@ -424,8 +424,8 @@ def selftest(root):
     doc = build_starters(root)
     c = doc['counts']
     assert c == {
-        'work_orders': 391, 't2_actions': 5, 'supplementary_actions': 1,
-        'total': 397, 't0_work_orders_included': 18,
+        'work_orders': 392, 't2_actions': 6, 'supplementary_actions': 1,
+        'total': 399, 't0_work_orders_included': 19,
         'excluded_t0_work_orders': 0, 'excluded_non_external_work_orders': 2,
     }, c
     audit = load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
@@ -433,14 +433,14 @@ def selftest(root):
     work_orders = load_json(os.path.join(root, 'data', 'work-orders.json'))['orders']
     t0_order_ids = {o['id'] for o in work_orders if o.get('task_id') in t0}
     t0_entries = [x for x in doc['entries'] if x['source'] == 'work_order' and x.get('t0')]
-    assert len(t0_order_ids) == 18 and len(t0_entries) == 18, (len(t0_order_ids), len(t0_entries))
+    assert len(t0_order_ids) == 19 and len(t0_entries) == 19, (len(t0_order_ids), len(t0_entries))
     assert {x['id'] for x in t0_entries} == t0_order_ids
-    assert len(t0) == 11, len(t0)
+    assert len(t0) == 12, len(t0)
     phy = [x for x in doc['entries'] if str(x.get('task_id') or '').startswith('PHY-')]
     assert len(phy) == 25, len(phy)
     assert all(x['summary_zh'] and x['minimal_sample'] and x['sample_kind'] for x in doc['entries'])
     assert len(doc['entries']) == len({x['id'] for x in doc['entries']})
-    assert len(doc['entries']) == 397, len(doc['entries'])
+    assert len(doc['entries']) == 399, len(doc['entries'])
     print('WORK-ORDER-STARTERS-SELFTEST OK 6 checks')
 
 

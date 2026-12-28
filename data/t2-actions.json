@@ -4,21 +4,21 @@
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "T2 means no pinned command and no declared output. These are action cards for candidate data or candidate definitions, never checkers or verdicts. Only a registrar pins or changes a tier. action.status is derived from data/t2-credit-ledger.json; withdrawn is a registrar shelf action, never fulfillment.",
   "counts": {
-    "actions": 27,
+    "actions": 28,
     "by_lane": {
       "data_artifact": 9,
       "formalization_compete": 2,
       "formalization_rfp": 5,
-      "research_definition": 11
+      "research_definition": 12
     },
     "by_triage_class": {
       "data-missing": 9,
       "definition-a": 7,
-      "definition-b": 11
+      "definition-b": 12
     },
     "by_status": {
       "fulfilled": 21,
-      "open": 5,
+      "open": 6,
       "withdrawn": 1
     },
     "supplementary_actions": 1
@@ -1002,6 +1002,39 @@
           "weight": 18.0
         }
       ]
+    },
+    {
+      "action_id": "T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier",
+      "card_id": "ROW-2026-0209/C2-counterexample-certificate-verifier",
+      "row_id": "ROW-2026-0209",
+      "slot_id": "C2-counterexample-certificate-verifier",
+      "obligation_quote": "Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.",
+      "obligation_sha256": "b28882e4f2278d8656bc42e0c912447d2ee3281dcd91cfce11015bdb1907f664",
+      "why_t2": "no artifact stands behind the obligation (Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.); a checker written today would produce a verdict nobody has earned",
+      "authority": "registrar",
+      "changes_tier": false,
+      "creates_verdict": false,
+      "receipt_eligible": false,
+      "triage_class": "definition-b",
+      "lane": "research_definition",
+      "deliverable_type": "aml-formalization-proposal/v1",
+      "deliverable": "为反例证书 (M, Lambda, W) 与有限非同构障碍写竞争性研究定义草案；必须定义有限障碍与截断一致性的区分，不交 checker/verdict。",
+      "triage_note": "(b) 缺数学定义：定义生产本身是研究；交竞争性研究定义草案，不是研究结论。",
+      "required_files": [
+        "proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json"
+      ],
+      "submission_path": "proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json",
+      "validate_command": "python3 tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json",
+      "pass_condition": "exit 0 and state=DRAFT_VALID (F1-F7 PASS); NOT ratified, NOT pinned, changes_row_state=false, receipt_eligible=false",
+      "forbidden": [
+        "Do not submit a checker, run receipt, or verdict file as the deliverable; this action accepts only an aml-formalization-proposal/v1 JSON object.",
+        "Do not pin, edit data/formalization-pins.json, rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.",
+        "Do not claim CLOSED, DONE, T0, T1, closure credit, or a receipt; DRAFT_VALID is a candidate definition draft only. After merge, a landed external draft may be entered in data/t2-credit-ledger.json by the registrar for separate T2 draft credit.",
+        "Do not copy placeholders or let a template answer stand in for the obligation; formalization_check.py refuses placeholders."
+      ],
+      "submission": "PR to main adding only the proposal file; include the raw judge output and the Agent trailer.",
+      "effort_min": 60,
+      "status": "open"
     },
     {
       "action_id": "T2-ACT-ROW-2026-0209-T1-search",

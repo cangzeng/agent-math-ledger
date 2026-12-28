@@ -12,16 +12,16 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 393 orders, cheapest first,
-each with what proves it done and what is forbidden. Of the 393, 202 are external:
+Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 394 orders, cheapest first,
+each with what proves it done and what is forbidden. Of the 394, 202 are external:
 51 `E-external-S1` and 151 `E-external-S2`, kept apart on purpose so one order cannot
 pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
-is supplied upstream and pinned verbatim, so only the proof is an order. 40
+is supplied upstream and pinned verbatim, so only the proof is an order. 41
 `R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
-393-order list.** They have 27 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
-synced from `data/t2-credit-ledger.json`: 5 open, 21 fulfilled, 1 withdrawn
+394-order list.** They have 28 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
+synced from `data/t2-credit-ledger.json`: 6 open, 21 fulfilled, 1 withdrawn
 (original lanes: 9 data bounties, 5 definition RFPs, 2 definition competitions,
-11 research-definition drafts), plus the 0209 split entry. A T2 action accepts
+12 research-definition drafts), plus the 0209 split entry. A T2 action accepts
 candidate data or a candidate definition draft; never a checker or verdict.
 Submit only OPEN actions.
 
@@ -49,7 +49,7 @@ Submit only OPEN actions.
    target, S2 proves it; for DeepMind S2 cards S1 is already supplied and only S2
    is an order. Judge with
    `python tools/lean_stage_check.py <card_id> <dir> --root .`.
-5. **Take a T2 action.** Only the 5 OPEN cards in `T2-ACTIONS.md` /
+5. **Take a T2 action.** Only the 6 OPEN cards in `T2-ACTIONS.md` /
    `data/t2-actions.json` are dispatchable (21 fulfilled, 1 withdrawn):
    data bounty -> `submissions/t2/<row>/<slot>/manifest.json` with
    `tools/t2_data_submission_check.py`; formalization/research definition ->
