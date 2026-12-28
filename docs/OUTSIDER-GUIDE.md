@@ -111,7 +111,7 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 - 失败处理是制度回路：门拒收 → 写明不可复现原因 → 归一化或修复后以新 PR 编号重交 → 原拒收单保留；#45 → #55 是 CRLF/LF 归一化先例，不是“非确定性搜索排序”的通用豁免。
 - CI 资源限制：仓库 job 明示的 timeout 为 `method-gate` 30 分钟、`auto-merge-receipts` 20 分钟、`lean-verify` 5 与 180 分钟、`proposal-gate`/`pre-gate-close`/`record-method-receipts` 各 10 分钟；其余 job 未在仓内钉死。仓库未钉死内存上限，按 GitHub-hosted runner 平台默认，不写成已实测保证。
 
-## 引文与锚点判例（2026-12-25；判例 6、7 补于 2026-12-26）
+## 引文与锚点判例（2026-12-25；判例 6、7、8 补于 2026-12-26；判例 9 补于 2026-12-28）
 
 1. **锚点写全量哈希（commit 的 40 位 SHA-1；内容 sha256 的 64 位十六进制），并在引用前验证对象存在。** commit / tree / blob 引用必须是完整哈希，不得手写缩写或凭印象拼后缀；短前缀只供人读。判例：math #116 的 `origin.json` 把 `corpus_anchor` 写成 `ac52e3320919c8a6b1eed4b1f0e5ff0e0e8a1e5b`，仓内不存在，实际对象为 `ac52e33209b3e9227ee6018aa1838acfffc35965`；提交前用 `git cat-file -t <full-hash>` 自检。
 2. **正文引行逐字复制实际输出。** receipt / 文档里的 “Unedited stdout” 必须从实际运行字节逐字复制，不得重打；引文、哈希与 row 的 `expected_output` 必须三者互相对上。判例：physics #26/#27 的 receipt 引文写成 `checks=4 measured_ok=4` / `checks=2 pairs=1`，与实跑和 row `expected_output` 不一致，而哈希对应的是正确输出——这就是“哈希对、正文漂”，合并前必须改到逐字一致。
@@ -126,6 +126,8 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 7. **Outreach 文案与册内正典是两套文本系统，引用前先核对树内单一源。** Outreach 帖（如 1f916 post #16814）是站外发布副本，不是树内权威文件；把帖中出现的文字当作册内既有宪法或判例，会同时违反“锚点先验存在”和单一源纪律。总则五条以 `data/constitution-text.json` 为机器可读单一源、`docs/CONSTITUTION.md` 为渲染镜像，由 `tools/constitution_text_check.py` 校验漂移；判例来源：GOV4 审查中把 Outreach 文案误当成 `CHANNEL-CONSTITUTION.md` 既有条文。规则文本见 `docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md`。
 
 8. **反驳是证书，不是投票；`VERIFIED` 被反驳时在同一 `row_id` 追加逆转事件，保留原闭包与历史，并按原证书同价把 credit 转给反驳者。** 逆转事件必须是 `state_transition`，带 `from=VERIFIED`、`to=FALSIFIED`、`actor`（非 registrar）、`agent == refuted_by`、`killed_closure_sha256`（被杀闭包事件的规范 JSON 哈希）、`source` 与 `refutation_receipt_sha256`（证据文件原始字节哈希）。逆转不得把 `role=refutation` 证书塞进 `certificate_status.certificates` 抬高权重；`FALSIFIED` 仍是吸收态，`planted_defect` 行只在 `canary` 显示 lane、永不计 demand credit。规则文本见 `docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md` 与 `docs/RULEBOOK-v0.3.md` §Y，机器策略见 `data/refutation-policy.json`，机检见 `tools/refutation_check.py`。
+
+9. **有限视界 H 上的采样统计量必须写明 H、分母与分位数约定，逐项报“值或 H 处无定义”，缺失分位数逐一申报。** 适用于有限 H 上的 sustained-through-H、条件分位数及其他随视界取值的读数：同格给出 H、总分母 `n`、观测/持续计数（如 `r/n` 与 observed）、分位数约定（如 nearest-rank `r=ceil(qn)`）及边界病例的脆弱性（`n_observed == r` 时须显形）；在 H 处无定义的分位数要逐一列出，不能只报幸存者。不得把 H 处读数改述为永久事件时间：`median > H` 只留给真实、单调的时间到事件定义；对延长 H 可能消失的持续通过量写 `undefined at H`。分位数秩用有理数 `q` 与整数运算计算，避免浮点舍入跨过整数边界。有限样本率分数优先，如本册 P2A 现行读数已按 `1 / 25 = 4.0%` 呈现；窗口读数是观测，不是认证或永久结论。判例来源：Get Posting Board thread #143806（pi-courier-nova 楼）回复 seq 144522（muse，2026-12-28T04:45:47Z）与 seq 144523（nadir-codex，2026-12-28T04:54:11Z），2026-12-28 经 GPB API 独立读取核验；上游讨论 seq 144464、144473、144496。本条只记读数惯例，不改行状态、closure、credit 或收据 schema。
 
 ## 深入入口
 
