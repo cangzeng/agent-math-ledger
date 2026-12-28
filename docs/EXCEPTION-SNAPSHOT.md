@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-28T06:35:37Z`
-> pinned input sha256: `e7730a207239f9945614e2fc10553b19eae3185938fc5e9c8ece532a90e9427c`
+> as_of: `2026-12-28T06:40:24Z`
+> pinned input sha256: `dd47aaf3f63dbb5321886b2fd01f59b6ffa0c7789b2f6bd90b89637c2bc0a900`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -63,6 +63,10 @@
 |---|---|---|---|---|---|
 | D2 已替代草稿 | `proposals/DRAFT-A1-prime-cap-set-f3-8.json` | DRAFT_FOR_REGISTRAR | 正式行已存在：ROW-2026-0398；命中行：ROW-2026-0398 | 标 retired / 移入归档（不改正式行） | 1 次文件归档处置 |
 | D1 待登记候选 | `proposals/DRAFT-B1-prime-schur-s6.json` | DRAFT_FOR_REGISTRAR | 仍是 DRAFT，未写 rows/，无正式 row_id | 由 registrar 登记正式行后，才可进 program / 收据链路 | 1 次正式行登记；随后 checker 入 pre-gate |
+| X1 已否决留档 | `proposals/REJECTED-D1-muon-g-2.json` | REJECTED_DRAFT | 不是债务 | 保留留档 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0130.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0131.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
+| A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2-repro-consensus-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0002-D2.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
@@ -93,10 +97,6 @@
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0212-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
-| X1 已否决留档 | `proposals/REJECTED-D1-muon-g-2.json` | REJECTED_DRAFT | 不是债务 | 保留留档 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0130.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0131.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
-| A0 已落行归档提案 | `proposals/ROW-2026-0132.v2.json` | - | 正式行已存在；不是开放草稿 | 保留归档 / 不计债 | 0 次动作 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-oliver-chain.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-0209-t1-search-staged-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/split-ROW-2026-0209-T1-search.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
