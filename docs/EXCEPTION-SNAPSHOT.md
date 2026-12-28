@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-28T06:59:17Z`
-> pinned input sha256: `5bb6cebbc8794496acd0776a36e70b59dd84a9504467ecc5a753c4de18890f77`
+> as_of: `2026-12-28T07:04:15Z`
+> pinned input sha256: `08a894f35deac43b91be67ddf938b010accee38f9de7b30ff0709a9eaf0fcc01`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,13 +12,13 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 8 |
+| 开放 PR 合计 | 9 |
 | R1 可合并外部收据 | 6 |
 | R2 检查/规则阻塞 | 1 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
-| R6 合并冲突 | 0 |
+| R6 合并冲突 | 1 |
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | R9 外部分叉 CI 待批准 | 1 |
@@ -33,7 +33,7 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（8 件）
+## 1. 当前开放 PR（9 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@
 | R9 外部分叉 CI 待批准 | math #161 `ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数` | open / MERGEABLE / UNSTABLE；无 check-run；check-suite github-actions=COMPLETED/ACTION_REQUIRED×4 | 外部分叉 CI 待批准（check-suite action_required×4，无 check-run） | 登记官批准 fork workflow 后等待 CI 完成 + 判词 | 1 次批准 + 1 次 CI 复跑 + 判词 |
 | R1 可合并外部收据 | math #162 `T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R2 检查/规则阻塞 | math #195 `math: ROW-2026-0304 S01 1e8-step megacheckpoint (CP-2 marginal_10x, 2026-12-28)` | open / MERGEABLE / UNSTABLE；lean-s2=COMPLETED/SKIPPED, method-gate=COMPLETED/FAILURE, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 失败检查：method-gate: FAILURE | 作者修复失败检查并重跑 CI；不属于 registrar 闭合 | 1 次作者改写 + 1 次 CI 复跑 |
+| R6 合并冲突 | math #201 `feat: register 0209 split children C1 (T0) and C2 (T2)` | open / CONFLICTING / DIRTY；无 check | 合并冲突（mergeable=CONFLICTING, merge_state=DIRTY） | 作者解冲突并更新分支 + 判词 | 1 次解冲突 + 1 次判词 |
 | R1 可合并外部收据 | physics #32 `phy: close PHY-0060 via independent external reproduction (2026-12-28)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #33 `phy: close PHY-0076 SG3 (CAPD pendulum s2(t=2) interval Taylor, 2026-12-28)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | falsification #29 `fal: FAL-0030 threshold/probe receipt on clean 2026-12-28 snapshots` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
