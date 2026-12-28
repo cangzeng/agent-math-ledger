@@ -30,6 +30,8 @@ Lean EXT-FC 车道有两条分支：**S1-only** 必须在提交里带 `judge.jso
 `state`、`closure_allowed`、`verified_by`、`notes`、`lean_target_sha256` 八字段，缺失的 `notes` 按空列表归一）；
 **S2** 的判词由 CI 在编译证明后写出，合并后以卡内 `closure` 记录为准。
 
+**判词范围证书**：新判词带 `scope` 字段，写明本判决在何种模型族上可判定；超出该模型族的声称不属于本判决，要覆盖更广的主张须先扩族再出证。存量判词不追改，新判决起生效；字段约定见 [`docs/JUDGE-SCOPE.md`](JUDGE-SCOPE.md)。
+
 实例（PR #50）：钉死命令 `python tools/costas_search.py --n 32 --shard 2 --shards 8 --max-steps 100000000`，
 门复跑后复现 `stdout_sha256=e410b523…`，6,963,743 节点，合并入册，记 `method_receipt`（work credit 4.0，不是 closure）。
 

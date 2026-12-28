@@ -379,7 +379,13 @@ kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4
 | `axioms.txt` 为 `#print axioms` 原始输出且只用 core three | 不需要 | 是 |
 | `lean_stage_check.py --lean` 的 `state` | `ARTIFACT_STATED` | `CLOSED` |
 
-## 7. Canonical links
+## 7. 判词范围证书（`scope`）
+
+**判决必须携带范围证书：本判决在何种模型族上可判定。超出范围的声称不属于本判决；再想要就得先扩族再出证。**
+
+新产生的机器判词（`lean_stage_check.py`、`method_gate.py`、`refutation_check.py --json`）带 `scope` 字段，固定写入 `decidable over <model family>; claims contracted to certificate scope`。它是效力边界，不是新计分项，也不追改存量判词。详见 [`docs/JUDGE-SCOPE.md`](docs/JUDGE-SCOPE.md)。
+
+## 8. Canonical links
 
 - `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 399 starters:
   392 work orders (all 19 T0 and 25 physics included) + 6 open T2 action cards +

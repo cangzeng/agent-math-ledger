@@ -20,6 +20,8 @@ Schema v3 (new submissions; v1/v2 are grandfathered and still readable):
     ratio over an official registrar-pinned baseline in
     data/method-delta-baselines.json, still zero closure credit. Self-declared
     baselines are refused (CP-5b).
+  - new judge records carry `scope`: the model family over which the receipt is
+    decidable, followed by the declared receipt scope for compatibility.
 
 Layout:  submissions/<task_id>/method-<slug>/
   METHOD.md   one fenced ```method-receipt JSON block
@@ -67,6 +69,16 @@ CANONICAL_JUDGE_FIELDS = (
     'checkpoint_pricing', 'method_delta', 'stdout_raw_sha256',
     'stdout_canon_sha256', 'canon_id', 'canon_code_sha256', 'stdout_match_class',
 )
+METHOD_VERDICT_SCOPE_PREFIX = (
+    'decidable over method-receipt model family '
+    '(pinned command + pinned environment + stdout hash); '
+    'claims contracted to certificate scope; declared receipt scope: '
+)
+
+
+def verdict_scope(declared_scope):
+    """New judge scope: CFB-F model-family certificate plus the declared receipt scope."""
+    return METHOD_VERDICT_SCOPE_PREFIX + str(declared_scope or '').strip()
 HEX64_RE = re.compile(r'^[0-9a-f]{64}$')
 STATUSES = ('hit', 'budget_exhausted', 'exhausted')
 
@@ -455,7 +467,7 @@ def _gate_base(root, rel, run=False, write_judge=False, timeout=600, require_v2=
         'pinned_environment': method['pinned_environment'],
         'exit_code': rc,
         'judged_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'scope': method['scope'],
+        'scope': verdict_scope(method['scope']),
         'note': 'S1-only method receipt; never closes a row; final truth verdict belongs to the closure lane.',
     }, 'PASS')
     if schema == SCHEMA_V3:
@@ -651,7 +663,13 @@ def poison(root):
                            'ed25519_fingerprint': 'a' * 64}, f)
             good, msgs, rec = gate(td, 'ROW-TEST/method-good', run=True, require_v3=True)
             if good and want_class is not None:
-                good = good and ((rec or {}).get('judge') or {}).get('stdout_match_class') == want_class
+                judge_obj = (rec or {}).get('judge') or {}
+                scope = str(judge_obj.get('scope') or '')
+                good = (good
+                        and judge_obj.get('stdout_match_class') == want_class
+                        and scope.startswith('decidable over method-receipt model family')
+                        and 'claims contracted to certificate scope' in scope
+                        and 'fixture only; S1-only' in scope)
             passed = (good == expect_ok)
             ok = ok and passed
             print('%s  %-48s %s' % ('PASS' if passed else 'FAIL', label, '; '.join(msgs)[:150]))

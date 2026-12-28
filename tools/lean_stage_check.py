@@ -21,6 +21,8 @@ Proof.lean; on a compiled verdict it also runs an independent `#print axioms`
 probe and pins the raw output line and the canonical axiom set.  `axioms.txt`
 is required for every S2 submission and is never trusted without the probe.
 See docs/RULEBOOK-v0.3.md §Z and §AA.
+Every new judge record carries `scope` naming the model family over which the
+verdict is decidable; claims outside that family are not contracted by it.
 
 Usage:
   python tools/lean_stage_check.py <card_id> <submission_dir> [--root .] [--lean]
@@ -49,6 +51,11 @@ RECEIPT = ARGS[ARGS.index('--receipt') + 1] if '--receipt' in ARGS else None
 CORE_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 LEAN_JUDGE_SCHEMA = 'aml-lean-judge/v3'
 CLAIM_KEY_SCHEMA = 'aml-lean-claim-key/v1'
+LEAN_VERDICT_SCOPE = (
+    'decidable over the pinned Lean 4/Mathlib statement-and-proof model family '
+    '(LEAN-CLAIM-KEY v3: Statement.lean + Proof.lean + core-three #print axioms probe); '
+    'claims contracted to certificate scope'
+)
 PROBE_NAME = '__aml_axiom_probe__.lean'
 AX_DEP_RE = re.compile(r"^\s*'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
 AX_NONE_RE = re.compile(r"^\s*'([^']+)'\s+does not depend on any axioms\s*$")
@@ -267,7 +274,8 @@ def run_axiom_probe(sub, qname, pr_text):
 def _judge_base(card, sub):
     r = {'card_id': card['card_id'], 'submission': sub, 's1': None, 's2': None,
          'state': 'ARTIFACT_OPEN', 'closure_allowed': False, 'verified_by': 'structure-only',
-         'notes': [], 'lean_judge_schema': LEAN_JUDGE_SCHEMA}
+         'notes': [], 'lean_judge_schema': LEAN_JUDGE_SCHEMA,
+         'scope': LEAN_VERDICT_SCOPE}
 
     origin_p = os.path.join(sub, 'origin.json')
     if not os.path.isfile(origin_p):
@@ -491,7 +499,8 @@ def self_test():
     ok_all = True
     for label, d, want_state, want_close in cases:
         r = judge(card, d)
-        good = (r['state'] == want_state and r['closure_allowed'] == want_close)
+        good = (r['state'] == want_state and r['closure_allowed'] == want_close
+                and r.get('scope') == LEAN_VERDICT_SCOPE)
         # extra assertions for the axiom-pin refusals
         if label == 'S1 + proof, axioms.txt missing':
             good = good and r['s2'].get('pass') is False and 'axioms.txt missing' in r['s2'].get('why', '')
