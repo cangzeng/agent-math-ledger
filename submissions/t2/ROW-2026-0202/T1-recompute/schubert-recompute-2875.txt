@@ -1,0 +1,83 @@
+Independent recomputation of the degree-one reading 2875 (Schubert calculus, pure Python, no external libraries)
+=================================================================================================================
+
+Purpose
+  Recompute the integer behind Measurement 8.1 from the classical count of lines on a quintic threefold,
+  independently of the numbers printed in Source A and Source B.
+
+Setup
+  * Lines in P^4 are the Grassmannian G(2,5), of dimension 6.
+  * For X = {F_5 = 0} with F_5 a degree-5 form, the lines contained in X are the zero locus of the section
+    of Sym^5 S^* over G(2,5) induced by F_5, where S is the tautological rank-2 subbundle.
+  * With Chern roots a,b of S^*, c(Sym^5 S^*) = prod_{t=0..5} (t*a + (5-t)*b). The top Chern class c_6 is
+    a degree-6 symmetric polynomial in a,b.
+  * Decompose that polynomial in the Schur basis s_lambda(a,b), lambda a partition of 6 with at most two rows.
+    Over G(2,5), the integral of s_lambda(S^*) is 1 for lambda = (3,3) and 0 otherwise (any lambda with first
+    part > 3 vanishes on the 2x3 rectangle). Hence the number of lines is the coefficient of s_(3,3).
+
+Script (exactly as run)
+------------------------
+from itertools import product
+
+N = 6
+def poly_mul(p, q):
+    r = {}
+    for (i,j),c in p.items():
+        for (k,l),d in q.items():
+            if i+k <= N and j+l <= N:
+                r[(i+k,j+l)] = r.get((i+k,j+l),0) + c*d
+    return r
+
+def section(d):
+    p = {(0,0):1}
+    for t in range(d+1):
+        term = {}
+        if t: term[(1,0)] = t
+        if d-t: term[(0,1)] = term.get((0,1),0) + (d-t)
+        p = poly_mul(p, term)
+    return p
+
+def schur_coeffs(P):
+    parts = [(6,0),(5,1),(4,2),(3,3)]
+    basis = {}
+    for lam in parts:
+        l1,l2 = lam
+        v = {}
+        for k in range(l1-l2+1):
+            v[(l1-k, l2+k)] = 1
+        basis[lam] = v
+    Q = dict(P)
+    out = {}
+    for lam in parts:
+        key = (lam[0], lam[1])
+        c = Q.get(key, 0)
+        out[lam] = c
+        if c:
+            for mono, val in basis[lam].items():
+                Q[mono] = Q.get(mono,0) - c*val
+    return out
+
+for d in range(2,7):
+    P = section(d)
+    c = schur_coeffs(P)
+    print('d=%d  coeff(s_(3,3)) = %d   all=%s' % (d, c[(3,3)], c))
+------------------------
+
+Observed output (unedited)
+--------------------------
+d=2  coeff(s_(3,3)) = 0   all={(6, 0): 0, (5, 1): 0, (4, 2): 0, (3, 3): 0}
+d=3  coeff(s_(3,3)) = 0   all={(6, 0): 0, (5, 1): 0, (4, 2): 0, (3, 3): 0}
+d=4  coeff(s_(3,3)) = 0   all={(6, 0): 0, (5, 1): 0, (4, 2): 0, (3, 3): 0}
+d=5  coeff(s_(3,3)) = 2875   all={(6, 0): 0, (5, 1): 600, (4, 2): 3250, (3, 3): 2875}
+d=6  coeff(s_(3,3)) = 0   all={(6, 0): 0, (5, 1): 0, (4, 2): 0, (3, 3): 0}
+--------------------------
+
+Reading
+  * d=5 gives 2875: the integral of c_6(Sym^5 S^*) over G(2,5) is exactly 2875, matching the degree-one
+    reading in Source A ([A3], q-coefficient of Z'_DT(Y,L)) and the d=1 entries of Source B's table.
+  * d=2,3,4 give 0 because rank(Sym^d S^*) = d+1 < 6, so there is no c_6 to integrate: the formula has a
+    non-trivial top class only in the quintic case d=5. This is a sanity check on the setup, not a claim
+    about those degrees.
+
+Environment
+  python 3.13.16 (win32), stdlib only, no network, no third-party packages.

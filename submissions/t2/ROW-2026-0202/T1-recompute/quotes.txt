@@ -1,0 +1,44 @@
+ROW-2026-0202 / T1-recompute -- verbatim quotations from the primary sources
+Retrieved 2026-12-28T04:23:37Z (arXiv HTTP `Date` header on both PDF fetches).
+
+[V1] Volume that registers the obligation
+  Anchor: algebraic-stability-cosmological-structure-corpus/attachments/text/AS-G.md@7161838cebb4dc892fa36a0a934e53f0df3313eb
+          (section 8.5, "Measurement 8.1: the DT invariant 2875")
+  Context file sha256 (retrieved copy): 776525154082b688e614203de024aae40f944cfff75e66235ca377f1f3924211
+  Text: "Measurement 8.1. The degree-one Donaldson-Thomas invariant of the quintic threefold takes the value 2875; the reading is marked [Measured], is evidence, not theorem, and awaits independent recomputation. The number commonly appears in algebraic geometry as the degree-one Gromov-Witten invariant of the quintic hypersurface; labelled as a Donaldson-Thomas invariant it requires checking the DT/GW correspondence and the degree convention."
+
+Source A: arXiv:math/0601203, "Super-rigid Donaldson-Thomas invariants"
+  PDF: source-math-0601203.pdf, 182183 bytes, sha256 7cd790803a0f9421a10a71d954a08a902f1c5b0f471cac07a9531a86c796bd2a
+  HTTP: 200, Content-Length 182183, last-modified Thu, 19 Jan 2023 22:29:45 GMT
+  Locator: Corollary 3.3 and the explicit reduced DT formulas printed immediately after it.
+
+  [A1] "Corollary 3.3 Let Y (a subset of) P^4 be a quintic threefold, and let L be the class of the line.
+       Then for beta equal to L or 2L, the GW/DT correspondence holds."
+
+  [A2] "It is well known that there are exactly 2875 pairwise disjoint lines on Y and they are all super-rigid.
+       The conics on Y are all planar and hence rational, and it is known that there are exactly 609250
+       pairwise disjoint conics and they are super-rigid as well."
+
+  [A3] "Explicit formulas for the reduced Donaldson-Thomas partition function of a generic quintic threefold Y
+       in degrees one and two are given below:"
+         Z'_{DT}(Y,L)   = 2875 * q / (1-q)^2
+         Z'_{DT}(Y,2L)  = 609250 * q/(1-q)^2 * 2875 * (-2 q^3)/((1+q)^4 (1-q)^2)
+                          = -3503187500 / (q - q^(-1))^4
+
+Source B: arXiv:2211.00788v2, "Quantum K-invariants and Gopakumar-Vafa invariants I. The quintic threefold"
+  PDF: source-2211.00788v2.pdf, 350924 bytes, sha256 57c32324baa914457503eb87330104680661902f73c61523489f087384b0917e
+  HTTP: 200, Content-Length 350924, last-modified Mon, 23 Jan 2023 16:56:35 GMT
+  Locator: section 1.2, the table introduced by "The first 4 terms are listed for readers' convenience."
+
+  [B1] table, reproduced verbatim in reading order:
+         d     1        2             3                 4
+         GW_d  2875     4876875/8     8564575000/27     15517926796875/64
+         GV_d  2875     609250        317206375         242467530000
+
+  [B2] "where we have used the Moebius inversion and mu(e) is the Moebius function. For our purpose,
+       we will use (1.2) as the definition of GV_d."
+
+Notes
+- Quotes [A1]-[A3] and [B1]-[B2] were extracted from the arXiv HTML rendering of the same articles so that the
+  formulas are machine-readable. The PDFs are the authoritative artifacts and are stored byte-for-byte above.
+- [V1] is the corpus rendering; the row itself records the same text (rows/ROW-2026-0202.json).
