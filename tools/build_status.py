@@ -190,7 +190,7 @@ def selftest():
 def golden(root):
     s, _ = build(root, write=False)
     exp = {"case_law": 9, "critics_total": 6, "critics_closed": 6,
-           "backend_gate_named": 56}
+           "backend_gate_named": 58}
     got = {"case_law": s["case_law"]["count"],
            "critics_total": s["external_criticism_ledger"]["total"],
            "critics_closed": s["external_criticism_ledger"]["closed"],
