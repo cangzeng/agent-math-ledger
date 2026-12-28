@@ -121,6 +121,7 @@ RESEARCH_META = {
     'ROW-2026-0206/T1-construct': '为 Betti 有界、torsion 无界的 sampling tower 写研究定义草案。',
     'ROW-2026-0207/T1-prove': '为 rank r≥2 的 lim1=0 ⇒ bounded index 写研究定义草案。',
     'ROW-2026-0212/T1-construct': '为二维窗口等距采样常阈值例子写研究定义草案；构造本身开放。',
+    'ROW-2026-0209/C2-counterexample-certificate-verifier': '为反例证书 (M, Lambda, W) 与有限非同构障碍写竞争性研究定义草案；必须定义有限障碍与截断一致性的区分，不交 checker/verdict。',
 }
 
 # Registrar action of 2026-12-28: this slot is not externally solvable.  It is
@@ -180,8 +181,8 @@ def _load_json(path):
 def load_sources(root):
     audit = _load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
     t2 = [c for c in audit.get('cards', []) if c.get('tier') == 'T2']
-    if len(t2) != 27:
-        raise ValueError('expected 27 T2 cards, got %d' % len(t2))
+    if len(t2) != 28:
+        raise ValueError('expected 28 T2 cards, got %d' % len(t2))
     rows = {}
     for c in t2:
         rid = c['row_id']
@@ -592,8 +593,8 @@ def render_markdown(doc):
     lines.append('no checker, no verdict, no tier change. Run the action card validator and paste raw output.')
     lines.append('```')
     lines.append('')
-    lines.append('No formalization action is OPEN in this snapshot; do not submit to the FULFILLED '
-                 'formalization cards listed above.')
+    lines.append('Formalization / research-definition lanes: only OPEN actions are listed above; '
+                 'do not submit to FULFILLED formalization cards.')
     lines.append('')
     lines.append('0209 split action:')
     lines.append('')
@@ -639,23 +640,23 @@ def selftest(root):
     checks = 0
     assert doc['schema'] == SCHEMA
     checks += 1
-    assert doc['counts']['actions'] == 27
+    assert doc['counts']['actions'] == 28
     checks += 1
     assert doc['counts']['by_lane'] == {
         'data_artifact': 9, 'formalization_compete': 2,
-        'formalization_rfp': 5, 'research_definition': 11,
+        'formalization_rfp': 5, 'research_definition': 12,
     }, doc['counts']
     checks += 1
     assert doc['counts']['by_triage_class'] == {
-        'data-missing': 9, 'definition-a': 7, 'definition-b': 11,
+        'data-missing': 9, 'definition-a': 7, 'definition-b': 12,
     }, doc['counts']
     checks += 1
     assert doc['counts']['by_status'] == {
-        'fulfilled': 21, 'open': 5, 'withdrawn': 1,
+        'fulfilled': 21, 'open': 6, 'withdrawn': 1,
     }, doc['counts']
     checks += 1
     ids = [a['action_id'] for a in doc['actions']]
-    assert len(ids) == len(set(ids)) == 27
+    assert len(ids) == len(set(ids)) == 28
     checks += 1
     open_ids = {a['action_id'] for a in doc['actions'] if a['status'] == 'open'}
     assert open_ids == {
@@ -664,6 +665,7 @@ def selftest(root):
         'T2-ACT-ROW-2026-0197-T1-table',
         'T2-ACT-ROW-2026-0198-T1-search',
         'T2-ACT-ROW-2026-0204-T1-flow',
+        'T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier',
     }, sorted(open_ids)
     checks += 1
     assert [a['action_id'] for a in doc['actions'] if a['status'] == 'withdrawn'] == [
