@@ -578,3 +578,12 @@ jobs:
             fi
           fi
           python tools/registrar_constellation_check.py --root . --check --base "$BASE"
+
+      - name: Gate-intake and status-golden check
+        run: |
+          python3 tools/gate_intake_check.py --root . --check
+          python3 tools/build_status.py --root . --check
+
+      - name: Halting-certificate audit
+        run: |
+          python3 tools/halting_certificate_check.py --root . --check
