@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0205-T1-construct-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0205",
+    "slot_id": "T1-construct",
+    "obligation_quote": "Exhibit a filtered family of geometric origin with unbounded torsion order, or prove a no-go under the stated geometric hypotheses.",
+    "obligation_sha256": "f616f4f866009b2bc3f030db8e82ad432ccbc69e66fdb4c83454102cb58ff666"
+  },
+  "candidate_definition": {
+    "formal_language": "Dichotomous construction contract with pinned provenance: 'geometric origin' is content-pinned per certificate (the geometric class and the construction path are exhibited), and the deliverable is exactly one of an EXISTENCE certificate or an OBSTRUCTION certificate, with the stated geometric hypotheses checked one by one against the volume.",
+    "statement": "An EXISTENCE certificate E = (family, geometric_origin_pin, torsion_growth) where family is an explicit filtered family (indexing poset, objects, filtration maps, all content-addressed); geometric_origin_pin declares the geometric class used (from the volume's stated hypotheses, each named and referenced) and exhibits the construction path from that class to the family - a family merely asserted to be 'of geometric origin' without the path is not pinned; torsion_growth is a proof that the torsion orders of the family are unbounded, via an explicit sequence of members with orders tending to infinity (named bound function, not asymptotic hand-wave). An OBSTRUCTION certificate O = (nogo_theorem, hypothesis_check) where nogo_theorem proves no filtered family satisfying the stated geometric hypotheses has unbounded torsion, and hypothesis_check verifies each stated hypothesis individually against the volume - exact match, none strengthened, none added, none dropped.",
+    "domain_and_quantifiers": "Universal over the stated geometric hypotheses: each is individually checked in either branch. Universal over the filtration: torsion unboundedness is proved for the whole family (a witnessing subsequence suffices but must be exhibited). Existential per E: the construction path is exhibited, not asserted.",
+    "encoding": "family: {index_poset, objects_ref, filtration_maps_ref, family_sha256}; geometric_origin_pin: {geometric_class, volume_ref, construction_path: [{step, from, to, justification_ref}], pin_sha256}; torsion_growth: {witness_sequence_ref, order_function, bound_statement, proof_ref}; nogo_theorem: {statement, proof_sha256}; hypothesis_check: [{hypothesis, volume_ref, status: verified, note: exact|strengthened}]; digest binds branch and components.",
+    "decision_interface": {
+      "input": "the branch (E or O) with components, against the frozen hypothesis list from the volume",
+      "verdict_conditions": [
+        "exactly one branch claimed; family and proof digests recompute",
+        "E: geometric class is one of the volume's stated classes; construction path is complete (every step justified); torsion growth carries an exhibited witness sequence",
+        "O: nogo proof checks; every stated hypothesis individually verified exact",
+        "cross-branch consistency: no second branch for the same row without a refutation event against the first"
+      ],
+      "rejection_conditions": [
+        "unpinned origin ('geometric' asserted without class and path), or family not explicit",
+        "torsion unboundedness claimed asymptotically without a witness sequence",
+        "hypothesis check merged, dropped, or strengthened - including silently adding finiteness or smoothness the volume does not state",
+        "digest mismatch, or opposite-branch claim without refutation event"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0205",
+      "locator": "protocol_slots[T1-construct]; proposition_registration anchors volume A §7.2 open problem"
+    }
+  ],
+  "formalization_motivation": "The slot's soft point is 'geometric origin' - a phrase that can smuggle in unstated regularity. Pinning the class and exhibiting the construction path converts the provenance claim into an auditable object; the obstruction branch gets the dual protection (per-hypothesis exactness), so a no-go cannot win by disproving a stronger statement than asked.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior exhibit or no-go claim without pinned origin or per-hypothesis checking cannot be replayed under this contract and would need re-issue in the matching branch."
+    ],
+    "assessment": "No deliverables exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which geometric classes the volume's hypotheses name (schemes, varieties, orbifolds, stacks).",
+      "handling": "The frozen hypothesis list is authoritative; competing certificates may use different named subsets keyed by list hash.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "What counts as torsion order for a filtered family member (group order vs exponent vs annihilator).",
+      "handling": "Declared per certificate with the invariant definition pinned; two declarations are two claims unless proven equivalent in-certificate.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Filtered family vs directed system conventions.",
+      "handling": "The indexing structure is part of the exhibited family object; convention stated in-certificate.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "E is refuted by exhibiting a family member whose torsion order contradicts the growth claim, or a construction-path step that does not follow. O is refuted by exhibiting a pinned-origin family with unbounded torsion under the exact hypotheses. A refuted branch closes by reversal event; both records remain visible.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
