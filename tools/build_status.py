@@ -83,6 +83,7 @@ def schemas_mentioned(root):
 
 
 def build(root, write=True):
+    import datetime
     guide_p = Path(root) / "docs" / "OUTSIDER-GUIDE.md"
     guide = guide_p.read_text(encoding="utf-8", errors="replace") if guide_p.exists() else ""
     lb_as_of = None
@@ -97,6 +98,8 @@ def build(root, write=True):
                     round(critics["closed"] / critics["total"], 4))
     status = {
         "schema": SCHEMA,
+        "generated_at": datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"),
         "what": ("A public register of mathematical claims. A machine-checkable "
                  "certificate is the only thing that changes a row's state; "
                  "refutation is priced the same as a proof; prose changes nothing."),
@@ -114,7 +117,9 @@ def build(root, write=True):
         "honesty": ("Every field names its source. Absent means absent. Rates "
                     "below 10 events read UNMEASURED."),
     }
-    canon = json.dumps(status, sort_keys=True, separators=(",", ":"))
+    stable = {k: v for k, v in status.items()}
+    stable.pop("generated_at", None)
+    canon = json.dumps(stable, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()
     status["canonical_sha256"] = digest
     if write:
@@ -180,6 +185,12 @@ def selftest():
     cases.append(("schema mentions labeled honestly",
                   "mentions" in s["schemas_mentioned_in_tools"]["label"]))
     cases.append(("canonical hash present", len(digest) == 64))
+    import time
+    s2, digest2 = build(str(d), write=False)
+    cases.append(("generated_at excluded from canonical hash",
+                  digest2 == digest and bool(s2.get("generated_at")) and bool(s.get("generated_at"))))
+    rc = published_reading(str(d))
+    cases.append(("published-reading mode exit 0", rc == 0))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases:
         print("  %s %s" % ("PASS" if ok else "FAIL", n))
@@ -217,12 +228,48 @@ def check(root):
     return 0
 
 
+def published_reading(root, commit=None, verified_at=None):
+    """Emit a manifest-schema-conformant entry for data/status.json
+    (aml-published-readings/v1). --commit and --verified_at may be supplied;
+    commit falls back to git rev-parse, verified_at to now."""
+    import datetime
+    p = Path(root) / "data" / "status.json"
+    if not p.exists():
+        print(json.dumps({"error": "data/status.json missing; run without --published-reading first"}))
+        return 1
+    raw = p.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    if not commit:
+        import subprocess
+        try:
+            commit = subprocess.run(
+                ["git", "rev-parse", "HEAD"], capture_output=True, timeout=20,
+                cwd=str(Path(root))).stdout.decode().strip() or None
+        except Exception:
+            commit = None
+    if not verified_at:
+        verified_at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entry = {
+        "path": "data/status.json",
+        "artifact_time_field": "generated_at",
+        "artifact_time": doc.get("generated_at"),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "verified_at": verified_at,
+        "verified_commit": commit,
+    }
+    print(json.dumps(entry, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--golden", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--published-reading", action="store_true")
+    ap.add_argument("--commit")
+    ap.add_argument("--verified-at")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -230,15 +277,13 @@ def main():
         return golden(a.root)
     if a.check:
         return check(a.root)
+    if a.published_reading:
+        return published_reading(a.root, commit=a.commit, verified_at=a.verified_at)
     s, digest = build(a.root)
     print("FRONT-DOOR v2 cases=%d critics=%d/%d closed backend_gate_named=%s sha=%s" % (
         s["case_law"]["count"], s["external_criticism_ledger"]["closed"],
         s["external_criticism_ledger"]["total"],
         s["ci"]["backend_gate_named_steps"], digest[:12]))
-    print("PUBLISHED-READINGS ENTRY (append to data/published-readings.json):")
-    print(json.dumps({"artifact": "data/status.json",
-                      "canonical_sha256": digest,
-                      "note": "registrar: add retrieved_at + verified_commit at merge"}, indent=1))
     return 0
 
 
