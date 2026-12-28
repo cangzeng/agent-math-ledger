@@ -16,22 +16,26 @@
   "children": [
     {
       "child_id": "0209-ch1-splitting-roots",
-      "statement": "在已 pin 的 GL_r(Z)-非对角化读取下，定义并实现候选矩阵的前置判定：特征多项式在 Z 上完全分裂为互异一次因子且各 |lambda_i|>=1、矩阵元全在 [-B,B]。缺失：尚无实现与规范化的根表编码契约。",
-      "target_tier": "T2",
-      "missing": [
-        "no implementation of char-poly split/integer-root check under the pinned reading",
-        "canonical eigenvalue list encoding not pinned"
-      ],
+      "statement": "枚举 2x2 整数矩阵 M，元素在 [-2,2] 内、特征多项式在 Z 上完全分裂为互异一次因子且 |lambda_i|>=1、且不在 GL_2(Z) 上相似于对角矩阵（pin 的整格不可对角化读法），输出排序后规范矩阵列表的 sha256 与计数。这是父卡 pin 域内 r=2、B=2 盒 S_2 的完整精确枚举子项，仅覆盖该盒而非全 r、全 B 搜索。",
+      "target_tier": "T0_CANDIDATE",
       "dependencies": [],
-      "coverage_role": "AND"
+      "coverage_role": "CONTRIBUTES",
+      "pinned_command": "python checker/pruefer_matrix_enum.py --r 2 --bound 2",
+      "expected_output": "PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf",
+      "expected_output_provenance": {
+        "kind": "script",
+        "ref": "checker/pruefer_matrix_enum.py",
+        "sha256": "0f22f7a934ca06c2f774d0ee097fdca8dcb2261b6db5de43d325b46bedfe4fb0"
+      },
+      "certificate_format": "one stdout line matching PRUEFER_ENUM r=2 bound=2 count=<N> list_sha256=<64-hex>; exit code 0"
     },
     {
       "child_id": "0209-ch2-glz-obstruction-cert",
-      "statement": "定义 GL_r(Z)-非对角化性阻碍证书的字段格式：由本原整数特征向量矩阵的整格像指数（r 阶子式 gcd > 1 或 Eigenvalue 0 情形的分块处理）给出可复核不变量；缺失：证书 schema 未钉死、边缘特征值 0 的处理尚未写成判据。",
+      "statement": "在已 pin 域 |lambda_i|>=1（不含特征值 0）内定义 GL_r(Z)-非对角化性阻碍证书的字段格式：由本原整数特征向量矩阵的整格像指数（其 r 阶子式的绝对值 gcd > 1 等价于不存在行列式为 ±1 的本原特征向量基）给出可复核不变量。",
       "target_tier": "T2",
       "missing": [
         "obstruction certificate schema not pinned",
-        "eigenvalue 0 / repeated-cofactor edge cases not specified"
+        "general r (r>=3) eigenvector lattice-index formulation and algorithm not yet specified"
       ],
       "dependencies": [
         "0209-ch1-splitting-roots"
@@ -40,17 +44,17 @@
     },
     {
       "child_id": "0209-ch3-pruefer-predicted-invariants",
-      "statement": "对已 pin 的 Pruefer 和式 Φ(M) 的右端 ⊕_{|lambda_i|>=2} Z_{|lambda_i|} 给出 Smith 不变因子规范化表示（含合并重数），作为与 lim¹ 比对的目标串。缺失：Z_m 直和的规范不变量渲染契约未定义。",
+      "statement": "对已 pin 的 Pruefer 和式 Φ(M) 的右端 ⊕_{i:|lambda_i|>=2} Z_{|lambda_i|}/Z（与父卡 pin 公式逐字一致的记号）给出 Smith 不变因子规范化表示（含同一 |lambda_i| 重复时 Z_{|lambda_i|}/Z 的合并处理，|lambda_i|=1 不贡献），作为与 lim¹ 比对的目标串。",
       "target_tier": "T2",
       "missing": [
-        "Smith-normal-form canonical string for the direct sum not yet pinned"
+        "Smith-normal-form canonical string for the Pruefer Z_{|lambda|}/Z direct sum not yet pinned"
       ],
       "dependencies": [],
       "coverage_role": "AND"
     },
     {
       "child_id": "0209-ch4-lim1-coker-delta",
-      "statement": "给出已 pin 的塔 T_M（层 Z^r、转移 M）的 lim¹ T_M=coker(delta) 的有限表示：显式矩阵 delta_n 与截断稳定性判据，并输出 SNF 不变量与 Φ(M) 比对的目标串比较。缺失：delta 的显式有限矩阵表示与稳定性论证尚未成文。",
+      "statement": "本项只负责 lim¹ 的有限表示职责（输入为 M 与塔参数，输出为 coker δ 的 SNF 不变量串）：给出已 pin 塔 T_M（层 Z^r、转移 M）的 lim¹ T_M=coker(delta) 的有限矩阵表示 delta_n 与截断稳定性判据；与 ch3 预测串的比对交给 ch5 的判定步骤执行，不在 ch4 内完成结论比对。",
       "target_tier": "T2",
       "missing": [
         "explicit finite matrix presentation of delta and truncation-stability argument not yet written"
@@ -89,7 +93,7 @@
     }
   ],
   "coverage": {
-    "claim": "ch1..ch4 各自是可机检的接口草案（判定前置、阻碍证书、Pruefer 预测不变量、lim¹ 的有限 coker 表示），ch5=小盒判定，ch6=全 r 结构定理；AND(ch1..ch5) 只覆盖小盒搜索，ch6 单独贡献，整体为 PARTIAL，须由登记官核签语义覆盖性。",
+    "claim": "ch1 已升级为钉死命令可复跑的 T0_CANDIDATE（仅覆盖 r=2、B=2 盒的精确枚举，与 pilot C1 同源脚本、同计数哈希）；ch2..ch4 为 T2 接口草稿（已按 pin 域去除特征值 0、统一为 Z_{|lambda|}/Z 记号、分离 ch4 的 coker 表示与比对职责）；ch5 为小盒判定、ch6 为全 r 结构定理（均为 T3 开放工作）；整体仍为 PARTIAL，须由登记官核签语义覆盖性。",
     "semantics": "若 ch1 正确列举 S_B 成员、ch2 证书可靠判定 GL_r(Z)-非对角化、ch4 正确把 lim¹ T_M 化为 coker δ 的 SNF、ch3 正确渲染 Φ 右端，则 ch5 的判定才有意义；任一环节缺证据则 ch5 不得宣称结论。T2 子项不携带 pinned_command 或 expected_output。",
     "logical_relation": "PARTIAL",
     "partial_only": true,
@@ -110,5 +114,5 @@
     "pinning_policy": "exclusive_canonical_pin_by_registrar"
   },
   "status": "SPLIT_DRAFT",
-  "note": "Competing split draft for the pinned parent definition pin-0209-t1-search-2026-12-25; all children T2/T3 (no T0/T1 candidate files claimed, no checker submitted)."
+  "note": "Additive revision on PR #177 follow-up (fixes the two notation items and ch4 boundary from docs/DECISION-2026-12-28-0209-SPLIT-RATIFICATION.md; upgrades ch1 to runnable T0_CANDIDATE reproducing count=92 and list_sha256; proposal_id and coexistence unchanged). No child registration, no pin change, no tier change."
 }
