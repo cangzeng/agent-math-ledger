@@ -24,8 +24,8 @@
  "ci": {
   "backend_gate_named_steps": 58,
   "backend_gate_run_blocks": 58,
-  "all_workflows_named_steps": 108,
-  "all_workflows_run_blocks": 99,
+  "all_workflows_named_steps": 112,
+  "all_workflows_run_blocks": 101,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -83,6 +83,10 @@
    "submission-check.yml": {
     "named_steps": 6,
     "run_blocks": 6
+   },
+   "submission-selfcheck.yml": {
+    "named_steps": 4,
+    "run_blocks": 2
    },
    "weekly-digest.yml": {
     "named_steps": 2,
@@ -179,5 +183,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "cdec41459f07159c16530a8d7d4eff58d3832bc6956036fa277f3d66515057a1"
+ "canonical_sha256": "214bd0eca9af2dd9aff60e3da8739bd8c71aea728dbbc5b0c489c7f2e3bc1e2c"
 }
