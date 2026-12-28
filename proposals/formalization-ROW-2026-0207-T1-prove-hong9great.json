@@ -1,0 +1,77 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0207-T1-prove-hong9great",
+  "status": "CANDIDATE_DRAFT",
+  "author": {
+    "github_account": "hong9great",
+    "ed25519_fingerprint": "13175f32d368038d76197d63f6f8d3ee92009304c2a1ba13d65cf4fbcb13c485"
+  },
+  "target": {
+    "row_id": "ROW-2026-0207",
+    "slot_id": "T1-prove",
+    "obligation_quote": "Prove lim1 = 0 implies bounded index at rank r >= 2, or exhibit a counterexample tower.",
+    "obligation_sha256": "b7006268692174f0088f7fbdc17b3e674c4a99138d8d52088f8cb22ceda5b3be"
+  },
+  "candidate_definition": {
+    "formal_language": "Theorem-or-counterexample contract with pinned lim1 convention: the deliverable is exactly one of a PROOF certificate (the implication proved under a frozen lim1 definition and a declared rank/class) or a COUNTEREXAMPLE certificate (an explicit tower with lim1 = 0 and unbounded index), with the lim1 convention itself pinned per certificate because the literature carries several non-equivalent definitions.",
+    "statement": "A PROOF certificate P = (lim1_pin, statement_proof, scope) where lim1_pin freezes the exact lim1 definition used (derived-functor definition on the tower's coefficient system, or the volume's Programme 7.4 convention, cited and content-addressed - the pin is load-bearing because non-equivalent lim1 conventions circulate in the literature); statement_proof proves that for the declared rank r >= 2 and the declared tower class, lim1 = 0 implies the index of the tower's transition images is bounded (the exact bounded-index statement: which index - image-index, stable-image rank, or the volume's - pinned in scope); scope declares the tower class (finiteness conditions on levels and bonding maps) the proof covers. A COUNTEREXAMPLE certificate C = (tower, lim1_zero_check, index_unbounded) where tower is explicit; lim1_zero_check proves lim1 = 0 under the same pinned convention; index_unbounded proves the index is unbounded, both with the same pinned definitions as a proof-branch claim would use.",
+    "domain_and_quantifiers": "Universal over the declared scope (P): every tower in the class satisfying lim1 = 0 has bounded index. Existential per C: the tower is exhibited with both halves checked under identical definitions. Universal over definition use: any lim1 or index claim states its convention; two certificates using different conventions are different claims until equivalence is proved in-certificate.",
+    "encoding": "lim1_pin: {definition_ref, volume_ref, pin_sha256}; statement_proof: {statement, scope: {rank: int, tower_class}, proof_sha256}; tower: {levels_ref, bonding_maps_ref, tower_sha256}; lim1_zero_check: {proof_ref}; index_unbounded: {witness_sequence_ref, proof_ref}; digest binds branch, the lim1 pin, and components.",
+    "decision_interface": {
+      "input": "the branch (P or C) with components and the lim1 pin",
+      "verdict_conditions": [
+        "exactly one branch claimed; lim1 pin hash recomputes; all proof digests recompute",
+        "P: scope declares rank r >= 2 and a tower class; the implication is proved for the whole class; every lim1 and index term carries the pinned convention",
+        "C: tower explicit; lim1 = 0 and index unbounded both proved under the pinned convention; the convention matches what a P-branch claim would use",
+        "cross-branch consistency: no second branch for the same row without a refutation event against the first"
+      ],
+      "rejection_conditions": [
+        "lim1 used without a pin (different convention silently assumed between premises and conclusion)",
+        "P proved for rank 2 only while claiming rank r >= 2, or for a class narrower than declared",
+        "C with lim1 = 0 under one convention and index computed under another, or unboundedness asserted without a witness",
+        "digest mismatch, or opposite-branch claim without refutation event"
+      ]
+    }
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0207",
+      "locator": "protocol_slots[T1-prove]; proposition_registration anchors volume B §7.4 Programme 7.4 (higher-rank equivalence problem)"
+    }
+  ],
+  "formalization_motivation": "The known hazard in higher-rank equivalence work is definitional drift: lim1 has non-equivalent definitions across the literature, and an implication can be true under one pin and false under another. Forcing the pin to be part of the certificate's identity makes 'the same statement' checkable, and forces any future refutation to attack the actual pinned claim rather than a neighboring one.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "Any prior proof or counterexample without a pinned lim1 convention cannot be replayed under this contract and would need re-issue in the matching branch."
+    ],
+    "assessment": "No deliverables exist for this row; additive only."
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "Which lim1 definition (derived functor vs tower-based vs abelian-group-valued variants).",
+      "handling": "Pinned per certificate with citation; equivalence claims between conventions must themselves be proved in-certificate.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Which index (image index vs stable rank vs volume's Programme 7.4 reading).",
+      "handling": "Pinned in scope with volume reference; competing readings coexist keyed by scope hash.",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "Tower class regularity (finite levels, finitely generated bonding maps).",
+      "handling": "Declared in scope; a proof for a narrower class is a narrower theorem and is labelled as such.",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "P is refuted by exhibiting a tower in the declared scope with lim1 = 0 (under the pin) and unbounded index. C is refuted by finding a definitional mismatch between its two halves or an error in either check. Refuted branches close by reversal event with records kept; a convention-equivalence proof can merge two pinned variants into one claim by a new certificate.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
