@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-29T09:52:29Z",
+  "as_of": "2026-12-29T18:03:49Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "ef65d3528a16b0e4e8b2277424fe8fcc7cf664fcd23a575f54518d036fe143a2",
+    "pinned_input_sha256": "9c70ee37ead2f82374659023ddbddacb9a7c91f3054e5e31ee22b3a7a2dd1a30",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 1,
+    "open_pr_total": 2,
     "open_pr_by_class": {
-      "R1": 1,
+      "R1": 2,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -73,6 +73,44 @@
         }
       ],
       "checks_text": "draft-shape=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 243,
+      "title": "refresh anchor heartbeat bound after seq 8 heartbeat",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/243",
+      "author": "cangzeng",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "9f4f49c257ee287a5ba826b210ad83c0bdc761d4",
+      "labels": [],
+      "files": [
+        "data/halting-certificates.json"
+      ],
+      "checks": [
+        {
+          "name": "gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "check_suites": [
+        {
+          "app": "github-actions",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "gate=COMPLETED/SUCCESS",
       "class_id": "R1",
       "class_label": "可合并外部收据",
       "blocker": "等待 registrar 判词；不改行状态",

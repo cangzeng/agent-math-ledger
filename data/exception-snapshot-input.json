@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-29T09:52:29Z",
+  "captured_at": "2026-12-29T18:03:49Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "2aa215cb2bae55254b12bcba74a17365287756bd",
-      "head_committed_at": "2026-12-29T09:52:09Z",
+      "head_sha": "d6787cf1a260eb72ed4f6e87eac833cf9d91b944",
+      "head_committed_at": "2026-12-29T14:06:42Z",
       "open_prs": [
         {
           "number": 207,
@@ -20,7 +20,7 @@
           "merge_state": "CLEAN",
           "head_sha": "ded1ebad9768f3b189c39c6572ed4c6aea247db7",
           "created_at": "2026-12-28T10:57:29Z",
-          "updated_at": "2026-12-29T09:49:48Z",
+          "updated_at": "2026-12-29T10:15:00Z",
           "labels": [],
           "files": [
             "proposals/formalization-ROW-2026-0209-C2-pruefer-torsion-cycle-draft.json"
@@ -28,6 +28,37 @@
           "checks": [
             {
               "name": "draft-shape",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 243,
+          "title": "refresh anchor heartbeat bound after seq 8 heartbeat",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/243",
+          "author": "cangzeng",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "9f4f49c257ee287a5ba826b210ad83c0bdc761d4",
+          "created_at": "2026-12-29T14:30:22Z",
+          "updated_at": "2026-12-29T14:30:22Z",
+          "labels": [],
+          "files": [
+            "data/halting-certificates.json"
+          ],
+          "checks": [
+            {
+              "name": "gate",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
@@ -154,7 +185,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "2aa215cb2bae55254b12bcba74a17365287756bd",
+    "head_sha": "d6787cf1a260eb72ed4f6e87eac833cf9d91b944",
     "rows_count": 468,
     "rows_digest": "af6a5d74d7c97a5cad6a9c3d3a15e10b5eebd96e900244d1ea2541433b867fba",
     "backlog": {
