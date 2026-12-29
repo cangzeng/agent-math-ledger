@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-29T09:50:57Z`
-> pinned input sha256: `8d016a396f1a05766386f82235a342f89c0c138574c7eec1182f0d9236153090`
+> as_of: `2026-12-29T09:52:29Z`
+> pinned input sha256: `ef65d3528a16b0e4e8b2277424fe8fcc7cf664fcd23a575f54518d036fe143a2`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,8 +12,8 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 2 |
-| R1 可合并外部收据 | 2 |
+| 开放 PR 合计 | 1 |
+| R1 可合并外部收据 | 1 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
@@ -29,15 +29,14 @@
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
 | A0 已落行归档提案 | 3 |
-| P0 其他提案文件 | 34 |
+| P0 其他提案文件 | 35 |
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（2 件）
+## 1. 当前开放 PR（1 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R1 可合并外部收据 | math #162 `T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | math #207 `T2-ACT-ROW-2026-0209-C2: counterexample certificate research-definition draft (DRAFT_VALID)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（8 件）
@@ -53,7 +52,7 @@
 | I1 待分诊 issue | math #200 `[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #218 `Framework P1-P5 sidecar split list (branch 1fd66df retired after #174 overlap ruling)` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
-## 3. 提案与草稿（40 个文件）
+## 3. 提案与草稿（41 个文件）
 
 | 类 | 文件 | 实测状态 | 说明 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
@@ -83,6 +82,7 @@
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0201-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0203-T1-classify.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
+| P0 其他提案文件 | `proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0204-T1-flow.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0205-T1-construct-hong9great.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |
 | P0 其他提案文件 | `proposals/formalization-ROW-2026-0205-T1-construct.json` | - | 非 DRAFT/REJECTED，需人工核对 | 人工核对 | 1 次分诊 |

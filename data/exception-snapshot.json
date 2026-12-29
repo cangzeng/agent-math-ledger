@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-29T09:50:57Z",
+  "as_of": "2026-12-29T09:52:29Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "8d016a396f1a05766386f82235a342f89c0c138574c7eec1182f0d9236153090",
+    "pinned_input_sha256": "ef65d3528a16b0e4e8b2277424fe8fcc7cf664fcd23a575f54518d036fe143a2",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 2,
+    "open_pr_total": 1,
     "open_pr_by_class": {
-      "R1": 2,
+      "R1": 1,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -27,13 +27,13 @@
       "N1": 1,
       "I1": 7
     },
-    "proposal_total": 40,
+    "proposal_total": 41,
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
       "X1": 1,
       "A0": 3,
-      "P0": 34
+      "P0": 35
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -43,44 +43,6 @@
     "open_board_drift": 4
   },
   "open_prs": [
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 162,
-      "title": "T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/162",
-      "author": "tinitbig",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "32bee3c971c625ebf4cd2c535ac3b78dae9ab8d5",
-      "labels": [],
-      "files": [
-        "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json"
-      ],
-      "checks": [
-        {
-          "name": "draft-shape",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "draft-shape=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
@@ -573,6 +535,19 @@
     {
       "path": "proposals/formalization-ROW-2026-0203-T1-classify.json",
       "sha256": "25ca230fcc823e15087952f61fe6f2c7d3d37a65abf738fcd9fd37a9a5d3833c",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
+      "path": "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json",
+      "sha256": "f9f7be9cd52160c3ddbada5bb3e9adb79e932ce4863ffa133e8146ed40d754e1",
       "draft_status": "",
       "draft_id": "",
       "name": "",
