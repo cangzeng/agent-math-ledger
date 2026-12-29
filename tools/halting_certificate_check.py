@@ -486,11 +486,13 @@ def poison(root):
     as_of = "2026-12-28T12:00:00+08:00"
     type_i_idx = next(
         (i for i, it in enumerate(doc.get("items", []))
-         if isinstance(it, dict) and it.get("channel") == "type_I_height_bound"),
+         if isinstance(it, dict) and it.get("channel") == "type_I_height_bound"
+         and not it.get("closed_at")),
         0)
     type_ii_idx = next(
         (i for i, it in enumerate(doc.get("items", []))
-         if isinstance(it, dict) and it.get("channel") == "type_II_obstruction"),
+         if isinstance(it, dict) and it.get("channel") == "type_II_obstruction"
+         and not it.get("closed_at")),
         0)
     local_idx = next(
         (i for i, it in enumerate(doc.get("items", []))
