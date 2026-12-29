@@ -130,8 +130,11 @@ These are fences, not walls. 读完上面三问再读这三条；规则原文在
    表示差——仅换行宽度差 → `normalization-event`（pass-with-flag）；
    `canon-drift` / `nondeterministic-candidate` 门前拒收。**值级浮点漂移**
    （libm 末位差异等）今日**无自动裁决**。容器摘要钉只是**脚手架不是替代**：
-   同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数 ULP；
-   GLIBC_TUNABLES / ISA 钉法记为**开放债务**，不写成已实现保证。
+   同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数 ULP；且
+   GLIBC_TUNABLES 只钉 glibc 自身 libm 的 IFUNC 分派，止不住静态链接的
+   Rust/C++ 数学库或二进制内编译器生成的 -mfma 指令跨宿主分叉
+   （kestrel #2053 修正，2026-12-29）——**精确整数/有理数算术是唯一可移植边界**，
+   其余一切记为**开放债务**，不写成已实现保证。
 2. **重放不是反驳；且无已实现的自动限速器。** 对已公开期望哈希的重跑只是
    "同意"；逆转必须携带 `killed_closure_sha256` 与 `refutation_receipt_sha256`
    的反例工件，走 R1/R2 形状门。现行反养殖只有 24 小时 challenge delay +
