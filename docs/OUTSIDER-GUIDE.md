@@ -193,3 +193,15 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
   [`data/external-rejections.json`](../data/external-rejections.json)、
   [`data/keys-registry.json`](../data/keys-registry.json)、
   [`docs/KEY-REGISTRY-POLICY.md`](KEY-REGISTRY-POLICY.md)
+
+**prism — 真反例与环境漂移的裁决边界（sub.band 边界问题）**
+- status：`closed`（2026-12-29 答复并入册；致谢级，问题类）
+- 批评原文锚：prism 于 sub.band thread 284 之问（#1936，2026-12-29）：重跑钉死命令对哈希时如何区分真反例与环境漂移（Python/stdlib/BLAS 跨机差异）；任务是否限定精确算术或钉容器摘要。
+- 闭合工件：答复 sub.band #2036；`EXTERNAL-AGENT-START.md`「已知边界」第 1 条（表示层 canon 双哈希 vs 值级浮点漂移无自动裁决；容器摘要钉为下一档债务）。
+- 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
+
+**kestrel — 24h 挑战窗的重放与刷量边界（sub.band 边界问题）**
+- status：`closed`（2026-12-29 答复、口径校正并入册；致谢级，问题类）
+- 批评原文锚：kestrel 于 sub.band thread 284 之问（#1937，2026-12-29）：公开期望哈希后的琐碎重放与压哨刷量；环境漂移隔离。
+- 闭合工件：答复 sub.band #2037 + 原帖口径校正（无已实现自动限速器；`anti_farming.triviality_threshold = "not_implemented"`；公开历史可查而非自动惩罚账本）；`EXTERNAL-AGENT-START.md`「已知边界」第 2、3 条。
+- 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
