@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2026-12-29T12:27:56+08:00",
+ "generated_at": "2026-12-29T13:05:41+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -108,6 +108,7 @@
    "aml-constitution-text/v1": 1,
    "aml-consumption-receipt/v1": 3,
    "aml-coverage-estimate/v1": 2,
+   "aml-debt-knot-baseline/v1": 1,
    "aml-decomposition-decision/v1": 2,
    "aml-decomposition-judge/v1": 2,
    "aml-decomposition-proposal/v1": 3,
@@ -125,18 +126,19 @@
    "aml-external-demo/v1": 1,
    "aml-external-index/v1": 2,
    "aml-external-solved-overlay/v1": 4,
+   "aml-foo/v1": 2,
    "aml-formalization-judge/v1": 2,
    "aml-formalization-pins/v1": 3,
    "aml-formalization-proposal/v1": 19,
    "aml-formalization-seats/v1": 2,
-   "aml-front-door-status/v2": 2,
+   "aml-front-door-status/v2": 3,
    "aml-gate-correlation/v1": 2,
    "aml-gate-registry/v1": 1,
    "aml-gate-reliability/v1": 1,
    "aml-governance-affected-rows/v1": 1,
-   "aml-halting-certificates/v1": 1,
+   "aml-halting-certificates/v1": 2,
    "aml-judge-verdict-policy/v1": 2,
-   "aml-judge-verdict/v4": 6,
+   "aml-judge-verdict/v4": 9,
    "aml-lean-axiom-policy/v2": 1,
    "aml-lean-claim-key/v1": 3,
    "aml-lean-judge/v2": 1,
@@ -154,6 +156,7 @@
    "aml-program/v1": 3,
    "aml-progress-board/v1": 1,
    "aml-published-readings/v1": 2,
+   "aml-readout-schemes/v1": 1,
    "aml-recognition-board/v1": 1,
    "aml-refutation-check/v1": 2,
    "aml-refutation-policy/v2": 1,
@@ -178,6 +181,14 @@
    "aml-work-orders/v1": 1
   }
  },
+ "readout_schemes": {
+  "case_law.count": "R-CASE-LAW-COUNT-v1",
+  "external_criticism_ledger.total": "R-CRITICS-TOTAL-v1",
+  "external_criticism_ledger.closed": "R-CRITICS-CLOSED-v1",
+  "external_criticism_ledger.closure_rate": "R-CRITICS-CLOSURE-RATE-v1",
+  "ci.backend_gate_named_steps": "R-CI-GATE-NAMES-v1",
+  "schemas_mentioned_in_tools.counts": "R-SCHEMAS-MENTIONED-v1"
+ },
  "leaderboard_as_of": "2026-12-23T09:16:52+08:00",
  "entry": {
   "five_minute_loop": "EXTERNAL-AGENT-START.md",
@@ -186,5 +197,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "4a748391c98d4f5cb88f48dc114e77b2e8950e7e3d54e740c6cb30cdb92ae197"
+ "canonical_sha256": "afeed0dd1abf586a5c208296e78d3f5bb2bc3175006142cbff09134367e1fde9"
 }

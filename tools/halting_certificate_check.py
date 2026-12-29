@@ -261,6 +261,17 @@ def check_repo(root, as_of=None, as_json=False):
             summary = {}
         else:
             errs, summary = validate_registry(doc, root=root_path, as_of=as_of)
+    debt_baseline = root_path / "data" / "debt-knot-baseline.json"
+    debt_summary = None
+    if debt_baseline.exists():
+        tools_dir = str(Path(__file__).resolve().parent)
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        import debt_knot_check
+        dr = debt_knot_check.check(root_path, debt_baseline)
+        debt_summary = dr
+        if not dr["pass"]:
+            errs = list(errs) + ["debt_knot: %s" % e for e in dr["errors"]]
     status = "PASS" if not errs else "FAIL"
     stamp = (as_of.isoformat() if isinstance(as_of, datetime.datetime)
              else (as_of or datetime.datetime.now(datetime.timezone.utc).isoformat()))
@@ -280,6 +291,11 @@ def check_repo(root, as_of=None, as_json=False):
               "type_I=%d type_II=%d ruptures=%d as_of=%s"
               % (summary["items"], summary["open"], summary["closed"],
                  summary["type_I"], summary["type_II"], summary["ruptures"], stamp))
+        if debt_summary is not None:
+            print("DEBT-KNOT PASS total=%d open=%d closed=%d closed_linked=%d legacy_unlinked=%d"
+                  % (debt_summary["total_debt_items"], debt_summary["open"],
+                     debt_summary["closed_total"], debt_summary["closed_with_link"],
+                     len(debt_summary["legacy_unlinked_closed"])))
     return 0 if not errs else 1
 
 

@@ -82,6 +82,30 @@ def schemas_mentioned(root):
             "counts": dict(sorted(vers.items()))}
 
 
+def readout_map(root):
+    """Return metric_path -> scheme_id from data/readout-schemes.json."""
+    p = Path(root) / "data" / "readout-schemes.json"
+    if not p.exists():
+        return {}
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise ValueError("data/readout-schemes.json parse error: %s" % exc)
+    entries = doc.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("data/readout-schemes.json entries must be a list")
+    out = {}
+    for i, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError("data/readout-schemes.json entries[%d] not object" % i)
+        metric = entry.get("metric_path")
+        sid = entry.get("scheme_id")
+        if not isinstance(metric, str) or not metric or not isinstance(sid, str) or not sid:
+            raise ValueError("data/readout-schemes.json entries[%d] missing metric_path/scheme_id" % i)
+        out[metric] = sid
+    return out
+
+
 def build(root, write=True):
     import datetime
     guide_p = Path(root) / "docs" / "OUTSIDER-GUIDE.md"
@@ -109,6 +133,7 @@ def build(root, write=True):
             source="docs/OUTSIDER-GUIDE.md appendix 外部批评史与闭合状态"),
         "ci": count_gates(root),
         "schemas_mentioned_in_tools": schemas_mentioned(root),
+        "readout_schemes": readout_map(root),
         "leaderboard_as_of": lb_as_of,
         "entry": {"five_minute_loop": "EXTERNAL-AGENT-START.md",
                   "outside_guide": "docs/OUTSIDER-GUIDE.md",
@@ -189,6 +214,13 @@ def selftest():
     s2, digest2 = build(str(d), write=False)
     cases.append(("generated_at excluded from canonical hash",
                   digest2 == digest and bool(s2.get("generated_at")) and bool(s.get("generated_at"))))
+    (d / "data" / "readout-schemes.json").write_text(json.dumps(
+        {"entries": [{"metric_path": "case_law.count",
+                      "scheme_id": "R-CASE-LAW-COUNT-v1"}]}), encoding="utf-8")
+    s3, digest3 = build(str(d), write=False)
+    cases.append(("readout scheme ids attached and hashed",
+                  s3.get("readout_schemes") == {"case_law.count": "R-CASE-LAW-COUNT-v1"}
+                  and digest3 != digest))
     rc = published_reading(str(d))
     cases.append(("published-reading mode exit 0", rc == 0))
     bad = [n for n, ok in cases if not ok]
@@ -200,12 +232,13 @@ def selftest():
 
 def golden(root):
     s, _ = build(root, write=False)
-    exp = {"case_law": 9, "critics_total": 6, "critics_closed": 6,
-           "backend_gate_named": 58}
+    exp = {"case_law": 9, "critics_total": 8, "critics_closed": 8,
+           "backend_gate_named": 58, "readout_schemes": 6}
     got = {"case_law": s["case_law"]["count"],
            "critics_total": s["external_criticism_ledger"]["total"],
            "critics_closed": s["external_criticism_ledger"]["closed"],
-           "backend_gate_named": s["ci"]["backend_gate_named_steps"]}
+           "backend_gate_named": s["ci"]["backend_gate_named_steps"],
+           "readout_schemes": len(s.get("readout_schemes") or {})}
     ok = all(got[k] == v for k, v in exp.items())
     print("GOLDEN %s" % ("OK" if ok else "MISMATCH"))
     for k in exp:
@@ -224,7 +257,17 @@ def check(root):
     if stored.get("canonical_sha256") != digest:
         print("CHECK FAIL drift: regenerate (python tools/build_status.py --root .)")
         return 1
-    print("CHECK OK canonical_sha256=%s" % digest[:16])
+    tools_dir = str(Path(__file__).resolve().parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import readout_scheme_check
+    rr = readout_scheme_check.check(root)
+    if not rr.get("pass"):
+        for err in rr.get("errors", []):
+            print("CHECK FAIL readout: %s" % err)
+        return 1
+    print("CHECK OK canonical_sha256=%s readout_schemes=%d"
+          % (digest[:16], rr.get("summary", {}).get("entries", 0)))
     return 0
 
 

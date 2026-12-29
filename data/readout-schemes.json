@@ -1,0 +1,110 @@
+{
+  "schema": "aml-readout-schemes/v1",
+  "as_of": "2026-12-29",
+  "scope_note": "Checks readout-scheme structure, decision windows, and exact fine-source recounts; does not certify semantic truth of any underlying claim.",
+  "vocabulary": {
+    "verdicts": [
+      "PASS",
+      "FAIL",
+      "NOT_EXECUTABLE",
+      "UNVERIFIED",
+      "UNMEASURED"
+    ],
+    "scope": "Readout-scheme adjudication only: whether the registered scheme resolves, its decision window is satisfied, and its coarse reading agrees with the named fine source.",
+    "orthogonality": "Orthogonal to aml-judge-verdict/v4 (PASS/FAIL/UNDETERMINED): judge verdicts adjudicate claims under a gate scope, while readout verdicts adjudicate measurement schemes. Neither vocabulary substitutes for the other."
+  },
+  "entries": [
+    {
+      "scheme_id": "R-CASE-LAW-COUNT-v1",
+      "metric_path": "case_law.count",
+      "artifact": "data/status.json",
+      "readout_scheme": "Count numbered starred items inside the case-law section (## ...判例...) of docs/OUTSIDER-GUIDE.md; excludes other numbered sections such as 新人三问.",
+      "aggregation": "exact_count",
+      "input_order": 1,
+      "fine_source": "guide:case-law-count",
+      "decision_window": {
+        "kind": "none"
+      },
+      "verdict": "PASS",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "scheme_id": "R-CRITICS-TOTAL-v1",
+      "metric_path": "external_criticism_ledger.total",
+      "artifact": "data/status.json",
+      "readout_scheme": "Count bold name-title entries (**Name — title**) in the 外部批评史 appendix region of docs/OUTSIDER-GUIDE.md.",
+      "aggregation": "exact_count",
+      "input_order": 1,
+      "fine_source": "guide:critics-total",
+      "decision_window": {
+        "kind": "none"
+      },
+      "verdict": "PASS",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "scheme_id": "R-CRITICS-CLOSED-v1",
+      "metric_path": "external_criticism_ledger.closed",
+      "artifact": "data/status.json",
+      "readout_scheme": "Count '- status：`closed`' style status lines in the 外部批评史 appendix region of docs/OUTSIDER-GUIDE.md.",
+      "aggregation": "exact_count",
+      "input_order": 1,
+      "fine_source": "guide:critics-closed",
+      "decision_window": {
+        "kind": "none"
+      },
+      "verdict": "PASS",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "scheme_id": "R-CRITICS-CLOSURE-RATE-v1",
+      "metric_path": "external_criticism_ledger.closure_rate",
+      "artifact": "data/status.json",
+      "readout_scheme": "closed / total from the external-criticism appendix; exact ratio rounded to 4 decimals only when denominator >= 10; below 10 events emit the literal string UNMEASURED (<10 events).",
+      "aggregation": "exact_ratio",
+      "input_order": 1,
+      "fine_source": "guide:critics-closure-rate",
+      "decision_window": {
+        "kind": "minimum_denominator",
+        "threshold": 10,
+        "denominator_path": "external_criticism_ledger.total"
+      },
+      "verdict": "UNMEASURED",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "scheme_id": "R-CI-GATE-NAMES-v1",
+      "metric_path": "ci.backend_gate_named_steps",
+      "artifact": "data/status.json",
+      "readout_scheme": "Count lines matching '^\\s+- name:' in .github/workflows/backend-gate.yml; includes informational steps, not every step is an adversarial gate.",
+      "aggregation": "exact_count",
+      "input_order": 1,
+      "fine_source": "workflow:-name-count",
+      "decision_window": {
+        "kind": "none"
+      },
+      "verdict": "PASS",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    },
+    {
+      "scheme_id": "R-SCHEMAS-MENTIONED-v1",
+      "metric_path": "schemas_mentioned_in_tools.counts",
+      "artifact": "data/status.json",
+      "readout_scheme": "For every tools/*.py source, count regex matches aml-[a-z0-9-]+/v\\d+ and aggregate by matched string; these are mentions, not a registry of schemas in force.",
+      "aggregation": "exact_recount",
+      "input_order": 1,
+      "fine_source": "tools:schema-mentions",
+      "decision_window": {
+        "kind": "none"
+      },
+      "verdict": "PASS",
+      "registered_at": "2026-12-29",
+      "supersedes": null
+    }
+  ]
+}
