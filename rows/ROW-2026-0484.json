@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0484",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-12: Primitivity Q(Q''(0))=K for general q",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "D 卷 §7.3 / §11.4–11.5：精确有理算术只对 q≤28 且 4|q 的列表通量验证了 Galois 共轭两两不同与 Q(Q″(0))=K；一般 q 的本原性是开放猜想，不能由有限实例外推。",
+    "statement_en": "Paper D §7.3 / §11.4-11.5: exact rational arithmetic verifies pairwise distinct Galois conjugates and Q(Q''(0))=K only for tabulated fluxes with q≤28 and 4|q; the general-q primitivity is an open conjecture and cannot be extrapolated from finite instances.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-04.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Q(Q′′(0)) = K for general q: extrapolating from the finite table to a universal proposition\"",
+    "source_quote": "Q(Q′′(0)) = K for general q: extrapolating from the finite table to a universal proposition",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-04.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Q(Q′′(0)) = K for general q: extrapolating from the finite table to a universal proposition\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-04.pdf",
+    "volume_pdf_sha256": "6cf4acdf40c050140d6293953f6b79172a8f2ea3cecddf005fc183a83d7a04e4",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "D",
+      "cell": "QSW-12"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "D 卷 §7.3 / §11.4–11.5：精确有理算术只对 q≤28 且 4|q 的列表通量验证了 Galois 共轭两两不同与 Q(Q″(0))=K；一般 q 的本原性是开放猜想，不能由有限实例外推。",
+    "statement_en": "Paper D §7.3 / §11.4-11.5: exact rational arithmetic verifies pairwise distinct Galois conjugates and Q(Q''(0))=K only for tabulated fluxes with q≤28 and 4|q; the general-q primitivity is an open conjecture and cannot be extrapolated from finite instances.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-04.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Q(Q′′(0)) = K for general q: extrapolating from the finite table to a universal proposition\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-12 @d560aa5c; text track ATT-04",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-12: 结点系数一般 q 的本原性 Q(Q″(0))=K",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A general proof that the node coefficient Q''(0) has full degree φ(q)/2 over Q for all coprime p,q with 4|q, or an explicit flux with a proper subfield stabilizer.",
+      "acceptance_sha256": "0b0b0d667c7751f52bec0fdb4b25bc3ea56747e20b5f9b9cc8e935cdd4d7cfa0",
+      "material_debt": true,
+      "missing": [
+        "no general proof of primitivity Q(Q''(0))=K; only finite q≤28 exact verification"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-04.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Q(Q′′(0)) = K for general q: extrapolating from the finite table to a universal proposition",
+          "sha256": "a09240c2017356d04bd45028687a1caa01c04cd09cfa32a4818ce7108cfb79ce"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-12 at ATT-04:d560aa5c; routed mathematics; material debt: true (missing no general proof of primitivity Q(Q''(0))=K; only finite q≤28 exact verification)."
+    }
+  ]
+}

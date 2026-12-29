@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0481",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-09: Systematic machine-check coverage q<=30 and transfer-matrix intra-band deviation",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "B 卷 §11.2 第五条边界（程序性债务）：输入层与前向层机检只覆盖 q=3 与 q=5；系统 q≤30 检查是后续程序，验收规格见附录 F.3，传递矩阵管线的带内偏差机制尚未裁决，在偏差降到 10^{-3} 以下并归档机制报告之前不进入证据基础。",
+    "statement_en": "Paper B §11.2 fifth boundary (programmatic debt): input-layer and forward-layer checks cover only q=3 and q=5; the systematic q≤30 check is a subsequent procedure with acceptance specifications fixed in Appendix F.3, and the intra-band deviation mechanism of the transfer-matrix pipeline has not been adjudicated and remains isolated from the evidence base unless deviation drops below 10^{-3} with an archived mechanism report.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"cover q = 3 and q = 5; the systematic q ≤30 check is a subsequent procedure, whose ac-\"",
+    "source_quote": "cover q = 3 and q = 5; the systematic q ≤30 check is a subsequent procedure, whose ac-",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"cover q = 3 and q = 5; the systematic q ≤30 check is a subsequent procedure, whose ac-\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-02.pdf",
+    "volume_pdf_sha256": "bae3824115e737f226d22b49fec16eab95682d770a6889a57fbed9bc1f1fc57c",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "B",
+      "cell": "QSW-09"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "B 卷 §11.2 第五条边界（程序性债务）：输入层与前向层机检只覆盖 q=3 与 q=5；系统 q≤30 检查是后续程序，验收规格见附录 F.3，传递矩阵管线的带内偏差机制尚未裁决，在偏差降到 10^{-3} 以下并归档机制报告之前不进入证据基础。",
+    "statement_en": "Paper B §11.2 fifth boundary (programmatic debt): input-layer and forward-layer checks cover only q=3 and q=5; the systematic q≤30 check is a subsequent procedure with acceptance specifications fixed in Appendix F.3, and the intra-band deviation mechanism of the transfer-matrix pipeline has not been adjudicated and remains isolated from the evidence base unless deviation drops below 10^{-3} with an archived mechanism report.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"cover q = 3 and q = 5; the systematic q ≤30 check is a subsequent procedure, whose ac-\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-09 @d560aa5c; text track ATT-02",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-09: 系统机检覆盖 q≤30 与传递矩阵带内偏差机制",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A reproducible archive of the systematic q≤30 acceptance run under Appendix F.3, or an adjudicated mechanism report bringing the intra-band deviation below 10^{-3}; other inferences from the pipeline remain invalid.",
+      "acceptance_sha256": "1d07a756788c6ce76173ca53b3a882ed0e1542b1239311479eeef0c565da53b2",
+      "material_debt": true,
+      "missing": [
+        "no archived systematic q≤30 run and no adjudicated intra-band deviation mechanism report"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "cover q = 3 and q = 5; the systematic q ≤30 check is a subsequent procedure, whose ac-",
+          "sha256": "e36727b736b98eec98f3e1ac87dcbd6a0bfe361a2308d44c09364e05c6a08ce7"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-09 at ATT-02:d560aa5c; routed mathematics; material debt: true (missing no archived systematic q≤30 run and no adjudicated intra-band deviation mechanism report)."
+    }
+  ]
+}

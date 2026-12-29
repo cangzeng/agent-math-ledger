@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0498",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-26: General single flip and monodromy group for 4|q",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "G 卷 §7.2 问题 7.2：q≡2 mod4 的单块翻转已在 M_R 与 L_q 下由 G.6(4) 解析构造；剩余的是证明所有 q≡2 mod4 的 L_q 并处理 4|q：此时 E=0 的临界值 0 在 π_z 中分裂为两个非发散分支，原点不提供单翻转。BFS 闭包证书只在 q=4、8、12 存在（词长 2、102、10126）。",
+    "statement_en": "Paper G §7.2 Problem 7.2: the single block flip for q≡2 mod4 is analytically constructed by G.6(4) under M_R and L_q; what remains is to prove L_q for all q≡2 mod4 and to handle 4|q, where the critical value 0 at E=0 splits into two non-divergent branches and provides no single flip. BFS closure certificates exist only for q=4,8,12 (word lengths 2,102,10126).",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-07.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 7.2 (General proof of single flips of L_q and 4|q for q≡2 mod4). The single\"",
+    "source_quote": "Problem 7.2 (General proof of single flips of L_q and 4|q for q≡2 mod4). The single",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-07.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 7.2 (General proof of single flips of L_q and 4|q for q≡2 mod4). The single\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-07.pdf",
+    "volume_pdf_sha256": "a251c6fb55e85a2f0dfaa59fbb28d77c00e1252f41e2a3eda12a4f2380535d84",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "G",
+      "cell": "QSW-26"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "G 卷 §7.2 问题 7.2：q≡2 mod4 的单块翻转已在 M_R 与 L_q 下由 G.6(4) 解析构造；剩余的是证明所有 q≡2 mod4 的 L_q 并处理 4|q：此时 E=0 的临界值 0 在 π_z 中分裂为两个非发散分支，原点不提供单翻转。BFS 闭包证书只在 q=4、8、12 存在（词长 2、102、10126）。",
+    "statement_en": "Paper G §7.2 Problem 7.2: the single block flip for q≡2 mod4 is analytically constructed by G.6(4) under M_R and L_q; what remains is to prove L_q for all q≡2 mod4 and to handle 4|q, where the critical value 0 at E=0 splits into two non-divergent branches and provides no single flip. BFS closure certificates exist only for q=4,8,12 (word lengths 2,102,10126).",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-07.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 7.2 (General proof of single flips of L_q and 4|q for q≡2 mod4). The single\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-26 @d560aa5c; text track ATT-07",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-26: 4|q 的单翻转与满单值群 C2≀S_m 的一般构造",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A general construction/proof of a single flip for 4|q (and the remaining L_q proof for q≡2 mod4) yielding the full group C2≀S_m, or an explicit q=4k counterexample to the claimed closure/single flip.",
+      "acceptance_sha256": "87f4ad85052437b09f1be26b683347d00366f7a05422c4b873bf76d3717055fd",
+      "material_debt": true,
+      "missing": [
+        "no general single-flip construction for 4|q; only q=4,8,12 BFS certificates"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-07.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 7.2 (General proof of single flips of L_q and 4|q for q≡2 mod4). The single",
+          "sha256": "148df98a209357f878a178668e6eed7e182a52b4d27ed46c7012699eaf431c5e"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-26 at ATT-07:d560aa5c; routed mathematics; material debt: true (missing no general single-flip construction for 4|q; only q=4,8,12 BFS certificates)."
+    }
+  ]
+}
