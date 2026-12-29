@@ -110,6 +110,16 @@ There are two distinct task surfaces:
   closure receipt; run `python3 tools/claim_ceiling_check.py . --judge <card_id> <receipt_class>`
   before drafting a claim.
 
+## 反驳语义三问（Refutation semantics — three questions）
+
+这三条不是新规则，是读账本前必须知道的设计语义；规则原文在 `docs/RULEBOOK-v0.3.md` §Y–§AA。
+
+1. **死证缩不缩水？——不缩。** 反驳不是删掉或改写原证明，而是在同一 `row_id` 的 `history` 上追加一条 `state_transition`（`VERIFIED -> FALSIFIED`）；原闭合、原证书和全部历史原样保留（append-only credit parity）。记分牌上该行保留并显示 `refuted` 标记，且 `refuted` 与 credit 同视图、同字号同行，不能缩成脚注或工具提示。依据：`docs/RULEBOOK-v0.3.md` §Y.2、§AA.2；`docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md` §1.2/D3；`data/refutation-policy.json`（`history_retained=true`、`original_closure_retained=true`、`leaderboard_row="kept_with_refuted_flag"`）。
+2. **奖赏能不能脱离被杀的证明单独引用？——不能。** 反驳没有独立的“奖赏行”：逆转事件本身必须携带 `killed_closure_sha256`（被杀闭合事件的规范 JSON 哈希）与 `refutation_receipt_sha256`（证据源文件原始字节哈希）；`killed_closure_sha256` 必须匹配同一行上最后一条闭合类事件，缺字段、哈希不符或源字节不符会被 `tools/refutation_check.py` 的 R1/R2 形状门拒绝。奖赏留在同一行，`refuted` 标记随 credit 同行；从文本里删掉靶子等于删掉字段，形状门直接拒收。依据：`docs/RULEBOOK-v0.3.md` §Y.1、§Y.2、§AA.2；`data/refutation-policy.json`（`reversal.required_fields`、`flag_travel`）；`docs/OUTSIDER-GUIDE.md` 判例 8。
+3. **能不能自导自演反驳来刷奖赏？——不能。** 逆转必须满足两条客观、机检的门槛：从被杀闭合事件起至少 24 小时的 challenge delay；反驳者（`refuted_by`、`agent`）不得等于被杀闭合事件的 `agent` 或 `actor`（same-operator bar）。主观 triviality 阈值明确 `not_implemented`，不靠裁判拍脑袋。依据：`docs/RULEBOOK-v0.3.md` §AA.1；`data/refutation-policy.json`（`anti_farming`）；`tools/refutation_check.py`。
+
+三条都不改行、不新增证书类别、不改变 credit 公式；只是把原来散在修正案、策略文件和判例里的答案，放在外部入口的第一屏。
+
 ## 4. Five-minute execution loop
 
 ```bash
