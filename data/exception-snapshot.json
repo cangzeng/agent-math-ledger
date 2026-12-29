@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-29T09:39:13Z",
+  "as_of": "2026-12-29T09:50:57Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "70d1b3c522f2ab655ccca4896d8500885e59d1247bfe84a37532985c59076749",
+    "pinned_input_sha256": "8d016a396f1a05766386f82235a342f89c0c138574c7eec1182f0d9236153090",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 3,
+    "open_pr_total": 2,
     "open_pr_by_class": {
-      "R1": 3,
+      "R1": 2,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -27,13 +27,13 @@
       "N1": 1,
       "I1": 7
     },
-    "proposal_total": 39,
+    "proposal_total": 40,
     "proposal_by_class": {
       "D2": 1,
       "D1": 1,
       "X1": 1,
       "A0": 3,
-      "P0": 33
+      "P0": 34
     },
     "backlog_total": 7,
     "backlog_dated": 6,
@@ -43,44 +43,6 @@
     "open_board_drift": 4
   },
   "open_prs": [
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 129,
-      "title": "T2-ACT-ROW-2026-0002-D2: competing candidate definition (multicase env-binding) DRAFT_VALID",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/129",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "4eece76d6ec00b76a724f2bf4d3eb8a8b3cda735",
-      "labels": [],
-      "files": [
-        "proposals/formalization-ROW-2026-0002-D2-multicase-envbind.json"
-      ],
-      "checks": [
-        {
-          "name": "draft-shape",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "draft-shape=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
     {
       "repo_key": "math",
       "repo": "cangzeng/agent-math-ledger",
@@ -364,6 +326,19 @@
     {
       "path": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "sha256": "5f0584ed63eb285d03b166447a1a07d674a6c28a5a74ddd51d7acd88d9a80be8",
+      "draft_status": "",
+      "draft_id": "",
+      "name": "",
+      "matched_rows": [],
+      "class_id": "P0",
+      "class_label": "其他提案文件",
+      "blocker": "非 DRAFT/REJECTED，需人工核对",
+      "action": "人工核对",
+      "cost": "1 次分诊"
+    },
+    {
+      "path": "proposals/formalization-ROW-2026-0002-D2-multicase-envbind.json",
+      "sha256": "444076f99850ed0542f2491b2978823100280a865805c1e8680b12a125faa5b6",
       "draft_status": "",
       "draft_id": "",
       "name": "",
