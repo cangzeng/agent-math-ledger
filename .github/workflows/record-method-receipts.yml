@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: record-method-receipts
@@ -38,6 +39,8 @@ jobs:
 
       - name: Record merged method receipts and rebuild derived view
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/record_method_receipts.py --root .
@@ -49,13 +52,11 @@ jobs:
           echo "rulebook tag v0.3-rulebook@$RULEBOOK_SHA"
           python3 tools/build_leaderboard.py --root . \
             --rulebook-tag "v0.3-rulebook@$RULEBOOK_SHA"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/external-receipts.json data/leaderboard.json index.html
-          if git diff --cached --quiet; then
+          if git diff --quiet -- data/external-receipts.json data/leaderboard.json index.html; then
             echo "no staged changes after rebuild"
             exit 0
           fi
-          git commit -m "register: auto-record method receipts and rebuild leaderboard"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          bash .github/scripts/publish_generated_pr.sh \
+            "derived/record-method-receipts-${GITHUB_RUN_ID}" \
+            "register: auto-record method receipts and rebuild leaderboard" \
+            data/external-receipts.json data/leaderboard.json index.html

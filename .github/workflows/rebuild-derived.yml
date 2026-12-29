@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: rebuild-derived
@@ -82,13 +83,10 @@ jobs:
           git status --porcelain
 
       - name: Commit the rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain tasks.json data/onboarding-metrics.json data/published-readings.json)" ]; then
-            echo "nothing to commit; derived views already current"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tasks.json data/onboarding-metrics.json data/published-readings.json
-          git commit -m "derived: rebuild tasks.json and sidecar manifest (generated, not hand-edited)"
-          git push
+          bash .github/scripts/publish_generated_pr.sh \
+            "derived/rebuild-derived-${GITHUB_RUN_ID}" \
+            "derived: rebuild tasks.json and sidecar manifest (generated, not hand-edited)" \
+            tasks.json data/onboarding-metrics.json data/published-readings.json

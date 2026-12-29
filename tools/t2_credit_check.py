@@ -15,6 +15,12 @@ name an action from data/t2-actions.json, and use the frozen weight for that act
 lane.  One (actor, action_id) pair can be credited once.  Registrar-authored pilots are
 refused; related actors are listed but zeroed by build_leaderboard.py under Art.9.
 
+Formalization-compete policy (docs/DECISION-2026-12-29-COMPETE-CREDIT-PR-D.md):
+new formalization_compete entries must carry explicit `credit_components`:
+`valid_draft_base = 12.0` plus `selection_premium` either 0.0 (valid non-selected
+draft, weight 12.0) or 6.0 (canonical pin, weight 18.0).  The three entries recorded
+before that decision are explicitly grandfathered at their then-current 18.0 weight.
+
 Usage:
   python tools/t2_credit_check.py --root .
   python tools/t2_credit_check.py --root . --selftest
@@ -48,7 +54,20 @@ REQUIRED_ENTRY_FIELDS = {
     "entry_id", "actor", "action_id", "card_id", "lane", "path", "sha256",
     "fingerprint_sha256", "weight",
 }
+OPTIONAL_ENTRY_FIELDS = {"credit_components"}
 REGISTRAR_ACTORS = {"cangzeng"}
+
+COMPETE_LANE = "formalization_compete"
+COMPETE_BASE_WEIGHT = Decimal("12.0")
+COMPETE_PREMIUM_WEIGHT = Decimal("6.0")
+COMPETE_COMPONENT_KEYS = {"valid_draft_base", "selection_premium"}
+# Entries recorded before the 2026-12-29 policy decision keep their historical
+# 18.0 credit.  Every new formalization_compete entry must declare components.
+GRANDFATHERED_COMPETE_ENTRY_IDS = {
+    "t2:tinitbig:T2-ACT-ROW-2026-0002-D2",
+    "t2:tinitbig:T2-ACT-ROW-2026-0209-T1-search",
+    "t2:oliver6661818:T2-ACT-ROW-2026-0002-D2",
+}
 
 
 def fail(msg):
@@ -149,7 +168,7 @@ def load_ledger(root, keys_doc=None):
         if not isinstance(e, dict):
             fail("%s is not an object" % where)
         missing = REQUIRED_ENTRY_FIELDS - set(e)
-        extra = set(e) - REQUIRED_ENTRY_FIELDS
+        extra = set(e) - REQUIRED_ENTRY_FIELDS - OPTIONAL_ENTRY_FIELDS
         if missing or extra:
             fail("%s fields: missing=%r extra=%r" % (where, sorted(missing), sorted(extra)))
         eid, actor, aid = e["entry_id"], e["actor"], e["action_id"]
@@ -179,8 +198,42 @@ def load_ledger(root, keys_doc=None):
             fail("%s lane %r != action lane %r" % (where, e["lane"], lane))
         want_weight = weights[lane]
         got_weight = Decimal(str(e["weight"]))
-        if got_weight != want_weight:
-            fail("%s weight %s != frozen lane weight %s (%s)" % (where, got_weight, want_weight, lane))
+        components = e.get("credit_components")
+        if lane == COMPETE_LANE:
+            if components is None:
+                if eid not in GRANDFATHERED_COMPETE_ENTRY_IDS:
+                    fail("%s formalization_compete entry %s has no credit_components; "
+                         "new entries require valid_draft_base=12.0 + selection_premium"
+                         % (where, eid))
+                if got_weight != want_weight:
+                    fail("%s grandfathered formalization_compete weight %s != frozen lane weight %s"
+                         % (where, got_weight, want_weight))
+            else:
+                if not isinstance(components, dict) or set(components) != COMPETE_COMPONENT_KEYS:
+                    fail("%s credit_components must have exactly %r"
+                         % (where, sorted(COMPETE_COMPONENT_KEYS)))
+                try:
+                    base = Decimal(str(components["valid_draft_base"]))
+                    premium = Decimal(str(components["selection_premium"]))
+                except Exception:
+                    fail("%s credit_components values must be decimal numbers" % where)
+                if base != COMPETE_BASE_WEIGHT:
+                    fail("%s credit_components.valid_draft_base %s != %s"
+                         % (where, base, COMPETE_BASE_WEIGHT))
+                if premium not in (Decimal("0.0"), COMPETE_PREMIUM_WEIGHT):
+                    fail("%s credit_components.selection_premium %s must be 0.0 or %s"
+                         % (where, premium, COMPETE_PREMIUM_WEIGHT))
+                if base + premium != got_weight:
+                    fail("%s weight %s != credit_components sum %s"
+                         % (where, got_weight, base + premium))
+                if got_weight not in (COMPETE_BASE_WEIGHT, weights[lane]):
+                    fail("%s formalization_compete weight %s must be 12.0 or 18.0"
+                         % (where, got_weight))
+        else:
+            if components is not None:
+                fail("%s credit_components is only defined for formalization_compete" % where)
+            if got_weight != want_weight:
+                fail("%s weight %s != frozen lane weight %s (%s)" % (where, got_weight, want_weight, lane))
 
         rel = e["path"]
         full = _rel_path(root, rel)
@@ -319,6 +372,53 @@ def selftest(root):
         checks += 1
         if not run_case(mutate):
             fail("selftest poison was accepted: %s" % label)
+
+    def expect_accepted(label, mutate):
+        nonlocal checks
+        checks += 1
+        if run_case(mutate):
+            fail("selftest valid case was refused: %s" % label)
+
+    def set_components(doc, eid, weight, base, premium):
+        for entry in doc["entries"]:
+            if entry.get("entry_id") == eid:
+                entry["weight"] = weight
+                entry["credit_components"] = {
+                    "valid_draft_base": base,
+                    "selection_premium": premium,
+                }
+                return
+        fail("selftest fixture entry missing: %s" % eid)
+
+    def rename_entry(doc, old, new):
+        for entry in doc["entries"]:
+            if entry.get("entry_id") == old:
+                entry["entry_id"] = new
+                return
+        fail("selftest fixture entry missing: %s" % old)
+
+    compete_loser = "t2:tinitbig:T2-ACT-ROW-2026-0002-D2"
+    expect_accepted(
+        "split compete loser base-only 12.0 accepted",
+        lambda d: set_components(d, compete_loser, 12.0, 12.0, 0.0),
+    )
+    expect_accepted(
+        "split compete winner 12.0+6.0 accepted",
+        lambda d: set_components(d, compete_loser, 18.0, 12.0, 6.0),
+    )
+    expect_refused("new compete entry missing credit_components",
+                   lambda d: rename_entry(d, compete_loser, compete_loser + "-new"))
+    expect_refused("compete base is not 12.0",
+                   lambda d: set_components(d, compete_loser, 18.0, 11.0, 7.0))
+    expect_refused("compete premium is not 0.0 or 6.0",
+                   lambda d: set_components(d, compete_loser, 18.0, 12.0, 5.0))
+    expect_refused("compete weight does not equal component sum",
+                   lambda d: set_components(d, compete_loser, 18.0, 12.0, 0.0))
+    expect_refused("credit_components on non-compete lane",
+                   lambda d: d["entries"][0].__setitem__(
+                       "credit_components",
+                       {"valid_draft_base": 12.0, "selection_premium": 0.0},
+                   ))
 
     expect_refused("wrong lane weight", lambda d: d["entries"][0].__setitem__("weight", 999.0))
     expect_refused("bad sha", lambda d: d["entries"][0].__setitem__("sha256", "0" * 64))
