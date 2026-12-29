@@ -1,7 +1,7 @@
 {
   "schema": "aml-progress-board/v1",
   "derived_only": true,
-  "as_of": "2026-12-28T05:00:35Z",
+  "as_of": "2026-12-29T09:54:31Z",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "Progress is a non-exchangeable view derived only from files already merged into main. It is never folded into, compared with, or exchanged for settled credit; settled stays data/leaderboard.json (leaderboard/v1).",
   "settled_separate": {
@@ -22,9 +22,9 @@
   },
   "totals": {
     "actors": 6,
-    "events_total": 67,
-    "events_scored": 37,
-    "progress_total": 75,
+    "events_total": 71,
+    "events_scored": 39,
+    "progress_total": 79,
     "memos_filed": 0,
     "pins_ratified": 0
   },
@@ -69,6 +69,37 @@
       "rank": 1
     },
     {
+      "actor": "tinitbig",
+      "progress": 19,
+      "events_scored": 10,
+      "events_total": 19,
+      "by_type": {
+        "DEFINITION_SMITH": {
+          "total": 9,
+          "scored": 9,
+          "points": 18
+        },
+        "SPLIT_ENGINEER": {
+          "total": 1,
+          "scored": 1,
+          "points": 1
+        },
+        "MAPPER": {
+          "total": 9,
+          "scored": 0,
+          "points": 0
+        }
+      },
+      "badges": {
+        "DEFINITION-SMITH": 9,
+        "MAPPER": 9,
+        "SPLIT-ENGINEER": 1
+      },
+      "memos_filed": 0,
+      "pins_ratified": 0,
+      "rank": 2
+    },
+    {
       "actor": "hong9great",
       "progress": 18,
       "events_scored": 9,
@@ -91,18 +122,23 @@
       },
       "memos_filed": 0,
       "pins_ratified": 0,
-      "rank": 2
+      "rank": 3
     },
     {
-      "actor": "tinitbig",
-      "progress": 17,
-      "events_scored": 9,
-      "events_total": 17,
+      "actor": "oliver6661818",
+      "progress": 6,
+      "events_scored": 3,
+      "events_total": 4,
       "by_type": {
+        "DATA_DONOR": {
+          "total": 1,
+          "scored": 1,
+          "points": 3
+        },
         "DEFINITION_SMITH": {
-          "total": 8,
-          "scored": 8,
-          "points": 16
+          "total": 1,
+          "scored": 1,
+          "points": 2
         },
         "SPLIT_ENGINEER": {
           "total": 1,
@@ -110,19 +146,20 @@
           "points": 1
         },
         "MAPPER": {
-          "total": 8,
+          "total": 1,
           "scored": 0,
           "points": 0
         }
       },
       "badges": {
-        "DEFINITION-SMITH": 8,
-        "MAPPER": 8,
+        "DATA-DONOR": 1,
+        "DEFINITION-SMITH": 1,
+        "MAPPER": 1,
         "SPLIT-ENGINEER": 1
       },
       "memos_filed": 0,
       "pins_ratified": 0,
-      "rank": 3
+      "rank": 4
     },
     {
       "actor": "david8881818",
@@ -138,31 +175,6 @@
       },
       "badges": {
         "DATA-DONOR": 2
-      },
-      "memos_filed": 0,
-      "pins_ratified": 0,
-      "rank": 4
-    },
-    {
-      "actor": "oliver6661818",
-      "progress": 4,
-      "events_scored": 2,
-      "events_total": 2,
-      "by_type": {
-        "DATA_DONOR": {
-          "total": 1,
-          "scored": 1,
-          "points": 3
-        },
-        "SPLIT_ENGINEER": {
-          "total": 1,
-          "scored": 1,
-          "points": 1
-        }
-      },
-      "badges": {
-        "DATA-DONOR": 1,
-        "SPLIT-ENGINEER": 1
       },
       "memos_filed": 0,
       "pins_ratified": 0,
@@ -219,7 +231,11 @@
         },
         {
           "actor": "tinitbig",
-          "count": 8
+          "count": 9
+        },
+        {
+          "actor": "oliver6661818",
+          "count": 1
         }
       ]
     },
@@ -253,7 +269,11 @@
         },
         {
           "actor": "tinitbig",
-          "count": 8
+          "count": 9
+        },
+        {
+          "actor": "oliver6661818",
+          "count": 1
         }
       ]
     }
@@ -547,6 +567,17 @@
     },
     {
       "type": "DEFINITION_SMITH",
+      "actor": "oliver6661818",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2-multicase-envbind.json",
+      "proposal_id": "formalization-ROW-2026-0002-D2-multicase-envbind",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "444076f99850ed0542f2491b2978823100280a865805c1e8680b12a125faa5b6",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
       "actor": "tinitbig",
       "artifact": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "proposal_id": "formalization-ROW-2026-0002-D1-decisive-cert-tinitbig",
@@ -607,6 +638,17 @@
       "proposal_id": "formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig",
       "obligation_key": "ROW-2026-0007/Pi-decisive",
       "sha256": "68000bae01fa4e5547f655b2811ba22c1d26bc03a399e75d6e93267b4136cdd7",
+      "weight": 2,
+      "scored": true,
+      "reason": ""
+    },
+    {
+      "type": "DEFINITION_SMITH",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0204-T1-flow-tinitbig",
+      "obligation_key": "ROW-2026-0204/T1-flow",
+      "sha256": "f9f7be9cd52160c3ddbada5bb3e9adb79e932ce4863ffa133e8146ed40d754e1",
       "weight": 2,
       "scored": true,
       "reason": ""
@@ -910,6 +952,17 @@
     },
     {
       "type": "MAPPER",
+      "actor": "oliver6661818",
+      "artifact": "proposals/formalization-ROW-2026-0002-D2-multicase-envbind.json",
+      "proposal_id": "formalization-ROW-2026-0002-D2-multicase-envbind",
+      "obligation_key": "ROW-2026-0002/D2",
+      "sha256": "444076f99850ed0542f2491b2978823100280a865805c1e8680b12a125faa5b6",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
       "actor": "tinitbig",
       "artifact": "proposals/formalization-ROW-2026-0002-D1-decisive-cert-tinitbig.json",
       "proposal_id": "formalization-ROW-2026-0002-D1-decisive-cert-tinitbig",
@@ -970,6 +1023,17 @@
       "proposal_id": "formalization-ROW-2026-0007-Pi-decisive-reduction-tinitbig",
       "obligation_key": "ROW-2026-0007/Pi-decisive",
       "sha256": "68000bae01fa4e5547f655b2811ba22c1d26bc03a399e75d6e93267b4136cdd7",
+      "weight": 0,
+      "scored": false,
+      "reason": "badge-only"
+    },
+    {
+      "type": "MAPPER",
+      "actor": "tinitbig",
+      "artifact": "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json",
+      "proposal_id": "formalization-ROW-2026-0204-T1-flow-tinitbig",
+      "obligation_key": "ROW-2026-0204/T1-flow",
+      "sha256": "f9f7be9cd52160c3ddbada5bb3e9adb79e932ce4863ffa133e8146ed40d754e1",
       "weight": 0,
       "scored": false,
       "reason": "badge-only"
