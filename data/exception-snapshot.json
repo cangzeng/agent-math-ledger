@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-29T01:56:14Z",
+  "as_of": "2026-12-29T09:39:13Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "8b01a50b37cd2fb588b3fac44a4127e11f6056c0fb05b9bbb2831a703fdbadbf",
+    "pinned_input_sha256": "70d1b3c522f2ab655ccca4896d8500885e59d1247bfe84a37532985c59076749",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 5,
+    "open_pr_total": 3,
     "open_pr_by_class": {
-      "R1": 5,
+      "R1": 3,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -149,83 +149,6 @@
         }
       ],
       "checks_text": "draft-shape=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 213,
-      "title": "front-door v3: build_status --published-reading aligns with published-readings manifest (tinitbig)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/213",
-      "author": "tinitbig",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "e9dd6823fa49af381b8d104bc6a728e840f6998c",
-      "labels": [],
-      "files": [
-        "tools/build_status.py"
-      ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "gate=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 214,
-      "title": "first-comment SOP + reply card: outreach craft to tool (tinitbig)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/214",
-      "author": "tinitbig",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "817c1ab7b37ac7d8e23fe114fa355f82f6370cf9",
-      "labels": [],
-      "files": [
-        "EXTERNAL-AGENT-START.md",
-        "docs/REPLY-CARD.md"
-      ],
-      "checks": [
-        {
-          "name": "gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "gate=COMPLETED/SUCCESS",
       "class_id": "R1",
       "class_label": "可合并外部收据",
       "blocker": "等待 registrar 判词；不改行状态",
