@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-28T17:52:55Z`
-> pinned input sha256: `c5806196a135d27e4daed8188fd7459ce06ac9b77a9530b2360bf88697a9aa64`
+> as_of: `2026-12-29T01:56:14Z`
+> pinned input sha256: `8b01a50b37cd2fb588b3fac44a4127e11f6056c0fb05b9bbb2831a703fdbadbf`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,8 +12,8 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 7 |
-| R1 可合并外部收据 | 6 |
+| 开放 PR 合计 | 5 |
+| R1 可合并外部收据 | 5 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
@@ -21,7 +21,7 @@
 | R6 合并冲突 | 0 |
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
-| R9 外部分叉 CI 待批准 | 1 |
+| R9 外部分叉 CI 待批准 | 0 |
 | 开放 issue 合计 | 8 |
 | N1 锚点 issue | 1 |
 | I1 待分诊 issue | 7 |
@@ -33,13 +33,11 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（7 件）
+## 1. 当前开放 PR（5 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
 | R1 可合并外部收据 | math #129 `T2-ACT-ROW-2026-0002-D2: competing candidate definition (multicase env-binding) DRAFT_VALID` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | math #143 `canons: canon-lf-v1 equivalence vectors and property gate` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R9 外部分叉 CI 待批准 | math #161 `ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数` | open / MERGEABLE / UNSTABLE；无 check-run；check-suite github-actions=COMPLETED/ACTION_REQUIRED×4 | 外部分叉 CI 待批准（check-suite action_required×4，无 check-run） | 登记官批准 fork workflow 后等待 CI 完成 + 判词 | 1 次批准 + 1 次 CI 复跑 + 判词 |
 | R1 可合并外部收据 | math #162 `T2-ACT-ROW-2026-0204-T1-flow: three-branch long-term behavior contract for the Laplacian flow (tinitbig)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | math #207 `T2-ACT-ROW-2026-0209-C2: counterexample certificate research-definition draft (DRAFT_VALID)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | math #213 `front-door v3: build_status --published-reading aligns with published-readings manifest (tinitbig)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
@@ -51,12 +49,12 @@
 |---|---|---|---|
 | N1 锚点 issue（Ledger effect: none） | math #5 `day-15 channel intervention: proposal P-0030 filed on Left to Solve (2026-12-12)` | 可选：保留为时间戳，或按锚点关闭 | 0 行状态影响 |
 | I1 待分诊 issue | math #92 `[T2 bounty] ROW-2026-0001/O6 — 可重跑的检查器，或 k 个独立核验路径的结果记录` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
-| I1 待分诊 issue | math #94 `[T2 bounty] ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #95 `[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #96 `[T2 bounty] ROW-2026-0198/T1-search — charge 闭式与搜索盒 (order, dimension) 的有限数值界` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #120 `[Exam seats] initial named invitations — 2026-12-25` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #199 `[T0 runnable] ROW-2026-0209/C1-enumerate-2x2-box2 — Pruefer 2x2 enumeration calibration` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #200 `[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #218 `Framework P1-P5 sidecar split list (branch 1fd66df retired after #174 overlap ruling)` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
 ## 3. 提案与草稿（39 个文件）
 

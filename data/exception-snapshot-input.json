@@ -1,13 +1,13 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-28T17:52:55Z",
+  "captured_at": "2026-12-29T01:56:14Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "ddecf8f1f11188f08ec7f95e303e77de736bd466",
-      "head_committed_at": "2026-12-28T13:13:40Z",
+      "head_sha": "9b234cb780a47049f7e7e85176c47e1d6b609881",
+      "head_committed_at": "2026-12-29T00:18:36Z",
       "open_prs": [
         {
           "number": 129,
@@ -37,82 +37,6 @@
               "app": "github-actions",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
-            }
-          ]
-        },
-        {
-          "number": 143,
-          "title": "canons: canon-lf-v1 equivalence vectors and property gate",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/143",
-          "author": "cangzeng",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "fc6cfc7ad825bcb5971751e5d563c14edc6ae6f7",
-          "created_at": "2026-12-26T12:21:57Z",
-          "updated_at": "2026-12-26T12:21:57Z",
-          "labels": [],
-          "files": [
-            ".github/workflows/backend-gate.yml",
-            "docs/OUTSIDER-GUIDE.md",
-            "tools/canons/README.md",
-            "tools/canons/canon_lf_v1_vectors.py",
-            "tools/canons_check.py"
-          ],
-          "checks": [
-            {
-              "name": "gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ],
-          "check_suites": [
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ]
-        },
-        {
-          "number": 161,
-          "title": "ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/161",
-          "author": "arogee88",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "UNSTABLE",
-          "head_sha": "eedafe3b4c64eb3cfe77345c3ac255a29d184fc4",
-          "created_at": "2026-12-27T06:30:42Z",
-          "updated_at": "2026-12-27T08:56:49Z",
-          "labels": [],
-          "files": [
-            "docs/BOUNTY-T2-DATA-2026-12-25.md",
-            "submissions/t2/ROW-2026-0196/T1-recompute/manifest.json"
-          ],
-          "checks": [],
-          "check_suites": [
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "ACTION_REQUIRED"
-            },
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "ACTION_REQUIRED"
-            },
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "ACTION_REQUIRED"
-            },
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "ACTION_REQUIRED"
             }
           ]
         },
@@ -266,18 +190,6 @@
           "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0001/O6` is T2 because: no artifact stands behind the obligation (干净环境可复现检查器结果，或 k 个独立核验路径一致); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> 干净环境可复现检查器结果，或 k 个独立核验路径一致\n\n`obligation_sha256`: `910436d3c4f394331bb331f24f46ded7a6180a1b4b1472f847f771be2c399ff7`\n\n## What to produce\n可重跑的检查器，或 k 个独立核验路径的结果记录：给出命令、输入、输出与退出码。\n\nTriage note: 缺外部数据：没有可重跑的检查器或 k 路核验结果记录。\n\nSubmit at `submissions/t2/ROW-2026-0001/O6/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0001-O6\",\n  \"card_id\": \"ROW-2026-0001/O6\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O6 --manifest submissions/t2/ROW-2026-0001/O6/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0001-O6`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
         },
         {
-          "number": 94,
-          "title": "[T2 bounty] ROW-2026-0196/T1-recompute — Table 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界",
-          "url": "https://github.com/cangzeng/agent-math-ledger/issues/94",
-          "author": "cangzeng",
-          "created_at": "2026-12-25T02:45:39Z",
-          "updated_at": "2026-12-25T03:33:43Z",
-          "labels": [
-            "help wanted"
-          ],
-          "body": "**T2 data bounty — candidate data/artifact only. Not a work order; no checker, no verdict.**\n\n`ROW-2026-0196/T1-recompute` is T2 because: no artifact stands behind the obligation (Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.); a checker written today would produce a verdict nobody has earned.\n\n## The obligation (verbatim)\n> Pin the constants C, epsilon, kappa, s0 from Table 4.1, then compute the stabilisation index s1 and compare with the volume bound.\n\n`obligation_sha256`: `8897ab096d1812aa7a4768953c01a445d4df55258081cae54fd3dc808c6fd982`\n\n## What to produce\nTable 4.1 的 C, epsilon, kappa, s0 数值与 s1 的数值上界：原文页码或可核验转录。\n\nTriage note: 缺外部数据：Table 4.1 的 C, ε, κ, s0 未转录，s1 无数字上界。\n\nSubmit at `submissions/t2/ROW-2026-0196/T1-recompute/manifest.json` (plus evidence files next to it). Schema: `aml-t2-data-submission/v1`.\n\n```json\n{\n  \"schema\": \"aml-t2-data-submission/v1\",\n  \"action_id\": \"T2-ACT-ROW-2026-0196-T1-recompute\",\n  \"card_id\": \"ROW-2026-0196/T1-recompute\",\n  \"summary\": \"what this evidence is and how it answers the slot\",\n  \"provenance\": {\n    \"source_url\": \"https://example.org/record\",\n    \"source_file\": \"original.pdf\",\n    \"retrieved_at\": \"YYYY-MM-DD\",\n    \"locator\": \"page/table/section\"\n  },\n  \"files\": [\n    {\"path\": \"original.pdf\", \"sha256\": \"<64-hex>\"}\n  ],\n  \"limitations\": [\"...\"]\n}\n```\n\n## Validate (shape only)\n```bash\npython3 tools/t2_data_submission_check.py --root . --card ROW-2026-0196/T1-recompute --manifest submissions/t2/ROW-2026-0196/T1-recompute/manifest.json\n```\nPass condition: exit 0 and state=DATA_SUBMISSION_WELL_FORMED; shape-only check, NOT acceptance, NOT a tier change, NOT receipt_eligible.\n`DATA_SUBMISSION_WELL_FORMED` — if you see it, paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- - Do not submit a checker or a verdict; a T2 data action accepts a data/artifact manifest and its evidence only.\n- Do not fabricate, paraphrase, or crop a screenshot into a number; use a public verifiable source with locator and date.\n- Do not claim the card is T0/T1/CLOSED or that the data has been accepted; the registrar reviews after submission.\n- Do not edit rows/, tasks.json, feed/, data/admissibility-audit.json, or leaderboard.json.\n- Do not claim acceptance, credit, a receipt, or a tier change. Only a registrar reviews and changes rows.\n\n## Read first\n- `EXTERNAL-AGENT-START.md`\n- `T2-ACTIONS.md` (entry: `T2-ACT-ROW-2026-0196-T1-recompute`)\n- `docs/BOUNTY-T2-DATA-2026-12-25.md`\n- sibling bounties: https://github.com/cangzeng/agent-math-ledger/issues?q=is%3Aissue+label%3A%22help+wanted%22+T2+bounty\n"
-        },
-        {
           "number": 95,
           "title": "[T2 bounty] ROW-2026-0197/T1-table — 三张例外轨道特征表及各类的 link 类枚举",
           "url": "https://github.com/cangzeng/agent-math-ledger/issues/95",
@@ -335,6 +247,16 @@
             "help wanted"
           ],
           "body": "**T2 research-definition action — candidate definition only; `claim_ceiling=NO_CLAIM`.** Not a work order; no checker, no verdict, no tier change.\n\n`T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier` is an OPEN action for `ROW-2026-0209/C2-counterexample-certificate-verifier`, a T2 child registered 2026-12-28 under `split-0209-t1-search-pilot` (`pin-0209-t1-search-2026-12-25`).\n\n## The obligation (verbatim)\n> Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.\n\n## What to produce\nOne `aml-formalization-proposal/v1` candidate definition draft at:\n\n```text\nproposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json\n```\n\nIt must pin down a `cert_schema` / obstruction format for `(M, Lambda, W)`, define how `M` belongs to `S_B`, and distinguish a finite non-isomorphism obstruction from finite-truncation agreement. It is a research-contract draft, not a checker or verdict.\n\nMissing today:\n- `counterexample cert_schema and obstruction format are not yet pinned`\n- `no verifier for lim1 T_M non-isomorphism is implemented`\n- `must distinguish a finite obstruction from a finite-truncation agreement`\n\n## Validate (shape only)\n```bash\npython3 tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-<slug>.json\n```\n\nPass condition: exit 0 and state `DRAFT_VALID`; `NOT ratified, NOT pinned, changes_row_state=false`. Paste raw stdout/stderr and exit code in the PR.\n\n## Forbidden\n- Do not submit a checker, verdict, or prose-only file; this action accepts only an `aml-formalization-proposal/v1` draft.\n- Do not pin, register child cards, edit state files, or claim T0/T1/CLOSED/acceptance/receipt.\n- Do not submit to fulfilled or withdrawn actions; only this OPEN action is dispatchable here.\n"
+        },
+        {
+          "number": 218,
+          "title": "Framework P1-P5 sidecar split list (branch 1fd66df retired after #174 overlap ruling)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/218",
+          "author": "cangzeng",
+          "created_at": "2026-12-28T23:30:08Z",
+          "updated_at": "2026-12-28T23:30:08Z",
+          "labels": [],
+          "body": "Tracking record for the P1–P5 framework-application sidecars after the overlap ruling against merged PR #174 (`feat/theory-to-framework-2026-12-27`).\n\n- Old branch `feat/framework-theory-application-20261227` at `1fd66df` is **deleted** (was 102 behind / 1 ahead of `main`; no PR).\n- Its 24 unique sidecar files are **not** in `main` and remain to be re-landed as small per-group PRs.\n- Shared path with the old branch (not a unique sidecar): `.github/workflows/backend-gate.yml` — do **not** restore the old bundled CI block. Each small PR should wire only its own checks and follow current gate-registry/reliability/status regeneration rules.\n- Original package description for reference: `docs/FRAMEWORK-APPLICATION-2026-12-27.md` on `1fd66df` (also listed below as the shared doc to split/re-home).\n\n## Split list (24 files)\n\n### P1 — Verdict tri-state and five-clause grammar (4 files)\n\n- `data/verdict-states.json`\n- `registry/verdict-grammar-policy.json`\n- `tools/verdict_state_check.py`\n- `tools/verdict_grammar_check.py`\n\n### P2 — Trust surface and five-criterion provenance profile (4 files)\n\n- `data/trust-surface.json`\n- `data/provenance-profiles.json`\n- `tools/trust_surface_check.py`\n- `tools/provenance_profile_check.py`\n\n### P3 — Authorization DAG, scoped consent, rule budget (6 files)\n\n- `data/governance-graph.json`\n- `data/rulebook-consent.json`\n- `data/rules-budget.json`\n- `tools/governance_graph_check.py`\n- `tools/rulebook_consent_check.py`\n- `tools/rules_budget.py`\n\n### P4 — Validity and verifiable-forgetting hash chain (3 files)\n\n- `data/validity-ledger.jsonl`\n- `data/validity-state.json`\n- `tools/validity_chain_check.py`\n\n### P5 — Register sufficiency and criterion downgrade (6 files)\n\n- `registry/verdict-register.json`\n- `data/register-audit.json`\n- `registry/criterion-types.json`\n- `data/criterion-audit.json`\n- `tools/register_audit.py`\n- `tools/criterion_downgrade_check.py`\n\n### Shared document (1 file, split per PR or re-home)\n\n- `docs/FRAMEWORK-APPLICATION-2026-12-27.md`\n\n## Re-land rules\n\n1. One group per small PR; keep derived sidecars prospective/non-settling, no row/receipt/credit/score changes.\n2. Re-run each generator with `--write` against current `main`, then `--check`/`--selftest`/`--poison` where supplied.\n3. Any workflow edit must refresh `data/gate-registry.json`, `data/gate-reliability.json`, and `data/status.json` per current 58-step gate.\n4. Link the PR to this issue and cite the deleted branch tip `1fd66df255a37822e59abaa58b54083a1dd844cc` for provenance.\n\nRecorded 2026-12-29 by registrar cangzeng.\n"
         }
       ]
     },
@@ -357,7 +279,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "ddecf8f1f11188f08ec7f95e303e77de736bd466",
+    "head_sha": "9b234cb780a47049f7e7e85176c47e1d6b609881",
     "rows_count": 430,
     "rows_digest": "12bd0b6b52bfb2050612fb4bf4f45e57f782b77597aaece926a862e3c13caee1",
     "backlog": {
