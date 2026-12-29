@@ -1,6 +1,6 @@
 {
   "schema": "aml-formalization-pins/v1",
-  "updated_at": "2026-12-25T09:41:00+08:00",
+  "updated_at": "2026-12-29T17:54:26+08:00",
   "pins": [
     {
       "pin_id": "pin-0209-t1-search-2026-12-25",
@@ -15,6 +15,34 @@
       "ratified_at": "2026-12-25T09:41:00+08:00",
       "authority": "registrar pilot decision on user instruction 2026-12-25",
       "note": "Pilot pin for split-lane dogfood. Pins only the candidate definition's reading (GL_r(Z)-non-diagonalisable etc.); does not change ROW-2026-0209 tier or state, does not create T0/T1 cards, and does not make any receipt eligible."
+    },
+    {
+      "pin_id": "pin-0002-d2-2026-12-29",
+      "row_id": "ROW-2026-0002",
+      "slot_id": "D2",
+      "definition_proposal_id": "formalization-ROW-2026-0002-D2-multicase-envbind",
+      "proposal_path": "proposals/formalization-ROW-2026-0002-D2-multicase-envbind.json",
+      "proposal_sha256": "444076f99850ed0542f2491b2978823100280a865805c1e8680b12a125faa5b6",
+      "obligation_sha256": "9149c4f303bf6e44b9748ffdd7c7caceb7d28511979843aaa2b56471828a0fe9",
+      "state": "PINNED",
+      "ratified_by": "cangzeng",
+      "ratified_at": "2026-12-29T17:54:26+08:00",
+      "authority": "registrar decision on PR #129: 48h revision window expired with no stronger competing revision; revised candidate satisfies the 2026-12-26 review points",
+      "note": "Pins the multicase env-binding reproducibility package contract for ROW-2026-0002/D2. The coexisting tinitbig candidate remains on record but is not the canonical pin. Does not change row tier/state, create T0/T1 cards, verdicts, receipts or closure credit."
+    },
+    {
+      "pin_id": "pin-0204-t1-flow-2026-12-29",
+      "row_id": "ROW-2026-0204",
+      "slot_id": "T1-flow",
+      "definition_proposal_id": "formalization-ROW-2026-0204-T1-flow-tinitbig",
+      "proposal_path": "proposals/formalization-ROW-2026-0204-T1-flow-hong-tinitbig.json",
+      "proposal_sha256": "f9f7be9cd52160c3ddbada5bb3e9adb79e932ce4863ffa133e8146ed40d754e1",
+      "obligation_sha256": "25640b501177f618fc94a9ae838a5122ee2cba1cc7f656406fb3ecf47dc60efc",
+      "state": "PINNED",
+      "ratified_by": "cangzeng",
+      "ratified_at": "2026-12-29T17:54:26+08:00",
+      "authority": "registrar decision on PR #162: DRAFT_VALID research-definition contract accepted for pinning",
+      "note": "Pins only the three-branch research record contract and evidence standard for ROW-2026-0204/T1-flow. Does not change row tier/state, create T0/T1 cards, verdicts, receipts or closure, and asserts no mathematical theorem."
     }
   ]
 }

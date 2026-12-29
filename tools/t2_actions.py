@@ -662,7 +662,7 @@ def selftest(root):
     }, doc['counts']
     checks += 1
     assert doc['counts']['by_status'] == {
-        'fulfilled': 21, 'open': 5, 'withdrawn': 2,
+        'fulfilled': 22, 'open': 4, 'withdrawn': 2,
     }, doc['counts']
     checks += 1
     ids = [a['action_id'] for a in doc['actions']]
@@ -673,7 +673,6 @@ def selftest(root):
         'T2-ACT-ROW-2026-0001-O6',
         'T2-ACT-ROW-2026-0197-T1-table',
         'T2-ACT-ROW-2026-0198-T1-search',
-        'T2-ACT-ROW-2026-0204-T1-flow',
         'T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier',
     }, sorted(open_ids)
     checks += 1

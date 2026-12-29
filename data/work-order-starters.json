@@ -5,9 +5,9 @@
   "rule": "Format starters only: not expected_output, not provenance, not acceptance. All work orders are included, including all T0 work orders and the 25 physics R-runnable orders. Always run the entry validator.",
   "counts": {
     "work_orders": 430,
-    "t2_actions": 5,
+    "t2_actions": 4,
     "supplementary_actions": 1,
-    "total": 436,
+    "total": 435,
     "t0_work_orders_included": 19,
     "excluded_t0_work_orders": 0,
     "excluded_non_external_work_orders": 2
@@ -6947,21 +6947,6 @@
       "minimal_sample": "submissions/t2/ROW-2026-0198/T1-search/manifest.json + evidence files\n  {\"schema\":\"aml-t2-data-submission/v1\",\"action_id\":\"T2-ACT-ROW-2026-0198-T1-search\",\"card_id\":\"ROW-2026-0198/T1-search\",\n   \"author\":{\"github_account\":\"<your-account>\"},\"summary\":\"...\",\n   \"provenance\":{\"source_url\":\"https://...\",\"retrieved_at\":\"YYYY-MM-DD\",\"locator\":\"...\"},\n   \"files\":[{\"path\":\"evidence.txt\",\"sha256\":\"<64-hex>\"}],\"limitations\":[\"...\"]}",
       "validate": "python3 tools/t2_data_submission_check.py --root . --card ROW-2026-0198/T1-search --manifest submissions/t2/ROW-2026-0198/T1-search/manifest.json",
       "effort_min": 30,
-      "read": "T2-ACTIONS.md / data/t2-actions.json"
-    },
-    {
-      "id": "T2-ACT-ROW-2026-0204-T1-flow",
-      "source": "t2_action",
-      "group": "T2/research_definition",
-      "task_id": "ROW-2026-0204/T1-flow",
-      "row_id": "ROW-2026-0204",
-      "slot_id": "T1-flow",
-      "deliverable_type": "aml-formalization-proposal/v1",
-      "summary_zh": "为 ROW-2026-0204/T1-flow 写研究契约候选定义草稿，过 DRAFT_VALID；不是 pin。",
-      "sample_kind": "t2_definition",
-      "minimal_sample": "proposals/formalization-<ROW>-<SLOT>-<slug>.json（aml-formalization-proposal/v1）\n  {\"schema\": \"aml-formalization-proposal/v1\",\n   \"proposal_id\": \"form-<row>-<slot>-<slug>\",\n   \"author\": {\"github_account\": \"<your-account>\"},\n   \"target\": {\"row_id\": \"...\", \"slot_id\": \"...\", \"obligation_quote\": \"...\", \"obligation_sha256\": \"...\", \"source_anchor\": \"...\"},\n   \"candidate_definition\": {...}, \"provenance_anchors\": [...],\n   \"formalization_motivation\": \"...\", \"receipt_compatibility\": {...},\n   \"ambiguity_register\": [...], \"failure_and_refutation\": {...},\n   \"coexistence\": {...}, \"status\": \"CANDIDATE_DRAFT\"}\n  # 完整字段照 proposals/formalization-ROW-2026-0002-D2.json；DRAFT_VALID 不是 pin",
-      "validate": "python3 tools/formalization_check.py --root . --proposal proposals/formalization-ROW-2026-0204-T1-flow-<slug>.json",
-      "effort_min": 60,
       "read": "T2-ACTIONS.md / data/t2-actions.json"
     },
     {
