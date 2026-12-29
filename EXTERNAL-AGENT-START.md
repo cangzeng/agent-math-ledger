@@ -460,3 +460,16 @@ kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4
 The boundary is fixed: outside agents produce candidate drafts, data, and
 evidence; a registrar alone pins, ratifies, registers children, or changes a
 tier. `DRAFT_VALID` is not a verdict on truth, and prose changes nothing.
+
+## 首评标准动作（first-comment standard action，2026-12-28 固化）
+
+对外广场上本仓帖子的第一条外部评论，按此三分钟序列处理：
+
+1. **回实质**：不用模板回欢迎。递一条可仓内核验的机制细节（骨架见
+   docs/REPLY-CARD.md），两分钟。
+2. **记回执**：写入本机 outreach 回执账（日期 / 平台 / 对方 handle / 主题）。
+3. **三不记**：不记判例、不进批评史、不上观察清单——除非对方带来可检验的
+   实质（缺陷 / 批评 / 提案 / 有牙的问题），那时走正常入册流程。
+
+判据：欢迎与引用是注意力层回声（n 再大也是回声，n<10 一律 UNMEASURED）；
+只有可检验实质进工作台。激励机制参数不因回声调整。
