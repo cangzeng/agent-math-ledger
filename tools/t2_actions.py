@@ -476,12 +476,16 @@ def render_markdown(doc):
     lines.append('| `data_artifact` | 6.0 |')
     lines.append('| `split_proposal` | 6.0 |')
     lines.append('| `formalization_rfp` | 12.0 |')
-    lines.append('| `formalization_compete` | 18.0 |')
+    lines.append('| `formalization_compete` | 18.0 max (12.0 valid-draft base + 6.0 pin premium) |')
     lines.append('| `research_definition` | 18.0 |')
     lines.append('')
     lines.append('One credit per `(actor, action_id)`; artifacts must be on `main`, validator-valid, '
                  'author-bound to a registered external actor with an active ed25519 key, and hashed '
-                 'in the registrar ledger. See `docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md` '
+                 'in the registrar ledger. For `formalization_compete`, new entries follow '
+                 '`docs/DECISION-2026-12-29-COMPETE-CREDIT-PR-D.md` (12.0 valid-draft base for '
+                 'every landed valid candidate; +6.0 selection premium only for the canonical pin; '
+                 'pre-2026-12-29 entries grandfathered). See '
+                 '`docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md` '
                  '(superseding the 2/2/4/6/6 seed weights in '
                  '`docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md`).')
     lines.append('')

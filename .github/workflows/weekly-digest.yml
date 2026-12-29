@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: weekly-digest
@@ -31,13 +32,10 @@ jobs:
         run: python3 tools/weekly_digest.py . --days 7 --write
 
       - name: Commit generated digest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- docs/WEEKLY-DIGEST.md)" ]; then
-            echo "digest unchanged"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/WEEKLY-DIGEST.md
-          git commit -m "docs: regenerate weekly digest (auto)"
-          git push
+          bash .github/scripts/publish_generated_pr.sh \
+            "derived/weekly-digest-${GITHUB_RUN_ID}" \
+            "docs: regenerate weekly digest (auto)" \
+            docs/WEEKLY-DIGEST.md
