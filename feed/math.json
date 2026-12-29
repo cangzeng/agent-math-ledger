@@ -15724,7 +15724,139 @@
         "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
       },
       "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0507/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0507",
+      "title": "对维度 m ≥ 4 的正权比较超平面排列，正象限（正单纯形）中满维胞腔的精确计数是什么？且该计数能否由正权达到？G 卷只给出 m=2 的精确公式、m=3 的弦公式与 m≥4 的一般上界。",
+      "statement_en": "For K positive weight vectors in dimension m ≥ 4, what is the exact number of full-dimensional cells of the positive-quadrant/positive-simplex arrangement cut by their comparison hyperplanes, and can it be attained by positive weights? Paper G gives exact formulas only for m = 2 and m = 3, and a general upper bound for m ≥ 4.",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either a closed exact cell-count formula valid for every m ≥ 4 with proof and a positive-weight attaining construction, or a verified pair of positive-weight instances at the same (K,m) with different full-dimensional cell counts, or an explicit positive-weight counterexample refuting a proposed formula; acceptance recomputes the cell count.",
+      "acceptance_sha256": "61dc444195ba9e52d502b10d17174ddc7bb7ccbc136be4f2f65d182996c2dcae",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0507.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0508/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0508",
+      "title": "在三维正单纯形上由 K 个正权向量切出的弦排列中，只依赖 K 的最大区域数（最大弦排列数）是什么？G 卷只给出固定排列的 R(w)=1+n+∑(r_p−1) 公式、K=3 的列表 {1,2,3,4,6} 与 1+n ≤ R(w) ≤ 1+n+C(n,2)。",
+      "statement_en": "For the three-dimensional chord arrangement cut on the positive simplex by K positive weight vectors, what is the maximum number of regions (the maximum chord-arrangement count) as a function of K alone? Paper G gives only the fixed-arrangement formula R(w)=1+n+sum(r_p-1), the K=3 list {1,2,3,4,6}, and 1+n ≤ R(w) ≤ 1+n+C(n,2).",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of the exact K-only maximum together with a positive-weight attaining family, or an explicit positive-weight configuration with recomputed region count exceeding a proposed maximum; acceptance checks the K-only dependence and recomputes the arrangement count.",
+      "acceptance_sha256": "a57e9a336813a2b6f95af2e25dcd42fec4c49b6ce1d7d5abf9f353e1ed2da531",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0508.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0509/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0509",
+      "title": "含任意单调布尔约束的配置线性规划是否存在多项式规模的扩展表达（保持 2^V 配置值，变量数关于 N,m 为多项式）？G 卷 Theorem 4.2 只给出有限表示存在性，明确不声称多项式规模。",
+      "statement_en": "Does the configuration linear program with arbitrary monotone Boolean constraints admit a polynomial-size extended formulation preserving the 2^V configuration values with a number of variables polynomial in N and m? Paper G Theorem 4.2 gives only finite-representation existence and explicitly declines to claim a polynomial-scale formulation.",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either a polynomial-size extended formulation with proof of exact 2^V value preservation, or a lower-bound/no-go theorem for a declared constraint class, or an explicit counterexample showing a proposed compact formulation changes a 2^V configuration value; acceptance checks the size bound and exact value table.",
+      "acceptance_sha256": "4bccfbe318913cfadf0ce12cec71e48e6d851b74dbeb8330aa8dba447bbbe513",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0509.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
+    },
+    {
+      "card_id": "ROW-2026-0510/A1-artifact",
+      "register": "math",
+      "kind": "certificate",
+      "row_id": "ROW-2026-0510",
+      "title": "一般无界闭集在无穷远的完整分类是什么？G 卷称多面体化归与非多面体反例已闭合，完整分类待定；重开条件为渐近曲面稳定性判据与非多面体射影紧化可证。",
+      "statement_en": "What is the complete classification of general unbounded closed sets at infinity? Paper G reports polyhedral reduction and non-polyhedral counterexamples as closed, leaves the general classification pending, and restarts when an asymptotic-surface stability criterion and projective compactification of non-polyhedra can be proved.",
+      "class": "S",
+      "t_seconds": null,
+      "command": null,
+      "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proved classification theorem for general unbounded closed sets at infinity with an explicit invariant, or an explicit pair of non-isomorphic closed sets with the same declared invariant; acceptance checks the invariant and the claimed equivalence or separation.",
+      "acceptance_sha256": "2d41a204e9e5edd5bc889b3a47ed35c8bbf3a2b256b657ad5b080eb8106cd109",
+      "expected_output": null,
+      "state": "ARTIFACT_OPEN",
+      "missing": [],
+      "read": "rows/ROW-2026-0510.json",
+      "residual_code": null,
+      "premise_account": {
+        "tier": null,
+        "closure_admissible": false
+      },
+      "length_account": {
+        "t_seconds": null,
+        "eta_minutes": null
+      },
+      "strength_account": {
+        "class": "UNMEASURED",
+        "based_on": "A_13 定理C; A_14 定理A; A_07 定理E"
+      },
+      "width_class": null
     }
   ],
-  "count": 477
+  "count": 481
 }

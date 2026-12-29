@@ -1,0 +1,88 @@
+{
+ "row_id": "ROW-2026-0507",
+ "object_registration": {
+  "class": "S",
+  "name": "QBS-10: Boundary Sieve G §6.4 residual H1a — exact cell count for m ≥ 4",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "boundary-sieve-corpus",
+  "field": "mathematics",
+  "text": "对维度 m ≥ 4 的正权比较超平面排列，正象限（正单纯形）中满维胞腔的精确计数是什么？且该计数能否由正权达到？G 卷只给出 m=2 的精确公式、m=3 的弦公式与 m≥4 的一般上界。",
+  "statement_en": "For K positive weight vectors in dimension m ≥ 4, what is the exact number of full-dimensional cells of the positive-quadrant/positive-simplex arrangement cut by their comparison hyperplanes, and can it be attained by positive weights? Paper G gives exact formulas only for m = 2 and m = 3, and a general upper bound for m ≥ 4.",
+  "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"The precise cell count of m ≥4\"",
+  "source_quote": "The precise cell count of m ≥4",
+  "source_frozen_at": "2026-12-29T14:34:33+08:00",
+  "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"The precise cell count of m ≥4\"",
+  "volume_pdf": "boundary-sieve-corpus/attachments/ATT-G.pdf",
+  "volume_pdf_sha256": "4c654bc55b81ee3c2ae1e95d930ddee6d57c4e45c53f12ffcb690726e4e53026",
+  "provenance": {
+   "corpus": "boundary-sieve-corpus",
+   "commit": "5cd06af5addd03e39384b22b5bb49c870094a3df",
+   "volume": "G",
+   "cell": "QBS-10"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "对维度 m ≥ 4 的正权比较超平面排列，正象限（正单纯形）中满维胞腔的精确计数是什么？且该计数能否由正权达到？G 卷只给出 m=2 的精确公式、m=3 的弦公式与 m≥4 的一般上界。",
+  "statement_en": "For K positive weight vectors in dimension m ≥ 4, what is the exact number of full-dimensional cells of the positive-quadrant/positive-simplex arrangement cut by their comparison hyperplanes, and can it be attained by positive weights? Paper G gives exact formulas only for m = 2 and m = 3, and a general upper bound for m ≥ 4.",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a closed exact cell-count formula valid for m ≥ 4 with proof, or a verified pair of positive-weight configurations with the same (K,m) and different full-dimensional cell counts showing no (K,m)-only exact formula, or an explicit positive-weight counterexample refuting a proposed formula with recomputed cell count.",
+  "failure_branch_pays": "an exact count with proof of positive-weight attainment, or a verified counterexample to a proposed formula; a qualitative or non-sharp upper bound does not pay.",
+  "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"The precise cell count of m ≥4\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Determine the exact positive-quadrant full-dimensional cell count for m ≥ 4 in the positive-weight comparison-hyperplane arrangement, with proof and positive-weight attainment, or give a verified counterexample to a proposed exact formula.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "Either a closed exact cell-count formula valid for every m ≥ 4 with proof and a positive-weight attaining construction, or a verified pair of positive-weight instances at the same (K,m) with different full-dimensional cell counts, or an explicit positive-weight counterexample refuting a proposed formula; acceptance recomputes the cell count.",
+   "acceptance_sha256": "61dc444195ba9e52d502b10d17174ddc7bb7ccbc136be4f2f65d182996c2dcae",
+   "material_debt": true,
+   "missing": [
+    "no proof or witness artifact",
+    "no independent reproducible run"
+   ],
+   "definition_refs": [
+    {
+     "source": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "The precise cell count of m ≥4",
+     "sha256": "b340cd140a55e9674f706486cffc8f102ec15845262054c2d465024068d5f014"
+    }
+   ],
+   "est_minutes": null
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-29T14:34:33+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "boundary-sieve-corpus G intake batch (volume G residual H1-H3; 4 math candidates); QBS-10; math only; open item mined from ATT-G; material debt: true (missing receipt artifact)."
+  }
+ ]
+}

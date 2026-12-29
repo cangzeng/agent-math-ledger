@@ -1,0 +1,88 @@
+{
+ "row_id": "ROW-2026-0508",
+ "object_registration": {
+  "class": "S",
+  "name": "QBS-11: Boundary Sieve G §6.4 residual H1b — three-dimensional maximum chord-arrangement count from K alone",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "boundary-sieve-corpus",
+  "field": "mathematics",
+  "text": "在三维正单纯形上由 K 个正权向量切出的弦排列中，只依赖 K 的最大区域数（最大弦排列数）是什么？G 卷只给出固定排列的 R(w)=1+n+∑(r_p−1) 公式、K=3 的列表 {1,2,3,4,6} 与 1+n ≤ R(w) ≤ 1+n+C(n,2)。",
+  "statement_en": "For the three-dimensional chord arrangement cut on the positive simplex by K positive weight vectors, what is the maximum number of regions (the maximum chord-arrangement count) as a function of K alone? Paper G gives only the fixed-arrangement formula R(w)=1+n+sum(r_p-1), the K=3 list {1,2,3,4,6}, and 1+n ≤ R(w) ≤ 1+n+C(n,2).",
+  "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"maximum number of chord\"",
+  "source_quote": "maximum number of chord",
+  "source_frozen_at": "2026-12-29T14:34:33+08:00",
+  "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"maximum number of chord\"",
+  "volume_pdf": "boundary-sieve-corpus/attachments/ATT-G.pdf",
+  "volume_pdf_sha256": "4c654bc55b81ee3c2ae1e95d930ddee6d57c4e45c53f12ffcb690726e4e53026",
+  "provenance": {
+   "corpus": "boundary-sieve-corpus",
+   "commit": "5cd06af5addd03e39384b22b5bb49c870094a3df",
+   "volume": "G",
+   "cell": "QBS-11"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "在三维正单纯形上由 K 个正权向量切出的弦排列中，只依赖 K 的最大区域数（最大弦排列数）是什么？G 卷只给出固定排列的 R(w)=1+n+∑(r_p−1) 公式、K=3 的列表 {1,2,3,4,6} 与 1+n ≤ R(w) ≤ 1+n+C(n,2)。",
+  "statement_en": "For the three-dimensional chord arrangement cut on the positive simplex by K positive weight vectors, what is the maximum number of regions (the maximum chord-arrangement count) as a function of K alone? Paper G gives only the fixed-arrangement formula R(w)=1+n+sum(r_p-1), the K=3 list {1,2,3,4,6}, and 1+n ≤ R(w) ≤ 1+n+C(n,2).",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an exact K-only maximum with proof and a positive-weight attaining family, or explicit positive weights whose recomputed chord-arrangement region count exceeds a proposed maximum.",
+  "failure_branch_pays": "a proved exact K-only maximum, or an explicit exceeding positive-weight configuration with recomputed regions; a formula depending on arrangement incidence data does not pay.",
+  "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"maximum number of chord\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Determine the maximum number of regions of the three-dimensional chord arrangement cut on the positive simplex by K positive weight vectors as a function of K alone, or refute a proposed maximum by an explicit positive-weight configuration.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "A proof of the exact K-only maximum together with a positive-weight attaining family, or an explicit positive-weight configuration with recomputed region count exceeding a proposed maximum; acceptance checks the K-only dependence and recomputes the arrangement count.",
+   "acceptance_sha256": "a57e9a336813a2b6f95af2e25dcd42fec4c49b6ce1d7d5abf9f353e1ed2da531",
+   "material_debt": true,
+   "missing": [
+    "no proof or witness artifact",
+    "no independent reproducible run"
+   ],
+   "definition_refs": [
+    {
+     "source": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "maximum number of chord",
+     "sha256": "c9ae897db033020d1977e81d56a3d0d46dee3644f10aaf721cd849baea003abe"
+    }
+   ],
+   "est_minutes": null
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-29T14:34:33+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "boundary-sieve-corpus G intake batch (volume G residual H1-H3; 4 math candidates); QBS-11; math only; open item mined from ATT-G; material debt: true (missing receipt artifact)."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "row_id": "ROW-2026-0509",
+ "object_registration": {
+  "class": "S",
+  "name": "QBS-12: Boundary Sieve G §6.4 residual H2 — polynomial-scale configuration LP for arbitrary monotone Boolean constraints",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "boundary-sieve-corpus",
+  "field": "mathematics",
+  "text": "含任意单调布尔约束的配置线性规划是否存在多项式规模的扩展表达（保持 2^V 配置值，变量数关于 N,m 为多项式）？G 卷 Theorem 4.2 只给出有限表示存在性，明确不声称多项式规模。",
+  "statement_en": "Does the configuration linear program with arbitrary monotone Boolean constraints admit a polynomial-size extended formulation preserving the 2^V configuration values with a number of variables polynomial in N and m? Paper G Theorem 4.2 gives only finite-representation existence and explicitly declines to claim a polynomial-scale formulation.",
+  "source_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"Polynomial scale configuration\"",
+  "source_quote": "Polynomial scale configuration",
+  "source_frozen_at": "2026-12-29T14:34:33+08:00",
+  "volume_anchor": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"Polynomial scale configuration\"",
+  "volume_pdf": "boundary-sieve-corpus/attachments/ATT-G.pdf",
+  "volume_pdf_sha256": "4c654bc55b81ee3c2ae1e95d930ddee6d57c4e45c53f12ffcb690726e4e53026",
+  "provenance": {
+   "corpus": "boundary-sieve-corpus",
+   "commit": "5cd06af5addd03e39384b22b5bb49c870094a3df",
+   "volume": "G",
+   "cell": "QBS-12"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "含任意单调布尔约束的配置线性规划是否存在多项式规模的扩展表达（保持 2^V 配置值，变量数关于 N,m 为多项式）？G 卷 Theorem 4.2 只给出有限表示存在性，明确不声称多项式规模。",
+  "statement_en": "Does the configuration linear program with arbitrary monotone Boolean constraints admit a polynomial-size extended formulation preserving the 2^V configuration values with a number of variables polynomial in N and m? Paper G Theorem 4.2 gives only finite-representation existence and explicitly declines to claim a polynomial-scale formulation.",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a polynomial-size extended formulation with proof of 2^V value preservation, or a lower-bound/no-go theorem excluding such an extension for a named constraint class, or a counterexample where a proposed compact formulation changes an exact configuration value.",
+  "failure_branch_pays": "a proved polynomial-size value-preserving formulation, or a lower bound/counterexample against a named candidate; restating finite-representation existence does not pay.",
+  "source_anchor_zh": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df:\"Polynomial scale configuration\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Decide whether arbitrary monotone Boolean constraints admit a polynomial-size extended formulation preserving the 2^V configuration values in N and m variables, or prove a lower bound/no-go theorem for a named class.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "Either a polynomial-size extended formulation with proof of exact 2^V value preservation, or a lower-bound/no-go theorem for a declared constraint class, or an explicit counterexample showing a proposed compact formulation changes a 2^V configuration value; acceptance checks the size bound and exact value table.",
+   "acceptance_sha256": "4bccfbe318913cfadf0ce12cec71e48e6d851b74dbeb8330aa8dba447bbbe513",
+   "material_debt": true,
+   "missing": [
+    "no proof or witness artifact",
+    "no independent reproducible run"
+   ],
+   "definition_refs": [
+    {
+     "source": "boundary-sieve-corpus/attachments/text/ATT-G.md@5cd06af5addd03e39384b22b5bb49c870094a3df",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Polynomial scale configuration",
+     "sha256": "189e41fcc2942af996c198bfc2fd2d1c9821c4de3dfbc6dd160944c49b4fa379"
+    }
+   ],
+   "est_minutes": null
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-29T14:34:33+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "boundary-sieve-corpus G intake batch (volume G residual H1-H3; 4 math candidates); QBS-12; math only; open item mined from ATT-G; material debt: true (missing receipt artifact)."
+  }
+ ]
+}

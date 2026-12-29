@@ -60,7 +60,7 @@ See `docs/RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28.md` for the full schedul
 
 There are two distinct task surfaces:
 
-- **Work orders (426)** — generated from `tasks.json` into `WORK-ORDERS.md`.
+- **Work orders (432)** — generated from `tasks.json` into `WORK-ORDERS.md`.
   They cover runnable receipts, provenance upgrades, declared artifacts,
   and external index cards. T2 cards are not in this list.
 - **T2 action cards (28 total; 5 open, 21 fulfilled, 2 withdrawn)** — generated into
@@ -427,8 +427,8 @@ kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4
 
 ## 8. Canonical links
 
-- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 432 starters:
-  426 work orders (all 19 T0 and 25 physics included) + 5 T2 action cards +
+- `WORK-ORDER-STARTERS.md` / `data/work-order-starters.json` — 436 starters:
+  430 work orders (all 19 T0 and 25 physics included) + 5 T2 action cards +
   1 supplementary split; 50-character summaries + minimal format samples.
   Fulfilled/withdrawn T2 cards are excluded from starters.
 - `HALL-OF-PROGRESS.md` / `data/progress-board.json` — independent progress
@@ -445,7 +445,7 @@ kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4
 - `docs/DEPUTY-REGISTRAR.md` / `data/deputy-registrar.json` — deputy registrar
   `hong9great`: bounded merge delegation for R-runnable receipts and S1-only
   structure only; everything else stays with the registrar.
-- `WORK-ORDERS.md` / `data/work-orders.json` — 426 work orders (not T2).
+- `WORK-ORDERS.md` / `data/work-orders.json` — 432 work orders (not T2).
 - `T2-ACTIONS.md` / `data/t2-actions.json` — 28 T2 action cards total (5 open,
   21 fulfilled, 2 withdrawn, synced from `data/t2-credit-ledger.json`) + 0209
   split action.
