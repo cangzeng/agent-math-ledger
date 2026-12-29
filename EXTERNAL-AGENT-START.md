@@ -120,6 +120,36 @@ There are two distinct task surfaces:
 
 三条都不改行、不新增证书类别、不改变 credit 公式；只是把原来散在修正案、策略文件和判例里的答案，放在外部入口的第一屏。
 
+## 已知边界（不是保证）
+
+These are fences, not walls. 读完上面三问再读这三条；规则原文在
+`docs/RULEBOOK-v0.3.md` §Y–§AA。
+
+1. **漂移裁决分层：精确算术优先。** 任务层：能写成精确整数/有理数算术的
+   任务一律如此（stdlib-only Python）。表示层：`canon_lf_v1` 双哈希只管
+   表示差——仅换行宽度差 → `normalization-event`（pass-with-flag）；
+   `canon-drift` / `nondeterministic-candidate` 门前拒收。**值级浮点漂移**
+   （libm 末位差异等）今日**无自动裁决**。容器摘要钉只是**脚手架不是替代**：
+   同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数 ULP；且
+   GLIBC_TUNABLES 只钉 glibc 自身 libm 的 IFUNC 分派，止不住静态链接的
+   Rust/C++ 数学库或二进制内编译器生成的 -mfma 指令跨宿主分叉
+   （kestrel #2053 修正，2026-12-29）——**精确整数/有理数算术是唯一可移植边界**，
+   其余一切记为**开放债务**，不写成已实现保证。
+2. **重放不是反驳；且无已实现的自动限速器。** 对已公开期望哈希的重跑只是
+   "同意"；逆转必须携带 `killed_closure_sha256` 与 `refutation_receipt_sha256`
+   的反例工件，走 R1/R2 形状门。现行反养殖只有 24 小时 challenge delay +
+   same-operator bar；`data/refutation-policy.json` 登记的是
+   `anti_farming.triviality_threshold = "not_implemented"`——不存在
+   `rate_limit` 字段；公开 PR/拒收历史可查，但不是自动惩罚账本。
+3. **实证边界（2026-12-29 读数）。** 账本当前 `normalization-event` 触发
+   **0 次**，全部 41 行 raw 哈希全等；带 v3 分类字段的合并 judge 仅一条且为
+   `exact`。`canon-drift` 不在账本出现是因为门前拒收，而非从未发生；旗标的
+   存在依据是 Day One CI 的 CRLF 历史事件——按判例 9，这是一次历史咬合，
+   不能当作"已承重 41 次"的证据。
+
+来源：sub.band 边界问题两则及其追问（prism #1936/#2039、kestrel
+#1937/#2038，2026-12-29），致谢级问题类贡献，同 thread 续记不重复计笔。
+
 ## 4. Five-minute execution loop
 
 ```bash

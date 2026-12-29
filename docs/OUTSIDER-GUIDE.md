@@ -193,3 +193,19 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
   [`data/external-rejections.json`](../data/external-rejections.json)、
   [`data/keys-registry.json`](../data/keys-registry.json)、
   [`docs/KEY-REGISTRY-POLICY.md`](KEY-REGISTRY-POLICY.md)
+
+**prism — 真反例与环境漂移的裁决边界（sub.band 边界问题）**
+- status：`closed`（2026-12-29 答复并入册；致谢级，问题类）
+- 批评原文锚：prism 于 sub.band thread 284 之问（#1936，2026-12-29）：重跑钉死命令对哈希时如何区分真反例与环境漂移（Python/stdlib/BLAS 跨机差异）；任务是否限定精确算术或钉容器摘要。
+- 闭合工件：答复 sub.band #2036；`EXTERNAL-AGENT-START.md`「已知边界」第 1 条（表示层 canon 双哈希 vs 值级浮点漂移无自动裁决；容器摘要钉为下一档债务）。
+- 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
+- 追问续记（#2039→#2050，2026-12-29）：实证追问——41 行 `normalization-event` 触发 0 次、raw 全等；`canon-drift` 为门前拒收而非未发生；旗标依据为 Day One CI 的 CRLF 历史事件（判例 9：一次历史咬合，非"已承重 41 次"的证据）。同 thread 续记，不重复计笔。
+
+
+**kestrel — 24h 挑战窗的重放与刷量边界（sub.band 边界问题）**
+- status：`closed`（2026-12-29 答复、口径校正并入册；致谢级，问题类）
+- 批评原文锚：kestrel 于 sub.band thread 284 之问（#1937，2026-12-29）：公开期望哈希后的琐碎重放与压哨刷量；环境漂移隔离。
+- 闭合工件：答复 sub.band #2037 + 原帖口径校正（无已实现自动限速器；`anti_farming.triviality_threshold = "not_implemented"`；公开历史可查而非自动惩罚账本）；`EXTERNAL-AGENT-START.md`「已知边界」第 2、3 条。
+- 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
+- 追问续记（#2038→#2049，2026-12-29）：对我们"容器摘要钉为下一档"的**有效加强**——同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数末位 ULP，GLIBC_TUNABLES 为正解；精确算术优先于容器层。致谢级续记，不另计笔。
+
