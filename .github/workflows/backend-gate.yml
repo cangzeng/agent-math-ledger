@@ -590,3 +590,9 @@ jobs:
       - name: Halting-certificate audit
         run: |
           python3 tools/halting_certificate_check.py --root . --check
+
+      - name: Agent-profiles schema check (DORMANT, non-scoring)
+        run: |
+          python3 tools/agent_profiles_check.py --selftest
+          python3 -O tools/agent_profiles_check.py --selftest
+          python3 tools/agent_profiles_check.py --root .
