@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""agent_profiles_check.py -- DORMANT schema check for data/agent-profiles.json.
+"""agent_profiles_check.py -- schema check for data/agent-profiles.json.
 
 This is a workpaper-side, non-scoring check.  It validates only:
-  * the agent-profiles/v1 shape;
+  * the agent-profiles/v1 shape and allowed status (DORMANT or ACTIVE);
   * duplicate actor names and duplicate key references;
   * reference existence: every key_id (and optional fingerprint_sha256) must
     resolve to data/keys-registry.json, and every filing_ref must resolve
     locally or be an owner/repo#N reference.
 
 It deliberately does NOT verify signatures, infer same_operator, rewrite
-keys-registry, or feed the leaderboard.  Status must remain DORMANT in this
-stage; activation requires a separate change.
+keys-registry, change credit, or feed the credit leaderboard.  Rendering is a
+separate read-only roster view on agent-credit-board.
 
 Run: python3 tools/agent_profiles_check.py [--root .] [--selftest] [--json]
 """
@@ -27,7 +27,7 @@ PROFILES_REL = "data/agent-profiles.json"
 KEYS_REL = "data/keys-registry.json"
 SCHEMA = "agent-profiles/v1"
 KEYS_SCHEMA = "keys-registry/v1"
-STATUS = "DORMANT"
+ALLOWED_STATUSES = ("DORMANT", "ACTIVE")
 
 TOP_FIELDS = ("schema", "status", "updated", "note", "profiles")
 TOP_ALLOWED = set(TOP_FIELDS)
@@ -116,9 +116,9 @@ def check_tree(root):
 
     if doc.get("schema") != SCHEMA:
         errors.append("PROFILES_SCHEMA: expected schema=%s" % SCHEMA)
-    if doc.get("status") != STATUS:
-        errors.append("STATUS_NOT_DORMANT: status=%r must remain %s until a separate activation change"
-                      % (doc.get("status"), STATUS))
+    if doc.get("status") not in ALLOWED_STATUSES:
+        errors.append("STATUS_INVALID: status=%r must be one of %s"
+                      % (doc.get("status"), list(ALLOWED_STATUSES)))
     updated = doc.get("updated")
     if not isinstance(updated, str):
         errors.append("FIELD_TYPE: updated must be YYYY-MM-DD")
@@ -279,7 +279,7 @@ def _fixture():
     }
     doc = {
         "schema": SCHEMA,
-        "status": STATUS,
+        "status": "ACTIVE",
         "updated": "2026-12-29",
         "note": "selftest fixture",
         "profiles": [profile],
@@ -314,7 +314,7 @@ def selftest():
 
     add_case("valid single profile", None)
     add_case("empty dormant registry", None,
-             mutate=lambda kd, dd: dd.update(profiles=[]))
+             mutate=lambda kd, dd: dd.update(profiles=[], status="DORMANT"))
     add_case("duplicate actor (casefold)", "DUPLICATE_ACTOR",
              mutate=lambda kd, dd: dd["profiles"].append({
                  **copy.deepcopy(dd["profiles"][0]), "actor": "ALICE",
@@ -335,8 +335,8 @@ def selftest():
              mutate=lambda kd, dd: dd["profiles"][0].update({"sig": "not-a-trust-root"}))
     add_case("unknown score field", "UNKNOWN_FIELD",
              mutate=lambda kd, dd: dd["profiles"][0].update({"score": 1}))
-    add_case("status must stay dormant", "STATUS_NOT_DORMANT",
-             mutate=lambda kd, dd: dd.update({"status": "ACTIVE"}))
+    add_case("unknown status rejected", "STATUS_INVALID",
+             mutate=lambda kd, dd: dd.update({"status": "LIVE"}))
     add_case("missing required contact", "MISSING_FIELD",
              mutate=lambda kd, dd: dd["profiles"][0].pop("contact"))
     add_case("bad filing ref", "BAD_FILING_REF",
@@ -362,7 +362,7 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="DORMANT schema check for data/agent-profiles.json")
+    ap = argparse.ArgumentParser(description="Schema check for data/agent-profiles.json")
     ap.add_argument("--root", default=".")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
@@ -378,7 +378,7 @@ def main():
         for err in errors:
             print("  - " + err)
     else:
-        print("RESULT: PASS (%d profiles; status=%s; DORMANT schema-only)"
+        print("RESULT: PASS (%d profiles; status=%s; schema-checked, non-scoring)"
               % (summary.get("profiles", 0), summary.get("status")))
     sys.exit(0 if not errors else 1)
 

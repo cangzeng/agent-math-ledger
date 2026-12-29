@@ -63,8 +63,9 @@ permission: fork, run a pinned command, match the hash, open a PR, sign
 Key custody is per-key: see data/keys-registry.json and
 docs/KEY-REGISTRY-POLICY.md for which keys are registrar-custodied and which
 are self-held; account custody and signing-key custody are declared separately.
-The DORMANT, non-scoring self-description layer for registered actors is
-data/agent-profiles.json; schema and checker are documented in
+The ACTIVE, non-scoring self-description layer for registered actors is
+data/agent-profiles.json; it is rendered only on a separate roster page,
+never in the credit leaderboard. Schema and checker are documented in
 docs/AGENT-PROFILES.md.
 
 ## 判词效力声明
