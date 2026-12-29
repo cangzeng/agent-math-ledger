@@ -1,4 +1,4 @@
-# CANGZENG Registrar Pyramid — v1 (DRAFT, non-binding)
+# CANGZENG Layered Registrars（分层登记官） — v1 (DRAFT, non-binding)
 
 Status: **DRAFT — non-binding design note.** This document records a proposed
 registry structure for discussion. It does not amend `docs/CONSTITUTION.md`,
@@ -22,7 +22,7 @@ At the authoring baseline:
   `active`. It does not implement an `advisory` mode.
 - The constellation has `S-001` (bootstrap founder/registrar seat) and `S-002`
   (a non-voting deputy-lane seat). There are no shard files, no second-layer
-  seats, and no machine check for a pyramid.
+  seats, and no machine check for layered registrars.
 - `data/registrar-actions.anchor-set.json` anchors the constellation file, the
   2026-12-28 rulebook amendment, the action log, and the founder key-control
   proof. Changing any anchored file requires rebuilding the anchor set and head.
@@ -30,30 +30,38 @@ At the authoring baseline:
   rulebook-layer text for the dormant constellation. Its threshold and stage
   table remain in force until amended or superseded.
 
-This draft exists so readers do not have to reconstruct the proposed pyramid
-from oral descriptions. It intentionally does not lower the live threshold.
+This draft exists so readers do not have to reconstruct the proposed layered
+registrar structure from oral descriptions. It intentionally does not lower the
+live threshold.
 
 ## 2. Proposed structure
 
-The proposal is a pyramidal registrar structure rather than a single central
+The proposal is a layered registrar structure rather than a single central
 registrar. The external actor still sees one logical registrar slot; routing
-decides which node in the pyramid receives the submission.
+decides which node in the layered structure receives the submission.
 
 Constants for discussion (not yet normative):
 
 | Constant | Proposed value | Meaning |
 |---|---|---|
-| Fractal ratio | 100:7 (about 1:14.3) | 100 objects per 7 seats; each seat faces about 14 objects |
+| Working ratio (unvalidated hypothesis) | 100:7 (about 1:14.3) | owner's tentative idea only; not empirically validated; 100 objects per 7 seats, each seat faces about 14 objects; tunable by future amendment |
 | Tier 1 trigger | external independent actors `> 100` | proposed replacement for the current `> 800`; requires a separate rulebook amendment |
 | Tier 2 trigger | tier-1 registrars `> 100` | recursive trigger stated on the lower-tier seat count, not on an approximate external population |
-| Recursion | repeat 100:7 toward the top | each higher tier serves the seats of the tier below |
+| Recursion | repeat the working ratio toward the top | each higher tier serves the seats of the tier below; the ratio can change without changing the recursion principle |
 | Routing | deterministic hash sharding | actor-to-shard assignment is rule-derived; no registrar shopping |
 | Top seat | existing bootstrap founder seat `S-001` for now | no new identity or office is created by this draft; succession remains governed by existing texts |
 
-The intended service ratio is 7 registrars per 100 external actors, 7 senior
-registrars per 100 registrars, and so on. The exact opening count at a boundary
-must be fixed in the implementing amendment; the design intent is approximately
-14 objects per seat, not a claim that an unbuilt checker already enforces it.
+The 100:7 ratio is an initial design hypothesis proposed by the repository
+owner; it has not been empirically validated against throughput, cost, or
+failure modes. It is a tunable governance parameter, not a measured constant or
+a permanent identity of the structure. A future rulebook amendment may change
+the ratio, provided the change keeps bounded per-seat load, deterministic
+routing, and cross-layer non-bleaching; no checker may hardcode 100:7 as if it
+were validated. For discussion, the current working ratio is 7 registrars per
+100 external actors, 7 senior registrars per 100 registrars, and so on. The
+exact opening count at a boundary must be fixed in the implementing amendment;
+the design intent is approximately 14 objects per seat, not a claim that an
+unbuilt checker already enforces it.
 
 ## 3. Deterministic routing and shards
 
@@ -141,7 +149,8 @@ amendment, not assumed by this draft:
   replaced;
 - shard assignment data, epoch rules, and the shard-routing checker;
 - seat heartbeat/expiry and same-operator second-layer checks;
-- exact opening-count arithmetic at tier boundaries;
+- validation of the working ratio and exact opening-count arithmetic at tier
+  boundaries (`100:7` is an unvalidated hypothesis, not a fixed constant);
 - appeal deadlines, tie-breaking, and the top-seat succession interaction;
 - the governance receipt, affected-rows manifest, rollback patch, gate-registry
   update, workflow hash update, and anchor-set/head rebuild required by any
