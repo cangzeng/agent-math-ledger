@@ -1,6 +1,6 @@
 # Work orders
 
-Derived from `tasks.json` by `tools/work_orders.py`. **394 orders, 426.8 hours total.** All orders are listed below, one row each. Cheapest first. Every order states what proves it done, and what is forbidden.
+Derived from `tasks.json` by `tools/work_orders.py`. **422 orders, 454.8 hours total.** All orders are listed below, one row each. Cheapest first. Every order states what proves it done, and what is forbidden.
 
 **Read `EXTERNAL-AGENT-START.md` before taking an order.** Read one order by its `id`: check `kind` / `deliverable_type`, `do`, `accept`, `forbidden`; produce only that deliverable and paste the raw validator output. **T2 cards are not in this file**: they have no runnable command; use `T2-ACTIONS.md` (28 action cards) for candidate definitions or data, never a checker.
 
@@ -72,7 +72,7 @@ Rules that are not negotiable (they are the reason this file exists):
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-393 | `None` | 0 min | the queue length in data/work-orders.json drops, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal |
+| WO-421 | `None` | 0 min | the queue length in data/work-orders.json drops, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal |
 
 ## A. Upgrade provenance: weak -> strict (7)
 
@@ -86,7 +86,7 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-099 | `ROW-2026-0134/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
 | WO-100 | `ROW-2026-0148/DERIVED-01` | 30 min | the same command still exits 0, and python tools/provenance_selftest.py . && python tools/feed_check.py feed . ../phy ../fal prints PROBLEMS 0 with th |
 
-## B. Artifact orders: answer unknown, acceptance declared (141)
+## B. Artifact orders: answer unknown, acceptance declared (169)
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
@@ -209,28 +209,56 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-217 | `ROW-2026-0470/A1-artifact` | 60 min | the acceptance predicate must hold: a decidable external-anchor relation with a certificate format and a proof of its trace-checking properties; other |
 | WO-218 | `ROW-2026-0471/A1-artifact` | 60 min | the acceptance predicate must hold: fixed two-layer coding specifications and proved computable upper and lower bounds for the transformation of M* an |
 | WO-219 | `ROW-2026-0472/A1-artifact` | 60 min | the acceptance predicate must hold: a width generalization for non-equivalence E and a quantifier-normal-form theorem for universal Q∈Π_m, with two-wa |
-| WO-220 | `ROW-2026-0217/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
-| WO-221 | `ROW-2026-0225/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
-| WO-222 | `ROW-2026-0226/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
-| WO-223 | `ROW-2026-0214/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
-| WO-224 | `ROW-2026-0215/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
-| WO-225 | `ROW-2026-0216/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
-| WO-376 | `ROW-2026-0224/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-377 | `ROW-2026-0229/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-378 | `ROW-2026-0230/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-379 | `ROW-2026-0232/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-380 | `ROW-2026-0233/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-381 | `ROW-2026-0234/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-382 | `ROW-2026-0236/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-383 | `ROW-2026-0237/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-384 | `ROW-2026-0238/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-385 | `ROW-2026-0239/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-386 | `ROW-2026-0240/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-387 | `ROW-2026-0241/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-388 | `ROW-2026-0242/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
-| WO-389 | `ROW-2026-0246/A1-artifact` | 120 min | the acceptance predicate must hold: a written proof establishing the claimed state bound (with explicit definition, update algorithm, and accounting i |
-| WO-390 | `ROW-2026-0247/A1-artifact` | 120 min | the acceptance predicate must hold: a proof of an improved bound for the unknown-p case (or a matching lower bound proving the worst-case substitution |
-| WO-391 | `ROW-2026-0248/A1-artifact` | 120 min | the acceptance predicate must hold: a proof establishing decidability with an explicit procedure on finite lattices, or an undecidability proof; the s |
+| WO-220 | `ROW-2026-0473/A1-artifact` | 60 min | the acceptance predicate must hold: A proved classification of which named finite invariants (Q, W, or specified derived scalars/sets) converge and wh |
+| WO-221 | `ROW-2026-0474/A1-artifact` | 60 min | the acceptance predicate must hold: A definition-complete many-body fiber/Chambers-polynomial framework with a proved discriminant theorem (or a verif |
+| WO-222 | `ROW-2026-0475/A1-artifact` | 60 min | the acceptance predicate must hold: A rigorous definition of the degenerate variational Hodge structure for this spectral family with a proved corresp |
+| WO-223 | `ROW-2026-0476/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit period-ratio formula for the wall coordinate on a named flux/gap (with the 1/5, E=0 trial addressed),  |
+| WO-224 | `ROW-2026-0477/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit flux p/q and gap c with a proved birational equivalence Σ_c ≅ Legendre curve (or a proof that no such  |
+| WO-225 | `ROW-2026-0478/A1-artifact` | 60 min | the acceptance predicate must hold: A proof that W∞=σ(α) for a named irrational flux (every point approximated by wall points), or a verified point of |
+| WO-226 | `ROW-2026-0479/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit elementary closed form for the rotation number under a named irrational flux with a proof, or a theore |
+| WO-227 | `ROW-2026-0480/A1-artifact` | 60 min | the acceptance predicate must hold: A proved Ω(q log q) lower bound (or matching tight asymptotic) for the coefficient height under a named symbolic/i |
+| WO-228 | `ROW-2026-0481/A1-artifact` | 60 min | the acceptance predicate must hold: A reproducible archive of the systematic q≤30 acceptance run under Appendix F.3, or an adjudicated mechanism repor |
+| WO-229 | `ROW-2026-0482/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit isogeny (with degree/kernel and period relation) between a named higher-genus Σ_q and a finite-gap Lam |
+| WO-230 | `ROW-2026-0483/A1-artifact` | 60 min | the acceptance predicate must hold: A complete proof of Q''(0)<0 for all coprime p and q with 4/q via continued-fraction coefficient induction (or an  |
+| WO-231 | `ROW-2026-0484/A1-artifact` | 60 min | the acceptance predicate must hold: A general proof that the node coefficient Q''(0) has full degree φ(q)/2 over Q for all coprime p,q with 4/q, or an |
+| WO-232 | `ROW-2026-0485/A1-artifact` | 60 min | the acceptance predicate must hold: An exact exponent formula/classification for the plateau wings in terms of the lowest nonzero odd-order term, with |
+| WO-233 | `ROW-2026-0486/A1-artifact` | 60 min | the acceptance predicate must hold: A rigorous upper bound on the Hausdorff dimension of the irrational-flux limit wall set with quantitative height-g |
+| WO-234 | `ROW-2026-0487/A1-artifact` | 60 min | the acceptance predicate must hold: A proved CM/no-CM and Jacobian decomposition determination for the q=8 and q=12 quotient factors, with explicit in |
+| WO-235 | `ROW-2026-0488/A1-artifact` | 60 min | the acceptance predicate must hold: An exact determination of J(C3)(Q)_tors (4 or 12) via rational 3-torsion/3-division polynomial or 3-descent, with  |
+| WO-236 | `ROW-2026-0489/A1-artifact` | 60 min | the acceptance predicate must hold: Exact Mordell–Weil ranks for both q=4 elliptic quotients with rigorous 2-descent/L-function certificates or a veri |
+| WO-237 | `ROW-2026-0490/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit canonical symplectic basis transformation (with period matrix) for a named family q≥3 or q=4 factors,  |
+| WO-238 | `ROW-2026-0491/A1-artifact` | 60 min | the acceptance predicate must hold: Exact rational Igusa/Clebsch invariants for q=3 (with reproducible exact arithmetic) and a proved CM criterion for |
+| WO-239 | `ROW-2026-0492/A1-artifact` | 60 min | the acceptance predicate must hold: An explicit local residue/period relation between original and normalized curves at the 4/q node, with proof and a |
+| WO-240 | `ROW-2026-0493/A1-artifact` | 60 min | the acceptance predicate must hold: A general proof that the coefficient field of Q^(1) is K with stabilizer exactly {1,q−1}, or an explicit q>22 with |
+| WO-241 | `ROW-2026-0494/A1-artifact` | 60 min | the acceptance predicate must hold: A proof that S is squarefree for all coprime p and q≡2 mod4, or an explicit q,p with a multiple root of S and the  |
+| WO-242 | `ROW-2026-0495/A1-artifact` | 60 min | the acceptance predicate must hold: A proved non-squareness criterion for the normalized discriminant when 4/q and/or an explicit square-class formula |
+| WO-243 | `ROW-2026-0496/A1-artifact` | 60 min | the acceptance predicate must hold: A unified ℓ-adic valuation formula for disc(Q) classified by prime factors of q (or a verified counterexample to a |
+| WO-244 | `ROW-2026-0497/A1-artifact` | 60 min | the acceptance predicate must hold: A general proof of M_q, M_R and L_q for all coprime p,q via discriminant/critical-value/Galois covariance methods, |
+| WO-245 | `ROW-2026-0498/A1-artifact` | 60 min | the acceptance predicate must hold: A general construction/proof of a single flip for 4/q (and the remaining L_q proof for q≡2 mod4) yielding the full |
+| WO-246 | `ROW-2026-0499/A1-artifact` | 60 min | the acceptance predicate must hold: A proof that n_q^{in}=0 for all coprime p,q (condition M), or a first counterexample q,p with an internal critical |
+| WO-247 | `ROW-2026-0500/A1-artifact` | 60 min | the acceptance predicate must hold: A proved labeled-wall-point mass-vector convergence to the Part B gap-label limit measure (or a verified counterex |
+| WO-248 | `ROW-2026-0217/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
+| WO-249 | `ROW-2026-0225/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
+| WO-250 | `ROW-2026-0226/A1-artifact` | 75 min | the acceptance predicate must hold: the artifact is the constructed object plus a check script carrying one check per clause of the cell receipt; acce |
+| WO-251 | `ROW-2026-0214/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
+| WO-252 | `ROW-2026-0215/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
+| WO-253 | `ROW-2026-0216/A1-artifact` | 90 min | the acceptance predicate must hold: the artifact is a Lean 4 development that instantiates the cell theorem and `lake build` exits 0 with no `sorry` i |
+| WO-404 | `ROW-2026-0224/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-405 | `ROW-2026-0229/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-406 | `ROW-2026-0230/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-407 | `ROW-2026-0232/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-408 | `ROW-2026-0233/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-409 | `ROW-2026-0234/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-410 | `ROW-2026-0236/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-411 | `ROW-2026-0237/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-412 | `ROW-2026-0238/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-413 | `ROW-2026-0239/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-414 | `ROW-2026-0240/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-415 | `ROW-2026-0241/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-416 | `ROW-2026-0242/A1-artifact` | 120 min | the acceptance predicate must hold: the artifact is a written proof of exactly the statement this row registers, every external theorem cited by locat |
+| WO-417 | `ROW-2026-0246/A1-artifact` | 120 min | the acceptance predicate must hold: a written proof establishing the claimed state bound (with explicit definition, update algorithm, and accounting i |
+| WO-418 | `ROW-2026-0247/A1-artifact` | 120 min | the acceptance predicate must hold: a proof of an improved bound for the unknown-p case (or a matching lower bound proving the worst-case substitution |
+| WO-419 | `ROW-2026-0248/A1-artifact` | 120 min | the acceptance predicate must hold: a proof establishing decidability with an explicit procedure on finite lattices, or an undecidability proof; the s |
 
 ## E. External index, S1: state the target (no proof yet) (51)
 
@@ -292,157 +320,157 @@ Rules that are not negotiable (they are the reason this file exists):
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-226 | `EXT-FC-0001` | 90 min | python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-227 | `EXT-FC-0002` | 90 min | python tools/lean_stage_check.py EXT-FC-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-228 | `EXT-FC-0003` | 90 min | python tools/lean_stage_check.py EXT-FC-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-229 | `EXT-FC-0004` | 90 min | python tools/lean_stage_check.py EXT-FC-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-230 | `EXT-FC-0005` | 90 min | python tools/lean_stage_check.py EXT-FC-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-231 | `EXT-FC-0006` | 90 min | python tools/lean_stage_check.py EXT-FC-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-232 | `EXT-FC-0007` | 90 min | python tools/lean_stage_check.py EXT-FC-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-233 | `EXT-FC-0008` | 90 min | python tools/lean_stage_check.py EXT-FC-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-234 | `EXT-FC-0009` | 90 min | python tools/lean_stage_check.py EXT-FC-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-235 | `EXT-FC-0010` | 90 min | python tools/lean_stage_check.py EXT-FC-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-236 | `EXT-FC-0011` | 90 min | python tools/lean_stage_check.py EXT-FC-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-237 | `EXT-FC-0012` | 90 min | python tools/lean_stage_check.py EXT-FC-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-238 | `EXT-FC-0013` | 90 min | python tools/lean_stage_check.py EXT-FC-0013 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-239 | `EXT-FC-0014` | 90 min | python tools/lean_stage_check.py EXT-FC-0014 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-240 | `EXT-FC-0015` | 90 min | python tools/lean_stage_check.py EXT-FC-0015 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-241 | `EXT-FC-0016` | 90 min | python tools/lean_stage_check.py EXT-FC-0016 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-242 | `EXT-FC-0017` | 90 min | python tools/lean_stage_check.py EXT-FC-0017 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-243 | `EXT-FC-0018` | 90 min | python tools/lean_stage_check.py EXT-FC-0018 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-244 | `EXT-FC-0019` | 90 min | python tools/lean_stage_check.py EXT-FC-0019 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-245 | `EXT-FC-0020` | 90 min | python tools/lean_stage_check.py EXT-FC-0020 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-246 | `EXT-FC-0021` | 90 min | python tools/lean_stage_check.py EXT-FC-0021 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-247 | `EXT-FC-0022` | 90 min | python tools/lean_stage_check.py EXT-FC-0022 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-248 | `EXT-FC-0023` | 90 min | python tools/lean_stage_check.py EXT-FC-0023 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-249 | `EXT-FC-0024` | 90 min | python tools/lean_stage_check.py EXT-FC-0024 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-250 | `EXT-FC-0025` | 90 min | python tools/lean_stage_check.py EXT-FC-0025 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-251 | `EXT-FC-0026` | 90 min | python tools/lean_stage_check.py EXT-FC-0026 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-252 | `EXT-FC-0027` | 90 min | python tools/lean_stage_check.py EXT-FC-0027 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-253 | `EXT-FC-0028` | 90 min | python tools/lean_stage_check.py EXT-FC-0028 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-254 | `EXT-FC-0029` | 90 min | python tools/lean_stage_check.py EXT-FC-0029 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-255 | `EXT-FC-0030` | 90 min | python tools/lean_stage_check.py EXT-FC-0030 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-256 | `EXT-FC-0031` | 90 min | python tools/lean_stage_check.py EXT-FC-0031 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-257 | `EXT-FC-0032` | 90 min | python tools/lean_stage_check.py EXT-FC-0032 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-258 | `EXT-FC-0033` | 90 min | python tools/lean_stage_check.py EXT-FC-0033 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-259 | `EXT-FC-0034` | 90 min | python tools/lean_stage_check.py EXT-FC-0034 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-260 | `EXT-FC-0035` | 90 min | python tools/lean_stage_check.py EXT-FC-0035 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-261 | `EXT-FC-0036` | 90 min | python tools/lean_stage_check.py EXT-FC-0036 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-262 | `EXT-FC-0037` | 90 min | python tools/lean_stage_check.py EXT-FC-0037 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-263 | `EXT-FC-0038` | 90 min | python tools/lean_stage_check.py EXT-FC-0038 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-264 | `EXT-FC-0039` | 90 min | python tools/lean_stage_check.py EXT-FC-0039 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-265 | `EXT-FC-0040` | 90 min | python tools/lean_stage_check.py EXT-FC-0040 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-266 | `EXT-FC-0041` | 90 min | python tools/lean_stage_check.py EXT-FC-0041 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-267 | `EXT-FC-0042` | 90 min | python tools/lean_stage_check.py EXT-FC-0042 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-268 | `EXT-FC-0043` | 90 min | python tools/lean_stage_check.py EXT-FC-0043 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-269 | `EXT-FC-0044` | 90 min | python tools/lean_stage_check.py EXT-FC-0044 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-270 | `EXT-FC-0045` | 90 min | python tools/lean_stage_check.py EXT-FC-0045 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-271 | `EXT-FC-0046` | 90 min | python tools/lean_stage_check.py EXT-FC-0046 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-272 | `EXT-FC-0047` | 90 min | python tools/lean_stage_check.py EXT-FC-0047 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-273 | `EXT-FC-0048` | 90 min | python tools/lean_stage_check.py EXT-FC-0048 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-274 | `EXT-FC-0049` | 90 min | python tools/lean_stage_check.py EXT-FC-0049 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-275 | `EXT-FC-0050` | 90 min | python tools/lean_stage_check.py EXT-FC-0050 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-276 | `EXT-FC-0051` | 90 min | python tools/lean_stage_check.py EXT-FC-0051 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-277 | `EXT-FC-0052` | 90 min | python tools/lean_stage_check.py EXT-FC-0052 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-278 | `EXT-FC-0053` | 90 min | python tools/lean_stage_check.py EXT-FC-0053 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-279 | `EXT-FC-0054` | 90 min | python tools/lean_stage_check.py EXT-FC-0054 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-280 | `EXT-FC-0055` | 90 min | python tools/lean_stage_check.py EXT-FC-0055 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-281 | `EXT-FC-0056` | 90 min | python tools/lean_stage_check.py EXT-FC-0056 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-282 | `EXT-FC-0057` | 90 min | python tools/lean_stage_check.py EXT-FC-0057 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-283 | `EXT-FC-0058` | 90 min | python tools/lean_stage_check.py EXT-FC-0058 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-284 | `EXT-FC-0059` | 90 min | python tools/lean_stage_check.py EXT-FC-0059 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-285 | `EXT-FC-0060` | 90 min | python tools/lean_stage_check.py EXT-FC-0060 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-286 | `EXT-FC-0061` | 90 min | python tools/lean_stage_check.py EXT-FC-0061 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-287 | `EXT-FC-0062` | 90 min | python tools/lean_stage_check.py EXT-FC-0062 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-288 | `EXT-FC-0063` | 90 min | python tools/lean_stage_check.py EXT-FC-0063 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-289 | `EXT-FC-0064` | 90 min | python tools/lean_stage_check.py EXT-FC-0064 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-290 | `EXT-FC-0065` | 90 min | python tools/lean_stage_check.py EXT-FC-0065 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-291 | `EXT-FC-0066` | 90 min | python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-292 | `EXT-FC-0067` | 90 min | python tools/lean_stage_check.py EXT-FC-0067 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-293 | `EXT-FC-0068` | 90 min | python tools/lean_stage_check.py EXT-FC-0068 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-294 | `EXT-FC-0069` | 90 min | python tools/lean_stage_check.py EXT-FC-0069 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-295 | `EXT-FC-0070` | 90 min | python tools/lean_stage_check.py EXT-FC-0070 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-296 | `EXT-FC-0071` | 90 min | python tools/lean_stage_check.py EXT-FC-0071 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-297 | `EXT-FC-0072` | 90 min | python tools/lean_stage_check.py EXT-FC-0072 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-298 | `EXT-FC-0073` | 90 min | python tools/lean_stage_check.py EXT-FC-0073 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-299 | `EXT-FC-0074` | 90 min | python tools/lean_stage_check.py EXT-FC-0074 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-300 | `EXT-FC-0075` | 90 min | python tools/lean_stage_check.py EXT-FC-0075 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-301 | `EXT-FC-0076` | 90 min | python tools/lean_stage_check.py EXT-FC-0076 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-302 | `EXT-FC-0077` | 90 min | python tools/lean_stage_check.py EXT-FC-0077 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-303 | `EXT-FC-0078` | 90 min | python tools/lean_stage_check.py EXT-FC-0078 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-304 | `EXT-FC-0079` | 90 min | python tools/lean_stage_check.py EXT-FC-0079 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-305 | `EXT-FC-0080` | 90 min | python tools/lean_stage_check.py EXT-FC-0080 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-306 | `EXT-FC-0081` | 90 min | python tools/lean_stage_check.py EXT-FC-0081 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-307 | `EXT-FC-0082` | 90 min | python tools/lean_stage_check.py EXT-FC-0082 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-308 | `EXT-FC-0083` | 90 min | python tools/lean_stage_check.py EXT-FC-0083 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-309 | `EXT-FC-0084` | 90 min | python tools/lean_stage_check.py EXT-FC-0084 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-310 | `EXT-FC-0085` | 90 min | python tools/lean_stage_check.py EXT-FC-0085 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-311 | `EXT-FC-0086` | 90 min | python tools/lean_stage_check.py EXT-FC-0086 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-312 | `EXT-FC-0087` | 90 min | python tools/lean_stage_check.py EXT-FC-0087 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-313 | `EXT-FC-0088` | 90 min | python tools/lean_stage_check.py EXT-FC-0088 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-314 | `EXT-FC-0089` | 90 min | python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-315 | `EXT-FC-0090` | 90 min | python tools/lean_stage_check.py EXT-FC-0090 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-316 | `EXT-FC-0091` | 90 min | python tools/lean_stage_check.py EXT-FC-0091 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-317 | `EXT-FC-0092` | 90 min | python tools/lean_stage_check.py EXT-FC-0092 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-318 | `EXT-FC-0093` | 90 min | python tools/lean_stage_check.py EXT-FC-0093 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-319 | `EXT-FC-0094` | 90 min | python tools/lean_stage_check.py EXT-FC-0094 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-320 | `EXT-FC-0095` | 90 min | python tools/lean_stage_check.py EXT-FC-0095 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-321 | `EXT-FC-0096` | 90 min | python tools/lean_stage_check.py EXT-FC-0096 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-322 | `EXT-FC-0097` | 90 min | python tools/lean_stage_check.py EXT-FC-0097 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-323 | `EXT-FC-0098` | 90 min | python tools/lean_stage_check.py EXT-FC-0098 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-324 | `EXT-FC-0099` | 90 min | python tools/lean_stage_check.py EXT-FC-0099 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-325 | `EXT-FC-0100` | 90 min | python tools/lean_stage_check.py EXT-FC-0100 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-326 | `EXT-OEIS-0001` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-327 | `EXT-OEIS-0002` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-328 | `EXT-OEIS-0003` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-329 | `EXT-OEIS-0004` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-330 | `EXT-OEIS-0005` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-331 | `EXT-OEIS-0006` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-332 | `EXT-OEIS-0007` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-333 | `EXT-OEIS-0008` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-334 | `EXT-OEIS-0009` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-335 | `EXT-OEIS-0010` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-336 | `EXT-OEIS-0011` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-337 | `EXT-OEIS-0012` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-338 | `EXT-OEIS-0013` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0013 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-339 | `EXT-OEIS-0014` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0014 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-340 | `EXT-OEIS-0015` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0015 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-341 | `EXT-OEIS-0016` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0016 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-342 | `EXT-OEIS-0017` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0017 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-343 | `EXT-OEIS-0018` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0018 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-344 | `EXT-OEIS-0019` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0019 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-345 | `EXT-OEIS-0020` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0020 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-346 | `EXT-OEIS-0021` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0021 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-347 | `EXT-OEIS-0022` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0022 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-348 | `EXT-OEIS-0023` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0023 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-349 | `EXT-OEIS-0024` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0024 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-350 | `EXT-OEIS-0025` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0025 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-351 | `EXT-OEIS-0026` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0026 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-352 | `EXT-OEIS-0027` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0027 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-353 | `EXT-OEIS-0028` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0028 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-354 | `EXT-OEIS-0029` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0029 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-355 | `EXT-OEIS-0030` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0030 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-356 | `EXT-OEIS-0031` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0031 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-357 | `EXT-OEIS-0032` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0032 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-358 | `EXT-OEIS-0033` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0033 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-359 | `EXT-OEIS-0034` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0034 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-360 | `EXT-OEIS-0035` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0035 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-361 | `EXT-OEIS-0036` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0036 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-362 | `EXT-OEIS-0037` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0037 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-363 | `EXT-OEIS-0038` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0038 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-364 | `EXT-OEIS-0039` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0039 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-365 | `EXT-OEIS-0040` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0040 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-366 | `EXT-OEIS-0041` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0041 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-367 | `EXT-OEIS-0042` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0042 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-368 | `EXT-OEIS-0043` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0043 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-369 | `EXT-OEIS-0044` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0044 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-370 | `EXT-OEIS-0045` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0045 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-371 | `EXT-OEIS-0046` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0046 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-372 | `EXT-OEIS-0047` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0047 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-373 | `EXT-OEIS-0048` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0048 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-374 | `EXT-OEIS-0049` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0049 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-375 | `EXT-OEIS-0050` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0050 <submission_dir> --root .  # exit 0 only on CLOSED |
-| WO-392 | `EXT-OEIS-0108-L1` | 120 min | python tools/lean_stage_check.py EXT-OEIS-0108-L1 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-254 | `EXT-FC-0001` | 90 min | python tools/lean_stage_check.py EXT-FC-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-255 | `EXT-FC-0002` | 90 min | python tools/lean_stage_check.py EXT-FC-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-256 | `EXT-FC-0003` | 90 min | python tools/lean_stage_check.py EXT-FC-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-257 | `EXT-FC-0004` | 90 min | python tools/lean_stage_check.py EXT-FC-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-258 | `EXT-FC-0005` | 90 min | python tools/lean_stage_check.py EXT-FC-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-259 | `EXT-FC-0006` | 90 min | python tools/lean_stage_check.py EXT-FC-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-260 | `EXT-FC-0007` | 90 min | python tools/lean_stage_check.py EXT-FC-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-261 | `EXT-FC-0008` | 90 min | python tools/lean_stage_check.py EXT-FC-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-262 | `EXT-FC-0009` | 90 min | python tools/lean_stage_check.py EXT-FC-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-263 | `EXT-FC-0010` | 90 min | python tools/lean_stage_check.py EXT-FC-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-264 | `EXT-FC-0011` | 90 min | python tools/lean_stage_check.py EXT-FC-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-265 | `EXT-FC-0012` | 90 min | python tools/lean_stage_check.py EXT-FC-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-266 | `EXT-FC-0013` | 90 min | python tools/lean_stage_check.py EXT-FC-0013 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-267 | `EXT-FC-0014` | 90 min | python tools/lean_stage_check.py EXT-FC-0014 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-268 | `EXT-FC-0015` | 90 min | python tools/lean_stage_check.py EXT-FC-0015 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-269 | `EXT-FC-0016` | 90 min | python tools/lean_stage_check.py EXT-FC-0016 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-270 | `EXT-FC-0017` | 90 min | python tools/lean_stage_check.py EXT-FC-0017 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-271 | `EXT-FC-0018` | 90 min | python tools/lean_stage_check.py EXT-FC-0018 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-272 | `EXT-FC-0019` | 90 min | python tools/lean_stage_check.py EXT-FC-0019 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-273 | `EXT-FC-0020` | 90 min | python tools/lean_stage_check.py EXT-FC-0020 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-274 | `EXT-FC-0021` | 90 min | python tools/lean_stage_check.py EXT-FC-0021 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-275 | `EXT-FC-0022` | 90 min | python tools/lean_stage_check.py EXT-FC-0022 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-276 | `EXT-FC-0023` | 90 min | python tools/lean_stage_check.py EXT-FC-0023 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-277 | `EXT-FC-0024` | 90 min | python tools/lean_stage_check.py EXT-FC-0024 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-278 | `EXT-FC-0025` | 90 min | python tools/lean_stage_check.py EXT-FC-0025 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-279 | `EXT-FC-0026` | 90 min | python tools/lean_stage_check.py EXT-FC-0026 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-280 | `EXT-FC-0027` | 90 min | python tools/lean_stage_check.py EXT-FC-0027 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-281 | `EXT-FC-0028` | 90 min | python tools/lean_stage_check.py EXT-FC-0028 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-282 | `EXT-FC-0029` | 90 min | python tools/lean_stage_check.py EXT-FC-0029 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-283 | `EXT-FC-0030` | 90 min | python tools/lean_stage_check.py EXT-FC-0030 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-284 | `EXT-FC-0031` | 90 min | python tools/lean_stage_check.py EXT-FC-0031 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-285 | `EXT-FC-0032` | 90 min | python tools/lean_stage_check.py EXT-FC-0032 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-286 | `EXT-FC-0033` | 90 min | python tools/lean_stage_check.py EXT-FC-0033 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-287 | `EXT-FC-0034` | 90 min | python tools/lean_stage_check.py EXT-FC-0034 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-288 | `EXT-FC-0035` | 90 min | python tools/lean_stage_check.py EXT-FC-0035 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-289 | `EXT-FC-0036` | 90 min | python tools/lean_stage_check.py EXT-FC-0036 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-290 | `EXT-FC-0037` | 90 min | python tools/lean_stage_check.py EXT-FC-0037 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-291 | `EXT-FC-0038` | 90 min | python tools/lean_stage_check.py EXT-FC-0038 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-292 | `EXT-FC-0039` | 90 min | python tools/lean_stage_check.py EXT-FC-0039 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-293 | `EXT-FC-0040` | 90 min | python tools/lean_stage_check.py EXT-FC-0040 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-294 | `EXT-FC-0041` | 90 min | python tools/lean_stage_check.py EXT-FC-0041 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-295 | `EXT-FC-0042` | 90 min | python tools/lean_stage_check.py EXT-FC-0042 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-296 | `EXT-FC-0043` | 90 min | python tools/lean_stage_check.py EXT-FC-0043 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-297 | `EXT-FC-0044` | 90 min | python tools/lean_stage_check.py EXT-FC-0044 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-298 | `EXT-FC-0045` | 90 min | python tools/lean_stage_check.py EXT-FC-0045 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-299 | `EXT-FC-0046` | 90 min | python tools/lean_stage_check.py EXT-FC-0046 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-300 | `EXT-FC-0047` | 90 min | python tools/lean_stage_check.py EXT-FC-0047 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-301 | `EXT-FC-0048` | 90 min | python tools/lean_stage_check.py EXT-FC-0048 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-302 | `EXT-FC-0049` | 90 min | python tools/lean_stage_check.py EXT-FC-0049 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-303 | `EXT-FC-0050` | 90 min | python tools/lean_stage_check.py EXT-FC-0050 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-304 | `EXT-FC-0051` | 90 min | python tools/lean_stage_check.py EXT-FC-0051 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-305 | `EXT-FC-0052` | 90 min | python tools/lean_stage_check.py EXT-FC-0052 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-306 | `EXT-FC-0053` | 90 min | python tools/lean_stage_check.py EXT-FC-0053 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-307 | `EXT-FC-0054` | 90 min | python tools/lean_stage_check.py EXT-FC-0054 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-308 | `EXT-FC-0055` | 90 min | python tools/lean_stage_check.py EXT-FC-0055 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-309 | `EXT-FC-0056` | 90 min | python tools/lean_stage_check.py EXT-FC-0056 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-310 | `EXT-FC-0057` | 90 min | python tools/lean_stage_check.py EXT-FC-0057 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-311 | `EXT-FC-0058` | 90 min | python tools/lean_stage_check.py EXT-FC-0058 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-312 | `EXT-FC-0059` | 90 min | python tools/lean_stage_check.py EXT-FC-0059 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-313 | `EXT-FC-0060` | 90 min | python tools/lean_stage_check.py EXT-FC-0060 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-314 | `EXT-FC-0061` | 90 min | python tools/lean_stage_check.py EXT-FC-0061 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-315 | `EXT-FC-0062` | 90 min | python tools/lean_stage_check.py EXT-FC-0062 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-316 | `EXT-FC-0063` | 90 min | python tools/lean_stage_check.py EXT-FC-0063 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-317 | `EXT-FC-0064` | 90 min | python tools/lean_stage_check.py EXT-FC-0064 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-318 | `EXT-FC-0065` | 90 min | python tools/lean_stage_check.py EXT-FC-0065 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-319 | `EXT-FC-0066` | 90 min | python tools/lean_stage_check.py EXT-FC-0066 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-320 | `EXT-FC-0067` | 90 min | python tools/lean_stage_check.py EXT-FC-0067 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-321 | `EXT-FC-0068` | 90 min | python tools/lean_stage_check.py EXT-FC-0068 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-322 | `EXT-FC-0069` | 90 min | python tools/lean_stage_check.py EXT-FC-0069 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-323 | `EXT-FC-0070` | 90 min | python tools/lean_stage_check.py EXT-FC-0070 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-324 | `EXT-FC-0071` | 90 min | python tools/lean_stage_check.py EXT-FC-0071 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-325 | `EXT-FC-0072` | 90 min | python tools/lean_stage_check.py EXT-FC-0072 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-326 | `EXT-FC-0073` | 90 min | python tools/lean_stage_check.py EXT-FC-0073 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-327 | `EXT-FC-0074` | 90 min | python tools/lean_stage_check.py EXT-FC-0074 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-328 | `EXT-FC-0075` | 90 min | python tools/lean_stage_check.py EXT-FC-0075 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-329 | `EXT-FC-0076` | 90 min | python tools/lean_stage_check.py EXT-FC-0076 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-330 | `EXT-FC-0077` | 90 min | python tools/lean_stage_check.py EXT-FC-0077 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-331 | `EXT-FC-0078` | 90 min | python tools/lean_stage_check.py EXT-FC-0078 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-332 | `EXT-FC-0079` | 90 min | python tools/lean_stage_check.py EXT-FC-0079 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-333 | `EXT-FC-0080` | 90 min | python tools/lean_stage_check.py EXT-FC-0080 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-334 | `EXT-FC-0081` | 90 min | python tools/lean_stage_check.py EXT-FC-0081 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-335 | `EXT-FC-0082` | 90 min | python tools/lean_stage_check.py EXT-FC-0082 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-336 | `EXT-FC-0083` | 90 min | python tools/lean_stage_check.py EXT-FC-0083 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-337 | `EXT-FC-0084` | 90 min | python tools/lean_stage_check.py EXT-FC-0084 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-338 | `EXT-FC-0085` | 90 min | python tools/lean_stage_check.py EXT-FC-0085 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-339 | `EXT-FC-0086` | 90 min | python tools/lean_stage_check.py EXT-FC-0086 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-340 | `EXT-FC-0087` | 90 min | python tools/lean_stage_check.py EXT-FC-0087 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-341 | `EXT-FC-0088` | 90 min | python tools/lean_stage_check.py EXT-FC-0088 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-342 | `EXT-FC-0089` | 90 min | python tools/lean_stage_check.py EXT-FC-0089 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-343 | `EXT-FC-0090` | 90 min | python tools/lean_stage_check.py EXT-FC-0090 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-344 | `EXT-FC-0091` | 90 min | python tools/lean_stage_check.py EXT-FC-0091 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-345 | `EXT-FC-0092` | 90 min | python tools/lean_stage_check.py EXT-FC-0092 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-346 | `EXT-FC-0093` | 90 min | python tools/lean_stage_check.py EXT-FC-0093 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-347 | `EXT-FC-0094` | 90 min | python tools/lean_stage_check.py EXT-FC-0094 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-348 | `EXT-FC-0095` | 90 min | python tools/lean_stage_check.py EXT-FC-0095 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-349 | `EXT-FC-0096` | 90 min | python tools/lean_stage_check.py EXT-FC-0096 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-350 | `EXT-FC-0097` | 90 min | python tools/lean_stage_check.py EXT-FC-0097 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-351 | `EXT-FC-0098` | 90 min | python tools/lean_stage_check.py EXT-FC-0098 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-352 | `EXT-FC-0099` | 90 min | python tools/lean_stage_check.py EXT-FC-0099 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-353 | `EXT-FC-0100` | 90 min | python tools/lean_stage_check.py EXT-FC-0100 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-354 | `EXT-OEIS-0001` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0001 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-355 | `EXT-OEIS-0002` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0002 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-356 | `EXT-OEIS-0003` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0003 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-357 | `EXT-OEIS-0004` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0004 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-358 | `EXT-OEIS-0005` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0005 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-359 | `EXT-OEIS-0006` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0006 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-360 | `EXT-OEIS-0007` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0007 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-361 | `EXT-OEIS-0008` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0008 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-362 | `EXT-OEIS-0009` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0009 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-363 | `EXT-OEIS-0010` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0010 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-364 | `EXT-OEIS-0011` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0011 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-365 | `EXT-OEIS-0012` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0012 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-366 | `EXT-OEIS-0013` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0013 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-367 | `EXT-OEIS-0014` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0014 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-368 | `EXT-OEIS-0015` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0015 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-369 | `EXT-OEIS-0016` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0016 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-370 | `EXT-OEIS-0017` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0017 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-371 | `EXT-OEIS-0018` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0018 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-372 | `EXT-OEIS-0019` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0019 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-373 | `EXT-OEIS-0020` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0020 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-374 | `EXT-OEIS-0021` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0021 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-375 | `EXT-OEIS-0022` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0022 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-376 | `EXT-OEIS-0023` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0023 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-377 | `EXT-OEIS-0024` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0024 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-378 | `EXT-OEIS-0025` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0025 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-379 | `EXT-OEIS-0026` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0026 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-380 | `EXT-OEIS-0027` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0027 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-381 | `EXT-OEIS-0028` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0028 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-382 | `EXT-OEIS-0029` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0029 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-383 | `EXT-OEIS-0030` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0030 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-384 | `EXT-OEIS-0031` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0031 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-385 | `EXT-OEIS-0032` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0032 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-386 | `EXT-OEIS-0033` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0033 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-387 | `EXT-OEIS-0034` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0034 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-388 | `EXT-OEIS-0035` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0035 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-389 | `EXT-OEIS-0036` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0036 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-390 | `EXT-OEIS-0037` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0037 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-391 | `EXT-OEIS-0038` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0038 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-392 | `EXT-OEIS-0039` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0039 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-393 | `EXT-OEIS-0040` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0040 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-394 | `EXT-OEIS-0041` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0041 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-395 | `EXT-OEIS-0042` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0042 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-396 | `EXT-OEIS-0043` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0043 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-397 | `EXT-OEIS-0044` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0044 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-398 | `EXT-OEIS-0045` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0045 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-399 | `EXT-OEIS-0046` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0046 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-400 | `EXT-OEIS-0047` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0047 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-401 | `EXT-OEIS-0048` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0048 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-402 | `EXT-OEIS-0049` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0049 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-403 | `EXT-OEIS-0050` | 90 min | python tools/lean_stage_check.py EXT-OEIS-0050 <submission_dir> --root .  # exit 0 only on CLOSED |
+| WO-420 | `EXT-OEIS-0108-L1` | 120 min | python tools/lean_stage_check.py EXT-OEIS-0108-L1 <submission_dir> --root .  # exit 0 only on CLOSED |
 
 DeepMind Formal Conjectures S2 orders (`EXT-FC-*`): 100 — full list in `external-deepmind/INDEX.md`, cards in `external-deepmind/cards.json`.
 

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0480",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-08: Exact algebraic-verification complexity threshold and Omega(q log q) coefficient height",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "B 卷 §11.2 第四条边界：精确代数验证复杂度阈值的存在由判别式高度的 exp(O(q log q)) 控制，但精确数值阈值依赖符号算法、整基表示与乘法模型；系数高度是否达到下界 Ω(q log q) 超出本文证据范围。",
+    "statement_en": "Paper B §11.2 fourth boundary: existence of the exact-verification complexity threshold is controlled by exp(O(q log q)) of the discriminant height, but the precise numerical threshold depends on the symbolic algorithm, integral-basis representation and multiplication model; whether the coefficient-height asymptotic reaches Ω(q log q) is outside the paper's evidence range.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"of the coefficient height (whether Ω(q log q) is reached) is outside the evidence range of\"",
+    "source_quote": "of the coefficient height (whether Ω(q log q) is reached) is outside the evidence range of",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"of the coefficient height (whether Ω(q log q) is reached) is outside the evidence range of\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-02.pdf",
+    "volume_pdf_sha256": "bae3824115e737f226d22b49fec16eab95682d770a6889a57fbed9bc1f1fc57c",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "B",
+      "cell": "QSW-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "B 卷 §11.2 第四条边界：精确代数验证复杂度阈值的存在由判别式高度的 exp(O(q log q)) 控制，但精确数值阈值依赖符号算法、整基表示与乘法模型；系数高度是否达到下界 Ω(q log q) 超出本文证据范围。",
+    "statement_en": "Paper B §11.2 fourth boundary: existence of the exact-verification complexity threshold is controlled by exp(O(q log q)) of the discriminant height, but the precise numerical threshold depends on the symbolic algorithm, integral-basis representation and multiplication model; whether the coefficient-height asymptotic reaches Ω(q log q) is outside the paper's evidence range.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"of the coefficient height (whether Ω(q log q) is reached) is outside the evidence range of\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-08 @d560aa5c; text track ATT-02",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-08: 精确代数验证复杂度阈值与系数高度 Ω(q log q)",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proved Ω(q log q) lower bound (or matching tight asymptotic) for the coefficient height under a named symbolic/integral-basis model, or a verified counterexample/improved upper bound locating the threshold.",
+      "acceptance_sha256": "a08241650a3c84cf41f3c2ec3caf89007a0c45669118eaca6dd7868ed4cae4fc",
+      "material_debt": true,
+      "missing": [
+        "no sharp asymptotic location of the coefficient-height/complexity threshold"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-02.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "of the coefficient height (whether Ω(q log q) is reached) is outside the evidence range of",
+          "sha256": "ea7e17a7de9bc2dc79665c85f42e8a1b9eb91c5bf767ba296319f65aac945344"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-08 at ATT-02:d560aa5c; routed mathematics; material debt: true (missing no sharp asymptotic location of the coefficient-height/complexity threshold)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0488",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-16: Rational 3-torsion and |J(C3)(Q)_tors| (4 or 12)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "E 卷 §9.2 开放问题 E-O2：定理 E.9 留下 |J(C3)(Q)_tors|=4 或 12 的二选一；判定有理 3-挠元是否存在，等价于检查 3-除法多项式模 3 是否有有理零点，或对 J 做 3-下降。若存在则挠群为 Z/2×Z/6，否则为 (Z/2)^2。",
+    "statement_en": "Paper E §9.2 Open problem E-O2: Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=4 or 12; deciding whether a rational 3-torsion exists is equivalent to checking whether a 3-division polynomial has rational zeros mod 3, or performing a 3-descent on J. If it exists torsion is Z/2×Z/6, otherwise (Z/2)^2.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-05.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Open Question E-O2 (3-Scratch). Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=\"",
+    "source_quote": "Open Question E-O2 (3-Scratch). Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-05.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Open Question E-O2 (3-Scratch). Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-05.pdf",
+    "volume_pdf_sha256": "a18b355a044ec0f77c6cffadc773bceeaa03f5203d8fe6d06a22c0d81ed2ea55",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "E",
+      "cell": "QSW-16"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "E 卷 §9.2 开放问题 E-O2：定理 E.9 留下 |J(C3)(Q)_tors|=4 或 12 的二选一；判定有理 3-挠元是否存在，等价于检查 3-除法多项式模 3 是否有有理零点，或对 J 做 3-下降。若存在则挠群为 Z/2×Z/6，否则为 (Z/2)^2。",
+    "statement_en": "Paper E §9.2 Open problem E-O2: Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=4 or 12; deciding whether a rational 3-torsion exists is equivalent to checking whether a 3-division polynomial has rational zeros mod 3, or performing a 3-descent on J. If it exists torsion is Z/2×Z/6, otherwise (Z/2)^2.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-05.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Open Question E-O2 (3-Scratch). Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-16 @d560aa5c; text track ATT-05",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-16: q=3 的 3-挠元与 |J(C3)(Q)_tors| 是 4 还是 12",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An exact determination of J(C3)(Q)_tors (4 or 12) via rational 3-torsion/3-division polynomial or 3-descent, with reproducible certificate.",
+      "acceptance_sha256": "c501dca855d4e39dfe04986d27ba3c30e552533ec02e0a75c8a8e20b3f77e0e8",
+      "material_debt": true,
+      "missing": [
+        "no determination whether rational 3-torsion exists on J(C3)"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-05.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Open Question E-O2 (3-Scratch). Theorem E.9 leaves the alternative |J(C3)(Q)_tors|=",
+          "sha256": "eb214008f3baa829bc9357fd52f4a3e9d6c94cd72b319c4f62a10a40bcc3f6b1"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-16 at ATT-05:d560aa5c; routed mathematics; material debt: true (missing no determination whether rational 3-torsion exists on J(C3))."
+    }
+  ]
+}

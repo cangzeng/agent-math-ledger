@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0493",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-21: Full stabilizer in coefficient domain: coefficients of Q^(1) generate K",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "F 卷 §9.2 问题 9.1：证明一般 q 的 Q^(1) 各系数生成 K=Q(ζ_q)^+，即稳定子恰为 {1,q−1}；本文只证 Stab⊇{1,q−1} 并对 q≤22 精确验证等号，并提醒若出现额外稳定子则需改为例外 q 列表。",
+    "statement_en": "Paper F §9.2 Problem 9.1: prove that for general q the coefficients of Q^(1) generate K=Q(ζ_q)^+, i.e. the stabilizer is exactly {1,q−1}; the paper proves only Stab⊇{1,q−1} and verifies equality for q≤22, and notes a possible exception list if extra stabilizers appear.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.1 (Full Stabilizer in Coefficient Domain). For general q, prove that the\"",
+    "source_quote": "Problem 9.1 (Full Stabilizer in Coefficient Domain). For general q, prove that the",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.1 (Full Stabilizer in Coefficient Domain). For general q, prove that the\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-06.pdf",
+    "volume_pdf_sha256": "92fd5cab61e33da294460f968b44a1b794a0f4d288e731e28ee6ebfe64413308",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "F",
+      "cell": "QSW-21"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "F 卷 §9.2 问题 9.1：证明一般 q 的 Q^(1) 各系数生成 K=Q(ζ_q)^+，即稳定子恰为 {1,q−1}；本文只证 Stab⊇{1,q−1} 并对 q≤22 精确验证等号，并提醒若出现额外稳定子则需改为例外 q 列表。",
+    "statement_en": "Paper F §9.2 Problem 9.1: prove that for general q the coefficients of Q^(1) generate K=Q(ζ_q)^+, i.e. the stabilizer is exactly {1,q−1}; the paper proves only Stab⊇{1,q−1} and verifies equality for q≤22, and notes a possible exception list if extra stabilizers appear.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.1 (Full Stabilizer in Coefficient Domain). For general q, prove that the\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-21 @d560aa5c; text track ATT-06",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-21: 系数域完全稳定子：Q^(1) 的系数生成 K",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A general proof that the coefficient field of Q^(1) is K with stabilizer exactly {1,q−1}, or an explicit q>22 with an extra stabilizer and a corrected exception list.",
+      "acceptance_sha256": "7f0333e4fa28252a4756df7542ce90e41c2f5d027399e75af2a032488bf5be4e",
+      "material_debt": true,
+      "missing": [
+        "no general proof of the full stabilizer; only q≤22 checked"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 9.1 (Full Stabilizer in Coefficient Domain). For general q, prove that the",
+          "sha256": "8808256d1d3887a12760d93c0fc05166e50bc3ffc434c3166d630ddb00bff35e"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-21 at ATT-06:d560aa5c; routed mathematics; material debt: true (missing no general proof of the full stabilizer; only q≤22 checked)."
+    }
+  ]
+}

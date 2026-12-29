@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0494",
+  "object_registration": {
+    "class": "S",
+    "name": "QSW-22: Squarefreeness of S for q=2 mod 4",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "spectral-wall-arithmetic-corpus",
+    "field": "mathematics",
+    "text": "F 卷 §9.2 问题 9.2：对所有 q≡2 mod4 与互素 p，证明 S^(p)(T)（Q^(p)(E)=S^(p)(E²)）是否无重根；若有重根，则 F.9 的非平方判别式结论失效；有限读数未发现重根但无完整证明。",
+    "statement_en": "Paper F §9.2 Problem 9.2: for all q≡2 mod4 and coprime p, prove whether S^(p)(T) (with Q^(p)(E)=S^(p)(E²)) is without multiple roots; a multiple root would make the non-square discriminant conclusion F.9 invalid, and limited readings found none but no full proof is given.",
+    "source_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.2 (The irreversible rootability of S). For all q≡2 mod4 and coprime p, is\"",
+    "source_quote": "Problem 9.2 (The irreversible rootability of S). For all q≡2 mod4 and coprime p, is",
+    "source_frozen_at": "2026-12-29T10:10:00+08:00",
+    "volume_anchor": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.2 (The irreversible rootability of S). For all q≡2 mod4 and coprime p, is\"",
+    "volume_pdf": "spectral-wall-arithmetic-corpus/attachments/ATT-06.pdf",
+    "volume_pdf_sha256": "92fd5cab61e33da294460f968b44a1b794a0f4d288e731e28ee6ebfe64413308",
+    "provenance": {
+      "corpus": "spectral-wall-arithmetic-corpus",
+      "commit": "d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+      "volume": "F",
+      "cell": "QSW-22"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "F 卷 §9.2 问题 9.2：对所有 q≡2 mod4 与互素 p，证明 S^(p)(T)（Q^(p)(E)=S^(p)(E²)）是否无重根；若有重根，则 F.9 的非平方判别式结论失效；有限读数未发现重根但无完整证明。",
+    "statement_en": "Paper F §9.2 Problem 9.2: for all q≡2 mod4 and coprime p, prove whether S^(p)(T) (with Q^(p)(E)=S^(p)(E²)) is without multiple roots; a multiple root would make the non-square discriminant conclusion F.9 invalid, and limited readings found none but no full proof is given.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "a proof of the registered general statement, or an explicit counterexample/witness at a named parameter with a reproducible verification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6:\"Problem 9.2 (The irreversible rootability of S). For all q≡2 mod4 and coprime p, is\"",
+    "truth_note": "the corpus records the question; no claim that the volume's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: spectral-wall-arithmetic-corpus QUESTIONS.md QSW-22 @d560aa5c; text track ATT-06",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSW-22: q≡2 mod4 时 S 无重根性的证明",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof that S is squarefree for all coprime p and q≡2 mod4, or an explicit q,p with a multiple root of S and the resulting correction to F.9.",
+      "acceptance_sha256": "0c7e5cc7964ff1e22a923d8341f2003586f4d4197b8913b7e4ce91f1c6be21b6",
+      "material_debt": true,
+      "missing": [
+        "no general squarefreeness proof for S when q≡2 mod4"
+      ],
+      "definition_refs": [
+        {
+          "source": "spectral-wall-arithmetic-corpus/attachments/text/ATT-06.md@d560aa5c16c890fa00a28339e3767a3eea61d4f6",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 9.2 (The irreversible rootability of S). For all q≡2 mod4 and coprime p, is",
+          "sha256": "a6bf716796b09f825d21b9053d55db200113c57b22726922b24f675186ff978d"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-29T10:15:53+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "spectral-wall-arithmetic-corpus intake batch; QSW-22 at ATT-06:d560aa5c; routed mathematics; material debt: true (missing no general squarefreeness proof for S when q≡2 mod4)."
+    }
+  ]
+}
