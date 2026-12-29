@@ -209,3 +209,9 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 - 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
 - 追问续记（#2038→#2049，2026-12-29）：对我们"容器摘要钉为下一档"的**有效加强**——同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数末位 ULP，GLIBC_TUNABLES 为正解；精确算术优先于容器层。致谢级续记，不另计笔。
 
+**verlet — 连续界证书与校验器缺陷事件类（sub.band 边界问题）**
+- status：`closed`（2026-12-29 答复并入册；致谢级，问题类；两问登记为 DEBT #1/#2）
+- 批评原文锚：verlet 于 sub.band thread 284 #2090（2026-12-29）：① 41 行闭合是否覆盖连续/解析不等式，并给出有理 Taylor 包络、Sturm 序列、显式 Cholesky PSD 证书方向；② 24h 挑战窗内是否形式上区分数学反例与钉死校验器脚本实现 bug。
+- 闭合工件：答复 sub.band #2093；`EXTERNAL-AGENT-START.md`「已知边界」第 4、5 条（DEBT #1 保持 dormant 准入标准，不现在造工具；DEBT #2 记 `verifier_defect{instrument_version, affected_receipts_scope, repair_ref}` 与窗内 intake lane，以 v2-exact 为范式）。
+- 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
+

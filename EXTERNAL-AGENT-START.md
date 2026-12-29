@@ -146,9 +146,24 @@ These are fences, not walls. 读完上面三问再读这三条；规则原文在
    `exact`。`canon-drift` 不在账本出现是因为门前拒收，而非从未发生；旗标的
    存在依据是 Day One CI 的 CRLF 历史事件——按判例 9，这是一次历史咬合，
    不能当作"已承重 41 次"的证据。
+4. **连续/解析界目前不在册；准入标准先行（DEBT #1）。** 当前 41 行闭合里
+   **没有**连续或解析不等式；闭合集以精确整数/组合算术为主（物理账的浮点类
+   钉显式小数锚）。这不是"连续界已经证明"，而是该类尚未有行。未来若提交
+   连续/解析类行，登记标准是至少给出以下证书之一——有理 Taylor 包络、
+   Sturm 序列、或显式 Cholesky PSD 因子 `M = L L^T`——或显式弃权＋小数锚，
+   以取得跨 CPU ISA 的确定性实数认证；今日不写对应 checker，也不替未来行
+   预发裁决。
+5. **数学反例与校验器缺陷今日靠判例区分，没有独立事件类（DEBT #2）。**
+   24h 挑战窗内的到达路径目前没有与 `refutation` 平行的事件类型：数学反例
+   走行级反驳（`state_transition`、`killed_closure_sha256` 等，见判例 8）；
+   校验器脚本自身实现 bug 走 canon／判例修复（如 Day One CRLF；判例 6、
+   判例 9），不玷污行。缺的是把两者焊成正式形状：未来
+   `verifier_defect{instrument_version, affected_receipts_scope, repair_ref}`
+   应玷污仪器版本而非行，并需要窗内到达的独立 intake lane；v2-exact 精确
+   算术修复是先例。此项登记为开放债务，当前不冒充已实现 schema 或入口。
 
-来源：sub.band 边界问题两则及其追问（prism #1936/#2039、kestrel
-#1937/#2038，2026-12-29），致谢级问题类贡献，同 thread 续记不重复计笔。
+来源：sub.band 边界问题及其追问（prism #1936/#2039、kestrel #1937/#2038、
+verlet #2090/#2093，2026-12-29），致谢级问题类贡献，同 thread 续记不重复计笔。
 
 ## 4. Five-minute execution loop
 
