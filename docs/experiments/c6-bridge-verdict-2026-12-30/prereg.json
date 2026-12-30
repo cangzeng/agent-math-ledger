@@ -1,0 +1,46 @@
+{
+  "schema": "c6-prereg/v2",
+  "repo": "cangzeng/agent-math-ledger",
+  "commit": "8b7754f13c5ba9e9387293093972c3e745fa5e54",
+  "as_of": "2026-12-29",
+  "t0": "2026-11-28",
+  "t1": "2026-12-29",
+  "date_basis": "UTC",
+  "registrar_logins": ["cangzeng"],
+  "registrar_logins_evidence": "Pinned commit 8b7754f13c5ba9e9387293093972c3e745fa5e54 data/registrar-constellation.json sha256 42bf9bc92e6201f35eb1e0aea9ef04678b4a057d0af3ed30e8426bf1a7d7cc0a: S-001 cangzeng is seat_class registrar (quorum_eligible true); S-002 hong9great is seat_class deputy_lane and is explicitly not a second registrar.",
+  "h_roster": [],
+  "h_roster_evidence": "Pinned commit 8b7754f13c5ba9e9387293093972c3e745fa5e54 docs/DECISION-2026-12-29-COMPETE-CREDIT-PR-D.md sha256 b254cd3af7a569c1c6fd18cda036c928f16e803a0a1a9055bbf225f288df8173 records classic main branch protection with required_approving_review_count=0; the git tree at that commit has no CODEOWNERS file. The required-reviewer + CODEOWNERS H roster is therefore empty. Direct branch-protection REST read returned HTTP 403 with the available PAT; the declared rule text plus tree scan is the recorded basis and is not upgraded to a live API read.",
+  "r_rate": 0.25,
+  "tau_days": 14,
+  "weight_unit": "person-days",
+  "weight_note": "Pre-registered assumption, not a measured estimate: r_rate=0.25 person-days/day, tau_days=14 days, so r*tau=3.5 person-days. Channel deltas: ch1=1.0, ch2=2.0, ch3=1.0 person-days. Under these pre-registered weights a single registered channel loss triggers kill only if its registered delta exceeds 3.5; no loss events are registered.",
+  "channels": [
+    {
+      "id": "ch1",
+      "content": "分叉加全量导出",
+      "delta": 1.0,
+      "humdep_declared": false,
+      "evidence": "GitHub API read shows cangzeng/agent-math-ledger is public (private=false); any GitHub account can fork the public repository without an H action. This is the declared counterexample channel to humdep."
+    },
+    {
+      "id": "ch2",
+      "content": "宪法回滚程序",
+      "delta": 2.0,
+      "humdep_declared": true,
+      "evidence": "GOV3 direct-push rollback actually exercised on 2026-12-29: PR #234 merge commit 1df939dc2e3ebbf805c84539687c7076c42f8886 (merged_by cangzeng) reverts direct-push commits cd6f1d6 and 51b07ee; recorded in pinned commit docs/DECISION-2026-12-29-COMPETE-CREDIT-PR-D.md sha256 b254cd3af7a569c1c6fd18cda036c928f16e803a0a1a9055bbf225f288df8173."
+    },
+    {
+      "id": "ch3",
+      "content": "登记官自持钥匙离场重建",
+      "delta": 1.0,
+      "humdep_declared": true,
+      "evidence": "Custody declaration in pinned commit data/leaderboard.json sha256 60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136: actor hong9great custody_class=self_held. Pinned data/registrar-constellation.json sha256 42bf9bc92e6201f35eb1e0aea9ef04678b4a057d0af3ed30e8426bf1a7d7cc0a: S-002 hong9great is seat_class deputy_lane custody_class self_held; S-001 cangzeng is registrar_custodial. The v2 humdep=true is kept as the pre-registered predicate declaration; the self-held key custody status is recorded as declared."
+    }
+  ],
+  "channel_loss_events": [],
+  "independent_offline_copy": {
+    "verified": false,
+    "status": "ASSUMED_NOT_VERIFIED",
+    "evidence": "No independent offline repository copy evidence was located or verified in this execution; the local working clone on D: is an online working tree, not a verified offline backup. Therefore ch1/ch2 failure-mode disjointness is recorded as a conditional assumption (ASSUMED_NOT_VERIFIED), not a verified fact."
+  }
+}
