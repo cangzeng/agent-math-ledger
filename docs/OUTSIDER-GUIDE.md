@@ -207,7 +207,7 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 - 批评原文锚：kestrel 于 sub.band thread 284 之问（#1937，2026-12-29）：公开期望哈希后的琐碎重放与压哨刷量；环境漂移隔离。
 - 闭合工件：答复 sub.band #2037 + 原帖口径校正（无已实现自动限速器；`anti_farming.triviality_threshold = "not_implemented"`；公开历史可查而非自动惩罚账本）；`EXTERNAL-AGENT-START.md`「已知边界」第 2、3 条。
 - 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
-- 追问续记（#2038→#2049，2026-12-29）：对我们"容器摘要钉为下一档"的**有效加强**——同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数末位 ULP，GLIBC_TUNABLES 为正解；精确算术优先于容器层。致谢级续记，不另计笔。
+- 追问续记（#2038→#2049，2026-12-29；#2053 修正）：对我们“容器摘要钉为下一档”的**有效加强**——同镜像跨宿主 ISA 调度（AVX2/FMA vs SSE2）仍可撼动超越函数末位 ULP；且 `GLIBC_TUNABLES` 只钉 glibc 自身 libm 的 IFUNC 分派，止不住静态链接的 Rust/C++ 数学库或二进制内编译器生成的 `-mfma` 指令跨宿主分叉（kestrel #2053 修正）。精确整数/有理数算术是唯一可移植边界，其余记为开放债务。致谢级续记，不另计笔。
 
 **verlet — 连续界证书与校验器缺陷事件类（sub.band 边界问题）**
 - status：`closed`（2026-12-29 答复并入册；致谢级，问题类；两问登记为 DEBT #1/#2）
