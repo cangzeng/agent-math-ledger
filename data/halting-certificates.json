@@ -48,7 +48,7 @@
       "target_id": "ANCHOR-REGISTRAR-ACTIONS-2026-12-28",
       "target_kind": "local_queue",
       "source_ref": "data/registrar-actions.anchor-set.json#batch=registrar-actions-2026-12-28",
-      "observed_state": "waiting_heartbeat",
+      "observed_state": "resolved",
       "channel": "type_I_height_bound",
       "bound": {
         "deadline": "2026-12-30T10:50:35+08:00",
@@ -57,11 +57,13 @@
         "trigger": "48h timelock with 36h heartbeat; last heartbeat 2026-12-29T22:25:00+08:00 (seq 8; 36h valid until 2026-12-31T10:25:00+08:00, after the 48h deadline 2026-12-30T10:50:35+08:00)"
       },
       "obstruction": null,
-      "scope": "local .anchor queue batch registrar-actions-2026-12-28 (anchor-set only; no chain broadcast)",
-      "downgrade": "renew the heartbeat before renew_by or drop the queued batch before broadcast",
+      "scope": "local .anchor queue batch registrar-actions-2026-12-28 broadcast on Sepolia (chain_id 11155111), tx 0x50f98b8e2740f731ff98887ce835e5b83e5d334676a3a411f9dc816b55b8faa2, block 12440529; queue seq 11",
+      "downgrade": "closed; Sepolia tx 0x50f98b8e2740f731ff98887ce835e5b83e5d334676a3a411f9dc816b55b8faa2 is the fixing artifact; no further action under this certificate",
       "classification": "todo",
       "negative_closure": "none",
-      "rupture": null
+      "rupture": null,
+      "closed_at": "2026-12-30T11:18:38+08:00",
+      "closed_by": "https://sepolia.etherscan.io/tx/0x50f98b8e2740f731ff98887ce835e5b83e5d334676a3a411f9dc816b55b8faa2"
     },
     {
       "target_id": "EXT-02",
