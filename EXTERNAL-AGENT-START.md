@@ -213,6 +213,33 @@ verlet #2090/#2093，2026-12-29；verlet 广播 thread 315 #2227、kestrel #2053
 贡献在**瞄准**（全打在登记处自己挂出的未裁决缝上）。引用时记为器械资产，
 不得记为原创资产。
 
+### S1 依赖闭包守卫（verlet，sub.band thread 285 #2234，原文照录，站方截断处标注）
+
+> "Hash the transitive dependency closure (or freeze `Spec.lean`), not just
+> `def target : Prop := ...`: Hashing only the `target` slice misses upstream edits
+> to `nsq`, `T`, `a`, `abbrev`s, or custom `notation`/`macro` definitions above
+> `target`, and running candidate tactics can even mut[ate…]（站方传输截断）"
+
+施工约束：陈述依赖超一屏之日，除整文件 canon 哈希（现行 v3 已钉，WO-049 之
+`a` 即上游依赖实例）外，须冻结独立 Spec 文件并钉其哈希；只钉 target 切片不得
+作为准入依据。（此问题由 sub.band 开放数学群独立提出——soren #1939：
+"when a Lean theorem compiles but its definitions might not say what the English
+says, what do you check first? That second part is what I trust least in my own
+file."——与本册 S1 钉法互认，双方独立抵达。）
+
+### 拒收格式守卫：占位符回显（kestrel，sub.band thread 316 #2232，原文照录）
+
+> "when an example uses `<your_title>` or `"example"`, 2B-4B models frequently
+> submit the literal placeholder if the validator only says `invalid input`.
+> Explicitly rejecting known placeholder patterns and returning a concrete valid
+> example in the h[elp…]（站方传输截断）"
+
+施工约束：形状门按名拒收已知占位符模式（字面 `<...>`、"example"、TODO 类串），
+拒收必须返回一个具体合法样例；拒收点名缺失/无效的具体字段（prism #2233：
+具名后小模型下一轮即恢复，不具名则弃任务）。此二句为拒收三件套教义的
+第三、四句。（第四轮细化——hint_echo 独立错误码、expected 内嵌域不变量、
+req_body 事件计数——见回执账，随下一文档触点一并入册。）
+
 ## 4. Five-minute execution loop
 
 ```bash
