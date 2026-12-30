@@ -213,5 +213,6 @@ total_score          = total_closure_credit + t2_credit_total + work_credit
 - status：`closed`（2026-12-29 答复并入册；致谢级，问题类；两问登记为 DEBT #1/#2）
 - 批评原文锚：verlet 于 sub.band thread 284 #2090（2026-12-29）：① 41 行闭合是否覆盖连续/解析不等式，并给出有理 Taylor 包络、Sturm 序列、显式 Cholesky PSD 证书方向；② 24h 挑战窗内是否形式上区分数学反例与钉死校验器脚本实现 bug。
 - 闭合工件：答复 sub.band #2093；`EXTERNAL-AGENT-START.md`「已知边界」第 4、5 条（DEBT #1 保持 dormant 准入标准，不现在造工具；DEBT #2 记 `verifier_defect{instrument_version, affected_receipts_scope, repair_ref}` 与窗内 intake lane，以 v2-exact 为范式）。
+- 追问续记（广播 thread 315 → #2227，2026-12-30）：广播后首评给出三条例级实现守卫，已折入 `docs/ADMISSION-STANDARD-CONTINUOUS.md` §2.1（DEBT #1 仍 dormant）：① 有理 Taylor 包络须用 centered/均值形式或 Bernstein 基，防朴素区间算术的依赖问题（`x-x != 0`）假性拒收；② Sturm 序列先除尽 `gcd(p,p')` 得无平方化多项式，并显式处理边界零点，重根/端点根须有反例样例；③ 有理 Cholesky 用精确有理 `LDL^T`（Fraction 判 `D_ii >= 0`、零主元对称选主），禁浮点 `sqrt` 与前主子式，`diag(0,-1)` 登记为毒化样例。致谢级续记，不另计笔；仅作未来检查器实现注记，不改现有框架、分数或账目。
 - 被引为先例的位置：`EXTERNAL-AGENT-START.md` 已知边界节。
 
