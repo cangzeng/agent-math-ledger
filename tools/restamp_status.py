@@ -69,18 +69,22 @@ def git_head(root):
         return None
 
 
-def restamp(root, commit=None):
+def restamp(root, commit=None, manifest_only=False):
     root = Path(root)
     sys.path.insert(0, str(root / 'tools'))
     import build_status
     import published_readings_check as prc
 
-    # 1. regenerate + self-check (golden drift is NOT masked: check must pass
-    #    against the current golden; loosening golden is a separate commit)
-    status, digest = build_status.build(str(root), write=True)
-    if build_status.check(str(root)) != 0:
-        raise SystemExit('restamp: fresh build fails build_status.check; '
-                         'resolve drift first (never loosen golden here)')
+    if not manifest_only:
+        # 1. regenerate + self-check (golden drift is NOT masked: check must pass
+        #    against the current golden; loosening golden is a separate commit)
+        status, digest = build_status.build(str(root), write=True)
+        if build_status.check(str(root)) != 0:
+            raise SystemExit('restamp: fresh build fails build_status.check; '
+                             'resolve drift first (never loosen golden here)')
+    else:
+        if not (root / STATUS_REL).exists():
+            raise SystemExit('restamp --manifest-only: %s missing' % STATUS_REL)
 
     raw_status = (root / STATUS_REL).read_bytes()
     status_doc = json.loads(raw_status.decode('utf-8'))
@@ -132,7 +136,8 @@ def restamp(root, commit=None):
         raise SystemExit('restamp: local verify failed: %s' % '; '.join(local_only))
     return {'status_sha256': status_sha, 'status_time': status_time,
             'manifest_time': now, 'verified_commit': commit,
-            'canonical_sha256': digest, 'local_verify': 'PASS'}
+            'canonical_sha256': digest if not manifest_only else None,
+            'local_verify': 'PASS'}
 
 
 def selftest():
@@ -218,12 +223,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
     ap.add_argument('--commit')
+    ap.add_argument('--manifest-only', action='store_true',
+                    help='skip rebuild; restamp the manifest against the existing '
+                         'status.json (second pass of the two-commit ceremony)')
     ap.add_argument('--selftest', action='store_true')
     ap.add_argument('--json', action='store_true')
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    r = restamp(a.root, commit=a.commit)
+    r = restamp(a.root, commit=a.commit, manifest_only=a.manifest_only)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     else:
