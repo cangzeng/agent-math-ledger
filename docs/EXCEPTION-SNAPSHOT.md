@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-29T23:41:04Z`
-> pinned input sha256: `f35354f3ca683d8aeeffb8a9779930acf34ec2efe2ca00a303c28340612d3b11`
+> as_of: `2026-12-30T15:13:21Z`
+> pinned input sha256: `8a7399fd89b5d071cbfb1192ecd1072934aa96d475d333d458f52b7d364e3134`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -37,7 +37,7 @@
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R1 可合并外部收据 | math #207 `T2-ACT-ROW-2026-0209-C2: counterexample certificate research-definition draft (DRAFT_VALID)` | open / MERGEABLE / CLEAN；draft-shape=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #257 `debt spec guards: freeze-Spec + placeholder-echo, verbatim (rebase of #254)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（8 件）
 
