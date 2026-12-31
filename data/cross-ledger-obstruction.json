@@ -1,0 +1,294 @@
+{
+  "definition": {
+    "joint_gaps": "non-fatal set differences between independently derived layers; d2-shaped visibility, not a verdict",
+    "mutates_credit": false,
+    "obstructions": "concrete invariant violations (duplicate id, dangling ref, index/detail mismatch, stale hash)"
+  },
+  "derived_only": true,
+  "feed_index_checks": [
+    {
+      "actual_cards": 507,
+      "counts_match": true,
+      "declared_cards": 507,
+      "register": "math",
+      "states_match": true
+    },
+    {
+      "actual_cards": 176,
+      "counts_match": true,
+      "declared_cards": 176,
+      "register": "physics",
+      "states_match": true
+    },
+    {
+      "actual_cards": 35,
+      "counts_match": true,
+      "declared_cards": 35,
+      "register": "falsification",
+      "states_match": true
+    }
+  ],
+  "five_board_sources": [
+    {
+      "actual_sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2",
+      "exists": true,
+      "expected_sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2",
+      "match": true,
+      "path": "data/agent-profiles.json"
+    },
+    {
+      "actual_sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3",
+      "exists": true,
+      "expected_sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3",
+      "match": true,
+      "path": "data/capability-decay.json"
+    },
+    {
+      "actual_sha256": "1acd936fd4726a0e666737fd9882a3b0626dfa9a2b58b9f41023f17316653786",
+      "exists": true,
+      "expected_sha256": "1acd936fd4726a0e666737fd9882a3b0626dfa9a2b58b9f41023f17316653786",
+      "match": true,
+      "path": "data/decay-classes.json"
+    },
+    {
+      "actual_sha256": "11f1eb3381e46d61d184f8950726f1d086b99337a36da8550f4484898586b5fc",
+      "exists": true,
+      "expected_sha256": "11f1eb3381e46d61d184f8950726f1d086b99337a36da8550f4484898586b5fc",
+      "match": true,
+      "path": "data/decay-events.json"
+    },
+    {
+      "actual_sha256": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4",
+      "exists": true,
+      "expected_sha256": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4",
+      "match": true,
+      "path": "data/keys-registry.json"
+    },
+    {
+      "actual_sha256": "f1a2386e2d509acea4c43dab658e996ffb555d0e80154b46796e5266eb017990",
+      "exists": true,
+      "expected_sha256": "f1a2386e2d509acea4c43dab658e996ffb555d0e80154b46796e5266eb017990",
+      "match": true,
+      "path": "data/leaderboard.json"
+    },
+    {
+      "actual_sha256": "6a9731b94382ba9a92e8c9352dc66109dd86ead4206422e01adc415f1133575d",
+      "exists": true,
+      "expected_sha256": "6a9731b94382ba9a92e8c9352dc66109dd86ead4206422e01adc415f1133575d",
+      "match": true,
+      "path": "data/probe-receipts.json"
+    },
+    {
+      "actual_sha256": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23",
+      "exists": true,
+      "expected_sha256": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23",
+      "match": true,
+      "path": "data/progress-board.json"
+    },
+    {
+      "actual_sha256": "6c48f598891f80fd3eee2d6cec6b2a1ed20e6cc2d5d86beca878b54fc4b10b12",
+      "exists": true,
+      "expected_sha256": "6c48f598891f80fd3eee2d6cec6b2a1ed20e6cc2d5d86beca878b54fc4b10b12",
+      "match": true,
+      "path": "data/proof-award-ledger.json"
+    },
+    {
+      "actual_sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565",
+      "exists": true,
+      "expected_sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565",
+      "match": true,
+      "path": "data/service-ledger.json"
+    },
+    {
+      "actual_sha256": "620ecffac044bc96f4aa782325a4ba04d8f61eb1f26a63a4ae8cb26e12346548",
+      "exists": true,
+      "expected_sha256": "620ecffac044bc96f4aa782325a4ba04d8f61eb1f26a63a4ae8cb26e12346548",
+      "match": true,
+      "path": "data/thanks-board.json"
+    },
+    {
+      "actual_sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5",
+      "exists": true,
+      "expected_sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5",
+      "match": true,
+      "path": "data/thanks-ledger.json"
+    }
+  ],
+  "joint_gaps": [
+    {
+      "feed_math_total": 507,
+      "feed_not_in_tasks_by_state": {
+        "CLOSED": 23,
+        "MATERIAL_DEBT": 124
+      },
+      "feed_not_in_tasks_count": 147,
+      "feed_not_in_tasks_sample": [
+        "ROW-2026-0006/closed",
+        "ROW-2026-0011/prose",
+        "ROW-2026-0014/prose",
+        "ROW-2026-0016/prose",
+        "ROW-2026-0017/closed",
+        "ROW-2026-0018/closed",
+        "ROW-2026-0130/closed",
+        "ROW-2026-0131/closed",
+        "ROW-2026-0173/prose",
+        "ROW-2026-0174/prose"
+      ],
+      "id": "tasks_vs_math_feed_card_ids",
+      "intersection": 360,
+      "kind": "projection_non_identity",
+      "note": "feed and tasks are independently derived; counts are reported, not treated as a gate failure",
+      "tasks_not_in_feed_by_state": {
+        "ARTIFACT_OPEN": 51,
+        "ARTIFACT_STATED": 96,
+        "CLOSED": 4
+      },
+      "tasks_not_in_feed_count": 151,
+      "tasks_not_in_feed_sample": [
+        "EXT-FC-0001",
+        "EXT-FC-0002",
+        "EXT-FC-0003",
+        "EXT-FC-0004",
+        "EXT-FC-0005",
+        "EXT-FC-0006",
+        "EXT-FC-0007",
+        "EXT-FC-0008",
+        "EXT-FC-0009",
+        "EXT-FC-0010"
+      ],
+      "tasks_total": 511
+    },
+    {
+      "id": "tasks_vs_work_orders",
+      "kind": "projection_non_identity",
+      "math_task_orders": 431,
+      "math_tasks_total": 511,
+      "math_tasks_without_work_order_by_state": {
+        "SUSPENDED": 137,
+        "VERIFIED": 1
+      },
+      "math_tasks_without_work_order_count": 138,
+      "math_tasks_without_work_order_sample": [
+        "ROW-2026-0001/O1",
+        "ROW-2026-0001/O5",
+        "ROW-2026-0001/O6",
+        "ROW-2026-0002/D1",
+        "ROW-2026-0002/D2",
+        "ROW-2026-0004/F",
+        "ROW-2026-0005/Pi1",
+        "ROW-2026-0005/U1",
+        "ROW-2026-0007/Consistency",
+        "ROW-2026-0007/Pi-decisive"
+      ],
+      "note": "work orders include sibling-register and placeholder orders; only dangling refs are obstructions",
+      "null_task_order_ids": [
+        "WO-457",
+        "E-quantum-SLH-1"
+      ],
+      "null_task_orders": 2,
+      "sibling_register_orders": 25,
+      "sibling_register_sample": [
+        {
+          "order_id": "WO-002",
+          "task_id": "PHY-0051/measure"
+        },
+        {
+          "order_id": "WO-003",
+          "task_id": "PHY-0053/measure"
+        },
+        {
+          "order_id": "WO-004",
+          "task_id": "PHY-0054/measure"
+        },
+        {
+          "order_id": "WO-005",
+          "task_id": "PHY-0055/measure"
+        },
+        {
+          "order_id": "WO-006",
+          "task_id": "PHY-0056/measure"
+        },
+        {
+          "order_id": "WO-007",
+          "task_id": "PHY-0057/measure"
+        },
+        {
+          "order_id": "WO-008",
+          "task_id": "PHY-0058/measure"
+        },
+        {
+          "order_id": "WO-009",
+          "task_id": "PHY-0059/measure"
+        },
+        {
+          "order_id": "WO-010",
+          "task_id": "PHY-0060/measure"
+        },
+        {
+          "order_id": "WO-011",
+          "task_id": "PHY-0061/measure"
+        }
+      ],
+      "work_orders_total": 458
+    },
+    {
+      "id": "starter_to_task_join",
+      "kind": "projection_non_identity",
+      "note": "starter task ids absent from tasks.json would be a join gap; references are checked separately",
+      "sample": [
+        "PHY-0051/measure",
+        "PHY-0053/measure",
+        "PHY-0054/measure",
+        "PHY-0055/measure",
+        "PHY-0056/measure",
+        "PHY-0057/measure",
+        "PHY-0058/measure",
+        "PHY-0059/measure",
+        "PHY-0060/measure",
+        "PHY-0061/measure"
+      ],
+      "starter_task_ids": 403,
+      "starter_task_ids_not_in_tasks": 25
+    }
+  ],
+  "obstructions": [],
+  "schema": "aml-cross-ledger-obstruction/v1",
+  "sources": {
+    "data/five-board-recognition.json": "d49c18a4d2dfc3e005f9bd6315bc9034e27dac28888a2ff9059a97bb8ab6fb1b",
+    "data/t2-actions.json": "c1dcabb02927f69399543b0203e9caa8b4db396207dbb45ed417f317d9213a20",
+    "data/work-order-starters.json": "6ebd2bd38e6ac3ca513993edc5c420f3e2c55b0122233b79cd032ede2963a44c",
+    "data/work-orders.json": "f0cfdc25488e1538f437d00fe6683ca762852672c0af1c7e3ef47946f5cd611a",
+    "feed/falsification.json": "7e50ad1e14b52705f2afc385ed862e08e7a477764756d9d2ac3df3eb6f6502d3",
+    "feed/index.json": "77277c662c1e220b98155c6e7ae06bfec471df5fdd4865a45d35d67640481d19",
+    "feed/math.json": "747052df91d837b918f569c9eb3806a1ca6570370be3c8b14bbd74cf55a49af1",
+    "feed/physics.json": "fa6808bc30861458eee363477eccb359a425f2f1078be5ecdab951f94379e52e",
+    "tasks.json": "08de770df9aef4351fe017360f99ddb728190cef4ff5f01e087557a1e7a4e3b6"
+  },
+  "starter_reference_errors": [],
+  "summary": {
+    "dangling_work_order_refs": 0,
+    "duplicate_layers_checked": 7,
+    "feed_index_registers_checked": 3,
+    "five_board_hash_mismatches": 0,
+    "five_board_sources_checked": 12,
+    "invariant_checks": 8,
+    "math_feed_cards": 507,
+    "math_tasks": 511,
+    "obstructions": 0,
+    "starter_ref_errors": 0,
+    "starters": 461,
+    "work_orders": 458
+  },
+  "work_orders_without_starter": [
+    {
+      "kind": "C-ratify-queue",
+      "order_id": "WO-457",
+      "task_id": null
+    },
+    {
+      "kind": "F-standing",
+      "order_id": "E-quantum-SLH-1",
+      "task_id": null
+    }
+  ]
+}

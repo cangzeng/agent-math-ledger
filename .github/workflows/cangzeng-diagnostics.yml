@@ -1,0 +1,68 @@
+name: cangzeng-diagnostics
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/evidence_rank_report.py'
+      - 'tools/gate_support_audit.py'
+      - 'tools/cross_ledger_obstruction.py'
+      - 'data/evidence-rank-report.json'
+      - 'data/gate-support-audit.json'
+      - 'data/cross-ledger-obstruction.json'
+      - 'tasks.json'
+      - 'feed/**'
+      - 'data/decay-classes.json'
+      - 'data/work-orders.json'
+      - 'data/work-order-starters.json'
+      - 'data/t2-actions.json'
+      - 'data/five-board-recognition.json'
+      - '.github/workflows/backend-gate.yml'
+      - '.github/workflows/cangzeng-diagnostics.yml'
+      - 'docs/EVIDENCE-RANK-DIAGNOSTICS.md'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/evidence_rank_report.py'
+      - 'tools/gate_support_audit.py'
+      - 'tools/cross_ledger_obstruction.py'
+      - 'data/evidence-rank-report.json'
+      - 'data/gate-support-audit.json'
+      - 'data/cross-ledger-obstruction.json'
+      - 'tasks.json'
+      - 'feed/**'
+      - 'data/decay-classes.json'
+      - 'data/work-orders.json'
+      - 'data/work-order-starters.json'
+      - 'data/t2-actions.json'
+      - 'data/five-board-recognition.json'
+      - '.github/workflows/backend-gate.yml'
+      - '.github/workflows/cangzeng-diagnostics.yml'
+      - 'docs/EVIDENCE-RANK-DIAGNOSTICS.md'
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Evidence rank and probe-window capacity (read-only)
+        run: |
+          python tools/evidence_rank_report.py --selftest
+          python -O tools/evidence_rank_report.py --selftest
+          python tools/evidence_rank_report.py --root . --check
+
+      - name: Gate support overlap, syntactic proxy (read-only)
+        run: |
+          python tools/gate_support_audit.py --selftest
+          python -O tools/gate_support_audit.py --selftest
+          python tools/gate_support_audit.py --root . --check
+
+      - name: Cross-ledger composition gaps (read-only)
+        run: |
+          python tools/cross_ledger_obstruction.py --selftest
+          python -O tools/cross_ledger_obstruction.py --selftest
+          python tools/cross_ledger_obstruction.py --root . --check

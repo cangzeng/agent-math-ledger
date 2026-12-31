@@ -1,0 +1,1458 @@
+{
+  "definition": {
+    "complement": "declared family correlation lives in data/gate-reliability.json",
+    "mutates_credit": false,
+    "not_a_proof": "syntactic presence is not semantic consumption or independence",
+    "proxy": "script source contains at least one alias token for the field"
+  },
+  "derived_only": true,
+  "duplicate_signature_groups": [
+    {
+      "count": 5,
+      "features": [
+        "row_id"
+      ],
+      "gates": [
+        "Poison test (failure path must be live)",
+        "Admissibility snapshot (drift gate)",
+        "Reproduce the flagship witness",
+        "Confluence scope (declared / evidenced / missing)",
+        "Confluence gate self-test (it must be able to fail)"
+      ]
+    },
+    {
+      "count": 3,
+      "features": [
+        "receipt"
+      ],
+      "gates": [
+        "Review queue and 48h SLA (mark only, no verdict)",
+        "Canon registry and dual-hash selftests",
+        "Constitution text single-source check"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "actor"
+      ],
+      "gates": [
+        "Onboarding activity metrics (non-settling, censored-aware)",
+        "Gate-correlation audit (declared rho, effective n)"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit"
+      ],
+      "gates": [
+        "Row schema check (v0.3)",
+        "Reopenability readings (derived, non-settling)"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "actor",
+        "receipt"
+      ],
+      "gates": [
+        "Anchor sender write-side selftest",
+        "Direct-push allowlist audit selftests"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "receipt",
+        "run_proof",
+        "task_id"
+      ],
+      "gates": [
+        "Environment drift (bootstrap layer, informational)",
+        "Poison test for the two new instruments (they must be able to fail)"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "score_credit"
+      ],
+      "gates": [
+        "Published readings timestamp-pair sidecar",
+        "Halting-certificate audit"
+      ]
+    }
+  ],
+  "feature_usage": {
+    "acceptance_sha256": 1,
+    "actor": 21,
+    "class_assignment": 2,
+    "class_id_version": 2,
+    "cost_cap": 1,
+    "decay_event": 2,
+    "evidence_digest": 3,
+    "expected_output": 8,
+    "gate_registry": 1,
+    "incorporate_commit": 1,
+    "ledger_row": 15,
+    "origin_json": 7,
+    "output_digest": 6,
+    "probe_receipt": 2,
+    "probe_spec": 1,
+    "receipt": 32,
+    "row_id": 25,
+    "run_proof": 6,
+    "score_credit": 18,
+    "script_digest": 2,
+    "slot_id": 9,
+    "source_anchor": 4,
+    "suggestion_fingerprint": 12,
+    "task_id": 12,
+    "thanks_reason_code": 1,
+    "threshold_q": 1,
+    "window_w": 1
+  },
+  "feature_vocabulary": {
+    "acceptance_sha256": [
+      "acceptance_sha256"
+    ],
+    "actor": [
+      "actor"
+    ],
+    "class_assignment": [
+      "task_assignments",
+      "decay-classes"
+    ],
+    "class_id_version": [
+      "class_id",
+      "class_version"
+    ],
+    "cost_cap": [
+      "cost_cap"
+    ],
+    "decay_event": [
+      "decay-event",
+      "decay_event"
+    ],
+    "evidence_digest": [
+      "sha256_evidence",
+      "evidence_sha256"
+    ],
+    "expected_output": [
+      "expected_output"
+    ],
+    "gate_registry": [
+      "gate_registry",
+      "gate-registry"
+    ],
+    "incorporate_commit": [
+      "incorporate_commit"
+    ],
+    "ledger_row": [
+      "rows/"
+    ],
+    "origin_json": [
+      "origin.json"
+    ],
+    "output_digest": [
+      "sha256_output",
+      "stdout_sha256",
+      "stderr_sha256"
+    ],
+    "probe_receipt": [
+      "probe_receipt",
+      "probe-receipt"
+    ],
+    "probe_spec": [
+      "probe_spec"
+    ],
+    "receipt": [
+      "receipt"
+    ],
+    "row_id": [
+      "row_id"
+    ],
+    "run_proof": [
+      "run-proof",
+      "run_proof"
+    ],
+    "score_credit": [
+      "credit",
+      "leaderboard"
+    ],
+    "script_digest": [
+      "script_sha256",
+      "pinned_sha256",
+      "checker_sha256"
+    ],
+    "slot_id": [
+      "slot_id"
+    ],
+    "source_anchor": [
+      "source_anchor"
+    ],
+    "suggestion_fingerprint": [
+      "suggestion_id",
+      "fingerprint"
+    ],
+    "task_id": [
+      "task_id"
+    ],
+    "thanks_reason_code": [
+      "reason_code"
+    ],
+    "threshold_q": [
+      "threshold_q",
+      "success_threshold"
+    ],
+    "window_w": [
+      "window_w"
+    ]
+  },
+  "gates": [
+    {
+      "feature_count": 1,
+      "features": [
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Poison test (failure path must be live)",
+      "script_sha256": {
+        "checker/backend_gate.py": "4655f867c5995b654974b78b40b91b3a9b542d03a026c4813534d06c82478daf"
+      },
+      "scripts": [
+        "checker/backend_gate.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Admissibility snapshot (drift gate)",
+      "script_sha256": {
+        "checker/backend_gate.py": "4655f867c5995b654974b78b40b91b3a9b542d03a026c4813534d06c82478daf"
+      },
+      "scripts": [
+        "checker/backend_gate.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "expected_output",
+        "row_id",
+        "slot_id",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Feed audit (clean-clone executability)",
+      "script_sha256": {
+        "tools/audit_feed.py": "6abf4f27a4eda031b2af5a40c8adc7ca91e1c77a2a866fd892e8c5aefc60416c"
+      },
+      "scripts": [
+        "tools/audit_feed.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Reproduce the flagship witness",
+      "script_sha256": {
+        "checker/exhaustive_total_coloring.py": "2a945f586fbe62d78d329710a62f50fa886e3739e61721021605c79af5b93aea"
+      },
+      "scripts": [
+        "checker/exhaustive_total_coloring.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "evidence_digest",
+        "expected_output",
+        "output_digest",
+        "run_proof"
+      ],
+      "informational": false,
+      "name": "Provenance gate (expected_output cannot be authored, only cited)",
+      "script_sha256": {
+        "tools/provenance_selftest.py": "7d3dc7aedf41e75e29e964de9ba0dd4571e1d7b718ec1ec363a47de82ffb2278"
+      },
+      "scripts": [
+        "tools/provenance_selftest.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "expected_output",
+        "ledger_row",
+        "row_id",
+        "run_proof",
+        "slot_id",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Feed consistency (every row on the table, once)",
+      "script_sha256": {
+        "tools/feed_check.py": "575c4fc1060ddce4429aabf5fe5fb7855e36cf7be1b53beafc170978923b78d1"
+      },
+      "scripts": [
+        "tools/feed_check.py"
+      ]
+    },
+    {
+      "feature_count": 5,
+      "features": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit"
+      ],
+      "informational": false,
+      "name": "Row schema check (v0.3)",
+      "script_sha256": {
+        "checker/check_register_v03.py": "ceb7dc2f8a9163117a8c42e3789b209718f6a7618788344c8ad7f7f3e12d2806"
+      },
+      "scripts": [
+        "checker/check_register_v03.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Confluence scope (declared / evidenced / missing)",
+      "script_sha256": {
+        "checker/confluence_gate.py": "388d4a51213f0237975a3c5775b3e5dabf2167aeaa4114f29fbf60331157ab96"
+      },
+      "scripts": [
+        "checker/confluence_gate.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Confluence gate self-test (it must be able to fail)",
+      "script_sha256": {
+        "checker/confluence_gate.py": "388d4a51213f0237975a3c5775b3e5dabf2167aeaa4114f29fbf60331157ab96"
+      },
+      "scripts": [
+        "checker/confluence_gate.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "expected_output",
+        "run_proof"
+      ],
+      "informational": false,
+      "name": "Residual code self-test (principle codes are declared, never inferred)",
+      "script_sha256": {
+        "tools/residual_code.py": "6674a806b950dc160520f5cecf3180f8b1375df341af0ec10fde939e45c836bb"
+      },
+      "scripts": [
+        "tools/residual_code.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "External pages rebuild clean (derived files are derived)",
+      "script_sha256": {
+        "tools/build_external_pages.py": "1616a62372a965a76065d89587cde83b67f7c646f7f331a8d540846e1e13b2b6"
+      },
+      "scripts": [
+        "tools/build_external_pages.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "External pages complete (no thin page, no orphan)",
+      "script_sha256": {
+        "tools/check_external_pages.py": "067d5ae90a8447f341efb310d111350fe1a7cf8d1261b582ba7a9d728557751d"
+      },
+      "scripts": [
+        "tools/check_external_pages.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "origin_json",
+        "receipt",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "DeepMind S2 index rebuild clean (derived files are derived)",
+      "script_sha256": {
+        "tools/build_external_deepmind.py": "5a104847604e28f95a486255aacaa6e494d744b009db554efd4fea9b97396251"
+      },
+      "scripts": [
+        "tools/build_external_deepmind.py"
+      ]
+    },
+    {
+      "feature_count": 8,
+      "features": [
+        "actor",
+        "evidence_digest",
+        "ledger_row",
+        "origin_json",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Leaderboard rebuild clean (view of the demand account)",
+      "script_sha256": {
+        "tools/build_leaderboard.py": "4806ca1443d0b4c969eb55c76545b06f6126d8f8d49c334dd4cd05a9e141604f",
+        "tools/global_credit_check.py": "53759509f54ed40ec8e0fc0f3b922d9a62cc37a98d7e07364296f7bae0cabae0",
+        "tools/t2_credit_check.py": "a3609ae1bb339b9c049151924d2c9731e2e3c3b03fc9fdabfdc106fe9ed51f65"
+      },
+      "scripts": [
+        "tools/build_leaderboard.py",
+        "tools/global_credit_check.py",
+        "tools/t2_credit_check.py"
+      ]
+    },
+    {
+      "feature_count": 10,
+      "features": [
+        "actor",
+        "ledger_row",
+        "origin_json",
+        "output_digest",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "script_digest",
+        "suggestion_fingerprint",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Checkpoint pricing and method-delta gates (selftests)",
+      "script_sha256": {
+        "tools/checkpoint_pricing.py": "4293b94cfa50fc11c80406e17556f51525b820623bc6fc159a95dfd71661b091",
+        "tools/coverage_estimate.py": "1db49c010058051209264ac258e3358b594bea75b8cfd163badccd103a6ed3de",
+        "tools/method_gate.py": "4346dab46ba563328889ee06e278b87acd4542f3d694e8cffe00ab097c4c867e",
+        "tools/method_gate_ci.py": "3bbdd308eebfa0a594a7056d5bb29d686bba9481d94e4d3127b466cf9c15807f",
+        "tools/record_method_receipts.py": "64ef3ca7e85b5b306d6f52922459465451871f90adac7edfe972e6b5033fa091"
+      },
+      "scripts": [
+        "tools/checkpoint_pricing.py",
+        "tools/coverage_estimate.py",
+        "tools/method_gate.py",
+        "tools/method_gate_ci.py",
+        "tools/record_method_receipts.py"
+      ]
+    },
+    {
+      "feature_count": 7,
+      "features": [
+        "actor",
+        "ledger_row",
+        "output_digest",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Dual-path promotion gate (selftests and registry check)",
+      "script_sha256": {
+        "tools/decomposition_check.py": "d7c4320dca81fd7f127aeac95ec8dc9f5494ea5c42b216816a7b0e3ae97f59fe",
+        "tools/decomposition_check_alt.py": "5424c70d3d72a3c9c5281803498d29a6e62a2e5160c6ea9cc8eee7e1b5d16658",
+        "tools/dual_path_check.py": "b9dfaad636d82a1dbad6f4d4b56315030359e5f82f52b1d070f8cde79e643e55",
+        "tools/programs_check.py": "e6ed51da5c9db3b6c243c556719380ad26c864c88781db2ee18ddb3b0ed3ac4d"
+      },
+      "scripts": [
+        "tools/decomposition_check.py",
+        "tools/decomposition_check_alt.py",
+        "tools/dual_path_check.py",
+        "tools/programs_check.py"
+      ]
+    },
+    {
+      "feature_count": 7,
+      "features": [
+        "expected_output",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "slot_id",
+        "source_anchor",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Formalization proposal gate (draft-only, never ratifies)",
+      "script_sha256": {
+        "tools/formalization_check.py": "d1f5e931612ad72d9c0bb44630c6a8c09074572f191c1c8d4c568b268fe384a7"
+      },
+      "scripts": [
+        "tools/formalization_check.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "expected_output",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "slot_id",
+        "source_anchor"
+      ],
+      "informational": false,
+      "name": "Task-split proposal gate (draft-only, never registers children)",
+      "script_sha256": {
+        "tools/task_split_check.py": "412c654ddcdf0e807da70050dc0961a70a3778468c38f08b192900dc04bf744e"
+      },
+      "scripts": [
+        "tools/task_split_check.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "slot_id"
+      ],
+      "informational": false,
+      "name": "T2 action cards and data manifest shape gate (draft-only)",
+      "script_sha256": {
+        "tools/t2_actions.py": "ea87263d2d4100cc92e20c35756d7ba28678e92e6135529217675102e1d8ea5e",
+        "tools/t2_data_submission_check.py": "53678ff1a2f3d23f2549b1ef00f02cd3e935ede30fc3421839c6b5d1ceb0626c"
+      },
+      "scripts": [
+        "tools/t2_actions.py",
+        "tools/t2_data_submission_check.py"
+      ]
+    },
+    {
+      "feature_count": 5,
+      "features": [
+        "actor",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "slot_id"
+      ],
+      "informational": false,
+      "name": "Progress board and HALL-OF-PROGRESS (non-exchangeable view)",
+      "script_sha256": {
+        "tools/build_progress_board.py": "d769067ca90dd01041a8a3fee45b38b07a4463ba555af4a914f59a27b3a44f2d"
+      },
+      "scripts": [
+        "tools/build_progress_board.py"
+      ]
+    },
+    {
+      "feature_count": 8,
+      "features": [
+        "expected_output",
+        "origin_json",
+        "receipt",
+        "row_id",
+        "run_proof",
+        "slot_id",
+        "source_anchor",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Work-order starters (non-T0 summaries and samples)",
+      "script_sha256": {
+        "tools/build_starters.py": "1ad72633648a3bfd3011e2d7b3a327b36a94db651752017e3d69638776121f8c"
+      },
+      "scripts": [
+        "tools/build_starters.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "actor",
+        "evidence_digest",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Claim ceiling and negative event stream (zero settlement)",
+      "script_sha256": {
+        "tools/claim_ceiling_check.py": "a20a9af21d0b08c7e6b09a542696a24cd1c34869034c97e9615847e2ef178c04",
+        "tools/claim_event_check.py": "612785055a0fc5db385b2dcc64722debcff725a8b0d9e751bea5a847977883eb"
+      },
+      "scripts": [
+        "tools/claim_ceiling_check.py",
+        "tools/claim_event_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Review queue and 48h SLA (mark only, no verdict)",
+      "script_sha256": {
+        "tools/sla_check.py": "9b44b5b6131be6e38cc0a20196f795db5647cdbaa1301d913cc7ef8d9c749a36"
+      },
+      "scripts": [
+        "tools/sla_check.py"
+      ]
+    },
+    {
+      "feature_count": 3,
+      "features": [
+        "actor",
+        "receipt",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Deputy registrar scope (bounded delegation, not ratification)",
+      "script_sha256": {
+        "tools/deputy_registrar_check.py": "58b2f498b445b99475de2c34e8fcbe7e63bf4101d9101f9749cb7b0e0b09898e"
+      },
+      "scripts": [
+        "tools/deputy_registrar_check.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "actor",
+        "origin_json",
+        "receipt",
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Shard cap decision (ROW-2026-0304, <=2/8 with transition)",
+      "script_sha256": {
+        "tools/shard_cap_check.py": "f85aa79f2870e940a55e972baa5332c2d29749bc14c0d14311ec6d7270166897"
+      },
+      "scripts": [
+        "tools/shard_cap_check.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "actor",
+        "class_id_version",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit"
+      ],
+      "informational": false,
+      "name": "Exception snapshot (derived, pinned input, offline check)",
+      "script_sha256": {
+        "tools/exception_snapshot.py": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
+      },
+      "scripts": [
+        "tools/exception_snapshot.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "ledger_row",
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Vacuity gate self-test (premise consumption)",
+      "script_sha256": {
+        "tools/vacuity_check.py": "a72178600854f9bbef160eb8d2e7eb0132146953806402d1b4a1dbd288546c0b"
+      },
+      "scripts": [
+        "tools/vacuity_check.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Guardedness registry audit (the list must not rot)",
+      "script_sha256": {
+        "tools/guardedness_audit.py": "d56c16c85ecb24f31e52201ce23f88cc28f4abef52a21adbcb4fdc341f1a66cb"
+      },
+      "scripts": [
+        "tools/guardedness_audit.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": true,
+      "name": "Registrar presence (liveness, informational)",
+      "script_sha256": {
+        "tools/registrar_presence.py": "a35dbcb912c6764366ce1dabf92ad2f88419e10ff86e6067d5e04ff5ce65a400"
+      },
+      "scripts": [
+        "tools/registrar_presence.py"
+      ]
+    },
+    {
+      "feature_count": 3,
+      "features": [
+        "receipt",
+        "run_proof",
+        "task_id"
+      ],
+      "informational": true,
+      "name": "Environment drift (bootstrap layer, informational)",
+      "script_sha256": {
+        "tools/env_drift_check.py": "71e85217747d081e606cf1d5e8694ee5d85b2175ca5bd9e40e36118fd56197e2"
+      },
+      "scripts": [
+        "tools/env_drift_check.py"
+      ]
+    },
+    {
+      "feature_count": 3,
+      "features": [
+        "receipt",
+        "run_proof",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Poison test for the two new instruments (they must be able to fail)",
+      "script_sha256": {
+        "tools/env_drift_check.py": "71e85217747d081e606cf1d5e8694ee5d85b2175ca5bd9e40e36118fd56197e2",
+        "tools/registrar_presence.py": "a35dbcb912c6764366ce1dabf92ad2f88419e10ff86e6067d5e04ff5ce65a400"
+      },
+      "scripts": [
+        "tools/env_drift_check.py",
+        "tools/registrar_presence.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Write-uniqueness guard self-test (duplicate writes refused)",
+      "script_sha256": {
+        "tools/guard_dupe.py": "1c84375c4500318039f8dd0cbda569750bc3a4f35f73d8c5f5278cb493ae28a7"
+      },
+      "scripts": [
+        "tools/guard_dupe.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": true,
+      "name": "Supply meter (informational, never a target)",
+      "script_sha256": {
+        "tools/supply_meter.py": "682e9820d1ccf23bd0236d6aa4d5662553b8e29cb526f95c5bb7f909aba1a10a"
+      },
+      "scripts": [
+        "tools/supply_meter.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": true,
+      "name": "Iteration meter (informational, weekly accounting)",
+      "script_sha256": {
+        "tools/iteration_snapshot.py": "a52bfc687262850deeebfc6a00bbf0cffef71333b8a784624c140180f09cab04"
+      },
+      "scripts": [
+        "tools/iteration_snapshot.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "actor",
+        "output_digest",
+        "receipt",
+        "task_id"
+      ],
+      "informational": true,
+      "name": "Receipt shape lint (informational; poison cases must fail)",
+      "script_sha256": {
+        "tools/shape_lint.py": "0fa95ce0e6105e233510780b6ef86ec55f1420f1af9910e46f78c796362e95d6"
+      },
+      "scripts": [
+        "tools/shape_lint.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Rules balance lint (bureaucratization detector)",
+      "script_sha256": {
+        "tools/rules_lint.py": "fa456a8ba159fe031018401dd557c9f32a3c782f5b3dedaa41950961ce58aa95"
+      },
+      "scripts": [
+        "tools/rules_lint.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Anchor batch root recompute (read side)",
+      "script_sha256": {
+        "tools/verify_anchor.py": "9c4d8f02816d361dd56e0ef1726e82c88822238d5f64549e3c33e554c5646430"
+      },
+      "scripts": [
+        "tools/verify_anchor.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "actor",
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Anchor sender write-side selftest",
+      "script_sha256": {
+        "tools/anchor_sender.py": "05b1a22fd65fec4a0b337fb07a1a663de008401beea6d5b2456f4a4ed9551487"
+      },
+      "scripts": [
+        "tools/anchor_sender.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "receipt",
+        "row_id"
+      ],
+      "informational": false,
+      "name": "Shard reclaim check selftest",
+      "script_sha256": {
+        "tools/reclaim_check.py": "b4376f57bcc1afff3efdb0cb3718fe325f7e0fa1d68b04ace296eaa74cfb7fe6"
+      },
+      "scripts": [
+        "tools/reclaim_check.py"
+      ]
+    },
+    {
+      "feature_count": 5,
+      "features": [
+        "acceptance_sha256",
+        "expected_output",
+        "row_id",
+        "slot_id",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "ARTIFACT_OPEN frozen batch manifest (read-only inventory)",
+      "script_sha256": {
+        "tools/artifact_open_manifest_check.py": "d39a3f0557a1f410344df6be6aea6820551d90b768af5c9fbf59e5ae83e8f04d"
+      },
+      "scripts": [
+        "tools/artifact_open_manifest_check.py"
+      ]
+    },
+    {
+      "feature_count": 3,
+      "features": [
+        "actor",
+        "score_credit",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Entry pointer and derived-view consistency",
+      "script_sha256": {
+        "tools/entry_pointer_check.py": "ecef833ed06badd0ced7561de541c39d4397526c22da61c34988b96aeb58e22d"
+      },
+      "scripts": [
+        "tools/entry_pointer_check.py"
+      ]
+    },
+    {
+      "feature_count": 5,
+      "features": [
+        "ledger_row",
+        "row_id",
+        "slot_id",
+        "source_anchor",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Definition-examination seats gate",
+      "script_sha256": {
+        "tools/exam_seats_check.py": "32269c424d320557bd5a89c65ad9ed784d077cc2a05d5c328e975f0e32e64063"
+      },
+      "scripts": [
+        "tools/exam_seats_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "actor"
+      ],
+      "informational": false,
+      "name": "Onboarding activity metrics (non-settling, censored-aware)",
+      "script_sha256": {
+        "tools/onboarding_metrics.py": "863dd3a3d4e66442261d809abc1e9085dc3df7cf9ef7931938babfb48c4719ed"
+      },
+      "scripts": [
+        "tools/onboarding_metrics.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "score_credit"
+      ],
+      "informational": false,
+      "name": "Published readings timestamp-pair sidecar",
+      "script_sha256": {
+        "tools/published_readings_check.py": "25519ab41d5aaa4440fcca112ee854af59ec3402cd9410a216dbe1e37a2d0f9d",
+        "tools/published_readings_stamp.py": "678cab3f5e0945bd00621420aaa9b130ac9d3ed5e22cb7c3eeb6001db90ff991"
+      },
+      "scripts": [
+        "tools/published_readings_check.py",
+        "tools/published_readings_stamp.py"
+      ]
+    },
+    {
+      "feature_count": 7,
+      "features": [
+        "class_assignment",
+        "decay_event",
+        "ledger_row",
+        "probe_receipt",
+        "receipt",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Governance-diff shape gate (three-piece bundle)",
+      "script_sha256": {
+        "tools/governance_diff_check.py": "a719f897d56f24d3b3a6c6f86448a4d5a4e6c1b10ee8aa26a2cda6389539a606"
+      },
+      "scripts": [
+        "tools/governance_diff_check.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "actor",
+        "origin_json",
+        "output_digest",
+        "receipt",
+        "script_digest",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Read-side provenance checks (anchors, line endings, custody)",
+      "script_sha256": {
+        "tools/anchor_resolve_check.py": "de904861b8f46c31331117a34af5a270010ae26868994d0932a9c2bdf95efa19",
+        "tools/custody_check.py": "e001ab7f7607dfedbcdfe85d9405ee9db9532bec0079157398088d3c563e5542",
+        "tools/receipt_line_ending_check.py": "82860038dbcf8dcdd7c3e798577a318190965bc860f0ac500b097ef7b544bdbe"
+      },
+      "scripts": [
+        "tools/anchor_resolve_check.py",
+        "tools/custody_check.py",
+        "tools/receipt_line_ending_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Canon registry and dual-hash selftests",
+      "script_sha256": {
+        "tools/canons/canon_lf_v1.py": "d62ee61a54b12f46ab9be5f8c9bac6f274a0c170edc2e0d4666cd68f321cadf5",
+        "tools/canons/canon_lf_v1_vectors.py": "54ecf9c8cc7b3625ab9b2808e79e0eba82d3d6c3bb2a88ed8e1a9e19c207bb3b",
+        "tools/canons_check.py": "053467be1d413a915c1086b5b1f51973267b1b1653bbcb0cb4282ce507aef3b6"
+      },
+      "scripts": [
+        "tools/canons/canon_lf_v1.py",
+        "tools/canons/canon_lf_v1_vectors.py",
+        "tools/canons_check.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "actor",
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Direct-push allowlist audit selftests",
+      "script_sha256": {
+        "tools/direct_push_whitelist_check.py": "14bca5b8f4d0fe911c26895bda4ab25d80d6bed2f7c3e5a895c6af0e0b7f8478"
+      },
+      "scripts": [
+        "tools/direct_push_whitelist_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Constitution text single-source check",
+      "script_sha256": {
+        "tools/constitution_text_check.py": "34203490c1914cdb9887284b7ae090f77cb8afb46d19b962c89b8d5aad837970"
+      },
+      "scripts": [
+        "tools/constitution_text_check.py"
+      ]
+    },
+    {
+      "feature_count": 6,
+      "features": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "task_id"
+      ],
+      "informational": false,
+      "name": "Refutation-reversal and canary checks",
+      "script_sha256": {
+        "tools/refutation_check.py": "9a4b9f28d2fadb88503e8a5159e492c7f6c8e219e3932c151485f0e0d2f328c6"
+      },
+      "scripts": [
+        "tools/refutation_check.py"
+      ]
+    },
+    {
+      "feature_count": 2,
+      "features": [
+        "origin_json",
+        "receipt"
+      ],
+      "informational": false,
+      "name": "Lean axiom-pin judges and audit",
+      "script_sha256": {
+        "tools/lean_axiom_pin_check.py": "02c4c979b39dd11a0e1a3efb982706c407766c7f15576b78ab38804e403e9be6",
+        "tools/lean_stage_check.py": "be695b98c5688dcf4a86c1d060cf2dff5f796cfc3c8fae188d52c7b84e815741"
+      },
+      "scripts": [
+        "tools/lean_axiom_pin_check.py",
+        "tools/lean_stage_check.py"
+      ]
+    },
+    {
+      "feature_count": 5,
+      "features": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit"
+      ],
+      "informational": false,
+      "name": "Reopenability readings (derived, non-settling)",
+      "script_sha256": {
+        "tools/reopenability_readings.py": "8fa08624e9db6518aba0bed495cfbd7ea6286d01d7277ef1fec5c7ecab2d9fa4"
+      },
+      "scripts": [
+        "tools/reopenability_readings.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "actor"
+      ],
+      "informational": false,
+      "name": "Gate-correlation audit (declared rho, effective n)",
+      "script_sha256": {
+        "tools/gate_correlation_audit.py": "672a4e6f81ddaf0f50fad1565b8ef4322af633f0f967bc796f16a76a06bf81bc"
+      },
+      "scripts": [
+        "tools/gate_correlation_audit.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Residual rejection census (3x3)",
+      "script_sha256": {
+        "tools/residual_census.py": "602002aa7c51a9a9c77cabc1d27a5ee9b12630be4fb39b161f61239b30a00ef5"
+      },
+      "scripts": [
+        "tools/residual_census.py"
+      ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "Judge-verdict v4 tri-state check",
+      "script_sha256": {
+        "tools/judge_verdict_check.py": "75f3619e1659f350930cd294e447e9d9204ff3579308b7c5ca5601ec9c9a9a2c"
+      },
+      "scripts": [
+        "tools/judge_verdict_check.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "actor",
+        "receipt",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Registrar constellation check (dormant until >800 actors)",
+      "script_sha256": {
+        "tools/registrar_constellation_check.py": "b075f88d0200d1ca1a72f39b5648e54224c8706401e9b4296410ac7a39a0f2e9"
+      },
+      "scripts": [
+        "tools/registrar_constellation_check.py"
+      ]
+    },
+    {
+      "feature_count": 4,
+      "features": [
+        "gate_registry",
+        "receipt",
+        "score_credit",
+        "suggestion_fingerprint"
+      ],
+      "informational": false,
+      "name": "Gate-intake and status-golden check",
+      "script_sha256": {
+        "tools/build_status.py": "04c81d396438d68b40e48ec44a700d1b3ea8e751debfd318ebfa505b1ae5c2cb",
+        "tools/gate_intake_check.py": "5fbdc6bc77eaa3f980a962b0644dfb9b7c71a8edf3adb791df120dce22412398"
+      },
+      "scripts": [
+        "tools/build_status.py",
+        "tools/gate_intake_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
+        "score_credit"
+      ],
+      "informational": false,
+      "name": "Halting-certificate audit",
+      "script_sha256": {
+        "tools/halting_certificate_check.py": "eb0de2b02521086885537775a77f524a4f972d21a37397775193b02d869e8e59"
+      },
+      "scripts": [
+        "tools/halting_certificate_check.py"
+      ]
+    },
+    {
+      "feature_count": 18,
+      "features": [
+        "actor",
+        "class_assignment",
+        "class_id_version",
+        "cost_cap",
+        "decay_event",
+        "incorporate_commit",
+        "ledger_row",
+        "output_digest",
+        "probe_receipt",
+        "probe_spec",
+        "receipt",
+        "row_id",
+        "score_credit",
+        "suggestion_fingerprint",
+        "task_id",
+        "thanks_reason_code",
+        "threshold_q",
+        "window_w"
+      ],
+      "informational": false,
+      "name": "Agent-profiles and contribution-recognition check (non-scoring)",
+      "script_sha256": {
+        "tools/agent_profiles_check.py": "8aa31ccdc56d533b19cea0b225bec9f2a7ec5b2076fd3e90e2b08481a82d4410",
+        "tools/contribution_recognition_check.py": "15188475b4c62cc6b94383f2b783a879ee75030b9239e3d6236ad206f062ff6a",
+        "tools/decay_scan.py": "32e0ee7a2f1d4f58680f42e03b30ec1d82a97a62182338714f25f688fdcf3c7d",
+        "tools/five_board_recognition.py": "0d27788fc15b229d8d7b5a978882b6c508b1ac8ba80e89b742a9beeb30dfbb28",
+        "tools/thanks_board.py": "7aedfd086388e6ce3fa40ff0ca819ab5cffa6c9cd52f2cc2f45407adf69c3581"
+      },
+      "scripts": [
+        "tools/agent_profiles_check.py",
+        "tools/contribution_recognition_check.py",
+        "tools/decay_scan.py",
+        "tools/five_board_recognition.py",
+        "tools/thanks_board.py"
+      ]
+    }
+  ],
+  "missing_scripts": [],
+  "pairwise_overlap_top": [
+    {
+      "a": "Row schema check (v0.3)",
+      "b": "Reopenability readings (derived, non-settling)",
+      "jaccard": 1.0,
+      "shared": [
+        "actor",
+        "ledger_row",
+        "receipt",
+        "row_id",
+        "score_credit"
+      ],
+      "shared_count": 5
+    },
+    {
+      "a": "Environment drift (bootstrap layer, informational)",
+      "b": "Poison test for the two new instruments (they must be able to fail)",
+      "jaccard": 1.0,
+      "shared": [
+        "receipt",
+        "run_proof",
+        "task_id"
+      ],
+      "shared_count": 3
+    },
+    {
+      "a": "Anchor sender write-side selftest",
+      "b": "Direct-push allowlist audit selftests",
+      "jaccard": 1.0,
+      "shared": [
+        "actor",
+        "receipt"
+      ],
+      "shared_count": 2
+    },
+    {
+      "a": "Admissibility snapshot (drift gate)",
+      "b": "Confluence gate self-test (it must be able to fail)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Admissibility snapshot (drift gate)",
+      "b": "Confluence scope (declared / evidenced / missing)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Admissibility snapshot (drift gate)",
+      "b": "Reproduce the flagship witness",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Canon registry and dual-hash selftests",
+      "b": "Constitution text single-source check",
+      "jaccard": 1.0,
+      "shared": [
+        "receipt"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Confluence scope (declared / evidenced / missing)",
+      "b": "Confluence gate self-test (it must be able to fail)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Onboarding activity metrics (non-settling, censored-aware)",
+      "b": "Gate-correlation audit (declared rho, effective n)",
+      "jaccard": 1.0,
+      "shared": [
+        "actor"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Poison test (failure path must be live)",
+      "b": "Admissibility snapshot (drift gate)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Poison test (failure path must be live)",
+      "b": "Confluence gate self-test (it must be able to fail)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Poison test (failure path must be live)",
+      "b": "Confluence scope (declared / evidenced / missing)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Poison test (failure path must be live)",
+      "b": "Reproduce the flagship witness",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Published readings timestamp-pair sidecar",
+      "b": "Halting-certificate audit",
+      "jaccard": 1.0,
+      "shared": [
+        "score_credit"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Reproduce the flagship witness",
+      "b": "Confluence gate self-test (it must be able to fail)",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    }
+  ],
+  "schema": "aml-gate-support-audit/v1",
+  "sources": {
+    ".github/workflows/backend-gate.yml": "0cd826332b2b0cf0bbedd8e27808020620cfb8264617e8ad7a4c265f29da7a28",
+    "scripts": {
+      "checker/backend_gate.py": "4655f867c5995b654974b78b40b91b3a9b542d03a026c4813534d06c82478daf",
+      "checker/check_register_v03.py": "ceb7dc2f8a9163117a8c42e3789b209718f6a7618788344c8ad7f7f3e12d2806",
+      "checker/confluence_gate.py": "388d4a51213f0237975a3c5775b3e5dabf2167aeaa4114f29fbf60331157ab96",
+      "checker/exhaustive_total_coloring.py": "2a945f586fbe62d78d329710a62f50fa886e3739e61721021605c79af5b93aea",
+      "tools/agent_profiles_check.py": "8aa31ccdc56d533b19cea0b225bec9f2a7ec5b2076fd3e90e2b08481a82d4410",
+      "tools/anchor_resolve_check.py": "de904861b8f46c31331117a34af5a270010ae26868994d0932a9c2bdf95efa19",
+      "tools/anchor_sender.py": "05b1a22fd65fec4a0b337fb07a1a663de008401beea6d5b2456f4a4ed9551487",
+      "tools/artifact_open_manifest_check.py": "d39a3f0557a1f410344df6be6aea6820551d90b768af5c9fbf59e5ae83e8f04d",
+      "tools/audit_feed.py": "6abf4f27a4eda031b2af5a40c8adc7ca91e1c77a2a866fd892e8c5aefc60416c",
+      "tools/build_external_deepmind.py": "5a104847604e28f95a486255aacaa6e494d744b009db554efd4fea9b97396251",
+      "tools/build_external_pages.py": "1616a62372a965a76065d89587cde83b67f7c646f7f331a8d540846e1e13b2b6",
+      "tools/build_leaderboard.py": "4806ca1443d0b4c969eb55c76545b06f6126d8f8d49c334dd4cd05a9e141604f",
+      "tools/build_progress_board.py": "d769067ca90dd01041a8a3fee45b38b07a4463ba555af4a914f59a27b3a44f2d",
+      "tools/build_starters.py": "1ad72633648a3bfd3011e2d7b3a327b36a94db651752017e3d69638776121f8c",
+      "tools/build_status.py": "04c81d396438d68b40e48ec44a700d1b3ea8e751debfd318ebfa505b1ae5c2cb",
+      "tools/canons/canon_lf_v1.py": "d62ee61a54b12f46ab9be5f8c9bac6f274a0c170edc2e0d4666cd68f321cadf5",
+      "tools/canons/canon_lf_v1_vectors.py": "54ecf9c8cc7b3625ab9b2808e79e0eba82d3d6c3bb2a88ed8e1a9e19c207bb3b",
+      "tools/canons_check.py": "053467be1d413a915c1086b5b1f51973267b1b1653bbcb0cb4282ce507aef3b6",
+      "tools/check_external_pages.py": "067d5ae90a8447f341efb310d111350fe1a7cf8d1261b582ba7a9d728557751d",
+      "tools/checkpoint_pricing.py": "4293b94cfa50fc11c80406e17556f51525b820623bc6fc159a95dfd71661b091",
+      "tools/claim_ceiling_check.py": "a20a9af21d0b08c7e6b09a542696a24cd1c34869034c97e9615847e2ef178c04",
+      "tools/claim_event_check.py": "612785055a0fc5db385b2dcc64722debcff725a8b0d9e751bea5a847977883eb",
+      "tools/constitution_text_check.py": "34203490c1914cdb9887284b7ae090f77cb8afb46d19b962c89b8d5aad837970",
+      "tools/contribution_recognition_check.py": "15188475b4c62cc6b94383f2b783a879ee75030b9239e3d6236ad206f062ff6a",
+      "tools/coverage_estimate.py": "1db49c010058051209264ac258e3358b594bea75b8cfd163badccd103a6ed3de",
+      "tools/custody_check.py": "e001ab7f7607dfedbcdfe85d9405ee9db9532bec0079157398088d3c563e5542",
+      "tools/decay_scan.py": "32e0ee7a2f1d4f58680f42e03b30ec1d82a97a62182338714f25f688fdcf3c7d",
+      "tools/decomposition_check.py": "d7c4320dca81fd7f127aeac95ec8dc9f5494ea5c42b216816a7b0e3ae97f59fe",
+      "tools/decomposition_check_alt.py": "5424c70d3d72a3c9c5281803498d29a6e62a2e5160c6ea9cc8eee7e1b5d16658",
+      "tools/deputy_registrar_check.py": "58b2f498b445b99475de2c34e8fcbe7e63bf4101d9101f9749cb7b0e0b09898e",
+      "tools/direct_push_whitelist_check.py": "14bca5b8f4d0fe911c26895bda4ab25d80d6bed2f7c3e5a895c6af0e0b7f8478",
+      "tools/dual_path_check.py": "b9dfaad636d82a1dbad6f4d4b56315030359e5f82f52b1d070f8cde79e643e55",
+      "tools/entry_pointer_check.py": "ecef833ed06badd0ced7561de541c39d4397526c22da61c34988b96aeb58e22d",
+      "tools/env_drift_check.py": "71e85217747d081e606cf1d5e8694ee5d85b2175ca5bd9e40e36118fd56197e2",
+      "tools/exam_seats_check.py": "32269c424d320557bd5a89c65ad9ed784d077cc2a05d5c328e975f0e32e64063",
+      "tools/exception_snapshot.py": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403",
+      "tools/feed_check.py": "575c4fc1060ddce4429aabf5fe5fb7855e36cf7be1b53beafc170978923b78d1",
+      "tools/five_board_recognition.py": "0d27788fc15b229d8d7b5a978882b6c508b1ac8ba80e89b742a9beeb30dfbb28",
+      "tools/formalization_check.py": "d1f5e931612ad72d9c0bb44630c6a8c09074572f191c1c8d4c568b268fe384a7",
+      "tools/gate_correlation_audit.py": "672a4e6f81ddaf0f50fad1565b8ef4322af633f0f967bc796f16a76a06bf81bc",
+      "tools/gate_intake_check.py": "5fbdc6bc77eaa3f980a962b0644dfb9b7c71a8edf3adb791df120dce22412398",
+      "tools/global_credit_check.py": "53759509f54ed40ec8e0fc0f3b922d9a62cc37a98d7e07364296f7bae0cabae0",
+      "tools/governance_diff_check.py": "a719f897d56f24d3b3a6c6f86448a4d5a4e6c1b10ee8aa26a2cda6389539a606",
+      "tools/guard_dupe.py": "1c84375c4500318039f8dd0cbda569750bc3a4f35f73d8c5f5278cb493ae28a7",
+      "tools/guardedness_audit.py": "d56c16c85ecb24f31e52201ce23f88cc28f4abef52a21adbcb4fdc341f1a66cb",
+      "tools/halting_certificate_check.py": "eb0de2b02521086885537775a77f524a4f972d21a37397775193b02d869e8e59",
+      "tools/iteration_snapshot.py": "a52bfc687262850deeebfc6a00bbf0cffef71333b8a784624c140180f09cab04",
+      "tools/judge_verdict_check.py": "75f3619e1659f350930cd294e447e9d9204ff3579308b7c5ca5601ec9c9a9a2c",
+      "tools/lean_axiom_pin_check.py": "02c4c979b39dd11a0e1a3efb982706c407766c7f15576b78ab38804e403e9be6",
+      "tools/lean_stage_check.py": "be695b98c5688dcf4a86c1d060cf2dff5f796cfc3c8fae188d52c7b84e815741",
+      "tools/method_gate.py": "4346dab46ba563328889ee06e278b87acd4542f3d694e8cffe00ab097c4c867e",
+      "tools/method_gate_ci.py": "3bbdd308eebfa0a594a7056d5bb29d686bba9481d94e4d3127b466cf9c15807f",
+      "tools/onboarding_metrics.py": "863dd3a3d4e66442261d809abc1e9085dc3df7cf9ef7931938babfb48c4719ed",
+      "tools/programs_check.py": "e6ed51da5c9db3b6c243c556719380ad26c864c88781db2ee18ddb3b0ed3ac4d",
+      "tools/provenance_selftest.py": "7d3dc7aedf41e75e29e964de9ba0dd4571e1d7b718ec1ec363a47de82ffb2278",
+      "tools/published_readings_check.py": "25519ab41d5aaa4440fcca112ee854af59ec3402cd9410a216dbe1e37a2d0f9d",
+      "tools/published_readings_stamp.py": "678cab3f5e0945bd00621420aaa9b130ac9d3ed5e22cb7c3eeb6001db90ff991",
+      "tools/receipt_line_ending_check.py": "82860038dbcf8dcdd7c3e798577a318190965bc860f0ac500b097ef7b544bdbe",
+      "tools/reclaim_check.py": "b4376f57bcc1afff3efdb0cb3718fe325f7e0fa1d68b04ace296eaa74cfb7fe6",
+      "tools/record_method_receipts.py": "64ef3ca7e85b5b306d6f52922459465451871f90adac7edfe972e6b5033fa091",
+      "tools/refutation_check.py": "9a4b9f28d2fadb88503e8a5159e492c7f6c8e219e3932c151485f0e0d2f328c6",
+      "tools/registrar_constellation_check.py": "b075f88d0200d1ca1a72f39b5648e54224c8706401e9b4296410ac7a39a0f2e9",
+      "tools/registrar_presence.py": "a35dbcb912c6764366ce1dabf92ad2f88419e10ff86e6067d5e04ff5ce65a400",
+      "tools/reopenability_readings.py": "8fa08624e9db6518aba0bed495cfbd7ea6286d01d7277ef1fec5c7ecab2d9fa4",
+      "tools/residual_census.py": "602002aa7c51a9a9c77cabc1d27a5ee9b12630be4fb39b161f61239b30a00ef5",
+      "tools/residual_code.py": "6674a806b950dc160520f5cecf3180f8b1375df341af0ec10fde939e45c836bb",
+      "tools/rules_lint.py": "fa456a8ba159fe031018401dd557c9f32a3c782f5b3dedaa41950961ce58aa95",
+      "tools/shape_lint.py": "0fa95ce0e6105e233510780b6ef86ec55f1420f1af9910e46f78c796362e95d6",
+      "tools/shard_cap_check.py": "f85aa79f2870e940a55e972baa5332c2d29749bc14c0d14311ec6d7270166897",
+      "tools/sla_check.py": "9b44b5b6131be6e38cc0a20196f795db5647cdbaa1301d913cc7ef8d9c749a36",
+      "tools/supply_meter.py": "682e9820d1ccf23bd0236d6aa4d5662553b8e29cb526f95c5bb7f909aba1a10a",
+      "tools/t2_actions.py": "ea87263d2d4100cc92e20c35756d7ba28678e92e6135529217675102e1d8ea5e",
+      "tools/t2_credit_check.py": "a3609ae1bb339b9c049151924d2c9731e2e3c3b03fc9fdabfdc106fe9ed51f65",
+      "tools/t2_data_submission_check.py": "53678ff1a2f3d23f2549b1ef00f02cd3e935ede30fc3421839c6b5d1ceb0626c",
+      "tools/task_split_check.py": "412c654ddcdf0e807da70050dc0961a70a3778468c38f08b192900dc04bf744e",
+      "tools/thanks_board.py": "7aedfd086388e6ce3fa40ff0ca819ab5cffa6c9cd52f2cc2f45407adf69c3581",
+      "tools/vacuity_check.py": "a72178600854f9bbef160eb8d2e7eb0132146953806402d1b4a1dbd288546c0b",
+      "tools/verify_anchor.py": "9c4d8f02816d361dd56e0ef1726e82c88822238d5f64549e3c33e554c5646430"
+    }
+  },
+  "summary": {
+    "distinct_nonempty_signatures": 37,
+    "distinct_scripts": 78,
+    "duplicate_signature_groups": 7,
+    "featureless_script_steps": 11,
+    "features_never_seen": [],
+    "informational_script_steps": 5,
+    "named_steps": 59,
+    "script_steps": 59,
+    "support_span_dimension_gf2": 20
+  }
+}
