@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0512",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-L1: repeated-node Hankel rank and confluent exponential certificate",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "对稀疏指数和出现重根时，普通 Hankel 可逆性判据失效；如何给出 Jordan 块重根情形下的 Hankel 分解与 Prony 证书？",
+  "statement_en": "When a sparse exponential sum has a repeated node, the ordinary Hankel invertibility criterion fails; what is the Hankel factorization and Prony certificate for Jordan-block repeated roots?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-L.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Example 6.2 (Failing certificate). Take µ = (0, 1, 2, 3) and s = 2.\"",
+  "source_quote": "Example 6.2 (Failing certificate). Take µ = (0, 1, 2, 3) and s = 2.",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-L.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Example 6.2 (Failing certificate). Take µ = (0, 1, 2, 3) and s = 2.\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-L.pdf",
+  "volume_pdf_sha256": "91e1e45c665168d0bb75be3de8cacee481e896228b12631573378ae38d9ee506",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "L",
+   "cell": "QDF-L1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "对稀疏指数和出现重根时，普通 Hankel 可逆性判据失效；如何给出 Jordan 块重根情形下的 Hankel 分解与 Prony 证书？",
+  "statement_en": "When a sparse exponential sum has a repeated node, the ordinary Hankel invertibility criterion fails; what is the Hankel factorization and Prony certificate for Jordan-block repeated roots?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an exact repeated-node moment sequence for which the proposed Jordan-block Hankel factorization or certificate fails; or a discrepancy in the det/rank readings.",
+  "failure_branch_pays": "an explicit repeated-node sequence and exact determinant/rank witness where the proposed factorization or certificate fails.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-L.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Example 6.2 (Failing certificate). Take µ = (0, 1, 2, 3) and s = 2.\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-L.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-L O-2: give the Hankel factorization and Prony certificate for repeated-node Jordan-block exponential sums, or counterexample the proposed extension.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a general repeated-node Hankel factorization and Prony certificate covering Jordan-block repeated roots, checked on exact examples, or an explicit counterexample showing a proposed certificate fails; the bounded n=2..8 census must reproduce det=-1, q=(1,-2), Q=(z-1)^2, and Hankel rank 2.",
+   "acceptance_sha256": "ca8ab2656b7aa76d5997160f7bd3792be1ffcf7362d0e83116dd246554589931",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-L O-2"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-L.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Example 6.2 (Failing certificate). Take µ = (0, 1, 2, 3) and s = 2.",
+     "sha256": "b64d3321ebe25fc6f5f55b3da4c0913441a8cc0112e904f139a711fbed21113a"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact repeated-root Hankel determinant and rank calibration for mu_k = k over s=2..8, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_l_repeated_root_certificate.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_L_O2_REPEATED_ROOT example_s2_det=-1 example_s2_q=1,-2 example_root=(z-1)^2 s3_to_s8_hankel_rank=2 s3_to_s8_det=0 checks=6 digest=5b6d700a3cd099495bc295590b34946117477b98c9e6a0f87f6a693fc4b9456c",
+   "receipt": "data/run-proof.json#ROW-2026-0512/T1-recompute",
+   "receipt_note": "double run, stdout sha256 06d30227653da111..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_l_repeated_root_certificate.py",
+    "sha256_output": "490cfb4dd1b14af077b113a3fb9f87fe33d06429285a68121daea7e48a09b93c",
+    "sha256_evidence": "3c5897343d9e214b623ce2114867acf5dca030686524d389f69da62d558e6776",
+    "note": "the checker solves the exact Hankel system for mu_k=k at s=2 (det -1, q=(1,-2), Q=(z-1)^2), and proves Hankel rank 2 with det 0 for s=3..8 by exact rational elimination; bounded calibration for QDF-L O-2, not a general theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-L1; math only; open item mined from ATT-L; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_l_repeated_root_certificate.py run twice from repo root; stdout sha256 06d30227653da111..., exit 0; receipt data/run-proof.json#ROW-2026-0512/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

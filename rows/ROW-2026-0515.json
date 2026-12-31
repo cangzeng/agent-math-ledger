@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0515",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-O1: zero pattern and kernel shape for unequal multiplicity root-of-unity grids",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "在根单位重数网格上，当各节点重数 k_j 不等时，Q(t) 的零点几何、q_r=0 条件与核基形状如何分类？",
+  "statement_en": "On root-of-unity multiplicity grids with unequal node multiplicities k_j, how are the zero geometry of Q(t), the q_r=0 condition, and the kernel-basis shape classified?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-O.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (zero geometry for non-equal-multiplicity grids):\"",
+  "source_quote": "Open problem O-3 (zero geometry for non-equal-multiplicity grids):",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-O.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (zero geometry for non-equal-multiplicity grids):\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-O.pdf",
+  "volume_pdf_sha256": "2809054d148287751aa3c50c39b283ba0e7f5309ea0c10337462ab876febd8bc",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "O",
+   "cell": "QDF-O1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "在根单位重数网格上，当各节点重数 k_j 不等时，Q(t) 的零点几何、q_r=0 条件与核基形状如何分类？",
+  "statement_en": "On root-of-unity multiplicity grids with unequal node multiplicities k_j, how are the zero geometry of Q(t), the q_r=0 condition, and the kernel-basis shape classified?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an unequal multiplicity vector whose exact Q(t) coefficient pattern or kernel shape contradicts the proposed classification.",
+  "failure_branch_pays": "an explicit multiplicity vector with exact Q(i) coefficients or kernel vector refuting the proposed classification.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-O.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (zero geometry for non-equal-multiplicity grids):\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-O.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-O O-3: classify the q_r=0 zero pattern and kernel-basis shape for root-of-unity grids with unequal multiplicities k_j.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "an exact classification of q_r=0 and the kernel-basis shape for unequal-multiplicity root-of-unity grids, with exact coefficient support checks for n=4 and k_j in {1,2}; or a counterexample to a proposed classification.",
+   "acceptance_sha256": "8b6fc56d8ed21d5df2facee287cc530585be97e3eba98c35172648045b9af2e4",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-O O-3"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-O.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Open problem O-3 (zero geometry for non-equal-multiplicity grids):",
+     "sha256": "f1d765bd20f97e69e4d27e53b4de626831361d3281058a98e816bb9d34235120"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact Q(i) coefficient-support census over all 14 unequal multiplicity vectors on the four 4th roots of unity, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_o_non_equal_multiplicity_support.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_O_O3_NON_EQUAL_MULT n=4 unequal_vectors=14 equal_residues=0 min_nonzero_residue_classes=2 max=4 distribution=2:6,3:4,4:4 digest=d9f575d117af8ff4450f2e3d60726ef74d626f11f07a6caf6df3937303270ec1",
+   "receipt": "data/run-proof.json#ROW-2026-0515/T1-recompute",
+   "receipt_note": "double run, stdout sha256 e5c005ea6427cdf2..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_o_non_equal_multiplicity_support.py",
+    "sha256_output": "5cd83c07e90ff62f1448d9bd93067ea3dec9c19fe8c683b0ffbdf848c1663027",
+    "sha256_evidence": "c9d855c43fa178aec71d0599f4cf599512f8628c6ff9192d51018db72ad3a2f1",
+    "note": "the checker builds Q(t)=prod(t-zeta_j)^{k_j} over Q(i) for all 16 multiplicity vectors in {1,2}^4, verifies the equal vector uses residue class 0 only, and verifies every unequal vector uses at least two residue classes; bounded calibration for QDF-O O-3, not a classification theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-O1; math only; open item mined from ATT-O; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_o_non_equal_multiplicity_support.py run twice from repo root; stdout sha256 e5c005ea6427cdf2..., exit 0; receipt data/run-proof.json#ROW-2026-0515/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

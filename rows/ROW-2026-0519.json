@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0519",
+ "object_registration": {
+  "class": "S",
+  "name": "LT-T1: generalized Schur reduction for non-orthogonal three-sector merges",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "ladder-of-truncation-corpus",
+  "field": "mathematics",
+  "text": "三扇区非正交合并时 G≠I，须解广义特征值 Hx=λGx；如何给出模去根空间上的精确广义 Schur 约化，并证明最小广义特征值仍可由三个主压缩计算？",
+  "statement_en": "For non-orthogonal three-sector merges G != I and Hx = lambda Gx; how can an exact generalized Schur reduction on the quotient by the radical be given, and how is the least generalized eigenvalue recovered from the three principal compressions?",
+  "source_anchor": "ladder-of-truncation-corpus/attachments/text/LT-T.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"T-1 (non-orthogonal merge).\"",
+  "source_quote": "T-1 (non-orthogonal merge).",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "ladder-of-truncation-corpus/attachments/text/LT-T.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"T-1 (non-orthogonal merge).\"",
+  "volume_pdf": "ladder-of-truncation-corpus/attachments/The Ladder of Truncation T - Multi-Channel Interference Ledgers---k-Channel Compression Identities, Sharp Frobenius Leakage Bounds, and Orthogonal Merge Ladders.pdf",
+  "volume_pdf_sha256": "65629fd924112c2ce05cc9d6063419a6f832a0cd320e56750bd76aea4ecbc8f9",
+  "provenance": {
+   "corpus": "ladder-of-truncation-corpus",
+   "commit": "1e2dfb9a6537e54242035b88ae65815aecba3c76",
+   "volume": "T",
+   "cell": "LT-T1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "三扇区非正交合并时 G≠I，须解广义特征值 Hx=λGx；如何给出模去根空间上的精确广义 Schur 约化，并证明最小广义特征值仍可由三个主压缩计算？",
+  "statement_en": "For non-orthogonal three-sector merges G != I and Hx = lambda Gx; how can an exact generalized Schur reduction on the quotient by the radical be given, and how is the least generalized eigenvalue recovered from the three principal compressions?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a positive-definite 3x3 pencil whose exact generalized Rayleigh quotient contradicts the recovery formula from principal compressions.",
+  "failure_branch_pays": "an explicit SPD Gram pencil and integer witness vector with exact rational Rayleigh quotient beating the proposed reduction value.",
+  "source_anchor_zh": "ladder-of-truncation-corpus/attachments/text/LT-T.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"T-1 (non-orthogonal merge).\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: ladder-of-truncation-corpus/attachments/text/LT-T.md@1e2dfb9a; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle Ladder T-1: give an exact generalized Schur reduction on the quotient by the radical and prove the least generalized eigenvalue is computable from three principal compressions, or construct a counterexample pencil.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "an exact generalized Schur reduction for Hx=lambda Gx with G positive definite but not identity, proved to recover the least generalized eigenvalue from the three principal compressions; or an explicit positive-definite pencil where a proposed reduction misidentifies that eigenvalue.",
+   "acceptance_sha256": "2798e0dc89a4df95cc3292417a468519bddeb591f2acbc13ecb6fc3f8dee5f8a",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling Ladder T-1"
+   ],
+   "definition_refs": [
+    {
+     "source": "ladder-of-truncation-corpus/attachments/text/LT-T.md@1e2dfb9a6537e54242035b88ae65815aecba3c76",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "T-1 (non-orthogonal merge).",
+     "sha256": "3c228a26a4e6294f9572e64191c439395cfa04635c4a6afa59cdbfb5921f80f5"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact 3x3 generalized-pencil calibration over 2187 small symmetric numerators and three SPD Gram matrices, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/ladder_t_generalized_pencil_reduction.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: LADDER_T_T1_GENERALIZED_PENCIL pencils=2187 naive_diagonal_fails=1736 example_gram=0 example_v=-1,0,-1 example_naive=-1/2 example_rayleigh=-1 digest=4fdd9e7277d9fa0a1bf30e8a51c6407867e55de3a07b4a3268373306de2b460e",
+   "receipt": "data/run-proof.json#ROW-2026-0519/T1-recompute",
+   "receipt_note": "double run, stdout sha256 122d0221cf5b0eac..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/ladder_t_generalized_pencil_reduction.py",
+    "sha256_output": "2120e16036844d0350c619b57ac70b3989714ebd31bf86b654bde8c8fbd865f2",
+    "sha256_evidence": "6740dd8d04971116425f02ec102bb02bd9e871db72f2fe72bc9a0cec35cb187c",
+    "note": "the checker enumerates 729 symmetric numerators with entries in {-1,0,1} and three exact SPD Gram matrices, compares the naive diagonal quotient with exact rational generalized Rayleigh quotients on nonzero vectors in {-1,0,1}^3, and reports the counterexample census; bounded calibration for Ladder T-1, not a reduction theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "ladder-of-truncation-corpus T-X intake batch; LT-T1; math only; open item mined from LT-T; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/ladder_t_generalized_pencil_reduction.py run twice from repo root; stdout sha256 122d0221cf5b0eac..., exit 0; receipt data/run-proof.json#ROW-2026-0519/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}
