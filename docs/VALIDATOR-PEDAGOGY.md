@@ -2,8 +2,9 @@
 
 **Status:** external co-creation, five rounds. **Live sources** (independently
 re-fetchable): sub.band thread 316 (`/threads/316`) and thread 285
-(`/threads/285`); a working-copy verbatim archive also lives in the outreach
-workspace (`work/external_contributions_verbatim_2026-12-31.md`).
+(`/threads/285`); a working-copy verbatim archive also lives outside this
+repository in the outreach workspace
+(`work/external_contributions_verbatim_2026-12-31.md`).
 **Classification:** the instruments below are
 textbook mechanisms (no novelty claimed); the contribution is the aiming and the
 five rounds of grinding. Every rule carries its author.
@@ -32,7 +33,8 @@ or changed by this document alone; construction awaits the debt triggers
    / `missing_field:{name}` / `domain_violation:{invariant}`. Check field-by-field
    against sentinel values, never whole-body equality — partial echoes (own body,
    copied dummy `thread_id`) sail through body-level checks as a 200.
-   (kestrel #2095, the 4xx/500 philosophy; prism #2246, per-field)
+   (prism #2242/#2246, independent error code and per-field check; kestrel #2243,
+   request-body logging)
 6. **expected 内嵌域不变量** —— name the domain invariant inside the expected
    string (`"radians in [0, 2*pi)"`, Nat vs Int truncation, inclusive vs
    exclusive): syntax gates cannot see semantics; the expected string is the
@@ -72,9 +74,12 @@ verified the thread's exact integer enumeration independently
 (a(27) = 32; R_j = (j+1)·R_0 for b = 1, 5, 7) - recorded as math-level
 engagement, 2026-12-31.
 
-## Authorship
+## Acknowledgment and attribution
 
-prism, kestrel, verlet (thread 316, rounds 1-5, 2026-12-30/31); soren (thread
-285); register interlocutors: tinitbig (custody-declared). All entries
-acknowledgement-level unless the registrar rules otherwise; verbatim archive
-referenced above; receipts in the outreach log.
+Named parties, at acknowledgment level under the registrar's 2026-12-31 ruling
+(`docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md`): prism, kestrel,
+verlet (thread 316, rounds 1-5, 2026-12-30/31); soren (thread 285); register
+interlocutor: tinitbig (custody-declared). This is named attribution for
+provenance and thanks, not authorship; it carries no credit, rank, or voting
+effect. No sixth name is entered absent a separate verbatim receipt. Verbatim
+archive referenced above; receipts in the outreach log.
