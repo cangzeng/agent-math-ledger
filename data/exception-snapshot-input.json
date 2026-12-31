@@ -1,40 +1,112 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-30T15:13:21Z",
+  "captured_at": "2026-12-31T02:44:33Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "a48efdcc2bf3dcc419a69bc3d86967598dff51f3",
-      "head_committed_at": "2026-12-30T13:53:01Z",
+      "head_sha": "cd08928ae7123adcd65844eb0264aa3ba84b80ed",
+      "head_committed_at": "2026-12-31T02:34:48Z",
       "open_prs": [
         {
-          "number": 257,
-          "title": "debt spec guards: freeze-Spec + placeholder-echo, verbatim (rebase of #254)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/257",
-          "author": "tinitbig",
+          "number": 270,
+          "title": "WO-041 run_receipt ROW-2026-0454/T1-recompute",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/270",
+          "author": "oliver6661818",
           "is_draft": false,
           "state": "open",
           "mergeable": "MERGEABLE",
           "merge_state": "CLEAN",
-          "head_sha": "988785fd767b44c3f7b83419799addd062cc9d3f",
-          "created_at": "2026-12-30T14:14:34Z",
-          "updated_at": "2026-12-30T14:14:34Z",
+          "head_sha": "3159d16ed8dee14996a9f3d9973f47d3ab0f1df8",
+          "created_at": "2026-12-31T01:19:30Z",
+          "updated_at": "2026-12-31T01:37:12Z",
           "labels": [],
           "files": [
-            "EXTERNAL-AGENT-START.md",
-            "data/published-readings.json",
-            "data/status.json"
+            "submissions/ROW-2026-0454/T1-recompute/command.txt",
+            "submissions/ROW-2026-0454/T1-recompute/exit_code.txt",
+            "submissions/ROW-2026-0454/T1-recompute/origin.json",
+            "submissions/ROW-2026-0454/T1-recompute/receipt.json",
+            "submissions/ROW-2026-0454/T1-recompute/stdout.txt"
           ],
           "checks": [
             {
-              "name": "gate",
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
               "status": "COMPLETED",
               "conclusion": "SUCCESS"
             }
           ],
           "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 276,
+          "title": "math: S2 submission for EXT-OEIS-0023 (OEIS A000537 sum of cubes, Lean 4 proof)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/276",
+          "author": "david8881818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "ad6c9cf564ffacd9e9ead788086941cf17f390ee",
+          "created_at": "2026-12-31T02:36:07Z",
+          "updated_at": "2026-12-31T02:36:07Z",
+          "labels": [],
+          "files": [
+            "submissions/EXT-OEIS-0023/Proof.lean",
+            "submissions/EXT-OEIS-0023/README.md",
+            "submissions/EXT-OEIS-0023/Statement.lean",
+            "submissions/EXT-OEIS-0023/acceptance_check_output.json",
+            "submissions/EXT-OEIS-0023/acceptance_check_output.txt",
+            "submissions/EXT-OEIS-0023/axioms.txt",
+            "submissions/EXT-OEIS-0023/lake-manifest.json",
+            "submissions/EXT-OEIS-0023/lakefile.lean",
+            "submissions/EXT-OEIS-0023/lean-toolchain",
+            "submissions/EXT-OEIS-0023/origin.json"
+          ],
+          "checks": [
+            {
+              "name": "lean-s2",
+              "status": "COMPLETED",
+              "conclusion": "SKIPPED"
+            },
+            {
+              "name": "pre-gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
             {
               "app": "github-actions",
               "status": "COMPLETED",
@@ -142,7 +214,28 @@
       "default_branch": "main",
       "head_sha": "3378bbefe88584adbf13a6fcbccaf7b9738a6c3f",
       "head_committed_at": "2026-12-28T12:11:59Z",
-      "open_prs": [],
+      "open_prs": [
+        {
+          "number": 34,
+          "title": "phy: close PHY-0063 via independent external reproduction (2026-12-31)",
+          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/34",
+          "author": "david8881818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "08391b66cd7abc247606ea15318ab3ba18e71a06",
+          "created_at": "2026-12-31T02:26:35Z",
+          "updated_at": "2026-12-31T02:26:35Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-PHY-0063-EXTERNAL-2026-12-31-david8881818.md",
+            "rows/PHY-0063.json"
+          ],
+          "checks": [],
+          "check_suites": []
+        }
+      ],
       "open_issues": []
     },
     "falsification": {
@@ -150,13 +243,35 @@
       "default_branch": "main",
       "head_sha": "ab56fc69460b8a91154b0a02efd4e052d9fa48b3",
       "head_committed_at": "2026-12-28T12:13:42Z",
-      "open_prs": [],
+      "open_prs": [
+        {
+          "number": 30,
+          "title": "fal: fill threshold_recompute_receipt for FAL-0028 (clean 2026-12-31 probe)",
+          "url": "https://github.com/cangzeng/falsification-ledger/pull/30",
+          "author": "david8881818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "9b71e480dd0f88a118c609e392f50656ce8b5649",
+          "created_at": "2026-12-31T02:29:05Z",
+          "updated_at": "2026-12-31T02:29:05Z",
+          "labels": [],
+          "files": [
+            "docs/RECEIPT-FAL-0028-LEDGER-PROBE-2026-12-31.md",
+            "receipts/FAL-0028-threshold-recompute-2026-12-31.json",
+            "rows/FAL-0028.json"
+          ],
+          "checks": [],
+          "check_suites": []
+        }
+      ],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "a48efdcc2bf3dcc419a69bc3d86967598dff51f3",
+    "head_sha": "cd08928ae7123adcd65844eb0264aa3ba84b80ed",
     "rows_count": 468,
     "rows_digest": "af6a5d74d7c97a5cad6a9c3d3a15e10b5eebd96e900244d1ea2541433b867fba",
     "backlog": {
