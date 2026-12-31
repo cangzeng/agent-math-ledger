@@ -1,0 +1,39 @@
+{
+  "card_id": "EXT-OEIS-0023",
+  "submission": "submissions/EXT-OEIS-0023",
+  "s1": {
+    "pass": true,
+    "target": "target"
+  },
+  "s2": {
+    "pass": true
+  },
+  "state": "CLOSED",
+  "closure_allowed": true,
+  "verified_by": "lean",
+  "notes": [
+    "axioms.txt parsed and restricted to the Lean core three",
+    "axioms probe verified by Lean; #print axioms output pinned"
+  ],
+  "lean_judge_schema": "aml-lean-judge/v3",
+  "scope": "decidable over the pinned Lean 4/Mathlib statement-and-proof model family (LEAN-CLAIM-KEY v3: Statement.lean + Proof.lean + core-three #print axioms probe); claims contracted to certificate scope",
+  "lean_statement_sha256": "682abb79a22b8143e97c281c978ef71ea9cb504c34f5b07bfc2c0233828114a5",
+  "lean_claim_sha256": "fbc084fe0c8807e1dc2114f16e9f62f431ec8736a8b64ee611b5fd576f2c0a35",
+  "lean_aux_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "lean_target_sha256": "9aba677595f9cd3b97c01c902863938a1d3f1a53c2b878d0527beaee324ae681",
+  "lean_claim_type_sha256": "9aba677595f9cd3b97c01c902863938a1d3f1a53c2b878d0527beaee324ae681",
+  "lean_proof_sha256": "4ade97de6e50c673927a96632e6f04c8d5aa0bf93091a87bcb6723979526ba0a",
+  "lean_axiom_probe_sha256": "4ade97de6e50c673927a96632e6f04c8d5aa0bf93091a87bcb6723979526ba0a",
+  "lean_claim_key_sha256": "4ae04898e00121e6bda46a013f85476a7c07d490eda2a14bd970d3c4c144e13a",
+  "lean_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_axioms_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+  "lean_axiom_output_sha256": "bd6c92f9c01f9e98caf900d1c4ab45a17f6a9951ec70ecdc58fad6befa54211c",
+  "lean_axiom_cmd": "lake env lean __aml_axiom_probe__.lean",
+  "judge_verdict_schema": "aml-judge-verdict/v4",
+  "verdict": "PASS",
+  "judged_at": "2026-12-31T10:33:49+08:00"
+}
