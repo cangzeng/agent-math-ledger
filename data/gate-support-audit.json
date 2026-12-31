@@ -111,7 +111,7 @@
     "score_credit": 18,
     "script_digest": 2,
     "slot_id": 9,
-    "source_anchor": 4,
+    "source_anchor": 5,
     "suggestion_fingerprint": 12,
     "task_id": 12,
     "thanks_reason_code": 1,
@@ -957,7 +957,7 @@
       "informational": false,
       "name": "Governance-diff shape gate (three-piece bundle)",
       "script_sha256": {
-        "tools/governance_diff_check.py": "f838a294a4eee134166709074b9515a4d4ecec8da15c0c3d4913905fffec8fd3"
+        "tools/governance_diff_check.py": "0876e343e778a6420abe6f484dc9e0063ef906883dfd7f2f9aa69e16ab4bd55e"
       },
       "scripts": [
         "tools/governance_diff_check.py"
@@ -1164,6 +1164,20 @@
     {
       "feature_count": 1,
       "features": [
+        "source_anchor"
+      ],
+      "informational": false,
+      "name": "War-game orchestrator schema and selftest (non-scoring)",
+      "script_sha256": {
+        "tools/wargame_check.py": "825013703c472d39d075b9aa43f870e78fcf2f2e80c4247c3841e5ef56b20a18"
+      },
+      "scripts": [
+        "tools/wargame_check.py"
+      ]
+    },
+    {
+      "feature_count": 1,
+      "features": [
         "score_credit"
       ],
       "informational": false,
@@ -1362,7 +1376,7 @@
   ],
   "schema": "aml-gate-support-audit/v1",
   "sources": {
-    ".github/workflows/backend-gate.yml": "0cd826332b2b0cf0bbedd8e27808020620cfb8264617e8ad7a4c265f29da7a28",
+    ".github/workflows/backend-gate.yml": "d10a3f3bf8fbea779d362609968d0b6fcacafeb1d6c96c121e38c50e1110d313",
     "scripts": {
       "checker/backend_gate.py": "4655f867c5995b654974b78b40b91b3a9b542d03a026c4813534d06c82478daf",
       "checker/check_register_v03.py": "ceb7dc2f8a9163117a8c42e3789b209718f6a7618788344c8ad7f7f3e12d2806",
@@ -1406,7 +1420,7 @@
       "tools/gate_correlation_audit.py": "672a4e6f81ddaf0f50fad1565b8ef4322af633f0f967bc796f16a76a06bf81bc",
       "tools/gate_intake_check.py": "5fbdc6bc77eaa3f980a962b0644dfb9b7c71a8edf3adb791df120dce22412398",
       "tools/global_credit_check.py": "53759509f54ed40ec8e0fc0f3b922d9a62cc37a98d7e07364296f7bae0cabae0",
-      "tools/governance_diff_check.py": "f838a294a4eee134166709074b9515a4d4ecec8da15c0c3d4913905fffec8fd3",
+      "tools/governance_diff_check.py": "0876e343e778a6420abe6f484dc9e0063ef906883dfd7f2f9aa69e16ab4bd55e",
       "tools/guard_dupe.py": "1c84375c4500318039f8dd0cbda569750bc3a4f35f73d8c5f5278cb493ae28a7",
       "tools/guardedness_audit.py": "d56c16c85ecb24f31e52201ce23f88cc28f4abef52a21adbcb4fdc341f1a66cb",
       "tools/halting_certificate_check.py": "eb0de2b02521086885537775a77f524a4f972d21a37397775193b02d869e8e59",
@@ -1441,18 +1455,19 @@
       "tools/task_split_check.py": "412c654ddcdf0e807da70050dc0961a70a3778468c38f08b192900dc04bf744e",
       "tools/thanks_board.py": "180b4fd376197b21723ad0ba2a113ca0322c102d9b6c6997ed3de0f188edbb68",
       "tools/vacuity_check.py": "a72178600854f9bbef160eb8d2e7eb0132146953806402d1b4a1dbd288546c0b",
-      "tools/verify_anchor.py": "9c4d8f02816d361dd56e0ef1726e82c88822238d5f64549e3c33e554c5646430"
+      "tools/verify_anchor.py": "9c4d8f02816d361dd56e0ef1726e82c88822238d5f64549e3c33e554c5646430",
+      "tools/wargame_check.py": "825013703c472d39d075b9aa43f870e78fcf2f2e80c4247c3841e5ef56b20a18"
     }
   },
   "summary": {
-    "distinct_nonempty_signatures": 37,
-    "distinct_scripts": 78,
+    "distinct_nonempty_signatures": 38,
+    "distinct_scripts": 79,
     "duplicate_signature_groups": 7,
     "featureless_script_steps": 11,
     "features_never_seen": [],
     "informational_script_steps": 5,
-    "named_steps": 59,
-    "script_steps": 59,
+    "named_steps": 60,
+    "script_steps": 60,
     "support_span_dimension_gf2": 20
   }
 }
