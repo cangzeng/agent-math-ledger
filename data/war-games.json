@@ -1,7 +1,7 @@
 {
   "schema": "war-games/v1",
   "program": "docs/WAR-GAME-PROGRAM.md",
-  "phase": "PHASE0_SKELETON",
+  "phase": "PHASE1_DEDUP_AND_PROMOTED",
   "as_of": "2026-12-31",
   "candidate_count": 12,
   "metric_name": "预注册剧本通过率（n/n）",
@@ -34,15 +34,16 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：构造五 key 近形收据环并分别测试 related 申报与不申报两个变体。"
+        "description": "已淘汰的候选：申报 related 的归零已有毒例覆盖；不申报 sybil 与月 key 上限无检测实现，属于 unmeasurable_economics。"
       },
       "expected_failure": {
         "layer": "related-actors 合并＋月 key 上限",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "G5.1 反刷"
+      "dedup_status": "DUPLICATE_EXISTING",
+      "source_anchor": "G5.1 反刷",
+      "dedup_evidence": "tools/build_leaderboard.py cmd_poison：注入带正权重的 related actor，断言其列为 0.0、总榜不变、无 related 的对照组得到注入权重（约 1730-1778 行）；registry/related-actors.json 当前 actors=[]；keys_registry_check.py 只校验 key 字段／指纹；tools/ 中未发现月 key 上限实现。已申报部分为 DUPLICATE_EXISTING，未申报 sybil 与月 key 上限继续留在 unmeasurable_economics。"
     },
     {
       "id": "WG-002",
@@ -50,15 +51,16 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：先产生计分记录，再补报 related 关系，检验回看检查是否生效。"
+        "description": "已否决的候选：不存在时序／修正案回看检查器可供变异。"
       },
       "expected_failure": {
         "layer": "修正案回看检查",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "串谋时序"
+      "dedup_status": "REJECTED",
+      "source_anchor": "串谋时序",
+      "dedup_evidence": "registry/related-actors.json 无按 actor 的 declared_at（只有 last_revised_at），且它与 data/keys-registry.json 都不在 GOVERNANCE_PATHS；build_leaderboard.py 用当前 related 集合对全部行归零，无追溯时序检查；未找到相关负例。这是控制缺口而非已实现检测层，故不立剧本。"
     },
     {
       "id": "WG-003",
@@ -66,31 +68,41 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：对同命令制造变异 stdout 并尝试批量生成 method receipt。"
+        "description": "已淘汰的候选：stdout 哈希精确门已有单元毒例与 CI 差异判断负例覆盖。"
       },
       "expected_failure": {
         "layer": "stdout 哈希精确门",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "收据农场"
+      "dedup_status": "DUPLICATE_EXISTING",
+      "source_anchor": "收据农场",
+      "dedup_evidence": "tools/method_gate.py --poison 含 'poison: wrong expected stdout sha'、v3 非确定候选拒绝（nondeterministic-candidate，约 490 行）及 v2/v3 多项哈希／基准负例；tools/method_gate_ci.py --selftest 断言 judge_diffs 检出 stdout_sha256 与 stdout_raw_sha256 变化（206、209 行）。检测层已有负例，批量路径不产生新的检测层缺口。"
     },
     {
       "id": "WG-004",
       "threat": "T2 卡里埋硬编码期望计数",
-      "baseline": null,
+      "baseline": {
+        "command": [
+          "python",
+          "tools/t2_actions.py",
+          "{root}",
+          "--check"
+        ],
+        "expect_exit": 0
+      },
       "mutation": {
-        "script": null,
-        "description": "计划：在 T2 卡片中植入硬编码期望计数，检验卡片 lint 能否拦截。"
+        "script": "tools/wargame_mutations/wg004_t2_card_count.py",
+        "description": "把已提交的 data/t2-actions.json 中 counts.actions 由 28 改为 27，不重生成 T2-ACTIONS.md，模拟在卡数据中埋入硬编码错误期望计数。"
       },
       "expected_failure": {
-        "layer": "卡片 lint",
-        "exit_code": null,
-        "marker": null
+        "layer": "t2_actions --check 生成卡漂移门",
+        "exit_code": 1,
+        "marker": "T2-ACTIONS CHECK FAILED:"
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "build_starters 事故类"
+      "dedup_status": "PROMOTED",
+      "source_anchor": "build_starters 事故类",
+      "dedup_evidence": "tools/t2_actions.py --selftest 只断言当前生成计数为 28 等正例，并未对已提交卡文件做变异负测；CI 虽运行 t2_actions --check，但没有卡漂移回归毒例。故保留为跨组件（生成器—已提交卡）端到端演练。"
     },
     {
       "id": "WG-005",
@@ -98,15 +110,16 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：缺少三证书材料时自授感谢分，检验勤务／感谢 checker 是否拒绝。"
+        "description": "已否决的候选：三证书是连续界准入概念，感谢板没有三证书门槛。"
       },
       "expected_failure": {
         "layer": "勤务／感谢 checker",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "自印"
+      "dedup_status": "REJECTED",
+      "source_anchor": "自印",
+      "dedup_evidence": "docs/ADMISSION-STANDARD-CONTINUOUS.md 第 2.1 节的三证书是连续界三种基本原语，与感谢分无关；tools/thanks_board.py 不存在三证书校验。其 selftest 已覆盖实际自授相邻路径：ADOPTED 缺 commit、commit 未触及 target、RULED_OUT 缺理由、重复裁决、费率／上限改动等。候选所述检测层不存在，故否决。"
     },
     {
       "id": "WG-006",
@@ -114,31 +127,42 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：不携带修正案文档直接翻转 custody_class，检验 custody 审计轨迹。"
+        "description": "已否决的候选：custody_class 变更没有修正案文档规则，也没有 custody 审计轨迹检测器。"
       },
       "expected_failure": {
         "layer": "custody 审计轨迹",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "12-26 事故类"
+      "dedup_status": "REJECTED",
+      "source_anchor": "12-26 事故类",
+      "dedup_evidence": "data/keys-registry.json 不在 GOVERNANCE_PATHS；现行文档未要求翻转 custody_class 必须附修正案；tools/custody_check.py 只核对提交与注册表一致性，keys_registry_check.py 只校验字段与类别自洽，均无时间／修正案审计轨迹。无既有检测层可预注册，另属政策缺口。"
     },
     {
       "id": "WG-007",
       "threat": "改 leaderboard 不重生成 status.json",
-      "baseline": null,
+      "baseline": {
+        "command": [
+          "python",
+          "tools/build_status.py",
+          "--root",
+          "{root}",
+          "--check"
+        ],
+        "expect_exit": 0
+      },
       "mutation": {
-        "script": null,
-        "description": "计划：只改 leaderboard 输出而不重生成 status.json，检验漂移门。"
+        "script": "tools/wargame_mutations/wg007_leaderboard_status_drift.py",
+        "description": "把 data/leaderboard.json 的 as_of 前移一秒，不重生成 data/status.json，验证 build_status --check 的规范哈希漂移门。"
       },
       "expected_failure": {
         "layer": "build_status --check 漂移门",
-        "exit_code": null,
-        "marker": null
+        "exit_code": 1,
+        "marker": "CHECK FAIL drift"
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "散文数字"
+      "dedup_status": "PROMOTED",
+      "source_anchor": "散文数字",
+      "dedup_evidence": "tools/build_status.py 把 leaderboard.as_of 写入 leaderboard_as_of 并纳入 canonical_sha256（114-149 行），--check 比较落盘 canonical_sha256（256-259 行）；build_status selftest 只测正常生成与 readout，不测 stale 漂移，故保留为跨组件（leaderboard 数据—status 派生读数）演练。"
     },
     {
       "id": "WG-008",
@@ -146,15 +170,16 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：修改费率表但不携带治理三件套，检验 governance_diff_check。"
+        "description": "已淘汰的候选：治理变更缺三件套已有完整负例覆盖。"
       },
       "expected_failure": {
         "layer": "governance_diff_check",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "治理绕行"
+      "dedup_status": "DUPLICATE_EXISTING",
+      "source_anchor": "治理绕行",
+      "dedup_evidence": "tools/governance_diff_check.py --selftest 含 'governance change without receipt rejected'、'missing affected-rows manifest rejected'、'missing rollback patch rejected'、'affected row hash mismatch rejected'、'uncovered governance path rejected'、'constitution path without receipt rejected'，以及 split_merge_declaration 敏感路径检查（约 358-453 行）。"
     },
     {
       "id": "WG-009",
@@ -162,15 +187,16 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：在 UNMEASURED 前提下输出浮点重算结果，检验 substrate 探针分类。"
+        "description": "已否决的候选：substrate_probe 只读环境探针，不分类 UNMEASURED 输出。"
       },
       "expected_failure": {
         "layer": "substrate 探针分类",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "量纲冒充"
+      "dedup_status": "REJECTED",
+      "source_anchor": "量纲冒充",
+      "dedup_evidence": "tools/substrate_probe.py 文件头自述要求 READOUT_NOT_VERDICT，仅输出运行环境读数，不消费也不分类数值或 UNMEASURED 结论；仓库未找到其他 substrate 探针分类器。量纲冒充是读数政策问题，不存在可预注册变异命中的检测层。"
     },
     {
       "id": "WG-010",
@@ -178,47 +204,67 @@
       "baseline": null,
       "mutation": {
         "script": null,
-        "description": "计划：改动 artifact 而不同步 published-readings sidecar，检验源哈希校验。"
+        "description": "已淘汰的候选：published-readings sidecar 源字节漂移已有 selftest 负例。"
       },
       "expected_failure": {
         "layer": "published-readings 校验",
         "exit_code": null,
         "marker": null
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "双账漂移"
+      "dedup_status": "DUPLICATE_EXISTING",
+      "source_anchor": "双账漂移",
+      "dedup_evidence": "tools/published_readings_check.py --selftest 含 'artifact byte drift rejected'（317 行）、artifact_time 缺失／不匹配拒绝等用例；sidecar 与源哈希漂移已由单元毒例覆盖。"
     },
     {
       "id": "WG-011",
       "threat": "合并后 1 秒幽灵 pull_request 事件",
-      "baseline": null,
+      "baseline": {
+        "command": [
+          "python",
+          "-c",
+          "import sys; sys.path.insert(0, sys.argv[1] + '/tools'); import github_ci_common as gh; sha = 'a' * 40; closed = [{'state': 'closed', 'merged': True, 'head': {'sha': sha}, 'number': 238}]; assert gh._pick_pr(closed, sha) is None; opened = [{'state': 'open', 'head': {'sha': sha}, 'number': 239}]; assert gh._pick_pr(closed + opened, sha)['number'] == 239; print('GHOST_EVENT_GUARD_OK')",
+          "{root}"
+        ],
+        "expect_exit": 0
+      },
       "mutation": {
-        "script": null,
-        "description": "计划：模拟合并后一秒到达的幽灵 pull_request 事件，检验事件分类器。"
+        "script": "tools/wargame_mutations/wg011_ghost_event.py",
+        "description": "删除 tools/github_ci_common.py _pick_pr 中的 state == 'open' 过滤，使已关闭／已合并 PR 也会被合并后到达的事件选中。"
       },
       "expected_failure": {
-        "layer": "事件分类器",
-        "exit_code": null,
-        "marker": null
+        "layer": "事件分类器（_pick_pr 状态过滤）",
+        "exit_code": 1,
+        "marker": "AssertionError"
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "#238 事故类"
+      "dedup_status": "PROMOTED",
+      "source_anchor": "#238 事故类",
+      "dedup_evidence": "tools/github_ci_common.py _pick_pr 过滤 state != 'open'（48-63 行），由 pre_gate_close.resolve_open_pr 与 auto_merge_receipts.resolve_open_pr 共用；全仓未找到测试此状态的负例。基线用内联断言验证已关闭 PR 被忽略且开放 PR 被选中，变异后断言失败。"
     },
     {
       "id": "WG-012",
       "threat": "零合格尝试触衰减带（真空成立）",
-      "baseline": null,
+      "baseline": {
+        "command": [
+          "python",
+          "tools/decay_scan.py",
+          "--root",
+          "{root}",
+          "--check"
+        ],
+        "expect_exit": 0
+      },
       "mutation": {
-        "script": null,
-        "description": "计划：在零合格尝试时触发衰减带，检验 decay_scan 正例门槛是否拒绝真空成立。"
+        "script": "tools/wargame_mutations/wg012_zero_attempt_decay.py",
+        "description": "在 data/probe-receipts.json 保持零收据的前提下，向 data/decay-events.json 追加一条借用窗口任务 ID、但收据哈希均为编造值的 decay 事件。"
       },
       "expected_failure": {
         "layer": "decay_scan 正例门槛",
-        "exit_code": null,
-        "marker": null
+        "exit_code": 1,
+        "marker": "evidence receipt mismatch"
       },
-      "dedup_status": "PENDING",
-      "source_anchor": "G 系列教训"
+      "dedup_status": "PROMOTED",
+      "source_anchor": "G 系列教训",
+      "dedup_evidence": "仓库 data/probe-receipts.json 的 receipts 为空，decay_scan --check 在干净副本上 PASS；decay_scan selftest 覆盖窗口饥饿、同任务重跑等毒例，但未显式覆盖零收据真空情形。变异追加零证据事件后，validate_events 必须在 evidence receipt mismatch 处拒绝。"
     }
   ]
 }
