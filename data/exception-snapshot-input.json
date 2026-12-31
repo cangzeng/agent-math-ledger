@@ -1,120 +1,14 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-31T02:44:33Z",
+  "captured_at": "2026-12-31T07:47:13Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "cd08928ae7123adcd65844eb0264aa3ba84b80ed",
-      "head_committed_at": "2026-12-31T02:34:48Z",
-      "open_prs": [
-        {
-          "number": 270,
-          "title": "WO-041 run_receipt ROW-2026-0454/T1-recompute",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/270",
-          "author": "oliver6661818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "3159d16ed8dee14996a9f3d9973f47d3ab0f1df8",
-          "created_at": "2026-12-31T01:19:30Z",
-          "updated_at": "2026-12-31T01:37:12Z",
-          "labels": [],
-          "files": [
-            "submissions/ROW-2026-0454/T1-recompute/command.txt",
-            "submissions/ROW-2026-0454/T1-recompute/exit_code.txt",
-            "submissions/ROW-2026-0454/T1-recompute/origin.json",
-            "submissions/ROW-2026-0454/T1-recompute/receipt.json",
-            "submissions/ROW-2026-0454/T1-recompute/stdout.txt"
-          ],
-          "checks": [
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ],
-          "check_suites": [
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ]
-        },
-        {
-          "number": 276,
-          "title": "math: S2 submission for EXT-OEIS-0023 (OEIS A000537 sum of cubes, Lean 4 proof)",
-          "url": "https://github.com/cangzeng/agent-math-ledger/pull/276",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "ad6c9cf564ffacd9e9ead788086941cf17f390ee",
-          "created_at": "2026-12-31T02:36:07Z",
-          "updated_at": "2026-12-31T02:36:07Z",
-          "labels": [],
-          "files": [
-            "submissions/EXT-OEIS-0023/Proof.lean",
-            "submissions/EXT-OEIS-0023/README.md",
-            "submissions/EXT-OEIS-0023/Statement.lean",
-            "submissions/EXT-OEIS-0023/acceptance_check_output.json",
-            "submissions/EXT-OEIS-0023/acceptance_check_output.txt",
-            "submissions/EXT-OEIS-0023/axioms.txt",
-            "submissions/EXT-OEIS-0023/lake-manifest.json",
-            "submissions/EXT-OEIS-0023/lakefile.lean",
-            "submissions/EXT-OEIS-0023/lean-toolchain",
-            "submissions/EXT-OEIS-0023/origin.json"
-          ],
-          "checks": [
-            {
-              "name": "lean-s2",
-              "status": "COMPLETED",
-              "conclusion": "SKIPPED"
-            },
-            {
-              "name": "pre-gate",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "name": "structure",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ],
-          "check_suites": [
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            },
-            {
-              "app": "github-actions",
-              "status": "COMPLETED",
-              "conclusion": "SUCCESS"
-            }
-          ]
-        }
-      ],
+      "head_sha": "8f745174de258b10835b50e23fe1cd3d61b064ee",
+      "head_committed_at": "2026-12-31T07:46:51Z",
+      "open_prs": [],
       "open_issues": [
         {
           "number": 5,
@@ -206,6 +100,16 @@
           "updated_at": "2026-12-28T23:30:08Z",
           "labels": [],
           "body": "Tracking record for the P1–P5 framework-application sidecars after the overlap ruling against merged PR #174 (`feat/theory-to-framework-2026-12-27`).\n\n- Old branch `feat/framework-theory-application-20261227` at `1fd66df` is **deleted** (was 102 behind / 1 ahead of `main`; no PR).\n- Its 24 unique sidecar files are **not** in `main` and remain to be re-landed as small per-group PRs.\n- Shared path with the old branch (not a unique sidecar): `.github/workflows/backend-gate.yml` — do **not** restore the old bundled CI block. Each small PR should wire only its own checks and follow current gate-registry/reliability/status regeneration rules.\n- Original package description for reference: `docs/FRAMEWORK-APPLICATION-2026-12-27.md` on `1fd66df` (also listed below as the shared doc to split/re-home).\n\n## Split list (24 files)\n\n### P1 — Verdict tri-state and five-clause grammar (4 files)\n\n- `data/verdict-states.json`\n- `registry/verdict-grammar-policy.json`\n- `tools/verdict_state_check.py`\n- `tools/verdict_grammar_check.py`\n\n### P2 — Trust surface and five-criterion provenance profile (4 files)\n\n- `data/trust-surface.json`\n- `data/provenance-profiles.json`\n- `tools/trust_surface_check.py`\n- `tools/provenance_profile_check.py`\n\n### P3 — Authorization DAG, scoped consent, rule budget (6 files)\n\n- `data/governance-graph.json`\n- `data/rulebook-consent.json`\n- `data/rules-budget.json`\n- `tools/governance_graph_check.py`\n- `tools/rulebook_consent_check.py`\n- `tools/rules_budget.py`\n\n### P4 — Validity and verifiable-forgetting hash chain (3 files)\n\n- `data/validity-ledger.jsonl`\n- `data/validity-state.json`\n- `tools/validity_chain_check.py`\n\n### P5 — Register sufficiency and criterion downgrade (6 files)\n\n- `registry/verdict-register.json`\n- `data/register-audit.json`\n- `registry/criterion-types.json`\n- `data/criterion-audit.json`\n- `tools/register_audit.py`\n- `tools/criterion_downgrade_check.py`\n\n### Shared document (1 file, split per PR or re-home)\n\n- `docs/FRAMEWORK-APPLICATION-2026-12-27.md`\n\n## Re-land rules\n\n1. One group per small PR; keep derived sidecars prospective/non-settling, no row/receipt/credit/score changes.\n2. Re-run each generator with `--write` against current `main`, then `--check`/`--selftest`/`--poison` where supplied.\n3. Any workflow edit must refresh `data/gate-registry.json`, `data/gate-reliability.json`, and `data/status.json` per current 58-step gate.\n4. Link the PR to this issue and cite the deleted branch tip `1fd66df255a37822e59abaa58b54083a1dd844cc` for provenance.\n\nRecorded 2026-12-29 by registrar cangzeng.\n"
+        },
+        {
+          "number": 283,
+          "title": "DIRECT-PUSH-INCIDENT 940414b",
+          "url": "https://github.com/cangzeng/agent-math-ledger/issues/283",
+          "author": "github-actions[bot]",
+          "created_at": "2026-12-31T05:53:28Z",
+          "updated_at": "2026-12-31T05:53:28Z",
+          "labels": [],
+          "body": "{\n  \"schema\": \"aml-direct-push-audit/v1\",\n  \"status\": \"VIOLATION\",\n  \"base\": \"821427ef73ebfc58639aa889c0be7e6c14860d8a\",\n  \"head\": \"940414bc1ad384d1d1a242d4206e5ab5a9de0b5d\",\n  \"semantics\": \"post-hoc attestation only; violation remedy = revert plus incident receipt\",\n  \"first_parent_commits\": 1,\n  \"audited_direct_commits\": 1,\n  \"pr_integrated_commits\": 0,\n  \"violations\": [\n    {\n      \"commit\": \"940414bc1ad384d1d1a242d4206e5ab5a9de0b5d\",\n      \"subject\": \"Merge pull request #282: class-event capability decay and thanks suggestion board\",\n      \"author\": \"cangzeng <66991650+cangzeng@users.noreply.github.com>\",\n      \"committer\": \"GitHub <noreply@github.com>\",\n      \"paths\": [\n        \".github/workflows/backend-gate.yml\",\n        \"FIVE-BOARD-RECOGNITION.md\",\n        \"data/capability-decay.json\",\n        \"data/capability-probes.json\",\n        \"data/contribution-recognition.json\",\n        \"data/decay-classes.json\",\n        \"data/decay-events.json\",\n        \"data/five-board-recognition.json\",\n        \"data/gate-registry.json\",\n        \"data/gate-reliability.json\",\n        \"data/probe-receipts.json\",\n        \"data/published-readings.json\",\n        \"data/status.json\",\n        \"data/thanks-board.json\",\n        \"data/work-orders.json\",\n        \"docs/CONTRIBUTION-RECOGNITION.md\",\n        \"docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n        \"docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n        \"docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n        \"tasks.json\",\n        \"tools/contribution_recognition_check.py\",\n        \"tools/decay_scan.py\",\n        \"tools/five_board_recognition.py\",\n        \"tools/governance_diff_check.py\",\n        \"tools/make_tasks.py\",\n        \"tools/thanks_board.py\",\n        \"tools/work_orders.py\"\n      ],\n      \"reason\": \"no allowlist lane accepted this direct commit\",\n      \"lane_checks\": [\n        {\n          \"lane_id\": \"t2-data-content\",\n          \"reasons\": [\n            \"subject does not match t2_data commit_subject_regex\",\n            \"path outside allowed_globs: .github/workflows/backend-gate.yml\",\n            \"path outside allowed_globs: FIVE-BOARD-RECOGNITION.md\",\n            \"path outside allowed_globs: data/capability-decay.json\",\n            \"path outside allowed_globs: data/capability-probes.json\",\n            \"path outside allowed_globs: data/contribution-recognition.json\",\n            \"path outside allowed_globs: data/decay-classes.json\",\n            \"path outside allowed_globs: data/decay-events.json\",\n            \"path outside allowed_globs: data/five-board-recognition.json\",\n            \"path outside allowed_globs: data/gate-registry.json\",\n            \"path outside allowed_globs: data/gate-reliability.json\",\n            \"path outside allowed_globs: data/probe-receipts.json\",\n            \"path outside allowed_globs: data/published-readings.json\",\n            \"path outside allowed_globs: data/status.json\",\n            \"path outside allowed_globs: data/thanks-board.json\",\n            \"path outside allowed_globs: data/work-orders.json\",\n            \"path outside allowed_globs: docs/CONTRIBUTION-RECOGNITION.md\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n            \"path outside allowed_globs: tasks.json\",\n            \"path outside allowed_globs: tools/contribution_recognition_check.py\",\n            \"path outside allowed_globs: tools/decay_scan.py\",\n            \"path outside allowed_globs: tools/five_board_recognition.py\",\n            \"path outside allowed_globs: tools/governance_diff_check.py\",\n            \"path outside allowed_globs: tools/make_tasks.py\",\n            \"path outside allowed_globs: tools/thanks_board.py\",\n            \"path outside allowed_globs: tools/work_orders.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-exception-snapshot\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='GitHub' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='noreply@github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: .github/workflows/backend-gate.yml\",\n            \"path outside allowed_globs: FIVE-BOARD-RECOGNITION.md\",\n            \"path outside allowed_globs: data/capability-decay.json\",\n            \"path outside allowed_globs: data/capability-probes.json\",\n            \"path outside allowed_globs: data/contribution-recognition.json\",\n            \"path outside allowed_globs: data/decay-classes.json\",\n            \"path outside allowed_globs: data/decay-events.json\",\n            \"path outside allowed_globs: data/five-board-recognition.json\",\n            \"path outside allowed_globs: data/gate-registry.json\",\n            \"path outside allowed_globs: data/gate-reliability.json\",\n            \"path outside allowed_globs: data/probe-receipts.json\",\n            \"path outside allowed_globs: data/published-readings.json\",\n            \"path outside allowed_globs: data/status.json\",\n            \"path outside allowed_globs: data/thanks-board.json\",\n            \"path outside allowed_globs: data/work-orders.json\",\n            \"path outside allowed_globs: docs/CONTRIBUTION-RECOGNITION.md\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n            \"path outside allowed_globs: tasks.json\",\n            \"path outside allowed_globs: tools/contribution_recognition_check.py\",\n            \"path outside allowed_globs: tools/decay_scan.py\",\n            \"path outside allowed_globs: tools/five_board_recognition.py\",\n            \"path outside allowed_globs: tools/governance_diff_check.py\",\n            \"path outside allowed_globs: tools/make_tasks.py\",\n            \"path outside allowed_globs: tools/thanks_board.py\",\n            \"path outside allowed_globs: tools/work_orders.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-rebuild\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='GitHub' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='noreply@github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: .github/workflows/backend-gate.yml\",\n            \"path outside allowed_globs: FIVE-BOARD-RECOGNITION.md\",\n            \"path outside allowed_globs: data/capability-decay.json\",\n            \"path outside allowed_globs: data/capability-probes.json\",\n            \"path outside allowed_globs: data/contribution-recognition.json\",\n            \"path outside allowed_globs: data/decay-classes.json\",\n            \"path outside allowed_globs: data/decay-events.json\",\n            \"path outside allowed_globs: data/five-board-recognition.json\",\n            \"path outside allowed_globs: data/gate-registry.json\",\n            \"path outside allowed_globs: data/gate-reliability.json\",\n            \"path outside allowed_globs: data/probe-receipts.json\",\n            \"path outside allowed_globs: data/status.json\",\n            \"path outside allowed_globs: data/thanks-board.json\",\n            \"path outside allowed_globs: data/work-orders.json\",\n            \"path outside allowed_globs: docs/CONTRIBUTION-RECOGNITION.md\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n            \"path outside allowed_globs: tools/contribution_recognition_check.py\",\n            \"path outside allowed_globs: tools/decay_scan.py\",\n            \"path outside allowed_globs: tools/five_board_recognition.py\",\n            \"path outside allowed_globs: tools/governance_diff_check.py\",\n            \"path outside allowed_globs: tools/make_tasks.py\",\n            \"path outside allowed_globs: tools/thanks_board.py\",\n            \"path outside allowed_globs: tools/work_orders.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-record-receipts\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='GitHub' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='noreply@github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: .github/workflows/backend-gate.yml\",\n            \"path outside allowed_globs: FIVE-BOARD-RECOGNITION.md\",\n            \"path outside allowed_globs: data/capability-decay.json\",\n            \"path outside allowed_globs: data/capability-probes.json\",\n            \"path outside allowed_globs: data/contribution-recognition.json\",\n            \"path outside allowed_globs: data/decay-classes.json\",\n            \"path outside allowed_globs: data/decay-events.json\",\n            \"path outside allowed_globs: data/five-board-recognition.json\",\n            \"path outside allowed_globs: data/gate-registry.json\",\n            \"path outside allowed_globs: data/gate-reliability.json\",\n            \"path outside allowed_globs: data/probe-receipts.json\",\n            \"path outside allowed_globs: data/published-readings.json\",\n            \"path outside allowed_globs: data/status.json\",\n            \"path outside allowed_globs: data/thanks-board.json\",\n            \"path outside allowed_globs: data/work-orders.json\",\n            \"path outside allowed_globs: docs/CONTRIBUTION-RECOGNITION.md\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n            \"path outside allowed_globs: tasks.json\",\n            \"path outside allowed_globs: tools/contribution_recognition_check.py\",\n            \"path outside allowed_globs: tools/decay_scan.py\",\n            \"path outside allowed_globs: tools/five_board_recognition.py\",\n            \"path outside allowed_globs: tools/governance_diff_check.py\",\n            \"path outside allowed_globs: tools/make_tasks.py\",\n            \"path outside allowed_globs: tools/thanks_board.py\",\n            \"path outside allowed_globs: tools/work_orders.py\"\n          ]\n        },\n        {\n          \"lane_id\": \"machine-derived-weekly-digest\",\n          \"reasons\": [\n            \"author_name='cangzeng' != 'github-actions[bot]'\",\n            \"committer_name='GitHub' != 'github-actions[bot]'\",\n            \"author_email='66991650+cangzeng@users.noreply.github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"committer_email='noreply@github.com' != '41898282+github-actions[bot]@users.noreply.github.com'\",\n            \"subject does not match bot_derived commit_subject_regex\",\n            \"path outside allowed_globs: .github/workflows/backend-gate.yml\",\n            \"path outside allowed_globs: FIVE-BOARD-RECOGNITION.md\",\n            \"path outside allowed_globs: data/capability-decay.json\",\n            \"path outside allowed_globs: data/capability-probes.json\",\n            \"path outside allowed_globs: data/contribution-recognition.json\",\n            \"path outside allowed_globs: data/decay-classes.json\",\n            \"path outside allowed_globs: data/decay-events.json\",\n            \"path outside allowed_globs: data/five-board-recognition.json\",\n            \"path outside allowed_globs: data/gate-registry.json\",\n            \"path outside allowed_globs: data/gate-reliability.json\",\n            \"path outside allowed_globs: data/probe-receipts.json\",\n            \"path outside allowed_globs: data/published-readings.json\",\n            \"path outside allowed_globs: data/status.json\",\n            \"path outside allowed_globs: data/thanks-board.json\",\n            \"path outside allowed_globs: data/work-orders.json\",\n            \"path outside allowed_globs: docs/CONTRIBUTION-RECOGNITION.md\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-affected-rows.json\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31-rollback.patch\",\n            \"path outside allowed_globs: docs/RULEBOOK-AMENDMENT-CAPABILITY-CLASS-DECAY-THANKS-2026-12-31.md\",\n            \"path outside allowed_globs: tasks.json\",\n            \"path outside allowed_globs: tools/contribution_recognition_check.py\",\n            \"path outside allowed_globs: tools/decay_scan.py\",\n            \"path outside allowed_globs: tools/five_board_recognition.py\",\n            \"path outside allowed_globs: tools/governance_diff_check.py\",\n            \"path outside allowed_globs: tools/make_tasks.py\",\n            \"path outside allowed_globs: tools/thanks_board.py\",\n            \"path outside allowed_globs: tools/work_orders.py\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"revert_command\": \"git revert --no-edit 940414bc1ad384d1d1a242d4206e5ab5a9de0b5d\"\n}\n"
         }
       ]
     },
@@ -271,9 +175,9 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "cd08928ae7123adcd65844eb0264aa3ba84b80ed",
-    "rows_count": 468,
-    "rows_digest": "af6a5d74d7c97a5cad6a9c3d3a15e10b5eebd96e900244d1ea2541433b867fba",
+    "head_sha": "8f745174de258b10835b50e23fe1cd3d61b064ee",
+    "rows_count": 481,
+    "rows_digest": "a7567585b64ead1cb3ccc8d00a0bd203d5a3a5dfe45b04f6cdc3b6b3a25471fb",
     "backlog": {
       "path": "docs/BACKLOG.md",
       "sha256": "3f4a694fa9f5fe0ddd1f4186fed2faf6b6028f6b06a993116ba81a03fe1c635a",

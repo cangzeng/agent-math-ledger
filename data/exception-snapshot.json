@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-31T02:44:33Z",
+  "as_of": "2026-12-31T07:47:13Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "68ce8ac801e7400f289fd9a44acbc62be7207c1d85982dc3df3b7089c552a6b2",
+    "pinned_input_sha256": "3573979e63839f7c661189fd0671195a4fcc469fd472e448f70cd504ab0e7de2",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 4,
+    "open_pr_total": 2,
     "open_pr_by_class": {
-      "R1": 4,
+      "R1": 2,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -22,10 +22,10 @@
       "R8": 0,
       "R9": 0
     },
-    "open_issue_total": 8,
+    "open_issue_total": 9,
     "open_issue_by_class": {
       "N1": 1,
-      "I1": 7
+      "I1": 8
     },
     "proposal_total": 41,
     "proposal_by_class": {
@@ -43,125 +43,6 @@
     "open_board_drift": 4
   },
   "open_prs": [
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 270,
-      "title": "WO-041 run_receipt ROW-2026-0454/T1-recompute",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/270",
-      "author": "oliver6661818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "3159d16ed8dee14996a9f3d9973f47d3ab0f1df8",
-      "labels": [],
-      "files": [
-        "submissions/ROW-2026-0454/T1-recompute/command.txt",
-        "submissions/ROW-2026-0454/T1-recompute/exit_code.txt",
-        "submissions/ROW-2026-0454/T1-recompute/origin.json",
-        "submissions/ROW-2026-0454/T1-recompute/receipt.json",
-        "submissions/ROW-2026-0454/T1-recompute/stdout.txt"
-      ],
-      "checks": [
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 276,
-      "title": "math: S2 submission for EXT-OEIS-0023 (OEIS A000537 sum of cubes, Lean 4 proof)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/276",
-      "author": "david8881818",
-      "is_draft": false,
-      "mergeable": "MERGEABLE",
-      "merge_state": "CLEAN",
-      "head_sha": "ad6c9cf564ffacd9e9ead788086941cf17f390ee",
-      "labels": [],
-      "files": [
-        "submissions/EXT-OEIS-0023/Proof.lean",
-        "submissions/EXT-OEIS-0023/README.md",
-        "submissions/EXT-OEIS-0023/Statement.lean",
-        "submissions/EXT-OEIS-0023/acceptance_check_output.json",
-        "submissions/EXT-OEIS-0023/acceptance_check_output.txt",
-        "submissions/EXT-OEIS-0023/axioms.txt",
-        "submissions/EXT-OEIS-0023/lake-manifest.json",
-        "submissions/EXT-OEIS-0023/lakefile.lean",
-        "submissions/EXT-OEIS-0023/lean-toolchain",
-        "submissions/EXT-OEIS-0023/origin.json"
-      ],
-      "checks": [
-        {
-          "name": "lean-s2",
-          "status": "COMPLETED",
-          "conclusion": "SKIPPED"
-        },
-        {
-          "name": "pre-gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R1",
-      "class_label": "可合并外部收据",
-      "blocker": "等待 registrar 判词；不改行状态",
-      "action": "判词 + 合并",
-      "cost": "1 次判词 + 1 次合并",
-      "failed_checks": [],
-      "pending_checks": []
-    },
     {
       "repo_key": "physics",
       "repo": "cangzeng/agent-physics-ledger",
@@ -333,6 +214,21 @@
       "author": "cangzeng",
       "created_at": "2026-12-28T23:30:08Z",
       "updated_at": "2026-12-28T23:30:08Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 283,
+      "title": "DIRECT-PUSH-INCIDENT 940414b",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/283",
+      "author": "github-actions[bot]",
+      "created_at": "2026-12-31T05:53:28Z",
+      "updated_at": "2026-12-31T05:53:28Z",
       "class_id": "I1",
       "class_label": "待分诊 issue",
       "blocker": "未识别为锚点；不改变任何行状态",
