@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2026-12-31T16:08:03+08:00",
+ "generated_at": "2026-12-31T17:57:25+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -28,8 +28,8 @@
  "ci": {
   "backend_gate_named_steps": 59,
   "backend_gate_run_blocks": 59,
-  "all_workflows_named_steps": 116,
-  "all_workflows_run_blocks": 105,
+  "all_workflows_named_steps": 118,
+  "all_workflows_run_blocks": 107,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -41,8 +41,8 @@
     "run_blocks": 59
    },
    "cangzeng-diagnostics.yml": {
-    "named_steps": 3,
-    "run_blocks": 3
+    "named_steps": 5,
+    "run_blocks": 5
    },
    "channel-audit-check.yml": {
     "named_steps": 4,
@@ -123,6 +123,7 @@
    "aml-debt-knot-baseline/v1": 1,
    "aml-decay-classes/v1": 3,
    "aml-decay-events/v1": 2,
+   "aml-decay-window-report/v1": 1,
    "aml-decomposition-decision/v1": 2,
    "aml-decomposition-judge/v1": 2,
    "aml-decomposition-proposal/v1": 3,
@@ -142,6 +143,7 @@
    "aml-external-demo/v1": 1,
    "aml-external-index/v1": 2,
    "aml-external-solved-overlay/v1": 4,
+   "aml-finite-decision-table/v1": 1,
    "aml-five-board-recognition/v6": 1,
    "aml-foo/v1": 2,
    "aml-formalization-judge/v1": 2,
@@ -191,6 +193,7 @@
    "aml-service-ledger/v1": 3,
    "aml-shard-cap/v1": 4,
    "aml-shard-reservations/v1": 1,
+   "aml-split-merge-audit/v1": 1,
    "aml-substrate-reading/v1": 1,
    "aml-t2-actions/v1": 4,
    "aml-t2-credit-dates/v1": 2,
@@ -201,6 +204,7 @@
    "aml-task-split-judge/v1": 2,
    "aml-task-split-proposal/v1": 13,
    "aml-thanks-board/v1": 2,
+   "aml-thanks-confluence/v1": 1,
    "aml-thanks-ledger/v1": 2,
    "aml-verifier-defect/v1": 1,
    "aml-work-order-starters/v1": 1,
@@ -223,5 +227,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "e9eb3bfbe453dae37db0e6dcb58556e812249f2aec10d5ac874a227eaded9165"
+ "canonical_sha256": "8bab849d921ab900651c39652924f47caeac15d96cd8a0dc4bcb39c7042ef878"
 }
