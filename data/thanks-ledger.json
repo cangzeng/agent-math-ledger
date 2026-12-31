@@ -2,7 +2,7 @@
   "schema": "aml-thanks-ledger/v1",
   "status": "ACTIVE",
   "updated": "2026-12-31",
-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
   "weights": {
     "first_external_finding_closure": 150,
     "outreach_finding": 40,
@@ -10,6 +10,7 @@
     "doctrine_lead_prism": 80,
     "doctrine_kestrel": 70,
     "doctrine_math_verlet": 90,
+    "independent_recomputation_of_agent_claim": 20,
     "companion_claim_drift": 30,
     "interlocutor_ack": 10,
     "framework_change_major": 100,
@@ -385,7 +386,17 @@
       "date": "2026-12-31",
       "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
       "anchor": "verlet",
-      "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32"
+      "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）"
+    },
+    {
+      "entry_id": "thx-verlet-002",
+      "actor": "verlet",
+      "kind": "independent_recomputation_of_agent_claim",
+      "weight": 20,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+      "anchor": "a(27) = 32",
+      "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列"
     }
   ]
 }

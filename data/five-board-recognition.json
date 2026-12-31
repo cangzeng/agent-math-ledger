@@ -1649,12 +1649,14 @@
           "rank": 3,
           "actor": "verlet",
           "scored": true,
-          "points": 90.0,
+          "points": 110.0,
           "components": {
-            "doctrine_math_verlet": 90
+            "doctrine_math_verlet": 90,
+            "independent_recomputation_of_agent_claim": 20
           },
           "entry_ids": [
-            "thx-verlet-001"
+            "thx-verlet-001",
+            "thx-verlet-002"
           ]
         },
         {
@@ -1732,7 +1734,7 @@
       ],
       "totals": {
         "actors": 9,
-        "points": 2025.0
+        "points": 2045.0
       },
       "tasks": [
         {
@@ -2249,9 +2251,23 @@
           "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
           "anchor": "verlet",
           "evidence_url": null,
-          "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32",
+          "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）",
           "award_factor_bps": 10000,
           "points": 90.0
+        },
+        {
+          "entry_id": "thx-verlet-002",
+          "actor": "verlet",
+          "kind": "independent_recomputation_of_agent_claim",
+          "weight": 20,
+          "date": "2026-12-31",
+          "task": "",
+          "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+          "anchor": "a(27) = 32",
+          "evidence_url": null,
+          "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列",
+          "award_factor_bps": 10000,
+          "points": 20.0
         }
       ],
       "suggestions": {
@@ -2666,11 +2682,11 @@
           "proof": 0.0,
           "service": 0.0,
           "roster": 0.0,
-          "thanks": 90.0,
+          "thanks": 110.0,
           "chores": 0.0
         },
         "founder_grant": 0.0,
-        "points_total": 90.0
+        "points_total": 110.0
       },
       {
         "rank": 8,
@@ -2766,7 +2782,7 @@
     ],
     "totals": {
       "actors": 14,
-      "points": 10003070.5
+      "points": 10003090.5
     }
   },
   "sources": {
@@ -2789,7 +2805,7 @@
       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
     },
     "data/thanks-ledger.json": {
-      "sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5"
+      "sha256": "c47f8f25bcac2fa8d3ca1c72fb90976f3eac0e7d6f6036cea80ea4712d6dd511"
     },
     "data/capability-decay.json": {
       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"

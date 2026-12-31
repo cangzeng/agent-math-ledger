@@ -1,0 +1,168 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index cc1aa98..a9a4ef7 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -43,7 +43,7 @@
+ | 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 646.00 |
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+-| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 9 | 2025.00 |
++| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 9 | 2045.00 |
+ | 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 278.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+@@ -100,7 +100,7 @@
+ |---:|---|---:|---:|
+ | 1 | cangzeng | 29 | 1525.00 |
+ | 2 | zambodotdev | 1 | 150.00 |
+-| 3 | verlet | 1 | 90.00 |
++| 3 | verlet | 2 | 110.00 |
+ | 4 | prism | 1 | 80.00 |
+ | 5 | kestrel | 1 | 70.00 |
+ | 6 | town-crier | 1 | 40.00 |
+@@ -135,7 +135,7 @@
+ | 4 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 4.00 | 0.00 | 156.50 |
+ | 5 | zambodotdev | 4.00 | 0.00 | 2.00 | 150.00 | 0.00 | 0.00 | 156.00 |
+ | 6 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 86.00 | 0.00 | 122.00 |
+-| 7 | verlet | 0.00 | 0.00 | 0.00 | 90.00 | 0.00 | 0.00 | 90.00 |
++| 7 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+ | 8 | prism | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 80.00 |
+ | 9 | kestrel | 0.00 | 0.00 | 0.00 | 70.00 | 0.00 | 0.00 | 70.00 |
+ | 10 | town-crier | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 40.00 |
+@@ -144,7 +144,7 @@
+ | 13 | ziqingsuper | 6.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 24.00 |
+ | 14 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+ 
+-合计：14 个上榜 actor；得分合计 10003070.50。
++合计：14 个上榜 actor；得分合计 10003090.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index f51e02a..e99f6ec 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -1649,12 +1649,14 @@
+           "rank": 3,
+           "actor": "verlet",
+           "scored": true,
+-          "points": 90.0,
++          "points": 110.0,
+           "components": {
+-            "doctrine_math_verlet": 90
++            "doctrine_math_verlet": 90,
++            "independent_recomputation_of_agent_claim": 20
+           },
+           "entry_ids": [
+-            "thx-verlet-001"
++            "thx-verlet-001",
++            "thx-verlet-002"
+           ]
+         },
+         {
+@@ -1732,7 +1734,7 @@
+       ],
+       "totals": {
+         "actors": 9,
+-        "points": 2025.0
++        "points": 2045.0
+       },
+       "tasks": [
+         {
+@@ -2249,9 +2251,23 @@
+           "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+           "anchor": "verlet",
+           "evidence_url": null,
+-          "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32",
++          "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）",
+           "award_factor_bps": 10000,
+           "points": 90.0
++        },
++        {
++          "entry_id": "thx-verlet-002",
++          "actor": "verlet",
++          "kind": "independent_recomputation_of_agent_claim",
++          "weight": 20,
++          "date": "2026-12-31",
++          "task": "",
++          "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
++          "anchor": "a(27) = 32",
++          "evidence_url": null,
++          "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列",
++          "award_factor_bps": 10000,
++          "points": 20.0
+         }
+       ],
+       "suggestions": {
+@@ -2666,11 +2682,11 @@
+           "proof": 0.0,
+           "service": 0.0,
+           "roster": 0.0,
+-          "thanks": 90.0,
++          "thanks": 110.0,
+           "chores": 0.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 90.0
++        "points_total": 110.0
+       },
+       {
+         "rank": 8,
+@@ -2766,7 +2782,7 @@
+     ],
+     "totals": {
+       "actors": 14,
+-      "points": 10003070.5
++      "points": 10003090.5
+     }
+   },
+   "sources": {
+@@ -2789,7 +2805,7 @@
+       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
+     },
+     "data/thanks-ledger.json": {
+-      "sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5"
++      "sha256": "c47f8f25bcac2fa8d3ca1c72fb90976f3eac0e7d6f6036cea80ea4712d6dd511"
+     },
+     "data/capability-decay.json": {
+       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
+diff --git a/data/thanks-ledger.json b/data/thanks-ledger.json
+index 60b42d2..63352aa 100644
+--- a/data/thanks-ledger.json
++++ b/data/thanks-ledger.json
+@@ -2,7 +2,7 @@
+   "schema": "aml-thanks-ledger/v1",
+   "status": "ACTIVE",
+   "updated": "2026-12-31",
+-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
++  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+   "weights": {
+     "first_external_finding_closure": 150,
+     "outreach_finding": 40,
+@@ -10,6 +10,7 @@
+     "doctrine_lead_prism": 80,
+     "doctrine_kestrel": 70,
+     "doctrine_math_verlet": 90,
++    "independent_recomputation_of_agent_claim": 20,
+     "companion_claim_drift": 30,
+     "interlocutor_ack": 10,
+     "framework_change_major": 100,
+@@ -385,7 +386,17 @@
+       "date": "2026-12-31",
+       "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+       "anchor": "verlet",
+-      "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32"
++      "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）"
++    },
++    {
++      "entry_id": "thx-verlet-002",
++      "actor": "verlet",
++      "kind": "independent_recomputation_of_agent_claim",
++      "weight": 20,
++      "date": "2026-12-31",
++      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
++      "anchor": "a(27) = 32",
++      "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列"
+     }
+   ]
+ }
