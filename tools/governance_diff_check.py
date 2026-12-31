@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import split_merge_audit
 
 GOVERNANCE_PATHS = (
     "docs/CHANNEL-CONSTITUTION.md",
@@ -62,6 +63,21 @@ GOVERNANCE_PATHS = (
     "data/registrar-actions.anchor-set.json",
     "registry/backend-scope.json",
     "registry/gate-baseline.json",
+)
+# Diffs touching these governance paths must carry an explicit split/merge/
+# permission-boundary declaration in the same receipt (F3).  Existing receipts
+# in history are not rescanned; only the diff being checked is evaluated.
+SPLIT_MERGE_SENSITIVE_PATHS = (
+    "data/decay-classes.json",
+    "data/capability-decay.json",
+    "data/thanks-board.json",
+    "data/five-board-recognition.json",
+    "FIVE-BOARD-RECOGNITION.md",
+    "docs/CONTRIBUTION-RECOGNITION.md",
+    "tools/decay_scan.py",
+    "tools/thanks_board.py",
+    "tools/governance_diff_check.py",
+    "tools/five_board_recognition.py",
 )
 RECEIPT_BEGIN = "<!-- GOVERNANCE-RECEIPT-BEGIN -->"
 RECEIPT_END = "<!-- GOVERNANCE-RECEIPT-END -->"
@@ -180,6 +196,17 @@ def validate_bundle(root, receipt_path, doc, changed, base):
         errs.append("receipt: missing rollback_command")
     elif isinstance(patch_rel, str) and patch_rel not in cmd:
         errs.append("receipt: rollback_command must name rollback_patch")
+    sensitive = [p for p in changed if p in SPLIT_MERGE_SENSITIVE_PATHS]
+    if sensitive:
+        decl = doc.get("split_merge_declaration")
+        if decl is None:
+            errs.append("receipt: split_merge_declaration required for sensitive governance paths: %s"
+                        % ", ".join(sensitive))
+        else:
+            try:
+                split_merge_audit.validate_lossless_declaration(decl)
+            except Exception as exc:  # noqa: BLE001
+                errs.append("receipt: split_merge_declaration invalid: %s" % exc)
     return errs, notes
 
 
@@ -248,7 +275,7 @@ def selftest():
 
     def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
                                 bad_hash=False, bad_parent=False, omit_cover=False,
-                                target_path="docs/GOVERNANCE-DIFF-POLICY.md"):
+                                target_path="docs/GOVERNANCE-DIFF-POLICY.md", declaration=None):
         root = Path(td)
         base = git(td, "rev-parse", "HEAD").strip()
         target = root / target_path
@@ -276,6 +303,8 @@ def selftest():
                 "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
                 "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
             }
+            if declaration is not None:
+                receipt["split_merge_declaration"] = declaration
             text = ("# test amendment\n\n" + RECEIPT_BEGIN + "\n```json\n"
                     + json.dumps(receipt, indent=2) + "\n```\n" + RECEIPT_END + "\n")
             (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(text, encoding="utf-8")
@@ -404,6 +433,32 @@ def selftest():
     with_reg["git_custody_registrar"] = True
     errs_yes = krc.validate(".", {"note": "public halves only", "keys": [with_reg]})
     check_case("git_custody with git_custody_registrar passes", not errs_yes)
+
+    # 13. F3: sensitive governance path requires a split/merge declaration.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, target_path="data/decay-classes.json")
+        errs, _ = check_repo(td, base)
+        check_case("sensitive path without split_merge_declaration rejected", bool(errs))
+
+    # 14. F3: explicit declaration passes on sensitive path.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(
+            td, target_path="data/decay-classes.json",
+            declaration={"kind": "NO_SPLIT_OR_MERGE", "justification": "selftest no boundary change"})
+        errs, _ = check_repo(td, base)
+        check_case("sensitive path with no-change declaration passes", not errs)
+
+    # 15. F3 poison: a known lossy witness declared lossless is rejected.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(
+            td, target_path="data/decay-classes.json",
+            declaration={"kind": "SPLIT", "lossless": True, "justification": "claimed lossless",
+                         "fixture_ref": "P4_refinement"})
+        errs, _ = check_repo(td, base)
+        check_case("lossy fixture declared lossless rejected", bool(errs))
 
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases:

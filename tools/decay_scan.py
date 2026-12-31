@@ -34,9 +34,11 @@ CLASSES_REL = "data/decay-classes.json"
 EVENTS_REL = "data/decay-events.json"
 RECEIPTS_REL = "data/probe-receipts.json"
 TASKS_REL = "tasks.json"
+WINDOW_REPORT_REL = "data/decay-window-report.json"
 CLASSES_SCHEMA = "aml-decay-classes/v1"
 EVENTS_SCHEMA = "aml-decay-events/v1"
 RECEIPTS_SCHEMA = "aml-probe-receipts/v1"
+WINDOW_REPORT_SCHEMA = "aml-decay-window-report/v1"
 HALVING_CHAIN = [10000, 5000, 2500, 1250, 625, 312, 156, 78, 39, 19, 9, 4, 2, 1, 0]
 ALLOWED_COUNTERS = ("maxHeartbeats", "maxSteps", "maxOps")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -191,6 +193,8 @@ def validate_classes(classes_doc: Any, root: Path | None = None) -> dict[str, An
                 fail("honest-absence class cannot carry probe_spec_sha256")
             if cls.get("window_W") is not None or cls.get("success_threshold_Q_bps") is not None or cls.get("cost_cap_C") is not None:
                 fail("honest-absence class cannot carry W/Q/C")
+            if cls.get("min_distinct_rows") is not None:
+                fail("honest-absence class cannot carry min_distinct_rows")
         else:
             if not isinstance(spec, dict):
                 fail(f"probe_spec must be object or null for {cid}@{ver}")
@@ -221,6 +225,10 @@ def validate_classes(classes_doc: Any, root: Path | None = None) -> dict[str, An
                 fail(f"bad success_threshold_Q_bps for {cid}@{ver}")
             if isinstance(C, bool) or not isinstance(C, int) or C < 0:
                 fail(f"bad cost_cap_C for {cid}@{ver}")
+            if "min_distinct_rows" in cls:
+                mr = cls.get("min_distinct_rows")
+                if isinstance(mr, bool) or not isinstance(mr, int) or not (1 <= mr <= W):
+                    fail(f"bad min_distinct_rows for {cid}@{ver} (must be integer in 1..window_W)")
         if cls.get("class_definition_sha256") != class_definition_digest(cls):
             fail(f"class_definition_sha256 mismatch for {cid}@{ver} (W/Q/C/start_bps hand-edited?)")
     assignments = classes_doc.get("task_assignments")
@@ -474,9 +482,30 @@ def factor_for_award(classes_doc: dict[str, Any], events_doc: dict[str, Any], cl
     return max(0, factor), applied
 
 
-def open_task_ids(tasks_doc: dict[str, Any], classes_doc: dict[str, Any], class_id: str, version: int, W: int) -> list[str]:
+def _min_distinct_rows(cls: dict[str, Any]) -> int:
+    return int(cls.get("min_distinct_rows", cls["window_W"]))
+
+
+def open_window(tasks_doc: dict[str, Any], classes_doc: dict[str, Any],
+                class_id: str, version: int, W: int,
+                min_distinct_rows: int | None = None) -> dict[str, Any]:
+    """Deterministic rank-aware open window with explicit starvation status.
+
+    Same task reruns never add slots (task ids are deduplicated).  Different
+    cards sharing one row_id also never add rank: the selector keeps at most
+    one open task per row in sha256(task_id) order.  If either the task count or
+    the distinct-row count is below the class requirement, the result carries
+    WINDOW_STARVED or RANK_STARVED instead of silently returning a short list.
+    """
+    if min_distinct_rows is None:
+        min_distinct_rows = W
+    if isinstance(W, bool) or not isinstance(W, int) or W <= 0:
+        fail("window_W must be a positive integer")
+    if isinstance(min_distinct_rows, bool) or not isinstance(min_distinct_rows, int) or not (1 <= min_distinct_rows <= W):
+        fail("min_distinct_rows must be an integer in 1..window_W")
     cards = tasks_doc.get("cards", [])
-    ids = []
+    by_task: dict[str, str] = {}
+    open_cards = 0
     for c in cards:
         if not isinstance(c, dict):
             continue
@@ -486,15 +515,98 @@ def open_task_ids(tasks_doc: dict[str, Any], classes_doc: dict[str, Any], class_
         state = c.get("state") or c.get("status")
         if state in ("CLOSED", "VERIFIED"):
             continue
-        ids.append(c["task_id"])
-    ids.sort(key=lambda t: sha256_text(t))
-    return ids[:W]
+        open_cards += 1
+        tid = c.get("task_id")
+        if not isinstance(tid, str) or not tid:
+            fail("open task card missing task_id")
+        row = c.get("row_id")
+        if not isinstance(row, str) or not row:
+            fail(f"open task {tid} missing row_id; rank-aware window requires row identity")
+        by_task.setdefault(tid, row)
+    unique_ids = sorted(by_task, key=lambda t: sha256_text(t))
+    distinct_rows = sorted(set(by_task.values()))
+    status = "OK"
+    deficit = 0
+    selected: list[str] = []
+    if len(unique_ids) < W:
+        status = "WINDOW_STARVED"
+        deficit = W - len(unique_ids)
+    elif len(distinct_rows) < min_distinct_rows:
+        status = "RANK_STARVED"
+        deficit = min_distinct_rows - len(distinct_rows)
+    else:
+        seen_rows: set[str] = set()
+        for tid in unique_ids:
+            row = by_task[tid]
+            if row in seen_rows:
+                continue
+            selected.append(tid)
+            seen_rows.add(row)
+            if len(selected) == W:
+                break
+        if len(selected) < W:
+            status = "RANK_STARVED"
+            deficit = min_distinct_rows - len(seen_rows)
+    return {
+        "class_id": class_id,
+        "class_version": version,
+        "window_W": W,
+        "min_distinct_rows": min_distinct_rows,
+        "open_cards": open_cards,
+        "open_distinct_task_ids": len(unique_ids),
+        "open_distinct_rows": len(distinct_rows),
+        "window_status": status,
+        "deficit": deficit,
+        "selected_task_ids": selected if status == "OK" else [],
+    }
 
 
-def scan(classes_doc: dict[str, Any], receipts_doc: dict[str, Any], events_doc: dict[str, Any], tasks_doc: dict[str, Any], as_of: str | None = None) -> dict[str, Any]:
+def open_task_ids(tasks_doc: dict[str, Any], classes_doc: dict[str, Any], class_id: str, version: int, W: int) -> list[str]:
+    cls = find_class(classes_doc, class_id, version)
+    return open_window(tasks_doc, classes_doc, class_id, version, W, _min_distinct_rows(cls))["selected_task_ids"]
+
+
+def window_report(classes_doc: dict[str, Any], tasks_doc: dict[str, Any]) -> dict[str, Any]:
+    """Deterministic F1 window-capacity reading; no clocks, no receipts."""
+    validate_classes(classes_doc)
+    classes: list[dict[str, Any]] = []
+    for cls in classes_doc["classes"]:
+        if cls.get("probe_spec") is None:
+            continue
+        cid, ver = cls["class_id"], cls["class_version"]
+        entry = open_window(tasks_doc, classes_doc, cid, ver, cls["window_W"], _min_distinct_rows(cls))
+        classes.append(entry)
+    starved = [c for c in classes if c["window_status"] != "OK"]
+    return {
+        "schema": WINDOW_REPORT_SCHEMA,
+        "derived_only": True,
+        "selection_rule": "sha256(task_id) ascending; unique task_id; unique row_id (first task per row); closed/verified excluded",
+        "sources": {
+            "tasks_sha256": sha256_bytes(canonical_bytes(tasks_doc)),
+            "classes_sha256": sha256_bytes(canonical_bytes(classes_doc)),
+        },
+        "classes": classes,
+        "summary": {
+            "probe_classes": len(classes),
+            "window_ok": sum(1 for c in classes if c["window_status"] == "OK"),
+            "window_starved": sum(1 for c in classes if c["window_status"] == "WINDOW_STARVED"),
+            "rank_starved": sum(1 for c in classes if c["window_status"] == "RANK_STARVED"),
+            "starved_classes": [
+                {"class_id": c["class_id"], "class_version": c["class_version"],
+                 "window_status": c["window_status"], "deficit": c["deficit"]}
+                for c in starved
+            ],
+        },
+    }
+
+
+def scan_with_report(classes_doc: dict[str, Any], receipts_doc: dict[str, Any], events_doc: dict[str, Any],
+                     tasks_doc: dict[str, Any], as_of: str | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     validate_classes(classes_doc)
     validate_receipts(receipts_doc, classes_doc)
     validate_events(events_doc, classes_doc, receipts_doc)
+    report = window_report(classes_doc, tasks_doc)
+    windows = {(c["class_id"], c["class_version"]): c for c in report["classes"]}
     receipts = list(receipts_doc.get("receipts", []))
     out = copy.deepcopy(events_doc)
     existing = {e["event_hash"] for e in out["events"]}
@@ -509,9 +621,11 @@ def scan(classes_doc: dict[str, Any], receipts_doc: dict[str, Any], events_doc: 
             continue
         cid, ver = cls["class_id"], cls["class_version"]
         W = cls["window_W"]
-        samples = open_task_ids(tasks_doc, classes_doc, cid, ver, W)
-        if len(samples) < W:
+        win = windows[(cid, ver)]
+        if win["window_status"] != "OK":
+            # Explicitly represented in report; never silently treated as a short window.
             continue
+        samples = win["selected_task_ids"]
         by_task: dict[str, list[dict[str, Any]]] = {}
         for r in receipts:
             if r["class_id"] != cid or r["class_version"] != ver or r["task_id"] not in samples:
@@ -570,7 +684,11 @@ def scan(classes_doc: dict[str, Any], receipts_doc: dict[str, Any], events_doc: 
                     out["events"].append(event)
                     existing.add(h)
                     covered.add(cover_key)
-    return out
+    return out, report
+
+
+def scan(classes_doc: dict[str, Any], receipts_doc: dict[str, Any], events_doc: dict[str, Any], tasks_doc: dict[str, Any], as_of: str | None = None) -> dict[str, Any]:
+    return scan_with_report(classes_doc, receipts_doc, events_doc, tasks_doc, as_of=as_of)[0]
 
 
 def confirm_event(events_doc: dict[str, Any], event_hash: str, merge_commit: str, effective_date: str) -> dict[str, Any]:
@@ -610,13 +728,22 @@ def check_repo(root: Path) -> None:
     receipts_doc = validate_receipts(read_json(root / RECEIPTS_REL), classes_doc)
     events_doc = validate_events(read_json(root / EVENTS_REL), classes_doc, receipts_doc)
     tasks_doc = read_json(root / TASKS_REL)
-    expected = scan(classes_doc, receipts_doc, events_doc, tasks_doc, as_of=None)
+    expected, report = scan_with_report(classes_doc, receipts_doc, events_doc, tasks_doc, as_of=None)
     if expected != events_doc:
         fail("unprocessed qualifying probe window: run tools/decay_scan.py --root . --scan --write")
+    starved = report["summary"]["starved_classes"]
+    if starved:
+        detail = ", ".join(f"{c['class_id']}@{c['class_version']}={c['window_status']}(-{c['deficit']})" for c in starved)
+        fail(f"probe window starvation (must not silently skip): {detail}")
     # every ACTIVE event must have been merge-confirmed
     for ev in events_doc.get("events", []):
         if ev.get("status") != "ACTIVE":
             fail(f"event {ev.get('event_id')} still PENDING_MERGE; attach merge_commit/effective_date first")
+    report_path = root / WINDOW_REPORT_REL
+    if not report_path.is_file():
+        fail(f"missing {WINDOW_REPORT_REL}; run tools/decay_scan.py --root . --write-window-report")
+    if read_json(report_path) != report:
+        fail(f"{WINDOW_REPORT_REL} drift; rerun tools/decay_scan.py --root . --write-window-report")
 
 
 def selftest() -> None:
@@ -652,7 +779,7 @@ def selftest() -> None:
         c2["window_W"] = c2["success_threshold_Q_bps"] = c2["cost_cap_C"] = None
         c2["honest_absence"] = True
         c2["class_definition_sha256"] = class_definition_digest(c2)
-        tasks = {"cards": [{"task_id": f"T{i}", "state": "ARTIFACT_OPEN",
+        tasks = {"cards": [{"task_id": f"T{i}", "row_id": f"R{i}", "state": "ARTIFACT_OPEN",
                             "class_id": "proof.test", "class_version": 1} for i in range(5)]}
         assignments = {f"T{i}": {"class_id": "proof.test", "class_version": 1} for i in range(5)}
         classes = {
@@ -673,6 +800,42 @@ def selftest() -> None:
             }
             r["receipt_sha256"] = receipt_digest(r)
             return r
+
+        # F1 poison: same row multi-card must not fill rank
+        same_row_tasks = {"cards": [{"task_id": f"T{i}", "row_id": "ROW-ONE", "state": "ARTIFACT_OPEN",
+                                     "class_id": "proof.test", "class_version": 1} for i in range(5)]}
+        rep = window_report(classes, same_row_tasks)
+        if rep["classes"][0]["window_status"] != "RANK_STARVED" or rep["classes"][0]["deficit"] != 4:
+            raise AssertionError("same-row multi-card must produce RANK_STARVED")
+        # F1 poison: fewer than W distinct open tasks must produce WINDOW_STARVED
+        short_tasks = {"cards": tasks["cards"][:4]}
+        rep = window_report(classes, short_tasks)
+        if rep["classes"][0]["window_status"] != "WINDOW_STARVED" or rep["classes"][0]["deficit"] != 1:
+            raise AssertionError("fewer than W open tasks must produce WINDOW_STARVED")
+        # F1 poison: five cards for one task id collapse to one slot
+        dup_tasks = {"cards": [{"task_id": "T0", "row_id": f"R{i}", "state": "ARTIFACT_OPEN",
+                                "class_id": "proof.test", "class_version": 1} for i in range(5)]}
+        rep = window_report(classes, dup_tasks)
+        if rep["classes"][0]["window_status"] != "WINDOW_STARVED" or rep["classes"][0]["open_distinct_task_ids"] != 1:
+            raise AssertionError("same task id cards must not fill W")
+        # valid window must pick W distinct task ids across distinct rows
+        rep = window_report(classes, tasks)
+        w0 = rep["classes"][0]
+        if w0["window_status"] != "OK" or len(w0["selected_task_ids"]) != 5 or w0["open_distinct_rows"] != 5:
+            raise AssertionError("valid window report mismatch")
+        # F1 check harness must reject starvation rather than silently pass
+        bad_root = root / "starved"
+        (bad_root / "data").mkdir(parents=True)
+        write_json(bad_root / "data/decay-classes.json", classes)
+        write_json(bad_root / "data/probe-receipts.json", receipts)
+        write_json(bad_root / "data/decay-events.json", events)
+        write_json(bad_root / "tasks.json", same_row_tasks)
+        try:
+            check_repo(bad_root)
+        except DecayError:
+            pass
+        else:
+            raise AssertionError("rank-starved repo must fail check")
 
         # poison 1: same-task rerun cannot fill W
         same = [add_receipt(f"R{i}", "T0", cost=10) for i in range(5)]
@@ -703,7 +866,8 @@ def selftest() -> None:
         write_json(root / "data/decay-classes.json", classes)
         write_json(root / "data/probe-receipts.json", rec)
         write_json(root / "data/decay-events.json", out)
-        (root / "tasks.json").write_text(json.dumps(tasks), encoding="utf-8")
+        write_json(root / "tasks.json", tasks)
+        write_json(root / WINDOW_REPORT_REL, window_report(classes, tasks))
         try:
             check_repo(root)
         except DecayError:
@@ -777,7 +941,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--as-of", default=None, help="scan cutoff timestamp (ISO-8601 with timezone)")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--scan", action="store_true")
-    ap.add_argument("--write", action="store_true", help="write events generated by --scan")
+    ap.add_argument("--write", action="store_true", help="write events and the F1 window report generated by --scan")
+    ap.add_argument("--write-window-report", action="store_true", help="write the F1 window capacity report only")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
@@ -790,19 +955,27 @@ def main(argv: list[str] | None = None) -> int:
             check_repo(root)
             print("PASS decay-scan check")
             return 0
+        if args.write_window_report:
+            classes_doc = validate_classes(read_json(root / CLASSES_REL), root=root)
+            tasks_doc = read_json(root / TASKS_REL)
+            report = window_report(classes_doc, tasks_doc)
+            write_json(root / WINDOW_REPORT_REL, report)
+            print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
+            return 0
         if args.scan:
             classes_doc = validate_classes(read_json(root / CLASSES_REL), root=root)
             receipts_doc = validate_receipts(read_json(root / RECEIPTS_REL), classes_doc)
             events_doc = validate_events(read_json(root / EVENTS_REL), classes_doc, receipts_doc)
             tasks_doc = read_json(root / TASKS_REL)
-            out = scan(classes_doc, receipts_doc, events_doc, tasks_doc, as_of=args.as_of)
+            out, report = scan_with_report(classes_doc, receipts_doc, events_doc, tasks_doc, as_of=args.as_of)
             if args.write:
                 write_json(root / EVENTS_REL, out)
-                print(f"WROTE decay events: {len(out['events'])} total")
+                write_json(root / WINDOW_REPORT_REL, report)
+                print(f"WROTE decay events: {len(out['events'])} total; window status: {json.dumps(report['summary'], ensure_ascii=False, sort_keys=True)}")
             else:
                 print(json.dumps(out, ensure_ascii=False, indent=2))
             return 0
-        print("use --check, --scan, or --selftest")
+        print("use --check, --scan, --write-window-report, or --selftest")
         return 0
     except DecayError as exc:
         print(f"FAIL decay-scan: {exc}", file=sys.stderr)

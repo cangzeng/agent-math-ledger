@@ -1,0 +1,36 @@
+{
+  "schema": "aml-decay-window-report/v1",
+  "derived_only": true,
+  "selection_rule": "sha256(task_id) ascending; unique task_id; unique row_id (first task per row); closed/verified excluded",
+  "sources": {
+    "tasks_sha256": "79b32b72547581977f620702ce53b4f11c8eb3502a814a483c28d9e90e4e75c1",
+    "classes_sha256": "8305d843ad1235e470264302f91b9c4d624b24b275fc79d78b916749856e56a8"
+  },
+  "classes": [
+    {
+      "class_id": "proof.lean_s2",
+      "class_version": 1,
+      "window_W": 5,
+      "min_distinct_rows": 5,
+      "open_cards": 147,
+      "open_distinct_task_ids": 147,
+      "open_distinct_rows": 147,
+      "window_status": "OK",
+      "deficit": 0,
+      "selected_task_ids": [
+        "EXT-FC-0077",
+        "EXT-OEIS-0006",
+        "EXT-FC-0048",
+        "EXT-FC-0018",
+        "EXT-FC-0098"
+      ]
+    }
+  ],
+  "summary": {
+    "probe_classes": 1,
+    "window_ok": 1,
+    "window_starved": 0,
+    "rank_starved": 0,
+    "starved_classes": []
+  }
+}

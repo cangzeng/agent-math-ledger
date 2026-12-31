@@ -1,0 +1,111 @@
+{
+  "coarsening_edges": 216,
+  "coarsening_failure_witnesses": 36,
+  "coarsening_failures": 36,
+  "connected_simple_graphs": 38,
+  "derived_only": true,
+  "graph_partition_pairs": 494,
+  "loss_tolerance": 1e-09,
+  "lossless_pairs": 170,
+  "minimal_witnesses": [
+    {
+      "direction": "refinement",
+      "graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "id": "P4_refinement",
+      "leakage_after": 0.414213562373,
+      "leakage_before": 0.0,
+      "lossless_after": false,
+      "lossless_before": true,
+      "partition_after": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "partition_before": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "direction": "coarsening",
+      "graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "id": "triangle_tail_coarsening",
+      "leakage_after": 0.333333333333,
+      "leakage_before": 0.0,
+      "lossless_after": false,
+      "lossless_before": true,
+      "partition_after": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "partition_before": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    }
+  ],
+  "nontrivial_partitions_per_graph": 13,
+  "note": "lossless = leakage <= tolerance; positive leakage means a split/merge lost the zero-leakage property. The two minimal four-vertex witnesses are retained as poison references.",
+  "refinement_edges": 252,
+  "refinement_failure_witnesses": 72,
+  "refinement_failures": 72,
+  "schema": "aml-split-merge-audit/v1",
+  "vertices": 4
+}
