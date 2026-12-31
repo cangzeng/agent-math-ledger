@@ -1,0 +1,37 @@
+{
+  "schema": "aml-thanks-board/v1",
+  "status": "ACTIVE",
+  "effective_date": "2026-12-31",
+  "capability_decay": {
+    "honest_absence": true,
+    "class_coefficient_bps": 10000,
+    "probe_required": false,
+    "probes": [],
+    "calendar_fallback": false,
+    "note": "感谢榜不装类系数、无探针、类系数恒1.0、禁止日历回退；不随全局稳定费特殊化"
+  },
+  "fee_table": {
+    "ADOPTED": 20,
+    "RULED_OUT": 2,
+    "SPAM": 0,
+    "consolation_cap_points_per_actor_month": 20
+  },
+  "reason_codes": {
+    "ADOPTED": [
+      "INCORPORATED"
+    ],
+    "RULED_OUT": [
+      "NOT_ADOPTED_MERIT",
+      "NOT_ADOPTED_POLICY",
+      "NOT_ADOPTED_INCOMPATIBLE"
+    ],
+    "SPAM": [
+      "DUPLICATE",
+      "NO_EVIDENCE",
+      "OFF_SCOPE"
+    ]
+  },
+  "suggestions": [],
+  "rulings": [],
+  "policy_sha256": "31365caa1af5486e077d929f9aba17a8e53ece105433af101fec47d9c784ceb4"
+}

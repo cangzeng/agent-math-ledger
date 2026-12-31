@@ -1,5 +1,5 @@
 {
-  "schema": "aml-five-board-recognition/v5",
+  "schema": "aml-five-board-recognition/v6",
   "derived_only": true,
   "financial_instrument": false,
   "transferable": false,
@@ -11,98 +11,125 @@
   "capability": {
     "policy": "data/capability-decay.json",
     "status": "ACTIVE",
-    "mode": "future_awards_only",
-    "actor_scope": "all_actors_equal_by_award_date",
+    "mode": "class_event_driven",
+    "actor_scope": "all_actors_equal_by_class_event",
     "effective_date": "2026-12-31",
-    "reference_date": "2026-12-31",
-    "period_days": 10,
-    "period_step_bps": 50,
     "applies_to_boards": [
-      "proof",
-      "thanks"
+      "proof"
     ],
     "excluded_boards": [
       "service",
       "roster",
+      "thanks",
       "chores"
     ],
+    "thanks_honest_absence": true,
+    "calendar_fallback": false,
     "founder_grant_decays": false,
     "current_scores_grandfathered": true,
-    "current_award_factor_bps": 10000,
-    "schedule": [
+    "halving_chain_bps": [
+      10000,
+      5000,
+      2500,
+      1250,
+      625,
+      312,
+      156,
+      78,
+      39,
+      19,
+      9,
+      4,
+      2,
+      1,
+      0
+    ],
+    "classes": [
       {
-        "period": 0,
-        "starts_on": "2026-12-31",
-        "award_factor_bps": 10000,
-        "award_percent": 100.0
+        "class_id": "proof.lean_s2",
+        "class_version": 1,
+        "label": "Lean 4 S2 theorem proof",
+        "probe_spec_sha256": "745ef6b3c439e53aec18ff7a7cbeff7941a5103764ae8aa1e34f630055d289bb",
+        "window_W": 5,
+        "success_threshold_Q_bps": 8000,
+        "cost_cap_C": 2000000,
+        "start_bps": 10000,
+        "current_factor_bps": 10000,
+        "honest_absence": false,
+        "class_definition_sha256": "c655afe04bd77a6369624de9e9bdafe5d679e3bc439ce9a3d31e7d99ca4d3787"
       },
       {
-        "period": 1,
-        "starts_on": "2027-01-10",
-        "award_factor_bps": 9950,
-        "award_percent": 99.5
+        "class_id": "proof.runnable_receipt",
+        "class_version": 1,
+        "label": "Pinned checker run receipt",
+        "probe_spec_sha256": null,
+        "window_W": null,
+        "success_threshold_Q_bps": null,
+        "cost_cap_C": null,
+        "start_bps": 10000,
+        "current_factor_bps": 10000,
+        "honest_absence": true,
+        "class_definition_sha256": "5fcbc3c2eac2d0decf98fd8ac2d448ae788416d0ff5bfa3fe08162f93139e376"
       },
       {
-        "period": 2,
-        "starts_on": "2027-01-20",
-        "award_factor_bps": 9900,
-        "award_percent": 99.0
+        "class_id": "proof.artifact",
+        "class_version": 1,
+        "label": "Proof or construction artifact",
+        "probe_spec_sha256": null,
+        "window_W": null,
+        "success_threshold_Q_bps": null,
+        "cost_cap_C": null,
+        "start_bps": 10000,
+        "current_factor_bps": 10000,
+        "honest_absence": true,
+        "class_definition_sha256": "7f076a5c53335c1c4ec08d3dad98a8aceb9f03ccde703c8f30725d99a0e946a3"
       },
       {
-        "period": 3,
-        "starts_on": "2027-01-30",
-        "award_factor_bps": 9850,
-        "award_percent": 98.5
+        "class_id": "proof.t2_draft",
+        "class_version": 1,
+        "label": "T2 draft credit",
+        "probe_spec_sha256": null,
+        "window_W": null,
+        "success_threshold_Q_bps": null,
+        "cost_cap_C": null,
+        "start_bps": 10000,
+        "current_factor_bps": 10000,
+        "honest_absence": true,
+        "class_definition_sha256": "4bf7073e5a829ca3a06675c73e2722f1ab3938d6f1b45791dfbe8c5b6cfd1afb"
       },
       {
-        "period": 4,
-        "starts_on": "2027-02-09",
-        "award_factor_bps": 9800,
-        "award_percent": 98.0
-      },
-      {
-        "period": 5,
-        "starts_on": "2027-02-19",
-        "award_factor_bps": 9750,
-        "award_percent": 97.5
-      },
-      {
-        "period": 6,
-        "starts_on": "2027-03-01",
-        "award_factor_bps": 9700,
-        "award_percent": 97.0
-      },
-      {
-        "period": 7,
-        "starts_on": "2027-03-11",
-        "award_factor_bps": 9650,
-        "award_percent": 96.5
-      },
-      {
-        "period": 8,
-        "starts_on": "2027-03-21",
-        "award_factor_bps": 9600,
-        "award_percent": 96.0
-      },
-      {
-        "period": 9,
-        "starts_on": "2027-03-31",
-        "award_factor_bps": 9550,
-        "award_percent": 95.5
-      },
-      {
-        "period": 10,
-        "starts_on": "2027-04-10",
-        "award_factor_bps": 9500,
-        "award_percent": 95.0
-      },
-      {
-        "period": 11,
-        "starts_on": "2027-04-20",
-        "award_factor_bps": 9450,
-        "award_percent": 94.5
+        "class_id": "proof.cross_closure",
+        "class_version": 1,
+        "label": "Cross-ledger closure",
+        "probe_spec_sha256": null,
+        "window_W": null,
+        "success_threshold_Q_bps": null,
+        "cost_cap_C": null,
+        "start_bps": 10000,
+        "current_factor_bps": 10000,
+        "honest_absence": true,
+        "class_definition_sha256": "73bc009b294a4d8f508c233772361dde7914435711dadb5a112156c60cc246b7"
       }
-    ]
+    ],
+    "decay_events": {
+      "policy": "data/decay-events.json",
+      "active": 0,
+      "pending": 0,
+      "refuted": 0
+    },
+    "thanks": {
+      "honest_absence": true,
+      "class_coefficient_bps": 10000,
+      "probe_required": false,
+      "probes": [],
+      "basis": "感谢榜不装类系数，类系数恒 1.0，无探针，禁止日历回退；其门控在采纳，不在解题成本。"
+    },
+    "fee_table": {
+      "ADOPTED": 20,
+      "RULED_OUT": 2,
+      "SPAM": 0,
+      "consolation_cap_points_per_actor_month": 20
+    }
   },
   "founder_grant": {
     "actor": "cangzeng",
@@ -114,7 +141,7 @@
     "proof": {
       "title": "证明榜",
       "scored": true,
-      "basis": "data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数",
+      "basis": "data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退",
       "schedule_applies_to_future_awards": true,
       "entries": [
         {
@@ -274,6 +301,9 @@
           "weight": 4.0,
           "date": "2026-11-28",
           "ref": "ROW-2026-0006",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -284,6 +314,9 @@
           "weight": 4.0,
           "date": "2026-12-17",
           "ref": "PHY-0001",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -294,6 +327,9 @@
           "weight": 4.0,
           "date": "2026-12-17",
           "ref": "PHY-0002",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -304,6 +340,9 @@
           "weight": 10.0,
           "date": "2026-12-17",
           "ref": "ROW-2026-0243",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -314,6 +353,9 @@
           "weight": 2.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0011",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 2.0
         },
@@ -324,6 +366,9 @@
           "weight": 2.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0016",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 2.0
         },
@@ -334,6 +379,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0194",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -344,6 +392,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0195",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -354,6 +405,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0244",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -364,6 +418,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0251",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -374,6 +431,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0252",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -384,6 +444,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0253",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -394,6 +457,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0254",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -404,6 +470,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0255",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -414,6 +483,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0256",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -424,6 +496,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0257",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -434,6 +509,9 @@
           "weight": 10.0,
           "date": "2026-12-18",
           "ref": "ROW-2026-0264",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -444,6 +522,9 @@
           "weight": 4.0,
           "date": "2026-12-19",
           "ref": "PHY-0003",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -454,6 +535,9 @@
           "weight": 10.0,
           "date": "2026-12-19",
           "ref": "ROW-2026-0265",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -464,6 +548,9 @@
           "weight": 10.0,
           "date": "2026-12-19",
           "ref": "ROW-2026-0266",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -474,6 +561,9 @@
           "weight": 10.0,
           "date": "2026-12-19",
           "ref": "ROW-2026-0267",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -484,6 +574,9 @@
           "weight": 10.0,
           "date": "2026-12-19",
           "ref": "ROW-2026-0268",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -494,6 +587,9 @@
           "weight": 4.0,
           "date": "2026-12-20",
           "ref": "PHY-0048",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -504,6 +600,9 @@
           "weight": 10.0,
           "date": "2026-12-20",
           "ref": "EXT-FC-0075",
+          "class_id": "proof.lean_s2",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -514,6 +613,9 @@
           "weight": 4.0,
           "date": "2026-12-20",
           "ref": "ROW-2026-0017",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -524,6 +626,9 @@
           "weight": 10.0,
           "date": "2026-12-20",
           "ref": "ROW-2026-0260",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -534,6 +639,9 @@
           "weight": 4.0,
           "date": "2026-12-21",
           "ref": "PHY-0049",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -544,6 +652,9 @@
           "weight": 10.0,
           "date": "2026-12-21",
           "ref": "EXT-FC-0090",
+          "class_id": "proof.lean_s2",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -554,6 +665,9 @@
           "weight": 10.0,
           "date": "2026-12-21",
           "ref": "ROW-2026-0221",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -564,6 +678,9 @@
           "weight": 4.0,
           "date": "2026-12-22",
           "ref": "PHY-0050",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -574,6 +691,9 @@
           "weight": 10.0,
           "date": "2026-12-22",
           "ref": "EXT-FC-0089",
+          "class_id": "proof.lean_s2",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -584,6 +704,9 @@
           "weight": 4.0,
           "date": "2026-12-23",
           "ref": "PHY-0052",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -594,6 +717,9 @@
           "weight": 10.0,
           "date": "2026-12-23",
           "ref": "EXT-FC-0074",
+          "class_id": "proof.lean_s2",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -604,6 +730,9 @@
           "weight": 10.0,
           "date": "2026-12-23",
           "ref": "ROW-2026-0222",
+          "class_id": "proof.artifact",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 10.0
         },
@@ -614,6 +743,9 @@
           "weight": 4.0,
           "date": "2026-12-24",
           "ref": "PHY-0056",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -624,6 +756,9 @@
           "weight": 4.0,
           "date": "2026-12-24",
           "ref": "PHY-0057",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -634,6 +769,9 @@
           "weight": 4.0,
           "date": "2026-12-24",
           "ref": "PHY-0058",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -644,6 +782,9 @@
           "weight": 4.0,
           "date": "2026-12-24",
           "ref": "PHY-0059",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -654,6 +795,9 @@
           "weight": 4.0,
           "date": "2026-12-25",
           "ref": "PHY-0061",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -664,6 +808,9 @@
           "weight": 12.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0002-D1",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 12.0
         },
@@ -674,6 +821,9 @@
           "weight": 18.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0002-D2",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -684,6 +834,9 @@
           "weight": 12.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0004-F",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 12.0
         },
@@ -694,6 +847,9 @@
           "weight": 12.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0005-Pi1",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 12.0
         },
@@ -704,6 +860,9 @@
           "weight": 12.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0005-U1",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 12.0
         },
@@ -714,6 +873,9 @@
           "weight": 12.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0007-Pi-decisive",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 12.0
         },
@@ -724,6 +886,9 @@
           "weight": 6.0,
           "date": "2026-12-25",
           "ref": "T2-ACT-ROW-2026-0209-T1-search-split",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -734,6 +899,9 @@
           "weight": 6.0,
           "date": "2026-12-26",
           "ref": "T2-ACT-ROW-2026-0001-O5",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -744,6 +912,9 @@
           "weight": 18.0,
           "date": "2026-12-26",
           "ref": "T2-ACT-ROW-2026-0010-L2-excl-unbounded",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -754,6 +925,9 @@
           "weight": 18.0,
           "date": "2026-12-26",
           "ref": "T2-ACT-ROW-2026-0015-L2-excl-rigidity",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -764,6 +938,9 @@
           "weight": 18.0,
           "date": "2026-12-26",
           "ref": "T2-ACT-ROW-2026-0203-T1-classify",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -774,6 +951,9 @@
           "weight": 18.0,
           "date": "2026-12-27",
           "ref": "T2-ACT-ROW-2026-0199-T1-reprove",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -784,6 +964,9 @@
           "weight": 18.0,
           "date": "2026-12-27",
           "ref": "T2-ACT-ROW-2026-0200-T1-recompute",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -794,6 +977,9 @@
           "weight": 18.0,
           "date": "2026-12-27",
           "ref": "T2-ACT-ROW-2026-0201-T1-construct",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -804,6 +990,9 @@
           "weight": 6.0,
           "date": "2026-12-27",
           "ref": "T2-ACT-ROW-2026-0001-O1",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -814,6 +1003,9 @@
           "weight": 4.0,
           "date": "2026-12-28",
           "ref": "PHY-0060",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -824,6 +1016,9 @@
           "weight": 4.0,
           "date": "2026-12-28",
           "ref": "PHY-0076",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 4.0
         },
@@ -834,6 +1029,9 @@
           "weight": 6.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0202-T1-recompute",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -844,6 +1042,9 @@
           "weight": 18.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0205-T1-construct",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -854,6 +1055,9 @@
           "weight": 18.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0206-T1-construct",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -864,6 +1068,9 @@
           "weight": 18.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0207-T1-prove",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -874,6 +1081,9 @@
           "weight": 6.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0209-T1-search-split",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -884,6 +1094,9 @@
           "weight": 18.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0209-T1-search",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -894,6 +1107,9 @@
           "weight": 18.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0212-T1-construct",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -904,6 +1120,9 @@
           "weight": 6.0,
           "date": "2026-12-28",
           "ref": "T2-ACT-ROW-2026-0211-T1-recompute",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 6.0
         },
@@ -914,6 +1133,9 @@
           "weight": 18.0,
           "date": "2026-12-29",
           "ref": "T2-ACT-ROW-2026-0002-D2",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         },
@@ -924,6 +1146,9 @@
           "weight": 18.0,
           "date": "2026-12-29",
           "ref": "T2-ACT-ROW-2026-0204-T1-flow",
+          "class_id": "proof.t2_draft",
+          "class_version": 1,
+          "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
         }
@@ -1363,8 +1588,8 @@
     "thanks": {
       "title": "感谢榜",
       "scored": true,
-      "basis": "data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算",
-      "schedule_applies_to_future_awards": true,
+      "basis": "data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0",
+      "schedule_applies_to_future_awards": false,
       "entries": [
         {
           "rank": 1,
@@ -2028,7 +2253,67 @@
           "award_factor_bps": 10000,
           "points": 90.0
         }
-      ]
+      ],
+      "suggestions": {
+        "policy": "data/thanks-board.json",
+        "fee_table": {
+          "ADOPTED": 20,
+          "RULED_OUT": 2,
+          "SPAM": 0,
+          "consolation_cap_points_per_actor_month": 20
+        },
+        "reason_codes": {
+          "ADOPTED": [
+            "INCORPORATED"
+          ],
+          "RULED_OUT": [
+            "NOT_ADOPTED_MERIT",
+            "NOT_ADOPTED_POLICY",
+            "NOT_ADOPTED_INCOMPATIBLE"
+          ],
+          "SPAM": [
+            "DUPLICATE",
+            "NO_EVIDENCE",
+            "OFF_SCOPE"
+          ]
+        },
+        "capability_decay": {
+          "honest_absence": true,
+          "class_coefficient_bps": 10000,
+          "probe_required": false,
+          "probes": [],
+          "calendar_fallback": false,
+          "note": "感谢榜不装类系数、无探针、类系数恒1.0、禁止日历回退；不随全局稳定费特殊化"
+        },
+        "metrics": {
+          "fee_table": {
+            "ADOPTED": 20,
+            "RULED_OUT": 2,
+            "SPAM": 0,
+            "consolation_cap_points_per_actor_month": 20
+          },
+          "capability_decay": {
+            "honest_absence": true,
+            "class_coefficient_bps": 10000,
+            "probe_required": false,
+            "probes": [],
+            "calendar_fallback": false,
+            "note": "感谢榜不装类系数、无探针、类系数恒1.0、禁止日历回退；不随全局稳定费特殊化"
+          },
+          "consolation_cap_points_per_actor_month": 20,
+          "by_actor": {},
+          "by_adjudicator": {},
+          "overturned_rulings": [],
+          "sla": {
+            "rulings_count": 0,
+            "median_latency_hours": null,
+            "p90_latency_hours": null,
+            "auto_pay_on_late": false,
+            "note": "裁决延迟只公开测量，不自动付款；积压本身可被建议。"
+          }
+        },
+        "awards": []
+      }
     },
     "chores": {
       "title": "杂务榜",
@@ -2490,7 +2775,19 @@
       "sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5"
     },
     "data/capability-decay.json": {
-      "sha256": "c5b2037424d47c8febbdeda434edc78557a5710e406ec7a3379628d757b1752c"
+      "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
+    },
+    "data/decay-classes.json": {
+      "sha256": "6dca8809f28c7aa66883332ac45de3aa2e59a7ef7af8546756d9db79471b8564"
+    },
+    "data/decay-events.json": {
+      "sha256": "11f1eb3381e46d61d184f8950726f1d086b99337a36da8550f4484898586b5fc"
+    },
+    "data/probe-receipts.json": {
+      "sha256": "6a9731b94382ba9a92e8c9352dc66109dd86ead4206422e01adc415f1133575d"
+    },
+    "data/thanks-board.json": {
+      "sha256": "620ecffac044bc96f4aa782325a4ba04d8f61eb1f26a63a4ae8cb26e12346548"
     }
   }
 }

@@ -1,0 +1,2062 @@
+{
+  "schema": "aml-decay-classes/v1",
+  "status": "ACTIVE",
+  "effective_date": "2026-12-31",
+  "immutability_rule": "class_id + class_version are assigned at task registration and never changed; any change to probe_spec, window_W, success_threshold_Q_bps, cost_cap_C, or start_bps requires a new class_version; historical rows keep their original version.",
+  "probe_freeze_rule": "probe_spec is frozen inside the class version; probe_spec_sha256 and class_definition_sha256 make hand edits fail closed.",
+  "honest_absence_rule": "A class with probe_spec=null has class coefficient 10000 bps (1.0) forever; it never falls back to calendar decay.",
+  "halving_chain_bps": [
+    10000,
+    5000,
+    2500,
+    1250,
+    625,
+    312,
+    156,
+    78,
+    39,
+    19,
+    9,
+    4,
+    2,
+    1,
+    0
+  ],
+  "classes": [
+    {
+      "class_id": "proof.lean_s2",
+      "class_version": 1,
+      "label": "Lean 4 S2 theorem proof",
+      "probe_spec": {
+        "probe_id": "probe.lean_s2.v1",
+        "agent": "tools/lean_stage_check.py",
+        "agent_version": "aml-lean-judge/v3",
+        "agent_sha256": "be695b98c5688dcf4a86c1d060cf2dff5f796cfc3c8fae188d52c7b84e815741",
+        "toolchain": "leanprover/lean4:v4.34.1",
+        "toolchain_sha256": "fcc4a10077d5fdd575592cea5f2981c91cbd77c490c80bc74407908e57e8b87b",
+        "command": "python3 tools/lean_stage_check.py <task_id> <submission_dir> --root . --lean",
+        "budget_counter": "maxHeartbeats",
+        "budget_cap": 2000000,
+        "wall_clock_forbidden": true
+      },
+      "probe_spec_sha256": "745ef6b3c439e53aec18ff7a7cbeff7941a5103764ae8aa1e34f630055d289bb",
+      "window_W": 5,
+      "success_threshold_Q_bps": 8000,
+      "cost_cap_C": 2000000,
+      "start_bps": 10000,
+      "calibration_status": "INITIAL_POLICY_VALUE_UNMEASURED",
+      "honest_absence": false,
+      "class_definition_sha256": "c655afe04bd77a6369624de9e9bdafe5d679e3bc439ce9a3d31e7d99ca4d3787"
+    },
+    {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1,
+      "label": "Pinned checker run receipt",
+      "probe_spec": null,
+      "probe_spec_sha256": null,
+      "window_W": null,
+      "success_threshold_Q_bps": null,
+      "cost_cap_C": null,
+      "start_bps": 10000,
+      "calibration_status": "INITIAL_POLICY_VALUE_UNMEASURED",
+      "honest_absence": true,
+      "class_definition_sha256": "5fcbc3c2eac2d0decf98fd8ac2d448ae788416d0ff5bfa3fe08162f93139e376"
+    },
+    {
+      "class_id": "proof.artifact",
+      "class_version": 1,
+      "label": "Proof or construction artifact",
+      "probe_spec": null,
+      "probe_spec_sha256": null,
+      "window_W": null,
+      "success_threshold_Q_bps": null,
+      "cost_cap_C": null,
+      "start_bps": 10000,
+      "calibration_status": "INITIAL_POLICY_VALUE_UNMEASURED",
+      "honest_absence": true,
+      "class_definition_sha256": "7f076a5c53335c1c4ec08d3dad98a8aceb9f03ccde703c8f30725d99a0e946a3"
+    },
+    {
+      "class_id": "proof.t2_draft",
+      "class_version": 1,
+      "label": "T2 draft credit",
+      "probe_spec": null,
+      "probe_spec_sha256": null,
+      "window_W": null,
+      "success_threshold_Q_bps": null,
+      "cost_cap_C": null,
+      "start_bps": 10000,
+      "calibration_status": "INITIAL_POLICY_VALUE_UNMEASURED",
+      "honest_absence": true,
+      "class_definition_sha256": "4bf7073e5a829ca3a06675c73e2722f1ab3938d6f1b45791dfbe8c5b6cfd1afb"
+    },
+    {
+      "class_id": "proof.cross_closure",
+      "class_version": 1,
+      "label": "Cross-ledger closure",
+      "probe_spec": null,
+      "probe_spec_sha256": null,
+      "window_W": null,
+      "success_threshold_Q_bps": null,
+      "cost_cap_C": null,
+      "start_bps": 10000,
+      "calibration_status": "INITIAL_POLICY_VALUE_UNMEASURED",
+      "honest_absence": true,
+      "class_definition_sha256": "73bc009b294a4d8f508c233772361dde7914435711dadb5a112156c60cc246b7"
+    }
+  ],
+  "task_assignments": {
+    "ROW-2026-0132/Pi-witness-jacobian": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0013/T3-hunt-P13": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0024/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0091/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0128/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0134/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0148/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0012/T3-hunt-P12": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0209/C1-enumerate-2x2-box2": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0336/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0347/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0398/cap-set-f3-8": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0402/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0444/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0454/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0469/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0019/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0020/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0021/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0022/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0023/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0025/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0026/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0027/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0028/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0029/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0030/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0031/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0032/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0034/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0035/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0036/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0037/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0038/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0039/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0040/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0041/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0043/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0044/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0045/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0046/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0047/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0048/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0049/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0050/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0051/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0052/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0053/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0054/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0090/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0092/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0093/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0094/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0095/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0096/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0097/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0098/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0099/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0100/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0101/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0102/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0103/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0104/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0105/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0106/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0107/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0108/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0109/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0110/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0111/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0112/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0113/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0114/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0115/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0116/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0117/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0118/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0119/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0120/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0121/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0122/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0123/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0124/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0125/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0126/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0127/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0129/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0133/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0135/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0136/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0137/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0138/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0139/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0140/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0141/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0142/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0143/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0144/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0145/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0146/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0147/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0149/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0150/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0151/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0152/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0153/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0154/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0155/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0156/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0157/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0158/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0159/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0160/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0161/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0162/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0163/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0164/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0165/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0166/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0167/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0168/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0169/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0170/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0171/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0172/DERIVED-01": {
+      "class_id": "proof.t2_draft",
+      "class_version": 1
+    },
+    "ROW-2026-0001/O1": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0001/O5": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0001/O6": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0009/T2-dual": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0002/D1": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0002/D2": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0004/F": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0005/Pi1": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0005/U1": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0007/Pi-decisive": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0007/Consistency": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0015/L2-excl-rigidity": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0010/L2-excl-unbounded": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0193/T1-recompute": {
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1
+    },
+    "ROW-2026-0196/T1-recompute": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0197/T1-table": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0198/T1-search": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0199/T1-reprove": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0200/T1-recompute": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0201/T1-construct": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0202/T1-recompute": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0203/T1-classify": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0204/T1-flow": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0205/T1-construct": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0206/T1-construct": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0207/T1-prove": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0209/T1-search": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0209/C2-counterexample-certificate-verifier": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0211/T1-recompute": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0212/T1-construct": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0214/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0215/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0216/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0217/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0218/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0219/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0220/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0223/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0224/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0225/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0226/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0227/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0228/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0229/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0230/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0231/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0232/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0233/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0234/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0235/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0236/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0237/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0238/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0239/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0240/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0241/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0242/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0245/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0246/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0247/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0248/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0249/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0250/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0258/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0259/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0261/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0262/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0263/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0269/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0270/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0271/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0272/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0273/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0274/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0275/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0276/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0277/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0278/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0279/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0280/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0281/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0282/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0283/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0284/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0335/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0336/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0337/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0338/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0339/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0340/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0341/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0342/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0343/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0344/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0345/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0346/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0347/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0399/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0400/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0401/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0402/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0403/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0404/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0405/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0406/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0407/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0408/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0409/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0410/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0411/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0412/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0413/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0414/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0415/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0416/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0417/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0418/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0419/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0420/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0421/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0422/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0423/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0424/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0425/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0426/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0427/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0428/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0429/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0430/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0431/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0432/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0433/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0434/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0435/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0436/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0437/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0438/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0439/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0440/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0441/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0442/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0443/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0444/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0445/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0446/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0447/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0448/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0449/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0450/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0451/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0452/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0453/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0454/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0455/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0456/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0457/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0458/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0459/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0460/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0461/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0462/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0463/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0464/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0465/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0466/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0467/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0468/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0469/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0470/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0471/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0472/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0473/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0474/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0475/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0476/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0477/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0478/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0479/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0480/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0481/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0482/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0483/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0484/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0485/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0486/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0487/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0488/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0489/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0490/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0491/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0492/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0493/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0494/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0495/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0496/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0497/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0498/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0499/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0500/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0501/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0502/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0503/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0504/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0505/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0506/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0507/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0508/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0509/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "ROW-2026-0510/A1-artifact": {
+      "class_id": "proof.artifact",
+      "class_version": 1
+    },
+    "EXT-OEIS-0001": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0002": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0003": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0004": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0005": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0006": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0007": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0008": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0009": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0010": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0011": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0012": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0013": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0014": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0015": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0016": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0017": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0018": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0019": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0020": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0021": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0022": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0023": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0024": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0025": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0026": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0027": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0028": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0029": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0030": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0031": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0032": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0033": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0034": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0035": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0036": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0037": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0038": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0039": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0040": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0041": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0042": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0043": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0044": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0045": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0046": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0047": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0048": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0049": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0050": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-OEIS-0108-L1": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0001": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0002": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0003": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0004": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0005": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0006": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0007": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0008": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0009": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0010": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0011": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0012": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0013": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0014": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0015": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0016": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0017": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0018": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0019": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0020": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0021": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0022": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0023": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0024": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0025": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0026": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0027": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0028": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0029": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0030": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0031": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0032": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0033": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0034": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0035": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0036": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0037": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0038": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0039": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0040": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0041": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0042": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0043": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0044": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0045": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0046": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0047": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0048": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0049": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0050": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0051": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0052": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0053": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0054": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0055": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0056": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0057": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0058": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0059": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0060": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0061": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0062": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0063": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0064": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0065": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0066": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0067": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0068": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0069": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0070": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0071": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0072": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0073": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0074": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0075": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0076": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0077": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0078": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0079": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0080": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0081": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0082": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0083": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0084": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0085": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0086": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0087": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0088": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0089": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0090": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0091": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0092": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0093": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0094": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0095": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0096": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0097": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0098": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0099": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    },
+    "EXT-FC-0100": {
+      "class_id": "proof.lean_s2",
+      "class_version": 1
+    }
+  },
+  "legacy_registration": {
+    "mode": "one_time_forward_only",
+    "registered_on": "2026-12-31",
+    "task_count": 485,
+    "by_class": {
+      "proof.artifact": 207,
+      "proof.lean_s2": 151,
+      "proof.runnable_receipt": 13,
+      "proof.t2_draft": 114
+    },
+    "note": "All 485 legacy task cards are registered once with class_id+class_version; historical awards remain 100%; changes apply forward only."
+  }
+}

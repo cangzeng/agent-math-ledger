@@ -53,6 +53,8 @@ def add(kind, c, do, accept, forbidden, effort):
         'task_id': c.get('task_id'),
         'row_id': c.get('row_id'),
         'slot_id': c.get('slot_id'),
+        'class_id': c.get('class_id'),
+        'class_version': c.get('class_version'),
         'state': c.get('status') or c.get('state'),
         'statement': (c.get('statement_en') or c.get('statement_zh') or c.get('statement') or '')[:200],
         'do': do,
