@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-30T15:13:21Z`
-> pinned input sha256: `8a7399fd89b5d071cbfb1192ecd1072934aa96d475d333d458f52b7d364e3134`
+> as_of: `2026-12-31T02:44:33Z`
+> pinned input sha256: `68ce8ac801e7400f289fd9a44acbc62be7207c1d85982dc3df3b7089c552a6b2`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,8 +12,8 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 1 |
-| R1 可合并外部收据 | 1 |
+| 开放 PR 合计 | 4 |
+| R1 可合并外部收据 | 4 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
@@ -33,11 +33,14 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（1 件）
+## 1. 当前开放 PR（4 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R1 可合并外部收据 | math #257 `debt spec guards: freeze-Spec + placeholder-echo, verbatim (rebase of #254)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #270 `WO-041 run_receipt ROW-2026-0454/T1-recompute` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #276 `math: S2 submission for EXT-OEIS-0023 (OEIS A000537 sum of cubes, Lean 4 proof)` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | physics #34 `phy: close PHY-0063 via independent external reproduction (2026-12-31)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | falsification #30 `fal: fill threshold_recompute_receipt for FAL-0028 (clean 2026-12-31 probe)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
 ## 2. 开放 issue（8 件）
 
