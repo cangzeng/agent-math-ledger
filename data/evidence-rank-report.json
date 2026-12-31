@@ -1,0 +1,120 @@
+{
+  "assignment_mismatches": [],
+  "classes": [
+    {
+      "cards": 220,
+      "class_id": "proof.artifact",
+      "class_version": 1,
+      "distinct_rows": 214,
+      "distinct_tasks": 220,
+      "fiber_kernel_dim": 6,
+      "probe_enabled": false,
+      "row_multiplicity_gt1": [
+        {
+          "cards": 3,
+          "row_id": "ROW-2026-0001"
+        },
+        {
+          "cards": 2,
+          "row_id": "ROW-2026-0002"
+        },
+        {
+          "cards": 2,
+          "row_id": "ROW-2026-0005"
+        },
+        {
+          "cards": 2,
+          "row_id": "ROW-2026-0007"
+        },
+        {
+          "cards": 2,
+          "row_id": "ROW-2026-0209"
+        }
+      ],
+      "states": {
+        "ARTIFACT_OPEN": 189,
+        "JUDGEMENT": 3,
+        "SUSPENDED": 28
+      }
+    },
+    {
+      "cards": 151,
+      "class_id": "proof.lean_s2",
+      "class_version": 1,
+      "distinct_rows": 151,
+      "distinct_tasks": 151,
+      "fiber_kernel_dim": 0,
+      "probe_enabled": true,
+      "probe_window": {
+        "capacity_deficit": 0,
+        "capacity_ok": true,
+        "open_distinct_task_ids": 147,
+        "required_W": 5,
+        "selected_count": 5,
+        "selected_task_ids": [
+          "EXT-FC-0077",
+          "EXT-OEIS-0006",
+          "EXT-FC-0048",
+          "EXT-FC-0018",
+          "EXT-FC-0098"
+        ],
+        "selection_rule": "sha256(task_id) ascending; unique task ids; closed/verified excluded"
+      },
+      "row_multiplicity_gt1": [],
+      "states": {
+        "ARTIFACT_OPEN": 51,
+        "ARTIFACT_STATED": 96,
+        "CLOSED": 4
+      }
+    },
+    {
+      "cards": 26,
+      "class_id": "proof.runnable_receipt",
+      "class_version": 1,
+      "distinct_rows": 26,
+      "distinct_tasks": 26,
+      "fiber_kernel_dim": 0,
+      "probe_enabled": false,
+      "row_multiplicity_gt1": [],
+      "states": {
+        "ARTIFACT_OPEN": 19,
+        "SUSPENDED": 7
+      }
+    },
+    {
+      "cards": 114,
+      "class_id": "proof.t2_draft",
+      "class_version": 1,
+      "distinct_rows": 114,
+      "distinct_tasks": 114,
+      "fiber_kernel_dim": 0,
+      "probe_enabled": false,
+      "row_multiplicity_gt1": [],
+      "states": {
+        "SUSPENDED": 113,
+        "VERIFIED": 1
+      }
+    }
+  ],
+  "definition": {
+    "distinct_rows": "row-incidence rank proxy, not a semantic independence proof",
+    "fiber_kernel_dim": "cards - distinct row_id within a class; duplicate slots on one row",
+    "mutates_credit": false,
+    "probe_window_capacity": "distinct open task ids available under the deterministic sha256(task_id) order"
+  },
+  "derived_only": true,
+  "schema": "aml-evidence-rank/v1",
+  "sources": {
+    "data/decay-classes.json": "1acd936fd4726a0e666737fd9882a3b0626dfa9a2b58b9f41023f17316653786",
+    "tasks.json": "08de770df9aef4351fe017360f99ddb728190cef4ff5f01e087557a1e7a4e3b6"
+  },
+  "summary": {
+    "assignment_mismatches": 0,
+    "cards": 511,
+    "class_versions": 4,
+    "distinct_rows_sum": 505,
+    "fiber_kernel_dim_total": 6,
+    "probe_classes": 1,
+    "probe_starved": 0
+  }
+}

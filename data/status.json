@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2026-12-31T13:51:45+08:00",
+ "generated_at": "2026-12-31T16:08:03+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -28,8 +28,8 @@
  "ci": {
   "backend_gate_named_steps": 59,
   "backend_gate_run_blocks": 59,
-  "all_workflows_named_steps": 113,
-  "all_workflows_run_blocks": 102,
+  "all_workflows_named_steps": 116,
+  "all_workflows_run_blocks": 105,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -39,6 +39,10 @@
    "backend-gate.yml": {
     "named_steps": 59,
     "run_blocks": 59
+   },
+   "cangzeng-diagnostics.yml": {
+    "named_steps": 3,
+    "run_blocks": 3
    },
    "channel-audit-check.yml": {
     "named_steps": 4,
@@ -115,8 +119,9 @@
    "aml-contribution-recognition/v1": 4,
    "aml-coverage-estimate/v1": 2,
    "aml-credit-batch-audit/v1": 1,
+   "aml-cross-ledger-obstruction/v1": 1,
    "aml-debt-knot-baseline/v1": 1,
-   "aml-decay-classes/v1": 2,
+   "aml-decay-classes/v1": 3,
    "aml-decay-events/v1": 2,
    "aml-decomposition-decision/v1": 2,
    "aml-decomposition-judge/v1": 2,
@@ -129,6 +134,7 @@
    "aml-dual-path-cases/v1": 1,
    "aml-dual-path-receipt/v1": 2,
    "aml-dual-path-registry/v1": 2,
+   "aml-evidence-rank/v1": 1,
    "aml-exam-seat-sla-snapshot/v1": 1,
    "aml-exam-seats-report/v1": 2,
    "aml-exception-snapshot-input/v1": 1,
@@ -146,6 +152,7 @@
    "aml-gate-correlation/v1": 2,
    "aml-gate-registry/v1": 1,
    "aml-gate-reliability/v1": 1,
+   "aml-gate-support-audit/v1": 1,
    "aml-governance-affected-rows/v1": 1,
    "aml-halting-certificates/v1": 2,
    "aml-judge-verdict-policy/v1": 2,
@@ -216,5 +223,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "b6609415330ecc236e732dac2889dc14d18134bdd0ffda686a2ce7c812efcc85"
+ "canonical_sha256": "e9eb3bfbe453dae37db0e6dcb58556e812249f2aec10d5ac874a227eaded9165"
 }
