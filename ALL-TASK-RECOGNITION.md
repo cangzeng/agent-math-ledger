@@ -10,7 +10,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 
 - Settled score remains **924.0** (unchanged).
 - Run-proof receipts recognized: **29** total — **28** exit-0, **1** failed record, **5** already settled via reproduction work credit, **23** exit-0 recognized here only.
-- Submission directories with origin: **20**; not yet on settled board: **3** (all recognition-only).
+- Submission directories with origin: **21**; not yet on settled board: **4** (all recognition-only).
 
 ## Task-family coverage
 
@@ -35,7 +35,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 
 | actor | settled total | closure rows | T2 drafts | work entries | recognition-only receipts | recognition-only submissions |
 |---|---:|---:|---:|---:|---:|---:|
-| `david8881818` | 390.0 | 39 | 2 | 22 | 0 | 0 |
+| `david8881818` | 390.0 | 39 | 2 | 22 | 0 | 1 |
 | `hong9great` | 230.0 | 0 | 9 | 17 | 0 | 0 |
 | `oliver6661818` | 120.0 | 1 | 3 | 23 | 0 | 0 |
 | `tinitbig` | 142.0 | 0 | 10 | 1 | 0 | 0 |
@@ -82,6 +82,7 @@ Settled credit remains `data/leaderboard.json` (`leaderboard/v1`): **total_score
 | directory | task_id | origin actor | status |
 |---|---|---|---|
 | `submissions/EXT-OEIS-0007` | `EXT-OEIS-0007` | unrecorded | recognized_uncredited |
+| `submissions/EXT-OEIS-0023` | `EXT-OEIS-0023` | `david8881818` | recognized_uncredited |
 | `submissions/ROW-2026-0018` | `ROW-2026-0018/T2-manifest` | unrecorded | recognized_uncredited |
 | `submissions/ROW-2026-0132` | `ROW-2026-0132/Pi-witness-jacobian` | unrecorded | recognized_uncredited |
 
