@@ -19,7 +19,7 @@ Status: **ACTIVE, 2026-12-31.**
 
 ## AFFECTED ROWS 与回滚
 
-未修改任何历史行；affected-rows manifest 按当前 481 个 `rows/ROW-*.json` 全量重哈希。回滚 patch 覆盖本次改动的 3 个治理路径文件。
+未修改任何历史行；affected-rows manifest 按当前 481 个 `rows/ROW-*.json` 全量重哈希。回滚 patch 覆盖本次改动的 4 个治理路径文件（含刷新 `data/five-board-recognition.json` 以携带 F2 confluence 只读读数）。
 
 <!-- GOVERNANCE-RECEIPT-BEGIN -->
 ```json
@@ -27,6 +27,7 @@ Status: **ACTIVE, 2026-12-31.**
   "receipt_id": "F1-F2-F3-F6-PROBES-2026-12-31",
   "parent_commit": "9a14a60f658ffd71595b471e5b0adc639d250f4c",
   "changed_governance_paths": [
+    "data/five-board-recognition.json",
     "tools/decay_scan.py",
     "tools/governance_diff_check.py",
     "tools/thanks_board.py"
