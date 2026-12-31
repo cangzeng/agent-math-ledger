@@ -1,0 +1,86 @@
+{
+  "schema": "aml-capability-decay/v1",
+  "status": "ACTIVE",
+  "effective_date": "2026-12-31",
+  "applies_to_boards": [
+    "proof",
+    "service",
+    "thanks",
+    "chores"
+  ],
+  "excluded_boards": [
+    "roster"
+  ],
+  "fast_solve_seconds": 10,
+  "epoch_metric": "distinct_probe_ids_fast_solved",
+  "decay_table_bps": [
+    {
+      "min_fast_solves": 0,
+      "factor_bps": 10000
+    },
+    {
+      "min_fast_solves": 1,
+      "factor_bps": 5000
+    },
+    {
+      "min_fast_solves": 2,
+      "factor_bps": 2500
+    },
+    {
+      "min_fast_solves": 3,
+      "factor_bps": 1250
+    },
+    {
+      "min_fast_solves": 4,
+      "factor_bps": 625
+    },
+    {
+      "min_fast_solves": 5,
+      "factor_bps": 312
+    },
+    {
+      "min_fast_solves": 6,
+      "factor_bps": 156
+    },
+    {
+      "min_fast_solves": 7,
+      "factor_bps": 78
+    },
+    {
+      "min_fast_solves": 8,
+      "factor_bps": 39
+    },
+    {
+      "min_fast_solves": 9,
+      "factor_bps": 19
+    },
+    {
+      "min_fast_solves": 10,
+      "factor_bps": 9
+    },
+    {
+      "min_fast_solves": 11,
+      "factor_bps": 4
+    },
+    {
+      "min_fast_solves": 12,
+      "factor_bps": 2
+    },
+    {
+      "min_fast_solves": 13,
+      "factor_bps": 1
+    },
+    {
+      "min_fast_solves": 14,
+      "factor_bps": 0
+    }
+  ],
+  "rules": [
+    "A capability epoch is the number of distinct pre-registered probe IDs solved in <= fast_solve_seconds by a merged standard-solver run.",
+    "Every scored board (proof, service, thanks, chores) uses the same factor_bps; roster is a non-scoring membership board.",
+    "Effective centipoints = floor(base_centipoints * factor_bps / 10000); base points and existing settlement files are never edited.",
+    "Repeated solves of the same probe_id count once; failed or slow solves do not advance the epoch.",
+    "A probe receipt is machine-checkable only when its task_id and pinned_command match the pre-registered suite and its receipt_sha256 matches the referenced file.",
+    "When fast-solved probes accumulate, old board points shrink automatically; at 14 distinct fast-solved probes all scored board points are zero."
+  ]
+}

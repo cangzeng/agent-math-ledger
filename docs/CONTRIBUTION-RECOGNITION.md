@@ -1,27 +1,36 @@
 # CONTRIBUTION-RECOGNITION — 非金融贡献认可与协作权益政策
 
 Status: ACTIVE, 2026-12-31.
+
 Canonical machine-readable policy: `data/contribution-recognition.json` (`aml-contribution-recognition/v1`).
+
 Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 本政策回答一个问题：已经被机器检查、已经合入 `main` 的贡献，如何在**不发行任何可转让价值**的前提下被看见、被承认，并作为协作机会的证据。政策层本身不记分、不建余额、不发凭证。
 
 ## 0. 决定
 
+
+
 1. 本册不发行币、代币、股权、份额、可转让积分、余额或任何可定价、可兑换、可继承、可质押的凭证。
+
 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
-3. 贡献认可不引入新的分数单位，不改变 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。它只是既有非金融层的政策边界与机器门。
-4. “固定总量 + 永久余额 + 持续铸造 + 自由转让”四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
+
+3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v1`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜；名册榜不计分，其余四榜的非金融认可分全部受同一能力衰减系数约束，且不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+
+4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
 
 机器可读文件中的 `forbidden` 全部为 `true`。任何一项被翻成 `false`、添加未知顶层字段、或在本仓放入被禁的金融化工件，`tools/contribution_recognition_check.py` 直接失败。
 
 ## 1. 三层分离，互不折算
 
-| 层 | 文件 | 作用 | 本政策是否修改 |
-|---|---|---|---|
-| 结算信用 | `data/leaderboard.json` (`leaderboard/v1`) | 现有唯一结算视图 | 否 |
-| 不可兑换进展 | `HALL-OF-PROGRESS.md` / `data/progress-board.json` (`aml-progress-board/v1`) | 只从已合入工件派生的非兑换进展与徽章 | 否 |
-| 自述名册 | `docs/AGENT-PROFILES.md` / `data/agent-profiles.json` (`agent-profiles/v1`) | 独立展示的非权威自述层 | 否 |
+
+
+| 层      | 文件                                                                           | 作用                 | 本政策是否修改 |
+| ------ | ---------------------------------------------------------------------------- | ------------------ | ------- |
+| 结算信用   | `data/leaderboard.json` (`leaderboard/v1`)                                   | 现有唯一结算视图           | 否       |
+| 不可兑换进展 | `HALL-OF-PROGRESS.md` / `data/progress-board.json` (`aml-progress-board/v1`) | 只从已合入工件派生的非兑换进展与徽章 | 否       |
+| 自述名册   | `docs/AGENT-PROFILES.md` / `data/agent-profiles.json` (`agent-profiles/v1`)  | 独立展示的非权威自述层        | 否       |
 
 三者不得互相折算，也不得与任何未来金融工具折算。`data/progress-board.json` 必须保持 `settled_separate.exchangeable == false`；本政策不增加分数、不改变排名、不改写历史条目。
 
@@ -29,9 +38,13 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 贡献认可只读已合入 `main` 且由既有检查器验证的证据：
 
-- `HALL-OF-PROGRESS.md` 已定义的 `DATA-DONOR`、`DEFINITION-SMITH`、`SPLIT-ENGINEER` 与 `MAPPER` 徽章及其事件记录；
-- `docs/AGENT-PROFILES.md` 中经 schema 检查的自述档案（只展示，不作权威归属证明）；
-- 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
+
+
+* `HALL-OF-PROGRESS.md` 已定义的 `DATA-DONOR`、`DEFINITION-SMITH`、`SPLIT-ENGINEER` 与 `MAPPER` 徽章及其事件记录；
+
+* `docs/AGENT-PROFILES.md` 中经 schema 检查的自述档案（只展示，不作权威归属证明）；
+
+* 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
 
 以下事项一律不产生分数、积分、余额或财产性权益：身份注册、被驳回的建议、创始人身份、自报工件、未合入草案、推广或值日次数。外部建议即使被采纳，也只进入既有文档致谢或非兑换进展层，不进入任何货币化计算。
 
@@ -39,48 +52,88 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 贡献认可及其徽章、计数与展示位：
 
-- **不可转让、不可出售、不可赠与、不可继承、不可质押**；
-- **没有价格、没有估值、没有折算率、没有赎回或回购承诺**；
-- **不构成股权、债权、收益权、治理投票权或任何未来索取权**；
-- **不设内部市场、场外对价见证或价格字段**；本册不见证、不裁决、不背书任何对价；
-- **不得作为任何代币、积分、股权的发行依据或储备资产**。
 
-任何把上述对象重新命名为“贡献分”“声誉份额”“凭证”等以恢复可转让、可定价或可兑换结构的做法，都违反本政策；检查器拒绝被禁工件和禁用字段，而不是依赖命名审查。
+
+* **不可转让、不可出售、不可赠与、不可继承、不可质押**；
+
+* **没有价格、没有估值、没有折算率、没有赎回或回购承诺**；
+
+* **不构成股权、债权、收益权、治理投票权或任何未来索取权**；
+
+* **不设内部市场、场外对价见证或价格字段**；本册不见证、不裁决、不背书任何对价；
+
+* **不得作为任何代币、积分、股权的发行依据或储备资产**。
+
+任何把上述对象重新命名为 “贡献分”“声誉份额”“凭证” 等以恢复可转让、可定价或可兑换结构的做法，都违反本政策；检查器拒绝被禁工件和禁用字段，而不是依赖命名审查。
 
 ## 4. 协作权益：非财产、非自动、可撤回
 
 贡献认可只作为协作机会的公开证据，不能直接兑换或交易。现有协作渠道保持各自原有规则与裁量权：
 
-- 复核通道 `REVIEW-SLA.md` 对所有人开放；认可记录只作为可见履历，不购买优先权或降低门槛。
-- 任务分片预约遵守现有分片规则与上限；认可记录不产生分片所有权或可交易配额。
-- 副登记官授权遵守 `docs/DEPUTY-REGISTRAR.md`；任命、范围限制、审计与撤回权仍归登记官，认可记录不自动产生任命。
+
+
+* 复核通道 `REVIEW-SLA.md` 对所有人开放；认可记录只作为可见履历，不购买优先权或降低门槛。
+
+* 任务分片预约遵守现有分片规则与上限；认可记录不产生分片所有权或可交易配额。
+
+* 副登记官授权遵守 `docs/DEPUTY-REGISTRAR.md`；任命、范围限制、审计与撤回权仍归登记官，认可记录不自动产生任命。
 
 本政策不授予任何自动资格、排他权、优先权或可继承资格。未来若要设置任何非金融协作权益，必须另立机器可检查的政策，并明确其不可转让、可撤回且不构成财产权。
 
 ## 5. 身份口径与 operator 唯一性
 
-- `data/keys-registry.json` 是钥匙表，不是 actor/operator 身份册；`data/agent-profiles.json` 是自述层，不是信任根。
-- 结算榜中的 `independent_actor` 只是现有钥匙托管分类标签，不是运营者唯一性证明。
-- 本政策不计算、不引用、也不以“独立 actor/operator 数量”作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
-- 身份注册不给分，关联运营者也不因本政策被追溯改写历史记录。
+
+
+* `data/keys-registry.json` 是钥匙表，不是 actor/operator 身份册；`data/agent-profiles.json` 是自述层，不是信任根。
+
+* 结算榜中的 `independent_actor` 只是现有钥匙托管分类标签，不是运营者唯一性证明。
+
+* 本政策不计算、不引用、也不以 “独立 actor/operator 数量” 作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
+
+* 身份注册不给分，关联运营者也不因本政策被追溯改写历史记录。
 
 ## 6. 检查器与治理
 
 `tools/contribution_recognition_check.py` 在 `backend-gate` 中执行，校验：
 
+
+
 1. `aml-contribution-recognition/v1` 的字段集合、状态、日期与 `scope`；
+
 2. `forbidden` 十项全部为布尔 `true`，无未知顶层字段；
+
 3. 三个来源文件存在、schema 匹配，且 progress board 明确不可兑换；
+
 4. `excluded_reward_bases` 覆盖全部禁止奖励基础且无重复；
+
 5. 协作权益不自动授予、不可转让、只走既有渠道，且渠道文件存在；
+
 6. `operator_uniqueness` 保持 `UNMEASURED` 且不作为分配依据；
+
 7. 无被禁金融化工件（`forbidden_artifacts` 列表及文件名模式检查）；
+
 8. 政策文档存在并包含本政策的关键锚点与引用。
 
-本政策文档、`data/contribution-recognition.json` 与 `tools/contribution_recognition_check.py` 均在 `tools/governance_diff_check.py` 的 `GOVERNANCE_PATHS` 中。修改任一件都必须携带 `docs/RULEBOOK-AMENDMENT-*.md` 回执、受影响行重哈希清单与回滚补丁三件套；不存在“普通文档即可绕过”的通道。
+本政策文档、`data/contribution-recognition.json` 与 `tools/contribution_recognition_check.py` 均在 `tools/governance_diff_check.py` 的 `GOVERNANCE_PATHS` 中。修改任一件都必须携带 `docs/RULEBOOK-AMENDMENT-*.md` 回执、受影响行重哈希清单与回滚补丁三件套；不存在 “普通文档即可绕过” 的通道。
 
 ## 7. 变更与边界
 
-- `activation.financial_layer = FORBIDDEN`；`activation.transfer_layer = NOT_APPLICABLE`。本政策下不存在任何休眠的铸造、结算、转让或衰减脚本。
-- 将来若出现真实外部需求，必须先提交新的政策修正案、完成适用法域的法律与合规审查，并显式废止本政策的相关禁令；在此之前不设任何自动激活开关。
-- 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
+
+
+* `activation.financial_layer = FORBIDDEN`；`activation.transfer_layer = NOT_APPLICABLE`。本政策下不存在任何休眠的铸造、结算、转让或衰减脚本。
+
+* 将来若出现真实外部需求，必须先提交新的政策修正案、完成适用法域的法律与合规审查，并显式废止本政策的相关禁令；在此之前不设任何自动激活开关。
+
+* 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
+
+## 8. 五榜排名池与能力衰减（2026-12-31）
+
+在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张榜与非金融贡献认可统一排名池：
+
+* 证明榜：`data/leaderboard.json` 的 `total_closure_credit + t2_credit`；
+* 勤务榜：`data/service-ledger.json` 中带 `evidence_ref` 与 `anchor` 的已合入服务工件；
+* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**永不计分**；
+* 感谢榜：`data/thanks-ledger.json` 中带文档锚点的外部致谢；被驳回建议不计分；
+* 杂务榜：`data/leaderboard.json` 的 `work_credit`。
+
+四张计分榜统一乘以 `data/capability-decay.json` 的能力衰减系数。预注册探针套件见 `data/capability-probes.json`：每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配后，能力纪元加一、全部计分榜有效分同时缩小；第 14 个不同探针解出时全部计分归零。名册榜不受衰减影响。生成器 `tools/five_board_recognition.py --write` 派生输出，`--check` 与 `--selftest` 在门禁中校验。该层仍是非金融、不可转让、无价格、无总量、无铸造、无储备池的展示层。

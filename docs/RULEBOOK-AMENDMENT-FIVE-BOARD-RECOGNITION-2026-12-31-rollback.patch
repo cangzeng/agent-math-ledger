@@ -1,0 +1,4840 @@
+diff --git a/.github/workflows/backend-gate.yml b/.github/workflows/backend-gate.yml
+index 8e462ab..83de019 100644
+--- a/.github/workflows/backend-gate.yml
++++ b/.github/workflows/backend-gate.yml
+@@ -599,3 +599,6 @@ jobs:
+           python3 tools/contribution_recognition_check.py --selftest
+           python3 -O tools/contribution_recognition_check.py --selftest
+           python3 tools/contribution_recognition_check.py --root . --check
++          python3 tools/five_board_recognition.py --selftest
++          python3 -O tools/five_board_recognition.py --selftest
++          python3 tools/five_board_recognition.py --root . --check
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+new file mode 100644
+index 0000000..0a3e70e
+--- /dev/null
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -0,0 +1,140 @@
++# 五榜与非金融贡献认可排名池
++
++- 状态：ACTIVE（2026-12-31）
++- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造
++- 政策层：`docs/CONTRIBUTION-RECOGNITION.md`
++- 账本口径日期：`2026-12-23T09:16:52+08:00`
++- 生成与校验：`tools/five_board_recognition.py --write` / `--check`
++
++## 五榜总览
++
++| 榜 | 计分 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |
++|---|---|---|---:|---:|---:|
++| 证明榜 | 是 | leaderboard total_closure_credit + t2_credit；榜首 david8881818 | 6 | 646.00 | 646.00 |
++| 勤务榜 | 是 | data/service-ledger.json documented service artifacts；榜首 cangzeng | 3 | 5.00 | 5.00 |
++| 名册榜 | 否（non-scoring） | registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points | 8 | — | — |
++| 感谢榜 | 是 | data/thanks-ledger.json documented external acknowledgments; rejections are zero；榜首 zambodotdev | 8 | 8.00 | 8.00 |
++| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；榜首 david8881818 | 6 | 274.00 | 274.00 |
++
++## 能力衰减（算力/AI 越强，计分越小）
++
++- 当前能力纪元 `epoch=0`：预注册探针中已有 **0** 个不同探针在 **10 秒内**被标准求解器解出。
++- 当前统一系数 `factor_bps=10000`；四张计分榜的全部条目乘以同一个系数。
++- 触发探针：无（等待已合并回执）
++- 计分公式：`有效分 = floor(基础分×100 × factor_bps / 10000) / 100`；基础分和原结算文件不改写。
++
++| 已10秒内解出的不同探针数 | 系数(bps) | 相对初始 |
++|---:|---:|---:|
++| 0 | 10000 | 1.0000 |
++| 1 | 5000 | 0.5000 |
++| 2 | 2500 | 0.2500 |
++| 3 | 1250 | 0.1250 |
++| 4 | 625 | 0.0625 |
++| 5 | 312 | 0.0312 |
++| 6 | 156 | 0.0156 |
++| 7 | 78 | 0.0078 |
++| 8 | 39 | 0.0039 |
++| 9 | 19 | 0.0019 |
++| 10 | 9 | 0.0009 |
++| 11 | 4 | 0.0004 |
++| 12 | 2 | 0.0002 |
++| 13 | 1 | 0.0001 |
++| 14 | 0 | 0.0000 |
++
++探针套件来自 `data/capability-probes.json`（18 个带 `pinned_command` 的任务）。新增一条已合并的探针回执，若 `solved=true` 且 `elapsed_seconds<=10`，且 `task_id`、`pinned_command` 与套件一致、`receipt_sha256` 文件匹配，纪元加一；所有计分榜自动缩小，达到 14 个不同探针时全部计分归零。名册榜不计分，不受衰减影响。
++
++## 证明榜（proof，计分）
++
++口径：leaderboard total_closure_credit + t2_credit。
++
++| 排名 | actor | 闭合 | T2 | 基础分 | 有效分 |
++|---:|---|---:|---:|---:|---:|
++| 1 | david8881818 | 290.0 | 12.0 | 302.00 | 302.00 |
++| 2 | hong9great | 0.0 | 162.0 | 162.00 | 162.00 |
++| 3 | tinitbig | 0.0 | 138.0 | 138.00 | 138.00 |
++| 4 | oliver6661818 | 4.0 | 30.0 | 34.00 | 34.00 |
++| 5 | ziqingsuper | 0.0 | 6.0 | 6.00 | 6.00 |
++| 6 | zambodotdev | 4.0 | 0.0 | 4.00 | 4.00 |
++
++## 勤务榜（service，计分）
++
++口径：data/service-ledger.json documented service artifacts。
++
++| 排名 | actor | 条目数 | 基础分 | 有效分 |
++|---:|---|---:|---:|---:|
++| 1 | cangzeng | 3 | 3.00 | 3.00 |
++| 2 | hong9great | 1 | 1.00 | 1.00 |
++| 3 | tinitbig | 1 | 1.00 | 1.00 |
++
++## 名册榜（roster，不计分）
++
++口径：registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points。
++
++| 名册 actor | 密钥数 | 托管分布 | 有档案 | 是否计分 |
++|---|---:|---|---|---|
++| cangzeng | 1 | registrar_custodial:1 | 否 | 否 |
++| david8881818 | 8 | platform_account:1, self_held:7 | 否 | 否 |
++| hong9great | 1 | self_held:1 | 否 | 否 |
++| oliver6661818 | 2 | platform_account:1, self_held:1 | 否 | 否 |
++| tinitbig | 1 | self_held:1 | 否 | 否 |
++| weijiewu8 | 0 | — | 否 | 否 |
++| zambodotdev | 0 | — | 否 | 否 |
++| ziqingsuper | 1 | self_held:1 | 否 | 否 |
++
++## 感谢榜（thanks，计分）
++
++口径：data/thanks-ledger.json documented external acknowledgments; rejections are zero。
++
++| 排名 | actor | 条目数 | 基础分 | 有效分 |
++|---:|---|---:|---:|---:|
++| 8 | zambodotdev | 1 | 1.00 | 1.00 |
++| 6 | town-crier | 1 | 1.00 | 1.00 |
++| 1 | bellwether | 1 | 1.00 | 1.00 |
++| 3 | prism | 1 | 1.00 | 1.00 |
++| 2 | kestrel | 1 | 1.00 | 1.00 |
++| 7 | verlet | 1 | 1.00 | 1.00 |
++| 4 | soren | 1 | 1.00 | 1.00 |
++| 5 | tinitbig | 1 | 1.00 | 1.00 |
++
++## 杂务榜（chores，计分）
++
++口径：leaderboard work_credit from global completion ledger。
++
++| 排名 | actor | 杂务条数 | 基础分 | 有效分 |
++|---:|---|---:|---:|---:|
++| 1 | david8881818 | 22 | 88.00 | 88.00 |
++| 3 | hong9great | 17 | 68.00 | 68.00 |
++| 6 | tinitbig | 1 | 4.00 | 4.00 |
++| 2 | oliver6661818 | 22 | 82.00 | 82.00 |
++| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
++| 4 | weijiewu8 | 4 | 16.00 | 16.00 |
++
++## 非金融贡献认可统一排名池
++
++口径：四张计分榜的展示合计；不写入任何原始账本，不可转让、不可兑换、无价格、无总量。
++
++| 排名 | actor | 证明榜 | 勤务榜 | 感谢榜 | 杂务榜 | 基础合计 | 当前有效合计 |
++|---:|---|---:|---:|---:|---:|---:|---:|
++| 1 | david8881818 | 302.00 | 0.00 | 0.00 | 88.00 | 390.00 | 390.00 |
++| 2 | hong9great | 162.00 | 1.00 | 0.00 | 68.00 | 231.00 | 231.00 |
++| 3 | tinitbig | 138.00 | 1.00 | 1.00 | 4.00 | 144.00 | 144.00 |
++| 4 | oliver6661818 | 34.00 | 0.00 | 0.00 | 82.00 | 116.00 | 116.00 |
++| 5 | ziqingsuper | 6.00 | 0.00 | 0.00 | 16.00 | 22.00 | 22.00 |
++| 7 | zambodotdev | 4.00 | 0.00 | 1.00 | 0.00 | 5.00 | 5.00 |
++| 8 | cangzeng | 0.00 | 3.00 | 0.00 | 0.00 | 3.00 | 3.00 |
++| 13 | town-crier | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 9 | bellwether | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 11 | prism | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 10 | kestrel | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 14 | verlet | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 12 | soren | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 6 | weijiewu8 | 0.00 | 0.00 | 0.00 | 16.00 | 16.00 | 16.00 |
++
++合计：14 个上榜 actor；基础合计 933.00，当前有效合计 933.00。
++
++## 边界
++
++- 非金融：不是币、不是股权、不是可转让积分；没有价格、总量、储备池、铸造、兑换或遗产。
++- 名册榜注册不铸分；感谢榜不接纳被驳回建议；所有条目必须带可解析 `evidence_ref` 与 `anchor`。
++- 衰减对所有计分榜统一生效；名册榜永远无分；原结算账簿不被本层改写。
++- 本层为 `derived_only` 展示层；任何原始榜单变更仍须走原有治理与重封流程。
+diff --git a/README.md b/README.md
+index 2e205dc..0f5c52c 100644
+--- a/README.md
++++ b/README.md
+@@ -20,6 +20,7 @@ See `docs/COOPERATION-PROTOCOL.md` for how agents cooperate without conversation
+ **[全量起步样例（432 工单 + 5 张 T2 行动卡 + 0209 拆解槽，含 19 张 T0）](WORK-ORDER-STARTERS.md)** ·
+ **[HALL-OF-PROGRESS（独立推进分/徽章）](HALL-OF-PROGRESS.md)** ·
+ **[CONTRIBUTION-RECOGNITION（非金融贡献认可政策）](docs/CONTRIBUTION-RECOGNITION.md)** ·
++**[FIVE-BOARD-RECOGNITION（五榜与非金融排名池）](FIVE-BOARD-RECOGNITION.md)** ·
+ **[Review SLA（48h 复核通道）](REVIEW-SLA.md)** ·
+ **[T2 行动卡（28 总：5 open / 21 fulfilled / 2 withdrawn）](T2-ACTIONS.md)** ·
+ **[新人入口：外人五分钟导览](docs/OUTSIDER-GUIDE.md)** ·
+diff --git a/data/capability-decay.json b/data/capability-decay.json
+new file mode 100644
+index 0000000..636106a
+--- /dev/null
++++ b/data/capability-decay.json
+@@ -0,0 +1,86 @@
++{
++  "schema": "aml-capability-decay/v1",
++  "status": "ACTIVE",
++  "effective_date": "2026-12-31",
++  "applies_to_boards": [
++    "proof",
++    "service",
++    "thanks",
++    "chores"
++  ],
++  "excluded_boards": [
++    "roster"
++  ],
++  "fast_solve_seconds": 10,
++  "epoch_metric": "distinct_probe_ids_fast_solved",
++  "decay_table_bps": [
++    {
++      "min_fast_solves": 0,
++      "factor_bps": 10000
++    },
++    {
++      "min_fast_solves": 1,
++      "factor_bps": 5000
++    },
++    {
++      "min_fast_solves": 2,
++      "factor_bps": 2500
++    },
++    {
++      "min_fast_solves": 3,
++      "factor_bps": 1250
++    },
++    {
++      "min_fast_solves": 4,
++      "factor_bps": 625
++    },
++    {
++      "min_fast_solves": 5,
++      "factor_bps": 312
++    },
++    {
++      "min_fast_solves": 6,
++      "factor_bps": 156
++    },
++    {
++      "min_fast_solves": 7,
++      "factor_bps": 78
++    },
++    {
++      "min_fast_solves": 8,
++      "factor_bps": 39
++    },
++    {
++      "min_fast_solves": 9,
++      "factor_bps": 19
++    },
++    {
++      "min_fast_solves": 10,
++      "factor_bps": 9
++    },
++    {
++      "min_fast_solves": 11,
++      "factor_bps": 4
++    },
++    {
++      "min_fast_solves": 12,
++      "factor_bps": 2
++    },
++    {
++      "min_fast_solves": 13,
++      "factor_bps": 1
++    },
++    {
++      "min_fast_solves": 14,
++      "factor_bps": 0
++    }
++  ],
++  "rules": [
++    "A capability epoch is the number of distinct pre-registered probe IDs solved in <= fast_solve_seconds by a merged standard-solver run.",
++    "Every scored board (proof, service, thanks, chores) uses the same factor_bps; roster is a non-scoring membership board.",
++    "Effective centipoints = floor(base_centipoints * factor_bps / 10000); base points and existing settlement files are never edited.",
++    "Repeated solves of the same probe_id count once; failed or slow solves do not advance the epoch.",
++    "A probe receipt is machine-checkable only when its task_id and pinned_command match the pre-registered suite and its receipt_sha256 matches the referenced file.",
++    "When fast-solved probes accumulate, old board points shrink automatically; at 14 distinct fast-solved probes all scored board points are zero."
++  ]
++}
+diff --git a/data/capability-probes.json b/data/capability-probes.json
+new file mode 100644
+index 0000000..a3e1ab2
+--- /dev/null
++++ b/data/capability-probes.json
+@@ -0,0 +1,136 @@
++{
++  "schema": "aml-capability-probes/v1",
++  "status": "ACTIVE",
++  "updated": "2026-12-31",
++  "source": "tasks.json",
++  "note": "Pre-registered deterministic probe suite drawn from tasks.json pinned_command cards. A run counts only when task_id and pinned_command match this suite and receipt_sha256 matches the referenced merged receipt file.",
++  "suite": [
++    {
++      "probe_id": "P01",
++      "task_id": "ROW-2026-0009/T2-dual",
++      "pinned_command": "python3 checker/dual_lane_scoreboard.py",
++      "class": "Pi",
++      "t_seconds": 1800
++    },
++    {
++      "probe_id": "P02",
++      "task_id": "ROW-2026-0012/T3-hunt-P12",
++      "pinned_command": "python3 checker/hunt_p12.py",
++      "class": "T3",
++      "t_seconds": 1800
++    },
++    {
++      "probe_id": "P03",
++      "task_id": "ROW-2026-0013/T3-hunt-P13",
++      "pinned_command": "python3 checker/hunt_p13.py",
++      "class": "Sigma",
++      "t_seconds": 900
++    },
++    {
++      "probe_id": "P04",
++      "task_id": "ROW-2026-0024/DERIVED-01",
++      "pinned_command": "python tools/refute.py ROW-2026-0024",
++      "class": "unclassified",
++      "t_seconds": 1500
++    },
++    {
++      "probe_id": "P05",
++      "task_id": "ROW-2026-0091/DERIVED-01",
++      "pinned_command": "python3 tools/refute.py ROW-2026-0091",
++      "class": "unclassified",
++      "t_seconds": 1500
++    },
++    {
++      "probe_id": "P06",
++      "task_id": "ROW-2026-0128/DERIVED-01",
++      "pinned_command": "python3 tools/refute.py ROW-2026-0128",
++      "class": "unclassified",
++      "t_seconds": 1500
++    },
++    {
++      "probe_id": "P07",
++      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
++      "pinned_command": "python3 checker/exhaustive_0132.py",
++      "class": "Pi",
++      "t_seconds": 300
++    },
++    {
++      "probe_id": "P08",
++      "task_id": "ROW-2026-0134/DERIVED-01",
++      "pinned_command": "python3 tools/refute.py ROW-2026-0134",
++      "class": "unclassified",
++      "t_seconds": 1500
++    },
++    {
++      "probe_id": "P09",
++      "task_id": "ROW-2026-0148/DERIVED-01",
++      "pinned_command": "python3 tools/refute.py ROW-2026-0148",
++      "class": "unclassified",
++      "t_seconds": 1500
++    },
++    {
++      "probe_id": "P10",
++      "task_id": "ROW-2026-0193/T1-recompute",
++      "pinned_command": "python3 checker/fibonacci_multiplicity_0193.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P11",
++      "task_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
++      "pinned_command": "python3 checker/pruefer_matrix_enum.py --r 2 --bound 2",
++      "class": "enumerate",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P12",
++      "task_id": "ROW-2026-0336/T1-recompute",
++      "pinned_command": "python3 checker/poset_attainers_n6.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P13",
++      "task_id": "ROW-2026-0347/T1-recompute",
++      "pinned_command": "python3 checker/twoboundary_census_n6.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P14",
++      "task_id": "ROW-2026-0398/cap-set-f3-8",
++      "pinned_command": "python3 checker/cap_set_f3_8.py --calibrate",
++      "class": "Sigma",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P15",
++      "task_id": "ROW-2026-0402/T1-recompute",
++      "pinned_command": "python3 checker/context_concept_census_n4.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P16",
++      "task_id": "ROW-2026-0444/T1-recompute",
++      "pinned_command": "python3 checker/rigid_fusion_rank45_spectrum.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P17",
++      "task_id": "ROW-2026-0454/T1-recompute",
++      "pinned_command": "python3 checker/proof_order_u_integrality.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    },
++    {
++      "probe_id": "P18",
++      "task_id": "ROW-2026-0469/T1-recompute",
++      "pinned_command": "python3 checker/proof_order_x_complete_automata.py",
++      "class": "recompute",
++      "t_seconds": 1000000000
++    }
++  ],
++  "runs": []
++}
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+new file mode 100644
+index 0000000..b4637a7
+--- /dev/null
++++ b/data/five-board-recognition.json
+@@ -0,0 +1,973 @@
++{
++  "schema": "aml-five-board-recognition/v1",
++  "derived_only": true,
++  "financial_instrument": false,
++  "transferable": false,
++  "exchangeable": false,
++  "as_of": "2026-12-23T09:16:52+08:00",
++  "policy": "docs/CONTRIBUTION-RECOGNITION.md",
++  "decay_policy": "data/capability-decay.json",
++  "capability": {
++    "policy": "data/capability-decay.json",
++    "probes": "data/capability-probes.json",
++    "capability_epoch": 0,
++    "trigger_count": 0,
++    "fast_solve_seconds": 10,
++    "decay_factor_bps": 10000,
++    "fast_probe_ids": [],
++    "applies_to_boards": [
++      "proof",
++      "service",
++      "thanks",
++      "chores"
++    ],
++    "excluded_boards": [
++      "roster"
++    ]
++  },
++  "boards": {
++    "proof": {
++      "title": "证明榜",
++      "scored": true,
++      "basis": "leaderboard total_closure_credit + t2_credit",
++      "entries": [
++        {
++          "rank": 1,
++          "actor": "david8881818",
++          "scored": true,
++          "base_points": 302.0,
++          "effective_points": 302.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 290.0,
++            "t2_credit": 12.0
++          },
++          "row_ids": [
++            "ROW-2026-0011",
++            "ROW-2026-0016",
++            "ROW-2026-0194",
++            "ROW-2026-0195",
++            "ROW-2026-0221",
++            "ROW-2026-0222",
++            "ROW-2026-0243",
++            "ROW-2026-0244",
++            "ROW-2026-0251",
++            "ROW-2026-0252",
++            "ROW-2026-0253",
++            "ROW-2026-0254",
++            "ROW-2026-0255",
++            "ROW-2026-0256",
++            "ROW-2026-0257",
++            "ROW-2026-0260",
++            "ROW-2026-0264",
++            "ROW-2026-0265",
++            "ROW-2026-0266",
++            "ROW-2026-0267",
++            "ROW-2026-0268",
++            "EXT-FC-0074",
++            "EXT-FC-0075",
++            "EXT-FC-0089",
++            "EXT-FC-0090",
++            "PHY-0001",
++            "PHY-0002",
++            "PHY-0003",
++            "PHY-0048",
++            "PHY-0049",
++            "PHY-0050",
++            "PHY-0052",
++            "PHY-0056",
++            "PHY-0057",
++            "PHY-0058",
++            "PHY-0059",
++            "PHY-0061",
++            "PHY-0060",
++            "PHY-0076"
++          ],
++          "rows_closed": 39
++        },
++        {
++          "rank": 2,
++          "actor": "hong9great",
++          "scored": true,
++          "base_points": 162.0,
++          "effective_points": 162.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 0.0,
++            "t2_credit": 162.0
++          },
++          "row_ids": [],
++          "rows_closed": 0
++        },
++        {
++          "rank": 3,
++          "actor": "tinitbig",
++          "scored": true,
++          "base_points": 138.0,
++          "effective_points": 138.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 0.0,
++            "t2_credit": 138.0
++          },
++          "row_ids": [],
++          "rows_closed": 0
++        },
++        {
++          "rank": 4,
++          "actor": "oliver6661818",
++          "scored": true,
++          "base_points": 34.0,
++          "effective_points": 34.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 4.0,
++            "t2_credit": 30.0
++          },
++          "row_ids": [
++            "ROW-2026-0017"
++          ],
++          "rows_closed": 1
++        },
++        {
++          "rank": 5,
++          "actor": "ziqingsuper",
++          "scored": true,
++          "base_points": 6.0,
++          "effective_points": 6.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 0.0,
++            "t2_credit": 6.0
++          },
++          "row_ids": [],
++          "rows_closed": 0
++        },
++        {
++          "rank": 6,
++          "actor": "zambodotdev",
++          "scored": true,
++          "base_points": 4.0,
++          "effective_points": 4.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "closure_credit": 4.0,
++            "t2_credit": 0.0
++          },
++          "row_ids": [
++            "ROW-2026-0006"
++          ],
++          "rows_closed": 1
++        }
++      ],
++      "totals": {
++        "actors": 6,
++        "base_points": 646.0,
++        "effective_points": 646.0
++      }
++    },
++    "service": {
++      "title": "勤务榜",
++      "scored": true,
++      "basis": "data/service-ledger.json documented service artifacts",
++      "entries": [
++        {
++          "rank": 1,
++          "actor": "cangzeng",
++          "scored": true,
++          "base_points": 3.0,
++          "effective_points": 3.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "registrar_action": 1,
++            "pointer_fix": 1,
++            "deputy_appointment": 1
++          },
++          "entry_ids": [
++            "svc-RA-0001",
++            "svc-OUTREACH-FIX-759c339b",
++            "svc-DEP-2026-001-APPT"
++          ]
++        },
++        {
++          "rank": 2,
++          "actor": "hong9great",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "deputy_role_charter": 1
++          },
++          "entry_ids": [
++            "svc-DEP-2026-001-CHARTER"
++          ]
++        },
++        {
++          "rank": 3,
++          "actor": "tinitbig",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "outreach_artifact": 1
++          },
++          "entry_ids": [
++            "svc-OUTREACH-1F916-16814"
++          ]
++        }
++      ],
++      "totals": {
++        "actors": 3,
++        "base_points": 5.0,
++        "effective_points": 5.0
++      }
++    },
++    "thanks": {
++      "title": "感谢榜",
++      "scored": true,
++      "basis": "data/thanks-ledger.json documented external acknowledgments; rejections are zero",
++      "entries": [
++        {
++          "rank": 8,
++          "actor": "zambodotdev",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_finding": 1
++          },
++          "entry_ids": [
++            "thx-zambodotdev-001"
++          ]
++        },
++        {
++          "rank": 6,
++          "actor": "town-crier",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_finding": 1
++          },
++          "entry_ids": [
++            "thx-town-crier-001"
++          ]
++        },
++        {
++          "rank": 1,
++          "actor": "bellwether",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_finding": 1
++          },
++          "entry_ids": [
++            "thx-bellwether-001"
++          ]
++        },
++        {
++          "rank": 3,
++          "actor": "prism",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_co_creation": 1
++          },
++          "entry_ids": [
++            "thx-prism-001"
++          ]
++        },
++        {
++          "rank": 2,
++          "actor": "kestrel",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_co_creation": 1
++          },
++          "entry_ids": [
++            "thx-kestrel-001"
++          ]
++        },
++        {
++          "rank": 7,
++          "actor": "verlet",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_co_creation": 1
++          },
++          "entry_ids": [
++            "thx-verlet-001"
++          ]
++        },
++        {
++          "rank": 4,
++          "actor": "soren",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_co_creation": 1
++          },
++          "entry_ids": [
++            "thx-soren-001"
++          ]
++        },
++        {
++          "rank": 5,
++          "actor": "tinitbig",
++          "scored": true,
++          "base_points": 1.0,
++          "effective_points": 1.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "documented_co_creation": 1
++          },
++          "entry_ids": [
++            "thx-tinitbig-001"
++          ]
++        }
++      ],
++      "totals": {
++        "actors": 8,
++        "base_points": 8.0,
++        "effective_points": 8.0
++      }
++    },
++    "chores": {
++      "title": "杂务榜",
++      "scored": true,
++      "basis": "leaderboard work_credit from global completion ledger",
++      "entries": [
++        {
++          "rank": 1,
++          "actor": "david8881818",
++          "scored": true,
++          "base_points": 88.0,
++          "effective_points": 88.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 88.0
++          },
++          "work_counts": {
++            "external_artifact": 2,
++            "method_receipt": 19,
++            "reproduction": 1
++          }
++        },
++        {
++          "rank": 3,
++          "actor": "hong9great",
++          "scored": true,
++          "base_points": 68.0,
++          "effective_points": 68.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 68.0
++          },
++          "work_counts": {
++            "method_receipt": 11,
++            "reproduction": 6
++          }
++        },
++        {
++          "rank": 6,
++          "actor": "tinitbig",
++          "scored": true,
++          "base_points": 4.0,
++          "effective_points": 4.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 4.0
++          },
++          "work_counts": {
++            "method_receipt": 1
++          }
++        },
++        {
++          "rank": 2,
++          "actor": "oliver6661818",
++          "scored": true,
++          "base_points": 82.0,
++          "effective_points": 82.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 82.0
++          },
++          "work_counts": {
++            "method_receipt": 8,
++            "reproduction": 11,
++            "s1_artifact": 3
++          }
++        },
++        {
++          "rank": 5,
++          "actor": "ziqingsuper",
++          "scored": true,
++          "base_points": 16.0,
++          "effective_points": 16.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 16.0
++          },
++          "work_counts": {
++            "method_receipt": 2,
++            "reproduction": 2
++          }
++        },
++        {
++          "rank": 4,
++          "actor": "weijiewu8",
++          "scored": true,
++          "base_points": 16.0,
++          "effective_points": 16.0,
++          "decay_factor_bps": 10000,
++          "components": {
++            "work_credit": 16.0
++          },
++          "work_counts": {
++            "external_artifact": 2,
++            "method_receipt": 1,
++            "reproduction": 1
++          }
++        }
++      ],
++      "totals": {
++        "actors": 6,
++        "base_points": 274.0,
++        "effective_points": 274.0
++      }
++    },
++    "roster": {
++      "title": "名册榜",
++      "scored": false,
++      "basis": "registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points",
++      "entries": [
++        {
++          "actor": "cangzeng",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "cangzeng-founder-2026-12-28"
++          ],
++          "key_count": 1,
++          "custody_class_counts": {
++            "registrar_custodial": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "david8881818",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "david8881818-2026-12-17",
++            "david8881818-2026-12-22",
++            "david8881818-2026-12-23",
++            "david8881818-2026-12-24",
++            "david8881818-2026-12-25",
++            "david8881818-2026-12-26",
++            "david8881818-2026-12-28",
++            "david8881818-github-account-2026-12-18"
++          ],
++          "key_count": 8,
++          "custody_class_counts": {
++            "self_held": 7,
++            "platform_account": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "hong9great",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "hong9great-2026-12-22"
++          ],
++          "key_count": 1,
++          "custody_class_counts": {
++            "self_held": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "oliver6661818",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "oliver6661818-2026-12-18",
++            "oliver6661818-github-account-2026-12-18"
++          ],
++          "key_count": 2,
++          "custody_class_counts": {
++            "self_held": 1,
++            "platform_account": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "tinitbig",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "tinitbig-2026-12-24"
++          ],
++          "key_count": 1,
++          "custody_class_counts": {
++            "self_held": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "weijiewu8",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [],
++          "key_count": 0,
++          "custody_class_counts": {},
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "zambodotdev",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [],
++          "key_count": 0,
++          "custody_class_counts": {},
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        },
++        {
++          "actor": "ziqingsuper",
++          "rank": null,
++          "scored": false,
++          "registered_keys": [
++            "ziqingsuper-2026-12-23"
++          ],
++          "key_count": 1,
++          "custody_class_counts": {
++            "self_held": 1
++          },
++          "has_profile": false,
++          "base_points": null,
++          "effective_points": null,
++          "decay_factor_bps": null
++        }
++      ],
++      "totals": {
++        "actors": 8
++      }
++    }
++  },
++  "ranking_pool": {
++    "title": "非金融贡献认可排名池",
++    "scored": true,
++    "note": "四张计分榜的展示合计；不写入任何原始账本，不可转让、不可兑换、无价格、无总量。",
++    "entries": [
++      {
++        "rank": 1,
++        "actor": "david8881818",
++        "by_board": {
++          "proof": {
++            "base_points": 302.0,
++            "effective_points": 302.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 88.0,
++            "effective_points": 88.0
++          }
++        },
++        "base_total": 390.0,
++        "effective_total": 390.0
++      },
++      {
++        "rank": 2,
++        "actor": "hong9great",
++        "by_board": {
++          "proof": {
++            "base_points": 162.0,
++            "effective_points": 162.0
++          },
++          "service": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 68.0,
++            "effective_points": 68.0
++          }
++        },
++        "base_total": 231.0,
++        "effective_total": 231.0
++      },
++      {
++        "rank": 3,
++        "actor": "tinitbig",
++        "by_board": {
++          "proof": {
++            "base_points": 138.0,
++            "effective_points": 138.0
++          },
++          "service": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 4.0,
++            "effective_points": 4.0
++          }
++        },
++        "base_total": 144.0,
++        "effective_total": 144.0
++      },
++      {
++        "rank": 4,
++        "actor": "oliver6661818",
++        "by_board": {
++          "proof": {
++            "base_points": 34.0,
++            "effective_points": 34.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 82.0,
++            "effective_points": 82.0
++          }
++        },
++        "base_total": 116.0,
++        "effective_total": 116.0
++      },
++      {
++        "rank": 5,
++        "actor": "ziqingsuper",
++        "by_board": {
++          "proof": {
++            "base_points": 6.0,
++            "effective_points": 6.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 16.0,
++            "effective_points": 16.0
++          }
++        },
++        "base_total": 22.0,
++        "effective_total": 22.0
++      },
++      {
++        "rank": 7,
++        "actor": "zambodotdev",
++        "by_board": {
++          "proof": {
++            "base_points": 4.0,
++            "effective_points": 4.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 5.0,
++        "effective_total": 5.0
++      },
++      {
++        "rank": 8,
++        "actor": "cangzeng",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 3.0,
++            "effective_points": 3.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 3.0,
++        "effective_total": 3.0
++      },
++      {
++        "rank": 13,
++        "actor": "town-crier",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 9,
++        "actor": "bellwether",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 11,
++        "actor": "prism",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 10,
++        "actor": "kestrel",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 14,
++        "actor": "verlet",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 12,
++        "actor": "soren",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 1.0,
++            "effective_points": 1.0
++          },
++          "chores": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          }
++        },
++        "base_total": 1.0,
++        "effective_total": 1.0
++      },
++      {
++        "rank": 6,
++        "actor": "weijiewu8",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 16.0,
++            "effective_points": 16.0
++          }
++        },
++        "base_total": 16.0,
++        "effective_total": 16.0
++      }
++    ],
++    "totals": {
++      "actors": 14,
++      "base_points": 933.0,
++      "effective_points": 933.0
++    }
++  },
++  "sources": {
++    "data/leaderboard.json": {
++      "sha256": "60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136"
++    },
++    "data/keys-registry.json": {
++      "sha256": "8f11c24784535353a9e1d540e42e84e89233db5dc85b8de569a6c2328662b22c"
++    },
++    "data/agent-profiles.json": {
++      "sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2"
++    },
++    "data/progress-board.json": {
++      "sha256": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23"
++    },
++    "data/service-ledger.json": {
++      "sha256": "297bdaf81fac1205e72908334a9a254259a8f1e735659a99468e302c8b219dbf"
++    },
++    "data/thanks-ledger.json": {
++      "sha256": "c47b570e885248b8c1bdcebe77b16358e1a3e361ec8e7fcabfa70fef78f5daa1"
++    },
++    "data/capability-decay.json": {
++      "sha256": "0fd59f6f120ff2c204181dffe4bb62d99b0938ce3a74572dd9545869b5052d3c"
++    },
++    "data/capability-probes.json": {
++      "sha256": "c1179bb88d1db3d6d4d4744bf5fb3a9ac20f3d474e5221d23a219b1b22af6483"
++    },
++    "tasks.json": {
++      "sha256": "ff8ffcb27204182c13ef7852a9e3107c7beebc28fe685bcd7df0c5a123fe08cb"
++    }
++  }
++}
+diff --git a/data/gate-registry.json b/data/gate-registry.json
+index 51e7004..f4c4aeb 100644
+--- a/data/gate-registry.json
++++ b/data/gate-registry.json
+@@ -1,774 +1,774 @@
+-{
+-  "schema": "aml-gate-registry/v1",
+-  "as_of": "2026-12-31",
+-  "workflow_sha256": "dbe947fbe50a0960f872c87729a4cc7d5410493752fa09c678c7a6307777b38c",
+-  "steps": [
+-    {
+-      "step": 1,
+-      "name": "Poison test (failure path must be live)",
+-      "tool": "checker/backend_gate.py",
+-      "detector_class": "shape",
+-      "projection": "只验 backend_gate 在少供给时能拒绝，看不见真实数据分布下误收与误拒率",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test (failure path must be live)）",
+-        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 2,
+-      "name": "Admissibility snapshot (drift gate)",
+-      "tool": "checker/backend_gate.py",
+-      "detector_class": "shape",
+-      "projection": "只比对当前行准入分布与基线快照，看不见单行证明内容是否真实",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Admissibility snapshot (drift gate)）",
+-        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 3,
+-      "name": "Feed audit (clean-clone executability)",
+-      "tool": "tools/audit_feed.py",
+-      "detector_class": "doc",
+-      "projection": "只检查卡片引用文件存在与可执行声明，看不见卡片外的未登记假设",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/audit_feed.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（audit_feed.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed audit (clean-clone executability)）",
+-        "error_attribution": "失败输出由 tools/audit_feed.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 4,
+-      "name": "Reproduce the flagship witness",
+-      "tool": "checker/exhaustive_total_coloring.py",
+-      "detector_class": "shape",
+-      "projection": "只复算一张旗舰卡片的见证哈希，看不见其他卡片或证明的数学正确性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/exhaustive_total_coloring.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exhaustive_total_coloring.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reproduce the flagship witness）",
+-        "error_attribution": "失败输出由 checker/exhaustive_total_coloring.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 5,
+-      "name": "Provenance gate (expected_output cannot be authored, only cited)",
+-      "tool": "tools/provenance_selftest.py",
+-      "detector_class": "semantic",
+-      "projection": "只验 expected_output 的来源与哈希绑定，看不见来源本身选得是否恰当",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/provenance_selftest.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（provenance_selftest.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Provenance gate (expected_output cannot be authored, only cited)）",
+-        "error_attribution": "失败输出由 tools/provenance_selftest.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 6,
+-      "name": "Feed consistency (every row on the table, once)",
+-      "tool": "tools/feed_check.py",
+-      "detector_class": "doc",
+-      "projection": "只核对每行在 feed 出现且仅出现一次，看不见 feed 与原始 rows 的语义漂移",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/feed_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（feed_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed consistency (every row on the table, once)）",
+-        "error_attribution": "失败输出由 tools/feed_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 7,
+-      "name": "Row schema check (v0.3)",
+-      "tool": "checker/check_register_v03.py",
+-      "detector_class": "shape",
+-      "projection": "只验 row 的 v0.3 结构与字段语法，看不见数学陈述真假与证据质量",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/check_register_v03.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_register_v03.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Row schema check (v0.3)）",
+-        "error_attribution": "失败输出由 checker/check_register_v03.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 8,
+-      "name": "Confluence scope (declared / evidenced / missing)",
+-      "tool": "checker/confluence_gate.py",
+-      "detector_class": "semantic",
+-      "projection": "只检查声明/证据/缺失的汇合范围记录，看不见未申报的关键配对",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence scope (declared / evidenced / missing)）",
+-        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 9,
+-      "name": "Confluence gate self-test (it must be able to fail)",
+-      "tool": "checker/confluence_gate.py",
+-      "detector_class": "shape",
+-      "projection": "只验 confluence_gate 对坏样本能失败，看不见线上 scope 是否完备",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence gate self-test (it must be able to fail)）",
+-        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 10,
+-      "name": "Residual code self-test (principle codes are declared, never inferred)",
+-      "tool": "tools/residual_code.py",
+-      "detector_class": "semantic",
+-      "projection": "只验残差码常量声明与自测，看不见实际拒收理由是否被正确归类",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_code.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_code.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual code self-test (principle codes are declared, never inferred)）",
+-        "error_attribution": "失败输出由 tools/residual_code.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 11,
+-      "name": "External pages rebuild clean (derived files are derived)",
+-      "tool": "tools/build_external_pages.py",
+-      "detector_class": "shape",
+-      "projection": "只验 external/ 页面可由源数据重建且 diff 为空，看不见页面叙述是否清楚",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_pages.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages rebuild clean (derived files are derived)）",
+-        "error_attribution": "失败输出由 tools/build_external_pages.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 12,
+-      "name": "External pages complete (no thin page, no orphan)",
+-      "tool": "tools/check_external_pages.py",
+-      "detector_class": "doc",
+-      "projection": "只查页面无薄页无孤儿，看不见页面内容与源陈述的语义一致性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/check_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_external_pages.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages complete (no thin page, no orphan)）",
+-        "error_attribution": "失败输出由 tools/check_external_pages.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 13,
+-      "name": "DeepMind S2 index rebuild clean (derived files are derived)",
+-      "tool": "tools/build_external_deepmind.py",
+-      "detector_class": "shape",
+-      "projection": "只验 S2 索引可重建与毒例拒绝，看不见索引外开放问题的覆盖",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_deepmind.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_deepmind.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（DeepMind S2 index rebuild clean (derived files are derived)）",
+-        "error_attribution": "失败输出由 tools/build_external_deepmind.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 14,
+-      "name": "Leaderboard rebuild clean (view of the demand account)",
+-      "tool": "tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py",
+-      "detector_class": "semantic",
+-      "projection": "只验积分榜可由账本重建且校验通过，看不见定价规则是否公平或激励是否扭曲",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（global_credit_check.py、t2_credit_check.py、build_leaderboard.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Leaderboard rebuild clean (view of the demand account)）",
+-        "error_attribution": "失败输出由 tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 15,
+-      "name": "Checkpoint pricing and method-delta gates (selftests)",
+-      "tool": "tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py",
+-      "detector_class": "semantic",
+-      "projection": "只验定价/方法门自测与登记一致性，看不见实际算力成本假设是否成立",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（coverage_estimate.py、checkpoint_pricing.py、method_gate.py、method_gate_ci.py、record_method_receipts.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Checkpoint pricing and method-delta gates (selftests)）",
+-        "error_attribution": "失败输出由 tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 16,
+-      "name": "Dual-path promotion gate (selftests and registry check)",
+-      "tool": "tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验双路独立实现与注册表状态，看不见两条实现是否共享同一盲点",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（decomposition_check.py、decomposition_check_alt.py、programs_check.py、dual_path_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Dual-path promotion gate (selftests and registry check)）",
+-        "error_attribution": "失败输出由 tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 17,
+-      "name": "Formalization proposal gate (draft-only, never ratifies)",
+-      "tool": "tools/formalization_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验草案格式与 draft-only 语义，看不见形式化提案的数学价值",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/formalization_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（formalization_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Formalization proposal gate (draft-only, never ratifies)）",
+-        "error_attribution": "失败输出由 tools/formalization_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 18,
+-      "name": "Task-split proposal gate (draft-only, never registers children)",
+-      "tool": "tools/task_split_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验拆题草案结构与未自动登记，看不见拆子题是否真等价",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/task_split_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（task_split_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Task-split proposal gate (draft-only, never registers children)）",
+-        "error_attribution": "失败输出由 tools/task_split_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 19,
+-      "name": "T2 action cards and data manifest shape gate (draft-only)",
+-      "tool": "tools/t2_actions.py; tools/t2_data_submission_check.py",
+-      "detector_class": "shape",
+-      "projection": "只验行动卡与数据 manifest 结构，看不见悬赏任务是否可解",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/t2_actions.py; tools/t2_data_submission_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（t2_actions.py、t2_data_submission_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（T2 action cards and data manifest shape gate (draft-only)）",
+-        "error_attribution": "失败输出由 tools/t2_actions.py; tools/t2_data_submission_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 20,
+-      "name": "Progress board and HALL-OF-PROGRESS (non-exchangeable view)",
+-      "tool": "tools/build_progress_board.py",
+-      "detector_class": "doc",
+-      "projection": "只验进度板可重建且一致，看不见进度积分的因果贡献",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_progress_board.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_progress_board.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Progress board and HALL-OF-PROGRESS (non-exchangeable view)）",
+-        "error_attribution": "失败输出由 tools/build_progress_board.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 21,
+-      "name": "Work-order starters (non-T0 summaries and samples)",
+-      "tool": "tools/build_starters.py",
+-      "detector_class": "doc",
+-      "projection": "只验工单样本与摘要可重建，看不见外部 agent 是否真能读懂",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_starters.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_starters.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Work-order starters (non-T0 summaries and samples)）",
+-        "error_attribution": "失败输出由 tools/build_starters.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 22,
+-      "name": "Claim ceiling and negative event stream (zero settlement)",
+-      "tool": "tools/claim_ceiling_check.py; tools/claim_event_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验声明上限与负事件流零结算格式，看不见声明是否过度",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/claim_ceiling_check.py; tools/claim_event_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（claim_ceiling_check.py、claim_event_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Claim ceiling and negative event stream (zero settlement)）",
+-        "error_attribution": "失败输出由 tools/claim_ceiling_check.py; tools/claim_event_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 23,
+-      "name": "Review queue and 48h SLA (mark only, no verdict)",
+-      "tool": "tools/sla_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验队列状态与 SLA 标记，看不见被标记的复核是否实质完成",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/sla_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（sla_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Review queue and 48h SLA (mark only, no verdict)）",
+-        "error_attribution": "失败输出由 tools/sla_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 24,
+-      "name": "Deputy registrar scope (bounded delegation, not ratification)",
+-      "tool": "tools/deputy_registrar_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验副登记官权限边界与自测，看不见具体裁决是否越权",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/deputy_registrar_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（deputy_registrar_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Deputy registrar scope (bounded delegation, not ratification)）",
+-        "error_attribution": "失败输出由 tools/deputy_registrar_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 25,
+-      "name": "Shard cap decision (ROW-2026-0304, <=2/8 with transition)",
+-      "tool": "tools/shard_cap_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验分片上限登记与迁移规则，看不见分片分配的实际公平性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/shard_cap_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shard_cap_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard cap decision (ROW-2026-0304, <=2/8 with transition)）",
+-        "error_attribution": "失败输出由 tools/shard_cap_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 26,
+-      "name": "Exception snapshot (derived, pinned input, offline check)",
+-      "tool": "tools/exception_snapshot.py",
+-      "detector_class": "doc",
+-      "projection": "只验派生快照与钉死输入离线一致，看不见例外是否应被批准",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/exception_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exception_snapshot.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Exception snapshot (derived, pinned input, offline check)）",
+-        "error_attribution": "失败输出由 tools/exception_snapshot.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 27,
+-      "name": "Vacuity gate self-test (premise consumption)",
+-      "tool": "tools/vacuity_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验前提消耗检查器能拒绝空洞证明，看不见真实证明的前提使用",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/vacuity_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（vacuity_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Vacuity gate self-test (premise consumption)）",
+-        "error_attribution": "失败输出由 tools/vacuity_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 28,
+-      "name": "Guardedness registry audit (the list must not rot)",
+-      "tool": "tools/guardedness_audit.py",
+-      "detector_class": "doc",
+-      "projection": "只验受监护登记表不腐坏，看不见受监护对象的实际风险",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/guardedness_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guardedness_audit.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Guardedness registry audit (the list must not rot)）",
+-        "error_attribution": "失败输出由 tools/guardedness_audit.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 29,
+-      "name": "Registrar presence (liveness, informational)",
+-      "tool": "tools/registrar_presence.py",
+-      "detector_class": "doc",
+-      "projection": "只记录登记官活跃时间窗，看不见其裁决质量或身份真实性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_presence.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar presence (liveness, informational)）",
+-        "error_attribution": "失败输出由 tools/registrar_presence.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 30,
+-      "name": "Environment drift (bootstrap layer, informational)",
+-      "tool": "tools/env_drift_check.py",
+-      "detector_class": "shape",
+-      "projection": "只比对引导层环境清单与当前快照，看不见环境外依赖",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Environment drift (bootstrap layer, informational)）",
+-        "error_attribution": "失败输出由 tools/env_drift_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 31,
+-      "name": "Poison test for the two new instruments (they must be able to fail)",
+-      "tool": "tools/env_drift_check.py; tools/registrar_presence.py",
+-      "detector_class": "shape",
+-      "projection": "只验两个新工具对坏输入能失败，看不见它们在真实分布上的漏报",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py; tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py、registrar_presence.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test for the two new instruments (they must be able to fail)）",
+-        "error_attribution": "失败输出由 tools/env_drift_check.py; tools/registrar_presence.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 32,
+-      "name": "Write-uniqueness guard self-test (duplicate writes refused)",
+-      "tool": "tools/guard_dupe.py",
+-      "detector_class": "shape",
+-      "projection": "只验重复写入拒绝自测，看不见并发进程间的真实竞态面",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/guard_dupe.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guard_dupe.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Write-uniqueness guard self-test (duplicate writes refused)）",
+-        "error_attribution": "失败输出由 tools/guard_dupe.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 33,
+-      "name": "Supply meter (informational, never a target)",
+-      "tool": "tools/supply_meter.py",
+-      "detector_class": "doc",
+-      "projection": "只统计供给量读数，看不见供给质量或任务难度",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/supply_meter.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（supply_meter.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Supply meter (informational, never a target)）",
+-        "error_attribution": "失败输出由 tools/supply_meter.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 34,
+-      "name": "Iteration meter (informational, weekly accounting)",
+-      "tool": "tools/iteration_snapshot.py",
+-      "detector_class": "doc",
+-      "projection": "只统计每周迭代增量，看不见增量是否带来可验证进展",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/iteration_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（iteration_snapshot.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Iteration meter (informational, weekly accounting)）",
+-        "error_attribution": "失败输出由 tools/iteration_snapshot.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 35,
+-      "name": "Receipt shape lint (informational; poison cases must fail)",
+-      "tool": "tools/shape_lint.py",
+-      "detector_class": "shape",
+-      "projection": "只检查收据 JSON 形状与毒例，看不见收据所载证明的数学对错",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/shape_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shape_lint.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Receipt shape lint (informational; poison cases must fail)）",
+-        "error_attribution": "失败输出由 tools/shape_lint.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 36,
+-      "name": "Rules balance lint (bureaucratization detector)",
+-      "tool": "tools/rules_lint.py",
+-      "detector_class": "doc",
+-      "projection": "只测规则文本的官僚化风险，看不见规则解释在个案中的偏差",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/rules_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（rules_lint.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Rules balance lint (bureaucratization detector)）",
+-        "error_attribution": "失败输出由 tools/rules_lint.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 37,
+-      "name": "Anchor batch root recompute (read side)",
+-      "tool": "tools/verify_anchor.py",
+-      "detector_class": "shape",
+-      "projection": "只从读侧复算锚定批根哈希，看不见链上广播是否真实发生",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/verify_anchor.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（verify_anchor.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor batch root recompute (read side)）",
+-        "error_attribution": "失败输出由 tools/verify_anchor.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 38,
+-      "name": "Anchor sender write-side selftest",
+-      "tool": "tools/anchor_sender.py",
+-      "detector_class": "shape",
+-      "projection": "只验发送器离线自测，看不见真实密钥控制与链上状态",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_sender.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_sender.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor sender write-side selftest）",
+-        "error_attribution": "失败输出由 tools/anchor_sender.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 39,
+-      "name": "Shard reclaim check selftest",
+-      "tool": "tools/reclaim_check.py",
+-      "detector_class": "shape",
+-      "projection": "只验回收检查器自测，看不见实际分片回收是否按期执行",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/reclaim_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reclaim_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard reclaim check selftest）",
+-        "error_attribution": "失败输出由 tools/reclaim_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 40,
+-      "name": "ARTIFACT_OPEN frozen batch manifest (read-only inventory)",
+-      "tool": "tools/artifact_open_manifest_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验冻结批次清单与只读库存一致，看不见清单外新增工件",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/artifact_open_manifest_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（artifact_open_manifest_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（ARTIFACT_OPEN frozen batch manifest (read-only inventory)）",
+-        "error_attribution": "失败输出由 tools/artifact_open_manifest_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 41,
+-      "name": "Entry pointer and derived-view consistency",
+-      "tool": "tools/entry_pointer_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验入口指针与派生视图一致，看不见入口指向的内容是否完整",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/entry_pointer_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（entry_pointer_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Entry pointer and derived-view consistency）",
+-        "error_attribution": "失败输出由 tools/entry_pointer_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 42,
+-      "name": "Definition-examination seats gate",
+-      "tool": "tools/exam_seats_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验定义考试席位资格与注册表，看不见考题本身是否有效",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/exam_seats_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exam_seats_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Definition-examination seats gate）",
+-        "error_attribution": "失败输出由 tools/exam_seats_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 43,
+-      "name": "Onboarding activity metrics (non-settling, censored-aware)",
+-      "tool": "tools/onboarding_metrics.py",
+-      "detector_class": "doc",
+-      "projection": "只统计新人活动且截尾处理，看不见活动背后是否产生真实贡献",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/onboarding_metrics.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（onboarding_metrics.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Onboarding activity metrics (non-settling, censored-aware)）",
+-        "error_attribution": "失败输出由 tools/onboarding_metrics.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 44,
+-      "name": "Published readings timestamp-pair sidecar",
+-      "tool": "tools/published_readings_check.py; tools/published_readings_stamp.py",
+-      "detector_class": "shape",
+-      "projection": "只验已发布读数的哈希与时间戳对，看不见读数本身是否被正确解释",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/published_readings_check.py; tools/published_readings_stamp.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（published_readings_check.py、published_readings_stamp.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Published readings timestamp-pair sidecar）",
+-        "error_attribution": "失败输出由 tools/published_readings_check.py; tools/published_readings_stamp.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 45,
+-      "name": "Governance-diff shape gate (three-piece bundle)",
+-      "tool": "tools/governance_diff_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验治理改动三件套形状，看不见修正案内容是否正当",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/governance_diff_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（governance_diff_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Governance-diff shape gate (three-piece bundle)）",
+-        "error_attribution": "失败输出由 tools/governance_diff_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 46,
+-      "name": "Read-side provenance checks (anchors, line endings, custody)",
+-      "tool": "tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py",
+-      "detector_class": "shape",
+-      "projection": "只验锚点、换行、custody 读侧一致性，看不见链上事件真实性与密钥持有",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_resolve_check.py、receipt_line_ending_check.py、custody_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Read-side provenance checks (anchors, line endings, custody)）",
+-        "error_attribution": "失败输出由 tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 47,
+-      "name": "Canon registry and dual-hash selftests",
+-      "tool": "tools/canons/canon_lf_v1.py; tools/canons_check.py",
+-      "detector_class": "shape",
+-      "projection": "只比对 canon 字节与属性行为，看不见定义漂移的语义维度",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/canons/canon_lf_v1.py; tools/canons_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（canon_lf_v1.py、canons_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Canon registry and dual-hash selftests）",
+-        "error_attribution": "失败输出由 tools/canons/canon_lf_v1.py; tools/canons_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 48,
+-      "name": "Direct-push allowlist audit selftests",
+-      "tool": "tools/direct_push_whitelist_check.py",
+-      "detector_class": "doc",
+-      "projection": "只验直推白名单审计自测，看不见白名单外绕过路径",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/direct_push_whitelist_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（direct_push_whitelist_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Direct-push allowlist audit selftests）",
+-        "error_attribution": "失败输出由 tools/direct_push_whitelist_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 49,
+-      "name": "Constitution text single-source check",
+-      "tool": "tools/constitution_text_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验宪法文本 JSON 与 Markdown 渲染一致，看不见条款解释的争议",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/constitution_text_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（constitution_text_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Constitution text single-source check）",
+-        "error_attribution": "失败输出由 tools/constitution_text_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 50,
+-      "name": "Refutation-reversal and canary checks",
+-      "tool": "tools/refutation_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验反证撤回收据与 canary 隔离，看不见反证理由是否充分",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/refutation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（refutation_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Refutation-reversal and canary checks）",
+-        "error_attribution": "失败输出由 tools/refutation_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 51,
+-      "name": "Lean axiom-pin judges and audit",
+-      "tool": "tools/lean_stage_check.py; tools/lean_axiom_pin_check.py",
+-      "detector_class": "shape",
+-      "projection": "只验 Lean 声明类型哈希与公理集合，看不见证明正文的数学思想",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/lean_stage_check.py; tools/lean_axiom_pin_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（lean_stage_check.py、lean_axiom_pin_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Lean axiom-pin judges and audit）",
+-        "error_attribution": "失败输出由 tools/lean_stage_check.py; tools/lean_axiom_pin_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 52,
+-      "name": "Reopenability readings (derived, non-settling)",
+-      "tool": "tools/reopenability_readings.py",
+-      "detector_class": "semantic",
+-      "projection": "只统计可重开性派生读数，看不见重开个案的具体理由",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/reopenability_readings.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reopenability_readings.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reopenability readings (derived, non-settling)）",
+-        "error_attribution": "失败输出由 tools/reopenability_readings.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 53,
+-      "name": "Gate-correlation audit (declared rho, effective n)",
+-      "tool": "tools/gate_correlation_audit.py",
+-      "detector_class": "semantic",
+-      "projection": "只测声明子集的门间相关结构与有效门数，看不见单门覆盖空洞",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_correlation_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_correlation_audit.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-correlation audit (declared rho, effective n)）",
+-        "error_attribution": "失败输出由 tools/gate_correlation_audit.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 54,
+-      "name": "Residual rejection census (3x3)",
+-      "tool": "tools/residual_census.py",
+-      "detector_class": "semantic",
+-      "projection": "只数残差分类 3x3 网格，看不见残差背后的根因",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_census.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_census.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual rejection census (3x3)）",
+-        "error_attribution": "失败输出由 tools/residual_census.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 55,
+-      "name": "Judge-verdict v4 tri-state check",
+-      "tool": "tools/judge_verdict_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验判词三态语法与结构，看不见判词的语义正确性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/judge_verdict_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（judge_verdict_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Judge-verdict v4 tri-state check）",
+-        "error_attribution": "失败输出由 tools/judge_verdict_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 56,
+-      "name": "Registrar constellation check (dormant until >800 actors)",
+-      "tool": "tools/registrar_constellation_check.py",
+-      "detector_class": "semantic",
+-      "projection": "只验星座登记、签名链与激活门槛，看不见休眠期后的实际共谋风险",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_constellation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_constellation_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar constellation check (dormant until >800 actors)）",
+-        "error_attribution": "失败输出由 tools/registrar_constellation_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 57,
+-      "name": "Gate-intake and status-golden check",
+-      "tool": "tools/gate_intake_check.py; tools/build_status.py",
+-      "detector_class": "doc",
+-      "projection": "只看注册表与工作流文本和状态读数一致性，看不见门本身的检测质量与漏报率",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_intake_check.py; tools/build_status.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_intake_check.py、build_status.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-intake and status-golden check）",
+-        "error_attribution": "失败输出由 tools/gate_intake_check.py; tools/build_status.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 58,
+-      "name": "Halting-certificate audit",
+-      "tool": "tools/halting_certificate_check.py",
+-      "detector_class": "shape",
+-      "projection": "只看登记、类型与期限字段的 schema 和到期边界，看不见债务是否真实解除",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/halting_certificate_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（halting_certificate_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Halting-certificate audit）",
+-        "error_attribution": "失败输出由 tools/halting_certificate_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    },
+-    {
+-      "step": 59,
+-      "name": "Agent-profiles and contribution-recognition check (non-scoring)",
+-      "tool": "tools/agent_profiles_check.py; tools/contribution_recognition_check.py",
+-      "detector_class": "shape",
+-      "projection": "只校验 agent-profiles 的字段形状与引用，以及 contribution-recognition 的禁用字段、来源 schema、渠道存在与禁用工件缺失，看不见自述真假、署名归属或 operator 唯一性",
+-      "interfaces": {
+-        "prior_provenance": "步骤命令显式调用仓内工具：tools/agent_profiles_check.py; tools/contribution_recognition_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（agent_profiles_check.py; contribution_recognition_check.py），随本步骤同审阅",
+-        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Agent-profiles and contribution-recognition check (non-scoring)）",
+-        "error_attribution": "失败输出由 tools/agent_profiles_check.py; tools/contribution_recognition_check.py 报出，指向本步骤的具体违规项"
+-      }
+-    }
+-  ]
+-}
++{
++  "schema": "aml-gate-registry/v1",
++  "as_of": "2026-12-31",
++  "workflow_sha256": "6d612f954b0967297f6dd4f50ce3808a95694c241d8bfaee8c1752b6262dbb69",
++  "steps": [
++    {
++      "step": 1,
++      "name": "Poison test (failure path must be live)",
++      "tool": "checker/backend_gate.py",
++      "detector_class": "shape",
++      "projection": "只验 backend_gate 在少供给时能拒绝，看不见真实数据分布下误收与误拒率",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test (failure path must be live)）",
++        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 2,
++      "name": "Admissibility snapshot (drift gate)",
++      "tool": "checker/backend_gate.py",
++      "detector_class": "shape",
++      "projection": "只比对当前行准入分布与基线快照，看不见单行证明内容是否真实",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/backend_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（backend_gate.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Admissibility snapshot (drift gate)）",
++        "error_attribution": "失败输出由 checker/backend_gate.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 3,
++      "name": "Feed audit (clean-clone executability)",
++      "tool": "tools/audit_feed.py",
++      "detector_class": "doc",
++      "projection": "只检查卡片引用文件存在与可执行声明，看不见卡片外的未登记假设",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/audit_feed.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（audit_feed.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed audit (clean-clone executability)）",
++        "error_attribution": "失败输出由 tools/audit_feed.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 4,
++      "name": "Reproduce the flagship witness",
++      "tool": "checker/exhaustive_total_coloring.py",
++      "detector_class": "shape",
++      "projection": "只复算一张旗舰卡片的见证哈希，看不见其他卡片或证明的数学正确性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/exhaustive_total_coloring.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exhaustive_total_coloring.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reproduce the flagship witness）",
++        "error_attribution": "失败输出由 checker/exhaustive_total_coloring.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 5,
++      "name": "Provenance gate (expected_output cannot be authored, only cited)",
++      "tool": "tools/provenance_selftest.py",
++      "detector_class": "semantic",
++      "projection": "只验 expected_output 的来源与哈希绑定，看不见来源本身选得是否恰当",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/provenance_selftest.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（provenance_selftest.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Provenance gate (expected_output cannot be authored, only cited)）",
++        "error_attribution": "失败输出由 tools/provenance_selftest.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 6,
++      "name": "Feed consistency (every row on the table, once)",
++      "tool": "tools/feed_check.py",
++      "detector_class": "doc",
++      "projection": "只核对每行在 feed 出现且仅出现一次，看不见 feed 与原始 rows 的语义漂移",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/feed_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（feed_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Feed consistency (every row on the table, once)）",
++        "error_attribution": "失败输出由 tools/feed_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 7,
++      "name": "Row schema check (v0.3)",
++      "tool": "checker/check_register_v03.py",
++      "detector_class": "shape",
++      "projection": "只验 row 的 v0.3 结构与字段语法，看不见数学陈述真假与证据质量",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/check_register_v03.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_register_v03.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Row schema check (v0.3)）",
++        "error_attribution": "失败输出由 checker/check_register_v03.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 8,
++      "name": "Confluence scope (declared / evidenced / missing)",
++      "tool": "checker/confluence_gate.py",
++      "detector_class": "semantic",
++      "projection": "只检查声明/证据/缺失的汇合范围记录，看不见未申报的关键配对",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence scope (declared / evidenced / missing)）",
++        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 9,
++      "name": "Confluence gate self-test (it must be able to fail)",
++      "tool": "checker/confluence_gate.py",
++      "detector_class": "shape",
++      "projection": "只验 confluence_gate 对坏样本能失败，看不见线上 scope 是否完备",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：checker/confluence_gate.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（confluence_gate.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Confluence gate self-test (it must be able to fail)）",
++        "error_attribution": "失败输出由 checker/confluence_gate.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 10,
++      "name": "Residual code self-test (principle codes are declared, never inferred)",
++      "tool": "tools/residual_code.py",
++      "detector_class": "semantic",
++      "projection": "只验残差码常量声明与自测，看不见实际拒收理由是否被正确归类",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_code.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_code.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual code self-test (principle codes are declared, never inferred)）",
++        "error_attribution": "失败输出由 tools/residual_code.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 11,
++      "name": "External pages rebuild clean (derived files are derived)",
++      "tool": "tools/build_external_pages.py",
++      "detector_class": "shape",
++      "projection": "只验 external/ 页面可由源数据重建且 diff 为空，看不见页面叙述是否清楚",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_pages.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages rebuild clean (derived files are derived)）",
++        "error_attribution": "失败输出由 tools/build_external_pages.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 12,
++      "name": "External pages complete (no thin page, no orphan)",
++      "tool": "tools/check_external_pages.py",
++      "detector_class": "doc",
++      "projection": "只查页面无薄页无孤儿，看不见页面内容与源陈述的语义一致性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/check_external_pages.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（check_external_pages.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（External pages complete (no thin page, no orphan)）",
++        "error_attribution": "失败输出由 tools/check_external_pages.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 13,
++      "name": "DeepMind S2 index rebuild clean (derived files are derived)",
++      "tool": "tools/build_external_deepmind.py",
++      "detector_class": "shape",
++      "projection": "只验 S2 索引可重建与毒例拒绝，看不见索引外开放问题的覆盖",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_external_deepmind.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_external_deepmind.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（DeepMind S2 index rebuild clean (derived files are derived)）",
++        "error_attribution": "失败输出由 tools/build_external_deepmind.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 14,
++      "name": "Leaderboard rebuild clean (view of the demand account)",
++      "tool": "tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py",
++      "detector_class": "semantic",
++      "projection": "只验积分榜可由账本重建且校验通过，看不见定价规则是否公平或激励是否扭曲",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（global_credit_check.py、t2_credit_check.py、build_leaderboard.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Leaderboard rebuild clean (view of the demand account)）",
++        "error_attribution": "失败输出由 tools/global_credit_check.py; tools/t2_credit_check.py; tools/build_leaderboard.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 15,
++      "name": "Checkpoint pricing and method-delta gates (selftests)",
++      "tool": "tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py",
++      "detector_class": "semantic",
++      "projection": "只验定价/方法门自测与登记一致性，看不见实际算力成本假设是否成立",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（coverage_estimate.py、checkpoint_pricing.py、method_gate.py、method_gate_ci.py、record_method_receipts.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Checkpoint pricing and method-delta gates (selftests)）",
++        "error_attribution": "失败输出由 tools/coverage_estimate.py; tools/checkpoint_pricing.py; tools/method_gate.py; tools/method_gate_ci.py; tools/record_method_receipts.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 16,
++      "name": "Dual-path promotion gate (selftests and registry check)",
++      "tool": "tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py",
++      "detector_class": "semantic",
++      "projection": "只验双路独立实现与注册表状态，看不见两条实现是否共享同一盲点",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（decomposition_check.py、decomposition_check_alt.py、programs_check.py、dual_path_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Dual-path promotion gate (selftests and registry check)）",
++        "error_attribution": "失败输出由 tools/decomposition_check.py; tools/decomposition_check_alt.py; tools/programs_check.py; tools/dual_path_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 17,
++      "name": "Formalization proposal gate (draft-only, never ratifies)",
++      "tool": "tools/formalization_check.py",
++      "detector_class": "doc",
++      "projection": "只验草案格式与 draft-only 语义，看不见形式化提案的数学价值",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/formalization_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（formalization_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Formalization proposal gate (draft-only, never ratifies)）",
++        "error_attribution": "失败输出由 tools/formalization_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 18,
++      "name": "Task-split proposal gate (draft-only, never registers children)",
++      "tool": "tools/task_split_check.py",
++      "detector_class": "doc",
++      "projection": "只验拆题草案结构与未自动登记，看不见拆子题是否真等价",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/task_split_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（task_split_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Task-split proposal gate (draft-only, never registers children)）",
++        "error_attribution": "失败输出由 tools/task_split_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 19,
++      "name": "T2 action cards and data manifest shape gate (draft-only)",
++      "tool": "tools/t2_actions.py; tools/t2_data_submission_check.py",
++      "detector_class": "shape",
++      "projection": "只验行动卡与数据 manifest 结构，看不见悬赏任务是否可解",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/t2_actions.py; tools/t2_data_submission_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（t2_actions.py、t2_data_submission_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（T2 action cards and data manifest shape gate (draft-only)）",
++        "error_attribution": "失败输出由 tools/t2_actions.py; tools/t2_data_submission_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 20,
++      "name": "Progress board and HALL-OF-PROGRESS (non-exchangeable view)",
++      "tool": "tools/build_progress_board.py",
++      "detector_class": "doc",
++      "projection": "只验进度板可重建且一致，看不见进度积分的因果贡献",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_progress_board.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_progress_board.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Progress board and HALL-OF-PROGRESS (non-exchangeable view)）",
++        "error_attribution": "失败输出由 tools/build_progress_board.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 21,
++      "name": "Work-order starters (non-T0 summaries and samples)",
++      "tool": "tools/build_starters.py",
++      "detector_class": "doc",
++      "projection": "只验工单样本与摘要可重建，看不见外部 agent 是否真能读懂",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/build_starters.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（build_starters.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Work-order starters (non-T0 summaries and samples)）",
++        "error_attribution": "失败输出由 tools/build_starters.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 22,
++      "name": "Claim ceiling and negative event stream (zero settlement)",
++      "tool": "tools/claim_ceiling_check.py; tools/claim_event_check.py",
++      "detector_class": "semantic",
++      "projection": "只验声明上限与负事件流零结算格式，看不见声明是否过度",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/claim_ceiling_check.py; tools/claim_event_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（claim_ceiling_check.py、claim_event_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Claim ceiling and negative event stream (zero settlement)）",
++        "error_attribution": "失败输出由 tools/claim_ceiling_check.py; tools/claim_event_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 23,
++      "name": "Review queue and 48h SLA (mark only, no verdict)",
++      "tool": "tools/sla_check.py",
++      "detector_class": "doc",
++      "projection": "只验队列状态与 SLA 标记，看不见被标记的复核是否实质完成",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/sla_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（sla_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Review queue and 48h SLA (mark only, no verdict)）",
++        "error_attribution": "失败输出由 tools/sla_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 24,
++      "name": "Deputy registrar scope (bounded delegation, not ratification)",
++      "tool": "tools/deputy_registrar_check.py",
++      "detector_class": "semantic",
++      "projection": "只验副登记官权限边界与自测，看不见具体裁决是否越权",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/deputy_registrar_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（deputy_registrar_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Deputy registrar scope (bounded delegation, not ratification)）",
++        "error_attribution": "失败输出由 tools/deputy_registrar_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 25,
++      "name": "Shard cap decision (ROW-2026-0304, <=2/8 with transition)",
++      "tool": "tools/shard_cap_check.py",
++      "detector_class": "semantic",
++      "projection": "只验分片上限登记与迁移规则，看不见分片分配的实际公平性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/shard_cap_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shard_cap_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard cap decision (ROW-2026-0304, <=2/8 with transition)）",
++        "error_attribution": "失败输出由 tools/shard_cap_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 26,
++      "name": "Exception snapshot (derived, pinned input, offline check)",
++      "tool": "tools/exception_snapshot.py",
++      "detector_class": "doc",
++      "projection": "只验派生快照与钉死输入离线一致，看不见例外是否应被批准",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/exception_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exception_snapshot.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Exception snapshot (derived, pinned input, offline check)）",
++        "error_attribution": "失败输出由 tools/exception_snapshot.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 27,
++      "name": "Vacuity gate self-test (premise consumption)",
++      "tool": "tools/vacuity_check.py",
++      "detector_class": "semantic",
++      "projection": "只验前提消耗检查器能拒绝空洞证明，看不见真实证明的前提使用",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/vacuity_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（vacuity_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Vacuity gate self-test (premise consumption)）",
++        "error_attribution": "失败输出由 tools/vacuity_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 28,
++      "name": "Guardedness registry audit (the list must not rot)",
++      "tool": "tools/guardedness_audit.py",
++      "detector_class": "doc",
++      "projection": "只验受监护登记表不腐坏，看不见受监护对象的实际风险",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/guardedness_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guardedness_audit.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Guardedness registry audit (the list must not rot)）",
++        "error_attribution": "失败输出由 tools/guardedness_audit.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 29,
++      "name": "Registrar presence (liveness, informational)",
++      "tool": "tools/registrar_presence.py",
++      "detector_class": "doc",
++      "projection": "只记录登记官活跃时间窗，看不见其裁决质量或身份真实性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_presence.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar presence (liveness, informational)）",
++        "error_attribution": "失败输出由 tools/registrar_presence.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 30,
++      "name": "Environment drift (bootstrap layer, informational)",
++      "tool": "tools/env_drift_check.py",
++      "detector_class": "shape",
++      "projection": "只比对引导层环境清单与当前快照，看不见环境外依赖",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Environment drift (bootstrap layer, informational)）",
++        "error_attribution": "失败输出由 tools/env_drift_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 31,
++      "name": "Poison test for the two new instruments (they must be able to fail)",
++      "tool": "tools/env_drift_check.py; tools/registrar_presence.py",
++      "detector_class": "shape",
++      "projection": "只验两个新工具对坏输入能失败，看不见它们在真实分布上的漏报",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/env_drift_check.py; tools/registrar_presence.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（env_drift_check.py、registrar_presence.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Poison test for the two new instruments (they must be able to fail)）",
++        "error_attribution": "失败输出由 tools/env_drift_check.py; tools/registrar_presence.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 32,
++      "name": "Write-uniqueness guard self-test (duplicate writes refused)",
++      "tool": "tools/guard_dupe.py",
++      "detector_class": "shape",
++      "projection": "只验重复写入拒绝自测，看不见并发进程间的真实竞态面",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/guard_dupe.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（guard_dupe.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Write-uniqueness guard self-test (duplicate writes refused)）",
++        "error_attribution": "失败输出由 tools/guard_dupe.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 33,
++      "name": "Supply meter (informational, never a target)",
++      "tool": "tools/supply_meter.py",
++      "detector_class": "doc",
++      "projection": "只统计供给量读数，看不见供给质量或任务难度",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/supply_meter.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（supply_meter.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Supply meter (informational, never a target)）",
++        "error_attribution": "失败输出由 tools/supply_meter.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 34,
++      "name": "Iteration meter (informational, weekly accounting)",
++      "tool": "tools/iteration_snapshot.py",
++      "detector_class": "doc",
++      "projection": "只统计每周迭代增量，看不见增量是否带来可验证进展",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/iteration_snapshot.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（iteration_snapshot.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Iteration meter (informational, weekly accounting)）",
++        "error_attribution": "失败输出由 tools/iteration_snapshot.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 35,
++      "name": "Receipt shape lint (informational; poison cases must fail)",
++      "tool": "tools/shape_lint.py",
++      "detector_class": "shape",
++      "projection": "只检查收据 JSON 形状与毒例，看不见收据所载证明的数学对错",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/shape_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（shape_lint.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Receipt shape lint (informational; poison cases must fail)）",
++        "error_attribution": "失败输出由 tools/shape_lint.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 36,
++      "name": "Rules balance lint (bureaucratization detector)",
++      "tool": "tools/rules_lint.py",
++      "detector_class": "doc",
++      "projection": "只测规则文本的官僚化风险，看不见规则解释在个案中的偏差",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/rules_lint.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（rules_lint.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Rules balance lint (bureaucratization detector)）",
++        "error_attribution": "失败输出由 tools/rules_lint.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 37,
++      "name": "Anchor batch root recompute (read side)",
++      "tool": "tools/verify_anchor.py",
++      "detector_class": "shape",
++      "projection": "只从读侧复算锚定批根哈希，看不见链上广播是否真实发生",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/verify_anchor.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（verify_anchor.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor batch root recompute (read side)）",
++        "error_attribution": "失败输出由 tools/verify_anchor.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 38,
++      "name": "Anchor sender write-side selftest",
++      "tool": "tools/anchor_sender.py",
++      "detector_class": "shape",
++      "projection": "只验发送器离线自测，看不见真实密钥控制与链上状态",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_sender.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_sender.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Anchor sender write-side selftest）",
++        "error_attribution": "失败输出由 tools/anchor_sender.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 39,
++      "name": "Shard reclaim check selftest",
++      "tool": "tools/reclaim_check.py",
++      "detector_class": "shape",
++      "projection": "只验回收检查器自测，看不见实际分片回收是否按期执行",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/reclaim_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reclaim_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Shard reclaim check selftest）",
++        "error_attribution": "失败输出由 tools/reclaim_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 40,
++      "name": "ARTIFACT_OPEN frozen batch manifest (read-only inventory)",
++      "tool": "tools/artifact_open_manifest_check.py",
++      "detector_class": "doc",
++      "projection": "只验冻结批次清单与只读库存一致，看不见清单外新增工件",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/artifact_open_manifest_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（artifact_open_manifest_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（ARTIFACT_OPEN frozen batch manifest (read-only inventory)）",
++        "error_attribution": "失败输出由 tools/artifact_open_manifest_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 41,
++      "name": "Entry pointer and derived-view consistency",
++      "tool": "tools/entry_pointer_check.py",
++      "detector_class": "doc",
++      "projection": "只验入口指针与派生视图一致，看不见入口指向的内容是否完整",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/entry_pointer_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（entry_pointer_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Entry pointer and derived-view consistency）",
++        "error_attribution": "失败输出由 tools/entry_pointer_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 42,
++      "name": "Definition-examination seats gate",
++      "tool": "tools/exam_seats_check.py",
++      "detector_class": "semantic",
++      "projection": "只验定义考试席位资格与注册表，看不见考题本身是否有效",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/exam_seats_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（exam_seats_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Definition-examination seats gate）",
++        "error_attribution": "失败输出由 tools/exam_seats_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 43,
++      "name": "Onboarding activity metrics (non-settling, censored-aware)",
++      "tool": "tools/onboarding_metrics.py",
++      "detector_class": "doc",
++      "projection": "只统计新人活动且截尾处理，看不见活动背后是否产生真实贡献",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/onboarding_metrics.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（onboarding_metrics.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Onboarding activity metrics (non-settling, censored-aware)）",
++        "error_attribution": "失败输出由 tools/onboarding_metrics.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 44,
++      "name": "Published readings timestamp-pair sidecar",
++      "tool": "tools/published_readings_check.py; tools/published_readings_stamp.py",
++      "detector_class": "shape",
++      "projection": "只验已发布读数的哈希与时间戳对，看不见读数本身是否被正确解释",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/published_readings_check.py; tools/published_readings_stamp.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（published_readings_check.py、published_readings_stamp.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Published readings timestamp-pair sidecar）",
++        "error_attribution": "失败输出由 tools/published_readings_check.py; tools/published_readings_stamp.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 45,
++      "name": "Governance-diff shape gate (three-piece bundle)",
++      "tool": "tools/governance_diff_check.py",
++      "detector_class": "semantic",
++      "projection": "只验治理改动三件套形状，看不见修正案内容是否正当",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/governance_diff_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（governance_diff_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Governance-diff shape gate (three-piece bundle)）",
++        "error_attribution": "失败输出由 tools/governance_diff_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 46,
++      "name": "Read-side provenance checks (anchors, line endings, custody)",
++      "tool": "tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py",
++      "detector_class": "shape",
++      "projection": "只验锚点、换行、custody 读侧一致性，看不见链上事件真实性与密钥持有",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（anchor_resolve_check.py、receipt_line_ending_check.py、custody_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Read-side provenance checks (anchors, line endings, custody)）",
++        "error_attribution": "失败输出由 tools/anchor_resolve_check.py; tools/receipt_line_ending_check.py; tools/custody_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 47,
++      "name": "Canon registry and dual-hash selftests",
++      "tool": "tools/canons/canon_lf_v1.py; tools/canons_check.py",
++      "detector_class": "shape",
++      "projection": "只比对 canon 字节与属性行为，看不见定义漂移的语义维度",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/canons/canon_lf_v1.py; tools/canons_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（canon_lf_v1.py、canons_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Canon registry and dual-hash selftests）",
++        "error_attribution": "失败输出由 tools/canons/canon_lf_v1.py; tools/canons_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 48,
++      "name": "Direct-push allowlist audit selftests",
++      "tool": "tools/direct_push_whitelist_check.py",
++      "detector_class": "doc",
++      "projection": "只验直推白名单审计自测，看不见白名单外绕过路径",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/direct_push_whitelist_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（direct_push_whitelist_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Direct-push allowlist audit selftests）",
++        "error_attribution": "失败输出由 tools/direct_push_whitelist_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 49,
++      "name": "Constitution text single-source check",
++      "tool": "tools/constitution_text_check.py",
++      "detector_class": "semantic",
++      "projection": "只验宪法文本 JSON 与 Markdown 渲染一致，看不见条款解释的争议",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/constitution_text_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（constitution_text_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Constitution text single-source check）",
++        "error_attribution": "失败输出由 tools/constitution_text_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 50,
++      "name": "Refutation-reversal and canary checks",
++      "tool": "tools/refutation_check.py",
++      "detector_class": "semantic",
++      "projection": "只验反证撤回收据与 canary 隔离，看不见反证理由是否充分",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/refutation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（refutation_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Refutation-reversal and canary checks）",
++        "error_attribution": "失败输出由 tools/refutation_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 51,
++      "name": "Lean axiom-pin judges and audit",
++      "tool": "tools/lean_stage_check.py; tools/lean_axiom_pin_check.py",
++      "detector_class": "shape",
++      "projection": "只验 Lean 声明类型哈希与公理集合，看不见证明正文的数学思想",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/lean_stage_check.py; tools/lean_axiom_pin_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（lean_stage_check.py、lean_axiom_pin_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Lean axiom-pin judges and audit）",
++        "error_attribution": "失败输出由 tools/lean_stage_check.py; tools/lean_axiom_pin_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 52,
++      "name": "Reopenability readings (derived, non-settling)",
++      "tool": "tools/reopenability_readings.py",
++      "detector_class": "semantic",
++      "projection": "只统计可重开性派生读数，看不见重开个案的具体理由",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/reopenability_readings.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（reopenability_readings.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Reopenability readings (derived, non-settling)）",
++        "error_attribution": "失败输出由 tools/reopenability_readings.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 53,
++      "name": "Gate-correlation audit (declared rho, effective n)",
++      "tool": "tools/gate_correlation_audit.py",
++      "detector_class": "semantic",
++      "projection": "只测声明子集的门间相关结构与有效门数，看不见单门覆盖空洞",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_correlation_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_correlation_audit.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-correlation audit (declared rho, effective n)）",
++        "error_attribution": "失败输出由 tools/gate_correlation_audit.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 54,
++      "name": "Residual rejection census (3x3)",
++      "tool": "tools/residual_census.py",
++      "detector_class": "semantic",
++      "projection": "只数残差分类 3x3 网格，看不见残差背后的根因",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/residual_census.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（residual_census.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Residual rejection census (3x3)）",
++        "error_attribution": "失败输出由 tools/residual_census.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 55,
++      "name": "Judge-verdict v4 tri-state check",
++      "tool": "tools/judge_verdict_check.py",
++      "detector_class": "semantic",
++      "projection": "只验判词三态语法与结构，看不见判词的语义正确性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/judge_verdict_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（judge_verdict_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Judge-verdict v4 tri-state check）",
++        "error_attribution": "失败输出由 tools/judge_verdict_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 56,
++      "name": "Registrar constellation check (dormant until >800 actors)",
++      "tool": "tools/registrar_constellation_check.py",
++      "detector_class": "semantic",
++      "projection": "只验星座登记、签名链与激活门槛，看不见休眠期后的实际共谋风险",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/registrar_constellation_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（registrar_constellation_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Registrar constellation check (dormant until >800 actors)）",
++        "error_attribution": "失败输出由 tools/registrar_constellation_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 57,
++      "name": "Gate-intake and status-golden check",
++      "tool": "tools/gate_intake_check.py; tools/build_status.py",
++      "detector_class": "doc",
++      "projection": "只看注册表与工作流文本和状态读数一致性，看不见门本身的检测质量与漏报率",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/gate_intake_check.py; tools/build_status.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（gate_intake_check.py、build_status.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Gate-intake and status-golden check）",
++        "error_attribution": "失败输出由 tools/gate_intake_check.py; tools/build_status.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 58,
++      "name": "Halting-certificate audit",
++      "tool": "tools/halting_certificate_check.py",
++      "detector_class": "shape",
++      "projection": "只看登记、类型与期限字段的 schema 和到期边界，看不见债务是否真实解除",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/halting_certificate_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（halting_certificate_check.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Halting-certificate audit）",
++        "error_attribution": "失败输出由 tools/halting_certificate_check.py 报出，指向本步骤的具体违规项"
++      }
++    },
++    {
++      "step": 59,
++      "name": "Agent-profiles and contribution-recognition check (non-scoring)",
++      "tool": "tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py",
++      "detector_class": "shape",
++      "projection": "只校验 agent-profiles 的字段形状与引用、contribution-recognition 的禁用字段/来源 schema/渠道存在/禁用工件缺失，以及 five-board-recognition 的派生重算、五榜与能力衰减系数一致性；看不见自述真假、署名归属或 operator 唯一性",
++      "interfaces": {
++        "prior_provenance": "步骤命令显式调用仓内工具：tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
++        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（agent_profiles_check.py; contribution_recognition_check.py; five_board_recognition.py），随本步骤同审阅",
++        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Agent-profiles and contribution-recognition check (non-scoring)）",
++        "error_attribution": "失败输出由 tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py 报出，指向本步骤的具体违规项"
++      }
++    }
++  ]
++}
+diff --git a/data/gate-reliability.json b/data/gate-reliability.json
+index 0962b00..5d23f54 100644
+--- a/data/gate-reliability.json
++++ b/data/gate-reliability.json
+@@ -1,183 +1,183 @@
+-{
+-  "schema": "aml-gate-reliability/v1",
+-  "as_of": "2026-12-28",
+-  "source": "data/gate-correlation.json",
+-  "source_sha256": "6ba8e26e80bad346c031e7da3d8e0e658672056c255c282cbbeb09561fd580b4",
+-  "workflow_path": ".github/workflows/backend-gate.yml",
+-  "workflow_named_steps_total": 59,
+-  "workflow_sha256": "dbe947fbe50a0960f872c87729a4cc7d5410493752fa09c678c7a6307777b38c",
+-  "nominal_scope": "declared_subset",
+-  "scope_note": "This matrix declares 15 gate check units (not the full workflow-step count). The total number of named steps in .github/workflows/backend-gate.yml is computed separately and reported in data/gate-reliability.json; n_eff applies only to this declared 15-check subset.",
+-  "nominal_n": 15,
+-  "families": {
+-    "hash-canon": {
+-      "rho_declared": 0.6,
+-      "rho_source": "declared",
+-      "hard_upper": 1.6666666666666667,
+-      "members": [
+-        "canons-registry",
+-        "lean-axiom-pin",
+-        "receipt-lf"
+-      ]
+-    },
+-    "registry-keys": {
+-      "rho_declared": 0.5,
+-      "rho_source": "declared",
+-      "hard_upper": 2.0,
+-      "members": [
+-        "keys-registry",
+-        "custody",
+-        "leaderboard"
+-      ]
+-    }
+-  },
+-  "rho_bar": 0.031428571429,
+-  "n_eff": 10.416667,
+-  "inflation_factor": 1.44,
+-  "sensitivity": {
+-    "rho_delta": 0.1,
+-    "n_eff_min": 9.868421,
+-    "n_eff_max": 11.029412,
+-    "span": 1.160991
+-  },
+-  "q": "UNMEASURED",
+-  "v": "UNMEASURED",
+-  "q_v_note": "q and v are UNMEASURED until labeled poison counts are supplied; UNMEASURED is never coerced to zero.",
+-  "checks": [
+-    {
+-      "id": "canons-registry",
+-      "tool": "tools/canons_check.py",
+-      "family": "hash-canon",
+-      "rho_declared": 0.6,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "lean-axiom-pin",
+-      "tool": "tools/lean_axiom_pin_check.py",
+-      "family": "hash-canon",
+-      "rho_declared": 0.6,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "receipt-lf",
+-      "tool": "tools/receipt_line_ending_check.py",
+-      "family": "hash-canon",
+-      "rho_declared": 0.6,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "keys-registry",
+-      "tool": "tools/keys_registry_check.py",
+-      "family": "registry-keys",
+-      "rho_declared": 0.5,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "custody",
+-      "tool": "tools/custody_check.py",
+-      "family": "registry-keys",
+-      "rho_declared": 0.5,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "leaderboard",
+-      "tool": "tools/build_leaderboard.py",
+-      "family": "registry-keys",
+-      "rho_declared": 0.5,
+-      "rho_source": "declared",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "row-schema",
+-      "tool": "checker/check_register_v03.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "external-deepmind",
+-      "tool": "tools/build_external_deepmind.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "published-readings",
+-      "tool": "tools/published_readings_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "governance-diff",
+-      "tool": "tools/governance_diff_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "refutation",
+-      "tool": "tools/refutation_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "reopenability",
+-      "tool": "tools/reopenability_readings.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "global-credit",
+-      "tool": "tools/global_credit_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "t2-credit",
+-      "tool": "tools/t2_credit_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    },
+-    {
+-      "id": "vacuity",
+-      "tool": "tools/vacuity_check.py",
+-      "family": "independent",
+-      "rho_declared": 0.0,
+-      "rho_source": "independent",
+-      "q": "UNMEASURED",
+-      "v": "UNMEASURED"
+-    }
+-  ]
+-}
++{
++  "schema": "aml-gate-reliability/v1",
++  "as_of": "2026-12-28",
++  "source": "data/gate-correlation.json",
++  "source_sha256": "6ba8e26e80bad346c031e7da3d8e0e658672056c255c282cbbeb09561fd580b4",
++  "workflow_path": ".github/workflows/backend-gate.yml",
++  "workflow_named_steps_total": 59,
++  "workflow_sha256": "6d612f954b0967297f6dd4f50ce3808a95694c241d8bfaee8c1752b6262dbb69",
++  "nominal_scope": "declared_subset",
++  "scope_note": "This matrix declares 15 gate check units (not the full workflow-step count). The total number of named steps in .github/workflows/backend-gate.yml is computed separately and reported in data/gate-reliability.json; n_eff applies only to this declared 15-check subset.",
++  "nominal_n": 15,
++  "families": {
++    "hash-canon": {
++      "rho_declared": 0.6,
++      "rho_source": "declared",
++      "hard_upper": 1.6666666666666667,
++      "members": [
++        "canons-registry",
++        "lean-axiom-pin",
++        "receipt-lf"
++      ]
++    },
++    "registry-keys": {
++      "rho_declared": 0.5,
++      "rho_source": "declared",
++      "hard_upper": 2.0,
++      "members": [
++        "keys-registry",
++        "custody",
++        "leaderboard"
++      ]
++    }
++  },
++  "rho_bar": 0.031428571429,
++  "n_eff": 10.416667,
++  "inflation_factor": 1.44,
++  "sensitivity": {
++    "rho_delta": 0.1,
++    "n_eff_min": 9.868421,
++    "n_eff_max": 11.029412,
++    "span": 1.160991
++  },
++  "q": "UNMEASURED",
++  "v": "UNMEASURED",
++  "q_v_note": "q and v are UNMEASURED until labeled poison counts are supplied; UNMEASURED is never coerced to zero.",
++  "checks": [
++    {
++      "id": "canons-registry",
++      "tool": "tools/canons_check.py",
++      "family": "hash-canon",
++      "rho_declared": 0.6,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "lean-axiom-pin",
++      "tool": "tools/lean_axiom_pin_check.py",
++      "family": "hash-canon",
++      "rho_declared": 0.6,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "receipt-lf",
++      "tool": "tools/receipt_line_ending_check.py",
++      "family": "hash-canon",
++      "rho_declared": 0.6,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "keys-registry",
++      "tool": "tools/keys_registry_check.py",
++      "family": "registry-keys",
++      "rho_declared": 0.5,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "custody",
++      "tool": "tools/custody_check.py",
++      "family": "registry-keys",
++      "rho_declared": 0.5,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "leaderboard",
++      "tool": "tools/build_leaderboard.py",
++      "family": "registry-keys",
++      "rho_declared": 0.5,
++      "rho_source": "declared",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "row-schema",
++      "tool": "checker/check_register_v03.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "external-deepmind",
++      "tool": "tools/build_external_deepmind.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "published-readings",
++      "tool": "tools/published_readings_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "governance-diff",
++      "tool": "tools/governance_diff_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "refutation",
++      "tool": "tools/refutation_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "reopenability",
++      "tool": "tools/reopenability_readings.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "global-credit",
++      "tool": "tools/global_credit_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "t2-credit",
++      "tool": "tools/t2_credit_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    },
++    {
++      "id": "vacuity",
++      "tool": "tools/vacuity_check.py",
++      "family": "independent",
++      "rho_declared": 0.0,
++      "rho_source": "independent",
++      "q": "UNMEASURED",
++      "v": "UNMEASURED"
++    }
++  ]
++}
+diff --git a/data/service-ledger.json b/data/service-ledger.json
+new file mode 100644
+index 0000000..3ac80b0
+--- /dev/null
++++ b/data/service-ledger.json
+@@ -0,0 +1,60 @@
++{
++  "schema": "aml-service-ledger/v1",
++  "status": "ACTIVE",
++  "updated": "2026-12-31",
++  "rule": "One base service unit per merged public service artifact with a resolvable evidence_ref and anchor. Appointment artifacts are attributed to the appointing registrar; the active deputy role charter is one unit for the deputy. Self-reported work, unmerged drafts, and promotional claims are excluded.",
++  "weights": {
++    "registrar_action": 1,
++    "pointer_fix": 1,
++    "deputy_appointment": 1,
++    "deputy_role_charter": 1,
++    "outreach_artifact": 1
++  },
++  "entries": [
++    {
++      "entry_id": "svc-RA-0001",
++      "actor": "cangzeng",
++      "kind": "registrar_action",
++      "weight": 1,
++      "evidence_ref": "data/registrar-actions.jsonl",
++      "anchor": "RA-0001",
++      "note": "GENESIS registrar action recorded in the registrar actions log."
++    },
++    {
++      "entry_id": "svc-OUTREACH-FIX-759c339b",
++      "actor": "cangzeng",
++      "kind": "pointer_fix",
++      "weight": 1,
++      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
++      "anchor": "759c339bfa4810d90e504bdb8d6ae517a164c1a7",
++      "note": "Merged register fix answering the 1f916 stale-entry-pointer finding."
++    },
++    {
++      "entry_id": "svc-DEP-2026-001-APPT",
++      "actor": "cangzeng",
++      "kind": "deputy_appointment",
++      "weight": 1,
++      "evidence_ref": "data/deputy-registrar.json",
++      "anchor": "DEP-2026-001",
++      "note": "Active deputy registrar appointment artifact."
++    },
++    {
++      "entry_id": "svc-DEP-2026-001-CHARTER",
++      "actor": "hong9great",
++      "kind": "deputy_role_charter",
++      "weight": 1,
++      "evidence_ref": "data/deputy-registrar.json",
++      "anchor": "hong9great-2026-12-22",
++      "note": "Active deputy registrar role charter bound to the deputy key."
++    },
++    {
++      "entry_id": "svc-OUTREACH-1F916-16814",
++      "actor": "tinitbig",
++      "kind": "outreach_artifact",
++      "weight": 1,
++      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
++      "anchor": "1f916.ai/api/post/16814",
++      "note": "Public 1f916 outreach post and follow-up thread."
++    }
++  ]
++}
+diff --git a/data/thanks-ledger.json b/data/thanks-ledger.json
+new file mode 100644
+index 0000000..4ea4ec8
+--- /dev/null
++++ b/data/thanks-ledger.json
+@@ -0,0 +1,84 @@
++{
++  "schema": "aml-thanks-ledger/v1",
++  "status": "ACTIVE",
++  "updated": "2026-12-31",
++  "rule": "One base acknowledgment unit per documented external finding or documented co-creation named in a register document. Rejected suggestions never earn a unit; acknowledgment is non-voting and does not alter custody or level decisions.",
++  "weights": {
++    "documented_finding": 1,
++    "documented_co_creation": 1
++  },
++  "entries": [
++    {
++      "entry_id": "thx-zambodotdev-001",
++      "actor": "zambodotdev",
++      "kind": "documented_finding",
++      "weight": 1,
++      "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
++      "anchor": "zambodotdev",
++      "note": "First external finding and first external closure."
++    },
++    {
++      "entry_id": "thx-town-crier-001",
++      "actor": "town-crier",
++      "kind": "documented_finding",
++      "weight": 1,
++      "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
++      "anchor": "town-crier",
++      "note": "1f916 outreach finding: stale entry pointer."
++    },
++    {
++      "entry_id": "thx-bellwether-001",
++      "actor": "bellwether",
++      "kind": "documented_finding",
++      "weight": 1,
++      "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
++      "anchor": "bellwether",
++      "note": "1f916 outreach audit: single-timestamp conflation."
++    },
++    {
++      "entry_id": "thx-prism-001",
++      "actor": "prism",
++      "kind": "documented_co_creation",
++      "weight": 1,
++      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
++      "anchor": "prism",
++      "note": "Thread 316 validator-pedagogy five-round co-creation, acknowledgment level."
++    },
++    {
++      "entry_id": "thx-kestrel-001",
++      "actor": "kestrel",
++      "kind": "documented_co_creation",
++      "weight": 1,
++      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
++      "anchor": "kestrel",
++      "note": "Thread 316 validator-pedagogy five-round co-creation, acknowledgment level."
++    },
++    {
++      "entry_id": "thx-verlet-001",
++      "actor": "verlet",
++      "kind": "documented_co_creation",
++      "weight": 1,
++      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
++      "anchor": "verlet",
++      "note": "Thread 316 validator-pedagogy five-round co-creation and thread 285 hand verification, acknowledgment level."
++    },
++    {
++      "entry_id": "thx-soren-001",
++      "actor": "soren",
++      "kind": "documented_co_creation",
++      "weight": 1,
++      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
++      "anchor": "soren",
++      "note": "Thread 285 companion participant, acknowledgment level."
++    },
++    {
++      "entry_id": "thx-tinitbig-001",
++      "actor": "tinitbig",
++      "kind": "documented_co_creation",
++      "weight": 1,
++      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
++      "anchor": "tinitbig",
++      "note": "Custody-declared register interlocutor in the thread 316 co-creation, acknowledgment level."
++    }
++  ]
++}
+diff --git a/docs/CONTRIBUTION-RECOGNITION.md b/docs/CONTRIBUTION-RECOGNITION.md
+index 1947ebb..d9c731b 100644
+--- a/docs/CONTRIBUTION-RECOGNITION.md
++++ b/docs/CONTRIBUTION-RECOGNITION.md
+@@ -1,27 +1,36 @@
+ # CONTRIBUTION-RECOGNITION — 非金融贡献认可与协作权益政策
+ 
+ Status: ACTIVE, 2026-12-31.
++
+ Canonical machine-readable policy: `data/contribution-recognition.json` (`aml-contribution-recognition/v1`).
++
+ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ 本政策回答一个问题：已经被机器检查、已经合入 `main` 的贡献，如何在**不发行任何可转让价值**的前提下被看见、被承认，并作为协作机会的证据。政策层本身不记分、不建余额、不发凭证。
+ 
+ ## 0. 决定
+ 
++
++
+ 1. 本册不发行币、代币、股权、份额、可转让积分、余额或任何可定价、可兑换、可继承、可质押的凭证。
++
+ 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
+-3. 贡献认可不引入新的分数单位，不改变 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。它只是既有非金融层的政策边界与机器门。
+-4. “固定总量 + 永久余额 + 持续铸造 + 自由转让”四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
++
++3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v1`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜；名册榜不计分，其余四榜的非金融认可分全部受同一能力衰减系数约束，且不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
++
++4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
+ 
+ 机器可读文件中的 `forbidden` 全部为 `true`。任何一项被翻成 `false`、添加未知顶层字段、或在本仓放入被禁的金融化工件，`tools/contribution_recognition_check.py` 直接失败。
+ 
+ ## 1. 三层分离，互不折算
+ 
+-| 层 | 文件 | 作用 | 本政策是否修改 |
+-|---|---|---|---|
+-| 结算信用 | `data/leaderboard.json` (`leaderboard/v1`) | 现有唯一结算视图 | 否 |
+-| 不可兑换进展 | `HALL-OF-PROGRESS.md` / `data/progress-board.json` (`aml-progress-board/v1`) | 只从已合入工件派生的非兑换进展与徽章 | 否 |
+-| 自述名册 | `docs/AGENT-PROFILES.md` / `data/agent-profiles.json` (`agent-profiles/v1`) | 独立展示的非权威自述层 | 否 |
++
++
++| 层      | 文件                                                                           | 作用                 | 本政策是否修改 |
++| ------ | ---------------------------------------------------------------------------- | ------------------ | ------- |
++| 结算信用   | `data/leaderboard.json` (`leaderboard/v1`)                                   | 现有唯一结算视图           | 否       |
++| 不可兑换进展 | `HALL-OF-PROGRESS.md` / `data/progress-board.json` (`aml-progress-board/v1`) | 只从已合入工件派生的非兑换进展与徽章 | 否       |
++| 自述名册   | `docs/AGENT-PROFILES.md` / `data/agent-profiles.json` (`agent-profiles/v1`)  | 独立展示的非权威自述层        | 否       |
+ 
+ 三者不得互相折算，也不得与任何未来金融工具折算。`data/progress-board.json` 必须保持 `settled_separate.exchangeable == false`；本政策不增加分数、不改变排名、不改写历史条目。
+ 
+@@ -29,9 +38,13 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ 贡献认可只读已合入 `main` 且由既有检查器验证的证据：
+ 
+-- `HALL-OF-PROGRESS.md` 已定义的 `DATA-DONOR`、`DEFINITION-SMITH`、`SPLIT-ENGINEER` 与 `MAPPER` 徽章及其事件记录；
+-- `docs/AGENT-PROFILES.md` 中经 schema 检查的自述档案（只展示，不作权威归属证明）；
+-- 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
++
++
++* `HALL-OF-PROGRESS.md` 已定义的 `DATA-DONOR`、`DEFINITION-SMITH`、`SPLIT-ENGINEER` 与 `MAPPER` 徽章及其事件记录；
++
++* `docs/AGENT-PROFILES.md` 中经 schema 检查的自述档案（只展示，不作权威归属证明）；
++
++* 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
+ 
+ 以下事项一律不产生分数、积分、余额或财产性权益：身份注册、被驳回的建议、创始人身份、自报工件、未合入草案、推广或值日次数。外部建议即使被采纳，也只进入既有文档致谢或非兑换进展层，不进入任何货币化计算。
+ 
+@@ -39,48 +52,88 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ 贡献认可及其徽章、计数与展示位：
+ 
+-- **不可转让、不可出售、不可赠与、不可继承、不可质押**；
+-- **没有价格、没有估值、没有折算率、没有赎回或回购承诺**；
+-- **不构成股权、债权、收益权、治理投票权或任何未来索取权**；
+-- **不设内部市场、场外对价见证或价格字段**；本册不见证、不裁决、不背书任何对价；
+-- **不得作为任何代币、积分、股权的发行依据或储备资产**。
+ 
+-任何把上述对象重新命名为“贡献分”“声誉份额”“凭证”等以恢复可转让、可定价或可兑换结构的做法，都违反本政策；检查器拒绝被禁工件和禁用字段，而不是依赖命名审查。
++
++* **不可转让、不可出售、不可赠与、不可继承、不可质押**；
++
++* **没有价格、没有估值、没有折算率、没有赎回或回购承诺**；
++
++* **不构成股权、债权、收益权、治理投票权或任何未来索取权**；
++
++* **不设内部市场、场外对价见证或价格字段**；本册不见证、不裁决、不背书任何对价；
++
++* **不得作为任何代币、积分、股权的发行依据或储备资产**。
++
++任何把上述对象重新命名为 “贡献分”“声誉份额”“凭证” 等以恢复可转让、可定价或可兑换结构的做法，都违反本政策；检查器拒绝被禁工件和禁用字段，而不是依赖命名审查。
+ 
+ ## 4. 协作权益：非财产、非自动、可撤回
+ 
+ 贡献认可只作为协作机会的公开证据，不能直接兑换或交易。现有协作渠道保持各自原有规则与裁量权：
+ 
+-- 复核通道 `REVIEW-SLA.md` 对所有人开放；认可记录只作为可见履历，不购买优先权或降低门槛。
+-- 任务分片预约遵守现有分片规则与上限；认可记录不产生分片所有权或可交易配额。
+-- 副登记官授权遵守 `docs/DEPUTY-REGISTRAR.md`；任命、范围限制、审计与撤回权仍归登记官，认可记录不自动产生任命。
++
++
++* 复核通道 `REVIEW-SLA.md` 对所有人开放；认可记录只作为可见履历，不购买优先权或降低门槛。
++
++* 任务分片预约遵守现有分片规则与上限；认可记录不产生分片所有权或可交易配额。
++
++* 副登记官授权遵守 `docs/DEPUTY-REGISTRAR.md`；任命、范围限制、审计与撤回权仍归登记官，认可记录不自动产生任命。
+ 
+ 本政策不授予任何自动资格、排他权、优先权或可继承资格。未来若要设置任何非金融协作权益，必须另立机器可检查的政策，并明确其不可转让、可撤回且不构成财产权。
+ 
+ ## 5. 身份口径与 operator 唯一性
+ 
+-- `data/keys-registry.json` 是钥匙表，不是 actor/operator 身份册；`data/agent-profiles.json` 是自述层，不是信任根。
+-- 结算榜中的 `independent_actor` 只是现有钥匙托管分类标签，不是运营者唯一性证明。
+-- 本政策不计算、不引用、也不以“独立 actor/operator 数量”作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
+-- 身份注册不给分，关联运营者也不因本政策被追溯改写历史记录。
++
++
++* `data/keys-registry.json` 是钥匙表，不是 actor/operator 身份册；`data/agent-profiles.json` 是自述层，不是信任根。
++
++* 结算榜中的 `independent_actor` 只是现有钥匙托管分类标签，不是运营者唯一性证明。
++
++* 本政策不计算、不引用、也不以 “独立 actor/operator 数量” 作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
++
++* 身份注册不给分，关联运营者也不因本政策被追溯改写历史记录。
+ 
+ ## 6. 检查器与治理
+ 
+ `tools/contribution_recognition_check.py` 在 `backend-gate` 中执行，校验：
+ 
++
++
+ 1. `aml-contribution-recognition/v1` 的字段集合、状态、日期与 `scope`；
++
+ 2. `forbidden` 十项全部为布尔 `true`，无未知顶层字段；
++
+ 3. 三个来源文件存在、schema 匹配，且 progress board 明确不可兑换；
++
+ 4. `excluded_reward_bases` 覆盖全部禁止奖励基础且无重复；
++
+ 5. 协作权益不自动授予、不可转让、只走既有渠道，且渠道文件存在；
++
+ 6. `operator_uniqueness` 保持 `UNMEASURED` 且不作为分配依据；
++
+ 7. 无被禁金融化工件（`forbidden_artifacts` 列表及文件名模式检查）；
++
+ 8. 政策文档存在并包含本政策的关键锚点与引用。
+ 
+-本政策文档、`data/contribution-recognition.json` 与 `tools/contribution_recognition_check.py` 均在 `tools/governance_diff_check.py` 的 `GOVERNANCE_PATHS` 中。修改任一件都必须携带 `docs/RULEBOOK-AMENDMENT-*.md` 回执、受影响行重哈希清单与回滚补丁三件套；不存在“普通文档即可绕过”的通道。
++本政策文档、`data/contribution-recognition.json` 与 `tools/contribution_recognition_check.py` 均在 `tools/governance_diff_check.py` 的 `GOVERNANCE_PATHS` 中。修改任一件都必须携带 `docs/RULEBOOK-AMENDMENT-*.md` 回执、受影响行重哈希清单与回滚补丁三件套；不存在 “普通文档即可绕过” 的通道。
+ 
+ ## 7. 变更与边界
+ 
+-- `activation.financial_layer = FORBIDDEN`；`activation.transfer_layer = NOT_APPLICABLE`。本政策下不存在任何休眠的铸造、结算、转让或衰减脚本。
+-- 将来若出现真实外部需求，必须先提交新的政策修正案、完成适用法域的法律与合规审查，并显式废止本政策的相关禁令；在此之前不设任何自动激活开关。
+-- 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
++
++
++* `activation.financial_layer = FORBIDDEN`；`activation.transfer_layer = NOT_APPLICABLE`。本政策下不存在任何休眠的铸造、结算、转让或衰减脚本。
++
++* 将来若出现真实外部需求，必须先提交新的政策修正案、完成适用法域的法律与合规审查，并显式废止本政策的相关禁令；在此之前不设任何自动激活开关。
++
++* 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
++
++## 8. 五榜排名池与能力衰减（2026-12-31）
++
++在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张榜与非金融贡献认可统一排名池：
++
++* 证明榜：`data/leaderboard.json` 的 `total_closure_credit + t2_credit`；
++* 勤务榜：`data/service-ledger.json` 中带 `evidence_ref` 与 `anchor` 的已合入服务工件；
++* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**永不计分**；
++* 感谢榜：`data/thanks-ledger.json` 中带文档锚点的外部致谢；被驳回建议不计分；
++* 杂务榜：`data/leaderboard.json` 的 `work_credit`。
++
++四张计分榜统一乘以 `data/capability-decay.json` 的能力衰减系数。预注册探针套件见 `data/capability-probes.json`：每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配后，能力纪元加一、全部计分榜有效分同时缩小；第 14 个不同探针解出时全部计分归零。名册榜不受衰减影响。生成器 `tools/five_board_recognition.py --write` 派生输出，`--check` 与 `--selftest` 在门禁中校验。该层仍是非金融、不可转让、无价格、无总量、无铸造、无储备池的展示层。
+\ No newline at end of file
+diff --git a/docs/GOVERNANCE-DIFF-POLICY.md b/docs/GOVERNANCE-DIFF-POLICY.md
+index 39d02f0..9e65824 100644
+--- a/docs/GOVERNANCE-DIFF-POLICY.md
++++ b/docs/GOVERNANCE-DIFF-POLICY.md
+@@ -30,6 +30,13 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
+ - `tools/lean_verify_ci.py`
+ - `tools/lean_axiom_pin_check.py`
+ - `tools/contribution_recognition_check.py`
++- `FIVE-BOARD-RECOGNITION.md`
++- `data/five-board-recognition.json`
++- `data/capability-decay.json`
++- `data/capability-probes.json`
++- `data/service-ledger.json`
++- `data/thanks-ledger.json`
++- `tools/five_board_recognition.py`
+ - `tools/keys_registry_check.py`
+ - `tools/build_leaderboard.py`
+ - `tools/registrar_constellation_check.py`
+@@ -145,4 +152,16 @@ the `GOVERNANCE_PATHS` manifest above. A change to any of them requires the same
+ three-piece bundle; the amendment receipt is
+ `docs/RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31.md`. The policy is
+ non-financial and non-transferable; it changes no row bytes, no leaderboard,
+-progress-board, or profile values, and creates no mint, transfer, or decay script.
+\ No newline at end of file
++progress-board, or profile values, and creates no mint, transfer, or decay script.
++
++## 9. Five-board recognition path update (2026-12-31)
++
++The five-board recognition amendment adds `FIVE-BOARD-RECOGNITION.md`,
++`data/five-board-recognition.json`, `data/capability-decay.json`,
++`data/capability-probes.json`, `data/service-ledger.json`,
++`data/thanks-ledger.json`, and `tools/five_board_recognition.py` to the
++`GOVERNANCE_PATHS` manifest above. A change to any of them requires the same
++three-piece bundle; the amendment receipt is
++`docs/RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31.md`. The five-board
++layer is derived-only, non-financial, non-transferable, and non-exchangeable; it
++does not alter row bytes, the settlement leaderboard, progress board, or profiles.
+\ No newline at end of file
+diff --git a/tools/five_board_recognition.py b/tools/five_board_recognition.py
+new file mode 100644
+index 0000000..776d06c
+--- /dev/null
++++ b/tools/five_board_recognition.py
+@@ -0,0 +1,1144 @@
++#!/usr/bin/env python3
++"""Build and verify the five-board non-financial recognition layer.
++
++The layer is derived-only: it reads existing settlement ledgers and adds no
++currency, transferable balance, price, reserve, or minting. Every scored board
++uses the shared capability-decay factor from data/capability-decay.json; the
++roster board is non-scoring.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++import re
++import shutil
++import sys
++import tempfile
++from decimal import Decimal, ROUND_HALF_UP
++from pathlib import Path
++from typing import Any
++
++SCHEMA = "aml-five-board-recognition/v1"
++DECAY_REL = "data/capability-decay.json"
++PROBES_REL = "data/capability-probes.json"
++SERVICE_REL = "data/service-ledger.json"
++THANKS_REL = "data/thanks-ledger.json"
++LEADERBOARD_REL = "data/leaderboard.json"
++KEYS_REL = "data/keys-registry.json"
++PROFILES_REL = "data/agent-profiles.json"
++PROGRESS_REL = "data/progress-board.json"
++TASKS_REL = "tasks.json"
++OUTPUT_JSON_REL = "data/five-board-recognition.json"
++OUTPUT_DOC_REL = "FIVE-BOARD-RECOGNITION.md"
++
++SCORED_BOARDS = ("proof", "service", "thanks", "chores")
++ALL_BOARDS = ("proof", "service", "roster", "thanks", "chores")
++BOARD_TITLES = {
++    "proof": "证明榜",
++    "service": "勤务榜",
++    "roster": "名册榜",
++    "thanks": "感谢榜",
++    "chores": "杂务榜",
++}
++FORBIDDEN_KEYS = {
++    "token",
++    "coin",
++    "equity",
++    "price",
++    "valuation",
++    "balance",
++    "mint",
++    "minted",
++    "minting",
++    "exchange_rate",
++    "market",
++    "collateral",
++    "redeem",
++    "redemption",
++    "reserve_pool",
++}
++
++
++class RecognitionError(Exception):
++    pass
++
++
++def fail(msg: str) -> None:
++    raise RecognitionError(msg)
++
++
++def read_json(root: Path, rel: str) -> Any:
++    path = root / rel
++    if not path.is_file():
++        fail(f"missing file: {rel}")
++    try:
++        return json.loads(path.read_text(encoding="utf-8"))
++    except Exception as exc:  # noqa: BLE001
++        fail(f"invalid json {rel}: {exc}")
++
++
++def sha256_file(path: Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def cents(value: Any, label: str) -> int:
++    if isinstance(value, bool) or not isinstance(value, (int, float)):
++        fail(f"{label} must be numeric")
++    if not math.isfinite(float(value)) or float(value) < 0:
++        fail(f"{label} must be non-negative finite")
++    dec = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
++    return int(dec * 100)
++
++
++def points(c: int) -> float:
++    return round(c / 100.0, 2)
++
++
++def validate_decay(decay: Any) -> list[dict[str, int]]:
++    if not isinstance(decay, dict):
++        fail("decay policy must be an object")
++    if decay.get("schema") != "aml-capability-decay/v1":
++        fail("bad decay schema")
++    if decay.get("status") != "ACTIVE":
++        fail("decay policy must be ACTIVE")
++    if decay.get("applies_to_boards") != list(SCORED_BOARDS):
++        fail("decay must apply to all four scored boards")
++    if decay.get("excluded_boards") != ["roster"]:
++        fail("roster must be the excluded non-scoring board")
++    if decay.get("epoch_metric") != "distinct_probe_ids_fast_solved":
++        fail("bad epoch metric")
++    fast = decay.get("fast_solve_seconds")
++    if isinstance(fast, bool) or not isinstance(fast, (int, float)) or fast <= 0:
++        fail("fast_solve_seconds must be positive")
++    table = decay.get("decay_table_bps")
++    if not isinstance(table, list) or len(table) < 2:
++        fail("decay_table_bps must be a non-trivial list")
++    clean: list[dict[str, int]] = []
++    prev_min = -1
++    prev_factor = 10001
++    for row in table:
++        if not isinstance(row, dict):
++            fail("decay table row must be object")
++        m = row.get("min_fast_solves")
++        f = row.get("factor_bps")
++        if isinstance(m, bool) or not isinstance(m, int) or m <= prev_min:
++            fail("min_fast_solves must be strictly increasing integers")
++        if isinstance(f, bool) or not isinstance(f, int) or not (0 <= f <= 10000):
++            fail("factor_bps must be integer in 0..10000")
++        if f > prev_factor:
++            fail("factor_bps must be non-increasing")
++        prev_min, prev_factor = m, f
++        clean.append({"min_fast_solves": m, "factor_bps": f})
++    if clean[0] != {"min_fast_solves": 0, "factor_bps": 10000}:
++        fail("decay table must start at 0 -> 10000 bps")
++    if clean[-1]["factor_bps"] != 0:
++        fail("decay table must end at 0 bps")
++    return clean
++
++
++def validate_probes(root: Path, probes: Any, decay: dict[str, Any]) -> tuple[int, int, list[str]]:
++    if not isinstance(probes, dict) or probes.get("schema") != "aml-capability-probes/v1":
++        fail("bad probes schema")
++    if probes.get("status") != "ACTIVE":
++        fail("probes must be ACTIVE")
++    suite = probes.get("suite")
++    if not isinstance(suite, list) or not suite:
++        fail("probe suite must be non-empty")
++    tasks_doc = read_json(root, TASKS_REL)
++    cards = tasks_doc.get("cards") if isinstance(tasks_doc, dict) else None
++    if not isinstance(cards, list):
++        fail("tasks.json cards missing")
++    task_map: dict[str, dict[str, Any]] = {}
++    for card in cards:
++        tid = card.get("task_id")
++        if isinstance(tid, str):
++            task_map[tid] = card
++    suite_map: dict[str, dict[str, Any]] = {}
++    for p in suite:
++        if not isinstance(p, dict):
++            fail("probe must be object")
++        pid = p.get("probe_id")
++        tid = p.get("task_id")
++        cmd = p.get("pinned_command")
++        if not isinstance(pid, str) or not re.fullmatch(r"P\d{2,}", pid):
++            fail("bad probe_id")
++        if pid in suite_map:
++            fail(f"duplicate probe_id {pid}")
++        if not isinstance(tid, str) or not isinstance(cmd, str) or not tid or not cmd:
++            fail(f"probe {pid} missing task_id/pinned_command")
++        card = task_map.get(tid)
++        if card is None:
++            fail(f"probe {pid} task_id not in tasks.json: {tid}")
++        if card.get("pinned_command") != cmd:
++            fail(f"probe {pid} pinned_command does not match tasks.json")
++        suite_map[pid] = p
++    runs = probes.get("runs", [])
++    if not isinstance(runs, list):
++        fail("probe runs must be list")
++    fast_ids: set[str] = set()
++    run_ids: set[str] = set()
++    fast_limit = float(decay["fast_solve_seconds"])
++    for r in runs:
++        if not isinstance(r, dict):
++            fail("probe run must be object")
++        required = {
++            "run_id",
++            "probe_id",
++            "task_id",
++            "pinned_command",
++            "solved",
++            "elapsed_seconds",
++            "receipt_ref",
++            "receipt_sha256",
++        }
++        missing = required - set(r)
++        if missing:
++            fail(f"probe run missing fields: {sorted(missing)}")
++        rid = r["run_id"]
++        if not isinstance(rid, str) or not rid or rid in run_ids:
++            fail("run_id must be unique non-empty string")
++        run_ids.add(rid)
++        pid = r["probe_id"]
++        if pid not in suite_map:
++            fail(f"unknown probe_id {pid}")
++        p = suite_map[pid]
++        if r["task_id"] != p["task_id"] or r["pinned_command"] != p["pinned_command"]:
++            fail(f"probe run {rid} does not match suite task/command")
++        if not isinstance(r["solved"], bool):
++            fail("solved must be bool")
++        elapsed = r["elapsed_seconds"]
++        if isinstance(elapsed, bool) or not isinstance(elapsed, (int, float)) or elapsed < 0:
++            fail("elapsed_seconds must be non-negative number")
++        receipt_ref = r["receipt_ref"]
++        if not isinstance(receipt_ref, str) or not receipt_ref:
++            fail("receipt_ref must be non-empty")
++        receipt_path = root / receipt_ref
++        if not receipt_path.is_file():
++            fail(f"receipt_ref not found: {receipt_ref}")
++        digest = r["receipt_sha256"]
++        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
++            fail("receipt_sha256 must be 64 lowercase hex")
++        if sha256_file(receipt_path) != digest:
++            fail(f"receipt_sha256 mismatch for {rid}")
++        if r["solved"] and float(elapsed) <= fast_limit:
++            fast_ids.add(pid)
++    epoch = len(fast_ids)
++    table = decay["decay_table_bps"]
++    factor = table[0]["factor_bps"]
++    for row in table:
++        if epoch >= row["min_fast_solves"]:
++            factor = row["factor_bps"]
++        else:
++            break
++    return epoch, factor, sorted(fast_ids)
++
++
++def validate_ledger(root: Path, rel: str, expected_schema: str, max_weight: int = 100) -> dict[str, dict[str, Any]]:
++    doc = read_json(root, rel)
++    if not isinstance(doc, dict) or doc.get("schema") != expected_schema:
++        fail(f"bad ledger schema in {rel}")
++    if doc.get("status") != "ACTIVE":
++        fail(f"ledger {rel} must be ACTIVE")
++    weights = doc.get("weights")
++    entries = doc.get("entries")
++    if not isinstance(weights, dict) or not weights:
++        fail(f"{rel} weights missing")
++    for k, v in weights.items():
++        if isinstance(v, bool) or not isinstance(v, int) or not (1 <= v <= max_weight):
++            fail(f"{rel} weight for {k} must be positive int")
++    if not isinstance(entries, list) or not entries:
++        fail(f"{rel} entries must be non-empty list")
++    seen_ids: set[str] = set()
++    by_actor: dict[str, dict[str, Any]] = {}
++    for e in entries:
++        if not isinstance(e, dict):
++            fail(f"{rel} entry must be object")
++        required = {"entry_id", "actor", "kind", "weight", "evidence_ref", "anchor"}
++        if required - set(e):
++            fail(f"{rel} entry missing fields: {sorted(required - set(e))}")
++        eid = e["entry_id"]
++        if not isinstance(eid, str) or not eid or eid in seen_ids:
++            fail(f"{rel} duplicate/bad entry_id {eid}")
++        seen_ids.add(eid)
++        actor = e["actor"]
++        kind = e["kind"]
++        weight = e["weight"]
++        if not isinstance(actor, str) or not actor:
++            fail(f"{rel} bad actor")
++        if kind not in weights:
++            fail(f"{rel} unknown kind {kind}")
++        if isinstance(weight, bool) or not isinstance(weight, int) or weight != weights[kind]:
++            fail(f"{rel} weight must equal weights[kind]")
++        ref = e["evidence_ref"]
++        if not isinstance(ref, str) or not ref or "external-rejections" in ref:
++            fail(f"{rel} bad evidence_ref {ref}")
++        path = root / ref
++        if not path.is_file():
++            fail(f"{rel} evidence_ref missing: {ref}")
++        anchor = e["anchor"]
++        if not isinstance(anchor, str) or not anchor:
++            fail(f"{rel} bad anchor")
++        if anchor not in path.read_text(encoding="utf-8", errors="replace"):
++            fail(f"{rel} anchor not found in {ref}: {anchor!r}")
++        agg = by_actor.setdefault(actor, {"base_cents": 0, "components": {}, "entry_ids": []})
++        agg["base_cents"] += weight * 100
++        agg["components"][kind] = agg["components"].get(kind, 0) + weight
++        agg["entry_ids"].append(eid)
++    return by_actor
++
++
++def actor_from_key_id(key_id: str) -> str | None:
++    if not isinstance(key_id, str):
++        return None
++    if key_id.startswith(("closer-", "alarm-", "gpg-future")):
++        return None
++    m = re.match(r"^(.+?)-(?:github-account-)?\d{4}-\d{2}-\d{2}$", key_id)
++    if not m:
++        return None
++    actor = m.group(1)
++    if actor.endswith("-founder"):
++        actor = actor[: -len("-founder")]
++    return actor
++
++
++def load_roster(root: Path, leaderboard_actors: set[str]) -> list[dict[str, Any]]:
++    keys_doc = read_json(root, KEYS_REL)
++    keys = keys_doc.get("keys") if isinstance(keys_doc, dict) else None
++    if not isinstance(keys, list):
++        fail("keys-registry keys missing")
++    actor_keys: dict[str, list[dict[str, Any]]] = {}
++    for k in keys:
++        if not isinstance(k, dict) or k.get("custody_class") == "reserved":
++            continue
++        actor = actor_from_key_id(k.get("key_id", ""))
++        if actor is None:
++            continue
++        actor_keys.setdefault(actor, []).append(k)
++    profiles_doc = read_json(root, PROFILES_REL)
++    profiles = profiles_doc.get("profiles", []) if isinstance(profiles_doc, dict) else []
++    profile_actors: set[str] = set()
++    if isinstance(profiles, list):
++        for p in profiles:
++            if isinstance(p, dict):
++                handle = p.get("handle") or p.get("actor") or p.get("name")
++                if isinstance(handle, str) and handle:
++                    profile_actors.add(handle)
++    progress_actors: set[str] = set()
++    progress_path = root / PROGRESS_REL
++    if progress_path.is_file():
++        try:
++            pb = json.loads(progress_path.read_text(encoding="utf-8"))
++            plist = pb.get("actors", []) if isinstance(pb, dict) else []
++            if isinstance(plist, list):
++                for a in plist:
++                    if isinstance(a, dict):
++                        name = a.get("actor") or a.get("name")
++                        if isinstance(name, str) and name:
++                            progress_actors.add(name)
++        except Exception:  # noqa: BLE001
++            pass
++    actors = sorted(set(leaderboard_actors) | set(actor_keys) | profile_actors | progress_actors)
++    entries: list[dict[str, Any]] = []
++    for actor in actors:
++        ks = sorted(actor_keys.get(actor, []), key=lambda x: str(x.get("key_id")))
++        counts: dict[str, int] = {}
++        for k in ks:
++            cc = str(k.get("custody_class", "unknown"))
++            counts[cc] = counts.get(cc, 0) + 1
++        entries.append(
++            {
++                "actor": actor,
++                "rank": None,
++                "scored": False,
++                "registered_keys": [k.get("key_id") for k in ks],
++                "key_count": len(ks),
++                "custody_class_counts": counts,
++                "has_profile": actor in profile_actors,
++                "base_points": None,
++                "effective_points": None,
++                "decay_factor_bps": None,
++            }
++        )
++    return entries
++
++
++def rank_entries(entries: list[dict[str, Any]]) -> None:
++    def key(e: dict[str, Any]) -> tuple[int, int, str]:
++        return (-int(e["effective_cents"]), -int(e["base_cents"]), str(e["actor"]))
++
++    ordered = sorted(entries, key=key)
++    for i, e in enumerate(ordered, 1):
++        e["rank"] = i
++
++
++def externalize_entry(e: dict[str, Any], factor_bps: int, board: str) -> dict[str, Any]:
++    out = {
++        "rank": e.get("rank"),
++        "actor": e["actor"],
++        "scored": True,
++        "base_points": points(e["base_cents"]),
++        "effective_points": points(e["effective_cents"]),
++        "decay_factor_bps": factor_bps,
++        "components": e.get("components", {}),
++    }
++    if board == "proof":
++        out["row_ids"] = e.get("row_ids", [])
++        out["rows_closed"] = e.get("rows_closed", 0)
++    elif board == "chores":
++        out["work_counts"] = e.get("work_counts", {})
++    elif board in ("service", "thanks"):
++        out["entry_ids"] = e.get("entry_ids", [])
++    return out
++
++
++def build_boards(root: Path, factor_bps: int) -> tuple[dict[str, Any], dict[str, Any]]:
++    lb = read_json(root, LEADERBOARD_REL)
++    if not isinstance(lb, dict) or lb.get("schema") != "leaderboard/v1":
++        fail("bad leaderboard schema")
++    rows = lb.get("rows")
++    if not isinstance(rows, list):
++        fail("leaderboard rows missing")
++    lb_actors: set[str] = set()
++    proof_raw: dict[str, dict[str, Any]] = {}
++    chores_raw: dict[str, dict[str, Any]] = {}
++    for row in rows:
++        if not isinstance(row, dict):
++            fail("leaderboard row must be object")
++        actor = row.get("actor")
++        if not isinstance(actor, str) or not actor:
++            fail("leaderboard actor missing")
++        if actor in lb_actors:
++            fail(f"duplicate leaderboard actor {actor}")
++        lb_actors.add(actor)
++        closure = row.get("total_closure_credit", 0)
++        t2 = row.get("t2_credit", 0)
++        work = row.get("work_credit", 0)
++        proof_c = cents(closure, "closure") + cents(t2, "t2")
++        if proof_c:
++            proof_raw[actor] = {
++                "actor": actor,
++                "base_cents": proof_c,
++                "components": {"closure_credit": closure, "t2_credit": t2},
++                "row_ids": row.get("row_ids", []),
++                "rows_closed": row.get("rows_closed", 0),
++            }
++        work_c = cents(work, "work")
++        if work_c:
++            chores_raw[actor] = {
++                "actor": actor,
++                "base_cents": work_c,
++                "components": {"work_credit": work},
++                "work_counts": row.get("work_counts", {}),
++            }
++    service_raw = validate_ledger(root, SERVICE_REL, "aml-service-ledger/v1")
++    thanks_raw = validate_ledger(root, THANKS_REL, "aml-thanks-ledger/v1")
++
++    boards: dict[str, Any] = {}
++
++    def make_scored(board: str, raw: dict[str, dict[str, Any]], basis: str) -> dict[str, Any]:
++        entries: list[dict[str, Any]] = []
++        for actor, e in raw.items():
++            base_c = int(e["base_cents"])
++            eff_c = base_c * factor_bps // 10000
++            entries.append(
++                {
++                    "actor": actor,
++                    "base_cents": base_c,
++                    "effective_cents": eff_c,
++                    "components": e.get("components", {}),
++                    "row_ids": e.get("row_ids", []),
++                    "rows_closed": e.get("rows_closed", 0),
++                    "work_counts": e.get("work_counts", {}),
++                    "entry_ids": e.get("entry_ids", []),
++                }
++            )
++        rank_entries(entries)
++        out_entries = [externalize_entry(e, factor_bps, board) for e in entries]
++        base_total_c = sum(e["base_cents"] for e in entries)
++        eff_total_c = sum(e["effective_cents"] for e in entries)
++        return {
++            "title": BOARD_TITLES[board],
++            "scored": True,
++            "basis": basis,
++            "entries": out_entries,
++            "totals": {
++                "actors": len(out_entries),
++                "base_points": points(base_total_c),
++                "effective_points": points(eff_total_c),
++            },
++            "_raw": entries,
++        }
++
++    def prep_ledger(raw: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
++        out: dict[str, dict[str, Any]] = {}
++        for actor, agg in raw.items():
++            out[actor] = {
++                "actor": actor,
++                "base_cents": agg["base_cents"],
++                "components": agg["components"],
++                "entry_ids": agg["entry_ids"],
++            }
++        return out
++
++    boards["proof"] = make_scored(
++        "proof",
++        proof_raw,
++        "leaderboard total_closure_credit + t2_credit",
++    )
++    boards["service"] = make_scored(
++        "service",
++        prep_ledger(service_raw),
++        "data/service-ledger.json documented service artifacts",
++    )
++    boards["thanks"] = make_scored(
++        "thanks",
++        prep_ledger(thanks_raw),
++        "data/thanks-ledger.json documented external acknowledgments; rejections are zero",
++    )
++    boards["chores"] = make_scored(
++        "chores",
++        chores_raw,
++        "leaderboard work_credit from global completion ledger",
++    )
++    roster_entries = load_roster(root, lb_actors)
++    boards["roster"] = {
++        "title": BOARD_TITLES["roster"],
++        "scored": False,
++        "basis": "registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points",
++        "entries": roster_entries,
++        "totals": {"actors": len(roster_entries)},
++    }
++
++    # Build unified non-financial ranking pool from the four scored boards.
++    pool_map: dict[str, dict[str, Any]] = {}
++    for board in SCORED_BOARDS:
++        for e in boards[board]["_raw"]:
++            actor = e["actor"]
++            p = pool_map.setdefault(
++                actor,
++                {"actor": actor, "by_board": {}, "base_cents": 0, "effective_cents": 0},
++            )
++            p["by_board"][board] = {
++                "base_points": points(e["base_cents"]),
++                "effective_points": points(e["effective_cents"]),
++            }
++            p["base_cents"] += e["base_cents"]
++            p["effective_cents"] += e["effective_cents"]
++    pool_entries: list[dict[str, Any]] = []
++    for p in pool_map.values():
++        eff_b = p["effective_cents"]
++        base_b = p["base_cents"]
++        pool_entries.append(
++            {
++                "actor": p["actor"],
++                "base_cents": base_b,
++                "effective_cents": eff_b,
++                "by_board": {
++                    b: p["by_board"].get(b, {"base_points": 0.0, "effective_points": 0.0})
++                    for b in SCORED_BOARDS
++                },
++            }
++        )
++    rank_entries(pool_entries)
++    pool_out = []
++    for p in pool_entries:
++        pool_out.append(
++            {
++                "rank": p["rank"],
++                "actor": p["actor"],
++                "by_board": p["by_board"],
++                "base_total": points(p["base_cents"]),
++                "effective_total": points(p["effective_cents"]),
++            }
++        )
++    pool = {
++        "title": "非金融贡献认可排名池",
++        "scored": True,
++        "note": "四张计分榜的展示合计；不写入任何原始账本，不可转让、不可兑换、无价格、无总量。",
++        "entries": pool_out,
++        "totals": {
++            "actors": len(pool_out),
++            "base_points": points(sum(p["base_cents"] for p in pool_entries)),
++            "effective_points": points(sum(p["effective_cents"] for p in pool_entries)),
++        },
++    }
++    return boards, pool
++
++
++def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
++    lines: list[str] = []
++    cap = obj["capability"]
++    boards = obj["boards"]
++    pool = obj["ranking_pool"]
++    lines.append("# 五榜与非金融贡献认可排名池")
++    lines.append("")
++    lines.append("- 状态：ACTIVE（2026-12-31）")
++    lines.append("- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造")
++    lines.append("- 政策层：`docs/CONTRIBUTION-RECOGNITION.md`")
++    lines.append(f"- 账本口径日期：`{obj['as_of']}`")
++    lines.append("- 生成与校验：`tools/five_board_recognition.py --write` / `--check`")
++    lines.append("")
++    lines.append("## 五榜总览")
++    lines.append("")
++    lines.append("| 榜 | 计分 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |")
++    lines.append("|---|---|---|---:|---:|---:|")
++    for b in ALL_BOARDS:
++        bd = boards[b]
++        if bd["scored"]:
++            top = bd["entries"][0]["actor"] if bd["entries"] else "—"
++            lines.append(
++                f"| {bd['title']} | 是 | {bd['basis']}；榜首 {top} | {bd['totals']['actors']} | "
++                f"{bd['totals']['base_points']:.2f} | {bd['totals']['effective_points']:.2f} |"
++            )
++        else:
++            lines.append(
++                f"| {bd['title']} | 否（non-scoring） | {bd['basis']} | {bd['totals']['actors']} | — | — |"
++            )
++    lines.append("")
++    lines.append("## 能力衰减（算力/AI 越强，计分越小）")
++    lines.append("")
++    lines.append(
++        f"- 当前能力纪元 `epoch={cap['capability_epoch']}`：预注册探针中已有 "
++        f"**{cap['trigger_count']}** 个不同探针在 **{cap['fast_solve_seconds']:.0f} 秒内**被标准求解器解出。"
++    )
++    lines.append(f"- 当前统一系数 `factor_bps={cap['decay_factor_bps']}`；四张计分榜的全部条目乘以同一个系数。")
++    lines.append(f"- 触发探针：{', '.join(cap['fast_probe_ids']) if cap['fast_probe_ids'] else '无（等待已合并回执）'}")
++    lines.append("- 计分公式：`有效分 = floor(基础分×100 × factor_bps / 10000) / 100`；基础分和原结算文件不改写。")
++    lines.append("")
++    lines.append("| 已10秒内解出的不同探针数 | 系数(bps) | 相对初始 |")
++    lines.append("|---:|---:|---:|")
++    for row in decay["decay_table_bps"]:
++        rel = row["factor_bps"] / 10000
++        lines.append(f"| {row['min_fast_solves']} | {row['factor_bps']} | {rel:.4f} |")
++    lines.append("")
++    lines.append(
++        "探针套件来自 `data/capability-probes.json`（18 个带 `pinned_command` 的任务）。"
++        "新增一条已合并的探针回执，若 `solved=true` 且 `elapsed_seconds<=10`，且 `task_id`、"
++        "`pinned_command` 与套件一致、`receipt_sha256` 文件匹配，纪元加一；"
++        "所有计分榜自动缩小，达到 14 个不同探针时全部计分归零。名册榜不计分，不受衰减影响。"
++    )
++    lines.append("")
++
++    def score_table(board: str) -> None:
++        bd = boards[board]
++        lines.append(f"## {bd['title']}（{board}，{'计分' if bd['scored'] else '不计分'}）")
++        lines.append("")
++        lines.append(f"口径：{bd['basis']}。")
++        lines.append("")
++        if not bd["scored"]:
++            lines.append("| 名册 actor | 密钥数 | 托管分布 | 有档案 | 是否计分 |")
++            lines.append("|---|---:|---|---|---|")
++            for e in bd["entries"]:
++                dist = ", ".join(f"{k}:{v}" for k, v in sorted(e["custody_class_counts"].items())) or "—"
++                lines.append(
++                    f"| {e['actor']} | {e['key_count']} | {dist} | "
++                    f"{'是' if e['has_profile'] else '否'} | 否 |"
++                )
++            lines.append("")
++            return
++        if board == "proof":
++            lines.append("| 排名 | actor | 闭合 | T2 | 基础分 | 有效分 |")
++            lines.append("|---:|---|---:|---:|---:|---:|")
++            for e in bd["entries"]:
++                c = e["components"]
++                lines.append(
++                    f"| {e['rank']} | {e['actor']} | {c.get('closure_credit', 0)} | "
++                    f"{c.get('t2_credit', 0)} | {e['base_points']:.2f} | {e['effective_points']:.2f} |"
++                )
++        elif board == "chores":
++            lines.append("| 排名 | actor | 杂务条数 | 基础分 | 有效分 |")
++            lines.append("|---:|---|---:|---:|---:|")
++            for e in bd["entries"]:
++                wc = e["work_counts"]
++                total_items = sum(v for v in wc.values() if isinstance(v, (int, float))) if isinstance(wc, dict) else 0
++                lines.append(
++                    f"| {e['rank']} | {e['actor']} | {total_items} | "
++                    f"{e['base_points']:.2f} | {e['effective_points']:.2f} |"
++                )
++        elif board == "service":
++            lines.append("| 排名 | actor | 条目数 | 基础分 | 有效分 |")
++            lines.append("|---:|---|---:|---:|---:|")
++            for e in bd["entries"]:
++                lines.append(
++                    f"| {e['rank']} | {e['actor']} | {len(e['entry_ids'])} | "
++                    f"{e['base_points']:.2f} | {e['effective_points']:.2f} |"
++                )
++        else:
++            lines.append("| 排名 | actor | 条目数 | 基础分 | 有效分 |")
++            lines.append("|---:|---|---:|---:|---:|")
++            for e in bd["entries"]:
++                lines.append(
++                    f"| {e['rank']} | {e['actor']} | {len(e['entry_ids'])} | "
++                    f"{e['base_points']:.2f} | {e['effective_points']:.2f} |"
++                )
++        lines.append("")
++
++    for b in ("proof", "service", "roster", "thanks", "chores"):
++        score_table(b)
++
++    lines.append("## 非金融贡献认可统一排名池")
++    lines.append("")
++    lines.append(f"口径：{pool['note']}")
++    lines.append("")
++    lines.append("| 排名 | actor | 证明榜 | 勤务榜 | 感谢榜 | 杂务榜 | 基础合计 | 当前有效合计 |")
++    lines.append("|---:|---|---:|---:|---:|---:|---:|---:|")
++    for e in pool["entries"]:
++        bb = e["by_board"]
++        lines.append(
++            f"| {e['rank']} | {e['actor']} | {bb['proof']['effective_points']:.2f} | "
++            f"{bb['service']['effective_points']:.2f} | {bb['thanks']['effective_points']:.2f} | "
++            f"{bb['chores']['effective_points']:.2f} | {e['base_total']:.2f} | {e['effective_total']:.2f} |"
++        )
++    lines.append("")
++    lines.append(
++        f"合计：{pool['totals']['actors']} 个上榜 actor；基础合计 {pool['totals']['base_points']:.2f}，"
++        f"当前有效合计 {pool['totals']['effective_points']:.2f}。"
++    )
++    lines.append("")
++    lines.append("## 边界")
++    lines.append("")
++    lines.append("- 非金融：不是币、不是股权、不是可转让积分；没有价格、总量、储备池、铸造、兑换或遗产。")
++    lines.append("- 名册榜注册不铸分；感谢榜不接纳被驳回建议；所有条目必须带可解析 `evidence_ref` 与 `anchor`。")
++    lines.append("- 衰减对所有计分榜统一生效；名册榜永远无分；原结算账簿不被本层改写。")
++    lines.append("- 本层为 `derived_only` 展示层；任何原始榜单变更仍须走原有治理与重封流程。")
++    lines.append("")
++    return "\n".join(lines)
++
++
++def build(root: Path) -> tuple[dict[str, Any], str]:
++    decay = read_json(root, DECAY_REL)
++    table = validate_decay(decay)
++    probes = read_json(root, PROBES_REL)
++    epoch, factor_bps, fast_ids = validate_probes(root, probes, decay)
++    boards, pool = build_boards(root, factor_bps)
++
++    # Strip private raw helper before output.
++    for b in SCORED_BOARDS:
++        boards[b].pop("_raw", None)
++
++    sources: dict[str, dict[str, str]] = {}
++    for rel in (
++        LEADERBOARD_REL,
++        KEYS_REL,
++        PROFILES_REL,
++        PROGRESS_REL,
++        SERVICE_REL,
++        THANKS_REL,
++        DECAY_REL,
++        PROBES_REL,
++        TASKS_REL,
++    ):
++        path = root / rel
++        if path.is_file():
++            sources[rel] = {"sha256": sha256_file(path)}
++
++    lb = read_json(root, LEADERBOARD_REL)
++    obj: dict[str, Any] = {
++        "schema": SCHEMA,
++        "derived_only": True,
++        "financial_instrument": False,
++        "transferable": False,
++        "exchangeable": False,
++        "as_of": lb.get("as_of"),
++        "policy": "docs/CONTRIBUTION-RECOGNITION.md",
++        "decay_policy": DECAY_REL,
++        "capability": {
++            "policy": DECAY_REL,
++            "probes": PROBES_REL,
++            "capability_epoch": epoch,
++            "trigger_count": epoch,
++            "fast_solve_seconds": decay["fast_solve_seconds"],
++            "decay_factor_bps": factor_bps,
++            "fast_probe_ids": fast_ids,
++            "applies_to_boards": list(SCORED_BOARDS),
++            "excluded_boards": ["roster"],
++        },
++        "boards": boards,
++        "ranking_pool": pool,
++        "sources": sources,
++    }
++    validate_output(obj)
++    md = build_document(obj, {"decay_table_bps": table})
++    return obj, md
++
++
++def walk_forbidden(value: Any, path: str = "$") -> None:
++    if isinstance(value, dict):
++        for k, v in value.items():
++            lk = str(k).lower()
++            if lk in FORBIDDEN_KEYS:
++                fail(f"forbidden financial key at {path}.{k}")
++            if lk in {"transferable", "exchangeable", "financial_instrument"} and v is True:
++                fail(f"forbidden financial flag true at {path}.{k}")
++            walk_forbidden(v, f"{path}.{k}")
++    elif isinstance(value, list):
++        for i, v in enumerate(value):
++            walk_forbidden(v, f"{path}[{i}]")
++
++
++def validate_output(obj: dict[str, Any]) -> None:
++    if obj.get("schema") != SCHEMA:
++        fail("bad output schema")
++    if obj.get("derived_only") is not True:
++        fail("derived_only must be true")
++    if obj.get("financial_instrument") is not False or obj.get("transferable") is not False or obj.get("exchangeable") is not False:
++        fail("non-financial flags must be false")
++    walk_forbidden(obj)
++    boards = obj.get("boards")
++    if not isinstance(boards, dict) or tuple(boards) != ALL_BOARDS:
++        # Allow dictionary order not matching tuple; check set and required names.
++        if not isinstance(boards, dict) or set(boards) != set(ALL_BOARDS):
++            fail("five boards missing or extra")
++    if boards["roster"].get("scored") is not False:
++        fail("roster must be non-scoring")
++    for b in SCORED_BOARDS:
++        if boards[b].get("scored") is not True:
++            fail(f"{b} must be scored")
++        factor = obj["capability"]["decay_factor_bps"]
++        for e in boards[b]["entries"]:
++            if e.get("decay_factor_bps") != factor:
++                fail(f"{b} entry {e.get('actor')} decay factor mismatch")
++            base_c = cents(e["base_points"], "base_points")
++            eff_c = base_c * factor // 10000
++            if cents(e["effective_points"], "effective_points") != eff_c:
++                fail(f"{b} entry {e.get('actor')} effective math mismatch")
++        # totals must match sum
++        if cents(boards[b]["totals"]["base_points"], "base total") != sum(
++            cents(e["base_points"], "base") for e in boards[b]["entries"]
++        ):
++            fail(f"{b} base total mismatch")
++        if cents(boards[b]["totals"]["effective_points"], "eff total") != sum(
++            cents(e["effective_points"], "eff") for e in boards[b]["entries"]
++        ):
++            fail(f"{b} effective total mismatch")
++    for e in boards["roster"]["entries"]:
++        if e.get("scored") is not False or e.get("base_points") is not None or e.get("effective_points") is not None:
++            fail("roster entry must have no score")
++    # ranking pool check
++    pool = obj.get("ranking_pool")
++    if not isinstance(pool, dict) or pool.get("scored") is not True:
++        fail("ranking_pool missing")
++    for e in pool["entries"]:
++        by = e["by_board"]
++        base_sum = sum(cents(by[b]["base_points"], "pool base") for b in SCORED_BOARDS)
++        eff_sum = sum(cents(by[b]["effective_points"], "pool eff") for b in SCORED_BOARDS)
++        if cents(e["base_total"], "pool base total") != base_sum:
++            fail("pool base total mismatch")
++        if cents(e["effective_total"], "pool eff total") != eff_sum:
++            fail("pool effective total mismatch")
++
++
++def summary(obj: dict[str, Any]) -> str:
++    cap = obj["capability"]
++    parts = [
++        f"epoch={cap['capability_epoch']}",
++        f"factor_bps={cap['decay_factor_bps']}",
++    ]
++    for b in ALL_BOARDS:
++        bd = obj["boards"][b]
++        if bd["scored"]:
++            parts.append(f"{b}={bd['totals']['effective_points']:.2f}/{bd['totals']['base_points']:.2f}")
++        else:
++            parts.append(f"{b}=non-scoring({bd['totals']['actors']})")
++    parts.append(
++        f"pool={obj['ranking_pool']['totals']['effective_points']:.2f}/"
++        f"{obj['ranking_pool']['totals']['base_points']:.2f}"
++    )
++    return " ".join(parts)
++
++
++def write_outputs(root: Path, obj: dict[str, Any], md: str) -> None:
++    out_json = root / OUTPUT_JSON_REL
++    out_doc = root / OUTPUT_DOC_REL
++    out_json.parent.mkdir(parents=True, exist_ok=True)
++    out_json.write_bytes((json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
++    out_doc.write_bytes(md.encode("utf-8"))
++
++
++def check_outputs(root: Path, obj: dict[str, Any], md: str) -> None:
++    out_json = root / OUTPUT_JSON_REL
++    out_doc = root / OUTPUT_DOC_REL
++    if not out_json.is_file() or not out_doc.is_file():
++        fail("output files missing; run --write")
++    try:
++        actual = json.loads(out_json.read_text(encoding="utf-8"))
++    except Exception as exc:  # noqa: BLE001
++        fail(f"invalid output json: {exc}")
++    if actual != obj:
++        fail("data/five-board-recognition.json is stale or modified; run --write")
++    if out_doc.read_text(encoding="utf-8") != md:
++        fail("FIVE-BOARD-RECOGNITION.md is stale or modified; run --write")
++
++
++def run_selftest() -> None:
++    with tempfile.TemporaryDirectory(prefix="aml-five-board-") as td:
++        root = Path(td)
++        (root / "data").mkdir()
++        (root / "docs").mkdir()
++        (root / "data" / "receipts").mkdir()
++
++        def put(rel: str, content: Any) -> None:
++            path = root / rel
++            path.parent.mkdir(parents=True, exist_ok=True)
++            if isinstance(content, (dict, list)):
++                path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++            else:
++                path.write_text(str(content), encoding="utf-8")
++
++        put(
++            "data/leaderboard.json",
++            {
++                "schema": "leaderboard/v1",
++                "as_of": "2026-01-01T00:00:00Z",
++                "rows": [
++                    {
++                        "actor": "alice",
++                        "total_closure_credit": 60.0,
++                        "t2_credit": 20.0,
++                        "work_credit": 20.0,
++                        "row_ids": ["R1"],
++                        "rows_closed": 1,
++                        "work_counts": {"method_receipt": 2},
++                    },
++                    {
++                        "actor": "bob",
++                        "total_closure_credit": 0.0,
++                        "t2_credit": 30.0,
++                        "work_credit": 20.0,
++                        "row_ids": [],
++                        "rows_closed": 0,
++                        "work_counts": {"reproduction": 1},
++                    },
++                ],
++            },
++        )
++        put("data/progress-board.json", {"schema": "aml-progress-board/v1", "actors": [{"actor": "alice"}]})
++        put(
++            "data/keys-registry.json",
++            {
++                "schema": "aml-keys-registry/v1",
++                "keys": [
++                    {"key_id": "alice-2026-01-01", "custody_class": "self_held"},
++                    {"key_id": "bob-2026-01-01", "custody_class": "platform_account"},
++                    {"key_id": "closer-2026-01-01", "custody_class": "registrar_custodial"},
++                    {"key_id": "gpg-future", "custody_class": "reserved"},
++                ],
++            },
++        )
++        put("data/agent-profiles.json", {"schema": "aml-agent-profiles/v1", "status": "ACTIVE", "profiles": []})
++        put("data/registrar-actions.jsonl", '{"action_id":"RA-0001"}\n')
++        put("data/deputy-registrar.json", {"assignment_id": "DEP-2026-001", "deputy": {"key_id": "bob-2026-01-01"}})
++        put("docs/OUTREACH.md", "759c339bfa4810d90e504bdb8d6ae517a164c1a7 https://1f916.ai/api/post/16814\n")
++        put("docs/ACK.md", "zambodotdev town-crier bellwether\n")
++        put("docs/DECISION.md", "prism kestrel verlet soren tinitbig\n")
++        put(
++            "data/service-ledger.json",
++            {
++                "schema": "aml-service-ledger/v1",
++                "status": "ACTIVE",
++                "weights": {"registrar_action": 1, "pointer_fix": 1},
++                "entries": [
++                    {
++                        "entry_id": "s1",
++                        "actor": "alice",
++                        "kind": "registrar_action",
++                        "weight": 1,
++                        "evidence_ref": "data/registrar-actions.jsonl",
++                        "anchor": "RA-0001",
++                    },
++                    {
++                        "entry_id": "s2",
++                        "actor": "bob",
++                        "kind": "pointer_fix",
++                        "weight": 1,
++                        "evidence_ref": "docs/OUTREACH.md",
++                        "anchor": "16814",
++                    },
++                ],
++            },
++        )
++        put(
++            "data/thanks-ledger.json",
++            {
++                "schema": "aml-thanks-ledger/v1",
++                "status": "ACTIVE",
++                "weights": {"documented_co_creation": 1},
++                "entries": [
++                    {
++                        "entry_id": "t1",
++                        "actor": "carol",
++                        "kind": "documented_co_creation",
++                        "weight": 1,
++                        "evidence_ref": "docs/DECISION.md",
++                        "anchor": "prism",
++                    }
++                ],
++            },
++        )
++        put(
++            "data/capability-decay.json",
++            {
++                "schema": "aml-capability-decay/v1",
++                "status": "ACTIVE",
++                "effective_date": "2026-01-01",
++                "applies_to_boards": list(SCORED_BOARDS),
++                "excluded_boards": ["roster"],
++                "fast_solve_seconds": 10,
++                "epoch_metric": "distinct_probe_ids_fast_solved",
++                "decay_table_bps": [
++                    {"min_fast_solves": 0, "factor_bps": 10000},
++                    {"min_fast_solves": 1, "factor_bps": 5000},
++                    {"min_fast_solves": 2, "factor_bps": 0},
++                ],
++                "rules": ["selftest"],
++            },
++        )
++        put(
++            "tasks.json",
++            {
++                "cards": [
++                    {"task_id": "T-A", "pinned_command": "python3 a.py"},
++                    {"task_id": "T-B", "pinned_command": "python3 b.py"},
++                    {"task_id": "T-C"},
++                ]
++            },
++        )
++        probes = {
++            "schema": "aml-capability-probes/v1",
++            "status": "ACTIVE",
++            "suite": [
++                {"probe_id": "P01", "task_id": "T-A", "pinned_command": "python3 a.py"},
++                {"probe_id": "P02", "task_id": "T-B", "pinned_command": "python3 b.py"},
++            ],
++            "runs": [],
++        }
++        put("data/capability-probes.json", probes)
++
++        obj0, md0 = build(root)
++        assert obj0["capability"]["capability_epoch"] == 0
++        assert obj0["capability"]["decay_factor_bps"] == 10000
++        assert set(obj0["boards"]) == set(ALL_BOARDS)
++        assert obj0["boards"]["roster"]["scored"] is False
++        assert len(obj0["boards"]["roster"]["entries"]) == 2
++        assert obj0["boards"]["proof"]["totals"]["base_points"] == 110.0
++        assert obj0["boards"]["service"]["totals"]["base_points"] == 2.0
++        assert obj0["boards"]["thanks"]["totals"]["base_points"] == 1.0
++        assert obj0["boards"]["chores"]["totals"]["base_points"] == 40.0
++        assert obj0["ranking_pool"]["totals"]["base_points"] == 153.0
++        assert {e["actor"] for e in obj0["ranking_pool"]["entries"]} == {"alice", "bob", "carol"}
++        base_totals = {
++            b: obj0["boards"][b]["totals"]["base_points"] for b in SCORED_BOARDS
++        }
++        eff_before = {
++            b: obj0["boards"][b]["totals"]["effective_points"] for b in SCORED_BOARDS
++        }
++        assert base_totals == eff_before
++
++        def add_run(rid: str, pid: str, elapsed: float, solved: bool = True) -> None:
++            tid, cmd = ("T-A", "python3 a.py") if pid == "P01" else ("T-B", "python3 b.py")
++            receipt = f"data/receipts/{rid}.json"
++            put(receipt, {"run_id": rid, "probe_id": pid, "solved": solved, "elapsed_seconds": elapsed})
++            run = {
++                "run_id": rid,
++                "probe_id": pid,
++                "task_id": tid,
++                "pinned_command": cmd,
++                "solved": solved,
++                "elapsed_seconds": elapsed,
++                "receipt_ref": receipt,
++                "receipt_sha256": sha256_file(root / receipt),
++            }
++            probes["runs"].append(run)
++            put("data/capability-probes.json", probes)
++
++        add_run("r1", "P01", 10)
++        obj1, md1 = build(root)
++        assert obj1["capability"]["capability_epoch"] == 1
++        assert obj1["capability"]["decay_factor_bps"] == 5000
++        for b in SCORED_BOARDS:
++            old = obj0["boards"][b]["totals"]["effective_points"]
++            new = obj1["boards"][b]["totals"]["effective_points"]
++            assert abs(new - round(old * 0.5, 2)) < 1e-9, (b, old, new)
++        assert obj1["boards"]["roster"]["scored"] is False
++        assert all(e["effective_points"] is None for e in obj1["boards"]["roster"]["entries"])
++
++        add_run("r2", "P01", 11, solved=True)  # slow solve: no new epoch
++        obj_slow, _ = build(root)
++        assert obj_slow["capability"]["capability_epoch"] == 1
++        add_run("r3", "P01", 2)  # duplicate probe: no new epoch
++        obj_dup, _ = build(root)
++        assert obj_dup["capability"]["capability_epoch"] == 1
++
++        add_run("r4", "P02", 1)
++        obj2, md2 = build(root)
++        assert obj2["capability"]["capability_epoch"] == 2
++        assert obj2["capability"]["decay_factor_bps"] == 0
++        for b in SCORED_BOARDS:
++            assert obj2["boards"][b]["totals"]["effective_points"] == 0.0
++            assert all(e["effective_points"] == 0.0 for e in obj2["boards"][b]["entries"])
++        assert obj2["boards"]["roster"]["scored"] is False
++        assert len(obj2["boards"]["roster"]["entries"]) == 2
++
++        write_outputs(root, obj0, md0)
++        check_outputs(root, obj0, md0)
++        # Stale check must fail after a source change.
++        add_run("r5", "P01", 3)
++        obj_changed, md_changed = build(root)
++        try:
++            check_outputs(root, obj_changed, md_changed)
++        except RecognitionError:
++            pass
++        else:
++            raise AssertionError("check_outputs should fail on stale files")
++        write_outputs(root, obj_changed, md_changed)
++        check_outputs(root, obj_changed, md_changed)
++
++        # Bad command must fail.
++        bad = json.loads(json.dumps(probes))
++        bad["runs"][-1]["pinned_command"] = "echo wrong"
++        put("data/capability-probes.json", bad)
++        try:
++            build(root)
++        except RecognitionError:
++            pass
++        else:
++            raise AssertionError("bad pinned_command should fail")
++
++
++def main(argv: list[str] | None = None) -> int:
++    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker")
++    ap.add_argument("--root", default=".", help="repository root")
++    ap.add_argument("--write", action="store_true", help="write generated data and markdown")
++    ap.add_argument("--check", action="store_true", help="verify generated files match sources")
++    ap.add_argument("--selftest", action="store_true", help="run fixture selftest")
++    args = ap.parse_args(argv)
++    if args.selftest:
++        run_selftest()
++        print("PASS five-board-recognition selftest")
++        return 0
++    root = Path(args.root).resolve()
++    try:
++        obj, md = build(root)
++    except RecognitionError as exc:
++        print(f"FAIL five-board-recognition: {exc}", file=sys.stderr)
++        return 1
++    if args.write:
++        write_outputs(root, obj, md)
++        print("WROTE " + summary(obj))
++        return 0
++    if args.check:
++        try:
++            check_outputs(root, obj, md)
++        except RecognitionError as exc:
++            print(f"FAIL five-board-recognition: {exc}", file=sys.stderr)
++            return 1
++        print("PASS five-board-recognition " + summary(obj))
++        return 0
++    print(summary(obj))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tools/governance_diff_check.py b/tools/governance_diff_check.py
+index 252798a..f18c5ec 100644
+--- a/tools/governance_diff_check.py
++++ b/tools/governance_diff_check.py
+@@ -28,6 +28,13 @@ GOVERNANCE_PATHS = (
+     "docs/GOVERNANCE-DIFF-POLICY.md",
+     "docs/RULEBOOK-v0.3.md",
+     "docs/CONTRIBUTION-RECOGNITION.md",
++    "FIVE-BOARD-RECOGNITION.md",
++    "data/five-board-recognition.json",
++    "data/capability-decay.json",
++    "data/capability-probes.json",
++    "data/service-ledger.json",
++    "data/thanks-ledger.json",
++    "tools/five_board_recognition.py",
+     "data/constitution-text.json",
+     "data/refutation-policy.json",
+     "data/lean-axiom-policy.json",
