@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0518",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-R1: intra-block rank and Schur decomposition for non-equal-weight families",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "对非等权多重度族，下降块的块内秩与 Toeplitz 子矩阵行列式能否写成广义 Schur 函数值？若不能，第一个反例及强迫系数 q_u 是什么？",
+  "statement_en": "For non-equal-weight multiplicity families, can the intra-block rank and Toeplitz minor determinants of descending blocks be written as generalized Schur-function values? If not, what is the first counterexample and forcing coefficient q_u?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-R.md@962b9c980374b47543b110a9da1e81a28d5da383:\"R-1 (intra-block rank and Schur block decomposition\"",
+  "source_quote": "R-1 (intra-block rank and Schur block decomposition",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-R.md@962b9c980374b47543b110a9da1e81a28d5da383:\"R-1 (intra-block rank and Schur block decomposition\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-R.pdf",
+  "volume_pdf_sha256": "a6f9df0f421e570250d83f4efb15c3e7d8e47f8b1e9eb60c648fc9f65dd1b544",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "R",
+   "cell": "QDF-R1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "对非等权多重度族，下降块的块内秩与 Toeplitz 子矩阵行列式能否写成广义 Schur 函数值？若不能，第一个反例及强迫系数 q_u 是什么？",
+  "statement_en": "For non-equal-weight multiplicity families, can the intra-block rank and Toeplitz minor determinants of descending blocks be written as generalized Schur-function values? If not, what is the first counterexample and forcing coefficient q_u?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a descending block whose exact Toeplitz submatrix rank or determinant contradicts the proposed generalized Schur-function value.",
+  "failure_branch_pays": "an explicit non-equal-weight family with exact Q(i) coefficients and a nonzero forcing q_u or minor that refutes the proposed generalized Schur formula.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-R.md@962b9c980374b47543b110a9da1e81a28d5da383:\"R-1 (intra-block rank and Schur block decomposition\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-R.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-R R-1: for n<=4 and kappa_j in {1,2}, compute intra-block Toeplitz ranks/determinants and test whether they equal generalized Schur-function values; otherwise construct the first counterexample with forcing q_u.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "either a generalized Schur-function evaluation formula for each descending block Toeplitz submatrix, or a first explicit counterexample with the nonzero forcing coefficient q_u and exact minors; the n=4 unequal-vector census must show all 14 vectors are non-binomial.",
+   "acceptance_sha256": "ad2d9e960ddb5be4f04767e70b596a76eddbed8c6bd9f246c9f591505287c201",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-R R-1"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-R.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "R-1 (intra-block rank and Schur block decomposition",
+     "sha256": "32001591132e8bfbc5c686f4b0558ba9510b9450c02d301dc2f8b37c7065e1dd"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact Q(i) coefficient census for all 14 unequal multiplicity vectors on the four 4th roots of unity, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_r_non_equal_weight_blocks.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_R_R1_NON_EQUAL_WEIGHT n=4 unequal_vectors=14 all_non_binomial=14 min_nonzero_terms=4 first_forcing_mult=(1, 1, 1, 2) first_forcing_degree=1 digest=2355486ccc427511f739f45be71a083577ec0674f179c8e51c107f53088bcbfb",
+   "receipt": "data/run-proof.json#ROW-2026-0518/T1-recompute",
+   "receipt_note": "double run, stdout sha256 810ad73691a93398..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_r_non_equal_weight_blocks.py",
+    "sha256_output": "8a63e5ecee0a5cbd7f25c30009eca54b41ea9c01595f23eb48c94f2200d0b894",
+    "sha256_evidence": "9aa295a123d907018bed77b5116f831eb69648541783b9d464a3f5095ec88067",
+    "note": "the checker computes Q(t) over Q(i) for every unequal vector in {1,2}^4, verifies each has more than two nonzero terms, identifies the first degree outside the full-residue support, and prints the census digest; bounded calibration for QDF-R R-1, not a generalized Schur classification"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-R1; math only; open item mined from ATT-R; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_r_non_equal_weight_blocks.py run twice from repo root; stdout sha256 810ad73691a93398..., exit 0; receipt data/run-proof.json#ROW-2026-0518/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

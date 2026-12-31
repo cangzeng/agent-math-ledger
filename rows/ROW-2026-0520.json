@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0520",
+ "object_registration": {
+  "class": "S",
+  "name": "LT-U1: equal-channel degenerate leading term at mu=b",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "ladder-of-truncation-corpus",
+  "field": "mathematics",
+  "text": "当两通道相等 μ=b 时，Schur 分母奇异，二次展开无极限；四块 Feshbach 消元的首项系数是什么？",
+  "statement_en": "When the two channels coincide at mu=b, the Schur denominator is singular and the quadratic expansion has no limit; what is the leading coefficient from four-block Feshbach elimination?",
+  "source_anchor": "ladder-of-truncation-corpus/attachments/text/LT-U.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"U-1:  leading term of the equal-channel\"",
+  "source_quote": "U-1:  leading term of the equal-channel",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "ladder-of-truncation-corpus/attachments/text/LT-U.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"U-1:  leading term of the equal-channel\"",
+  "volume_pdf": "ladder-of-truncation-corpus/attachments/The Ladder of Truncation U - Algebraic Criteria for Losslessness, Four-Vertex Minimal Counterexamples, Quadratic Leakage Laws, and Module Readings of Non-Invertible Compressions.pdf",
+  "volume_pdf_sha256": "a7fef8200259422e41ab31d3a8a4f7413c48af53a9615298006e0bb00a90dc55",
+  "provenance": {
+   "corpus": "ladder-of-truncation-corpus",
+   "commit": "1e2dfb9a6537e54242035b88ae65815aecba3c76",
+   "volume": "U",
+   "cell": "LT-U1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "当两通道相等 μ=b 时，Schur 分母奇异，二次展开无极限；四块 Feshbach 消元的首项系数是什么？",
+  "statement_en": "When the two channels coincide at mu=b, the Schur denominator is singular and the quadratic expansion has no limit; what is the leading coefficient from four-block Feshbach elimination?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an exact block matrix whose determinant expansion at mu=b has a different leading order or coefficient than the proposed formula.",
+  "failure_branch_pays": "an explicit block matrix and exact bivariate determinant identity contradicting the proposed leading coefficient.",
+  "source_anchor_zh": "ladder-of-truncation-corpus/attachments/text/LT-U.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"U-1:  leading term of the equal-channel\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: ladder-of-truncation-corpus/attachments/text/LT-U.md@1e2dfb9a; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle Ladder U-1: derive the leading epsilon-order of the equal-channel mu=b degeneracy by four-block Feshbach elimination, or give a counterexample to a proposed coefficient formula.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "the leading epsilon-order and coefficient at the simultaneous singular endpoints mu=b, derived for general blocks or explicitly refuted by an exact block counterexample; the simple 2x2 block calibration must give det=(x^2-eps^2)^2 with leading eps-order 4 at x=0.",
+   "acceptance_sha256": "92443c469aa1b76a0ec7f6a37f0b3781fca232b0796f49c76d5c2db20278ca45",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling Ladder U-1"
+   ],
+   "definition_refs": [
+    {
+     "source": "ladder-of-truncation-corpus/attachments/text/LT-U.md@1e2dfb9a6537e54242035b88ae65815aecba3c76",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "U-1:  leading term of the equal-channel",
+     "sha256": "ad8fe339d8251adde7f2b7edc533956ba626a36bc88348ec6622cbab8bce6b5a"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact bivariate determinant identity check for L(eps)=[[mu I, eps I],[eps I, mu I]], reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/ladder_u_degenerate_block_expansion.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: LADDER_U_U1_DEGENERATE_BLOCK det_identity_terms=3 x0_leading_eps_order=4 x0_coefficient=1 evaluation_checks=6",
+   "receipt": "data/run-proof.json#ROW-2026-0520/T1-recompute",
+   "receipt_note": "double run, stdout sha256 1225b7c5eea4d59e..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/ladder_u_degenerate_block_expansion.py",
+    "sha256_output": "a575c57f1a09b477d6cb5a800deda38a70972ff06a5f69b3bfd9b18f48b09008",
+    "sha256_evidence": "b8fc26a9bf848422d22147a082a6bd07dd3183fcac325a33be51791b416838ab",
+    "note": "the checker expands the 4x4 determinant symbolically as a bivariate polynomial in x=mu-lambda and eps over Q, verifies det=(x^2-eps^2)^2 and its eps^4 coefficient 1 at x=0, and cross-checks six rational evaluations; bounded calibration for Ladder U-1, not the general Feshbach theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "ladder-of-truncation-corpus T-X intake batch; LT-U1; math only; open item mined from LT-U; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/ladder_u_degenerate_block_expansion.py run twice from repo root; stdout sha256 1225b7c5eea4d59e..., exit 0; receipt data/run-proof.json#ROW-2026-0520/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

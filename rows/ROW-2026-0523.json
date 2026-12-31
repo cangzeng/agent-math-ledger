@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0523",
+ "object_registration": {
+  "class": "S",
+  "name": "LT-X5: non-regular uniform hypergraph fractional tight value",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "ladder-of-truncation-corpus",
+  "field": "mathematics",
+  "text": "对非正则 r-一致超图，分数匹配/顶点覆盖最优值除夹逼 n/r 与 m/d_min 外的一般闭式或紧致子类是什么？",
+  "statement_en": "For non-regular r-uniform hypergraphs, what is the general closed form or tight subclass for the fractional matching/vertex-cover optimum beyond the n/r and m/d_min sandwich?",
+  "source_anchor": "ladder-of-truncation-corpus/attachments/text/LT-X.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"X-5 is the non-regular hypergraph tight-value boundary.\"",
+  "source_quote": "X-5 is the non-regular hypergraph tight-value boundary.",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "ladder-of-truncation-corpus/attachments/text/LT-X.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"X-5 is the non-regular hypergraph tight-value boundary.\"",
+  "volume_pdf": "ladder-of-truncation-corpus/attachments/The Ladder of Truncation X - Finite Criterion for G-9, Dual Support Compression, Exact Values of Uniform Hypergraphs, and Linear Integer Gaps.pdf",
+  "volume_pdf_sha256": "1b56f0ca3eb464d60d3d533e5c416744cde5f599555f1c00b046355eda99c7c9",
+  "provenance": {
+   "corpus": "ladder-of-truncation-corpus",
+   "commit": "1e2dfb9a6537e54242035b88ae65815aecba3c76",
+   "volume": "X",
+   "cell": "LT-X5"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "对非正则 r-一致超图，分数匹配/顶点覆盖最优值除夹逼 n/r 与 m/d_min 外的一般闭式或紧致子类是什么？",
+  "statement_en": "For non-regular r-uniform hypergraphs, what is the general closed form or tight subclass for the fractional matching/vertex-cover optimum beyond the n/r and m/d_min sandwich?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a non-regular uniform hypergraph whose exact rational LP optimum is strictly inside the sandwich while a proposed formula predicts an endpoint, or outside the proposed region.",
+  "failure_branch_pays": "an explicit hypergraph and exact primal/dual rational certificate contradicting the proposed closed form or tight-subclass criterion.",
+  "source_anchor_zh": "ladder-of-truncation-corpus/attachments/text/LT-X.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"X-5 is the non-regular hypergraph tight-value boundary.\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: ladder-of-truncation-corpus/attachments/text/LT-X.md@1e2dfb9a; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle Ladder X-5: determine the exact fractional matching value on non-regular r-uniform hypergraphs, a closed form or a tight-subclass criterion beyond the n/r and m/d_min sandwich.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "an exact closed form or full tight-subclass criterion for the fractional vertex-cover/matching optimum of non-regular r-uniform hypergraphs, with exact rational LP certificates; or a counterexample showing the sandwich is not tight outside the stated subclass.",
+   "acceptance_sha256": "3194bc59a4a0dc41fbfc14dbbb4154734d74df5ebd99d89ede7b3591f71bbbb1",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling Ladder X-5"
+   ],
+   "definition_refs": [
+    {
+     "source": "ladder-of-truncation-corpus/attachments/text/LT-X.md@1e2dfb9a6537e54242035b88ae65815aecba3c76",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "X-5 is the non-regular hypergraph tight-value boundary.",
+     "sha256": "48b57baeee8859827d5960bf6d2ed86ebfdd0d6e357e288b41e11f46d316a9fe"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact fractional vertex-cover LP census for all non-regular 3-uniform hypergraphs on 5 vertices with 3 and 4 edges, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/ladder_x_nonregular_hypergraph_lp.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: LADDER_X_X5_NONREGULAR_LP n=5 r=3 hypergraphs=305 strict_inside_sandwich=220 lower_hit=10 upper_hit=85 m3_nonregular=100 m4_nonregular=205 first_opt=3 digest=1a4f0f2d43d10f1de9094dca8b61ca3154b602fdf5a9a4b4f0ad564803523dd4",
+   "receipt": "data/run-proof.json#ROW-2026-0523/T1-recompute",
+   "receipt_note": "double run, stdout sha256 8a3ebc6285aa74be..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/ladder_x_nonregular_hypergraph_lp.py",
+    "sha256_output": "26c5345ee22c4b21baed70083c01646278af58c791dbf64da3229ac5fb1759be",
+    "sha256_evidence": "8a9c3e461a096639ea0777d155fa982fa5b1b22ec0a5261d41c722cbceb64dbe",
+    "note": "the checker enumerates all non-regular 3-uniform hypergraphs on 5 vertices with 3 or 4 edges, solves each fractional vertex-cover LP exactly over Q by basic-feasible-solution enumeration, and verifies n/3 <= tau* <= m/d_min; bounded calibration for Ladder X-5, not a general closed form"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "ladder-of-truncation-corpus T-X intake batch; LT-X5; math only; open item mined from LT-X; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/ladder_x_nonregular_hypergraph_lp.py run twice from repo root; stdout sha256 8a3ebc6285aa74be..., exit 0; receipt data/run-proof.json#ROW-2026-0523/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

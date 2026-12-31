@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0513",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-M1: exact interior maximum of the equispaced Lebesgue function",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "等距节点 Lebesgue 函数 Λ_n(x) 在 [0,n−1] 上的精确内部最大值如何闭式表达或满足何种递推/不等式？论文的 2n−1 只是上界。",
+  "statement_en": "What is the exact interior maximum of the equispaced Lebesgue function Lambda_n(x) on [0,n-1], or what recurrence/inequality characterizes it? The paper's 2n-1 is only an upper bound.",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-M.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-2 (exact interior maximum).\"",
+  "source_quote": "Open problem O-2 (exact interior maximum).",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-M.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-2 (exact interior maximum).\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-M.pdf",
+  "volume_pdf_sha256": "890d946fa5a83ac05a396474229af3df2dfde5bd73fbcef6859954335f2aa76b",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "M",
+   "cell": "QDF-M1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "等距节点 Lebesgue 函数 Λ_n(x) 在 [0,n−1] 上的精确内部最大值如何闭式表达或满足何种递推/不等式？论文的 2n−1 只是上界。",
+  "statement_en": "What is the exact interior maximum of the equispaced Lebesgue function Lambda_n(x) on [0,n-1], or what recurrence/inequality characterizes it? The paper's 2n-1 is only an upper bound.",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a certified exact extremum sequence violating the proposed formula, recurrence, or inequality; or a discrepancy in the rational enclosure certificate.",
+  "failure_branch_pays": "a certified rational enclosure or exact extremum value that contradicts a proposed formula or inequality.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-M.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-2 (exact interior maximum).\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-M.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-M O-2: find the exact interior maximum of the equispaced Lebesgue function or a recurrence/inequality characterizing it.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a closed form, recurrence, or rigorous inequality for max Lambda_n(x) on [0,n-1] for all n, or a proof that no such closed form exists; the bounded n=3..7 certificate must give rational enclosures strictly below 2n-1.",
+   "acceptance_sha256": "f761092220c3b41c75236dda00f14bf99280e74f61d34006f6c2ea19cdc95648",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-M O-2"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-M.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Open problem O-2 (exact interior maximum).",
+     "sha256": "c3b2a261a35ba5eed6e4edef88868184df8ca83b1ea701c076d6016de99ab5a2"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run exact Sturm isolation and rational enclosures for the interior maxima of Lambda_n for n=3..7, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_m_lebesgue_interval_bound.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_M_O2_LEBESGUE_ENCLOSURE n_range=3..7 interior_extrema_counts=n3_2 n4_3 n5_4 n6_5 n7_6 all_upper_below_2n_minus_1=7/7 max_upper_float=4.549520 digest=fe229d8d2794f16199b262d8e2d9c4dca6b76207d66e30c2844a0264e41a22ba",
+   "receipt": "data/run-proof.json#ROW-2026-0513/T1-recompute",
+   "receipt_note": "double run, stdout sha256 3f3a011c449f4ad8..., exit 0",
+   "est_minutes": 2,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_m_lebesgue_interval_bound.py",
+    "sha256_output": "0459a2d10a399a2a6613b14b0cb0e150259aceb4eb492a6cf6c7acdee0ab5840",
+    "sha256_evidence": "7a0d0b188f8b31899b2c1727d85f3c16fbbc5edf5a1bc2e78e7f58769cb736f5",
+    "note": "the checker builds the piecewise exact rational polynomials for n=3..7, isolates all interior critical points by Sturm sequences over Q, certifies maxima with rational lower/upper bounds, and verifies upper < 2n-1; bounded calibration for QDF-M O-2, not a closed form"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-M1; math only; open item mined from ATT-M; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_m_lebesgue_interval_bound.py run twice from repo root; stdout sha256 3f3a011c449f4ad8..., exit 0; receipt data/run-proof.json#ROW-2026-0513/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

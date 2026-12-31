@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0522",
+ "object_registration": {
+  "class": "S",
+  "name": "LT-W1: non-field coefficients, Tor terms, and E2 spectral sequence",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "ladder-of-truncation-corpus",
+  "field": "mathematics",
+  "text": "把域系数换成一般交换环 R 后，Künneth 公式出现 Tor_1^R 项；Tor 项如何进入 E2 页并与 d2 相互作用？",
+  "statement_en": "After replacing field coefficients by a general commutative ring R, the Kunneth formula gains a Tor_1^R term; how does it enter the E2 page and interact with d2?",
+  "source_anchor": "ladder-of-truncation-corpus/attachments/text/LT-W.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"W-1 (non-field coefficients and Tor terms).\"",
+  "source_quote": "W-1 (non-field coefficients and Tor terms).",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "ladder-of-truncation-corpus/attachments/text/LT-W.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"W-1 (non-field coefficients and Tor terms).\"",
+  "volume_pdf": "ladder-of-truncation-corpus/attachments/The Ladder of Truncation W - Filtered Spectral Sequences, Mapping Cones, Higher Differentials, and Residual Homology at Multi-Truncation Points.pdf",
+  "volume_pdf_sha256": "9101b47cd17dcaacd05996197469d14db73f03eab7cc9e29afece57468552977",
+  "provenance": {
+   "corpus": "ladder-of-truncation-corpus",
+   "commit": "1e2dfb9a6537e54242035b88ae65815aecba3c76",
+   "volume": "W",
+   "cell": "LT-W1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "把域系数换成一般交换环 R 后，Künneth 公式出现 Tor_1^R 项；Tor 项如何进入 E2 页并与 d2 相互作用？",
+  "statement_en": "After replacing field coefficients by a general commutative ring R, the Kunneth formula gains a Tor_1^R term; how does it enter the E2 page and interact with d2?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a finite commutative-ring chain complex whose direct homology or Tor term contradicts the proposed general-ring E2 formula.",
+  "failure_branch_pays": "an explicit finite R-complex with exact homology or Tor_1^R witness that contradicts the proposed formula.",
+  "source_anchor_zh": "ladder-of-truncation-corpus/attachments/text/LT-W.md@1e2dfb9a6537e54242035b88ae65815aecba3c76:\"W-1 (non-field coefficients and Tor terms).\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: ladder-of-truncation-corpus/attachments/text/LT-W.md@1e2dfb9a; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle Ladder W-1: construct the chain-complex diagram over a general commutative ring R, compute Tor_1^R explicitly, and analyze its interaction with d2 on the E2 page.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a general-ring chain-complex construction with explicit Tor_1^R computation and d2 interaction on E2; or a finite R-coefficient complex where the field Kunneth formula fails, with exact homology.",
+   "acceptance_sha256": "05bcd256d5af43bdf1b07a4c1c31f45660b40e437e9e16b9bdd89997df12aa0a",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling Ladder W-1"
+   ],
+   "definition_refs": [
+    {
+     "source": "ladder-of-truncation-corpus/attachments/text/LT-W.md@1e2dfb9a6537e54242035b88ae65815aecba3c76",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "W-1 (non-field coefficients and Tor terms).",
+     "sha256": "a78ec0fd13f9bde6083cab630e82f9e22f8fe342955fe2d0b2e666c195df0b29"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact finite Z/4 chain-complex homology and Tor calibration, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/ladder_w_tor_chain_complex.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: LADDER_W_W1_TOR_COMPLEX ring=Z/4 H_sizes=2,1,2 F2_H_dims=1,1,1 Tor1_Z2_order=2 d2_compose_zero=1",
+   "receipt": "data/run-proof.json#ROW-2026-0522/T1-recompute",
+   "receipt_note": "double run, stdout sha256 8c811b52e817092e..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/ladder_w_tor_chain_complex.py",
+    "sha256_output": "c985c2d81f7c7ae0312812010a4c3985438cf1ad59741c3e32af383b0948e8ef",
+    "sha256_evidence": "91802e161828654e8f56e79ee14a0309a57daf487a104932b225b15bc0026844",
+    "note": "the checker enumerates kernels and images of the exact 3-term Z/4 complex with both differentials multiplication by 2, gets homology orders 2,1,2, contrasts them with F2 dimensions 1,1,1, and reads off Tor_1^{Z/4}(Z/2,Z/2) of order 2; bounded calibration for Ladder W-1, not the general-ring spectral-sequence theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "ladder-of-truncation-corpus T-X intake batch; LT-W1; math only; open item mined from LT-W; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/ladder_w_tor_chain_complex.py run twice from repo root; stdout sha256 8c811b52e817092e..., exit 0; receipt data/run-proof.json#ROW-2026-0522/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

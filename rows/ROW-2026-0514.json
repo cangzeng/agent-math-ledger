@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0514",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-N1: confluent nodes and Hermite derivative evaluation rank",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "把节点换成带重数的节点并把取值换成 Hermite 导数评价后，间隙 Toeplitz 矩阵与秩公式如何构造？",
+  "statement_en": "With multiplicity nodes and Hermite derivative evaluations replacing ordinary nodes, how are the confluent gap Toeplitz matrix and its rank formula constructed?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-N.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (confluent nodes and derivative evaluation).\"",
+  "source_quote": "Open problem O-3 (confluent nodes and derivative evaluation).",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-N.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (confluent nodes and derivative evaluation).\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-N.pdf",
+  "volume_pdf_sha256": "a601858c14b8571639c51b2da8abdfd86a85a9d466096325cf9e767538ef4eff",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "N",
+   "cell": "QDF-N1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "把节点换成带重数的节点并把取值换成 Hermite 导数评价后，间隙 Toeplitz 矩阵与秩公式如何构造？",
+  "statement_en": "With multiplicity nodes and Hermite derivative evaluations replacing ordinary nodes, how are the confluent gap Toeplitz matrix and its rank formula constructed?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "a finite multiplicity-node instance whose exact confluent evaluation rank contradicts the proposed confluent gap-Toeplitz rank formula.",
+  "failure_branch_pays": "an explicit multiplicity-node instance and exact rational rank witness that contradicts the proposed formula.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-N.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-3 (confluent nodes and derivative evaluation).\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-N.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-N O-3: construct the confluent gap Toeplitz matrix and its rank formula for Hermite derivative evaluation at repeated nodes.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a definition of the confluent gap Toeplitz matrix and a rank formula covering multiplicity nodes and derivative evaluations, checked on finite instances; or a finite multiplicity-node counterexample to a proposed formula.",
+   "acceptance_sha256": "6cb87435ed915d1d9aa35a016337a56b6cf1a88eaf03380512678dc810ed1769",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-N O-3"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-N.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Open problem O-3 (confluent nodes and derivative evaluation).",
+     "sha256": "1becc06fbb8fde5e6b006de4da3819631f3e7ae4fa6e9ace2e44effa0f7c91ff"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact confluent derivative-evaluation rank census for nodes (0,1,3) with multiplicities (2,1,1) over all 4-subsets of {0,...,7}, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_n_confluent_derivative_rank.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_N_O3_CONFLUENT_DERIVATIVE omega_pairs=70 full_confluent=15 confluent_beats_distinct=55 confluent_ranks=2:15,3:40,4:15 distinct_ranks=2:70 digest=41d3f4e725e62ea6e70a1e614b07288ecea7f745fb51eb691f41f90666f4035e",
+   "receipt": "data/run-proof.json#ROW-2026-0514/T1-recompute",
+   "receipt_note": "double run, stdout sha256 d8bc2325d54cc444..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_n_confluent_derivative_rank.py",
+    "sha256_output": "158e21d4a78640039ecf98b4deb30aadca8d9dcb0da1973e936e3705d433d6e6",
+    "sha256_evidence": "32ab283e4cab2f1ef8711aed17ba40fd3ca7f1569e21f4e6d2b1cf8ef7348dcd",
+    "note": "the checker builds four Hermite rows (value and derivative at 0, values at 1 and 3), enumerates all 70 frequency 4-subsets, and computes exact rational ranks; bounded calibration for QDF-N O-3, not a general confluent formula"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-N1; math only; open item mined from ATT-N; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_n_confluent_derivative_rank.py run twice from repo root; stdout sha256 d8bc2325d54cc444..., exit 0; receipt data/run-proof.json#ROW-2026-0514/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

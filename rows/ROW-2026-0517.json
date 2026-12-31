@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0517",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-Q1: Schur block determinants for non-equal-multiplicity grids",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "当节点重数不相等时，各 Schur 块的全秩行列式是否仍可写成某个分拆的 Schur 维数乘以节点因子？",
+  "statement_en": "When node multiplicities are unequal, can the full-rank determinant of each Schur block still be written as the Schur dimension of a partition times a node factor?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-Q.md@962b9c980374b47543b110a9da1e81a28d5da383:\"(Schur blocks for non-equal-multiplicity grids):  if the node multiplicities are grouped by\"",
+  "source_quote": "(Schur blocks for non-equal-multiplicity grids):  if the node multiplicities are grouped by",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-Q.md@962b9c980374b47543b110a9da1e81a28d5da383:\"(Schur blocks for non-equal-multiplicity grids):  if the node multiplicities are grouped by\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-Q.pdf",
+  "volume_pdf_sha256": "0e80e85af159566ff6038bfe13c3dd8cb48e02d8820dc6733e7aa6f8c4273544",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "Q",
+   "cell": "QDF-Q1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "当节点重数不相等时，各 Schur 块的全秩行列式是否仍可写成某个分拆的 Schur 维数乘以节点因子？",
+  "statement_en": "When node multiplicities are unequal, can the full-rank determinant of each Schur block still be written as the Schur dimension of a partition times a node factor?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an unequal-multiplicity grid whose exact Q(t) coefficient support or confluent determinant contradicts the proposed Schur-block formula.",
+  "failure_branch_pays": "an explicit multiplicity vector and exact Q(i) determinant or coefficient support that refutes the proposed formula.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-Q.md@962b9c980374b47543b110a9da1e81a28d5da383:\"(Schur blocks for non-equal-multiplicity grids):  if the node multiplicities are grouped by\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-Q.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-Q O-1 / Y-2: decide whether each Schur block for unequal multiplicities admits a full-rank determinant as a Schur dimension times a node factor.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a proof or refutation of the Schur-dimension-times-node-factor formula for unequal-multiplicity grids, with exact determinants and residue-support checks on registered boundary vectors; or an explicit counterexample.",
+   "acceptance_sha256": "6253badaee7eacd49cb8510b26be2a3808709c04b560610d19471334c30bca3a",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-Q O-1"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-Q.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "(Schur blocks for non-equal-multiplicity grids):  if the node multiplicities are grouped by",
+     "sha256": "b66a730b5fa5fe188d87fd191ffc096ded3725868065854d89e213421bdc3141"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact Hermite determinant and residue-support calibration for n=4 boundary vectors of total multiplicity 7, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_q_non_equal_multiplicity_boundary.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_Q_O1_NON_EQUAL_BOUNDARY equal_k2_residue_classes=0 equal_det_nonzero=1 boundary_vectors=4 boundary_min_residue_classes=2 boundary_all_det_nonzero=1 digest=6776cae88a3e52998dc769f6666da80e661d2273dc270e5e8893a9205628f6e1",
+   "receipt": "data/run-proof.json#ROW-2026-0517/T1-recompute",
+   "receipt_note": "double run, stdout sha256 2a26e53fb7b0ef3b..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_q_non_equal_multiplicity_boundary.py",
+    "sha256_output": "147aba8c0b9927503bf70c25aa0b17adc48d08b979359430465a85310248d63f",
+    "sha256_evidence": "4cc63ad646dea53f15d53d92bdae4fa2c0165b720eda1c0937868452846ec423",
+    "note": "the checker builds Q(t) over Q(i) and the exact 8x8 or 7x7 confluent Hermite determinant for equal k=(2,2,2,2) and all four boundary vectors of total multiplicity 7; it verifies the equal grid uses only residue class 0 and every boundary vector uses at least two classes with nonzero determinant; bounded calibration for QDF-Q O-1, not the general Schur-block theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-Q1; math only; open item mined from ATT-Q; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_q_non_equal_multiplicity_boundary.py run twice from repo root; stdout sha256 2a26e53fb7b0ef3b..., exit 0; receipt data/run-proof.json#ROW-2026-0517/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}

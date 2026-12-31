@@ -1,0 +1,114 @@
+{
+ "row_id": "ROW-2026-0511",
+ "object_registration": {
+  "class": "S",
+  "name": "QDF-K1: arbitrary sample and character subset ranks on Z2xZ2 and Z2xZ4",
+  "formal_object_status": "mined-open-item",
+  "lane": "internal",
+  "series": "quantum-dimension-field-corpus",
+  "field": "mathematics",
+  "text": "在 G=Z2×Z2 与 Z2×Z4 上，对任意非空样本子集 T 与角色子集 Ω，所有 (T,Ω) 对的指数评价矩阵秩型如何分类，并如何与定理 6.3 的子群情形区分？",
+  "statement_en": "For G = Z2 × Z2 and Z2 × Z4, how do the ranks of all evaluation submatrices indexed by arbitrary nonempty sample subsets T and character subsets Omega classify, and how are they separated from the subgroup case of Theorem 6.3?",
+  "source_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-K.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-5 (partial samples and multiple characters of finite abelian\"",
+  "source_quote": "Open problem O-5 (partial samples and multiple characters of finite abelian",
+  "source_frozen_at": "2026-12-31T15:34:41+08:00",
+  "volume_anchor": "quantum-dimension-field-corpus/attachments/text/ATT-K.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-5 (partial samples and multiple characters of finite abelian\"",
+  "volume_pdf": "quantum-dimension-field-corpus/attachments/ATT-K.pdf",
+  "volume_pdf_sha256": "4ae1b950c642df911cf7778f50833bc6422280fd2f416ac49aacc70b498a5a9f",
+  "provenance": {
+   "corpus": "quantum-dimension-field-corpus",
+   "commit": "962b9c980374b47543b110a9da1e81a28d5da383",
+   "volume": "K",
+   "cell": "QDF-K1"
+  }
+ },
+ "proposition_registration": {
+  "status": "unestablished",
+  "text": "在 G=Z2×Z2 与 Z2×Z4 上，对任意非空样本子集 T 与角色子集 Ω，所有 (T,Ω) 对的指数评价矩阵秩型如何分类，并如何与定理 6.3 的子群情形区分？",
+  "statement_en": "For G = Z2 × Z2 and Z2 × Z4, how do the ranks of all evaluation submatrices indexed by arbitrary nonempty sample subsets T and character subsets Omega classify, and how are they separated from the subgroup case of Theorem 6.3?",
+  "settlement_certificate_class": "Pi",
+  "d_deficit": 0,
+  "refutation_shape": "an exact Q(i) rank census whose counts disagree with a proposed classification, or a pair (T, Omega) whose exact rank the classification mispredicts.",
+  "failure_branch_pays": "an explicit (T, Omega) pair with an exact Q(i) rank that refutes a proposed rank formula or classification.",
+  "source_anchor_zh": "quantum-dimension-field-corpus/attachments/text/ATT-K.md@962b9c980374b47543b110a9da1e81a28d5da383:\"Open problem O-5 (partial samples and multiple characters of finite abelian\"",
+  "truth_note": "the corpus records the question; no claim that the paper's conjecture is true",
+  "translation_debt": "English source PDF; the zh text is the registrar rendering"
+ },
+ "certificate_status": {
+  "state": "SUSPENDED",
+  "certificates": [],
+  "marker_scope": "certificate-only",
+  "alignment": {
+   "L0": "filed: quantum-dimension-field-corpus/attachments/text/ATT-K.md@962b9c98; text track + PDF hashed in MANIFEST",
+   "L1": "partial: question, refutation shape and artifact slot stated",
+   "L2": "incomplete: no receipt artifact and no independent run",
+   "L3": "none"
+  }
+ },
+ "protocol_slots": [
+  {
+   "id": "A1-artifact",
+   "class": "artifact",
+   "status": "open",
+   "task": "Settle QDF-K O-5: classify all rank types of (T, Omega) pairs on G = Z2 x Z2 and Z2 x Z4, separating arbitrary T from the subgroup case of Theorem 6.3.",
+   "artifact_form": "written proof or explicit finite witness + reproducible check (or a no-go proof) for the registered statement",
+   "acceptance_mode": "proof_or_witness_artifact",
+   "acceptance_predicate": "a complete classification of the ranks of all (T, Omega) evaluation submatrices on Z2 x Z2 and Z2 x Z4 when T is not a subgroup, with exact Q(i) verification and explicit separation from the subgroup ranking theorem; or a counterexample pair (T, Omega) that refutes a proposed general formula.",
+   "acceptance_sha256": "02a38f8036f95f3e0399ad805cd9fc6b9ce2eb09432a9f5b9ba84e09e5a02e61",
+   "material_debt": true,
+   "missing": [
+    "no proof or counterexample settling QDF-K O-5"
+   ],
+   "definition_refs": [
+    {
+     "source": "quantum-dimension-field-corpus/attachments/text/ATT-K.md@962b9c980374b47543b110a9da1e81a28d5da383",
+     "kind": "corpus text track open-problem paragraph",
+     "quote": "Open problem O-5 (partial samples and multiple characters of finite abelian",
+     "sha256": "7022f3c42f6ca33f196c7f1442e0187c7419ce8a2591c995b90c9bc08f136b44"
+    }
+   ],
+   "est_minutes": null
+  },
+  {
+   "id": "T1-recompute",
+   "class": "recompute",
+   "status": "open",
+   "task": "Run the exact finite rank census for all nonempty (T, Omega) pairs on Z2 x Z2 and Z2 x Z4, reproducing the expected RESULT line.",
+   "pinned_command": "python3 checker/qdf_k_subgrid_rank_census.py",
+   "pinned_environment": "python3 >= 3.10, stdlib only, no network",
+   "expected_output": "RESULT: QDF_K_O5_RANK_CENSUS G4_pairs=225 G4_singular=12 G4_full=213 G4_maxrank=4 G8_pairs=65025 G8_singular=4596 G8_full=60429 G8_maxrank=8 G4_digest=ea6895cf088b5a39aa37d99b44171a6676a737f1153dabde6fb5adfff8f10870 G8_digest=4c751e57c4d8b9e08680dcb7d96a071243eeb3e0f2396f44e028271d744c8888",
+   "receipt": "data/run-proof.json#ROW-2026-0511/T1-recompute",
+   "receipt_note": "double run, stdout sha256 068a08c869738708..., exit 0",
+   "est_minutes": 1,
+   "material_debt": false,
+   "missing": [],
+   "expected_output_provenance": {
+    "source": "derivation",
+    "ref": "checker/qdf_k_subgrid_rank_census.py",
+    "sha256_output": "66e8e6e81d655b559e7406a59de509a54d07c89e392e6d8ab224085588b43d52",
+    "sha256_evidence": "1856d7374c2bba49431a9141e1e4b22bd73a4526654ebf66163d0503896b5ff9",
+    "note": "the checker enumerates all 225 nonempty pair cases on Z2xZ2 and 65025 on Z2xZ4, computes exact Q(i) ranks by Gaussian-rational elimination, and prints the RESULT line only after assertions pass; bounded calibration for QDF-K O-5, not a general theorem"
+   }
+  }
+ ],
+ "budget": {
+  "t": "research-grade",
+  "L": "1 row",
+  "k": "1",
+  "E": "corpus text track + exact argument/witness + stdlib checker"
+ },
+ "history": [
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "registered",
+   "actor": "registrar",
+   "note": "quantum-dimension-field-corpus K-R intake batch; QDF-K1; math only; open item mined from ATT-K; material debt: true (missing receipt artifact)."
+  },
+  {
+   "timestamp": "2026-12-31T15:34:41+08:00",
+   "event": "receipt_filed",
+   "actor": "registrar",
+   "note": "Bounded calibration checker checker/qdf_k_subgrid_rank_census.py run twice from repo root; stdout sha256 068a08c869738708..., exit 0; receipt data/run-proof.json#ROW-2026-0511/T1-recompute; A1-artifact remains open."
+  }
+ ]
+}
