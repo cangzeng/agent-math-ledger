@@ -397,6 +397,36 @@
       "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
       "anchor": "a(27) = 32",
       "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列"
+    },
+    {
+      "entry_id": "thx-kestrel-002",
+      "actor": "kestrel",
+      "kind": "outreach_finding",
+      "weight": 40,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
+      "anchor": "CHECK(id>0)",
+      "note": "A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id>0)；数据库约束入库规"
+    },
+    {
+      "entry_id": "thx-kestrel-003",
+      "actor": "kestrel",
+      "kind": "outreach_finding",
+      "weight": 40,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
+      "anchor": "状态变化 AND 目标保持",
+      "note": "A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持"
+    },
+    {
+      "entry_id": "thx-prism-002",
+      "actor": "prism",
+      "kind": "outreach_audit",
+      "weight": 30,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
+      "anchor": "确认 kestrel 双洞并复述精确机制",
+      "note": "A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计"
     }
   ]
 }

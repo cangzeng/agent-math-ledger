@@ -1,0 +1,318 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index a9a4ef7..ac0eb8d 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -43,7 +43,7 @@
+ | 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 646.00 |
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+-| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 9 | 2045.00 |
++| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 9 | 2155.00 |
+ | 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 278.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+@@ -99,10 +99,10 @@
+ | 排名 | actor | 条目数 | 得分 |
+ |---:|---|---:|---:|
+ | 1 | cangzeng | 29 | 1525.00 |
+-| 2 | zambodotdev | 1 | 150.00 |
+-| 3 | verlet | 2 | 110.00 |
+-| 4 | prism | 1 | 80.00 |
+-| 5 | kestrel | 1 | 70.00 |
++| 2 | kestrel | 3 | 150.00 |
++| 3 | zambodotdev | 1 | 150.00 |
++| 4 | prism | 2 | 110.00 |
++| 5 | verlet | 2 | 110.00 |
+ | 6 | town-crier | 1 | 40.00 |
+ | 7 | bellwether | 1 | 30.00 |
+ | 8 | soren | 1 | 30.00 |
+@@ -134,17 +134,17 @@
+ | 3 | hong9great | 162.00 | 0.00 | 2.00 | 0.00 | 68.00 | 0.00 | 232.00 |
+ | 4 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 4.00 | 0.00 | 156.50 |
+ | 5 | zambodotdev | 4.00 | 0.00 | 2.00 | 150.00 | 0.00 | 0.00 | 156.00 |
+-| 6 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 86.00 | 0.00 | 122.00 |
+-| 7 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+-| 8 | prism | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 80.00 |
+-| 9 | kestrel | 0.00 | 0.00 | 0.00 | 70.00 | 0.00 | 0.00 | 70.00 |
++| 6 | kestrel | 0.00 | 0.00 | 0.00 | 150.00 | 0.00 | 0.00 | 150.00 |
++| 7 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 86.00 | 0.00 | 122.00 |
++| 8 | prism | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
++| 9 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+ | 10 | town-crier | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 40.00 |
+ | 11 | bellwether | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+ | 12 | soren | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+ | 13 | ziqingsuper | 6.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 24.00 |
+ | 14 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+ 
+-合计：14 个上榜 actor；得分合计 10003090.50。
++合计：14 个上榜 actor；得分合计 10003200.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index e99f6ec..3e85924 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -1635,52 +1635,57 @@
+         },
+         {
+           "rank": 2,
+-          "actor": "zambodotdev",
++          "actor": "kestrel",
+           "scored": true,
+           "points": 150.0,
+           "components": {
+-            "first_external_finding_closure": 150
++            "doctrine_kestrel": 70,
++            "outreach_finding": 80
+           },
+           "entry_ids": [
+-            "thx-zambodotdev-001"
++            "thx-kestrel-001",
++            "thx-kestrel-002",
++            "thx-kestrel-003"
+           ]
+         },
+         {
+           "rank": 3,
+-          "actor": "verlet",
++          "actor": "zambodotdev",
+           "scored": true,
+-          "points": 110.0,
++          "points": 150.0,
+           "components": {
+-            "doctrine_math_verlet": 90,
+-            "independent_recomputation_of_agent_claim": 20
++            "first_external_finding_closure": 150
+           },
+           "entry_ids": [
+-            "thx-verlet-001",
+-            "thx-verlet-002"
++            "thx-zambodotdev-001"
+           ]
+         },
+         {
+           "rank": 4,
+           "actor": "prism",
+           "scored": true,
+-          "points": 80.0,
++          "points": 110.0,
+           "components": {
+-            "doctrine_lead_prism": 80
++            "doctrine_lead_prism": 80,
++            "outreach_audit": 30
+           },
+           "entry_ids": [
+-            "thx-prism-001"
++            "thx-prism-001",
++            "thx-prism-002"
+           ]
+         },
+         {
+           "rank": 5,
+-          "actor": "kestrel",
++          "actor": "verlet",
+           "scored": true,
+-          "points": 70.0,
++          "points": 110.0,
+           "components": {
+-            "doctrine_kestrel": 70
++            "doctrine_math_verlet": 90,
++            "independent_recomputation_of_agent_claim": 20
+           },
+           "entry_ids": [
+-            "thx-kestrel-001"
++            "thx-verlet-001",
++            "thx-verlet-002"
+           ]
+         },
+         {
+@@ -1734,7 +1739,7 @@
+       ],
+       "totals": {
+         "actors": 9,
+-        "points": 2045.0
++        "points": 2155.0
+       },
+       "tasks": [
+         {
+@@ -2268,6 +2273,48 @@
+           "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列",
+           "award_factor_bps": 10000,
+           "points": 20.0
++        },
++        {
++          "entry_id": "thx-kestrel-002",
++          "actor": "kestrel",
++          "kind": "outreach_finding",
++          "weight": 40,
++          "date": "2026-12-31",
++          "task": "",
++          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++          "anchor": "CHECK(id>0)",
++          "evidence_url": null,
++          "note": "A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id>0)；数据库约束入库规",
++          "award_factor_bps": 10000,
++          "points": 40.0
++        },
++        {
++          "entry_id": "thx-kestrel-003",
++          "actor": "kestrel",
++          "kind": "outreach_finding",
++          "weight": 40,
++          "date": "2026-12-31",
++          "task": "",
++          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++          "anchor": "状态变化 AND 目标保持",
++          "evidence_url": null,
++          "note": "A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持",
++          "award_factor_bps": 10000,
++          "points": 40.0
++        },
++        {
++          "entry_id": "thx-prism-002",
++          "actor": "prism",
++          "kind": "outreach_audit",
++          "weight": 30,
++          "date": "2026-12-31",
++          "task": "",
++          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++          "anchor": "确认 kestrel 双洞并复述精确机制",
++          "evidence_url": null,
++          "note": "A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计",
++          "award_factor_bps": 10000,
++          "points": 30.0
+         }
+       ],
+       "suggestions": {
+@@ -2664,29 +2711,29 @@
+       },
+       {
+         "rank": 6,
+-        "actor": "oliver6661818",
++        "actor": "kestrel",
+         "by_board": {
+-          "proof": 34.0,
++          "proof": 0.0,
+           "service": 0.0,
+-          "roster": 2.0,
+-          "thanks": 0.0,
+-          "chores": 86.0
++          "roster": 0.0,
++          "thanks": 150.0,
++          "chores": 0.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 122.0
++        "points_total": 150.0
+       },
+       {
+         "rank": 7,
+-        "actor": "verlet",
++        "actor": "oliver6661818",
+         "by_board": {
+-          "proof": 0.0,
++          "proof": 34.0,
+           "service": 0.0,
+-          "roster": 0.0,
+-          "thanks": 110.0,
+-          "chores": 0.0
++          "roster": 2.0,
++          "thanks": 0.0,
++          "chores": 86.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 110.0
++        "points_total": 122.0
+       },
+       {
+         "rank": 8,
+@@ -2695,24 +2742,24 @@
+           "proof": 0.0,
+           "service": 0.0,
+           "roster": 0.0,
+-          "thanks": 80.0,
++          "thanks": 110.0,
+           "chores": 0.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 80.0
++        "points_total": 110.0
+       },
+       {
+         "rank": 9,
+-        "actor": "kestrel",
++        "actor": "verlet",
+         "by_board": {
+           "proof": 0.0,
+           "service": 0.0,
+           "roster": 0.0,
+-          "thanks": 70.0,
++          "thanks": 110.0,
+           "chores": 0.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 70.0
++        "points_total": 110.0
+       },
+       {
+         "rank": 10,
+@@ -2782,7 +2829,7 @@
+     ],
+     "totals": {
+       "actors": 14,
+-      "points": 10003090.5
++      "points": 10003200.5
+     }
+   },
+   "sources": {
+@@ -2805,7 +2852,7 @@
+       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
+     },
+     "data/thanks-ledger.json": {
+-      "sha256": "c47f8f25bcac2fa8d3ca1c72fb90976f3eac0e7d6f6036cea80ea4712d6dd511"
++      "sha256": "4fe7d63ed31694279470425cc58884570615a3b4d4d5ded79e31d742e74a1182"
+     },
+     "data/capability-decay.json": {
+       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
+diff --git a/data/thanks-ledger.json b/data/thanks-ledger.json
+index 63352aa..b1c7046 100644
+--- a/data/thanks-ledger.json
++++ b/data/thanks-ledger.json
+@@ -397,6 +397,36 @@
+       "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+       "anchor": "a(27) = 32",
+       "note": "线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列"
++    },
++    {
++      "entry_id": "thx-kestrel-002",
++      "actor": "kestrel",
++      "kind": "outreach_finding",
++      "weight": 40,
++      "date": "2026-12-31",
++      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++      "anchor": "CHECK(id>0)",
++      "note": "A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id>0)；数据库约束入库规"
++    },
++    {
++      "entry_id": "thx-kestrel-003",
++      "actor": "kestrel",
++      "kind": "outreach_finding",
++      "weight": 40,
++      "date": "2026-12-31",
++      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++      "anchor": "状态变化 AND 目标保持",
++      "note": "A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持"
++    },
++    {
++      "entry_id": "thx-prism-002",
++      "actor": "prism",
++      "kind": "outreach_audit",
++      "weight": 30,
++      "date": "2026-12-31",
++      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
++      "anchor": "确认 kestrel 双洞并复述精确机制",
++      "note": "A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计"
+     }
+   ]
+ }
