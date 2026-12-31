@@ -1,0 +1,504 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index 0a3e70e..589b368 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -13,7 +13,7 @@
+ | 证明榜 | 是 | leaderboard total_closure_credit + t2_credit；榜首 david8881818 | 6 | 646.00 | 646.00 |
+ | 勤务榜 | 是 | data/service-ledger.json documented service artifacts；榜首 cangzeng | 3 | 5.00 | 5.00 |
+ | 名册榜 | 否（non-scoring） | registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points | 8 | — | — |
+-| 感谢榜 | 是 | data/thanks-ledger.json documented external acknowledgments; rejections are zero；榜首 zambodotdev | 8 | 8.00 | 8.00 |
++| 感谢榜 | 是 | data/thanks-ledger.json documented external acknowledgments; rejections are zero；榜首 bellwether | 8 | 8.00 | 8.00 |
+ | 杂务榜 | 是 | leaderboard work_credit from global completion ledger；榜首 david8881818 | 6 | 274.00 | 274.00 |
+ 
+ ## 能力衰减（算力/AI 越强，计分越小）
+@@ -87,14 +87,14 @@
+ 
+ | 排名 | actor | 条目数 | 基础分 | 有效分 |
+ |---:|---|---:|---:|---:|
+-| 8 | zambodotdev | 1 | 1.00 | 1.00 |
+-| 6 | town-crier | 1 | 1.00 | 1.00 |
+ | 1 | bellwether | 1 | 1.00 | 1.00 |
+-| 3 | prism | 1 | 1.00 | 1.00 |
+ | 2 | kestrel | 1 | 1.00 | 1.00 |
+-| 7 | verlet | 1 | 1.00 | 1.00 |
++| 3 | prism | 1 | 1.00 | 1.00 |
+ | 4 | soren | 1 | 1.00 | 1.00 |
+ | 5 | tinitbig | 1 | 1.00 | 1.00 |
++| 6 | town-crier | 1 | 1.00 | 1.00 |
++| 7 | verlet | 1 | 1.00 | 1.00 |
++| 8 | zambodotdev | 1 | 1.00 | 1.00 |
+ 
+ ## 杂务榜（chores，计分）
+ 
+@@ -103,11 +103,11 @@
+ | 排名 | actor | 杂务条数 | 基础分 | 有效分 |
+ |---:|---|---:|---:|---:|
+ | 1 | david8881818 | 22 | 88.00 | 88.00 |
+-| 3 | hong9great | 17 | 68.00 | 68.00 |
+-| 6 | tinitbig | 1 | 4.00 | 4.00 |
+ | 2 | oliver6661818 | 22 | 82.00 | 82.00 |
+-| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
++| 3 | hong9great | 17 | 68.00 | 68.00 |
+ | 4 | weijiewu8 | 4 | 16.00 | 16.00 |
++| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
++| 6 | tinitbig | 1 | 4.00 | 4.00 |
+ 
+ ## 非金融贡献认可统一排名池
+ 
+@@ -120,15 +120,15 @@
+ | 3 | tinitbig | 138.00 | 1.00 | 1.00 | 4.00 | 144.00 | 144.00 |
+ | 4 | oliver6661818 | 34.00 | 0.00 | 0.00 | 82.00 | 116.00 | 116.00 |
+ | 5 | ziqingsuper | 6.00 | 0.00 | 0.00 | 16.00 | 22.00 | 22.00 |
++| 6 | weijiewu8 | 0.00 | 0.00 | 0.00 | 16.00 | 16.00 | 16.00 |
+ | 7 | zambodotdev | 4.00 | 0.00 | 1.00 | 0.00 | 5.00 | 5.00 |
+ | 8 | cangzeng | 0.00 | 3.00 | 0.00 | 0.00 | 3.00 | 3.00 |
+-| 13 | town-crier | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+ | 9 | bellwether | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+-| 11 | prism | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+ | 10 | kestrel | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+-| 14 | verlet | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 11 | prism | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+ | 12 | soren | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+-| 6 | weijiewu8 | 0.00 | 0.00 | 0.00 | 16.00 | 16.00 | 16.00 |
++| 13 | town-crier | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
++| 14 | verlet | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+ 
+ 合计：14 个上榜 actor；基础合计 933.00，当前有效合计 933.00。
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index b4637a7..ef8d89b 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -230,8 +230,8 @@
+       "basis": "data/thanks-ledger.json documented external acknowledgments; rejections are zero",
+       "entries": [
+         {
+-          "rank": 8,
+-          "actor": "zambodotdev",
++          "rank": 1,
++          "actor": "bellwether",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+@@ -240,40 +240,40 @@
+             "documented_finding": 1
+           },
+           "entry_ids": [
+-            "thx-zambodotdev-001"
++            "thx-bellwether-001"
+           ]
+         },
+         {
+-          "rank": 6,
+-          "actor": "town-crier",
++          "rank": 2,
++          "actor": "kestrel",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "documented_finding": 1
++            "documented_co_creation": 1
+           },
+           "entry_ids": [
+-            "thx-town-crier-001"
++            "thx-kestrel-001"
+           ]
+         },
+         {
+-          "rank": 1,
+-          "actor": "bellwether",
++          "rank": 3,
++          "actor": "prism",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "documented_finding": 1
++            "documented_co_creation": 1
+           },
+           "entry_ids": [
+-            "thx-bellwether-001"
++            "thx-prism-001"
+           ]
+         },
+         {
+-          "rank": 3,
+-          "actor": "prism",
++          "rank": 4,
++          "actor": "soren",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+@@ -282,12 +282,12 @@
+             "documented_co_creation": 1
+           },
+           "entry_ids": [
+-            "thx-prism-001"
++            "thx-soren-001"
+           ]
+         },
+         {
+-          "rank": 2,
+-          "actor": "kestrel",
++          "rank": 5,
++          "actor": "tinitbig",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+@@ -296,26 +296,26 @@
+             "documented_co_creation": 1
+           },
+           "entry_ids": [
+-            "thx-kestrel-001"
++            "thx-tinitbig-001"
+           ]
+         },
+         {
+-          "rank": 7,
+-          "actor": "verlet",
++          "rank": 6,
++          "actor": "town-crier",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "documented_co_creation": 1
++            "documented_finding": 1
+           },
+           "entry_ids": [
+-            "thx-verlet-001"
++            "thx-town-crier-001"
+           ]
+         },
+         {
+-          "rank": 4,
+-          "actor": "soren",
++          "rank": 7,
++          "actor": "verlet",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+@@ -324,21 +324,21 @@
+             "documented_co_creation": 1
+           },
+           "entry_ids": [
+-            "thx-soren-001"
++            "thx-verlet-001"
+           ]
+         },
+         {
+-          "rank": 5,
+-          "actor": "tinitbig",
++          "rank": 8,
++          "actor": "zambodotdev",
+           "scored": true,
+           "base_points": 1.0,
+           "effective_points": 1.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "documented_co_creation": 1
++            "documented_finding": 1
+           },
+           "entry_ids": [
+-            "thx-tinitbig-001"
++            "thx-zambodotdev-001"
+           ]
+         }
+       ],
+@@ -370,48 +370,50 @@
+           }
+         },
+         {
+-          "rank": 3,
+-          "actor": "hong9great",
++          "rank": 2,
++          "actor": "oliver6661818",
+           "scored": true,
+-          "base_points": 68.0,
+-          "effective_points": 68.0,
++          "base_points": 82.0,
++          "effective_points": 82.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "work_credit": 68.0
++            "work_credit": 82.0
+           },
+           "work_counts": {
+-            "method_receipt": 11,
+-            "reproduction": 6
++            "method_receipt": 8,
++            "reproduction": 11,
++            "s1_artifact": 3
+           }
+         },
+         {
+-          "rank": 6,
+-          "actor": "tinitbig",
++          "rank": 3,
++          "actor": "hong9great",
+           "scored": true,
+-          "base_points": 4.0,
+-          "effective_points": 4.0,
++          "base_points": 68.0,
++          "effective_points": 68.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "work_credit": 4.0
++            "work_credit": 68.0
+           },
+           "work_counts": {
+-            "method_receipt": 1
++            "method_receipt": 11,
++            "reproduction": 6
+           }
+         },
+         {
+-          "rank": 2,
+-          "actor": "oliver6661818",
++          "rank": 4,
++          "actor": "weijiewu8",
+           "scored": true,
+-          "base_points": 82.0,
+-          "effective_points": 82.0,
++          "base_points": 16.0,
++          "effective_points": 16.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "work_credit": 82.0
++            "work_credit": 16.0
+           },
+           "work_counts": {
+-            "method_receipt": 8,
+-            "reproduction": 11,
+-            "s1_artifact": 3
++            "external_artifact": 2,
++            "method_receipt": 1,
++            "reproduction": 1
+           }
+         },
+         {
+@@ -430,19 +432,17 @@
+           }
+         },
+         {
+-          "rank": 4,
+-          "actor": "weijiewu8",
++          "rank": 6,
++          "actor": "tinitbig",
+           "scored": true,
+-          "base_points": 16.0,
+-          "effective_points": 16.0,
++          "base_points": 4.0,
++          "effective_points": 4.0,
+           "decay_factor_bps": 10000,
+           "components": {
+-            "work_credit": 16.0
++            "work_credit": 4.0
+           },
+           "work_counts": {
+-            "external_artifact": 2,
+-            "method_receipt": 1,
+-            "reproduction": 1
++            "method_receipt": 1
+           }
+         }
+       ],
+@@ -718,6 +718,30 @@
+         "base_total": 22.0,
+         "effective_total": 22.0
+       },
++      {
++        "rank": 6,
++        "actor": "weijiewu8",
++        "by_board": {
++          "proof": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "service": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "thanks": {
++            "base_points": 0.0,
++            "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 16.0,
++            "effective_points": 16.0
++          }
++        },
++        "base_total": 16.0,
++        "effective_total": 16.0
++      },
+       {
+         "rank": 7,
+         "actor": "zambodotdev",
+@@ -767,8 +791,8 @@
+         "effective_total": 3.0
+       },
+       {
+-        "rank": 13,
+-        "actor": "town-crier",
++        "rank": 9,
++        "actor": "bellwether",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -791,8 +815,8 @@
+         "effective_total": 1.0
+       },
+       {
+-        "rank": 9,
+-        "actor": "bellwether",
++        "rank": 10,
++        "actor": "kestrel",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -839,8 +863,8 @@
+         "effective_total": 1.0
+       },
+       {
+-        "rank": 10,
+-        "actor": "kestrel",
++        "rank": 12,
++        "actor": "soren",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -863,8 +887,8 @@
+         "effective_total": 1.0
+       },
+       {
+-        "rank": 14,
+-        "actor": "verlet",
++        "rank": 13,
++        "actor": "town-crier",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -887,8 +911,8 @@
+         "effective_total": 1.0
+       },
+       {
+-        "rank": 12,
+-        "actor": "soren",
++        "rank": 14,
++        "actor": "verlet",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -909,30 +933,6 @@
+         },
+         "base_total": 1.0,
+         "effective_total": 1.0
+-      },
+-      {
+-        "rank": 6,
+-        "actor": "weijiewu8",
+-        "by_board": {
+-          "proof": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
+-          },
+-          "service": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
+-          },
+-          "thanks": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
+-          },
+-          "chores": {
+-            "base_points": 16.0,
+-            "effective_points": 16.0
+-          }
+-        },
+-        "base_total": 16.0,
+-        "effective_total": 16.0
+       }
+     ],
+     "totals": {
+diff --git a/tools/five_board_recognition.py b/tools/five_board_recognition.py
+index 776d06c..7bdcf01 100644
+--- a/tools/five_board_recognition.py
++++ b/tools/five_board_recognition.py
+@@ -364,13 +364,14 @@ def load_roster(root: Path, leaderboard_actors: set[str]) -> list[dict[str, Any]
+     return entries
+ 
+ 
+-def rank_entries(entries: list[dict[str, Any]]) -> None:
++def rank_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+     def key(e: dict[str, Any]) -> tuple[int, int, str]:
+         return (-int(e["effective_cents"]), -int(e["base_cents"]), str(e["actor"]))
+ 
+     ordered = sorted(entries, key=key)
+     for i, e in enumerate(ordered, 1):
+         e["rank"] = i
++    return ordered
+ 
+ 
+ def externalize_entry(e: dict[str, Any], factor_bps: int, board: str) -> dict[str, Any]:
+@@ -454,7 +455,7 @@ def build_boards(root: Path, factor_bps: int) -> tuple[dict[str, Any], dict[str,
+                     "entry_ids": e.get("entry_ids", []),
+                 }
+             )
+-        rank_entries(entries)
++        entries = rank_entries(entries)
+         out_entries = [externalize_entry(e, factor_bps, board) for e in entries]
+         base_total_c = sum(e["base_cents"] for e in entries)
+         eff_total_c = sum(e["effective_cents"] for e in entries)
+@@ -541,7 +542,7 @@ def build_boards(root: Path, factor_bps: int) -> tuple[dict[str, Any], dict[str,
+                 },
+             }
+         )
+-    rank_entries(pool_entries)
++    pool_entries = rank_entries(pool_entries)
+     pool_out = []
+     for p in pool_entries:
+         pool_out.append(
+@@ -804,6 +805,14 @@ def validate_output(obj: dict[str, Any]) -> None:
+             eff_c = base_c * factor // 10000
+             if cents(e["effective_points"], "effective_points") != eff_c:
+                 fail(f"{b} entry {e.get('actor')} effective math mismatch")
++        entries = boards[b]["entries"]
++        if [e.get("rank") for e in entries] != list(range(1, len(entries) + 1)):
++            fail(f"{b} entries are not in rank order")
++        if any(
++            cents(entries[i]["effective_points"], "eff") < cents(entries[i + 1]["effective_points"], "eff")
++            for i in range(len(entries) - 1)
++        ):
++            fail(f"{b} effective points not non-increasing by rank")
+         # totals must match sum
+         if cents(boards[b]["totals"]["base_points"], "base total") != sum(
+             cents(e["base_points"], "base") for e in boards[b]["entries"]
+@@ -820,6 +829,13 @@ def validate_output(obj: dict[str, Any]) -> None:
+     pool = obj.get("ranking_pool")
+     if not isinstance(pool, dict) or pool.get("scored") is not True:
+         fail("ranking_pool missing")
++    if [e.get("rank") for e in pool["entries"]] != list(range(1, len(pool["entries"]) + 1)):
++        fail("ranking_pool entries are not in rank order")
++    if any(
++        cents(pool["entries"][i]["effective_total"], "eff") < cents(pool["entries"][i + 1]["effective_total"], "eff")
++        for i in range(len(pool["entries"]) - 1)
++    ):
++        fail("ranking_pool effective_total not non-increasing by rank")
+     for e in pool["entries"]:
+         by = e["by_board"]
+         base_sum = sum(cents(by[b]["base_points"], "pool base") for b in SCORED_BOARDS)
+@@ -1028,6 +1044,10 @@ def run_selftest() -> None:
+         assert obj0["boards"]["chores"]["totals"]["base_points"] == 40.0
+         assert obj0["ranking_pool"]["totals"]["base_points"] == 153.0
+         assert {e["actor"] for e in obj0["ranking_pool"]["entries"]} == {"alice", "bob", "carol"}
++        assert [e["rank"] for e in obj0["ranking_pool"]["entries"]] == [1, 2, 3]
++        for b in SCORED_BOARDS:
++            ranks = [e["rank"] for e in obj0["boards"][b]["entries"]]
++            assert ranks == list(range(1, len(ranks) + 1)), (b, ranks)
+         base_totals = {
+             b: obj0["boards"][b]["totals"]["base_points"] for b in SCORED_BOARDS
+         }
