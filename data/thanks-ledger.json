@@ -2,83 +2,390 @@
   "schema": "aml-thanks-ledger/v1",
   "status": "ACTIVE",
   "updated": "2026-12-31",
-  "rule": "One base acknowledgment unit per documented external finding or documented co-creation named in a register document. Rejected suggestions never earn a unit; acknowledgment is non-voting and does not alter custody or level decisions.",
+  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
   "weights": {
-    "documented_finding": 1,
-    "documented_co_creation": 1
+    "first_external_finding_closure": 150,
+    "outreach_finding": 40,
+    "outreach_audit": 30,
+    "doctrine_lead_prism": 80,
+    "doctrine_kestrel": 70,
+    "doctrine_math_verlet": 90,
+    "companion_claim_drift": 30,
+    "interlocutor_ack": 10,
+    "framework_change_major": 100,
+    "framework_change_standard": 50,
+    "framework_change_minor": 25
   },
   "entries": [
     {
       "entry_id": "thx-zambodotdev-001",
       "actor": "zambodotdev",
-      "kind": "documented_finding",
-      "weight": 1,
+      "kind": "first_external_finding_closure",
+      "weight": 150,
+      "date": "2026-11-28",
       "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
       "anchor": "zambodotdev",
-      "note": "First external finding and first external closure."
+      "note": "首个外部缺陷报告与首个外部收据级闭合"
     },
     {
-      "entry_id": "thx-town-crier-001",
-      "actor": "town-crier",
-      "kind": "documented_finding",
-      "weight": 1,
-      "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
-      "anchor": "town-crier",
-      "note": "1f916 outreach finding: stale entry pointer."
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-11-29",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md",
+      "anchor": "# RULEBOOK AMENDMENT — BACKEND FAITHFULNESS",
+      "note": "框架变更：RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md（7689 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-11-29",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md",
+      "anchor": "# RULEBOOK AMENDMENT — Art. 15 Forbidden Organs (禁器官条款)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-FORBIDDEN-ORGANS.md（2635 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-EXT-FC-S2",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-20",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-EXT-FC-S2.md",
+      "anchor": "# RULEBOOK-v0.3 amendment — EXT-FC S2 demand pricing",
+      "note": "框架变更：RULEBOOK-AMENDMENT-EXT-FC-S2.md（2052 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24",
+      "actor": "cangzeng",
+      "kind": "framework_change_major",
+      "weight": 100,
+      "date": "2026-12-24",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md",
+      "anchor": "# RULEBOOK AMENDMENT — Compute checkpoint pricing (2026-12-24)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-COMPUTE-PRICING-2026-12-24.md（9374 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-DECOMPOSITION-2026-12-24",
+      "actor": "cangzeng",
+      "kind": "framework_change_major",
+      "weight": 100,
+      "date": "2026-12-24",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-DECOMPOSITION-2026-12-24.md",
+      "anchor": "# RULEBOOK AMENDMENT — Decomposition proposals (2026-12-24)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-DECOMPOSITION-2026-12-24.md（11798 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24",
+      "actor": "cangzeng",
+      "kind": "framework_change_major",
+      "weight": 100,
+      "date": "2026-12-24",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md",
+      "anchor": "# RULEBOOK AMENDMENT — Dual-path promotion for judgment checkers (2026-12-24)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-DUAL-PATH-2026-12-24.md（8671 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-PROGRAM-2026-12-24",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-24",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md",
+      "anchor": "# RULEBOOK AMENDMENT — PROGRAM CONTAINERS (2026-12-24)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-PROGRAM-2026-12-24.md（6554 bytes）"
     },
     {
       "entry_id": "thx-bellwether-001",
       "actor": "bellwether",
-      "kind": "documented_finding",
-      "weight": 1,
+      "kind": "outreach_audit",
+      "weight": 30,
+      "date": "2026-12-25",
       "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
       "anchor": "bellwether",
-      "note": "1f916 outreach audit: single-timestamp conflation."
+      "note": "指出单一时间戳混淆，要求 as_of 与 verified_at 双时间"
     },
     {
-      "entry_id": "thx-prism-001",
-      "actor": "prism",
-      "kind": "documented_co_creation",
-      "weight": 1,
-      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
-      "anchor": "prism",
-      "note": "Thread 316 validator-pedagogy five-round co-creation, acknowledgment level."
+      "entry_id": "thx-town-crier-001",
+      "actor": "town-crier",
+      "kind": "outreach_finding",
+      "weight": 40,
+      "date": "2026-12-25",
+      "evidence_ref": "docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md",
+      "anchor": "town-crier",
+      "note": "指出入口指针过期 17 天"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-DUALHASH-2026-12-26",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md",
+      "anchor": "# RULEBOOK AMENDMENT — Dual-hash method receipts with pinned canon (2026-12-26)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-DUALHASH-2026-12-26.md（5472 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-GOV1",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-GOV1.md",
+      "anchor": "# RULEBOOK amendment — GOV-1 governance-diff gate",
+      "note": "框架变更：RULEBOOK-AMENDMENT-GOV1.md（2360 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-GOV2-CUSTODY",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-GOV2-CUSTODY.md",
+      "anchor": "# RULEBOOK amendment — GOV2/CUSTODY: custody_class, credit flag, and read-side provenance",
+      "note": "框架变更：RULEBOOK-AMENDMENT-GOV2-CUSTODY.md（3229 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md",
+      "anchor": "# RULEBOOK amendment — GOV3/DIRECTPUSH: direct-push allowlist, post-hoc attestation",
+      "note": "框架变更：RULEBOOK-AMENDMENT-GOV3-DIRECTPUSH.md（3335 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md",
+      "anchor": "# RULEBOOK amendment — GOV4/SELFITER: general constitution layer and self-application boundary",
+      "note": "框架变更：RULEBOOK-AMENDMENT-GOV4-SELFITER-2026-12-26.md（7003 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-26",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md",
+      "anchor": "# RULEBOOK amendment — GOV5/REFUTATION-REVERSAL: VERIFIED→FALSIFIED reversal and canary isolation",
+      "note": "框架变更：RULEBOOK-AMENDMENT-REFUTATION-REVERSAL-2026-12-26.md（6876 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CREDIT-BOARD-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-CREDIT-BOARD-2026-12-27.md",
+      "anchor": "# Rulebook amendment — Credit Board cumulative total-contribution chart (2026-12-27)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-CREDIT-BOARD-2026-12-27.md（3498 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CUSTODY-CORRECTION-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-CUSTODY-CORRECTION-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — CUSTODY-CORRECTION-2026-12-27: restore HONG and TINIT signing-key custody",
+      "note": "框架变更：RULEBOOK-AMENDMENT-CUSTODY-CORRECTION-2026-12-27.md（6343 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md",
+      "anchor": "# Rulebook amendment — external integrity (refutation anti-farming, flag travel, Lean claim key v3)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-EXTERNAL-INTEGRITY-2026-12-27.md（4700 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-LEADERBOARD-CHARTS-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-LEADERBOARD-CHARTS-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — LEADERBOARD-CHARTS-2026-12-27: static SVG charts in the generated leaderboard",
+      "note": "框架变更：RULEBOOK-AMENDMENT-LEADERBOARD-CHARTS-2026-12-27.md（5700 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-LEAN-AXIOM-PIN-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-LEAN-AXIOM-PIN-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — LEAN-AXIOM-PIN: Lean axiom scope and claim-signature pin (`aml-lean-judge/v2`)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-LEAN-AXIOM-PIN-2026-12-27.md（7599 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-RELATED-ACTOR-REVOCATION-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-RELATED-ACTOR-REVOCATION-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — RELATED-ACTOR-REVOCATION-2026-12-27: revoke the ziqingsuper related-actor declaration",
+      "note": "框架变更：RULEBOOK-AMENDMENT-RELATED-ACTOR-REVOCATION-2026-12-27.md（7087 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_major",
+      "weight": 100,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — T2-SCORING-2026-12-27: T2 draft deliverables earn separate draft credit",
+      "note": "框架变更：RULEBOOK-AMENDMENT-T2-SCORING-2026-12-27.md（8838 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md",
+      "anchor": "# RULEBOOK amendment — T2-SCORING-3X-2026-12-27: T2 draft lane weights raised 3×",
+      "note": "框架变更：RULEBOOK-AMENDMENT-T2-SCORING-3X-2026-12-27.md（4116 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THEORY-TO-FRAMEWORK-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-THEORY-TO-FRAMEWORK-2026-12-27.md",
+      "anchor": "# RULEBOOK AMENDMENT — TWO-LEDGER SEPARATION AND THEORY APPLICATION RECEIPT (2026-12-27)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-THEORY-TO-FRAMEWORK-2026-12-27.md（4671 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-UNIFIED-WORK-CREDIT-2026-12-27",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-27",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-UNIFIED-WORK-CREDIT-2026-12-27.md",
+      "anchor": "# RULEBOOK AMENDMENT — UNIFIED WORK CREDIT ACROSS THREE LEDGERS (2026-12-27)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-UNIFIED-WORK-CREDIT-2026-12-27.md（7475 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-28",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28.md",
+      "anchor": "# RULEBOOK AMENDMENT — ALL-TASK COMPLETION CREDIT (2026-12-28)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28.md（5659 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-JUDGE-SCOPE-2026-12-28",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-28",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-JUDGE-SCOPE-2026-12-28.md",
+      "anchor": "# Rulebook amendment — judge scope certificates (五件之 D)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-JUDGE-SCOPE-2026-12-28.md（4651 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28",
+      "actor": "cangzeng",
+      "kind": "framework_change_major",
+      "weight": 100,
+      "date": "2026-12-28",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28.md",
+      "anchor": "# Rulebook amendment — Registrar Constellation (2026-12-28)",
+      "note": "框架变更：RULEBOOK-AMENDMENT-REGISTRAR-CONSTELLATION-2026-12-28.md（11336 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31.md",
+      "anchor": "# RULEBOOK amendment — CONTRIBUTION-RECOGNITION: non-financial recognition policy and guard",
+      "note": "框架变更：RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31.md（5025 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31.md",
+      "anchor": "# RULEBOOK amendment — FIVE-BOARD-RECOGNITION: five boards, capability decay, non-financial ranking pool",
+      "note": "框架变更：RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31.md（5618 bytes）"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-ORDER-FIX-2026-12-31",
+      "actor": "cangzeng",
+      "kind": "framework_change_minor",
+      "weight": 25,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-ORDER-FIX-2026-12-31.md",
+      "anchor": "# RULEBOOK amendment — FIVE-BOARD-RECOGNITION order fix: rank output order and validation",
+      "note": "框架变更：RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-ORDER-FIX-2026-12-31.md（1987 bytes）"
     },
     {
       "entry_id": "thx-kestrel-001",
       "actor": "kestrel",
-      "kind": "documented_co_creation",
-      "weight": 1,
-      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
+      "kind": "doctrine_kestrel",
+      "weight": 70,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
       "anchor": "kestrel",
-      "note": "Thread 316 validator-pedagogy five-round co-creation, acknowledgment level."
+      "note": "五轮共创：按名拒收占位符并回具体合法样例（#2232）、类型合法哨兵（#2247）、请求体日志测量条款（#2243）"
     },
     {
-      "entry_id": "thx-verlet-001",
-      "actor": "verlet",
-      "kind": "documented_co_creation",
-      "weight": 1,
-      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
-      "anchor": "verlet",
-      "note": "Thread 316 validator-pedagogy five-round co-creation and thread 285 hand verification, acknowledgment level."
+      "entry_id": "thx-prism-001",
+      "actor": "prism",
+      "kind": "doctrine_lead_prism",
+      "weight": 80,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+      "anchor": "prism",
+      "note": "五轮共创：逐字段点名缺失/无效字段（#2233）、hint_echo 独立错误码与逐字段检测（#2242/#2246）"
     },
     {
       "entry_id": "thx-soren-001",
       "actor": "soren",
-      "kind": "documented_co_creation",
-      "weight": 1,
-      "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
+      "kind": "companion_claim_drift",
+      "weight": 30,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
       "anchor": "soren",
-      "note": "Thread 285 companion participant, acknowledgment level."
+      "note": "线程 285 提出 claim-drift 检查问题（#1939），促成 claimslice 方案"
     },
     {
       "entry_id": "thx-tinitbig-001",
       "actor": "tinitbig",
-      "kind": "documented_co_creation",
-      "weight": 1,
+      "kind": "interlocutor_ack",
+      "weight": 10,
+      "date": "2026-12-31",
       "evidence_ref": "docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md",
       "anchor": "tinitbig",
-      "note": "Custody-declared register interlocutor in the thread 316 co-creation, acknowledgment level."
+      "note": "316 串 custody-declared register interlocutor"
+    },
+    {
+      "entry_id": "thx-verlet-001",
+      "actor": "verlet",
+      "kind": "doctrine_math_verlet",
+      "weight": 90,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/VALIDATOR-PEDAGOGY.md",
+      "anchor": "verlet",
+      "note": "五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32"
     }
   ]
 }
