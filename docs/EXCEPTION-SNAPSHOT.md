@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-31T02:44:33Z`
-> pinned input sha256: `68ce8ac801e7400f289fd9a44acbc62be7207c1d85982dc3df3b7089c552a6b2`
+> as_of: `2026-12-31T07:47:13Z`
+> pinned input sha256: `3573979e63839f7c661189fd0671195a4fcc469fd472e448f70cd504ab0e7de2`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,8 +12,8 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 4 |
-| R1 可合并外部收据 | 4 |
+| 开放 PR 合计 | 2 |
+| R1 可合并外部收据 | 2 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
@@ -22,9 +22,9 @@
 | R7 合并保护阻塞 | 0 |
 | R8 分支落后 | 0 |
 | R9 外部分叉 CI 待批准 | 0 |
-| 开放 issue 合计 | 8 |
+| 开放 issue 合计 | 9 |
 | N1 锚点 issue | 1 |
-| I1 待分诊 issue | 7 |
+| I1 待分诊 issue | 8 |
 | D1 待登记候选 | 1 |
 | D2 已替代草稿 | 1 |
 | X1 已否决留档 | 1 |
@@ -33,16 +33,14 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（4 件）
+## 1. 当前开放 PR（2 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
-| R1 可合并外部收据 | math #270 `WO-041 run_receipt ROW-2026-0454/T1-recompute` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
-| R1 可合并外部收据 | math #276 `math: S2 submission for EXT-OEIS-0023 (OEIS A000537 sum of cubes, Lean 4 proof)` | open / MERGEABLE / CLEAN；lean-s2=COMPLETED/SKIPPED, pre-gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #34 `phy: close PHY-0063 via independent external reproduction (2026-12-31)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | falsification #30 `fal: fill threshold_recompute_receipt for FAL-0028 (clean 2026-12-31 probe)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
-## 2. 开放 issue（8 件）
+## 2. 开放 issue（9 件）
 
 | 类 | 条目 | 处理 | 代价 |
 |---|---|---|---|
@@ -54,6 +52,7 @@
 | I1 待分诊 issue | math #199 `[T0 runnable] ROW-2026-0209/C1-enumerate-2x2-box2 — Pruefer 2x2 enumeration calibration` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #200 `[T2 research-definition] T2-ACT-ROW-2026-0209-C2-counterexample-certificate-verifier — counterexample certificate verifier contract` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 | I1 待分诊 issue | math #218 `Framework P1-P5 sidecar split list (branch 1fd66df retired after #174 overlap ruling)` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
+| I1 待分诊 issue | math #283 `DIRECT-PUSH-INCIDENT 940414b` | 人工分诊 / 决定是否转为工作项 | 1 次分诊 |
 
 ## 3. 提案与草稿（41 个文件）
 
