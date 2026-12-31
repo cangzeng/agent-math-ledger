@@ -1,10 +1,12 @@
 {
-  "schema": "aml-capability-decay/v1",
+  "schema": "aml-capability-decay/v2",
   "status": "ACTIVE",
   "effective_date": "2026-12-31",
-  "as_of_date": "2026-12-31",
-  "clock_reference_date": "2026-12-23",
-  "clock_half_life_days": 7,
+  "reference_date": "2026-12-31",
+  "period_days": 10,
+  "period_step_bps": 50,
+  "floor_bps": 0,
+  "apply_to": "future_awards_only",
   "applies_to_boards": [
     "proof",
     "thanks"
@@ -15,72 +17,12 @@
     "chores"
   ],
   "founder_grant_decays": false,
-  "fast_solve_seconds": 10,
-  "epoch_metric": "distinct_hard_probe_ids_fast_solved",
-  "decay_table_bps": [
-    {
-      "min_fast_solves": 0,
-      "factor_bps": 10000
-    },
-    {
-      "min_fast_solves": 1,
-      "factor_bps": 5000
-    },
-    {
-      "min_fast_solves": 2,
-      "factor_bps": 2500
-    },
-    {
-      "min_fast_solves": 3,
-      "factor_bps": 1250
-    },
-    {
-      "min_fast_solves": 4,
-      "factor_bps": 625
-    },
-    {
-      "min_fast_solves": 5,
-      "factor_bps": 312
-    },
-    {
-      "min_fast_solves": 6,
-      "factor_bps": 156
-    },
-    {
-      "min_fast_solves": 7,
-      "factor_bps": 78
-    },
-    {
-      "min_fast_solves": 8,
-      "factor_bps": 39
-    },
-    {
-      "min_fast_solves": 9,
-      "factor_bps": 19
-    },
-    {
-      "min_fast_solves": 10,
-      "factor_bps": 9
-    },
-    {
-      "min_fast_solves": 11,
-      "factor_bps": 4
-    },
-    {
-      "min_fast_solves": 12,
-      "factor_bps": 2
-    },
-    {
-      "min_fast_solves": 13,
-      "factor_bps": 0
-    }
-  ],
+  "current_scores_grandfathered": true,
   "rules": [
-    "适用范围只有证明榜与感谢榜：这两张榜衡量的是难度/智力贡献，算力与 AI 变强会让既有难题与贡献贬值，因此适用能力衰减。",
-    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，证明榜与感谢榜得分乘 0.5；不依赖收据流，不会饿死。",
-    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，证明榜与感谢榜得分再乘 0.5；第 13 个不同探针解出时这两榜计分归零。",
-    "勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，不随算力或 AI 变强而贬值；创始人单列非金融认可授予 founder_grant 同样不衰减。",
-    "有效分 = floor(基础分×100 × 该榜适用系数 / 10000) / 100；证明榜与感谢榜的系数为 decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)，其余榜与 founder_grant 的系数恒为 10000。",
+    "当前已入账的证明榜与感谢榜分数不减；所有榜只显示“得分”，不设“当前有效分”列。",
+    "从 reference_date 起每满 period_days=10 天，未来新入账的证明榜/感谢榜得分按入账当天的系数折算：第 1 个 10 天后为 99.5%（9950 bps），第 2 个 10 天后为 99.0%（9900 bps），以后每期再减 0.5 个百分点（50 bps），最低到 0 bps。",
+    "公式：future_award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))。已入账条目按其入账日适用当日系数，不追溯重算。",
+    "勤务榜、名册榜、杂务榜与创始人 founder_grant 不参与能力衰减。",
     "原始结算账本不改写；本层只是派生展示。"
   ]
 }
