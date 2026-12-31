@@ -1,0 +1,1328 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index 1ae8c80..c3ad69a 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -1,4 +1,4 @@
+-# 五榜与非金融贡献认可排名池（v2）
++# 五榜与非金融贡献认可排名池（v3）
+ 
+ - 状态：ACTIVE（2026-12-31）
+ - 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造
+@@ -6,12 +6,13 @@
+ - 账本口径日期：`2026-12-23T09:16:52+08:00`；能力评估日：`2026-12-31`
+ - 生成与校验：`tools/five_board_recognition.py --write` / `--check`
+ 
+-## 当前能力衰减（已经实际生效）
++## 当前能力衰减（只作用于证明榜与感谢榜）
+ 
++- 适用范围：**只有证明榜与感谢榜**适用能力衰减；勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，不随算力或 AI 变强而贬值；创始人 `founder_grant` 也不衰减。
+ - 能力时钟：自 `2026-12-23` 到 `2026-12-31` 已过 **8 天**，每 `7` 天折半，已折半 **1 次**，时钟系数 `clock_factor_bps=5000`。
+ - 硬题探针：预注册 `13` 个非平凡题；当前 `0` 个不同探针在 **10 秒内**解出，探针系数 `probe_factor_bps=10000`。
+-- 统一系数：`decay_factor_bps = floor(5000 × 10000 / 10000) = **5000**`；五张榜、创始人授予与统一排名池全部乘以该系数。
+-- 公式：`有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；基础分和原始结算账本不改写。
++- 证明榜/感谢榜系数：`decay_factor_bps = floor(5000 × 10000 / 10000) = **5000**`；其余三榜与 founder_grant 的系数恒为 **10000**。
++- 公式：证明榜/感谢榜 `有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；勤务榜/名册榜/杂务榜/创始人授予 `有效分 = 基础分`；基础分和原始结算账本不改写。
+ 
+ | 已10秒内解出的不同硬题探针数 | 探针系数(bps) |
+ |---:|---:|
+@@ -30,30 +31,30 @@
+ | 12 | 2 |
+ | 13 | 0 |
+ 
+-时钟折半是保底衰减：即使无人提交探针回执，分数也会随时间自动缩小；任何不同硬题探针若在 10 秒内被标准求解器解出且回执哈希匹配，再额外折半。两者独立，不会因收据流枯竭而卡住。
++时钟折半是证明榜/感谢榜的保底衰减：即使无人提交探针回执，这两榜分数也会随时间自动缩小；任何不同硬题探针若在 10 秒内被标准求解器解出且回执哈希匹配，这两榜再额外折半。勤务榜、名册榜、杂务榜与 founder_grant 不受影响。
+ 
+ ## 五榜总览
+ 
+-| 榜 | 计分 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |
+-|---|---|---|---:|---:|---:|
+-| 证明榜 | 是 | leaderboard total_closure_credit + t2_credit | 6 | 646.00 | 323.00 |
+-| 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件） | 2 | 211.00 | 105.50 |
+-| 名册榜 | 是 | 每个注册 actor 2 分（基础分）；注册即计分，同样受统一能力衰减 | 8 | 16.00 | 8.00 |
+-| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分 | 9 | 2025.00 | 1012.50 |
+-| 杂务榜 | 是 | leaderboard work_credit from global completion ledger | 6 | 274.00 | 137.00 |
++| 榜 | 计分 | 适用衰减 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |
++|---|---|---|---|---:|---:|---:|
++| 证明榜 | 是 | 是 | leaderboard total_closure_credit + t2_credit；适用能力衰减 | 6 | 646.00 | 323.00 |
++| 勤务榜 | 是 | 否 | data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）；不参与能力衰减 | 2 | 211.00 | 211.00 |
++| 名册榜 | 是 | 否 | 每个注册 actor 2 分（基础分）；不参与能力衰减 | 8 | 16.00 | 16.00 |
++| 感谢榜 | 是 | 是 | data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分；适用能力衰减 | 9 | 2025.00 | 1012.50 |
++| 杂务榜 | 是 | 否 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 274.00 | 274.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+ 
+ | 排名 | actor | 密钥数 | 托管分布 | 有档案 | 基础分 | 有效分 |
+ |---:|---|---:|---|---:|---:|---:|
+-| 1 | cangzeng | 1 | registrar_custodial:1 | 否 | 2.00 | 1.00 |
+-| 2 | david8881818 | 8 | platform_account:1, self_held:7 | 否 | 2.00 | 1.00 |
+-| 3 | hong9great | 1 | self_held:1 | 否 | 2.00 | 1.00 |
+-| 4 | oliver6661818 | 2 | platform_account:1, self_held:1 | 否 | 2.00 | 1.00 |
+-| 5 | tinitbig | 1 | self_held:1 | 否 | 2.00 | 1.00 |
+-| 6 | weijiewu8 | 0 | — | 否 | 2.00 | 1.00 |
+-| 7 | zambodotdev | 0 | — | 否 | 2.00 | 1.00 |
+-| 8 | ziqingsuper | 1 | self_held:1 | 否 | 2.00 | 1.00 |
++| 1 | cangzeng | 1 | registrar_custodial:1 | 否 | 2.00 | 2.00 |
++| 2 | david8881818 | 8 | platform_account:1, self_held:7 | 否 | 2.00 | 2.00 |
++| 3 | hong9great | 1 | self_held:1 | 否 | 2.00 | 2.00 |
++| 4 | oliver6661818 | 2 | platform_account:1, self_held:1 | 否 | 2.00 | 2.00 |
++| 5 | tinitbig | 1 | self_held:1 | 否 | 2.00 | 2.00 |
++| 6 | weijiewu8 | 0 | — | 否 | 2.00 | 2.00 |
++| 7 | zambodotdev | 0 | — | 否 | 2.00 | 2.00 |
++| 8 | ziqingsuper | 1 | self_held:1 | 否 | 2.00 | 2.00 |
+ 
+ ## 证明榜
+ 
+@@ -70,9 +71,9 @@
+ 
+ | 日期 | actor | 任务数 | 基础分 | 有效分 |
+ |---|---|---:|---:|---:|
+-| 2026-12-31 | cangzeng | 11 | 103.00 | 51.50 |
+-| 2026-12-30 | cangzeng | 11 | 103.00 | 51.50 |
+-| 2026-12-25 | tinitbig | 1 | 5.00 | 2.50 |
++| 2026-12-31 | cangzeng | 11 | 103.00 | 103.00 |
++| 2026-12-30 | cangzeng | 11 | 103.00 | 103.00 |
++| 2026-12-25 | tinitbig | 1 | 5.00 | 5.00 |
+ 
+ ### 评估日 `2026-12-31` 任务明细
+ 
+@@ -108,44 +109,46 @@
+ 
+ | 排名 | actor | 杂务条数 | 基础分 | 有效分 |
+ |---:|---|---:|---:|---:|
+-| 1 | david8881818 | 22 | 88.00 | 44.00 |
+-| 2 | oliver6661818 | 22 | 82.00 | 41.00 |
+-| 3 | hong9great | 17 | 68.00 | 34.00 |
+-| 4 | weijiewu8 | 4 | 16.00 | 8.00 |
+-| 5 | ziqingsuper | 4 | 16.00 | 8.00 |
+-| 6 | tinitbig | 1 | 4.00 | 2.00 |
++| 1 | david8881818 | 22 | 88.00 | 88.00 |
++| 2 | oliver6661818 | 22 | 82.00 | 82.00 |
++| 3 | hong9great | 17 | 68.00 | 68.00 |
++| 4 | weijiewu8 | 4 | 16.00 | 16.00 |
++| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
++| 6 | tinitbig | 1 | 4.00 | 4.00 |
+ 
+ ## 创始人非金融认可授予
+ 
+-- actor：`cangzeng`；基础分 **10000000.00**；当前有效分 **5000000.00**（系数 5000 bps）。2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额，同样受统一衰减。
++- actor：`cangzeng`；基础分 **10000000.00**；当前有效分 **10000000.00**（不衰减，系数 10000 bps）。2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额；能力衰减只适用于证明榜与感谢榜，founder_grant 不衰减。
+ 
+ ## 非金融贡献认可统一排名池
+ 
+ 口径：五张计分榜的展示合计 + 创始人非金融授予单列；不可转让、不可兑换、无价格、无总量。
+ 
++说明：表中证明榜/感谢榜列为衰减后的有效分；勤务榜/名册榜/杂务榜与创始人授予列为不衰减的有效分。
++
+ | 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 基础合计 | 当前有效合计 |
+ |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+-| 1 | cangzeng | 0.00 | 103.00 | 1.00 | 762.50 | 0.00 | 5000000.00 | 10001733.00 | 5000866.50 |
+-| 2 | david8881818 | 151.00 | 0.00 | 1.00 | 0.00 | 44.00 | 0.00 | 392.00 | 196.00 |
+-| 3 | hong9great | 81.00 | 0.00 | 1.00 | 0.00 | 34.00 | 0.00 | 232.00 | 116.00 |
+-| 4 | tinitbig | 69.00 | 2.50 | 1.00 | 5.00 | 2.00 | 0.00 | 159.00 | 79.50 |
+-| 5 | zambodotdev | 2.00 | 0.00 | 1.00 | 75.00 | 0.00 | 0.00 | 156.00 | 78.00 |
+-| 6 | oliver6661818 | 17.00 | 0.00 | 1.00 | 0.00 | 41.00 | 0.00 | 118.00 | 59.00 |
++| 1 | cangzeng | 0.00 | 206.00 | 2.00 | 762.50 | 0.00 | 10000000.00 | 10001733.00 | 10000970.50 |
++| 2 | david8881818 | 151.00 | 0.00 | 2.00 | 0.00 | 88.00 | 0.00 | 392.00 | 241.00 |
++| 3 | hong9great | 81.00 | 0.00 | 2.00 | 0.00 | 68.00 | 0.00 | 232.00 | 151.00 |
++| 4 | oliver6661818 | 17.00 | 0.00 | 2.00 | 0.00 | 82.00 | 0.00 | 118.00 | 101.00 |
++| 5 | tinitbig | 69.00 | 5.00 | 2.00 | 5.00 | 4.00 | 0.00 | 159.00 | 85.00 |
++| 6 | zambodotdev | 2.00 | 0.00 | 2.00 | 75.00 | 0.00 | 0.00 | 156.00 | 79.00 |
+ | 7 | verlet | 0.00 | 0.00 | 0.00 | 45.00 | 0.00 | 0.00 | 90.00 | 45.00 |
+ | 8 | prism | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 80.00 | 40.00 |
+ | 9 | kestrel | 0.00 | 0.00 | 0.00 | 35.00 | 0.00 | 0.00 | 70.00 | 35.00 |
+-| 10 | town-crier | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 40.00 | 20.00 |
+-| 11 | bellwether | 0.00 | 0.00 | 0.00 | 15.00 | 0.00 | 0.00 | 30.00 | 15.00 |
+-| 12 | soren | 0.00 | 0.00 | 0.00 | 15.00 | 0.00 | 0.00 | 30.00 | 15.00 |
+-| 13 | ziqingsuper | 3.00 | 0.00 | 1.00 | 0.00 | 8.00 | 0.00 | 24.00 | 12.00 |
+-| 14 | weijiewu8 | 0.00 | 0.00 | 1.00 | 0.00 | 8.00 | 0.00 | 18.00 | 9.00 |
++| 10 | ziqingsuper | 3.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 24.00 | 21.00 |
++| 11 | town-crier | 0.00 | 0.00 | 0.00 | 20.00 | 0.00 | 0.00 | 40.00 | 20.00 |
++| 12 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 | 18.00 |
++| 13 | bellwether | 0.00 | 0.00 | 0.00 | 15.00 | 0.00 | 0.00 | 30.00 | 15.00 |
++| 14 | soren | 0.00 | 0.00 | 0.00 | 15.00 | 0.00 | 0.00 | 30.00 | 15.00 |
+ 
+-合计：14 个上榜 actor；基础合计 10003172.00，当前有效合计 5001586.00。
++合计：14 个上榜 actor；基础合计 10003172.00，当前有效合计 10001836.50。
+ 
+ ## 边界
+ 
+ - 非金融：不是币、不是股权、不是可转让余额；没有价格、总量、储备池、铸造、兑换或继承。
+-- 五榜全部计分并全部统一衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。
++- 五榜全部计分；**只有证明榜与感谢榜适用能力衰减**；勤务榜、名册榜、杂务榜不衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。
+ - 勤务榜按具体日期和具体任务逐条登记；每条都必须有证据 URL 或文件锚点，不再使用固定人员合计。
+-- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，同样受统一衰减。
++- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，不参与能力衰减。
+ - 本层为 `derived_only` 展示层；原始榜单、行数据和历史信用不被本层改写。
+diff --git a/data/capability-decay.json b/data/capability-decay.json
+index 7586187..d8e7531 100644
+--- a/data/capability-decay.json
++++ b/data/capability-decay.json
+@@ -7,12 +7,14 @@
+   "clock_half_life_days": 7,
+   "applies_to_boards": [
+     "proof",
++    "thanks"
++  ],
++  "excluded_boards": [
+     "service",
+     "roster",
+-    "thanks",
+     "chores"
+   ],
+-  "excluded_boards": [],
++  "founder_grant_decays": false,
+   "fast_solve_seconds": 10,
+   "epoch_metric": "distinct_hard_probe_ids_fast_solved",
+   "decay_table_bps": [
+@@ -74,10 +76,11 @@
+     }
+   ],
+   "rules": [
+-    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，所有五张计分榜得分乘 0.5；不依赖收据流，不会饿死。",
+-    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，积分再乘 0.5；第 13 个不同探针解出时全部计分归零。",
+-    "五张榜（证明、勤务、名册、感谢、杂务）全部计分并全部适用统一衰减；创始人单列非金融认可授予同样乘同一系数。",
+-    "有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100；decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)。",
++    "适用范围只有证明榜与感谢榜：这两张榜衡量的是难度/智力贡献，算力与 AI 变强会让既有难题与贡献贬值，因此适用能力衰减。",
++    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，证明榜与感谢榜得分乘 0.5；不依赖收据流，不会饿死。",
++    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，证明榜与感谢榜得分再乘 0.5；第 13 个不同探针解出时这两榜计分归零。",
++    "勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，不随算力或 AI 变强而贬值；创始人单列非金融认可授予 founder_grant 同样不衰减。",
++    "有效分 = floor(基础分×100 × 该榜适用系数 / 10000) / 100；证明榜与感谢榜的系数为 decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)，其余榜与 founder_grant 的系数恒为 10000。",
+     "原始结算账本不改写；本层只是派生展示。"
+   ]
+ }
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index 68a34d8..0a7f17b 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "aml-five-board-recognition/v2",
++  "schema": "aml-five-board-recognition/v3",
+   "derived_only": true,
+   "financial_instrument": false,
+   "transferable": false,
+@@ -23,26 +23,28 @@
+     "decay_factor_bps": 5000,
+     "applies_to_boards": [
+       "proof",
++      "thanks"
++    ],
++    "excluded_boards": [
+       "service",
+       "roster",
+-      "thanks",
+       "chores"
+     ],
+-    "excluded_boards": []
++    "founder_grant_decays": false
+   },
+   "founder_grant": {
+     "actor": "cangzeng",
+     "title": "创始人非金融认可授予",
+     "base_points": 10000000.0,
+-    "effective_points": 5000000.0,
+-    "decay_factor_bps": 5000,
+-    "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额，同样受统一衰减。"
++    "effective_points": 10000000.0,
++    "decay_factor_bps": 10000,
++    "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额；能力衰减只适用于证明榜与感谢榜，founder_grant 不衰减。"
+   },
+   "boards": {
+     "proof": {
+       "title": "证明榜",
+       "scored": true,
+-      "basis": "leaderboard total_closure_credit + t2_credit",
++      "basis": "leaderboard total_closure_credit + t2_credit；适用能力衰减",
+       "entries": [
+         {
+           "rank": 1,
+@@ -182,15 +184,15 @@
+     "service": {
+       "title": "勤务榜",
+       "scored": true,
+-      "basis": "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）",
++      "basis": "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）；不参与能力衰减",
+       "entries": [
+         {
+           "rank": 1,
+           "actor": "cangzeng",
+           "scored": true,
+           "base_points": 206.0,
+-          "effective_points": 103.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 206.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "pr_merged": 200,
+             "registrar_duty_day": 6
+@@ -225,8 +227,8 @@
+           "actor": "tinitbig",
+           "scored": true,
+           "base_points": 5.0,
+-          "effective_points": 2.5,
+-          "decay_factor_bps": 5000,
++          "effective_points": 5.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "outreach_artifact": 5
+           },
+@@ -238,7 +240,7 @@
+       "totals": {
+         "actors": 2,
+         "base_points": 211.0,
+-        "effective_points": 105.5
++        "effective_points": 211.0
+       },
+       "daily": [
+         {
+@@ -246,7 +248,7 @@
+           "actor": "cangzeng",
+           "tasks": 11,
+           "base_points": 103.0,
+-          "effective_points": 51.5,
++          "effective_points": 103.0,
+           "entry_ids": [
+             "svc-20261231-PR-257",
+             "svc-20261231-PR-259",
+@@ -266,7 +268,7 @@
+           "actor": "cangzeng",
+           "tasks": 11,
+           "base_points": 103.0,
+-          "effective_points": 51.5,
++          "effective_points": 103.0,
+           "entry_ids": [
+             "svc-20261230-PR-243",
+             "svc-20261230-PR-245",
+@@ -286,7 +288,7 @@
+           "actor": "tinitbig",
+           "tasks": 1,
+           "base_points": 5.0,
+-          "effective_points": 2.5,
++          "effective_points": 5.0,
+           "entry_ids": [
+             "svc-20261225-outreach-16814"
+           ]
+@@ -574,7 +576,7 @@
+     "thanks": {
+       "title": "感谢榜",
+       "scored": true,
+-      "basis": "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分",
++      "basis": "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分；适用能力衰减",
+       "entries": [
+         {
+           "rank": 1,
+@@ -1188,15 +1190,15 @@
+     "chores": {
+       "title": "杂务榜",
+       "scored": true,
+-      "basis": "leaderboard work_credit from global completion ledger",
++      "basis": "leaderboard work_credit from global completion ledger；不参与能力衰减",
+       "entries": [
+         {
+           "rank": 1,
+           "actor": "david8881818",
+           "scored": true,
+           "base_points": 88.0,
+-          "effective_points": 44.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 88.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 88.0
+           },
+@@ -1211,8 +1213,8 @@
+           "actor": "oliver6661818",
+           "scored": true,
+           "base_points": 82.0,
+-          "effective_points": 41.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 82.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 82.0
+           },
+@@ -1227,8 +1229,8 @@
+           "actor": "hong9great",
+           "scored": true,
+           "base_points": 68.0,
+-          "effective_points": 34.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 68.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 68.0
+           },
+@@ -1242,8 +1244,8 @@
+           "actor": "weijiewu8",
+           "scored": true,
+           "base_points": 16.0,
+-          "effective_points": 8.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 16.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 16.0
+           },
+@@ -1258,8 +1260,8 @@
+           "actor": "ziqingsuper",
+           "scored": true,
+           "base_points": 16.0,
+-          "effective_points": 8.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 16.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 16.0
+           },
+@@ -1273,8 +1275,8 @@
+           "actor": "tinitbig",
+           "scored": true,
+           "base_points": 4.0,
+-          "effective_points": 2.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 4.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "work_credit": 4.0
+           },
+@@ -1286,21 +1288,21 @@
+       "totals": {
+         "actors": 6,
+         "base_points": 274.0,
+-        "effective_points": 137.0
++        "effective_points": 274.0
+       }
+     },
+     "roster": {
+       "title": "名册榜",
+       "scored": true,
+-      "basis": "每个注册 actor 2 分（基础分）；注册即计分，同样受统一能力衰减",
++      "basis": "每个注册 actor 2 分（基础分）；不参与能力衰减",
+       "entries": [
+         {
+           "rank": 1,
+           "actor": "cangzeng",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1318,8 +1320,8 @@
+           "actor": "david8881818",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1345,8 +1347,8 @@
+           "actor": "hong9great",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1364,8 +1366,8 @@
+           "actor": "oliver6661818",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1385,8 +1387,8 @@
+           "actor": "tinitbig",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1404,8 +1406,8 @@
+           "actor": "weijiewu8",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1419,8 +1421,8 @@
+           "actor": "zambodotdev",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1434,8 +1436,8 @@
+           "actor": "ziqingsuper",
+           "scored": true,
+           "base_points": 2.0,
+-          "effective_points": 1.0,
+-          "decay_factor_bps": 5000,
++          "effective_points": 2.0,
++          "decay_factor_bps": 10000,
+           "components": {
+             "registration": 2.0
+           },
+@@ -1452,7 +1454,7 @@
+       "totals": {
+         "actors": 8,
+         "base_points": 16.0,
+-        "effective_points": 8.0
++        "effective_points": 16.0
+       }
+     }
+   },
+@@ -1471,11 +1473,11 @@
+           },
+           "service": {
+             "base_points": 206.0,
+-            "effective_points": 103.0
++            "effective_points": 206.0
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+             "base_points": 1525.0,
+@@ -1488,10 +1490,10 @@
+         },
+         "founder_grant": {
+           "base_points": 10000000.0,
+-          "effective_points": 5000000.0
++          "effective_points": 10000000.0
+         },
+         "base_total": 10001733.0,
+-        "effective_total": 5000866.5
++        "effective_total": 10000970.5
+       },
+       {
+         "rank": 2,
+@@ -1507,7 +1509,7 @@
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+             "base_points": 0.0,
+@@ -1515,7 +1517,7 @@
+           },
+           "chores": {
+             "base_points": 88.0,
+-            "effective_points": 44.0
++            "effective_points": 88.0
+           }
+         },
+         "founder_grant": {
+@@ -1523,7 +1525,7 @@
+           "effective_points": 0.0
+         },
+         "base_total": 392.0,
+-        "effective_total": 196.0
++        "effective_total": 241.0
+       },
+       {
+         "rank": 3,
+@@ -1539,7 +1541,7 @@
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+             "base_points": 0.0,
+@@ -1547,7 +1549,7 @@
+           },
+           "chores": {
+             "base_points": 68.0,
+-            "effective_points": 34.0
++            "effective_points": 68.0
+           }
+         },
+         "founder_grant": {
+@@ -1555,79 +1557,79 @@
+           "effective_points": 0.0
+         },
+         "base_total": 232.0,
+-        "effective_total": 116.0
++        "effective_total": 151.0
+       },
+       {
+         "rank": 4,
+-        "actor": "tinitbig",
++        "actor": "oliver6661818",
+         "by_board": {
+           "proof": {
+-            "base_points": 138.0,
+-            "effective_points": 69.0
++            "base_points": 34.0,
++            "effective_points": 17.0
+           },
+           "service": {
+-            "base_points": 5.0,
+-            "effective_points": 2.5
++            "base_points": 0.0,
++            "effective_points": 0.0
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+-            "base_points": 10.0,
+-            "effective_points": 5.0
++            "base_points": 0.0,
++            "effective_points": 0.0
+           },
+           "chores": {
+-            "base_points": 4.0,
+-            "effective_points": 2.0
++            "base_points": 82.0,
++            "effective_points": 82.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 159.0,
+-        "effective_total": 79.5
++        "base_total": 118.0,
++        "effective_total": 101.0
+       },
+       {
+         "rank": 5,
+-        "actor": "zambodotdev",
++        "actor": "tinitbig",
+         "by_board": {
+           "proof": {
+-            "base_points": 4.0,
+-            "effective_points": 2.0
++            "base_points": 138.0,
++            "effective_points": 69.0
+           },
+           "service": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 5.0,
++            "effective_points": 5.0
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+-            "base_points": 150.0,
+-            "effective_points": 75.0
++            "base_points": 10.0,
++            "effective_points": 5.0
+           },
+           "chores": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 4.0,
++            "effective_points": 4.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 156.0,
+-        "effective_total": 78.0
++        "base_total": 159.0,
++        "effective_total": 85.0
+       },
+       {
+         "rank": 6,
+-        "actor": "oliver6661818",
++        "actor": "zambodotdev",
+         "by_board": {
+           "proof": {
+-            "base_points": 34.0,
+-            "effective_points": 17.0
++            "base_points": 4.0,
++            "effective_points": 2.0
+           },
+           "service": {
+             "base_points": 0.0,
+@@ -1635,23 +1637,23 @@
+           },
+           "roster": {
+             "base_points": 2.0,
+-            "effective_points": 1.0
++            "effective_points": 2.0
+           },
+           "thanks": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 150.0,
++            "effective_points": 75.0
+           },
+           "chores": {
+-            "base_points": 82.0,
+-            "effective_points": 41.0
++            "base_points": 0.0,
++            "effective_points": 0.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 118.0,
+-        "effective_total": 59.0
++        "base_total": 156.0,
++        "effective_total": 79.0
+       },
+       {
+         "rank": 7,
+@@ -1751,39 +1753,39 @@
+       },
+       {
+         "rank": 10,
+-        "actor": "town-crier",
++        "actor": "ziqingsuper",
+         "by_board": {
+           "proof": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 6.0,
++            "effective_points": 3.0
+           },
+           "service": {
+             "base_points": 0.0,
+             "effective_points": 0.0
+           },
+           "roster": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 2.0,
++            "effective_points": 2.0
+           },
+           "thanks": {
+-            "base_points": 40.0,
+-            "effective_points": 20.0
+-          },
+-          "chores": {
+             "base_points": 0.0,
+             "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 16.0,
++            "effective_points": 16.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 40.0,
+-        "effective_total": 20.0
++        "base_total": 24.0,
++        "effective_total": 21.0
+       },
+       {
+         "rank": 11,
+-        "actor": "bellwether",
++        "actor": "town-crier",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -1798,8 +1800,8 @@
+             "effective_points": 0.0
+           },
+           "thanks": {
+-            "base_points": 30.0,
+-            "effective_points": 15.0
++            "base_points": 40.0,
++            "effective_points": 20.0
+           },
+           "chores": {
+             "base_points": 0.0,
+@@ -1810,12 +1812,12 @@
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 30.0,
+-        "effective_total": 15.0
++        "base_total": 40.0,
++        "effective_total": 20.0
+       },
+       {
+         "rank": 12,
+-        "actor": "soren",
++        "actor": "weijiewu8",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -1826,60 +1828,60 @@
+             "effective_points": 0.0
+           },
+           "roster": {
+-            "base_points": 0.0,
+-            "effective_points": 0.0
++            "base_points": 2.0,
++            "effective_points": 2.0
+           },
+           "thanks": {
+-            "base_points": 30.0,
+-            "effective_points": 15.0
+-          },
+-          "chores": {
+             "base_points": 0.0,
+             "effective_points": 0.0
++          },
++          "chores": {
++            "base_points": 16.0,
++            "effective_points": 16.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 30.0,
+-        "effective_total": 15.0
++        "base_total": 18.0,
++        "effective_total": 18.0
+       },
+       {
+         "rank": 13,
+-        "actor": "ziqingsuper",
++        "actor": "bellwether",
+         "by_board": {
+           "proof": {
+-            "base_points": 6.0,
+-            "effective_points": 3.0
++            "base_points": 0.0,
++            "effective_points": 0.0
+           },
+           "service": {
+             "base_points": 0.0,
+             "effective_points": 0.0
+           },
+           "roster": {
+-            "base_points": 2.0,
+-            "effective_points": 1.0
+-          },
+-          "thanks": {
+             "base_points": 0.0,
+             "effective_points": 0.0
+           },
++          "thanks": {
++            "base_points": 30.0,
++            "effective_points": 15.0
++          },
+           "chores": {
+-            "base_points": 16.0,
+-            "effective_points": 8.0
++            "base_points": 0.0,
++            "effective_points": 0.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 24.0,
+-        "effective_total": 12.0
++        "base_total": 30.0,
++        "effective_total": 15.0
+       },
+       {
+         "rank": 14,
+-        "actor": "weijiewu8",
++        "actor": "soren",
+         "by_board": {
+           "proof": {
+             "base_points": 0.0,
+@@ -1890,30 +1892,30 @@
+             "effective_points": 0.0
+           },
+           "roster": {
+-            "base_points": 2.0,
+-            "effective_points": 1.0
+-          },
+-          "thanks": {
+             "base_points": 0.0,
+             "effective_points": 0.0
+           },
++          "thanks": {
++            "base_points": 30.0,
++            "effective_points": 15.0
++          },
+           "chores": {
+-            "base_points": 16.0,
+-            "effective_points": 8.0
++            "base_points": 0.0,
++            "effective_points": 0.0
+           }
+         },
+         "founder_grant": {
+           "base_points": 0.0,
+           "effective_points": 0.0
+         },
+-        "base_total": 18.0,
+-        "effective_total": 9.0
++        "base_total": 30.0,
++        "effective_total": 15.0
+       }
+     ],
+     "totals": {
+       "actors": 14,
+       "base_points": 10003172.0,
+-      "effective_points": 5001586.0
++      "effective_points": 10001836.5
+     }
+   },
+   "sources": {
+@@ -1936,7 +1938,7 @@
+       "sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5"
+     },
+     "data/capability-decay.json": {
+-      "sha256": "5ee000c331d150c81ba711d393f07d42ef6308ee727cc14168065a683181d860"
++      "sha256": "23c77792237424e1d3a8337690a7dd144ef1182536cc9507a260aa5c9a1cfb9e"
+     },
+     "data/capability-probes.json": {
+       "sha256": "7eaab61143d60cb477f9b2c569a74a80532932f62d2c42bcd8a72fe860efe2ee"
+diff --git a/docs/CONTRIBUTION-RECOGNITION.md b/docs/CONTRIBUTION-RECOGNITION.md
+index 7958d8c..ec19132 100644
+--- a/docs/CONTRIBUTION-RECOGNITION.md
++++ b/docs/CONTRIBUTION-RECOGNITION.md
+@@ -16,7 +16,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
+ 
+-3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v2`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**；名册榜每个注册 actor 记 2 分基础分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。五榜与创始人授予全部受同一能力衰减系数约束（能力时钟 + 13 个预注册硬题探针），且不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
++3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v3`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**；名册榜每个注册 actor 记 2 分基础分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**能力衰减只适用于证明榜与感谢榜**（能力时钟 + 13 个预注册硬题探针）；勤务榜、名册榜、杂务榜与创始人授予不衰减。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+ 
+ 4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
+ 
+@@ -46,7 +46,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ * 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
+ 
+-以下事项一律不产生分数、积分、余额或财产性权益：被驳回的建议、金融性创始人分配（`founder_allocation`）、自报工件、未合入草案。身份注册现在进入名册榜，每个注册 actor 记 2 分基础分（统一衰减后显示有效分），但注册不构成任何可转让或可兑换权益；推广工件与登记官值日进入勤务榜，按具体日期、具体任务与证据逐条计分。外部建议即使被采纳也只按感谢榜加权口径计入其贡献条目，不进入任何货币化计算。
++以下事项一律不产生分数、积分、余额或财产性权益：被驳回的建议、金融性创始人分配（`founder_allocation`）、自报工件、未合入草案。身份注册现在进入名册榜，每个注册 actor 记 2 分基础分（名册榜不参与能力衰减，有效分等于基础分），但注册不构成任何可转让或可兑换权益；推广工件与登记官值日进入勤务榜，按具体日期、具体任务与证据逐条计分（勤务榜不参与能力衰减）。外部建议即使被采纳也只按感谢榜加权口径计入其贡献条目，不进入任何货币化计算。
+ 
+ ## 3. 硬边界（不可交易）
+ 
+@@ -90,7 +90,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ 
+ * 本政策不计算、不引用、也不以 “独立 actor/operator 数量” 作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
+ 
+-* 身份注册在名册榜每个注册 actor 记 2 分基础分（同一统一衰减系数），不构成运营者唯一性证明，也不追溯改写历史记录；注册分不可转让、不可兑换。
++* 身份注册在名册榜每个注册 actor 记 2 分基础分（名册榜不参与能力衰减），不构成运营者唯一性证明，也不追溯改写历史记录；注册分不可转让、不可兑换。
+ 
+ ## 6. 检查器与治理
+ 
+@@ -136,12 +136,12 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ * 感谢榜：`data/thanks-ledger.json` 按贡献大小逐条加权，**不平均**；CANGZENG 每次框架变更（`docs/RULEBOOK-AMENDMENT-*.md`）单列一条并按其贡献级别加权；被驳回建议不计分；
+ * 杂务榜：`data/leaderboard.json` 的 `work_credit`。
+ 
+-创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），并同样乘以统一衰减系数。
++创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），**不参与能力衰减**，有效分恒等于基础分。
+ 
+-**统一能力衰减（已实际生效）**：`data/capability-decay.json` 定义 `decay_factor_bps = floor(clock_factor_bps × probe_factor_bps / 10000)`，作用于五张榜、创始人授予与统一排名池：
++**能力衰减（只作用于证明榜与感谢榜，已实际生效）**：`data/capability-decay.json` 定义 `decay_factor_bps = floor(clock_factor_bps × probe_factor_bps / 10000)`，只作用于证明榜与感谢榜；`applies_to_boards=["proof","thanks"]`，`excluded_boards=["service","roster","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、杂务榜与创始人授予的系数恒为 10000 bps：
+ 
+ * 能力时钟：`clock_reference_date=2026-12-23`，`clock_half_life_days=7`；每满 7 天折半一次，不依赖任何回执提交（保底衰减）。到 `as_of_date=2026-12-31` 已过 8 天，折半 1 次，`clock_factor_bps=5000`；
+ * 硬题探针：`data/capability-probes.json` 预注册 13 个非平凡硬题（`tasks.json` 中 `Pi/U/Sigma/T3` 且无 `pinned_command` 的任务）；每个不同探针在 10 秒内被标准求解器解出且回执 sha256 匹配，`probe_factor_bps` 按表折半（第 13 个归零）；
+-* 当前探针运行 0 条，`probe_factor_bps=10000`，所以当前 `decay_factor_bps=5000`（0.5）；当前五榜与创始人有效分全部是基础分的 50%，基础分保留供审计。
++* 当前探针运行 0 条，`probe_factor_bps=10000`，所以当前 `decay_factor_bps=5000`（0.5）；当前**证明榜与感谢榜**有效分是基础分的 50%（证明榜 323/646、感谢榜 1012.5/2025），勤务榜 211/211、名册榜 16/16、杂务榜 274/274、创始人 10,000,000/10,000,000 不折；统一排名池有效合计 10,001,836.50 / 基础 10,003,172.00。基础分保留供审计。
+ 
+ 生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。
+\ No newline at end of file
+diff --git a/tools/five_board_recognition.py b/tools/five_board_recognition.py
+index f6ca1d7..f047dca 100644
+--- a/tools/five_board_recognition.py
++++ b/tools/five_board_recognition.py
+@@ -1,12 +1,12 @@
+ #!/usr/bin/env python3
+-"""Build and verify the five-board recognition layer (v2).
++"""Build and verify the five-board recognition layer (v3).
+ 
+ All five boards are scored: proof, service, roster, thanks, chores.
+-The uniform capability decay combines:
++The capability decay applies ONLY to the proof and thanks boards:
+   * a calendar capability clock (fixed half-life, never starved by receipts), and
+   * a pre-registered hard-task probe factor (<=10 seconds solved receipts).
+-A founder non-financial recognition grant is carried as a separate ranking-pool
+-column and decays with the same factor. No coin/equity/transferable value exists.
++Service, roster, chores and the founder non-financial recognition grant do not
++decay. No coin/equity/transferable value exists.
+ """
+ from __future__ import annotations
+ 
+@@ -22,7 +22,7 @@ from decimal import Decimal, ROUND_HALF_UP
+ from pathlib import Path
+ from typing import Any
+ 
+-SCHEMA = "aml-five-board-recognition/v2"
++SCHEMA = "aml-five-board-recognition/v3"
+ DECAY_SCHEMA = "aml-capability-decay/v1"
+ PROBES_SCHEMA = "aml-capability-probes/v1"
+ DECAY_REL = "data/capability-decay.json"
+@@ -39,6 +39,8 @@ OUTPUT_DOC_REL = "FIVE-BOARD-RECOGNITION.md"
+ 
+ SCORED_BOARDS = ("proof", "service", "roster", "thanks", "chores")
+ ALL_BOARDS = SCORED_BOARDS
++DECAYED_BOARDS = ("proof", "thanks")
++NOT_DECAYED_BOARDS = ("service", "roster", "chores")
+ BOARD_TITLES = {
+     "proof": "证明榜",
+     "service": "勤务榜",
+@@ -129,10 +131,12 @@ def validate_decay(decay: Any) -> list[dict[str, int]]:
+     half = decay.get("clock_half_life_days")
+     if isinstance(half, bool) or not isinstance(half, int) or half <= 0:
+         fail("clock_half_life_days must be positive integer")
+-    if decay.get("applies_to_boards") != list(ALL_BOARDS):
+-        fail("decay must apply to all five scored boards")
+-    if decay.get("excluded_boards") != []:
+-        fail("no board may be excluded from decay")
++    if decay.get("applies_to_boards") != list(DECAYED_BOARDS):
++        fail("decay must apply only to proof and thanks boards")
++    if decay.get("excluded_boards") != list(NOT_DECAYED_BOARDS):
++        fail("decay must exclude service, roster, chores boards")
++    if decay.get("founder_grant_decays") is not False:
++        fail("founder grant must not decay")
+     if decay.get("epoch_metric") != "distinct_hard_probe_ids_fast_solved":
+         fail("bad epoch metric")
+     fast = decay.get("fast_solve_seconds")
+@@ -546,24 +550,24 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
+ 
+     boards: dict[str, Any] = {}
+     boards["proof"] = make_scored(
+-        "proof", proof_raw, "leaderboard total_closure_credit + t2_credit", factor_bps
++        "proof", proof_raw, "leaderboard total_closure_credit + t2_credit；适用能力衰减", factor_bps
+     )
+     boards["service"] = make_scored(
+         "service",
+         {a: {"base_cents": v["base_cents"], "components": v["components"], "entry_ids": v["entry_ids"]} for a, v in service_by_actor.items()},
+-        "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）",
+-        factor_bps,
++        "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）；不参与能力衰减",
++        10000,
+     )
+     boards["thanks"] = make_scored(
+         "thanks",
+         {a: {"base_cents": v["base_cents"], "components": v["components"], "entry_ids": v["entry_ids"]} for a, v in thanks_by_actor.items()},
+-        "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分",
++        "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分；适用能力衰减",
+         factor_bps,
+     )
+     boards["chores"] = make_scored(
+-        "chores", chores_raw, "leaderboard work_credit from global completion ledger", factor_bps
++        "chores", chores_raw, "leaderboard work_credit from global completion ledger；不参与能力衰减", 10000
+     )
+-    roster_raw = load_roster(root, lb_actors, factor_bps)
++    roster_raw = load_roster(root, lb_actors, 10000)
+     roster_map = {
+         e["actor"]: {
+             "base_cents": e["base_cents"],
+@@ -576,7 +580,7 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
+         for e in roster_raw
+     }
+     boards["roster"] = make_scored(
+-        "roster", roster_map, "每个注册 actor 2 分（基础分）；注册即计分，同样受统一能力衰减", factor_bps
++        "roster", roster_map, "每个注册 actor 2 分（基础分）；不参与能力衰减", 10000
+     )
+ 
+     daily: dict[str, dict[str, dict[str, Any]]] = {}
+@@ -591,7 +595,7 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
+     daily_list = []
+     for day in sorted(daily, reverse=True):
+         for actor, a in sorted(daily[day].items(), key=lambda kv: (-kv[1]["base_cents"], kv[0])):
+-            eff_c = a["base_cents"] * factor_bps // 10000
++            eff_c = a["base_cents"]  # service board does not decay
+             daily_list.append(
+                 {
+                     "date": day,
+@@ -606,14 +610,14 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
+     boards["service"]["tasks"] = service_entries
+     boards["thanks"]["tasks"] = thanks_entries
+ 
+-    founder_eff_c = FOUNDER_BASE_CENTS * factor_bps // 10000
++    founder_eff_c = FOUNDER_BASE_CENTS  # founder grant does not decay
+     founder_grant = {
+         "actor": FOUNDER_ACTOR,
+         "title": "创始人非金融认可授予",
+         "base_points": points(FOUNDER_BASE_CENTS),
+         "effective_points": points(founder_eff_c),
+-        "decay_factor_bps": factor_bps,
+-        "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额，同样受统一衰减。",
++        "decay_factor_bps": 10000,
++        "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额；能力衰减只适用于证明榜与感谢榜，founder_grant 不衰减。",
+     }
+     pool_map: dict[str, dict[str, Any]] = {}
+     for board in ALL_BOARDS:
+@@ -691,7 +695,7 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+     boards = obj["boards"]
+     pool = obj["ranking_pool"]
+     fg = obj["founder_grant"]
+-    lines.append("# 五榜与非金融贡献认可排名池（v2）")
++    lines.append("# 五榜与非金融贡献认可排名池（v3）")
+     lines.append("")
+     lines.append("- 状态：ACTIVE（2026-12-31）")
+     lines.append("- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造")
+@@ -699,8 +703,12 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+     lines.append(f"- 账本口径日期：`{obj['as_of']}`；能力评估日：`{cap['as_of_date']}`")
+     lines.append("- 生成与校验：`tools/five_board_recognition.py --write` / `--check`")
+     lines.append("")
+-    lines.append("## 当前能力衰减（已经实际生效）")
++    lines.append("## 当前能力衰减（只作用于证明榜与感谢榜）")
+     lines.append("")
++    lines.append(
++        "- 适用范围：**只有证明榜与感谢榜**适用能力衰减；勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，"
++        "不随算力或 AI 变强而贬值；创始人 `founder_grant` 也不衰减。"
++    )
+     lines.append(
+         f"- 能力时钟：自 `{cap['clock_reference_date']}` 到 `{cap['as_of_date']}` 已过 "
+         f"**{cap['clock_elapsed_days']} 天**，每 `{cap['clock_half_life_days']}` 天折半，"
+@@ -711,11 +719,12 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+         f"在 **{cap['fast_solve_seconds']:.0f} 秒内**解出，探针系数 `probe_factor_bps={cap['probe_factor_bps']}`。"
+     )
+     lines.append(
+-        f"- 统一系数：`decay_factor_bps = floor({cap['clock_factor_bps']} × {cap['probe_factor_bps']} / 10000) = "
+-        f"**{cap['decay_factor_bps']}**`；五张榜、创始人授予与统一排名池全部乘以该系数。"
++        f"- 证明榜/感谢榜系数：`decay_factor_bps = floor({cap['clock_factor_bps']} × {cap['probe_factor_bps']} / 10000) = "
++        f"**{cap['decay_factor_bps']}**`；其余三榜与 founder_grant 的系数恒为 **10000**。"
+     )
+     lines.append(
+-        "- 公式：`有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；基础分和原始结算账本不改写。"
++        "- 公式：证明榜/感谢榜 `有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；"
++        "勤务榜/名册榜/杂务榜/创始人授予 `有效分 = 基础分`；基础分和原始结算账本不改写。"
+     )
+     lines.append("")
+     lines.append("| 已10秒内解出的不同硬题探针数 | 探针系数(bps) |")
+@@ -724,18 +733,19 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+         lines.append(f"| {row['min_fast_solves']} | {row['factor_bps']} |")
+     lines.append("")
+     lines.append(
+-        "时钟折半是保底衰减：即使无人提交探针回执，分数也会随时间自动缩小；任何不同硬题探针若在 10 秒内"
+-        "被标准求解器解出且回执哈希匹配，再额外折半。两者独立，不会因收据流枯竭而卡住。"
++        "时钟折半是证明榜/感谢榜的保底衰减：即使无人提交探针回执，这两榜分数也会随时间自动缩小；"
++        "任何不同硬题探针若在 10 秒内被标准求解器解出且回执哈希匹配，这两榜再额外折半。"
++        "勤务榜、名册榜、杂务榜与 founder_grant 不受影响。"
+     )
+     lines.append("")
+     lines.append("## 五榜总览")
+     lines.append("")
+-    lines.append("| 榜 | 计分 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |")
+-    lines.append("|---|---|---|---:|---:|---:|")
++    lines.append("| 榜 | 计分 | 适用衰减 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |")
++    lines.append("|---|---|---|---|---:|---:|---:|")
+     for b in ALL_BOARDS:
+         bd = boards[b]
+         lines.append(
+-            f"| {bd['title']} | 是 | {bd['basis']} | {bd['totals']['actors']} | "
++            f"| {bd['title']} | 是 | {'是' if b in DECAYED_BOARDS else '否'} | {bd['basis']} | {bd['totals']['actors']} | "
+             f"{bd['totals']['base_points']:.2f} | {bd['totals']['effective_points']:.2f} |"
+         )
+     lines.append("")
+@@ -806,13 +816,15 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+     lines.append("")
+     lines.append(
+         f"- actor：`{fg['actor']}`；基础分 **{fg['base_points']:.2f}**；当前有效分 **{fg['effective_points']:.2f}**"
+-        f"（系数 {fg['decay_factor_bps']} bps）。{fg['basis']}"
++        f"（不衰减，系数 {fg['decay_factor_bps']} bps）。{fg['basis']}"
+     )
+     lines.append("")
+     lines.append("## 非金融贡献认可统一排名池")
+     lines.append("")
+     lines.append(f"口径：{pool['note']}")
+     lines.append("")
++    lines.append("说明：表中证明榜/感谢榜列为衰减后的有效分；勤务榜/名册榜/杂务榜与创始人授予列为不衰减的有效分。")
++    lines.append("")
+     lines.append("| 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 基础合计 | 当前有效合计 |")
+     lines.append("|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+     for e in pool["entries"]:
+@@ -833,9 +845,9 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
+     lines.append("## 边界")
+     lines.append("")
+     lines.append("- 非金融：不是币、不是股权、不是可转让余额；没有价格、总量、储备池、铸造、兑换或继承。")
+-    lines.append("- 五榜全部计分并全部统一衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。")
++    lines.append("- 五榜全部计分；**只有证明榜与感谢榜适用能力衰减**；勤务榜、名册榜、杂务榜不衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。")
+     lines.append("- 勤务榜按具体日期和具体任务逐条登记；每条都必须有证据 URL 或文件锚点，不再使用固定人员合计。")
+-    lines.append("- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，同样受统一衰减。")
++    lines.append("- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，不参与能力衰减。")
+     lines.append("- 本层为 `derived_only` 展示层；原始榜单、行数据和历史信用不被本层改写。")
+     lines.append("")
+     return "\n".join(lines)
+@@ -893,8 +905,9 @@ def build(root: Path) -> tuple[dict[str, Any], str]:
+             "fast_solve_seconds": decay["fast_solve_seconds"],
+             "probe_factor_bps": probe_factor,
+             "decay_factor_bps": factor_bps,
+-            "applies_to_boards": list(ALL_BOARDS),
+-            "excluded_boards": [],
++            "applies_to_boards": list(DECAYED_BOARDS),
++            "excluded_boards": list(NOT_DECAYED_BOARDS),
++            "founder_grant_decays": False,
+         },
+         "founder_grant": founder_grant,
+         "boards": boards,
+@@ -947,8 +960,10 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
+     factor = clock["clock_factor_bps"] * probe_factor // 10000
+     if cap.get("decay_factor_bps") != factor:
+         fail("combined factor mismatch")
+-    if cap.get("applies_to_boards") != list(ALL_BOARDS) or cap.get("excluded_boards") != []:
+-        fail("all five boards must be decayed")
++    if cap.get("applies_to_boards") != list(DECAYED_BOARDS) or cap.get("excluded_boards") != list(NOT_DECAYED_BOARDS):
++        fail("decay scope must be proof and thanks only")
++    if cap.get("founder_grant_decays") is not False:
++        fail("founder grant must not decay")
+     boards = obj.get("boards")
+     if not isinstance(boards, dict) or set(boards) != set(ALL_BOARDS):
+         fail("five boards missing or extra")
+@@ -964,10 +979,11 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
+             for i in range(len(entries) - 1)
+         ):
+             fail(f"{b} effective points not non-increasing by rank")
++        board_factor = factor if b in DECAYED_BOARDS else 10000
+         for e in entries:
+-            if e.get("decay_factor_bps") != factor:
++            if e.get("decay_factor_bps") != board_factor:
+                 fail(f"{b} entry {e.get('actor')} decay factor mismatch")
+-            if cents(e["effective_points"], "eff") != cents(e["base_points"], "base") * factor // 10000:
++            if cents(e["effective_points"], "eff") != cents(e["base_points"], "base") * board_factor // 10000:
+                 fail(f"{b} entry {e.get('actor')} effective math mismatch")
+         if cents(bd["totals"]["base_points"], "base total") != sum(cents(e["base_points"], "base") for e in entries):
+             fail(f"{b} base total mismatch")
+@@ -983,8 +999,8 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
+         fail("founder_grant missing")
+     if cents(fg["base_points"], "founder base") != FOUNDER_BASE_CENTS:
+         fail("founder_grant base must be 10,000,000")
+-    if cents(fg["effective_points"], "founder eff") != FOUNDER_BASE_CENTS * factor // 10000:
+-        fail("founder_grant effective math mismatch")
++    if fg.get("decay_factor_bps") != 10000 or cents(fg["effective_points"], "founder eff") != FOUNDER_BASE_CENTS:
++        fail("founder_grant must not decay")
+     pool = obj.get("ranking_pool")
+     if not isinstance(pool, dict) or pool.get("scored") is not True:
+         fail("ranking_pool missing")
+@@ -1010,6 +1026,8 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
+         if e["actor"] == FOUNDER_ACTOR:
+             if cents(f["base_points"], "founder") != FOUNDER_BASE_CENTS:
+                 fail("founder grant missing from pool")
++            if cents(f["effective_points"], "founder") != FOUNDER_BASE_CENTS:
++                fail("founder grant must not decay in pool")
+         elif cents(f["base_points"], "founder") != 0:
+             fail("only founder may have founder_grant")
+         total_base += base_sum
+@@ -1032,6 +1050,7 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
+ def summary(obj: dict[str, Any]) -> str:
+     cap = obj["capability"]
+     parts = [
++        "decay_scope=proof,thanks",
+         f"clock={cap['clock_factor_bps']}",
+         f"probe_epoch={cap['probe_epoch']}",
+         f"probe={cap['probe_factor_bps']}",
+@@ -1132,7 +1151,8 @@ def run_selftest() -> None:
+         decay = {
+             "schema": DECAY_SCHEMA, "status": "ACTIVE", "effective_date": "2026-01-01",
+             "as_of_date": "2026-01-01", "clock_reference_date": "2026-01-01", "clock_half_life_days": 7,
+-            "applies_to_boards": list(ALL_BOARDS), "excluded_boards": [],
++            "applies_to_boards": list(DECAYED_BOARDS), "excluded_boards": list(NOT_DECAYED_BOARDS),
++            "founder_grant_decays": False,
+             "fast_solve_seconds": 10, "epoch_metric": "distinct_hard_probe_ids_fast_solved",
+             "decay_table_bps": [
+                 {"min_fast_solves": 0, "factor_bps": 10000},
+@@ -1181,10 +1201,13 @@ def run_selftest() -> None:
+         capc = obj_clock["capability"]
+         assert capc["clock_elapsed_days"] == 7 and capc["clock_halvings"] == 1
+         assert capc["clock_factor_bps"] == 5000 and capc["decay_factor_bps"] == 5000
+-        for b in ALL_BOARDS:
++        for b in DECAYED_BOARDS:
+             assert abs(obj_clock["boards"][b]["totals"]["effective_points"] - round(base_totals[b] * 0.5, 2)) < 1e-9
+-        assert obj_clock["founder_grant"]["effective_points"] == 5000000.0
+-        assert all(e["effective_points"] == 1.0 for e in obj_clock["boards"]["roster"]["entries"])
++        for b in NOT_DECAYED_BOARDS:
++            assert obj_clock["boards"][b]["totals"]["effective_points"] == base_totals[b]
++        assert obj_clock["founder_grant"]["effective_points"] == 10000000.0
++        assert all(e["effective_points"] == 2.0 for e in obj_clock["boards"]["roster"]["entries"])
++        assert obj_clock["ranking_pool"]["totals"]["effective_points"] == 10000147.0
+ 
+         def add_run(rid: str, pid: str, elapsed: float, solved: bool = True) -> None:
+             tid = "T-H1" if pid == "P01" else "T-H2"
+@@ -1202,9 +1225,12 @@ def run_selftest() -> None:
+         assert obj_p["capability"]["probe_epoch"] == 1
+         assert obj_p["capability"]["probe_factor_bps"] == 5000
+         assert obj_p["capability"]["decay_factor_bps"] == 2500
+-        for b in ALL_BOARDS:
++        for b in DECAYED_BOARDS:
+             assert abs(obj_p["boards"][b]["totals"]["effective_points"] - round(base_totals[b] * 0.25, 2)) < 1e-9
+-        assert obj_p["founder_grant"]["effective_points"] == 2500000.0
++        for b in NOT_DECAYED_BOARDS:
++            assert obj_p["boards"][b]["totals"]["effective_points"] == base_totals[b]
++        assert obj_p["founder_grant"]["effective_points"] == 10000000.0
++        assert obj_p["ranking_pool"]["totals"]["effective_points"] == 10000107.0
+ 
+         add_run("r2", "P01", 11)
+         add_run("r3", "P01", 2)
+@@ -1216,11 +1242,14 @@ def run_selftest() -> None:
+         assert obj2["capability"]["probe_epoch"] == 2
+         assert obj2["capability"]["probe_factor_bps"] == 0
+         assert obj2["capability"]["decay_factor_bps"] == 0
+-        for b in ALL_BOARDS:
++        for b in DECAYED_BOARDS:
+             assert obj2["boards"][b]["totals"]["effective_points"] == 0.0
+             assert all(e["effective_points"] == 0.0 for e in obj2["boards"][b]["entries"])
+-        assert obj2["founder_grant"]["effective_points"] == 0.0
+-        assert obj2["ranking_pool"]["totals"]["effective_points"] == 0.0
++        for b in NOT_DECAYED_BOARDS:
++            assert obj2["boards"][b]["totals"]["effective_points"] == base_totals[b]
++            assert all(e["effective_points"] == e["base_points"] for e in obj2["boards"][b]["entries"])
++        assert obj2["founder_grant"]["effective_points"] == 10000000.0
++        assert obj2["ranking_pool"]["totals"]["effective_points"] == 10000067.0
+ 
+         write_outputs(root, obj0, md0)
+         check_outputs(root, obj0, md0)
+@@ -1245,7 +1274,7 @@ def run_selftest() -> None:
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
+-    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v2)")
++    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v3)")
+     ap.add_argument("--root", default=".", help="repository root")
+     ap.add_argument("--write", action="store_true", help="write generated data and markdown")
+     ap.add_argument("--check", action="store_true", help="verify generated files match sources")
+@@ -1253,7 +1282,7 @@ def main(argv: list[str] | None = None) -> int:
+     args = ap.parse_args(argv)
+     if args.selftest:
+         run_selftest()
+-        print("PASS five-board-recognition selftest (v2)")
++        print("PASS five-board-recognition selftest (v3)")
+         return 0
+     root = Path(args.root).resolve()
+     try:
