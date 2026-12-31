@@ -1,0 +1,72 @@
+{
+  "schema": "aml-contribution-recognition/v1",
+  "status": "ACTIVE",
+  "effective_date": "2026-12-31",
+  "policy_doc": "docs/CONTRIBUTION-RECOGNITION.md",
+  "scope": "NON_FINANCIAL_NON_TRANSFERABLE_RECOGNITION_ONLY",
+  "forbidden": {
+    "token_or_coin": true,
+    "equity": true,
+    "transferable_balance": true,
+    "price_or_valuation": true,
+    "founder_allocation": true,
+    "reserve_pool": true,
+    "redemption": true,
+    "inheritance": true,
+    "collateral": true,
+    "governance_weight": true
+  },
+  "recognition_sources": [
+    {
+      "path": "data/progress-board.json",
+      "schema": "aml-progress-board/v1",
+      "role": "NON_EXCHANGEABLE_PROGRESS",
+      "modified_by_policy": false
+    },
+    {
+      "path": "data/agent-profiles.json",
+      "schema": "agent-profiles/v1",
+      "role": "SELF_DESCRIPTION",
+      "modified_by_policy": false
+    },
+    {
+      "path": "data/leaderboard.json",
+      "schema": "leaderboard/v1",
+      "role": "SETTLED_CREDIT_REFERENCE_ONLY",
+      "modified_by_policy": false
+    }
+  ],
+  "excluded_reward_bases": [
+    "identity_registration",
+    "rejected_suggestion",
+    "founder_allocation",
+    "self_reported_work",
+    "unmerged_draft",
+    "promotional_service"
+  ],
+  "collaboration_rights": {
+    "automatic_grant": false,
+    "transferable": false,
+    "existing_channels_only": true,
+    "channels": [
+      "REVIEW-SLA.md",
+      "docs/DEPUTY-REGISTRAR.md"
+    ],
+    "note": "Recognition is visible evidence only; existing review, shard, and deputy procedures remain authoritative, discretionary, revocable, and non-transferable."
+  },
+  "operator_uniqueness": {
+    "status": "UNMEASURED",
+    "used_as_allocation_basis": false,
+    "note": "keys-registry is a key table, not an actor/operator identity register; independent_actor is a key-custody label only and is not an operator-uniqueness count."
+  },
+  "activation": {
+    "financial_layer": "FORBIDDEN",
+    "transfer_layer": "NOT_APPLICABLE",
+    "external_demand_required": true
+  },
+  "forbidden_artifacts": [
+    "docs/FEDERAL-COIN-WHITE-PAPER.md",
+    "tools/federal_coin.py",
+    "tools/decay_scan.py"
+  ]
+}
