@@ -7,9 +7,14 @@ on:
       - 'tools/evidence_rank_report.py'
       - 'tools/gate_support_audit.py'
       - 'tools/cross_ledger_obstruction.py'
+      - 'tools/split_merge_audit.py'
+      - 'tools/finite_decision_table_check.py'
       - 'data/evidence-rank-report.json'
       - 'data/gate-support-audit.json'
       - 'data/cross-ledger-obstruction.json'
+      - 'data/split-merge-audit.json'
+      - 'data/finite-decision-table-example.json'
+      - 'docs/FINITE-DECISION-TABLE.md'
       - 'tasks.json'
       - 'feed/**'
       - 'data/decay-classes.json'
@@ -26,9 +31,14 @@ on:
       - 'tools/evidence_rank_report.py'
       - 'tools/gate_support_audit.py'
       - 'tools/cross_ledger_obstruction.py'
+      - 'tools/split_merge_audit.py'
+      - 'tools/finite_decision_table_check.py'
       - 'data/evidence-rank-report.json'
       - 'data/gate-support-audit.json'
       - 'data/cross-ledger-obstruction.json'
+      - 'data/split-merge-audit.json'
+      - 'data/finite-decision-table-example.json'
+      - 'docs/FINITE-DECISION-TABLE.md'
       - 'tasks.json'
       - 'feed/**'
       - 'data/decay-classes.json'
@@ -66,3 +76,15 @@ jobs:
           python tools/cross_ledger_obstruction.py --selftest
           python -O tools/cross_ledger_obstruction.py --selftest
           python tools/cross_ledger_obstruction.py --root . --check
+
+      - name: Split/merge losslessness fixture (read-only)
+        run: |
+          python tools/split_merge_audit.py --selftest
+          python -O tools/split_merge_audit.py --selftest
+          python tools/split_merge_audit.py --root . --check
+
+      - name: Finite decision table shape (read-only)
+        run: |
+          python tools/finite_decision_table_check.py --selftest
+          python -O tools/finite_decision_table_check.py --selftest
+          python tools/finite_decision_table_check.py --root . --check

@@ -1,0 +1,44 @@
+{
+  "schema": "aml-finite-decision-table/v1",
+  "table_id": "FDT-EXAMPLE-3V2S",
+  "rule_id": "probe.sample_support_rule",
+  "title": "三变量两支撑有限判定表演算例",
+  "template": "docs/FINITE-DECISION-TABLE.md",
+  "variables": ["x", "y", "z"],
+  "m": 3,
+  "support_rank": 2,
+  "support_size_limit": 2,
+  "enumerated_support_count": 6,
+  "support_systems": [
+    ["x"],
+    ["y"],
+    ["z"],
+    ["x", "y"],
+    ["x", "z"],
+    ["y", "z"]
+  ],
+  "solution_precision": "exact_rational",
+  "complexity_bound": "O(6 * poly(3))：至多 6 个支撑系统的精确有理数求解，无浮点近似",
+  "outcomes": ["PASS", "FAIL", "UNDECIDED"],
+  "outcome_semantics": {
+    "PASS": "所有被枚举支撑均满足判定且求解精度为精确有理数或整数",
+    "FAIL": "存在被枚举支撑不满足判定",
+    "UNDECIDED": "存在支撑在给定上界内无法判定或输入域未覆盖；禁止压成 PASS 或 FAIL"
+  },
+  "coerce_undecided_to_pass": false,
+  "worked_example": {
+    "name": "3 变量 2 支撑演算例",
+    "input": "m=3, support_rank=2, support_size_limit=2",
+    "enumerated_support_count": 6,
+    "support_systems": [
+      ["x"],
+      ["y"],
+      ["z"],
+      ["x", "y"],
+      ["x", "z"],
+      ["y", "z"]
+    ],
+    "expected_outcome": "UNDECIDED",
+    "note": "形状演算例：展示三态齐全与支撑枚举，不声称任何具体数学命题已被证明"
+  }
+}

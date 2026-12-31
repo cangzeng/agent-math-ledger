@@ -27,7 +27,9 @@ from pathlib import Path
 from typing import Any
 
 LEDGER_REL = "data/thanks-board.json"
+CONFLUENCE_REPORT_REL = "data/thanks-confluence-report.json"
 SCHEMA = "aml-thanks-board/v1"
+CONFLUENCE_SCHEMA = "aml-thanks-confluence/v1"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 OUTCOMES = ("ADOPTED", "RULED_OUT", "SPAM")
@@ -89,6 +91,90 @@ def normalize_claim(text: str) -> str:
     t = unicodedata.normalize("NFC", text).strip()
     t = re.sub(r"\s+", " ", t)
     return t
+
+
+def format_canonical_claim(text: str) -> str:
+    """Conservative format-only fold for F2 confluence counting.
+
+    Exact claim fingerprints stay unchanged.  This secondary key folds Unicode
+    width/case and Markdown emphasis wrappers only; it never erases math
+    identifiers or punctuation that could change meaning.
+    """
+    t = unicodedata.normalize("NFKC", text).casefold()
+    t = re.sub(r"[`*]+", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def derived_fiber_key(submitter_key: str, target: str) -> str:
+    return f"{submitter_key}::{target}"
+
+
+def identifiability_state(independent_samples: int, s: int) -> str:
+    if s < 1:
+        fail("identifiability dimension s must be >= 1")
+    if independent_samples <= 0:
+        return "EMPTY"
+    if independent_samples < 2 * s:
+        if independent_samples == 2 * s - 1:
+            return "MULTI_EXPLANATION"
+        return "UNDERDETERMINED"
+    return "UNIQUE_CANDIDATE"
+
+
+def assert_unique_identifiable(independent_samples: int, s: int) -> None:
+    if identifiability_state(independent_samples, s) != "UNIQUE_CANDIDATE":
+        fail("2s identification guard: %d independent samples with s=%d cannot claim unique identification (%s)"
+             % (independent_samples, s, identifiability_state(independent_samples, s)))
+
+
+def confluence_report(doc: dict[str, Any]) -> dict[str, Any]:
+    """F2 read-only confluence/multiplicity/2s identifiability report."""
+    suggestions = doc.get("suggestions", [])
+    fibers: dict[str, list[dict[str, Any]]] = {}
+    for s in suggestions:
+        key = s.get("fiber_key") or derived_fiber_key(s["submitter_key"], s["target"])
+        fibers.setdefault(key, []).append(s)
+    rows: list[dict[str, Any]] = []
+    total_multiplicity = 0
+    max_novelty = 0
+    for key in sorted(fibers):
+        group = fibers[key]
+        distinct_fp = len({s["fingerprint"] for s in group})
+        distinct_format = len({format_canonical_claim(s["claim_text"]) for s in group})
+        multiplicity_sum = sum(int(s.get("revision_multiplicity", 1)) for s in group)
+        total_multiplicity += multiplicity_sum
+        novelty = max(int(s.get("novelty_order", 0)) for s in group)
+        max_novelty = max(max_novelty, novelty)
+        rows.append({
+            "fiber_key": key,
+            "records": len(group),
+            "distinct_fingerprints": distinct_fp,
+            "distinct_format_canonical_claims": distinct_format,
+            "revision_multiplicity_sum": multiplicity_sum,
+            "novelty_order_max": novelty,
+            "independent_samples": 1,
+        })
+    independent = len(rows)
+    s_dim = max(1, max_novelty + 1) if rows else 1
+    state = identifiability_state(independent, s_dim)
+    return {
+        "schema": CONFLUENCE_SCHEMA,
+        "derived_only": True,
+        "source_sha256": sha256_bytes(canonical_bytes({"suggestions": suggestions})),
+        "fibers": rows,
+        "summary": {
+            "record_count": len(suggestions),
+            "fiber_count": independent,
+            "independent_samples": independent,
+            "revision_multiplicity_sum": total_multiplicity,
+            "model_dimension_s": s_dim,
+            "threshold_2s": 2 * s_dim,
+            "threshold_2s_minus_1": 2 * s_dim - 1,
+            "identifiability_state": state,
+            "note": "Only distinct fiber keys count as independent samples; revisions and format-only variants stay in multiplicity. UNIQUE_CANDIDATE is not proof of truth.",
+        },
+    }
 
 
 def suggestion_fingerprint(target: str, claim_text: str) -> str:
@@ -265,6 +351,16 @@ def validate_document(doc: Any, root: Path | None = None, git_check: bool = True
             fail(f"suggestion {sid} fingerprint mismatch")
         _validate_refs(root if root is not None else git_root, s["evidence_refs"], f"suggestion {sid} evidence_refs")
         parse_ts(s["submitted_at"], f"suggestion {sid} submitted_at")
+        if "fiber_key" in s and (not isinstance(s["fiber_key"], str) or not s["fiber_key"].strip()):
+            fail(f"suggestion {sid} fiber_key must be a non-empty string when present")
+        if "revision_multiplicity" in s:
+            v = s["revision_multiplicity"]
+            if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+                fail(f"suggestion {sid} revision_multiplicity must be integer >= 1")
+        if "novelty_order" in s:
+            v = s["novelty_order"]
+            if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                fail(f"suggestion {sid} novelty_order must be integer >= 0")
         by_sid[sid] = s
 
     by_rid: dict[str, dict[str, Any]] = {}
@@ -481,6 +577,7 @@ def compute_scores(doc: dict[str, Any]) -> dict[str, Any]:
             "by_actor": metrics_actor,
             "by_adjudicator": metrics_adj,
             "overturned_rulings": sorted(overturned),
+            "confluence": confluence_report(doc),
             "sla": {
                 "rulings_count": len(doc["rulings"]),
                 "median_latency_hours": round(median_h, 4) if median_h is not None else None,
@@ -495,6 +592,12 @@ def compute_scores(doc: dict[str, Any]) -> dict[str, Any]:
 def check_repo(root: Path) -> None:
     doc = validate_document(read_json(root / LEDGER_REL), root=root, git_check=True)
     derive = compute_scores(doc)
+    report = confluence_report(doc)
+    report_path = root / CONFLUENCE_REPORT_REL
+    if not report_path.is_file():
+        fail(f"missing {CONFLUENCE_REPORT_REL}; run tools/thanks_board.py --root . --write-confluence-report")
+    if read_json(report_path) != report:
+        fail(f"{CONFLUENCE_REPORT_REL} drift; run tools/thanks_board.py --root . --write-confluence-report")
     print("PASS thanks-board check; suggestions=%d rulings=%d points=%d"
           % (len(doc["suggestions"]), len(doc["rulings"]),
              sum(v["points"] for v in derive["by_actor"].values())))
@@ -662,6 +765,49 @@ def selftest() -> None:
             raise AssertionError("overturn supplement should bring frank to 20, got %s" % sco["by_actor"]["frank"]["points"])
         if sco["metrics"]["by_adjudicator"]["judge"]["overturn_rate_bps"] != 10000:
             raise AssertionError("overturn rate metric missing")
+
+        # F2: schema fields + confluence/2s guard (no fee-table change)
+        s_a = suggestion("FA1", "frank", f"file:docs/T.md@{target_commit}", "fix A")
+        s_b = suggestion("FA2", "frank", f"file:docs/T.md@{target_commit}", "*fix A*")
+        s_c = suggestion("FA3", "frank", f"file:docs/T.md@{target_commit}", "fix A v2")
+        s_a["fiber_key"] = f"frank::file:docs/T.md@{target_commit}"
+        s_a["revision_multiplicity"] = 2
+        s_c["novelty_order"] = 0
+        d_f2 = copy.deepcopy(doc)
+        d_f2["suggestions"] = [s_a, s_b, s_c]
+        d_f2["rulings"] = []
+        validate_document(d_f2, root=root, git_check=True)
+        rep = confluence_report(d_f2)
+        if rep["summary"]["fiber_count"] != 1 or rep["summary"]["independent_samples"] != 1:
+            raise AssertionError("same actor+target revisions must collapse to one fiber")
+        if rep["summary"]["record_count"] != 3 or rep["summary"]["revision_multiplicity_sum"] != 4:
+            raise AssertionError("revision multiplicity must be retained separately from independent samples")
+        if rep["fibers"][0]["distinct_format_canonical_claims"] != 2:
+            raise AssertionError("format-only duplicate should fold under secondary key")
+        if rep["summary"]["identifiability_state"] != "MULTI_EXPLANATION":
+            raise AssertionError("2s-1 samples must be MULTI_EXPLANATION")
+        try:
+            assert_unique_identifiable(1, 1)
+        except ThanksBoardError:
+            pass
+        else:
+            raise AssertionError("2s-1 samples must not claim unique identification")
+        s_d = suggestion("FA4", "gina", f"file:docs/T.md@{target_commit}", "independent fix")
+        d_f2["suggestions"].append(s_d)
+        validate_document(d_f2, root=root, git_check=True)
+        rep2 = confluence_report(d_f2)
+        if rep2["summary"]["fiber_count"] != 2 or rep2["summary"]["identifiability_state"] != "UNIQUE_CANDIDATE":
+            raise AssertionError("2s independent fibers should reach UNIQUE_CANDIDATE")
+        assert_unique_identifiable(2, 1)
+        for field, bad_val in (("fiber_key", ""), ("revision_multiplicity", 0), ("novelty_order", -1)):
+            poison = copy.deepcopy(d_f2)
+            poison["suggestions"][0][field] = bad_val
+            try:
+                validate_document(poison, root=root, git_check=True)
+            except ThanksBoardError:
+                pass
+            else:
+                raise AssertionError(f"bad optional {field} must fail validation")
     finally:
         td.cleanup()
 
@@ -671,6 +817,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", default=".", help="repository root")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--write-confluence-report", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
@@ -681,6 +828,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         doc = validate_document(read_json(root / LEDGER_REL), root=root, git_check=True)
         derived = compute_scores(doc)
+        if args.write_confluence_report:
+            report = confluence_report(doc)
+            out_path = root / CONFLUENCE_REPORT_REL
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                                encoding="utf-8", newline="\n")
+            print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
+            return 0
         if args.check:
             print("PASS thanks-board check; suggestions=%d rulings=%d"
                   % (len(doc["suggestions"]), len(doc["rulings"])))
