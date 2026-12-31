@@ -60,8 +60,8 @@ SOURCE_EXPECTATIONS = {
 }
 
 REQUIRED_EXCLUDED = (
-    "identity_registration", "rejected_suggestion", "founder_allocation",
-    "self_reported_work", "unmerged_draft", "promotional_service",
+    "rejected_suggestion", "founder_allocation",
+    "self_reported_work", "unmerged_draft",
 )
 
 COLLAB_REQUIRED = {
@@ -457,7 +457,7 @@ def selftest():
              mutate=lambda root, doc: (root / POLICY_DOC_REL).write_text(
                  "# no anchors\n", encoding="utf-8"))
     add_case("duplicate excluded basis", "DUPLICATE_EXCLUDED_BASIS:",
-             mutate=lambda root, doc: doc["excluded_reward_bases"].append("identity_registration"))
+             mutate=lambda root, doc: doc["excluded_reward_bases"].append("rejected_suggestion"))
     add_case("missing excluded basis", "EXCLUDED_BASIS_MISSING:",
              mutate=lambda root, doc: doc["excluded_reward_bases"].remove("rejected_suggestion"))
     add_case("source mutation flag", "SOURCE_MUTATION_FORBIDDEN:",

@@ -2,17 +2,19 @@
   "schema": "aml-capability-decay/v1",
   "status": "ACTIVE",
   "effective_date": "2026-12-31",
+  "as_of_date": "2026-12-31",
+  "clock_reference_date": "2026-12-23",
+  "clock_half_life_days": 7,
   "applies_to_boards": [
     "proof",
     "service",
+    "roster",
     "thanks",
     "chores"
   ],
-  "excluded_boards": [
-    "roster"
-  ],
+  "excluded_boards": [],
   "fast_solve_seconds": 10,
-  "epoch_metric": "distinct_probe_ids_fast_solved",
+  "epoch_metric": "distinct_hard_probe_ids_fast_solved",
   "decay_table_bps": [
     {
       "min_fast_solves": 0,
@@ -68,19 +70,14 @@
     },
     {
       "min_fast_solves": 13,
-      "factor_bps": 1
-    },
-    {
-      "min_fast_solves": 14,
       "factor_bps": 0
     }
   ],
   "rules": [
-    "A capability epoch is the number of distinct pre-registered probe IDs solved in <= fast_solve_seconds by a merged standard-solver run.",
-    "Every scored board (proof, service, thanks, chores) uses the same factor_bps; roster is a non-scoring membership board.",
-    "Effective centipoints = floor(base_centipoints * factor_bps / 10000); base points and existing settlement files are never edited.",
-    "Repeated solves of the same probe_id count once; failed or slow solves do not advance the epoch.",
-    "A probe receipt is machine-checkable only when its task_id and pinned_command match the pre-registered suite and its receipt_sha256 matches the referenced file.",
-    "When fast-solved probes accumulate, old board points shrink automatically; at 14 distinct fast-solved probes all scored board points are zero."
+    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，所有五张计分榜得分乘 0.5；不依赖收据流，不会饿死。",
+    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，积分再乘 0.5；第 13 个不同探针解出时全部计分归零。",
+    "五张榜（证明、勤务、名册、感谢、杂务）全部计分并全部适用统一衰减；创始人单列非金融认可授予同样乘同一系数。",
+    "有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100；decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)。",
+    "原始结算账本不改写；本层只是派生展示。"
   ]
 }

@@ -16,7 +16,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
 
-3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v1`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜；名册榜不计分，其余四榜的非金融认可分全部受同一能力衰减系数约束，且不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v2`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**；名册榜每个注册 actor 记 2 分基础分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。五榜与创始人授予全部受同一能力衰减系数约束（能力时钟 + 13 个预注册硬题探针），且不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
 
 4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
 
@@ -46,7 +46,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
 
-以下事项一律不产生分数、积分、余额或财产性权益：身份注册、被驳回的建议、创始人身份、自报工件、未合入草案、推广或值日次数。外部建议即使被采纳，也只进入既有文档致谢或非兑换进展层，不进入任何货币化计算。
+以下事项一律不产生分数、积分、余额或财产性权益：被驳回的建议、金融性创始人分配（`founder_allocation`）、自报工件、未合入草案。身份注册现在进入名册榜，每个注册 actor 记 2 分基础分（统一衰减后显示有效分），但注册不构成任何可转让或可兑换权益；推广工件与登记官值日进入勤务榜，按具体日期、具体任务与证据逐条计分。外部建议即使被采纳也只按感谢榜加权口径计入其贡献条目，不进入任何货币化计算。
 
 ## 3. 硬边界（不可交易）
 
@@ -90,7 +90,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 本政策不计算、不引用、也不以 “独立 actor/operator 数量” 作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
 
-* 身份注册不给分，关联运营者也不因本政策被追溯改写历史记录。
+* 身份注册在名册榜每个注册 actor 记 2 分基础分（同一统一衰减系数），不构成运营者唯一性证明，也不追溯改写历史记录；注册分不可转让、不可兑换。
 
 ## 6. 检查器与治理
 
@@ -128,12 +128,20 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 ## 8. 五榜排名池与能力衰减（2026-12-31）
 
-在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张榜与非金融贡献认可统一排名池：
+在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张计分榜与非金融贡献认可统一排名池：
 
 * 证明榜：`data/leaderboard.json` 的 `total_closure_credit + t2_credit`；
-* 勤务榜：`data/service-ledger.json` 中带 `evidence_ref` 与 `anchor` 的已合入服务工件；
-* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**永不计分**；
-* 感谢榜：`data/thanks-ledger.json` 中带文档锚点的外部致谢；被驳回建议不计分；
+* 勤务榜：`data/service-ledger.json` 按日逐条任务，每条带 `date`、`task` 与证据（PR/提交 URL 或文件锚点）；当前权重为合并 PR 10 分/件、登记官值日 3 分/日、推广工件 5 分/件、名册处理 1 分/件；
+* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 2 分基础分**；
+* 感谢榜：`data/thanks-ledger.json` 按贡献大小逐条加权，**不平均**；CANGZENG 每次框架变更（`docs/RULEBOOK-AMENDMENT-*.md`）单列一条并按其贡献级别加权；被驳回建议不计分；
 * 杂务榜：`data/leaderboard.json` 的 `work_credit`。
 
-四张计分榜统一乘以 `data/capability-decay.json` 的能力衰减系数。预注册探针套件见 `data/capability-probes.json`：每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配后，能力纪元加一、全部计分榜有效分同时缩小；第 14 个不同探针解出时全部计分归零。名册榜不受衰减影响。生成器 `tools/five_board_recognition.py --write` 派生输出，`--check` 与 `--selftest` 在门禁中校验。该层仍是非金融、不可转让、无价格、无总量、无铸造、无储备池的展示层。
+创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），并同样乘以统一衰减系数。
+
+**统一能力衰减（已实际生效）**：`data/capability-decay.json` 定义 `decay_factor_bps = floor(clock_factor_bps × probe_factor_bps / 10000)`，作用于五张榜、创始人授予与统一排名池：
+
+* 能力时钟：`clock_reference_date=2026-12-23`，`clock_half_life_days=7`；每满 7 天折半一次，不依赖任何回执提交（保底衰减）。到 `as_of_date=2026-12-31` 已过 8 天，折半 1 次，`clock_factor_bps=5000`；
+* 硬题探针：`data/capability-probes.json` 预注册 13 个非平凡硬题（`tasks.json` 中 `Pi/U/Sigma/T3` 且无 `pinned_command` 的任务）；每个不同探针在 10 秒内被标准求解器解出且回执 sha256 匹配，`probe_factor_bps` 按表折半（第 13 个归零）；
+* 当前探针运行 0 条，`probe_factor_bps=10000`，所以当前 `decay_factor_bps=5000`（0.5）；当前五榜与创始人有效分全部是基础分的 50%，基础分保留供审计。
+
+生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。

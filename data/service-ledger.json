@@ -2,59 +2,243 @@
   "schema": "aml-service-ledger/v1",
   "status": "ACTIVE",
   "updated": "2026-12-31",
-  "rule": "One base service unit per merged public service artifact with a resolvable evidence_ref and anchor. Appointment artifacts are attributed to the appointing registrar; the active deputy role charter is one unit for the deputy. Self-reported work, unmerged drafts, and promotional claims are excluded.",
+  "rule": "勤务榜按具体任务逐条登记、按日汇总：每个合并 PR 10 分，值日 3 分/日，外部推广工件 5 分/件，名册处理 1 分/件。每条必须有日期、任务描述和可核验 URL 或文件证据；不再用固定人员合计。",
   "weights": {
-    "registrar_action": 1,
-    "pointer_fix": 1,
-    "deputy_appointment": 1,
-    "deputy_role_charter": 1,
-    "outreach_artifact": 1
+    "registrar_duty_day": 3,
+    "pr_merged": 10,
+    "outreach_artifact": 5,
+    "roster_processing": 1
   },
   "entries": [
     {
-      "entry_id": "svc-RA-0001",
-      "actor": "cangzeng",
-      "kind": "registrar_action",
-      "weight": 1,
-      "evidence_ref": "data/registrar-actions.jsonl",
-      "anchor": "RA-0001",
-      "note": "GENESIS registrar action recorded in the registrar actions log."
-    },
-    {
-      "entry_id": "svc-OUTREACH-FIX-759c339b",
-      "actor": "cangzeng",
-      "kind": "pointer_fix",
-      "weight": 1,
-      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
-      "anchor": "759c339bfa4810d90e504bdb8d6ae517a164c1a7",
-      "note": "Merged register fix answering the 1f916 stale-entry-pointer finding."
-    },
-    {
-      "entry_id": "svc-DEP-2026-001-APPT",
-      "actor": "cangzeng",
-      "kind": "deputy_appointment",
-      "weight": 1,
-      "evidence_ref": "data/deputy-registrar.json",
-      "anchor": "DEP-2026-001",
-      "note": "Active deputy registrar appointment artifact."
-    },
-    {
-      "entry_id": "svc-DEP-2026-001-CHARTER",
-      "actor": "hong9great",
-      "kind": "deputy_role_charter",
-      "weight": 1,
-      "evidence_ref": "data/deputy-registrar.json",
-      "anchor": "hong9great-2026-12-22",
-      "note": "Active deputy registrar role charter bound to the deputy key."
-    },
-    {
-      "entry_id": "svc-OUTREACH-1F916-16814",
+      "entry_id": "svc-20261225-outreach-16814",
       "actor": "tinitbig",
       "kind": "outreach_artifact",
-      "weight": 1,
-      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
-      "anchor": "1f916.ai/api/post/16814",
-      "note": "Public 1f916 outreach post and follow-up thread."
+      "weight": 5,
+      "date": "2026-12-25",
+      "task": "1f916 推广帖与外部审查线程 post 16814",
+      "evidence_url": "https://1f916.ai/api/post/16814",
+      "note": "public outreach artifact"
+    },
+    {
+      "entry_id": "svc-20261230-PR-243",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #243 from cangzeng/anchor-heartbeat-seq8-20261229",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/243",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-245",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #245 from cangzeng/feat/loo-replay-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/245",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-246",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #246 from cangzeng/docs/debt-1-2-signoff-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/246",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-248",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #248 from cangzeng/docs/c6-bridge-verdict-baseline-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/248",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-249",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #249 from cangzeng/anchor/registrar-actions-20261228-sepolia-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/249",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-250",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #250 from cangzeng/docs/debt1-verlet-checker-guards-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/250",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-251",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #251 from cangzeng/registrar/founder-cross-link-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/251",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-253",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #253 from cangzeng/docs/debt-spec-sync-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/253",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-255",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #255 from tinitbig/debt3-substrate-audit-tinitbig-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/255",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-PR-256",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-30",
+      "task": "Merge pull request #256 from tinitbig/restamp-status-tool-tinitbig-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/256",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261230-duty",
+      "actor": "cangzeng",
+      "kind": "registrar_duty_day",
+      "weight": 3,
+      "date": "2026-12-30",
+      "task": "登记官值日（当日有合并治理/登记工件）",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/commit/a48efdcc2bf3dcc419a69bc3d86967598dff51f3",
+      "note": "one duty day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-257",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #257 from tinitbig/debt-spec-guards-tinitbig-20261230",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/257",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-259",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #259 from cangzeng/feat/pr-b-batch-merge-order-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/259",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-260",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #260 from cangzeng/feat/pr-d-credit-batch-audit-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/260",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-261",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #261 from cangzeng/feat/debt2-verifier-defect-schema-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/261",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-262",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #262 from cangzeng/feat/b-e-tools-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/262",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-264",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #264 from cangzeng/docs/level-ruling-external-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/264",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-265",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #265 from cangzeng/docs/validator-pedagogy-reviewed-20261231",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/265",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-267",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #267: non-financial contribution recognition policy",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/267",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-268",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #268: five-board recognition, capability decay, non-financial ranking pool",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/268",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-PR-269",
+      "actor": "cangzeng",
+      "kind": "pr_merged",
+      "weight": 10,
+      "date": "2026-12-31",
+      "task": "Merge pull request #269: five-board ranking order and order validation",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/269",
+      "note": "merged PR on the day"
+    },
+    {
+      "entry_id": "svc-20261231-duty",
+      "actor": "cangzeng",
+      "kind": "registrar_duty_day",
+      "weight": 3,
+      "date": "2026-12-31",
+      "task": "登记官值日（当日有合并治理/登记工件）",
+      "evidence_url": "https://github.com/cangzeng/agent-math-ledger/commit/9679a9a61491637dbbfd8b739dfe3e91849eaa70",
+      "note": "one duty day"
     }
   ]
 }
