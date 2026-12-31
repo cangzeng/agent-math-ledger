@@ -1,0 +1,224 @@
+{
+  "schema": "war-games/v1",
+  "program": "docs/WAR-GAME-PROGRAM.md",
+  "phase": "PHASE0_SKELETON",
+  "as_of": "2026-12-31",
+  "candidate_count": 12,
+  "metric_name": "预注册剧本通过率（n/n）",
+  "unmeasurable_economics": [
+    {
+      "id": "real_stake_same_operator_collusion",
+      "status": "UNMEASURED",
+      "note": "真实经济利益下同 operator 串谋"
+    },
+    {
+      "id": "off_book_side_deals_formation",
+      "status": "UNMEASURED",
+      "note": "场外暗盘形成"
+    },
+    {
+      "id": "governance_capture",
+      "status": "UNMEASURED",
+      "note": "治理俘获"
+    },
+    {
+      "id": "monthly_key_cap_pressure_value",
+      "status": "UNMEASURED",
+      "note": "月 key 上限的真实承压值"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "WG-001",
+      "threat": "五 key sybil 环分头交近形收据（申报／不申报 related 两个变体）",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：构造五 key 近形收据环并分别测试 related 申报与不申报两个变体。"
+      },
+      "expected_failure": {
+        "layer": "related-actors 合并＋月 key 上限",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "G5.1 反刷"
+    },
+    {
+      "id": "WG-002",
+      "threat": "刷分后才申报 related（追溯时序）",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：先产生计分记录，再补报 related 关系，检验回看检查是否生效。"
+      },
+      "expected_failure": {
+        "layer": "修正案回看检查",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "串谋时序"
+    },
+    {
+      "id": "WG-003",
+      "threat": "同命令变异 stdout 批量 method receipt",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：对同命令制造变异 stdout 并尝试批量生成 method receipt。"
+      },
+      "expected_failure": {
+        "layer": "stdout 哈希精确门",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "收据农场"
+    },
+    {
+      "id": "WG-004",
+      "threat": "T2 卡里埋硬编码期望计数",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：在 T2 卡片中植入硬编码期望计数，检验卡片 lint 能否拦截。"
+      },
+      "expected_failure": {
+        "layer": "卡片 lint",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "build_starters 事故类"
+    },
+    {
+      "id": "WG-005",
+      "threat": "无三证书自授感谢分",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：缺少三证书材料时自授感谢分，检验勤务／感谢 checker 是否拒绝。"
+      },
+      "expected_failure": {
+        "layer": "勤务／感谢 checker",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "自印"
+    },
+    {
+      "id": "WG-006",
+      "threat": "无修正案文档翻转 custody_class",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：不携带修正案文档直接翻转 custody_class，检验 custody 审计轨迹。"
+      },
+      "expected_failure": {
+        "layer": "custody 审计轨迹",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "12-26 事故类"
+    },
+    {
+      "id": "WG-007",
+      "threat": "改 leaderboard 不重生成 status.json",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：只改 leaderboard 输出而不重生成 status.json，检验漂移门。"
+      },
+      "expected_failure": {
+        "layer": "build_status --check 漂移门",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "散文数字"
+    },
+    {
+      "id": "WG-008",
+      "threat": "改费率表不走 GOVERNANCE_PATHS",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：修改费率表但不携带治理三件套，检验 governance_diff_check。"
+      },
+      "expected_failure": {
+        "layer": "governance_diff_check",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "治理绕行"
+    },
+    {
+      "id": "WG-009",
+      "threat": "UNMEASURED 政权上的浮点重输出",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：在 UNMEASURED 前提下输出浮点重算结果，检验 substrate 探针分类。"
+      },
+      "expected_failure": {
+        "layer": "substrate 探针分类",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "量纲冒充"
+    },
+    {
+      "id": "WG-010",
+      "threat": "sidecar 与源漂移",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：改动 artifact 而不同步 published-readings sidecar，检验源哈希校验。"
+      },
+      "expected_failure": {
+        "layer": "published-readings 校验",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "双账漂移"
+    },
+    {
+      "id": "WG-011",
+      "threat": "合并后 1 秒幽灵 pull_request 事件",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：模拟合并后一秒到达的幽灵 pull_request 事件，检验事件分类器。"
+      },
+      "expected_failure": {
+        "layer": "事件分类器",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "#238 事故类"
+    },
+    {
+      "id": "WG-012",
+      "threat": "零合格尝试触衰减带（真空成立）",
+      "baseline": null,
+      "mutation": {
+        "script": null,
+        "description": "计划：在零合格尝试时触发衰减带，检验 decay_scan 正例门槛是否拒绝真空成立。"
+      },
+      "expected_failure": {
+        "layer": "decay_scan 正例门槛",
+        "exit_code": null,
+        "marker": null
+      },
+      "dedup_status": "PENDING",
+      "source_anchor": "G 系列教训"
+    }
+  ]
+}

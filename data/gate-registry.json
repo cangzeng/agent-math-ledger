@@ -1,7 +1,7 @@
 {
   "schema": "aml-gate-registry/v1",
   "as_of": "2026-12-31",
-  "workflow_sha256": "0cd826332b2b0cf0bbedd8e27808020620cfb8264617e8ad7a4c265f29da7a28",
+  "workflow_sha256": "d10a3f3bf8fbea779d362609968d0b6fcacafeb1d6c96c121e38c50e1110d313",
   "steps": [
     {
       "step": 1,
@@ -746,6 +746,19 @@
     },
     {
       "step": 58,
+      "name": "War-game orchestrator schema and selftest (non-scoring)",
+      "tool": "tools/wargame_check.py",
+      "detector_class": "shape",
+      "projection": "只校验 war-game 候选登记的结构、UNMEASURED 状态与编排器自测判定逻辑，看不见未来晋级候选是否代表真实跨组件缺陷或未知攻击漏报率",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/wargame_check.py；输入覆盖本次运行读取的仓内登记、克隆副本与命令行参数",
+        "shared_threshold": "阈值与枚举常量来自仓内数据与 tools/wargame_check.py（candidate_count、UNMEASURED、DEDUP_VALUES），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的候选全集逐项处理，无采样截断（War-game orchestrator schema and selftest (non-scoring)）",
+        "error_attribution": "失败输出由 tools/wargame_check.py 报出，指向具体候选或编排器用例"
+      }
+    },
+    {
+      "step": 59,
       "name": "Halting-certificate audit",
       "tool": "tools/halting_certificate_check.py",
       "detector_class": "shape",
@@ -758,7 +771,7 @@
       }
     },
     {
-      "step": 59,
+      "step": 60,
       "name": "Agent-profiles and contribution-recognition check (non-scoring)",
       "tool": "tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py",
       "detector_class": "shape",

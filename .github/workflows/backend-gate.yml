@@ -587,6 +587,12 @@ jobs:
           python3 tools/gate_intake_check.py --root . --check
           python3 tools/build_status.py --root . --check
 
+      - name: War-game orchestrator schema and selftest (non-scoring)
+        run: |
+          python3 tools/wargame_check.py --selftest
+          python3 -O tools/wargame_check.py --selftest
+          python3 tools/wargame_check.py --root . --check
+
       - name: Halting-certificate audit
         run: |
           python3 tools/halting_certificate_check.py --root . --check
