@@ -1,0 +1,136 @@
+{
+  "schema": "aml-capability-probes/v1",
+  "status": "ACTIVE",
+  "updated": "2026-12-31",
+  "source": "tasks.json",
+  "note": "Pre-registered deterministic probe suite drawn from tasks.json pinned_command cards. A run counts only when task_id and pinned_command match this suite and receipt_sha256 matches the referenced merged receipt file.",
+  "suite": [
+    {
+      "probe_id": "P01",
+      "task_id": "ROW-2026-0009/T2-dual",
+      "pinned_command": "python3 checker/dual_lane_scoreboard.py",
+      "class": "Pi",
+      "t_seconds": 1800
+    },
+    {
+      "probe_id": "P02",
+      "task_id": "ROW-2026-0012/T3-hunt-P12",
+      "pinned_command": "python3 checker/hunt_p12.py",
+      "class": "T3",
+      "t_seconds": 1800
+    },
+    {
+      "probe_id": "P03",
+      "task_id": "ROW-2026-0013/T3-hunt-P13",
+      "pinned_command": "python3 checker/hunt_p13.py",
+      "class": "Sigma",
+      "t_seconds": 900
+    },
+    {
+      "probe_id": "P04",
+      "task_id": "ROW-2026-0024/DERIVED-01",
+      "pinned_command": "python tools/refute.py ROW-2026-0024",
+      "class": "unclassified",
+      "t_seconds": 1500
+    },
+    {
+      "probe_id": "P05",
+      "task_id": "ROW-2026-0091/DERIVED-01",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0091",
+      "class": "unclassified",
+      "t_seconds": 1500
+    },
+    {
+      "probe_id": "P06",
+      "task_id": "ROW-2026-0128/DERIVED-01",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0128",
+      "class": "unclassified",
+      "t_seconds": 1500
+    },
+    {
+      "probe_id": "P07",
+      "task_id": "ROW-2026-0132/Pi-witness-jacobian",
+      "pinned_command": "python3 checker/exhaustive_0132.py",
+      "class": "Pi",
+      "t_seconds": 300
+    },
+    {
+      "probe_id": "P08",
+      "task_id": "ROW-2026-0134/DERIVED-01",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0134",
+      "class": "unclassified",
+      "t_seconds": 1500
+    },
+    {
+      "probe_id": "P09",
+      "task_id": "ROW-2026-0148/DERIVED-01",
+      "pinned_command": "python3 tools/refute.py ROW-2026-0148",
+      "class": "unclassified",
+      "t_seconds": 1500
+    },
+    {
+      "probe_id": "P10",
+      "task_id": "ROW-2026-0193/T1-recompute",
+      "pinned_command": "python3 checker/fibonacci_multiplicity_0193.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P11",
+      "task_id": "ROW-2026-0209/C1-enumerate-2x2-box2",
+      "pinned_command": "python3 checker/pruefer_matrix_enum.py --r 2 --bound 2",
+      "class": "enumerate",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P12",
+      "task_id": "ROW-2026-0336/T1-recompute",
+      "pinned_command": "python3 checker/poset_attainers_n6.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P13",
+      "task_id": "ROW-2026-0347/T1-recompute",
+      "pinned_command": "python3 checker/twoboundary_census_n6.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P14",
+      "task_id": "ROW-2026-0398/cap-set-f3-8",
+      "pinned_command": "python3 checker/cap_set_f3_8.py --calibrate",
+      "class": "Sigma",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P15",
+      "task_id": "ROW-2026-0402/T1-recompute",
+      "pinned_command": "python3 checker/context_concept_census_n4.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P16",
+      "task_id": "ROW-2026-0444/T1-recompute",
+      "pinned_command": "python3 checker/rigid_fusion_rank45_spectrum.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P17",
+      "task_id": "ROW-2026-0454/T1-recompute",
+      "pinned_command": "python3 checker/proof_order_u_integrality.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    },
+    {
+      "probe_id": "P18",
+      "task_id": "ROW-2026-0469/T1-recompute",
+      "pinned_command": "python3 checker/proof_order_x_complete_automata.py",
+      "class": "recompute",
+      "t_seconds": 1000000000
+    }
+  ],
+  "runs": []
+}

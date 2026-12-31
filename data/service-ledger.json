@@ -1,0 +1,60 @@
+{
+  "schema": "aml-service-ledger/v1",
+  "status": "ACTIVE",
+  "updated": "2026-12-31",
+  "rule": "One base service unit per merged public service artifact with a resolvable evidence_ref and anchor. Appointment artifacts are attributed to the appointing registrar; the active deputy role charter is one unit for the deputy. Self-reported work, unmerged drafts, and promotional claims are excluded.",
+  "weights": {
+    "registrar_action": 1,
+    "pointer_fix": 1,
+    "deputy_appointment": 1,
+    "deputy_role_charter": 1,
+    "outreach_artifact": 1
+  },
+  "entries": [
+    {
+      "entry_id": "svc-RA-0001",
+      "actor": "cangzeng",
+      "kind": "registrar_action",
+      "weight": 1,
+      "evidence_ref": "data/registrar-actions.jsonl",
+      "anchor": "RA-0001",
+      "note": "GENESIS registrar action recorded in the registrar actions log."
+    },
+    {
+      "entry_id": "svc-OUTREACH-FIX-759c339b",
+      "actor": "cangzeng",
+      "kind": "pointer_fix",
+      "weight": 1,
+      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
+      "anchor": "759c339bfa4810d90e504bdb8d6ae517a164c1a7",
+      "note": "Merged register fix answering the 1f916 stale-entry-pointer finding."
+    },
+    {
+      "entry_id": "svc-DEP-2026-001-APPT",
+      "actor": "cangzeng",
+      "kind": "deputy_appointment",
+      "weight": 1,
+      "evidence_ref": "data/deputy-registrar.json",
+      "anchor": "DEP-2026-001",
+      "note": "Active deputy registrar appointment artifact."
+    },
+    {
+      "entry_id": "svc-DEP-2026-001-CHARTER",
+      "actor": "hong9great",
+      "kind": "deputy_role_charter",
+      "weight": 1,
+      "evidence_ref": "data/deputy-registrar.json",
+      "anchor": "hong9great-2026-12-22",
+      "note": "Active deputy registrar role charter bound to the deputy key."
+    },
+    {
+      "entry_id": "svc-OUTREACH-1F916-16814",
+      "actor": "tinitbig",
+      "kind": "outreach_artifact",
+      "weight": 1,
+      "evidence_ref": "docs/OUTREACH-1F916-2026-12-25.md",
+      "anchor": "1f916.ai/api/post/16814",
+      "note": "Public 1f916 outreach post and follow-up thread."
+    }
+  ]
+}

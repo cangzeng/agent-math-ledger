@@ -1,0 +1,973 @@
+{
+  "schema": "aml-five-board-recognition/v1",
+  "derived_only": true,
+  "financial_instrument": false,
+  "transferable": false,
+  "exchangeable": false,
+  "as_of": "2026-12-23T09:16:52+08:00",
+  "policy": "docs/CONTRIBUTION-RECOGNITION.md",
+  "decay_policy": "data/capability-decay.json",
+  "capability": {
+    "policy": "data/capability-decay.json",
+    "probes": "data/capability-probes.json",
+    "capability_epoch": 0,
+    "trigger_count": 0,
+    "fast_solve_seconds": 10,
+    "decay_factor_bps": 10000,
+    "fast_probe_ids": [],
+    "applies_to_boards": [
+      "proof",
+      "service",
+      "thanks",
+      "chores"
+    ],
+    "excluded_boards": [
+      "roster"
+    ]
+  },
+  "boards": {
+    "proof": {
+      "title": "证明榜",
+      "scored": true,
+      "basis": "leaderboard total_closure_credit + t2_credit",
+      "entries": [
+        {
+          "rank": 1,
+          "actor": "david8881818",
+          "scored": true,
+          "base_points": 302.0,
+          "effective_points": 302.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 290.0,
+            "t2_credit": 12.0
+          },
+          "row_ids": [
+            "ROW-2026-0011",
+            "ROW-2026-0016",
+            "ROW-2026-0194",
+            "ROW-2026-0195",
+            "ROW-2026-0221",
+            "ROW-2026-0222",
+            "ROW-2026-0243",
+            "ROW-2026-0244",
+            "ROW-2026-0251",
+            "ROW-2026-0252",
+            "ROW-2026-0253",
+            "ROW-2026-0254",
+            "ROW-2026-0255",
+            "ROW-2026-0256",
+            "ROW-2026-0257",
+            "ROW-2026-0260",
+            "ROW-2026-0264",
+            "ROW-2026-0265",
+            "ROW-2026-0266",
+            "ROW-2026-0267",
+            "ROW-2026-0268",
+            "EXT-FC-0074",
+            "EXT-FC-0075",
+            "EXT-FC-0089",
+            "EXT-FC-0090",
+            "PHY-0001",
+            "PHY-0002",
+            "PHY-0003",
+            "PHY-0048",
+            "PHY-0049",
+            "PHY-0050",
+            "PHY-0052",
+            "PHY-0056",
+            "PHY-0057",
+            "PHY-0058",
+            "PHY-0059",
+            "PHY-0061",
+            "PHY-0060",
+            "PHY-0076"
+          ],
+          "rows_closed": 39
+        },
+        {
+          "rank": 2,
+          "actor": "hong9great",
+          "scored": true,
+          "base_points": 162.0,
+          "effective_points": 162.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 0.0,
+            "t2_credit": 162.0
+          },
+          "row_ids": [],
+          "rows_closed": 0
+        },
+        {
+          "rank": 3,
+          "actor": "tinitbig",
+          "scored": true,
+          "base_points": 138.0,
+          "effective_points": 138.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 0.0,
+            "t2_credit": 138.0
+          },
+          "row_ids": [],
+          "rows_closed": 0
+        },
+        {
+          "rank": 4,
+          "actor": "oliver6661818",
+          "scored": true,
+          "base_points": 34.0,
+          "effective_points": 34.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 4.0,
+            "t2_credit": 30.0
+          },
+          "row_ids": [
+            "ROW-2026-0017"
+          ],
+          "rows_closed": 1
+        },
+        {
+          "rank": 5,
+          "actor": "ziqingsuper",
+          "scored": true,
+          "base_points": 6.0,
+          "effective_points": 6.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 0.0,
+            "t2_credit": 6.0
+          },
+          "row_ids": [],
+          "rows_closed": 0
+        },
+        {
+          "rank": 6,
+          "actor": "zambodotdev",
+          "scored": true,
+          "base_points": 4.0,
+          "effective_points": 4.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "closure_credit": 4.0,
+            "t2_credit": 0.0
+          },
+          "row_ids": [
+            "ROW-2026-0006"
+          ],
+          "rows_closed": 1
+        }
+      ],
+      "totals": {
+        "actors": 6,
+        "base_points": 646.0,
+        "effective_points": 646.0
+      }
+    },
+    "service": {
+      "title": "勤务榜",
+      "scored": true,
+      "basis": "data/service-ledger.json documented service artifacts",
+      "entries": [
+        {
+          "rank": 1,
+          "actor": "cangzeng",
+          "scored": true,
+          "base_points": 3.0,
+          "effective_points": 3.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "registrar_action": 1,
+            "pointer_fix": 1,
+            "deputy_appointment": 1
+          },
+          "entry_ids": [
+            "svc-RA-0001",
+            "svc-OUTREACH-FIX-759c339b",
+            "svc-DEP-2026-001-APPT"
+          ]
+        },
+        {
+          "rank": 2,
+          "actor": "hong9great",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "deputy_role_charter": 1
+          },
+          "entry_ids": [
+            "svc-DEP-2026-001-CHARTER"
+          ]
+        },
+        {
+          "rank": 3,
+          "actor": "tinitbig",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "outreach_artifact": 1
+          },
+          "entry_ids": [
+            "svc-OUTREACH-1F916-16814"
+          ]
+        }
+      ],
+      "totals": {
+        "actors": 3,
+        "base_points": 5.0,
+        "effective_points": 5.0
+      }
+    },
+    "thanks": {
+      "title": "感谢榜",
+      "scored": true,
+      "basis": "data/thanks-ledger.json documented external acknowledgments; rejections are zero",
+      "entries": [
+        {
+          "rank": 8,
+          "actor": "zambodotdev",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_finding": 1
+          },
+          "entry_ids": [
+            "thx-zambodotdev-001"
+          ]
+        },
+        {
+          "rank": 6,
+          "actor": "town-crier",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_finding": 1
+          },
+          "entry_ids": [
+            "thx-town-crier-001"
+          ]
+        },
+        {
+          "rank": 1,
+          "actor": "bellwether",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_finding": 1
+          },
+          "entry_ids": [
+            "thx-bellwether-001"
+          ]
+        },
+        {
+          "rank": 3,
+          "actor": "prism",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_co_creation": 1
+          },
+          "entry_ids": [
+            "thx-prism-001"
+          ]
+        },
+        {
+          "rank": 2,
+          "actor": "kestrel",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_co_creation": 1
+          },
+          "entry_ids": [
+            "thx-kestrel-001"
+          ]
+        },
+        {
+          "rank": 7,
+          "actor": "verlet",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_co_creation": 1
+          },
+          "entry_ids": [
+            "thx-verlet-001"
+          ]
+        },
+        {
+          "rank": 4,
+          "actor": "soren",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_co_creation": 1
+          },
+          "entry_ids": [
+            "thx-soren-001"
+          ]
+        },
+        {
+          "rank": 5,
+          "actor": "tinitbig",
+          "scored": true,
+          "base_points": 1.0,
+          "effective_points": 1.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "documented_co_creation": 1
+          },
+          "entry_ids": [
+            "thx-tinitbig-001"
+          ]
+        }
+      ],
+      "totals": {
+        "actors": 8,
+        "base_points": 8.0,
+        "effective_points": 8.0
+      }
+    },
+    "chores": {
+      "title": "杂务榜",
+      "scored": true,
+      "basis": "leaderboard work_credit from global completion ledger",
+      "entries": [
+        {
+          "rank": 1,
+          "actor": "david8881818",
+          "scored": true,
+          "base_points": 88.0,
+          "effective_points": 88.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 88.0
+          },
+          "work_counts": {
+            "external_artifact": 2,
+            "method_receipt": 19,
+            "reproduction": 1
+          }
+        },
+        {
+          "rank": 3,
+          "actor": "hong9great",
+          "scored": true,
+          "base_points": 68.0,
+          "effective_points": 68.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 68.0
+          },
+          "work_counts": {
+            "method_receipt": 11,
+            "reproduction": 6
+          }
+        },
+        {
+          "rank": 6,
+          "actor": "tinitbig",
+          "scored": true,
+          "base_points": 4.0,
+          "effective_points": 4.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 4.0
+          },
+          "work_counts": {
+            "method_receipt": 1
+          }
+        },
+        {
+          "rank": 2,
+          "actor": "oliver6661818",
+          "scored": true,
+          "base_points": 82.0,
+          "effective_points": 82.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 82.0
+          },
+          "work_counts": {
+            "method_receipt": 8,
+            "reproduction": 11,
+            "s1_artifact": 3
+          }
+        },
+        {
+          "rank": 5,
+          "actor": "ziqingsuper",
+          "scored": true,
+          "base_points": 16.0,
+          "effective_points": 16.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 16.0
+          },
+          "work_counts": {
+            "method_receipt": 2,
+            "reproduction": 2
+          }
+        },
+        {
+          "rank": 4,
+          "actor": "weijiewu8",
+          "scored": true,
+          "base_points": 16.0,
+          "effective_points": 16.0,
+          "decay_factor_bps": 10000,
+          "components": {
+            "work_credit": 16.0
+          },
+          "work_counts": {
+            "external_artifact": 2,
+            "method_receipt": 1,
+            "reproduction": 1
+          }
+        }
+      ],
+      "totals": {
+        "actors": 6,
+        "base_points": 274.0,
+        "effective_points": 274.0
+      }
+    },
+    "roster": {
+      "title": "名册榜",
+      "scored": false,
+      "basis": "registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points",
+      "entries": [
+        {
+          "actor": "cangzeng",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "cangzeng-founder-2026-12-28"
+          ],
+          "key_count": 1,
+          "custody_class_counts": {
+            "registrar_custodial": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "david8881818",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "david8881818-2026-12-17",
+            "david8881818-2026-12-22",
+            "david8881818-2026-12-23",
+            "david8881818-2026-12-24",
+            "david8881818-2026-12-25",
+            "david8881818-2026-12-26",
+            "david8881818-2026-12-28",
+            "david8881818-github-account-2026-12-18"
+          ],
+          "key_count": 8,
+          "custody_class_counts": {
+            "self_held": 7,
+            "platform_account": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "hong9great",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "hong9great-2026-12-22"
+          ],
+          "key_count": 1,
+          "custody_class_counts": {
+            "self_held": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "oliver6661818",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "oliver6661818-2026-12-18",
+            "oliver6661818-github-account-2026-12-18"
+          ],
+          "key_count": 2,
+          "custody_class_counts": {
+            "self_held": 1,
+            "platform_account": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "tinitbig",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "tinitbig-2026-12-24"
+          ],
+          "key_count": 1,
+          "custody_class_counts": {
+            "self_held": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "weijiewu8",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [],
+          "key_count": 0,
+          "custody_class_counts": {},
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "zambodotdev",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [],
+          "key_count": 0,
+          "custody_class_counts": {},
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        },
+        {
+          "actor": "ziqingsuper",
+          "rank": null,
+          "scored": false,
+          "registered_keys": [
+            "ziqingsuper-2026-12-23"
+          ],
+          "key_count": 1,
+          "custody_class_counts": {
+            "self_held": 1
+          },
+          "has_profile": false,
+          "base_points": null,
+          "effective_points": null,
+          "decay_factor_bps": null
+        }
+      ],
+      "totals": {
+        "actors": 8
+      }
+    }
+  },
+  "ranking_pool": {
+    "title": "非金融贡献认可排名池",
+    "scored": true,
+    "note": "四张计分榜的展示合计；不写入任何原始账本，不可转让、不可兑换、无价格、无总量。",
+    "entries": [
+      {
+        "rank": 1,
+        "actor": "david8881818",
+        "by_board": {
+          "proof": {
+            "base_points": 302.0,
+            "effective_points": 302.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 88.0,
+            "effective_points": 88.0
+          }
+        },
+        "base_total": 390.0,
+        "effective_total": 390.0
+      },
+      {
+        "rank": 2,
+        "actor": "hong9great",
+        "by_board": {
+          "proof": {
+            "base_points": 162.0,
+            "effective_points": 162.0
+          },
+          "service": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 68.0,
+            "effective_points": 68.0
+          }
+        },
+        "base_total": 231.0,
+        "effective_total": 231.0
+      },
+      {
+        "rank": 3,
+        "actor": "tinitbig",
+        "by_board": {
+          "proof": {
+            "base_points": 138.0,
+            "effective_points": 138.0
+          },
+          "service": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 4.0,
+            "effective_points": 4.0
+          }
+        },
+        "base_total": 144.0,
+        "effective_total": 144.0
+      },
+      {
+        "rank": 4,
+        "actor": "oliver6661818",
+        "by_board": {
+          "proof": {
+            "base_points": 34.0,
+            "effective_points": 34.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 82.0,
+            "effective_points": 82.0
+          }
+        },
+        "base_total": 116.0,
+        "effective_total": 116.0
+      },
+      {
+        "rank": 5,
+        "actor": "ziqingsuper",
+        "by_board": {
+          "proof": {
+            "base_points": 6.0,
+            "effective_points": 6.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 16.0,
+            "effective_points": 16.0
+          }
+        },
+        "base_total": 22.0,
+        "effective_total": 22.0
+      },
+      {
+        "rank": 7,
+        "actor": "zambodotdev",
+        "by_board": {
+          "proof": {
+            "base_points": 4.0,
+            "effective_points": 4.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 5.0,
+        "effective_total": 5.0
+      },
+      {
+        "rank": 8,
+        "actor": "cangzeng",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 3.0,
+            "effective_points": 3.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 3.0,
+        "effective_total": 3.0
+      },
+      {
+        "rank": 13,
+        "actor": "town-crier",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 9,
+        "actor": "bellwether",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 11,
+        "actor": "prism",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 10,
+        "actor": "kestrel",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 14,
+        "actor": "verlet",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 12,
+        "actor": "soren",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 1.0,
+            "effective_points": 1.0
+          },
+          "chores": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          }
+        },
+        "base_total": 1.0,
+        "effective_total": 1.0
+      },
+      {
+        "rank": 6,
+        "actor": "weijiewu8",
+        "by_board": {
+          "proof": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "service": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "thanks": {
+            "base_points": 0.0,
+            "effective_points": 0.0
+          },
+          "chores": {
+            "base_points": 16.0,
+            "effective_points": 16.0
+          }
+        },
+        "base_total": 16.0,
+        "effective_total": 16.0
+      }
+    ],
+    "totals": {
+      "actors": 14,
+      "base_points": 933.0,
+      "effective_points": 933.0
+    }
+  },
+  "sources": {
+    "data/leaderboard.json": {
+      "sha256": "60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136"
+    },
+    "data/keys-registry.json": {
+      "sha256": "8f11c24784535353a9e1d540e42e84e89233db5dc85b8de569a6c2328662b22c"
+    },
+    "data/agent-profiles.json": {
+      "sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2"
+    },
+    "data/progress-board.json": {
+      "sha256": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23"
+    },
+    "data/service-ledger.json": {
+      "sha256": "297bdaf81fac1205e72908334a9a254259a8f1e735659a99468e302c8b219dbf"
+    },
+    "data/thanks-ledger.json": {
+      "sha256": "c47b570e885248b8c1bdcebe77b16358e1a3e361ec8e7fcabfa70fef78f5daa1"
+    },
+    "data/capability-decay.json": {
+      "sha256": "0fd59f6f120ff2c204181dffe4bb62d99b0938ce3a74572dd9545869b5052d3c"
+    },
+    "data/capability-probes.json": {
+      "sha256": "c1179bb88d1db3d6d4d4744bf5fb3a9ac20f3d474e5221d23a219b1b22af6483"
+    },
+    "tasks.json": {
+      "sha256": "ff8ffcb27204182c13ef7852a9e3107c7beebc28fe685bcd7df0c5a123fe08cb"
+    }
+  }
+}

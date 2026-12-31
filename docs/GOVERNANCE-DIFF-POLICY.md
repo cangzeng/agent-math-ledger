@@ -30,6 +30,13 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `tools/lean_verify_ci.py`
 - `tools/lean_axiom_pin_check.py`
 - `tools/contribution_recognition_check.py`
+- `FIVE-BOARD-RECOGNITION.md`
+- `data/five-board-recognition.json`
+- `data/capability-decay.json`
+- `data/capability-probes.json`
+- `data/service-ledger.json`
+- `data/thanks-ledger.json`
+- `tools/five_board_recognition.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
 - `tools/registrar_constellation_check.py`
@@ -146,3 +153,15 @@ three-piece bundle; the amendment receipt is
 `docs/RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31.md`. The policy is
 non-financial and non-transferable; it changes no row bytes, no leaderboard,
 progress-board, or profile values, and creates no mint, transfer, or decay script.
+
+## 9. Five-board recognition path update (2026-12-31)
+
+The five-board recognition amendment adds `FIVE-BOARD-RECOGNITION.md`,
+`data/five-board-recognition.json`, `data/capability-decay.json`,
+`data/capability-probes.json`, `data/service-ledger.json`,
+`data/thanks-ledger.json`, and `tools/five_board_recognition.py` to the
+`GOVERNANCE_PATHS` manifest above. A change to any of them requires the same
+three-piece bundle; the amendment receipt is
+`docs/RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31.md`. The five-board
+layer is derived-only, non-financial, non-transferable, and non-exchangeable; it
+does not alter row bytes, the settlement leaderboard, progress board, or profiles.

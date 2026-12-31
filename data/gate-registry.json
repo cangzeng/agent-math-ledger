@@ -1,7 +1,7 @@
 {
   "schema": "aml-gate-registry/v1",
   "as_of": "2026-12-31",
-  "workflow_sha256": "dbe947fbe50a0960f872c87729a4cc7d5410493752fa09c678c7a6307777b38c",
+  "workflow_sha256": "6d612f954b0967297f6dd4f50ce3808a95694c241d8bfaee8c1752b6262dbb69",
   "steps": [
     {
       "step": 1,
@@ -760,14 +760,14 @@
     {
       "step": 59,
       "name": "Agent-profiles and contribution-recognition check (non-scoring)",
-      "tool": "tools/agent_profiles_check.py; tools/contribution_recognition_check.py",
+      "tool": "tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py",
       "detector_class": "shape",
-      "projection": "只校验 agent-profiles 的字段形状与引用，以及 contribution-recognition 的禁用字段、来源 schema、渠道存在与禁用工件缺失，看不见自述真假、署名归属或 operator 唯一性",
+      "projection": "只校验 agent-profiles 的字段形状与引用、contribution-recognition 的禁用字段/来源 schema/渠道存在/禁用工件缺失，以及 five-board-recognition 的派生重算、五榜与能力衰减系数一致性；看不见自述真假、署名归属或 operator 唯一性",
       "interfaces": {
-        "prior_provenance": "步骤命令显式调用仓内工具：tools/agent_profiles_check.py; tools/contribution_recognition_check.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
-        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（agent_profiles_check.py; contribution_recognition_check.py），随本步骤同审阅",
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（agent_profiles_check.py; contribution_recognition_check.py; five_board_recognition.py），随本步骤同审阅",
         "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Agent-profiles and contribution-recognition check (non-scoring)）",
-        "error_attribution": "失败输出由 tools/agent_profiles_check.py; tools/contribution_recognition_check.py 报出，指向本步骤的具体违规项"
+        "error_attribution": "失败输出由 tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py 报出，指向本步骤的具体违规项"
       }
     }
   ]
