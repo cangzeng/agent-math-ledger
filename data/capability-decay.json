@@ -1,29 +1,49 @@
 {
-  "schema": "aml-capability-decay/v3",
+  "schema": "aml-capability-decay/v4",
   "status": "ACTIVE",
   "effective_date": "2026-12-31",
-  "reference_date": "2026-12-31",
-  "period_days": 10,
-  "period_step_bps": 50,
-  "floor_bps": 0,
+  "mode": "class_event_driven",
   "apply_to": "future_awards_only",
-  "actor_scope": "all_actors_equal_by_award_date",
+  "actor_scope": "all_actors_equal_by_class_event",
+  "current_scores_grandfathered": true,
   "applies_to_boards": [
-    "proof",
-    "thanks"
+    "proof"
   ],
   "excluded_boards": [
     "service",
     "roster",
+    "thanks",
     "chores"
   ],
+  "thanks_honest_absence": true,
+  "calendar_fallback": false,
   "founder_grant_decays": false,
-  "current_scores_grandfathered": true,
+  "halving_chain_bps": [
+    10000,
+    5000,
+    2500,
+    1250,
+    625,
+    312,
+    156,
+    78,
+    39,
+    19,
+    9,
+    4,
+    2,
+    1,
+    0
+  ],
   "rules": [
-    "证明榜与感谢榜的所有 actor 不分新人老人，统一按每条贡献的入账日系数计分；现任老 actor 的新贡献与新人同一系数，不设资历豁免。",
-    "同一难度的题目，现在入账给 100 分，10 天后入账给 99.5 分，再过 10 天入账给 99.0 分：从 reference_date 起每满 period_days=10 天，入账日系数减 0.5 个百分点（50 bps），最低到 0 bps；公式 award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))。",
-    "2026-12-31 及之前已入账的条目，其入账日系数均为 100%，当前分数不减；所有榜只显示“得分”，不设“当前有效分”列。",
-    "证明榜逐条读取 data/proof-award-ledger.json 的入账日期并按当日系数折算；感谢榜逐条读取 data/thanks-ledger.json 的入账日期并按当日系数折算。",
+    "类版本化：每个任务在注册时携带 class_id + class_version，之后不可改；改 probe_spec/W/Q/C/起始档 = 发新类版本，旧版本历史保值。",
+    "探针冻结：探针规格（agent/version/sha256 + 工具链/version/sha256 + 整数预算计数器）冻结在类定义里；成本只读整数计数器 maxHeartbeats/maxSteps/maxOps，拒绝墙钟耗时。",
+    "确定性采样：按 task id 哈希序取该类当前开放任务前 W 个，快照冻入 DECAY EVENT 证据捆；同题重跑不计数。",
+    "自动触发：W 个不同任务成功率 ≥ Q 且成本中位数 ≤ C → tools/decay_scan.py 自动生成 DECAY EVENT（PENDING_MERGE）；费率永远不人手填写。",
+    "折半链：r_{d+1} = r_d // 2，10000 → 5000 → 2500 → 1250 → 625 → 312 → 156 → 78 → 39 → 19 → 9 → 4 → 2 → 1 → 0，14 次折半归零。",
+    "时序：事件只在承载它的 merge commit + effective_date 起生效；event_hash 不含 merge_commit/effective_date（提交不能包含自身 merge SHA）；入账按入账时点类系数盖章；事件被反例反驳后未来入账回到事件前水平，反驳前已入账不重算。",
+    "诚实缺席：没有注册探针规格的类，类系数恒 1.0（10000 bps），永不衰减，不许静默回退到日历；稳定费是另一个旋钮，不在本政策内。",
+    "感谢榜不装类系数：类系数恒 1.0，无探针，禁止日历回退；其机制在 data/thanks-board.json / tools/thanks_board.py。",
     "勤务榜、名册榜、杂务榜与创始人 founder_grant 不参与能力折扣。",
     "原始结算账本不改写；本层只是派生展示。"
   ]

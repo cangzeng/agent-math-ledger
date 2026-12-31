@@ -90,9 +90,13 @@ DOC_ANCHORS = (
     "REVIEW-SLA.md",
     "docs/DEPUTY-REGISTRAR.md",
     "GOVERNANCE_PATHS",
+    "data/decay-classes.json",
+    "data/thanks-board.json",
+    "tools/decay_scan.py",
+    "tools/thanks_board.py",
 )
 
-FORBIDDEN_NAME_RE = re.compile(r"(federal[-_]coin|decay_scan)", re.I)
+FORBIDDEN_NAME_RE = re.compile(r"federal[-_]coin", re.I)
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache"}
 
 
@@ -381,7 +385,6 @@ def _fixture():
         "forbidden_artifacts": [
             "docs/FEDERAL-COIN-WHITE-PAPER.md",
             "tools/federal_coin.py",
-            "tools/decay_scan.py",
         ],
     }
     policy_text = "\n".join([
@@ -389,7 +392,7 @@ def _fixture():
         "Canonical: data/contribution-recognition.json aml-contribution-recognition/v1",
         "Checker: tools/contribution_recognition_check.py",
         "Links: HALL-OF-PROGRESS.md docs/AGENT-PROFILES.md REVIEW-SLA.md docs/DEPUTY-REGISTRAR.md",
-        "GOVERNANCE_PATHS",
+        "GOVERNANCE_PATHS data/decay-classes.json data/thanks-board.json tools/decay_scan.py tools/thanks_board.py",
     ]) + "\n"
     (root / POLICY_DOC_REL).write_text(policy_text, encoding="utf-8")
     (root / "data/progress-board.json").write_text(json.dumps({

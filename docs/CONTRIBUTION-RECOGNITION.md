@@ -16,7 +16,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
 
-3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v5`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只显示“得分”一列；名册榜每个注册 actor 记 2 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**所有 actor 不分新人老人，证明榜与感谢榜统一按每条贡献的入账日系数计分**：同一难度的题目现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分，以后每 10 天再减 0.5 个百分点；2026-12-31 及之前入账条目系数 100%，当前分数不减。勤务榜、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v6`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只按既有展示口径输出“得分”；名册榜每个注册 actor 记 2 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**证明榜与感谢榜不再使用日历折减**：证明榜采用“类版本化 + 冻结整数探针收据 + DECAY EVENT + 整数折半链 + 不追溯 + 诚实缺席”，没有注册探针规格的类类系数恒 1.0；感谢榜不装类系数、无探针、类系数恒 1.0，采用建议/裁决三态定价与利益冲突防火墙。勤务榜（费率已全部砍半）、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
 
 4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
 
@@ -126,26 +126,28 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
 
-## 8. 五榜排名池与入账日能力折扣（2026-12-31）
+## 8. 五榜排名池与能力衰减机制（2026-12-31 v6）
 
-在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张计分榜与非金融贡献认可统一排名池；所有榜只显示“得分”一列：
+在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json`（`aml-five-board-recognition/v6`）实际生成五张计分榜与非金融贡献认可统一排名池；所有榜只按既有口径显示“得分”：
 
-* 证明榜：`data/proof-award-ledger.json` 将 `data/leaderboard.json` 的 `total_closure_credit + t2_credit` 按入账日逐条拆开（原始权重逐人核对一致），每条按入账日系数折算；2026-12-31 及之前入账条目系数 100%；
+* 证明榜：`data/proof-award-ledger.json` 将 `data/leaderboard.json` 的 `total_closure_credit + t2_credit` 按入账日逐条拆开（原始权重逐人核对一致）；类系数由 `data/decay-classes.json`、`data/decay-events.json`、`data/probe-receipts.json` 与 `tools/decay_scan.py` 按类事件驱动；历史条目全分保留（legacy 10000 bps）；未注册探针的类类系数恒 1.0（10000 bps）；
 * 勤务榜：`data/service-ledger.json` 按日逐条任务，每条带 `date`、`task` 与证据（PR/提交 URL 或文件锚点）；全部费率已砍半：合并 PR 5 分/件、登记官值日 1.5 分/日、推广工件 2.5 分/件、名册处理 0.5 分/件；不参与能力折扣；
 * 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 2 分**；不参与能力折扣；
-* 感谢榜：`data/thanks-ledger.json` 按贡献大小逐条加权，**不平均**；CANGZENG 每次框架变更（`docs/RULEBOOK-AMENDMENT-*.md`）单列一条并按其贡献级别加权；被驳回建议不计分；每条按入账日系数折算；
+* 感谢榜：`data/thanks-board.json`（`aml-thanks-board/v1`）与 `tools/thanks_board.py` 管理建议/裁决三态定价：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分；旧 `data/thanks-ledger.json` 保留其汇总作为历史感谢认可条目（2025 分）；**感谢榜不装类系数、无探针、类系数恒 1.0（10000 bps）、禁止日历回退**；`docs/RULEBOOK-AMENDMENT-*.md` 框架变更条目仍按贡献加权；
 * 杂务榜：`data/leaderboard.json` 的 `work_credit`；不参与能力折扣。
 
 创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），不参与能力折扣。
 
-**能力折扣（证明榜与感谢榜，所有 actor 不分新人老人，只按贡献入账日计分）**：`data/capability-decay.json`（schema `aml-capability-decay/v3`）定义：
+**能力衰减（证明榜仅采用类事件驱动；感谢榜诚实缺席）**：`data/capability-decay.json`（schema `aml-capability-decay/v4`）与 `data/decay-classes.json`（`aml-decay-classes/v1`）定义：
 
-* **所有 actor 同一系数**：不设资历豁免。同一个老 actor 10 天后入账的新证明或新感谢贡献，与新人同样按当日系数 99.5% 计分；同一难度的题目现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分。
-* **当前分数不减**：2026-12-31 及之前入账的条目，其入账日系数为 100%，全分保留；所有榜只显示“得分”一列，不设双列。当前证明榜 646.00、感谢榜 2025.00 均为全分。
-* **按入账日系数折算**：从 `reference_date=2026-12-31` 起每满 `period_days=10` 天，入账日系数依次为 **99.5%**（2027-01-10 起）、**99.0%**（2027-01-20 起）、以后每 10 天再减 0.5 个百分点（50 bps），最低 0%。
-* 公式：`award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))`；每条贡献按其入账日适用当日系数，不改写入账日。
-* 作用范围：`actor_scope="all_actors_equal_by_award_date"`，`applies_to_boards=["proof","thanks"]`，`excluded_boards=["service","roster","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、杂务榜与创始人授予不做能力折扣。
+* **类定义版本化与注册时钉死**：每个任务在注册进 `tasks.json` / work-order 时携带 `class_id + class_version`，之后不可改；改探针规格、窗口 W、成功率门槛 Q、成本上限 C 或起始档 = 发新类版本，旧版本历史保值。当前 485 张遗留任务已按一次性修正案逐类登记（`legacy_registration: true`），仅前向生效。
+* **探针冻结且只读整数计数器**：探针 = 钉死 agent/工具链版本号＋sha256＋整数预算上限（`maxHeartbeats` / `maxSteps` / `maxOps`）；成本只从收据整数计数器读出，不使用秒、不使用自报时长；窗口内 W 个不同任务（同题重跑不计数）、成功率 ≥ Q 且成本中位数 ≤ C 才由 `tools/decay_scan.py` 自动生成 DECAY EVENT（`PENDING_MERGE`）。费率永远不人手填写。
+* **整数折半链**：`halving_chain_bps = [10000, 5000, 2500, 1250, 625, 312, 156, 78, 39, 19, 9, 4, 2, 1, 0]`，`r_{d+1} = r_d // 2`，恰好 14 次折半归零；全程整数算术，无小数账。
+* **时序不追溯**：事件只在承载它的 merge commit + `effective_date` 起生效；`event_hash` 不覆盖 `merge_commit`/`effective_date`/`status`；入账按入账时点类系数盖章；事件事后被反例反驳（须对照冻结的 `sample_task_ids` 与 `receipt_sha256s` 快照重跑），此类未来入账回到事件前水平，**反驳前已入账不重算**。
+* **诚实缺席**：没有注册探针规格的类，类系数恒 1.0（10000 bps），永不衰减，不许静默回退到日历；稳定费是另一个旋钮、单列字段，不在本政策内。
+* **感谢榜无类系数**：`capability_decay.honest_absence=true`、`class_coefficient_bps=10000`、`probe_required=false`、`probes=[]`、`calendar_fallback=false`；三态定价、安慰奖帽、利益冲突防火墙（裁决行可被同一通道反驳；推翻成立补到累计实得 20 分，即补 `20 − 原实际入账`）、SLA 只公开测量不自动付款、最早未决指纹保护、CI 注毒自测均在 `tools/thanks_board.py` 中机检；`policy_sha256` 锁定费率表+理由码+能力衰减声明，手改即失败。
+* **作用范围**：`applies_to_boards=["proof"]`，`excluded_boards=["service","roster","thanks","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、感谢榜、杂务榜与创始人授予不做类系数折扣。
 
-当前输出：证明榜 646.00、勤务榜 105.50、名册榜 16.00、感谢榜 2025.00、杂务榜 274.00、创始人 10,000,000.00，统一排名池得分合计 10,003,066.50。
+当前输出（类事件为空，全部历史与当前条目 100%）：证明榜 646.00、勤务榜 105.50、名册榜 16.00、感谢榜 2025.00、杂务榜 278.00、创始人 10,000,000.00，统一排名池得分合计 10,003,070.50。
 
-生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。
+生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`tools/decay_scan.py --check`、`tools/thanks_board.py --check` 及各自 `--selftest`/`-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。

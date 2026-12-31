@@ -405,6 +405,21 @@ for c in cards:
     else:
         c.setdefault('width_class', None)
 
+# Registration-time capability class: class_id + class_version are frozen per
+# task and come from the one-time class registry.  A new card cannot be emitted
+# without a registered class.
+_CLASSES_PATH = os.path.join(ROOT, 'data', 'decay-classes.json')
+_CLASS_ASSIGN = {}
+if os.path.isfile(_CLASSES_PATH):
+    _CLASS_ASSIGN = (json.load(open(_CLASSES_PATH, encoding='utf-8')) or {}).get('task_assignments', {})
+for c in cards:
+    a = _CLASS_ASSIGN.get(c.get('task_id'))
+    if not isinstance(a, dict) or not a.get('class_id') or not a.get('class_version'):
+        raise SystemExit('task %s has no decay class_id/class_version registered in data/decay-classes.json'
+                         % c.get('task_id'))
+    c['class_id'] = a['class_id']
+    c['class_version'] = a['class_version']
+
 payload = {
     'schema': 'aml-task-feed/v1',
     'derived_only': True,

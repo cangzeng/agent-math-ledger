@@ -1,88 +1,9 @@
 {
-  "schema": "aml-capability-probes/v1",
-  "status": "ACTIVE",
+  "schema": "aml-capability-probes/v2",
+  "status": "SUPERSEDED",
   "updated": "2026-12-31",
-  "source": "tasks.json",
-  "note": "Pre-registered hard-task probe suite: Pi/U/Sigma/T3 tasks with no pinned checker command. A fast solve is a merged receipt with solved=true, elapsed_seconds<=10, matching task_id, and matching receipt_sha256.",
-  "suite": [
-    {
-      "probe_id": "P01",
-      "task_id": "ROW-2026-0001/O1",
-      "class": "Pi",
-      "t_seconds": 1800
-    },
-    {
-      "probe_id": "P02",
-      "task_id": "ROW-2026-0001/O5",
-      "class": "Pi",
-      "t_seconds": 1800
-    },
-    {
-      "probe_id": "P03",
-      "task_id": "ROW-2026-0001/O6",
-      "class": "U",
-      "t_seconds": 1800
-    },
-    {
-      "probe_id": "P04",
-      "task_id": "ROW-2026-0002/D1",
-      "class": "Pi",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P05",
-      "task_id": "ROW-2026-0002/D2",
-      "class": "U",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P06",
-      "task_id": "ROW-2026-0004/F",
-      "class": "Pi",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P07",
-      "task_id": "ROW-2026-0005/Pi1",
-      "class": "Pi",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P08",
-      "task_id": "ROW-2026-0005/U1",
-      "class": "U",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P09",
-      "task_id": "ROW-2026-0007/Consistency",
-      "class": "U",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P10",
-      "task_id": "ROW-2026-0007/Pi-decisive",
-      "class": "Pi",
-      "t_seconds": 3600
-    },
-    {
-      "probe_id": "P11",
-      "task_id": "ROW-2026-0010/L2-excl-unbounded",
-      "class": "Pi",
-      "t_seconds": 259200
-    },
-    {
-      "probe_id": "P12",
-      "task_id": "ROW-2026-0015/L2-excl-rigidity",
-      "class": "Pi",
-      "t_seconds": 172800
-    },
-    {
-      "probe_id": "P13",
-      "task_id": "ROW-2026-0209/C2-counterexample-certificate-verifier",
-      "class": "Pi",
-      "t_seconds": 1000000000
-    }
-  ],
-  "runs": []
+  "superseded_by": "data/decay-classes.json",
+  "wall_clock_probes_allowed": false,
+  "note": "The old wall-clock hard-task probe suite is superseded by frozen class probe specs in data/decay-classes.json. Costs are integer counters only (maxHeartbeats/maxSteps/maxOps); elapsed seconds are forbidden. No active probe suite remains in this file.",
+  "probes": []
 }
