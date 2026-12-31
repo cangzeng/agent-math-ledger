@@ -7,12 +7,14 @@
   "clock_half_life_days": 7,
   "applies_to_boards": [
     "proof",
+    "thanks"
+  ],
+  "excluded_boards": [
     "service",
     "roster",
-    "thanks",
     "chores"
   ],
-  "excluded_boards": [],
+  "founder_grant_decays": false,
   "fast_solve_seconds": 10,
   "epoch_metric": "distinct_hard_probe_ids_fast_solved",
   "decay_table_bps": [
@@ -74,10 +76,11 @@
     }
   ],
   "rules": [
-    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，所有五张计分榜得分乘 0.5；不依赖收据流，不会饿死。",
-    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，积分再乘 0.5；第 13 个不同探针解出时全部计分归零。",
-    "五张榜（证明、勤务、名册、感谢、杂务）全部计分并全部适用统一衰减；创始人单列非金融认可授予同样乘同一系数。",
-    "有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100；decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)。",
+    "适用范围只有证明榜与感谢榜：这两张榜衡量的是难度/智力贡献，算力与 AI 变强会让既有难题与贡献贬值，因此适用能力衰减。",
+    "能力时钟：从 clock_reference_date 到 as_of_date，每满 clock_half_life_days 天，证明榜与感谢榜得分乘 0.5；不依赖收据流，不会饿死。",
+    "探针加速：预注册的 13 个非平凡硬题探针中，每个不同探针在 10 秒内被标准求解器解出且回执哈希匹配，证明榜与感谢榜得分再乘 0.5；第 13 个不同探针解出时这两榜计分归零。",
+    "勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，不随算力或 AI 变强而贬值；创始人单列非金融认可授予 founder_grant 同样不衰减。",
+    "有效分 = floor(基础分×100 × 该榜适用系数 / 10000) / 100；证明榜与感谢榜的系数为 decay_factor_bps = floor(时钟系数 × 探针系数 / 10000)，其余榜与 founder_grant 的系数恒为 10000。",
     "原始结算账本不改写；本层只是派生展示。"
   ]
 }

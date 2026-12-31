@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build and verify the five-board recognition layer (v2).
+"""Build and verify the five-board recognition layer (v3).
 
 All five boards are scored: proof, service, roster, thanks, chores.
-The uniform capability decay combines:
+The capability decay applies ONLY to the proof and thanks boards:
   * a calendar capability clock (fixed half-life, never starved by receipts), and
   * a pre-registered hard-task probe factor (<=10 seconds solved receipts).
-A founder non-financial recognition grant is carried as a separate ranking-pool
-column and decays with the same factor. No coin/equity/transferable value exists.
+Service, roster, chores and the founder non-financial recognition grant do not
+decay. No coin/equity/transferable value exists.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
-SCHEMA = "aml-five-board-recognition/v2"
+SCHEMA = "aml-five-board-recognition/v3"
 DECAY_SCHEMA = "aml-capability-decay/v1"
 PROBES_SCHEMA = "aml-capability-probes/v1"
 DECAY_REL = "data/capability-decay.json"
@@ -39,6 +39,8 @@ OUTPUT_DOC_REL = "FIVE-BOARD-RECOGNITION.md"
 
 SCORED_BOARDS = ("proof", "service", "roster", "thanks", "chores")
 ALL_BOARDS = SCORED_BOARDS
+DECAYED_BOARDS = ("proof", "thanks")
+NOT_DECAYED_BOARDS = ("service", "roster", "chores")
 BOARD_TITLES = {
     "proof": "证明榜",
     "service": "勤务榜",
@@ -129,10 +131,12 @@ def validate_decay(decay: Any) -> list[dict[str, int]]:
     half = decay.get("clock_half_life_days")
     if isinstance(half, bool) or not isinstance(half, int) or half <= 0:
         fail("clock_half_life_days must be positive integer")
-    if decay.get("applies_to_boards") != list(ALL_BOARDS):
-        fail("decay must apply to all five scored boards")
-    if decay.get("excluded_boards") != []:
-        fail("no board may be excluded from decay")
+    if decay.get("applies_to_boards") != list(DECAYED_BOARDS):
+        fail("decay must apply only to proof and thanks boards")
+    if decay.get("excluded_boards") != list(NOT_DECAYED_BOARDS):
+        fail("decay must exclude service, roster, chores boards")
+    if decay.get("founder_grant_decays") is not False:
+        fail("founder grant must not decay")
     if decay.get("epoch_metric") != "distinct_hard_probe_ids_fast_solved":
         fail("bad epoch metric")
     fast = decay.get("fast_solve_seconds")
@@ -546,24 +550,24 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
 
     boards: dict[str, Any] = {}
     boards["proof"] = make_scored(
-        "proof", proof_raw, "leaderboard total_closure_credit + t2_credit", factor_bps
+        "proof", proof_raw, "leaderboard total_closure_credit + t2_credit；适用能力衰减", factor_bps
     )
     boards["service"] = make_scored(
         "service",
         {a: {"base_cents": v["base_cents"], "components": v["components"], "entry_ids": v["entry_ids"]} for a, v in service_by_actor.items()},
-        "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）",
-        factor_bps,
+        "data/service-ledger.json 按日逐条任务（合并 PR 10/件、值日 3/日、推广 5/件、名册处理 1/件）；不参与能力衰减",
+        10000,
     )
     boards["thanks"] = make_scored(
         "thanks",
         {a: {"base_cents": v["base_cents"], "components": v["components"], "entry_ids": v["entry_ids"]} for a, v in thanks_by_actor.items()},
-        "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分",
+        "data/thanks-ledger.json 按贡献大小逐条加权（含 cangzeng 每次框架变更），被驳回建议 0 分；适用能力衰减",
         factor_bps,
     )
     boards["chores"] = make_scored(
-        "chores", chores_raw, "leaderboard work_credit from global completion ledger", factor_bps
+        "chores", chores_raw, "leaderboard work_credit from global completion ledger；不参与能力衰减", 10000
     )
-    roster_raw = load_roster(root, lb_actors, factor_bps)
+    roster_raw = load_roster(root, lb_actors, 10000)
     roster_map = {
         e["actor"]: {
             "base_cents": e["base_cents"],
@@ -576,7 +580,7 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
         for e in roster_raw
     }
     boards["roster"] = make_scored(
-        "roster", roster_map, "每个注册 actor 2 分（基础分）；注册即计分，同样受统一能力衰减", factor_bps
+        "roster", roster_map, "每个注册 actor 2 分（基础分）；不参与能力衰减", 10000
     )
 
     daily: dict[str, dict[str, dict[str, Any]]] = {}
@@ -591,7 +595,7 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
     daily_list = []
     for day in sorted(daily, reverse=True):
         for actor, a in sorted(daily[day].items(), key=lambda kv: (-kv[1]["base_cents"], kv[0])):
-            eff_c = a["base_cents"] * factor_bps // 10000
+            eff_c = a["base_cents"]  # service board does not decay
             daily_list.append(
                 {
                     "date": day,
@@ -606,14 +610,14 @@ def build_boards(root: Path, factor_bps: int, as_of_date: str) -> tuple[dict[str
     boards["service"]["tasks"] = service_entries
     boards["thanks"]["tasks"] = thanks_entries
 
-    founder_eff_c = FOUNDER_BASE_CENTS * factor_bps // 10000
+    founder_eff_c = FOUNDER_BASE_CENTS  # founder grant does not decay
     founder_grant = {
         "actor": FOUNDER_ACTOR,
         "title": "创始人非金融认可授予",
         "base_points": points(FOUNDER_BASE_CENTS),
         "effective_points": points(founder_eff_c),
-        "decay_factor_bps": factor_bps,
-        "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额，同样受统一衰减。",
+        "decay_factor_bps": 10000,
+        "basis": "2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额；能力衰减只适用于证明榜与感谢榜，founder_grant 不衰减。",
     }
     pool_map: dict[str, dict[str, Any]] = {}
     for board in ALL_BOARDS:
@@ -691,7 +695,7 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     boards = obj["boards"]
     pool = obj["ranking_pool"]
     fg = obj["founder_grant"]
-    lines.append("# 五榜与非金融贡献认可排名池（v2）")
+    lines.append("# 五榜与非金融贡献认可排名池（v3）")
     lines.append("")
     lines.append("- 状态：ACTIVE（2026-12-31）")
     lines.append("- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造")
@@ -699,8 +703,12 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     lines.append(f"- 账本口径日期：`{obj['as_of']}`；能力评估日：`{cap['as_of_date']}`")
     lines.append("- 生成与校验：`tools/five_board_recognition.py --write` / `--check`")
     lines.append("")
-    lines.append("## 当前能力衰减（已经实际生效）")
+    lines.append("## 当前能力衰减（只作用于证明榜与感谢榜）")
     lines.append("")
+    lines.append(
+        "- 适用范围：**只有证明榜与感谢榜**适用能力衰减；勤务榜、名册榜、杂务榜按工作量/注册/杂务计分，"
+        "不随算力或 AI 变强而贬值；创始人 `founder_grant` 也不衰减。"
+    )
     lines.append(
         f"- 能力时钟：自 `{cap['clock_reference_date']}` 到 `{cap['as_of_date']}` 已过 "
         f"**{cap['clock_elapsed_days']} 天**，每 `{cap['clock_half_life_days']}` 天折半，"
@@ -711,11 +719,12 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
         f"在 **{cap['fast_solve_seconds']:.0f} 秒内**解出，探针系数 `probe_factor_bps={cap['probe_factor_bps']}`。"
     )
     lines.append(
-        f"- 统一系数：`decay_factor_bps = floor({cap['clock_factor_bps']} × {cap['probe_factor_bps']} / 10000) = "
-        f"**{cap['decay_factor_bps']}**`；五张榜、创始人授予与统一排名池全部乘以该系数。"
+        f"- 证明榜/感谢榜系数：`decay_factor_bps = floor({cap['clock_factor_bps']} × {cap['probe_factor_bps']} / 10000) = "
+        f"**{cap['decay_factor_bps']}**`；其余三榜与 founder_grant 的系数恒为 **10000**。"
     )
     lines.append(
-        "- 公式：`有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；基础分和原始结算账本不改写。"
+        "- 公式：证明榜/感谢榜 `有效分 = floor(基础分×100 × decay_factor_bps / 10000) / 100`；"
+        "勤务榜/名册榜/杂务榜/创始人授予 `有效分 = 基础分`；基础分和原始结算账本不改写。"
     )
     lines.append("")
     lines.append("| 已10秒内解出的不同硬题探针数 | 探针系数(bps) |")
@@ -724,18 +733,19 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
         lines.append(f"| {row['min_fast_solves']} | {row['factor_bps']} |")
     lines.append("")
     lines.append(
-        "时钟折半是保底衰减：即使无人提交探针回执，分数也会随时间自动缩小；任何不同硬题探针若在 10 秒内"
-        "被标准求解器解出且回执哈希匹配，再额外折半。两者独立，不会因收据流枯竭而卡住。"
+        "时钟折半是证明榜/感谢榜的保底衰减：即使无人提交探针回执，这两榜分数也会随时间自动缩小；"
+        "任何不同硬题探针若在 10 秒内被标准求解器解出且回执哈希匹配，这两榜再额外折半。"
+        "勤务榜、名册榜、杂务榜与 founder_grant 不受影响。"
     )
     lines.append("")
     lines.append("## 五榜总览")
     lines.append("")
-    lines.append("| 榜 | 计分 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |")
-    lines.append("|---|---|---|---:|---:|---:|")
+    lines.append("| 榜 | 计分 | 适用衰减 | 口径 | 上榜人数 | 基础分合计 | 当前有效分合计 |")
+    lines.append("|---|---|---|---|---:|---:|---:|")
     for b in ALL_BOARDS:
         bd = boards[b]
         lines.append(
-            f"| {bd['title']} | 是 | {bd['basis']} | {bd['totals']['actors']} | "
+            f"| {bd['title']} | 是 | {'是' if b in DECAYED_BOARDS else '否'} | {bd['basis']} | {bd['totals']['actors']} | "
             f"{bd['totals']['base_points']:.2f} | {bd['totals']['effective_points']:.2f} |"
         )
     lines.append("")
@@ -806,12 +816,14 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         f"- actor：`{fg['actor']}`；基础分 **{fg['base_points']:.2f}**；当前有效分 **{fg['effective_points']:.2f}**"
-        f"（系数 {fg['decay_factor_bps']} bps）。{fg['basis']}"
+        f"（不衰减，系数 {fg['decay_factor_bps']} bps）。{fg['basis']}"
     )
     lines.append("")
     lines.append("## 非金融贡献认可统一排名池")
     lines.append("")
     lines.append(f"口径：{pool['note']}")
+    lines.append("")
+    lines.append("说明：表中证明榜/感谢榜列为衰减后的有效分；勤务榜/名册榜/杂务榜与创始人授予列为不衰减的有效分。")
     lines.append("")
     lines.append("| 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 基础合计 | 当前有效合计 |")
     lines.append("|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|")
@@ -833,9 +845,9 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     lines.append("## 边界")
     lines.append("")
     lines.append("- 非金融：不是币、不是股权、不是可转让余额；没有价格、总量、储备池、铸造、兑换或继承。")
-    lines.append("- 五榜全部计分并全部统一衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。")
+    lines.append("- 五榜全部计分；**只有证明榜与感谢榜适用能力衰减**；勤务榜、名册榜、杂务榜不衰减；名册每个注册 2 分；感谢榜按贡献大小加权，cangzeng 每份框架修正案单列计入。")
     lines.append("- 勤务榜按具体日期和具体任务逐条登记；每条都必须有证据 URL 或文件锚点，不再使用固定人员合计。")
-    lines.append("- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，同样受统一衰减。")
+    lines.append("- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，不参与能力衰减。")
     lines.append("- 本层为 `derived_only` 展示层；原始榜单、行数据和历史信用不被本层改写。")
     lines.append("")
     return "\n".join(lines)
@@ -893,8 +905,9 @@ def build(root: Path) -> tuple[dict[str, Any], str]:
             "fast_solve_seconds": decay["fast_solve_seconds"],
             "probe_factor_bps": probe_factor,
             "decay_factor_bps": factor_bps,
-            "applies_to_boards": list(ALL_BOARDS),
-            "excluded_boards": [],
+            "applies_to_boards": list(DECAYED_BOARDS),
+            "excluded_boards": list(NOT_DECAYED_BOARDS),
+            "founder_grant_decays": False,
         },
         "founder_grant": founder_grant,
         "boards": boards,
@@ -947,8 +960,10 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
     factor = clock["clock_factor_bps"] * probe_factor // 10000
     if cap.get("decay_factor_bps") != factor:
         fail("combined factor mismatch")
-    if cap.get("applies_to_boards") != list(ALL_BOARDS) or cap.get("excluded_boards") != []:
-        fail("all five boards must be decayed")
+    if cap.get("applies_to_boards") != list(DECAYED_BOARDS) or cap.get("excluded_boards") != list(NOT_DECAYED_BOARDS):
+        fail("decay scope must be proof and thanks only")
+    if cap.get("founder_grant_decays") is not False:
+        fail("founder grant must not decay")
     boards = obj.get("boards")
     if not isinstance(boards, dict) or set(boards) != set(ALL_BOARDS):
         fail("five boards missing or extra")
@@ -964,10 +979,11 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
             for i in range(len(entries) - 1)
         ):
             fail(f"{b} effective points not non-increasing by rank")
+        board_factor = factor if b in DECAYED_BOARDS else 10000
         for e in entries:
-            if e.get("decay_factor_bps") != factor:
+            if e.get("decay_factor_bps") != board_factor:
                 fail(f"{b} entry {e.get('actor')} decay factor mismatch")
-            if cents(e["effective_points"], "eff") != cents(e["base_points"], "base") * factor // 10000:
+            if cents(e["effective_points"], "eff") != cents(e["base_points"], "base") * board_factor // 10000:
                 fail(f"{b} entry {e.get('actor')} effective math mismatch")
         if cents(bd["totals"]["base_points"], "base total") != sum(cents(e["base_points"], "base") for e in entries):
             fail(f"{b} base total mismatch")
@@ -983,8 +999,8 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
         fail("founder_grant missing")
     if cents(fg["base_points"], "founder base") != FOUNDER_BASE_CENTS:
         fail("founder_grant base must be 10,000,000")
-    if cents(fg["effective_points"], "founder eff") != FOUNDER_BASE_CENTS * factor // 10000:
-        fail("founder_grant effective math mismatch")
+    if fg.get("decay_factor_bps") != 10000 or cents(fg["effective_points"], "founder eff") != FOUNDER_BASE_CENTS:
+        fail("founder_grant must not decay")
     pool = obj.get("ranking_pool")
     if not isinstance(pool, dict) or pool.get("scored") is not True:
         fail("ranking_pool missing")
@@ -1010,6 +1026,8 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
         if e["actor"] == FOUNDER_ACTOR:
             if cents(f["base_points"], "founder") != FOUNDER_BASE_CENTS:
                 fail("founder grant missing from pool")
+            if cents(f["effective_points"], "founder") != FOUNDER_BASE_CENTS:
+                fail("founder grant must not decay in pool")
         elif cents(f["base_points"], "founder") != 0:
             fail("only founder may have founder_grant")
         total_base += base_sum
@@ -1032,6 +1050,7 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any], probes: dict[str
 def summary(obj: dict[str, Any]) -> str:
     cap = obj["capability"]
     parts = [
+        "decay_scope=proof,thanks",
         f"clock={cap['clock_factor_bps']}",
         f"probe_epoch={cap['probe_epoch']}",
         f"probe={cap['probe_factor_bps']}",
@@ -1132,7 +1151,8 @@ def run_selftest() -> None:
         decay = {
             "schema": DECAY_SCHEMA, "status": "ACTIVE", "effective_date": "2026-01-01",
             "as_of_date": "2026-01-01", "clock_reference_date": "2026-01-01", "clock_half_life_days": 7,
-            "applies_to_boards": list(ALL_BOARDS), "excluded_boards": [],
+            "applies_to_boards": list(DECAYED_BOARDS), "excluded_boards": list(NOT_DECAYED_BOARDS),
+            "founder_grant_decays": False,
             "fast_solve_seconds": 10, "epoch_metric": "distinct_hard_probe_ids_fast_solved",
             "decay_table_bps": [
                 {"min_fast_solves": 0, "factor_bps": 10000},
@@ -1181,10 +1201,13 @@ def run_selftest() -> None:
         capc = obj_clock["capability"]
         assert capc["clock_elapsed_days"] == 7 and capc["clock_halvings"] == 1
         assert capc["clock_factor_bps"] == 5000 and capc["decay_factor_bps"] == 5000
-        for b in ALL_BOARDS:
+        for b in DECAYED_BOARDS:
             assert abs(obj_clock["boards"][b]["totals"]["effective_points"] - round(base_totals[b] * 0.5, 2)) < 1e-9
-        assert obj_clock["founder_grant"]["effective_points"] == 5000000.0
-        assert all(e["effective_points"] == 1.0 for e in obj_clock["boards"]["roster"]["entries"])
+        for b in NOT_DECAYED_BOARDS:
+            assert obj_clock["boards"][b]["totals"]["effective_points"] == base_totals[b]
+        assert obj_clock["founder_grant"]["effective_points"] == 10000000.0
+        assert all(e["effective_points"] == 2.0 for e in obj_clock["boards"]["roster"]["entries"])
+        assert obj_clock["ranking_pool"]["totals"]["effective_points"] == 10000147.0
 
         def add_run(rid: str, pid: str, elapsed: float, solved: bool = True) -> None:
             tid = "T-H1" if pid == "P01" else "T-H2"
@@ -1202,9 +1225,12 @@ def run_selftest() -> None:
         assert obj_p["capability"]["probe_epoch"] == 1
         assert obj_p["capability"]["probe_factor_bps"] == 5000
         assert obj_p["capability"]["decay_factor_bps"] == 2500
-        for b in ALL_BOARDS:
+        for b in DECAYED_BOARDS:
             assert abs(obj_p["boards"][b]["totals"]["effective_points"] - round(base_totals[b] * 0.25, 2)) < 1e-9
-        assert obj_p["founder_grant"]["effective_points"] == 2500000.0
+        for b in NOT_DECAYED_BOARDS:
+            assert obj_p["boards"][b]["totals"]["effective_points"] == base_totals[b]
+        assert obj_p["founder_grant"]["effective_points"] == 10000000.0
+        assert obj_p["ranking_pool"]["totals"]["effective_points"] == 10000107.0
 
         add_run("r2", "P01", 11)
         add_run("r3", "P01", 2)
@@ -1216,11 +1242,14 @@ def run_selftest() -> None:
         assert obj2["capability"]["probe_epoch"] == 2
         assert obj2["capability"]["probe_factor_bps"] == 0
         assert obj2["capability"]["decay_factor_bps"] == 0
-        for b in ALL_BOARDS:
+        for b in DECAYED_BOARDS:
             assert obj2["boards"][b]["totals"]["effective_points"] == 0.0
             assert all(e["effective_points"] == 0.0 for e in obj2["boards"][b]["entries"])
-        assert obj2["founder_grant"]["effective_points"] == 0.0
-        assert obj2["ranking_pool"]["totals"]["effective_points"] == 0.0
+        for b in NOT_DECAYED_BOARDS:
+            assert obj2["boards"][b]["totals"]["effective_points"] == base_totals[b]
+            assert all(e["effective_points"] == e["base_points"] for e in obj2["boards"][b]["entries"])
+        assert obj2["founder_grant"]["effective_points"] == 10000000.0
+        assert obj2["ranking_pool"]["totals"]["effective_points"] == 10000067.0
 
         write_outputs(root, obj0, md0)
         check_outputs(root, obj0, md0)
@@ -1245,7 +1274,7 @@ def run_selftest() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v2)")
+    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v3)")
     ap.add_argument("--root", default=".", help="repository root")
     ap.add_argument("--write", action="store_true", help="write generated data and markdown")
     ap.add_argument("--check", action="store_true", help="verify generated files match sources")
@@ -1253,7 +1282,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.selftest:
         run_selftest()
-        print("PASS five-board-recognition selftest (v2)")
+        print("PASS five-board-recognition selftest (v3)")
         return 0
     root = Path(args.root).resolve()
     try:
