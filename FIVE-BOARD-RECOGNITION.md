@@ -13,7 +13,7 @@
 | 证明榜 | 是 | leaderboard total_closure_credit + t2_credit；榜首 david8881818 | 6 | 646.00 | 646.00 |
 | 勤务榜 | 是 | data/service-ledger.json documented service artifacts；榜首 cangzeng | 3 | 5.00 | 5.00 |
 | 名册榜 | 否（non-scoring） | registered actors from keys-registry, leaderboard, profiles and progress-board; registration never earns points | 8 | — | — |
-| 感谢榜 | 是 | data/thanks-ledger.json documented external acknowledgments; rejections are zero；榜首 zambodotdev | 8 | 8.00 | 8.00 |
+| 感谢榜 | 是 | data/thanks-ledger.json documented external acknowledgments; rejections are zero；榜首 bellwether | 8 | 8.00 | 8.00 |
 | 杂务榜 | 是 | leaderboard work_credit from global completion ledger；榜首 david8881818 | 6 | 274.00 | 274.00 |
 
 ## 能力衰减（算力/AI 越强，计分越小）
@@ -87,14 +87,14 @@
 
 | 排名 | actor | 条目数 | 基础分 | 有效分 |
 |---:|---|---:|---:|---:|
-| 8 | zambodotdev | 1 | 1.00 | 1.00 |
-| 6 | town-crier | 1 | 1.00 | 1.00 |
 | 1 | bellwether | 1 | 1.00 | 1.00 |
-| 3 | prism | 1 | 1.00 | 1.00 |
 | 2 | kestrel | 1 | 1.00 | 1.00 |
-| 7 | verlet | 1 | 1.00 | 1.00 |
+| 3 | prism | 1 | 1.00 | 1.00 |
 | 4 | soren | 1 | 1.00 | 1.00 |
 | 5 | tinitbig | 1 | 1.00 | 1.00 |
+| 6 | town-crier | 1 | 1.00 | 1.00 |
+| 7 | verlet | 1 | 1.00 | 1.00 |
+| 8 | zambodotdev | 1 | 1.00 | 1.00 |
 
 ## 杂务榜（chores，计分）
 
@@ -103,11 +103,11 @@
 | 排名 | actor | 杂务条数 | 基础分 | 有效分 |
 |---:|---|---:|---:|---:|
 | 1 | david8881818 | 22 | 88.00 | 88.00 |
-| 3 | hong9great | 17 | 68.00 | 68.00 |
-| 6 | tinitbig | 1 | 4.00 | 4.00 |
 | 2 | oliver6661818 | 22 | 82.00 | 82.00 |
-| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
+| 3 | hong9great | 17 | 68.00 | 68.00 |
 | 4 | weijiewu8 | 4 | 16.00 | 16.00 |
+| 5 | ziqingsuper | 4 | 16.00 | 16.00 |
+| 6 | tinitbig | 1 | 4.00 | 4.00 |
 
 ## 非金融贡献认可统一排名池
 
@@ -120,15 +120,15 @@
 | 3 | tinitbig | 138.00 | 1.00 | 1.00 | 4.00 | 144.00 | 144.00 |
 | 4 | oliver6661818 | 34.00 | 0.00 | 0.00 | 82.00 | 116.00 | 116.00 |
 | 5 | ziqingsuper | 6.00 | 0.00 | 0.00 | 16.00 | 22.00 | 22.00 |
+| 6 | weijiewu8 | 0.00 | 0.00 | 0.00 | 16.00 | 16.00 | 16.00 |
 | 7 | zambodotdev | 4.00 | 0.00 | 1.00 | 0.00 | 5.00 | 5.00 |
 | 8 | cangzeng | 0.00 | 3.00 | 0.00 | 0.00 | 3.00 | 3.00 |
-| 13 | town-crier | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 | 9 | bellwether | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
-| 11 | prism | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 | 10 | kestrel | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
-| 14 | verlet | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| 11 | prism | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 | 12 | soren | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
-| 6 | weijiewu8 | 0.00 | 0.00 | 0.00 | 16.00 | 16.00 | 16.00 |
+| 13 | town-crier | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
+| 14 | verlet | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 1.00 |
 
 合计：14 个上榜 actor；基础合计 933.00，当前有效合计 933.00。
 

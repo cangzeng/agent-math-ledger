@@ -364,13 +364,14 @@ def load_roster(root: Path, leaderboard_actors: set[str]) -> list[dict[str, Any]
     return entries
 
 
-def rank_entries(entries: list[dict[str, Any]]) -> None:
+def rank_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     def key(e: dict[str, Any]) -> tuple[int, int, str]:
         return (-int(e["effective_cents"]), -int(e["base_cents"]), str(e["actor"]))
 
     ordered = sorted(entries, key=key)
     for i, e in enumerate(ordered, 1):
         e["rank"] = i
+    return ordered
 
 
 def externalize_entry(e: dict[str, Any], factor_bps: int, board: str) -> dict[str, Any]:
@@ -454,7 +455,7 @@ def build_boards(root: Path, factor_bps: int) -> tuple[dict[str, Any], dict[str,
                     "entry_ids": e.get("entry_ids", []),
                 }
             )
-        rank_entries(entries)
+        entries = rank_entries(entries)
         out_entries = [externalize_entry(e, factor_bps, board) for e in entries]
         base_total_c = sum(e["base_cents"] for e in entries)
         eff_total_c = sum(e["effective_cents"] for e in entries)
@@ -541,7 +542,7 @@ def build_boards(root: Path, factor_bps: int) -> tuple[dict[str, Any], dict[str,
                 },
             }
         )
-    rank_entries(pool_entries)
+    pool_entries = rank_entries(pool_entries)
     pool_out = []
     for p in pool_entries:
         pool_out.append(
@@ -804,6 +805,14 @@ def validate_output(obj: dict[str, Any]) -> None:
             eff_c = base_c * factor // 10000
             if cents(e["effective_points"], "effective_points") != eff_c:
                 fail(f"{b} entry {e.get('actor')} effective math mismatch")
+        entries = boards[b]["entries"]
+        if [e.get("rank") for e in entries] != list(range(1, len(entries) + 1)):
+            fail(f"{b} entries are not in rank order")
+        if any(
+            cents(entries[i]["effective_points"], "eff") < cents(entries[i + 1]["effective_points"], "eff")
+            for i in range(len(entries) - 1)
+        ):
+            fail(f"{b} effective points not non-increasing by rank")
         # totals must match sum
         if cents(boards[b]["totals"]["base_points"], "base total") != sum(
             cents(e["base_points"], "base") for e in boards[b]["entries"]
@@ -820,6 +829,13 @@ def validate_output(obj: dict[str, Any]) -> None:
     pool = obj.get("ranking_pool")
     if not isinstance(pool, dict) or pool.get("scored") is not True:
         fail("ranking_pool missing")
+    if [e.get("rank") for e in pool["entries"]] != list(range(1, len(pool["entries"]) + 1)):
+        fail("ranking_pool entries are not in rank order")
+    if any(
+        cents(pool["entries"][i]["effective_total"], "eff") < cents(pool["entries"][i + 1]["effective_total"], "eff")
+        for i in range(len(pool["entries"]) - 1)
+    ):
+        fail("ranking_pool effective_total not non-increasing by rank")
     for e in pool["entries"]:
         by = e["by_board"]
         base_sum = sum(cents(by[b]["base_points"], "pool base") for b in SCORED_BOARDS)
@@ -1028,6 +1044,10 @@ def run_selftest() -> None:
         assert obj0["boards"]["chores"]["totals"]["base_points"] == 40.0
         assert obj0["ranking_pool"]["totals"]["base_points"] == 153.0
         assert {e["actor"] for e in obj0["ranking_pool"]["entries"]} == {"alice", "bob", "carol"}
+        assert [e["rank"] for e in obj0["ranking_pool"]["entries"]] == [1, 2, 3]
+        for b in SCORED_BOARDS:
+            ranks = [e["rank"] for e in obj0["boards"][b]["entries"]]
+            assert ranks == list(range(1, len(ranks) + 1)), (b, ranks)
         base_totals = {
             b: obj0["boards"][b]["totals"]["base_points"] for b in SCORED_BOARDS
         }
