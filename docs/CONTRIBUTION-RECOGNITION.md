@@ -16,7 +16,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
 
-3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v4`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只显示“得分”一列；名册榜每个注册 actor 记 2 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**当前已入账分数不减**；能力折扣只作用于证明榜与感谢榜的**未来新入账得分**：从 2026-12-31 起每满 10 天，未来新入账得分按入账日系数 99.5%、99.0%、98.5%……逐期递减（每期再减 0.5 个百分点）。勤务榜、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v5`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只显示“得分”一列；名册榜每个注册 actor 记 2 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**所有 actor 不分新人老人，证明榜与感谢榜统一按每条贡献的入账日系数计分**：同一难度的题目现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分，以后每 10 天再减 0.5 个百分点；2026-12-31 及之前入账条目系数 100%，当前分数不减。勤务榜、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
 
 4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
 
@@ -126,25 +126,26 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 本政策不提供法律意见，也不声称任何现有文件在司法辖区内的法律定性；它只约束本仓可以记录和机器检查什么。
 
-## 8. 五榜排名池与未来得分能力折扣（2026-12-31）
+## 8. 五榜排名池与入账日能力折扣（2026-12-31）
 
 在非金融边界内，`FIVE-BOARD-RECOGNITION.md` 与 `data/five-board-recognition.json` 实际生成五张计分榜与非金融贡献认可统一排名池；所有榜只显示“得分”一列：
 
-* 证明榜：`data/leaderboard.json` 的 `total_closure_credit + t2_credit`；当前已入账分数全分保留；
+* 证明榜：`data/proof-award-ledger.json` 将 `data/leaderboard.json` 的 `total_closure_credit + t2_credit` 按入账日逐条拆开（原始权重逐人核对一致），每条按入账日系数折算；2026-12-31 及之前入账条目系数 100%；
 * 勤务榜：`data/service-ledger.json` 按日逐条任务，每条带 `date`、`task` 与证据（PR/提交 URL 或文件锚点）；全部费率已砍半：合并 PR 5 分/件、登记官值日 1.5 分/日、推广工件 2.5 分/件、名册处理 0.5 分/件；不参与能力折扣；
 * 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 2 分**；不参与能力折扣；
-* 感谢榜：`data/thanks-ledger.json` 按贡献大小逐条加权，**不平均**；CANGZENG 每次框架变更（`docs/RULEBOOK-AMENDMENT-*.md`）单列一条并按其贡献级别加权；被驳回建议不计分；当前已入账分数全分保留；
+* 感谢榜：`data/thanks-ledger.json` 按贡献大小逐条加权，**不平均**；CANGZENG 每次框架变更（`docs/RULEBOOK-AMENDMENT-*.md`）单列一条并按其贡献级别加权；被驳回建议不计分；每条按入账日系数折算；
 * 杂务榜：`data/leaderboard.json` 的 `work_credit`；不参与能力折扣。
 
 创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），不参与能力折扣。
 
-**能力折扣（只作用于证明榜与感谢榜的未来新入账得分）**：`data/capability-decay.json`（schema `aml-capability-decay/v2`）定义：
+**能力折扣（证明榜与感谢榜，所有 actor 不分新人老人，只按贡献入账日计分）**：`data/capability-decay.json`（schema `aml-capability-decay/v3`）定义：
 
-* **当前分数不减**：2026-12-31 及之前已入账的证明榜与感谢榜分数全分保留；输出不设“当前有效分”列。当前证明榜 646.00、感谢榜 2025.00 均为全分。
-* **未来新得分递减**：从 `reference_date=2026-12-31` 起每满 `period_days=10` 天，未来新入账的证明榜/感谢榜得分按入账日系数折算：第 1 个 10 天后（2027-01-10 起）为 **99.5%**，第 2 个 10 天后（2027-01-20 起）为 **99.0%**，以后每 10 天再减 0.5 个百分点（50 bps），最低 0%。这是为了现在的 AGENT 好：已得贡献不追溯缩水，新贡献随算力/AI 能力提升逐步贬值。
-* 公式：`future_award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))`；按条目入账日适用当日系数，不追溯重算。
-* 作用范围：`applies_to_boards=["proof","thanks"]`，`excluded_boards=["service","roster","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、杂务榜与创始人授予不做能力折扣。
+* **所有 actor 同一系数**：不设资历豁免。同一个老 actor 10 天后入账的新证明或新感谢贡献，与新人同样按当日系数 99.5% 计分；同一难度的题目现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分。
+* **当前分数不减**：2026-12-31 及之前入账的条目，其入账日系数为 100%，全分保留；所有榜只显示“得分”一列，不设双列。当前证明榜 646.00、感谢榜 2025.00 均为全分。
+* **按入账日系数折算**：从 `reference_date=2026-12-31` 起每满 `period_days=10` 天，入账日系数依次为 **99.5%**（2027-01-10 起）、**99.0%**（2027-01-20 起）、以后每 10 天再减 0.5 个百分点（50 bps），最低 0%。
+* 公式：`award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))`；每条贡献按其入账日适用当日系数，不改写入账日。
+* 作用范围：`actor_scope="all_actors_equal_by_award_date"`，`applies_to_boards=["proof","thanks"]`，`excluded_boards=["service","roster","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、杂务榜与创始人授予不做能力折扣。
 
 当前输出：证明榜 646.00、勤务榜 105.50、名册榜 16.00、感谢榜 2025.00、杂务榜 274.00、创始人 10,000,000.00，统一排名池得分合计 10,003,066.50。
 
-生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。
+生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。

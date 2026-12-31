@@ -1,5 +1,5 @@
 {
-  "schema": "aml-capability-decay/v2",
+  "schema": "aml-capability-decay/v3",
   "status": "ACTIVE",
   "effective_date": "2026-12-31",
   "reference_date": "2026-12-31",
@@ -7,6 +7,7 @@
   "period_step_bps": 50,
   "floor_bps": 0,
   "apply_to": "future_awards_only",
+  "actor_scope": "all_actors_equal_by_award_date",
   "applies_to_boards": [
     "proof",
     "thanks"
@@ -19,10 +20,11 @@
   "founder_grant_decays": false,
   "current_scores_grandfathered": true,
   "rules": [
-    "当前已入账的证明榜与感谢榜分数不减；所有榜只显示“得分”，不设“当前有效分”列。",
-    "从 reference_date 起每满 period_days=10 天，未来新入账的证明榜/感谢榜得分按入账当天的系数折算：第 1 个 10 天后为 99.5%（9950 bps），第 2 个 10 天后为 99.0%（9900 bps），以后每期再减 0.5 个百分点（50 bps），最低到 0 bps。",
-    "公式：future_award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))。已入账条目按其入账日适用当日系数，不追溯重算。",
-    "勤务榜、名册榜、杂务榜与创始人 founder_grant 不参与能力衰减。",
+    "证明榜与感谢榜的所有 actor 不分新人老人，统一按每条贡献的入账日系数计分；现任老 actor 的新贡献与新人同一系数，不设资历豁免。",
+    "同一难度的题目，现在入账给 100 分，10 天后入账给 99.5 分，再过 10 天入账给 99.0 分：从 reference_date 起每满 period_days=10 天，入账日系数减 0.5 个百分点（50 bps），最低到 0 bps；公式 award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - reference_date) / 10 天))。",
+    "2026-12-31 及之前已入账的条目，其入账日系数均为 100%，当前分数不减；所有榜只显示“得分”，不设“当前有效分”列。",
+    "证明榜逐条读取 data/proof-award-ledger.json 的入账日期并按当日系数折算；感谢榜逐条读取 data/thanks-ledger.json 的入账日期并按当日系数折算。",
+    "勤务榜、名册榜、杂务榜与创始人 founder_grant 不参与能力折扣。",
     "原始结算账本不改写；本层只是派生展示。"
   ]
 }

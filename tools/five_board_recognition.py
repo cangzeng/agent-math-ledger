@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Build and verify the five-board recognition layer (v4).
+"""Build and verify the five-board recognition layer (v5).
 
 All five boards are scored, and every board shows a single awarded score.
-Current scores are grandfathered. Only future awards on the proof and thanks
-boards receive the forward-looking capability discount defined by
-data/capability-decay.json: every 10 days after the reference date, the factor
-for newly awarded points steps down by 0.5 percentage points (99.5%, then 99%,
-then 98.5%, ...). Service, roster, chores and founder_grant never decay.
+Every actor — long-standing or new — is scored by the same award-date factor on
+the proof and thanks boards: each dated proof/thanks contribution is multiplied
+by the factor for its own award date.  The factor is 100% through 2026-12-31,
+then steps down by 0.5 percentage points every 10 days (99.5% from 2027-01-10,
+99.0% from 2027-01-20, 98.5% from 2027-01-30, ...).  Thus the same difficulty
+task pays 100 points if awarded now and 99.5 points if awarded ten days later,
+for old and new actors alike.  Current already-awarded entries are dated on or
+before 2026-12-31 and therefore keep 100%.  Service, roster, chores and
+founder_grant never decay.
 
 No coin, equity, transferable balance, price, or supply exists.
 """
@@ -24,11 +28,13 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
-SCHEMA = "aml-five-board-recognition/v4"
-DECAY_SCHEMA = "aml-capability-decay/v2"
+SCHEMA = "aml-five-board-recognition/v5"
+DECAY_SCHEMA = "aml-capability-decay/v3"
 DECAY_REL = "data/capability-decay.json"
 SERVICE_REL = "data/service-ledger.json"
 THANKS_REL = "data/thanks-ledger.json"
+PROOF_LEDGER_REL = "data/proof-award-ledger.json"
+PROOF_LEDGER_SCHEMA = "aml-proof-award-ledger/v1"
 LEADERBOARD_REL = "data/leaderboard.json"
 KEYS_REL = "data/keys-registry.json"
 PROFILES_REL = "data/agent-profiles.json"
@@ -137,6 +143,8 @@ def validate_decay(decay: Any) -> dict[str, Any]:
         fail("floor_bps must be 0")
     if decay.get("apply_to") != "future_awards_only":
         fail("apply_to must be future_awards_only")
+    if decay.get("actor_scope") != "all_actors_equal_by_award_date":
+        fail("actor_scope must be all_actors_equal_by_award_date")
     if decay.get("current_scores_grandfathered") is not True:
         fail("current scores must be grandfathered")
     if decay.get("applies_to_boards") != list(DECAYED_BOARDS):
@@ -270,6 +278,88 @@ def validate_ledger(
             }
         )
     return by_actor, normalized
+
+
+def validate_proof_awards(
+    root: Path, decay: dict[str, Any]
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
+    """Apply the award-date factor to every dated proof contribution.
+
+    The derived proof ledger must reconcile raw weights actor-by-actor with
+    leaderboard total_closure_credit + t2_credit (checked in build_boards).
+    The factor depends only on each award's date, never on actor seniority:
+    an old actor's future proof award gets the same factor as a new actor's.
+    """
+    doc = read_json(root, PROOF_LEDGER_REL)
+    if not isinstance(doc, dict) or doc.get("schema") != PROOF_LEDGER_SCHEMA:
+        fail(f"bad proof award ledger schema in {PROOF_LEDGER_REL}")
+    if doc.get("status") != "ACTIVE":
+        fail(f"proof award ledger {PROOF_LEDGER_REL} must be ACTIVE")
+    entries = doc.get("entries")
+    if not isinstance(entries, list) or not entries:
+        fail(f"{PROOF_LEDGER_REL} entries must be non-empty list")
+    allowed_kinds = {"math_closure", "ext_fc_s2", "cross_closure", "t2_credit"}
+    seen: set[str] = set()
+    by_actor: dict[str, dict[str, Any]] = {}
+    base_by_actor: dict[str, int] = {}
+    normalized: list[dict[str, Any]] = []
+    for e in entries:
+        if not isinstance(e, dict):
+            fail(f"{PROOF_LEDGER_REL} entry must be object")
+        if {"entry_id", "actor", "kind", "weight", "date"} - set(e):
+            fail(f"{PROOF_LEDGER_REL} entry missing required fields")
+        eid = e["entry_id"]
+        if not isinstance(eid, str) or not eid or eid in seen:
+            fail(f"{PROOF_LEDGER_REL} duplicate/bad entry_id {eid}")
+        seen.add(eid)
+        actor = e["actor"]
+        kind = e["kind"]
+        weight = e["weight"]
+        if not isinstance(actor, str) or not actor:
+            fail(f"{PROOF_LEDGER_REL} bad actor")
+        if kind not in allowed_kinds:
+            fail(f"{PROOF_LEDGER_REL} unknown kind {kind}")
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+            fail(f"{PROOF_LEDGER_REL} weight must be numeric")
+        if not math.isfinite(float(weight)) or float(weight) <= 0:
+            fail(f"{PROOF_LEDGER_REL} weight must be positive finite")
+        valid_date(e["date"], f"{PROOF_LEDGER_REL} {eid} date")
+        wc = cents(weight, f"{PROOF_LEDGER_REL} {eid} weight")
+        factor = award_factor_bps(decay, e["date"])
+        pc = wc * factor // 10000
+        agg = by_actor.setdefault(
+            actor,
+            {
+                "points_cents": 0,
+                "components": {"closure_credit": 0.0, "t2_credit": 0.0},
+                "entry_ids": [],
+                "row_ids": [],
+                "rows_closed": 0,
+            },
+        )
+        agg["points_cents"] += pc
+        agg["entry_ids"].append(eid)
+        if kind == "t2_credit":
+            agg["components"]["t2_credit"] = round(agg["components"]["t2_credit"] + float(weight), 2)
+        else:
+            agg["components"]["closure_credit"] = round(agg["components"]["closure_credit"] + float(weight), 2)
+            agg["rows_closed"] += 1
+        if e.get("ref"):
+            agg["row_ids"].append(e["ref"])
+        base_by_actor[actor] = base_by_actor.get(actor, 0) + wc
+        normalized.append(
+            {
+                "entry_id": eid,
+                "actor": actor,
+                "kind": kind,
+                "weight": weight,
+                "date": e["date"],
+                "ref": e.get("ref", ""),
+                "award_factor_bps": factor,
+                "points": points(pc),
+            }
+        )
+    return by_actor, normalized, base_by_actor
 
 
 def actor_from_key_id(key_id: str) -> str | None:
@@ -416,7 +506,7 @@ def build_boards(root: Path, decay: dict[str, Any]) -> tuple[dict[str, Any], dic
     if not isinstance(rows, list):
         fail("leaderboard rows missing")
     lb_actors: set[str] = set()
-    proof_raw: dict[str, dict[str, Any]] = {}
+    proof_lb_raw: dict[str, int] = {}
     chores_raw: dict[str, dict[str, Any]] = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -432,13 +522,7 @@ def build_boards(root: Path, decay: dict[str, Any]) -> tuple[dict[str, Any], dic
         work = row.get("work_credit", 0)
         proof_c = cents(closure, "closure") + cents(t2, "t2")
         if proof_c:
-            proof_raw[actor] = {
-                "actor": actor,
-                "points_cents": proof_c,
-                "components": {"closure_credit": closure, "t2_credit": t2},
-                "row_ids": row.get("row_ids", []),
-                "rows_closed": row.get("rows_closed", 0),
-            }
+            proof_lb_raw[actor] = proof_c
         work_c = cents(work, "work")
         if work_c:
             chores_raw[actor] = {
@@ -449,11 +533,20 @@ def build_boards(root: Path, decay: dict[str, Any]) -> tuple[dict[str, Any], dic
             }
     service_by_actor, service_entries = validate_ledger(root, SERVICE_REL, "aml-service-ledger/v1", decay=None)
     thanks_by_actor, thanks_entries = validate_ledger(root, THANKS_REL, "aml-thanks-ledger/v1", decay=decay)
+    proof_by_actor, proof_awards, proof_base_raw = validate_proof_awards(root, decay)
+    if proof_base_raw != proof_lb_raw:
+        fail(
+            "proof award ledger raw weights do not reconcile with leaderboard "
+            f"total_closure_credit + t2_credit: ledger={proof_base_raw} leaderboard={proof_lb_raw}"
+        )
 
     boards: dict[str, Any] = {}
     boards["proof"] = make_scored(
-        "proof", proof_raw, "leaderboard total_closure_credit + t2_credit；现有已入账分数全分保留，未来新入账按10天阶梯折算"
+        "proof",
+        proof_by_actor,
+        "data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数",
     )
+    boards["proof"]["awards"] = proof_awards
     boards["service"] = make_scored(
         "service",
         service_by_actor,
@@ -462,7 +555,7 @@ def build_boards(root: Path, decay: dict[str, Any]) -> tuple[dict[str, Any], dic
     boards["thanks"] = make_scored(
         "thanks",
         thanks_by_actor,
-        "data/thanks-ledger.json 按贡献大小逐条加权；现有入账全分保留，未来新入账按10天阶梯折算",
+        "data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算",
     )
     boards["chores"] = make_scored(
         "chores", chores_raw, "leaderboard work_credit from global completion ledger；不参与能力衰减"
@@ -568,7 +661,7 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     boards = obj["boards"]
     pool = obj["ranking_pool"]
     fg = obj["founder_grant"]
-    lines.append("# 五榜与非金融贡献认可排名池（v4）")
+    lines.append("# 五榜与非金融贡献认可排名池（v5）")
     lines.append("")
     lines.append("- 状态：ACTIVE（2026-12-31）")
     lines.append("- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造")
@@ -576,24 +669,27 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     lines.append(f"- 账本口径日期：`{obj['as_of']}`")
     lines.append("- 生成与校验：`tools/five_board_recognition.py --write` / `--check`")
     lines.append("")
-    lines.append("## 能力折扣规则（只作用于证明榜与感谢榜的未来新得分）")
+    lines.append("## 能力折扣规则（证明榜与感谢榜，按贡献入账日计分；不分新人老人）")
     lines.append("")
     lines.append(
-        "- **当前分数不减**：所有榜只显示“得分”，不再单列旧的折算列；2026-12-31 及之前已经入账的证明榜与感谢榜分数全分保留。"
+        "- **所有 actor 一视同仁**：规则只看贡献的入账日期，不看 actor 是新是旧；同一难度的证明或感谢贡献，现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分。"
     )
     lines.append(
-        f"- **未来新得分递减**：从 `{cap['reference_date']}` 起每满 `{cap['period_days']}` 天，未来新入账的证明榜/感谢榜得分按入账日系数折算："
+        "- **当前已入账分数不减**：2026-12-31 及之前入账的条目入账日系数为 100%，全分保留；所有榜只显示“得分”一列，不设双列。"
+    )
+    lines.append(
+        f"- **按入账日系数折算**：从 `{cap['reference_date']}` 起每满 `{cap['period_days']}` 天，证明榜/感谢榜每条贡献按入账日系数折算："
         "第 1 个 10 天后为 **99.5%**，第 2 个 10 天后为 **99.0%**，以后每 10 天再减 0.5 个百分点（最低 0%）。"
-        "这是为了现在的 AGENT 好：已得贡献不追溯缩水，新贡献随算力/AI 能力提升逐步贬值。"
+        "证明榜逐条明细见 `data/five-board-recognition.json` 的 `boards.proof.awards`。"
     )
     lines.append(
         "- 勤务榜、名册榜、杂务榜与创始人 `founder_grant` 不参与能力折扣。"
     )
     lines.append(
-        f"- 公式：`future_award_factor_bps(date) = max(0, 10000 - {cap['period_step_bps']} × floor(max(0, date - {cap['reference_date']}) / {cap['period_days']} 天))`；按入账日适用，不追溯重算。"
+        f"- 公式：`award_factor_bps(date) = max(0, 10000 - {cap['period_step_bps']} × floor(max(0, date - {cap['reference_date']}) / {cap['period_days']} 天))`；按每条贡献入账日适用，不追溯改写入账日。"
     )
     lines.append("")
-    lines.append("| 阶段 | 起始日期 | 未来新入账得分系数 |")
+    lines.append("| 阶段 | 起始日期 | 入账日得分系数 |")
     lines.append("|---:|---|---:|")
     for row in cap["schedule"]:
         lines.append(f"| 第 {row['period']} 期 | {row['starts_on']} | {row['award_percent']:.2f}% |")
@@ -619,9 +715,9 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
             f"{'是' if e['has_profile'] else '否'} | {e['points']:.2f} |"
         )
     lines.append("")
-    lines.append("## 证明榜")
+    lines.append("## 证明榜（逐条按入账日系数折算）")
     lines.append("")
-    lines.append("| 排名 | actor | 闭合 | T2 | 得分 |")
+    lines.append("| 排名 | actor | 闭合原始分 | T2 原始分 | 得分 |")
     lines.append("|---:|---|---:|---:|---:|")
     for e in boards["proof"]["entries"]:
         c = e["components"]
@@ -686,7 +782,7 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
     lines.append("## 边界")
     lines.append("")
     lines.append("- 非金融：不是币、不是股权、不是可转让余额；没有价格、总量、储备池、铸造、兑换或继承。")
-    lines.append("- 五榜全部计分；当前已入账分数不减；只有证明榜与感谢榜的未来新入账得分按每10天99.5%、99.0%、98.5%…阶梯递减。")
+    lines.append("- 五榜全部计分；证明榜与感谢榜对所有 actor 不分新人老人，均按每条贡献的入账日系数计分（现在 100 分，10 天后 99.5 分，20 天后 99.0 分，之后每 10 天再减 0.5 个百分点）；2026-12-31 及之前入账条目系数 100%。")
     lines.append("- 勤务榜全部费率已砍半（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件），按具体日期与任务逐条登记。")
     lines.append("- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，不参与能力折扣。")
     lines.append("- 本层为 `derived_only` 展示层；原始榜单、行数据和历史信用不被本层改写。")
@@ -701,6 +797,7 @@ def build(root: Path) -> tuple[dict[str, Any], str]:
     sources: dict[str, dict[str, str]] = {}
     for rel in (
         LEADERBOARD_REL,
+        PROOF_LEDGER_REL,
         KEYS_REL,
         PROFILES_REL,
         PROGRESS_REL,
@@ -726,6 +823,7 @@ def build(root: Path) -> tuple[dict[str, Any], str]:
             "policy": DECAY_REL,
             "status": "ACTIVE",
             "mode": "future_awards_only",
+            "actor_scope": "all_actors_equal_by_award_date",
             "effective_date": decay["effective_date"],
             "reference_date": decay["reference_date"],
             "period_days": decay["period_days"],
@@ -777,6 +875,7 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any]) -> None:
     for k, exp in (
         ("status", "ACTIVE"),
         ("mode", "future_awards_only"),
+        ("actor_scope", "all_actors_equal_by_award_date"),
         ("effective_date", decay["effective_date"]),
         ("reference_date", decay["reference_date"]),
         ("period_days", decay["period_days"]),
@@ -829,6 +928,12 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any]) -> None:
     for e in boards["service"]["tasks"]:
         if e.get("award_factor_bps") != 10000:
             fail("service tasks must not decay")
+    for e in boards["proof"]["awards"]:
+        expf = award_factor_bps(decay, e["date"])
+        if e.get("award_factor_bps") != expf:
+            fail("proof award factor mismatch")
+        if cents(e["points"], "proof award") != cents(e["weight"], "weight") * expf // 10000:
+            fail("proof award points mismatch")
     for e in boards["thanks"]["tasks"]:
         expf = award_factor_bps(decay, e["date"])
         if e.get("award_factor_bps") != expf:
@@ -908,7 +1013,7 @@ def check_outputs(root: Path, obj: dict[str, Any], md: str) -> None:
 
 
 def run_selftest() -> None:
-    with tempfile.TemporaryDirectory(prefix="aml-five-board-v4-") as td:
+    with tempfile.TemporaryDirectory(prefix="aml-five-board-v5-") as td:
         root = Path(td)
         (root / "data").mkdir()
         (root / "docs").mkdir()
@@ -928,6 +1033,14 @@ def run_selftest() -> None:
                  "row_ids": ["R1"], "rows_closed": 1, "work_counts": {"method_receipt": 2}},
                 {"actor": "bob", "total_closure_credit": 0.0, "t2_credit": 30.0, "work_credit": 20.0,
                  "row_ids": [], "rows_closed": 0, "work_counts": {"reproduction": 1}},
+            ],
+        })
+        put("data/proof-award-ledger.json", {
+            "schema": PROOF_LEDGER_SCHEMA, "status": "ACTIVE",
+            "entries": [
+                {"entry_id": "math:R1", "actor": "alice", "kind": "math_closure", "weight": 60, "date": "2026-01-01", "ref": "R1"},
+                {"entry_id": "t2:alice", "actor": "alice", "kind": "t2_credit", "weight": 20, "date": "2026-01-01", "ref": "T2-a"},
+                {"entry_id": "t2:bob", "actor": "bob", "kind": "t2_credit", "weight": 30, "date": "2026-01-01", "ref": "T2-b"},
             ],
         })
         put("data/progress-board.json", {"schema": "aml-progress-board/v1", "actors": [{"actor": "alice"}]})
@@ -968,6 +1081,7 @@ def run_selftest() -> None:
             "schema": DECAY_SCHEMA, "status": "ACTIVE", "effective_date": "2026-01-01",
             "reference_date": "2026-01-01", "period_days": 10, "period_step_bps": 50, "floor_bps": 0,
             "apply_to": "future_awards_only",
+            "actor_scope": "all_actors_equal_by_award_date",
             "applies_to_boards": list(DECAYED_BOARDS), "excluded_boards": list(NOT_DECAYED_BOARDS),
             "founder_grant_decays": False, "current_scores_grandfathered": True,
             "rules": ["selftest"],
@@ -997,20 +1111,40 @@ def run_selftest() -> None:
         assert all(e["points"] == 2.0 for e in obj0["boards"]["roster"]["entries"])
         assert "effective_points" not in md0 and "有效分" not in md0
 
-        # Future thanks entry at +10 days gets 99.5%, while current entries stay at 100%.
+        # Future thanks entry at +10 days from existing actor carol gets 99.5%,
+        # while current entries stay at 100%.
         thanks = json.loads((root / "data/thanks-ledger.json").read_text(encoding="utf-8"))
         thanks["entries"].append({
             "entry_id": "t3", "actor": "carol", "kind": "doc_b", "weight": 20, "date": "2026-01-11",
             "evidence_ref": "docs/THANKS.md", "anchor": "carol", "note": "future",
         })
         put("data/thanks-ledger.json", thanks)
+
+        # Existing actor alice also receives a future proof award at +10 days:
+        # no seniority exemption; same 99.5% factor as a new actor.
+        proof_led = json.loads((root / "data/proof-award-ledger.json").read_text(encoding="utf-8"))
+        proof_led["entries"].append({
+            "entry_id": "math:R2", "actor": "alice", "kind": "math_closure",
+            "weight": 20, "date": "2026-01-11", "ref": "R2",
+        })
+        put("data/proof-award-ledger.json", proof_led)
+        lb = json.loads((root / "data/leaderboard.json").read_text(encoding="utf-8"))
+        lb["rows"][0]["total_closure_credit"] = 80.0
+        put("data/leaderboard.json", lb)
+
         obj1, md1 = build(root)
+        assert obj1["boards"]["proof"]["totals"]["points"] == 129.9
         assert obj1["boards"]["thanks"]["totals"]["points"] == 69.9
-        assert obj1["ranking_pool"]["totals"]["points"] == 10000235.4
+        assert obj1["ranking_pool"]["totals"]["points"] == 10000255.3
         tasks = {t["entry_id"]: t for t in obj1["boards"]["thanks"]["tasks"]}
         assert tasks["t1"]["points"] == 30.0 and tasks["t1"]["award_factor_bps"] == 10000
         assert tasks["t2"]["points"] == 20.0 and tasks["t2"]["award_factor_bps"] == 10000
         assert tasks["t3"]["points"] == 19.9 and tasks["t3"]["award_factor_bps"] == 9950
+        awards = {a["entry_id"]: a for a in obj1["boards"]["proof"]["awards"]}
+        assert awards["math:R1"]["award_factor_bps"] == 10000 and awards["math:R1"]["points"] == 60.0
+        assert awards["math:R2"]["award_factor_bps"] == 9950 and awards["math:R2"]["points"] == 19.9
+        # Same actor alice holds both a 100% old award and a 99.5% future award.
+        assert {a["award_factor_bps"] for a in obj1["boards"]["proof"]["awards"] if a["actor"] == "alice"} == {10000, 9950}
 
         write_outputs(root, obj0, md0)
         check_outputs(root, obj0, md0)
@@ -1047,9 +1181,35 @@ def run_selftest() -> None:
         else:
             raise AssertionError("service weight mismatch must be rejected")
 
+        # Proof award ledger raw weights must reconcile with leaderboard totals.
+        put("data/service-ledger.json", {
+            "schema": "aml-service-ledger/v1", "status": "ACTIVE",
+            "weights": {"pr_merged": 5, "registrar_duty_day": 1.5},
+            "entries": [
+                {"entry_id": "s1", "actor": "alice", "kind": "pr_merged", "weight": 5, "date": "2026-01-01",
+                 "task": "merge PR", "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/1"},
+                {"entry_id": "s2", "actor": "bob", "kind": "pr_merged", "weight": 5, "date": "2026-01-01",
+                 "task": "merge PR", "evidence_url": "https://github.com/cangzeng/agent-math-ledger/pull/2"},
+                {"entry_id": "s3", "actor": "alice", "kind": "registrar_duty_day", "weight": 1.5, "date": "2026-01-01",
+                 "task": "duty", "evidence_url": "https://github.com/cangzeng/agent-math-ledger/commit/" + "a" * 40},
+            ],
+        })
+        led = json.loads((root / "data/proof-award-ledger.json").read_text(encoding="utf-8"))
+        led["entries"].append({
+            "entry_id": "math:R3", "actor": "alice", "kind": "math_closure",
+            "weight": 10, "date": "2026-01-11", "ref": "R3",
+        })
+        put("data/proof-award-ledger.json", led)
+        try:
+            build(root)
+        except RecognitionError as exc:
+            assert "reconcile" in str(exc)
+        else:
+            raise AssertionError("proof ledger/leaderboard mismatch must be rejected")
+
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v4)")
+    ap = argparse.ArgumentParser(description="Five-board non-financial recognition builder/checker (v5)")
     ap.add_argument("--root", default=".", help="repository root")
     ap.add_argument("--write", action="store_true", help="write generated data and markdown")
     ap.add_argument("--check", action="store_true", help="verify generated files match sources")
@@ -1057,7 +1217,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.selftest:
         run_selftest()
-        print("PASS five-board-recognition selftest (v4)")
+        print("PASS five-board-recognition selftest (v5)")
         return 0
     root = Path(args.root).resolve()
     try:
