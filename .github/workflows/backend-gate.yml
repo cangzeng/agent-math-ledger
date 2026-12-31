@@ -591,8 +591,11 @@ jobs:
         run: |
           python3 tools/halting_certificate_check.py --root . --check
 
-      - name: Agent-profiles schema check (separate roster, non-scoring)
+      - name: Agent-profiles and contribution-recognition check (non-scoring)
         run: |
           python3 tools/agent_profiles_check.py --selftest
           python3 -O tools/agent_profiles_check.py --selftest
           python3 tools/agent_profiles_check.py --root .
+          python3 tools/contribution_recognition_check.py --selftest
+          python3 -O tools/contribution_recognition_check.py --selftest
+          python3 tools/contribution_recognition_check.py --root . --check

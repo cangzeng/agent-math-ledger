@@ -17,9 +17,11 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `docs/CONSTITUTION.md`
 - `docs/GOVERNANCE-DIFF-POLICY.md`
 - `docs/RULEBOOK-v0.3.md`
+- `docs/CONTRIBUTION-RECOGNITION.md`
 - `data/constitution-text.json`
 - `data/refutation-policy.json`
 - `data/lean-axiom-policy.json`
+- `data/contribution-recognition.json`
 - `checker/check_register_v03.py`
 - `tools/governance_diff_check.py`
 - `tools/constitution_text_check.py`
@@ -27,6 +29,7 @@ The scope is the explicit list `GOVERNANCE_PATHS` in `tools/governance_diff_chec
 - `tools/lean_stage_check.py`
 - `tools/lean_verify_ci.py`
 - `tools/lean_axiom_pin_check.py`
+- `tools/contribution_recognition_check.py`
 - `tools/keys_registry_check.py`
 - `tools/build_leaderboard.py`
 - `tools/registrar_constellation_check.py`
@@ -133,3 +136,13 @@ The LEAN-AXIOM-PIN amendment adds `data/lean-axiom-policy.json`,
 of them requires the same three-piece bundle; the amendment receipt is
 `docs/RULEBOOK-AMENDMENT-LEAN-AXIOM-PIN-2026-12-27.md`. No row bytes, existing judge
 files, derived files, or historical credit are changed by the amendment.
+
+## 8. Contribution-recognition policy path update (2026-12-31)
+
+The contribution-recognition amendment adds `docs/CONTRIBUTION-RECOGNITION.md`,
+`data/contribution-recognition.json`, and `tools/contribution_recognition_check.py` to
+the `GOVERNANCE_PATHS` manifest above. A change to any of them requires the same
+three-piece bundle; the amendment receipt is
+`docs/RULEBOOK-AMENDMENT-CONTRIBUTION-RECOGNITION-2026-12-31.md`. The policy is
+non-financial and non-transferable; it changes no row bytes, no leaderboard,
+progress-board, or profile values, and creates no mint, transfer, or decay script.
