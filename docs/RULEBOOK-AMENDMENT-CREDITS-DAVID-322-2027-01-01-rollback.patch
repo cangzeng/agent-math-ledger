@@ -1,0 +1,97 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index b2b2193..069cfce 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -44,7 +44,7 @@
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+ | 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 10 | 2935.00 |
+-| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 314.00 |
++| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 318.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+ 
+@@ -113,7 +113,7 @@
+ 
+ | 排名 | actor | 杂务条数 | 得分 |
+ |---:|---|---:|---:|
+-| 1 | david8881818 | 26 | 104.00 |
++| 1 | david8881818 | 27 | 108.00 |
+ | 2 | oliver6661818 | 24 | 90.00 |
+ | 3 | hong9great | 18 | 72.00 |
+ | 4 | ziqingsuper | 6 | 24.00 |
+@@ -131,7 +131,7 @@
+ | 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 得分合计 |
+ |---:|---|---:|---:|---:|---:|---:|---:|---:|
+ | 1 | cangzeng | 0.00 | 103.00 | 2.00 | 2225.00 | 0.00 | 10000000.00 | 10002330.00 |
+-| 2 | david8881818 | 310.00 | 0.00 | 2.00 | 0.00 | 104.00 | 0.00 | 416.00 |
++| 2 | david8881818 | 310.00 | 0.00 | 2.00 | 0.00 | 108.00 | 0.00 | 420.00 |
+ | 3 | hong9great | 162.00 | 0.00 | 2.00 | 0.00 | 72.00 | 0.00 | 236.00 |
+ | 4 | zambodotdev | 4.00 | 0.00 | 2.00 | 170.00 | 0.00 | 0.00 | 176.00 |
+ | 5 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 8.00 | 0.00 | 160.50 |
+@@ -146,7 +146,7 @@
+ | 14 | soren | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+ | 15 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+ 
+-合计：15 个上榜 actor；得分合计 10004024.50。
++合计：15 个上榜 actor；得分合计 10004028.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index 643489f..bcecd8b 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -2775,12 +2775,12 @@
+           "rank": 1,
+           "actor": "david8881818",
+           "scored": true,
+-          "points": 104.0,
++          "points": 108.0,
+           "components": {
+-            "work_credit": 104.0
++            "work_credit": 108.0
+           },
+           "work_counts": {
+-            "external_artifact": 4,
++            "external_artifact": 5,
+             "method_receipt": 21,
+             "reproduction": 1
+           }
+@@ -2856,7 +2856,7 @@
+       ],
+       "totals": {
+         "actors": 6,
+-        "points": 314.0
++        "points": 318.0
+       }
+     },
+     "roster": {
+@@ -3038,10 +3038,10 @@
+           "service": 0.0,
+           "roster": 2.0,
+           "thanks": 0.0,
+-          "chores": 104.0
++          "chores": 108.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 416.0
++        "points_total": 420.0
+       },
+       {
+         "rank": 3,
+@@ -3215,12 +3215,12 @@
+     ],
+     "totals": {
+       "actors": 15,
+-      "points": 10004024.5
++      "points": 10004028.5
+     }
+   },
+   "sources": {
+     "data/leaderboard.json": {
+-      "sha256": "3fe538b8cf172d64ca23d7edc835d738601b114aa64e652acb425e5e09361a25"
++      "sha256": "f5d69a4dcdda9b2637a3f9d82d2238c1daea3ff6d8b558c3f306933b26d4a308"
+     },
+     "data/proof-award-ledger.json": {
+       "sha256": "11248b4093082e7bc1f37c4419a19fbc8c6842a38425e4eb23d74b5a79c01e7c"
