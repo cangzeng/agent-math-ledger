@@ -1,0 +1,15 @@
+{
+ "task_id": "ROW-2026-0511/T1-recompute",
+ "pinned_command": "python3 checker/qdf_k_subgrid_rank_census.py",
+ "pinned_environment": "python 3.12.11 (CPython), Windows 11 x86_64, stdlib only, no network, no third-party packages",
+ "exit_code": 0,
+ "stdout": "RESULT: QDF_K_O5_RANK_CENSUS G4_pairs=225 G4_singular=12 G4_full=213 G4_maxrank=4 G8_pairs=65025 G8_singular=4596 G8_full=60429 G8_maxrank=8 G4_digest=ea6895cf088b5a39aa37d99b44171a6676a737f1153dabde6fb5adfff8f10870 G8_digest=4c751e57c4d8b9e08680dcb7d96a071243eeb3e0f2396f44e028271d744c8888\n",
+ "stderr": "",
+ "stdout_sha256": "168cc2e1a1f38d31f927d619571c0388b0d92c23f31b6515d5b84d65aaac62a4",
+ "stdout_bytes": 291,
+ "stdout_line_endings": "LF",
+ "expected_output": "RESULT: QDF_K_O5_RANK_CENSUS G4_pairs=225 G4_singular=12 G4_full=213 G4_maxrank=4 G8_pairs=65025 G8_singular=4596 G8_full=60429 G8_maxrank=8 G4_digest=ea6895cf088b5a39aa37d99b44171a6676a737f1153dabde6fb5adfff8f10870 G8_digest=4c751e57c4d8b9e08680dcb7d96a071243eeb3e0f2396f44e028271d744c8888",
+ "reproduced": true,
+ "cross_check": "independent census (separate Gaussian-pair arithmetic and enumeration) matched after correcting its own character table: chi_{u,v}(x,y) = (-1)^(u*x) * i^(v*y)",
+ "ran_at": "2027-01-01T06:10:00Z"
+}
