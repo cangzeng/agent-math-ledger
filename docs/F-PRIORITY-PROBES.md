@@ -27,8 +27,9 @@
 - 复跑：
   `python tools/split_merge_audit.py --selftest`
   `python tools/split_merge_audit.py --root . --check`
+- 定义与正确 witness（clarification，不改工具/基线）：`docs/F3-SPLIT-MERGE-DEFINITION.md`。lossless = min(mu, b) <= lambda2 + 1e-9；mu 为块常数通道，b 为块内零和通道；只算 mu 只有 79 对，完整两通道并集为 170 对。
 - 固定基线：38 个连通简单图、每图 13 个非平凡 2/3 块划分、494 对；lossless 170；refinement 252 边 / 72 失败；coarsening 216 边 / 36 失败。
-- 最小见证：P4 refinement 泄漏 √2−1；triangle-tail coarsening 泄漏 1/3。
+- 最小见证：P4 refinement 泄漏 √2−1（粗划分 `{0,3}|{1,2}` 的 mu=2、b=lambda2；细化 `{0}|{1,2}|{3}` 的 mu=1、b=3）；triangle-tail coarsening 泄漏 1/3（粗化前 mu=1、b=3；粗化后 mu=4/3、b=3）。
 - 治理接入：`tools/governance_diff_check.py` 对敏感路径要求 `split_merge_declaration`；把已知有泄漏见证宣称为 lossless 会被 selftest 拒绝。
 
 ## F6 — 有限判定表模板
