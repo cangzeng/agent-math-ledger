@@ -702,10 +702,10 @@ def run_all():
             sys.exit(1)
         tabs.append(r)
     (OUT / 'as08-character-tables.json').write_text(
-        json.dumps(tabs, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+        json.dumps(tabs, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     charges_all = compute_charges(tabs)
     (OUT / 'as08-charges.json').write_text(
-        json.dumps(charges_all, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+        json.dumps(charges_all, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     for g in tabs:
         print('AS08_TABLE_PASS %s order=%d classes=%d irreps=%d' % (
             g['group'], g['order'], g['n_classes'], len(g['irreps'])))
