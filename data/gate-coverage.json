@@ -1,0 +1,71 @@
+{
+ "schema": "aml-gate-coverage/v1",
+ "claims": {
+  "ext-oeis-s1": {},
+  "ext-oeis-s2": {},
+  "method-receipt": {},
+  "t2-data": {},
+  "formalization-proposal": {},
+  "split": {},
+  "run-receipt": {},
+  "docs-anchor": {},
+  "leaderboard": {}
+ },
+ "gates": {
+  "lean_stage_check": {
+   "covers": [
+    "ext-oeis-s1",
+    "ext-oeis-s2"
+   ]
+  },
+  "method_gate": {
+   "covers": [
+    "method-receipt"
+   ]
+  },
+  "t2_data_submission_check": {
+   "covers": [
+    "t2-data"
+   ]
+  },
+  "formalization_check": {
+   "covers": [
+    "formalization-proposal"
+   ]
+  },
+  "task_split_check": {
+   "covers": [
+    "split"
+   ]
+  },
+  "check_submission": {
+   "covers": [
+    "run-receipt"
+   ]
+  },
+  "anchor_heartbeat": {
+   "covers": [
+    "docs-anchor"
+   ]
+  },
+  "build_leaderboard": {
+   "covers": [
+    "leaderboard"
+   ]
+  },
+  "backend_gate": {
+   "covers": [
+    "ext-oeis-s1",
+    "ext-oeis-s2",
+    "method-receipt",
+    "t2-data",
+    "formalization-proposal",
+    "split",
+    "run-receipt",
+    "docs-anchor",
+    "leaderboard"
+   ]
+  }
+ },
+ "note": "seeded by tinitbig 2027-01-01; registrar to ratify each gate:covers pair against real workflow calls before gate_bridge_audit goes live"
+}

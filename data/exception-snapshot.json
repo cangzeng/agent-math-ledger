@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2026-12-31T07:47:13Z",
+  "as_of": "2027-01-01T00:39:15Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "3573979e63839f7c661189fd0671195a4fcc469fd472e448f70cd504ab0e7de2",
+    "pinned_input_sha256": "1bb6b28579b6f00a84bb984b5320c39454bfe596d2b3bd109bd8feacb932b4bb",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 2,
+    "open_pr_total": 4,
     "open_pr_by_class": {
-      "R1": 2,
+      "R1": 4,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -43,6 +43,89 @@
     "open_board_drift": 4
   },
   "open_prs": [
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 295,
+      "title": "F1: bridge-gate audit tool + coverage seed (tinitbig)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/295",
+      "author": "tinitbig",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "b5d89192201441c7bfcbec8d18a56a4ebe9f4e08",
+      "labels": [],
+      "files": [
+        "data/gate-coverage.json",
+        "data/published-readings.json",
+        "data/status.json",
+        "tools/gate_bridge_audit.py"
+      ],
+      "checks": [
+        {
+          "name": "gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "check_suites": [
+        {
+          "app": "github-actions",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "gate=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 296,
+      "title": "F2/F3/F5: ledger functoriality + three-piece paradigm + regime boundaries (tinitbig)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/296",
+      "author": "tinitbig",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "ae187d9c4f074e262a6c394218912da33186586e",
+      "labels": [],
+      "files": [
+        "data/published-readings.json",
+        "data/status.json",
+        "docs/LEDGER-FUNCTORIALITY.md",
+        "docs/REGIME-BOUNDARIES.md",
+        "docs/THREE-PIECE-PARADIGM.md"
+      ],
+      "checks": [
+        {
+          "name": "gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "check_suites": [
+        {
+          "app": "github-actions",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "gate=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    },
     {
       "repo_key": "physics",
       "repo": "cangzeng/agent-physics-ledger",

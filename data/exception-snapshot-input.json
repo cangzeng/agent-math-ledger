@@ -1,14 +1,84 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2026-12-31T07:47:13Z",
+  "captured_at": "2027-01-01T00:39:15Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "8f745174de258b10835b50e23fe1cd3d61b064ee",
-      "head_committed_at": "2026-12-31T07:46:51Z",
-      "open_prs": [],
+      "head_sha": "308416d0e7f070172d0f240cbaebaf39e35cb985",
+      "head_committed_at": "2027-01-01T00:11:32Z",
+      "open_prs": [
+        {
+          "number": 295,
+          "title": "F1: bridge-gate audit tool + coverage seed (tinitbig)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/295",
+          "author": "tinitbig",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "b5d89192201441c7bfcbec8d18a56a4ebe9f4e08",
+          "created_at": "2027-01-01T00:18:38Z",
+          "updated_at": "2027-01-01T00:18:38Z",
+          "labels": [],
+          "files": [
+            "data/gate-coverage.json",
+            "data/published-readings.json",
+            "data/status.json",
+            "tools/gate_bridge_audit.py"
+          ],
+          "checks": [
+            {
+              "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        },
+        {
+          "number": 296,
+          "title": "F2/F3/F5: ledger functoriality + three-piece paradigm + regime boundaries (tinitbig)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/296",
+          "author": "tinitbig",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "MERGEABLE",
+          "merge_state": "CLEAN",
+          "head_sha": "ae187d9c4f074e262a6c394218912da33186586e",
+          "created_at": "2027-01-01T00:22:16Z",
+          "updated_at": "2027-01-01T00:22:16Z",
+          "labels": [],
+          "files": [
+            "data/published-readings.json",
+            "data/status.json",
+            "docs/LEDGER-FUNCTORIALITY.md",
+            "docs/REGIME-BOUNDARIES.md",
+            "docs/THREE-PIECE-PARADIGM.md"
+          ],
+          "checks": [
+            {
+              "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        }
+      ],
       "open_issues": [
         {
           "number": 5,
@@ -175,7 +245,7 @@
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "8f745174de258b10835b50e23fe1cd3d61b064ee",
+    "head_sha": "308416d0e7f070172d0f240cbaebaf39e35cb985",
     "rows_count": 481,
     "rows_digest": "a7567585b64ead1cb3ccc8d00a0bd203d5a3a5dfe45b04f6cdc3b6b3a25471fb",
     "backlog": {
