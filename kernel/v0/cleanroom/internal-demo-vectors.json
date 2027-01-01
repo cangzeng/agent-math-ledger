@@ -1,0 +1,203 @@
+{
+  "spec": "cangzeng.kernel.conformance/v0",
+  "note": "Internal self-generated lifecycle demo only; not an external task trial.",
+  "vectors": [
+    {
+      "id": "D01-internal-pass",
+      "kind": "internal-demo",
+      "title": "Internal self-run full lifecycle (fresh key, not external acceptance)",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "cleanroom-internal-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:delta",
+          "timestamp": "2027-01-01T01:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:delta",
+              "alg": "ed25519",
+              "public_key": "2085ad1434e034f6d1c1b94189d3c10281417bade8149e317d1ee55731a8a960",
+              "fingerprint": "adf521d9f90c12b3c90b6728153186186b4362cf0a446b6c963656d5aff224e8"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "a87f5f4964b00c9a2aeca0b775030b0438535ef087b69b7ad9e1a429ae2399abd6b3fa9f876fa5f7f9338af0d27fa271e12f116a2f4cf66a18abc3f920a2ef0d"
+          },
+          "event_hash": "ddc11db613c976dc82c1677358fdc0c6bb80421edc1e78bd2ba98b69e6c48e0d",
+          "signature": "3bf1eed36212da122b59e83c25eb2df55e3b0bc0870ef669a7ec6f3f95e37f0a76ba31f9268a049e4585a5d1c381a4db94f96c7c336beac6dedbd1bc328dc805"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "cleanroom-internal-demo",
+          "seq": 2,
+          "prev_hash": "ddc11db613c976dc82c1677358fdc0c6bb80421edc1e78bd2ba98b69e6c48e0d",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:delta",
+          "timestamp": "2027-01-01T01:00:02Z",
+          "payload": {
+            "task_id": "task-fuzz-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://internal-demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807",
+          "signature": "34b48c9c5c457d2f040769ea2406c8fc433a3ea88eb3516306fb3a23006c53965515173faec6f0de931288eb12441af590d8e369b8f3353f6e7e60100cd1b102"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "cleanroom-internal-demo",
+          "seq": 3,
+          "prev_hash": "3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:delta",
+          "timestamp": "2027-01-01T01:00:03Z",
+          "payload": {
+            "submission_id": "sub-fuzz-001",
+            "task_ref": {
+              "event_id": "evt:3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807",
+              "event_hash": "3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb",
+          "signature": "c63c081b26c45641bf659eccb127ea8d5918be5f9ab9e8899770755c880092ab7438f1ffc34f79fc96ffaeb2ac514fd052eef0bea5795d3278b237ed194d750a"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "cleanroom-internal-demo",
+          "seq": 4,
+          "prev_hash": "1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:delta",
+          "timestamp": "2027-01-01T01:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-fuzz-001",
+            "task_ref": {
+              "event_id": "evt:3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807",
+              "event_hash": "3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807"
+            },
+            "submission_ref": {
+              "event_id": "evt:1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb",
+              "event_hash": "1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:b77349bf1fa9b26d45d545d7d64dad96737e9cfbb3cbb5f5d10fb77b0fcc44ad",
+            "evaluator_id": "eval://internal-demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "8fe4af2578f5fe7a804fe6a75a405fe4821a1c8afa0e064dee4165eea6cda151",
+          "signature": "84d9859d813a4c178fdb51c9358daf1d5cb8634806385d9e5f6a1908fce4cca818bff22271316cabe92c4ac21a56eb40eff2d35b25a7a74a4e65c15484855c04"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "cleanroom-internal-demo",
+          "seq": 5,
+          "prev_hash": "8fe4af2578f5fe7a804fe6a75a405fe4821a1c8afa0e064dee4165eea6cda151",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:delta",
+          "timestamp": "2027-01-01T01:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-fuzz-001",
+            "task_ref": {
+              "event_id": "evt:3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807",
+              "event_hash": "3ec12ba15f62d33a7aa0c2cf4d7b4d939230cd99d6f37b77a7940e5e58478807"
+            },
+            "submission_ref": {
+              "event_id": "evt:1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb",
+              "event_hash": "1dd04b3576f7bc23d2ad17c719ebd395eb6141dc45e5b2be522b607100c912cb"
+            },
+            "receipt_ref": {
+              "event_id": "evt:8fe4af2578f5fe7a804fe6a75a405fe4821a1c8afa0e064dee4165eea6cda151",
+              "event_hash": "8fe4af2578f5fe7a804fe6a75a405fe4821a1c8afa0e064dee4165eea6cda151"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "10bed05a9cd4ca84c5f380284624a885df1c719da43e7a8e6ab7433ba87a62d2",
+          "signature": "82118fbd28f1864ad602d1047107d2ede8b8d2e37e2ceb79712b152dc2475311e80ec0ec71e94630743b8e8b8fc83e34c08dbb400d103837dcebda66b8c4da0b"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "cleanroom-internal-demo",
+          "events": 5,
+          "active_key_id": "key:delta",
+          "task_ids": [
+            "task-fuzz-001"
+          ],
+          "submission_ids": [
+            "sub-fuzz-001"
+          ],
+          "receipt_ids": [
+            "receipt-fuzz-001"
+          ],
+          "verdict_ids": [
+            "verdict-fuzz-001"
+          ],
+          "active_verdicts": {
+            "sub-fuzz-001": {
+              "verdict_id": "verdict-fuzz-001",
+              "result": "PASS"
+            }
+          },
+          "revoked_event_hashes": [],
+          "migrations": []
+        }
+      }
+    }
+  ]
+}
