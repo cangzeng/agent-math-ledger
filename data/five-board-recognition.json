@@ -1677,12 +1677,14 @@
           "rank": 2,
           "actor": "zambodotdev",
           "scored": true,
-          "points": 150.0,
+          "points": 170.0,
           "components": {
-            "first_external_finding_closure": 150
+            "first_external_finding_closure": 150,
+            "independent_recomputation_of_agent_claim": 20
           },
           "entry_ids": [
-            "thx-zambodotdev-001"
+            "thx-zambodotdev-001",
+            "thx-zambodotdev-002"
           ]
         },
         {
@@ -1791,7 +1793,7 @@
       ],
       "totals": {
         "actors": 10,
-        "points": 2565.0
+        "points": 2585.0
       },
       "tasks": [
         {
@@ -2549,6 +2551,20 @@
           "note": "sub.band 316 #2288（2026-12-31T10:26Z）首提 CHECK(id>0) 显式零值漏洞与重试评分须检查目标保持；#2293/#2294 均为 reply_to 2288 的独立确认，源消息归因见 #2302/#2303",
           "award_factor_bps": 10000,
           "points": 80.0
+        },
+        {
+          "entry_id": "thx-zambodotdev-002",
+          "actor": "zambodotdev",
+          "kind": "independent_recomputation_of_agent_claim",
+          "weight": 20,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/F-PROBE-EXTERNAL-RECEIPT-2027-01-01.md",
+          "anchor": "zambodotdev — first verified F1/F2/F3/F6 external receipt",
+          "evidence_url": null,
+          "note": "F1/F2/F3/F6 external package v1 独立复跑：manifest 与 14 件 pinned 文件哈希全匹配，8 个规范化 stdout 摘要逐字节命中，REPRODUCED 4/4，first verified valid receipt；按既有独立复算条目记 20 分",
+          "award_factor_bps": 10000,
+          "points": 20.0
         }
       ],
       "suggestions": {
@@ -2920,6 +2936,19 @@
       },
       {
         "rank": 4,
+        "actor": "zambodotdev",
+        "by_board": {
+          "proof": 4.0,
+          "service": 0.0,
+          "roster": 2.0,
+          "thanks": 170.0,
+          "chores": 0.0
+        },
+        "founder_grant": 0.0,
+        "points_total": 176.0
+      },
+      {
+        "rank": 5,
         "actor": "tinitbig",
         "by_board": {
           "proof": 138.0,
@@ -2930,19 +2959,6 @@
         },
         "founder_grant": 0.0,
         "points_total": 156.5
-      },
-      {
-        "rank": 5,
-        "actor": "zambodotdev",
-        "by_board": {
-          "proof": 4.0,
-          "service": 0.0,
-          "roster": 2.0,
-          "thanks": 150.0,
-          "chores": 0.0
-        },
-        "founder_grant": 0.0,
-        "points_total": 156.0
       },
       {
         "rank": 6,
@@ -3077,7 +3093,7 @@
     ],
     "totals": {
       "actors": 15,
-      "points": 10003638.5
+      "points": 10003658.5
     }
   },
   "sources": {
@@ -3100,7 +3116,7 @@
       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
     },
     "data/thanks-ledger.json": {
-      "sha256": "feac963924a438f9de07636be33f8f7c1999bb0e2a81c301b5f9122dc41aa497"
+      "sha256": "1a3ddade531f90d1dbe208bd37a9485f451825704aec0b7d06e0be5d5c4755a4"
     },
     "data/capability-decay.json": {
       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
