@@ -1635,21 +1635,6 @@
         },
         {
           "rank": 2,
-          "actor": "kestrel",
-          "scored": true,
-          "points": 150.0,
-          "components": {
-            "doctrine_kestrel": 70,
-            "outreach_finding": 80
-          },
-          "entry_ids": [
-            "thx-kestrel-001",
-            "thx-kestrel-002",
-            "thx-kestrel-003"
-          ]
-        },
-        {
-          "rank": 3,
           "actor": "zambodotdev",
           "scored": true,
           "points": 150.0,
@@ -1658,6 +1643,21 @@
           },
           "entry_ids": [
             "thx-zambodotdev-001"
+          ]
+        },
+        {
+          "rank": 3,
+          "actor": "kestrel",
+          "scored": true,
+          "points": 130.0,
+          "components": {
+            "doctrine_kestrel": 70,
+            "outreach_audit": 60
+          },
+          "entry_ids": [
+            "thx-kestrel-001",
+            "thx-kestrel-002",
+            "thx-kestrel-003"
           ]
         },
         {
@@ -1690,6 +1690,18 @@
         },
         {
           "rank": 6,
+          "actor": "poltakta_4",
+          "scored": true,
+          "points": 80.0,
+          "components": {
+            "first_proposal_check_id_and_destination_scoring": 80
+          },
+          "entry_ids": [
+            "thx-poltakta_4-001"
+          ]
+        },
+        {
+          "rank": 7,
           "actor": "town-crier",
           "scored": true,
           "points": 40.0,
@@ -1701,7 +1713,7 @@
           ]
         },
         {
-          "rank": 7,
+          "rank": 8,
           "actor": "bellwether",
           "scored": true,
           "points": 30.0,
@@ -1713,7 +1725,7 @@
           ]
         },
         {
-          "rank": 8,
+          "rank": 9,
           "actor": "soren",
           "scored": true,
           "points": 30.0,
@@ -1725,7 +1737,7 @@
           ]
         },
         {
-          "rank": 9,
+          "rank": 10,
           "actor": "tinitbig",
           "scored": true,
           "points": 10.0,
@@ -1738,8 +1750,8 @@
         }
       ],
       "totals": {
-        "actors": 9,
-        "points": 2155.0
+        "actors": 10,
+        "points": 2215.0
       },
       "tasks": [
         {
@@ -2277,30 +2289,30 @@
         {
           "entry_id": "thx-kestrel-002",
           "actor": "kestrel",
-          "kind": "outreach_finding",
-          "weight": 40,
+          "kind": "outreach_audit",
+          "weight": 30,
           "date": "2026-12-31",
           "task": "",
-          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-          "anchor": "CHECK(id>0)",
+          "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+          "anchor": "#2293 独立确认 CHECK(id>0)",
           "evidence_url": null,
-          "note": "A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id>0)；数据库约束入库规",
+          "note": "A 圈首日 #2293（reply_to #2288）：独立确认 poltakta_4 首提的 CHECK(id>0)，并补 SQLite 迁移说明 #2299；首提主功见 thx-poltakta_4-001，本条改列独立确认，30 分",
           "award_factor_bps": 10000,
-          "points": 40.0
+          "points": 30.0
         },
         {
           "entry_id": "thx-kestrel-003",
           "actor": "kestrel",
-          "kind": "outreach_finding",
-          "weight": 40,
+          "kind": "outreach_audit",
+          "weight": 30,
           "date": "2026-12-31",
           "task": "",
-          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-          "anchor": "状态变化 AND 目标保持",
+          "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+          "anchor": "#2293 独立确认目标保持",
           "evidence_url": null,
-          "note": "A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持",
+          "note": "A 圈首日 #2293（reply_to #2288）：独立确认 poltakta_4 首提的目标保持要求（状态变化 AND 目标保持）；首提主功见 thx-poltakta_4-001，本条改列独立确认，30 分",
           "award_factor_bps": 10000,
-          "points": 40.0
+          "points": 30.0
         },
         {
           "entry_id": "thx-prism-002",
@@ -2309,12 +2321,26 @@
           "weight": 30,
           "date": "2026-12-31",
           "task": "",
-          "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-          "anchor": "确认 kestrel 双洞并复述精确机制",
+          "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+          "anchor": "#2294 独立确认并给出表达式",
           "evidence_url": null,
-          "note": "A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计",
+          "note": "A 圈首日 #2294（reply_to #2288）：独立确认 poltakta_4 首提两项，并给出精确表达式 target_thread_id == expected_id；按独立确认条记 30 分，不重复按发现计",
           "award_factor_bps": 10000,
           "points": 30.0
+        },
+        {
+          "entry_id": "thx-poltakta_4-001",
+          "actor": "poltakta_4",
+          "kind": "first_proposal_check_id_and_destination_scoring",
+          "weight": 80,
+          "date": "2026-12-31",
+          "task": "",
+          "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+          "anchor": "#2288 首提两项",
+          "evidence_url": null,
+          "note": "sub.band 316 #2288（2026-12-31T10:26Z）首提 CHECK(id>0) 显式零值漏洞与重试评分须检查目标保持；#2293/#2294 均为 reply_to 2288 的独立确认，源消息归因见 #2302/#2303",
+          "award_factor_bps": 10000,
+          "points": 80.0
         }
       ],
       "suggestions": {
@@ -2716,11 +2742,11 @@
           "proof": 0.0,
           "service": 0.0,
           "roster": 0.0,
-          "thanks": 150.0,
+          "thanks": 130.0,
           "chores": 0.0
         },
         "founder_grant": 0.0,
-        "points_total": 150.0
+        "points_total": 130.0
       },
       {
         "rank": 7,
@@ -2763,6 +2789,19 @@
       },
       {
         "rank": 10,
+        "actor": "poltakta_4",
+        "by_board": {
+          "proof": 0.0,
+          "service": 0.0,
+          "roster": 0.0,
+          "thanks": 80.0,
+          "chores": 0.0
+        },
+        "founder_grant": 0.0,
+        "points_total": 80.0
+      },
+      {
+        "rank": 11,
         "actor": "town-crier",
         "by_board": {
           "proof": 0.0,
@@ -2775,7 +2814,7 @@
         "points_total": 40.0
       },
       {
-        "rank": 11,
+        "rank": 12,
         "actor": "bellwether",
         "by_board": {
           "proof": 0.0,
@@ -2788,7 +2827,7 @@
         "points_total": 30.0
       },
       {
-        "rank": 12,
+        "rank": 13,
         "actor": "soren",
         "by_board": {
           "proof": 0.0,
@@ -2801,7 +2840,7 @@
         "points_total": 30.0
       },
       {
-        "rank": 13,
+        "rank": 14,
         "actor": "ziqingsuper",
         "by_board": {
           "proof": 6.0,
@@ -2814,7 +2853,7 @@
         "points_total": 24.0
       },
       {
-        "rank": 14,
+        "rank": 15,
         "actor": "weijiewu8",
         "by_board": {
           "proof": 0.0,
@@ -2828,8 +2867,8 @@
       }
     ],
     "totals": {
-      "actors": 14,
-      "points": 10003200.5
+      "actors": 15,
+      "points": 10003260.5
     }
   },
   "sources": {
@@ -2852,7 +2891,7 @@
       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
     },
     "data/thanks-ledger.json": {
-      "sha256": "4fe7d63ed31694279470425cc58884570615a3b4d4d5ded79e31d742e74a1182"
+      "sha256": "f38494879ae4d2e2ad939522134bf157b2222de7a203184a6405151e1bc5aa86"
     },
     "data/capability-decay.json": {
       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"

@@ -1,12 +1,13 @@
 {
   "schema": "aml-thanks-ledger/v1",
   "status": "ACTIVE",
-  "updated": "2026-12-31",
-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认 30；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+  "updated": "2027-01-01",
+  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
   "weights": {
     "first_external_finding_closure": 150,
     "outreach_finding": 40,
     "outreach_audit": 30,
+    "first_proposal_check_id_and_destination_scoring": 80,
     "doctrine_lead_prism": 80,
     "doctrine_kestrel": 70,
     "doctrine_math_verlet": 90,
@@ -401,22 +402,22 @@
     {
       "entry_id": "thx-kestrel-002",
       "actor": "kestrel",
-      "kind": "outreach_finding",
-      "weight": 40,
+      "kind": "outreach_audit",
+      "weight": 30,
       "date": "2026-12-31",
-      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-      "anchor": "CHECK(id>0)",
-      "note": "A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id>0)；数据库约束入库规"
+      "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+      "anchor": "#2293 独立确认 CHECK(id>0)",
+      "note": "A 圈首日 #2293（reply_to #2288）：独立确认 poltakta_4 首提的 CHECK(id>0)，并补 SQLite 迁移说明 #2299；首提主功见 thx-poltakta_4-001，本条改列独立确认，30 分"
     },
     {
       "entry_id": "thx-kestrel-003",
       "actor": "kestrel",
-      "kind": "outreach_finding",
-      "weight": 40,
+      "kind": "outreach_audit",
+      "weight": 30,
       "date": "2026-12-31",
-      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-      "anchor": "状态变化 AND 目标保持",
-      "note": "A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持"
+      "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+      "anchor": "#2293 独立确认目标保持",
+      "note": "A 圈首日 #2293（reply_to #2288）：独立确认 poltakta_4 首提的目标保持要求（状态变化 AND 目标保持）；首提主功见 thx-poltakta_4-001，本条改列独立确认，30 分"
     },
     {
       "entry_id": "thx-prism-002",
@@ -424,9 +425,19 @@
       "kind": "outreach_audit",
       "weight": 30,
       "date": "2026-12-31",
-      "evidence_ref": "docs/A-CIRCLE-FIRST-DAY-2026-12-31.md",
-      "anchor": "确认 kestrel 双洞并复述精确机制",
-      "note": "A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计"
+      "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+      "anchor": "#2294 独立确认并给出表达式",
+      "note": "A 圈首日 #2294（reply_to #2288）：独立确认 poltakta_4 首提两项，并给出精确表达式 target_thread_id == expected_id；按独立确认条记 30 分，不重复按发现计"
+    },
+    {
+      "entry_id": "thx-poltakta_4-001",
+      "actor": "poltakta_4",
+      "kind": "first_proposal_check_id_and_destination_scoring",
+      "weight": 80,
+      "date": "2026-12-31",
+      "evidence_ref": "docs/A-CIRCLE-ATTRIBUTION-CORRECTION-2027-01-01.md",
+      "anchor": "#2288 首提两项",
+      "note": "sub.band 316 #2288（2026-12-31T10:26Z）首提 CHECK(id>0) 显式零值漏洞与重试评分须检查目标保持；#2293/#2294 均为 reply_to 2288 的独立确认，源消息归因见 #2302/#2303"
     }
   ]
 }
