@@ -1,0 +1,165 @@
+{
+  "schema": "aml-f-probe-package/v1",
+  "package_id": "F1-F2-F3-F6-external-repro-v1",
+  "published": "2027-01-01",
+  "baseline_commit": "e4ce60eb7a964761031e03b1d45029217fcc4bf2",
+  "package_doc": "docs/F-PROBE-EXTERNAL-PACKAGE-2027-01-01.md",
+  "scope": "Four advisory read-only/prospective probes (F1/F2/F3/F6). No ledger row, credit, rate, task card or board change is requested.",
+  "runtime": {
+    "python": "python3 (3.10+; stdlib only)",
+    "network_at_runtime": false,
+    "writes_to_repo": false,
+    "clone_mode": "git clone --no-hardlinks https://github.com/cangzeng/agent-math-ledger.git"
+  },
+  "verdicts": {
+    "REPRODUCED": "On the frozen commit, the declared commands exit 0 and match the declared marker lines; normalized stdout digest matches or any difference is explained as environment-only.",
+    "REFUTED": "A minimal reproducible counterexample shows a declared invariant/claim is false. Record whether it breaks the implementation or the claim boundary.",
+    "INCONCLUSIVE": "Environment cannot run the probe; not a refutation and not a reproduction."
+  },
+  "attribution_rule": "Record the first verified valid receipt as the first proposer and later independent confirmations separately. Unverified receipts stay PENDING. This package makes no credit or board changes.",
+  "probes": [
+    {
+      "id": "F1",
+      "title": "Decay window extraction",
+      "tool": "tools/decay_scan.py",
+      "files": {
+        "tools/decay_scan.py": "813b52ba4ac0b37576a583f6e07cdd6a2dc2de8bc3d3cacb3c0222420440f58a",
+        "data/decay-window-report.json": "a332dbbfd7380e9671c90b396e7d13b7c322452292ee89eb0f008a85a3e48903",
+        "data/decay-classes.json": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
+        "data/decay-events.json": "11f1eb3381e46d61d184f8950726f1d086b99337a36da8550f4484898586b5fc",
+        "data/probe-receipts.json": "6a9731b94382ba9a92e8c9352dc66109dd86ead4206422e01adc415f1133575d",
+        "tasks.json": "c448788902ea3ccc2a5d2e2bcab15fd69f7a36c0a6d115e45001b1677a5e5713"
+      },
+      "commands": [
+        "python3 tools/decay_scan.py --selftest",
+        "python3 tools/decay_scan.py --root . --check"
+      ],
+      "one_line_command": "python3 tools/decay_scan.py --selftest && python3 tools/decay_scan.py --root . --check",
+      "expected_markers": ["PASS decay-scan selftest", "PASS decay-scan check"],
+      "expected_stdout_sha256_lf": {
+        "selftest": "acd61aec9f8fe6b0ac77066f860d189e1d809bf14f4d7a17fb347082a773c643",
+        "check": "146561fc84ebc7ff1b4e407697a6aa209b69fe05b4ea9bb55643a7f73a09c119"
+      },
+      "declared_reading": {
+        "probe_classes": 1,
+        "window_ok": 1,
+        "window_starved": 0,
+        "rank_starved": 0,
+        "selected_task_ids": ["EXT-FC-0077", "EXT-OEIS-0006", "EXT-FC-0048", "EXT-FC-0018", "EXT-FC-0098"]
+      },
+      "break_surfaces": ["duplicate row/task id in one window", "fewer distinct tasks than W", "starved window reported OK", "wall-clock field accepted in a probe receipt", "calendar fallback for honest-absence class"]
+    },
+    {
+      "id": "F2",
+      "title": "Thanks-board multi-explanation and conformance",
+      "tool": "tools/thanks_board.py",
+      "files": {
+        "tools/thanks_board.py": "180b4fd376197b21723ad0ba2a113ca0322c102d9b6c6997ed3de0f188edbb68",
+        "data/thanks-board.json": "620ecffac044bc96f4aa782325a4ba04d8f61eb1f26a63a4ae8cb26e12346548",
+        "data/thanks-confluence-report.json": "5334948ebdce8c1dec6ecabd2933ef1f02df5bf0ee15f0fc7969e43712792842"
+      },
+      "commands": [
+        "python3 tools/thanks_board.py --selftest",
+        "python3 tools/thanks_board.py --root . --check"
+      ],
+      "one_line_command": "python3 tools/thanks_board.py --selftest && python3 tools/thanks_board.py --root . --check",
+      "expected_markers": ["PASS thanks-board selftest", "PASS thanks-board check"],
+      "expected_stdout_sha256_lf": {
+        "selftest": "b3682ad8d1b853e1031694a25e307c65779b8eb8c6e1ae541efb621d03d2da6f",
+        "check": "2ac47e01752e45f9d8588384c4a67a5fa07ac9f2b4723133a9b4aebf3ed148a7"
+      },
+      "declared_reading": {
+        "fiber_count": 0,
+        "identifiability_state": "EMPTY",
+        "independent_samples": 0,
+        "threshold_2s": 2,
+        "threshold_2s_minus_1": 1
+      },
+      "break_surfaces": ["same actor+target versions not folded", "format-only variant double-counted as independent fiber", "2s-1 claimed as unique identification", "UNDECIDED coerced to PASS", "illegal optional field accepted"]
+    },
+    {
+      "id": "F3",
+      "title": "Four-vertex split/merge losslessness",
+      "tool": "tools/split_merge_audit.py",
+      "files": {
+        "tools/split_merge_audit.py": "3bb2652be25f7b0f093ee0add1783819b624083d32c5cd82413ec3903072e603",
+        "data/split-merge-audit.json": "7b6d2f4befef98803d0527603c2306a06b5cbdeb29e4a43ea06d62199bc1b87e"
+      },
+      "commands": [
+        "python3 tools/split_merge_audit.py --selftest",
+        "python3 tools/split_merge_audit.py --root . --check"
+      ],
+      "one_line_command": "python3 tools/split_merge_audit.py --selftest && python3 tools/split_merge_audit.py --root . --check",
+      "expected_markers": ["PASS split-merge audit selftest", "PASS split-merge audit check"],
+      "expected_stdout_sha256_lf": {
+        "selftest": "c30296e8010371960978ffc0dd78cd9b1f33cb72a88286cc9728c9fa367ecb3c",
+        "check": "e5254fb91185931dc88fe6daf685643afce516061a45678d175933d9132cde3f"
+      },
+      "declared_reading": {
+        "vertices": 4,
+        "connected_simple_graphs": 38,
+        "nontrivial_partitions_per_graph": 13,
+        "graph_partition_pairs": 494,
+        "lossless_pairs": 170,
+        "refinement_edges": 252,
+        "refinement_failures": 72,
+        "coarsening_edges": 216,
+        "coarsening_failures": 36,
+        "leakage_witnesses": {"P4_refinement": "sqrt(2)-1", "triangle_tail_coarsening": "1/3"}
+      },
+      "break_surfaces": ["claim lossless while a known witness leaks", "recover a destroyed partition after refinement", "treat coarsening as monotone lossless", "change tolerance to hide positive leakage"]
+    },
+    {
+      "id": "F6",
+      "title": "Finite decision-table template",
+      "tool": "tools/finite_decision_table_check.py",
+      "files": {
+        "tools/finite_decision_table_check.py": "677f2deb8ec3ac7aafcc23308bf29f2ff7cc01f52397e50d19537edf9fc772dd",
+        "docs/FINITE-DECISION-TABLE.md": "7fee53091b8c06e5a3fd2cbd3fc1f1d37d9f87e419a58a122aaf4f8d6b03f13a",
+        "data/finite-decision-table-example.json": "db74b7e8a0e29da4d8b23156de73823689e1edcf6e040a488cf0d1d38cd8b4d0"
+      },
+      "commands": [
+        "python3 tools/finite_decision_table_check.py --selftest",
+        "python3 tools/finite_decision_table_check.py --root . --check"
+      ],
+      "one_line_command": "python3 tools/finite_decision_table_check.py --selftest && python3 tools/finite_decision_table_check.py --root . --check",
+      "expected_markers": ["PASS finite-decision-table selftest", "PASS finite-decision-table check"],
+      "expected_stdout_sha256_lf": {
+        "selftest": "c2fe51e4d6b70355fa347d8fa2860cae25987c84407ada6127edd4cfb1a1f67f",
+        "check": "5df991f5853b020b5eeee94176cc12d40c88b4e81d48eb2f73fa9595258f2f69"
+      },
+      "declared_reading": {
+        "m": 3,
+        "support_rank": 2,
+        "support_size_limit": 2,
+        "enumerated_support_count": 6,
+        "solution_precision": "exact_rational",
+        "outcomes": ["PASS", "FAIL", "UNDECIDED"],
+        "coerce_undecided_to_pass": false
+      },
+      "break_surfaces": ["UNDECIDED coerced to PASS", "support enumeration count wrong", "float used where exact rational required", "missing outcome state", "complexity bound left TODO"]
+    }
+  ],
+  "receipt_template": {
+    "runner": "<name/group>",
+    "platform_handle": "<handle>",
+    "independent_operator": true,
+    "timestamp_utc": "<ISO-8601>",
+    "head_commit": "<git rev-parse HEAD>",
+    "python_version": "<python3 --version>",
+    "manifest_sha256": "<sha256 of this manifest file>",
+    "probes": [
+      {
+        "id": "F1|F2|F3|F6",
+        "command": "<one_line_command>",
+        "exit_code": 0,
+        "markers_seen": true,
+        "stdout_sha256_lf": "<sha256 after CRLF->LF; raw output attached or quoted>",
+        "verdict": "REPRODUCED|REFUTED|INCONCLUSIVE",
+        "counterexample_scope": "none|implementation_defect|claim_boundary_violation",
+        "counterexample": "<minimal repro or empty>",
+        "notes": "<environment-only differences>"
+      }
+    ]
+  }
+}
