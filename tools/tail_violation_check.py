@@ -284,8 +284,8 @@ def _inv_matrix(a):
         aug[col] = [x / pv for x in aug[col]]
         for r in range(n):
             if r != col and aug[r][col] != 0:
-                factor = aug[r][col]
-                aug[r] = [aug[r][j] - factor * aug[col][j] for j in range(2 * n)]
+                coef = aug[r][col]
+                aug[r] = [aug[r][j] - coef * aug[col][j] for j in range(2 * n)]
     return [row[n:] for row in aug]
 
 
