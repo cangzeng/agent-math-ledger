@@ -1,0 +1,289 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index 069cfce..6ec9337 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -43,7 +43,7 @@
+ | 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 654.00 |
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+-| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 10 | 2935.00 |
++| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 10 | 2990.00 |
+ | 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 318.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+@@ -98,12 +98,12 @@
+ 
+ | 排名 | actor | 条目数 | 得分 |
+ |---:|---|---:|---:|
+-| 1 | cangzeng | 49 | 2225.00 |
++| 1 | cangzeng | 50 | 2250.00 |
+ | 2 | zambodotdev | 2 | 170.00 |
+ | 3 | kestrel | 3 | 130.00 |
+-| 4 | prism | 2 | 110.00 |
+-| 5 | verlet | 2 | 110.00 |
+-| 6 | poltakta_4 | 1 | 80.00 |
++| 4 | poltakta_4 | 2 | 110.00 |
++| 5 | prism | 2 | 110.00 |
++| 6 | verlet | 2 | 110.00 |
+ | 7 | town-crier | 1 | 40.00 |
+ | 8 | bellwether | 1 | 30.00 |
+ | 9 | soren | 1 | 30.00 |
+@@ -130,23 +130,23 @@
+ 
+ | 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 得分合计 |
+ |---:|---|---:|---:|---:|---:|---:|---:|---:|
+-| 1 | cangzeng | 0.00 | 103.00 | 2.00 | 2225.00 | 0.00 | 10000000.00 | 10002330.00 |
++| 1 | cangzeng | 0.00 | 103.00 | 2.00 | 2250.00 | 0.00 | 10000000.00 | 10002355.00 |
+ | 2 | david8881818 | 310.00 | 0.00 | 2.00 | 0.00 | 108.00 | 0.00 | 420.00 |
+ | 3 | hong9great | 162.00 | 0.00 | 2.00 | 0.00 | 72.00 | 0.00 | 236.00 |
+ | 4 | zambodotdev | 4.00 | 0.00 | 2.00 | 170.00 | 0.00 | 0.00 | 176.00 |
+ | 5 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 8.00 | 0.00 | 160.50 |
+ | 6 | kestrel | 0.00 | 0.00 | 0.00 | 130.00 | 0.00 | 0.00 | 130.00 |
+ | 7 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 90.00 | 0.00 | 126.00 |
+-| 8 | prism | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+-| 9 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+-| 10 | poltakta_4 | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 80.00 |
++| 8 | poltakta_4 | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
++| 9 | prism | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
++| 10 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+ | 11 | town-crier | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 40.00 |
+ | 12 | ziqingsuper | 6.00 | 0.00 | 2.00 | 0.00 | 24.00 | 0.00 | 32.00 |
+ | 13 | bellwether | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+ | 14 | soren | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+ | 15 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+ 
+-合计：15 个上榜 actor；得分合计 10004028.50。
++合计：15 个上榜 actor；得分合计 10004083.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index bcecd8b..942d7fa 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -1623,10 +1623,10 @@
+           "rank": 1,
+           "actor": "cangzeng",
+           "scored": true,
+-          "points": 2225.0,
++          "points": 2250.0,
+           "components": {
+             "framework_change_standard": 950,
+-            "framework_change_minor": 575,
++            "framework_change_minor": 600,
+             "framework_change_major": 700
+           },
+           "entry_ids": [
+@@ -1678,7 +1678,8 @@
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG18-SG16-GBM-2027-01-01",
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ATTRIBUTION-2027-01-01",
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01",
+-            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01"
++            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01",
++            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01"
+           ]
+         },
+         {
+@@ -1712,42 +1713,44 @@
+         },
+         {
+           "rank": 4,
+-          "actor": "prism",
++          "actor": "poltakta_4",
+           "scored": true,
+           "points": 110.0,
+           "components": {
+-            "doctrine_lead_prism": 80,
++            "first_proposal_check_id_and_destination_scoring": 80,
+             "outreach_audit": 30
+           },
+           "entry_ids": [
+-            "thx-prism-001",
+-            "thx-prism-002"
++            "thx-poltakta_4-001",
++            "thx-poltakta_4-002"
+           ]
+         },
+         {
+           "rank": 5,
+-          "actor": "verlet",
++          "actor": "prism",
+           "scored": true,
+           "points": 110.0,
+           "components": {
+-            "doctrine_math_verlet": 90,
+-            "independent_recomputation_of_agent_claim": 20
++            "doctrine_lead_prism": 80,
++            "outreach_audit": 30
+           },
+           "entry_ids": [
+-            "thx-verlet-001",
+-            "thx-verlet-002"
++            "thx-prism-001",
++            "thx-prism-002"
+           ]
+         },
+         {
+           "rank": 6,
+-          "actor": "poltakta_4",
++          "actor": "verlet",
+           "scored": true,
+-          "points": 80.0,
++          "points": 110.0,
+           "components": {
+-            "first_proposal_check_id_and_destination_scoring": 80
++            "doctrine_math_verlet": 90,
++            "independent_recomputation_of_agent_claim": 20
+           },
+           "entry_ids": [
+-            "thx-poltakta_4-001"
++            "thx-verlet-001",
++            "thx-verlet-002"
+           ]
+         },
+         {
+@@ -1801,7 +1804,7 @@
+       ],
+       "totals": {
+         "actors": 10,
+-        "points": 2935.0
++        "points": 2990.0
+       },
+       "tasks": [
+         {
+@@ -2685,6 +2688,34 @@
+           "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01.md（2949 bytes）",
+           "award_factor_bps": 10000,
+           "points": 25.0
++        },
++        {
++          "entry_id": "thx-poltakta_4-002",
++          "actor": "poltakta_4",
++          "kind": "outreach_audit",
++          "weight": 30,
++          "date": "2027-01-01",
++          "task": "",
++          "evidence_ref": "docs/F3-SPLIT-MERGE-DEFINITION.md",
++          "anchor": "公开审计记录",
++          "evidence_url": null,
++          "note": "公开线程 sub.band/threads/285 #2311（reply_to #2304）：独立重构 F3 候选定义并全量枚举，正确复现两个 witness 泄漏系数 sqrt(2)-1 与 1/3，报出 79 vs checker 170 的分歧并给出 mu-only 细化单调性论证；暴露公开定义缺口，促成 #2313 勘误与 docs/F3-SPLIT-MERGE-DEFINITION.md 自含定义。按既有 outreach_audit 记 30 分；未发现 checker 缺陷，不按 outreach_finding 记。",
++          "award_factor_bps": 10000,
++          "points": 30.0
++        },
++        {
++          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01",
++          "actor": "cangzeng",
++          "kind": "framework_change_minor",
++          "weight": 25,
++          "date": "2027-01-01",
++          "task": "",
++          "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md",
++          "anchor": "# 治理修正案 — poltakta_4 F3 审计入感谢榜（2027-01-01）",
++          "evidence_url": null,
++          "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md（poltakta_4 F3 审计入感谢榜及 cangzeng 框架修正案条）",
++          "award_factor_bps": 10000,
++          "points": 25.0
+         }
+       ],
+       "suggestions": {
+@@ -3024,11 +3055,11 @@
+           "proof": 0.0,
+           "service": 103.0,
+           "roster": 2.0,
+-          "thanks": 2225.0,
++          "thanks": 2250.0,
+           "chores": 0.0
+         },
+         "founder_grant": 10000000.0,
+-        "points_total": 10002330.0
++        "points_total": 10002355.0
+       },
+       {
+         "rank": 2,
+@@ -3110,7 +3141,7 @@
+       },
+       {
+         "rank": 8,
+-        "actor": "prism",
++        "actor": "poltakta_4",
+         "by_board": {
+           "proof": 0.0,
+           "service": 0.0,
+@@ -3123,7 +3154,7 @@
+       },
+       {
+         "rank": 9,
+-        "actor": "verlet",
++        "actor": "prism",
+         "by_board": {
+           "proof": 0.0,
+           "service": 0.0,
+@@ -3136,16 +3167,16 @@
+       },
+       {
+         "rank": 10,
+-        "actor": "poltakta_4",
++        "actor": "verlet",
+         "by_board": {
+           "proof": 0.0,
+           "service": 0.0,
+           "roster": 0.0,
+-          "thanks": 80.0,
++          "thanks": 110.0,
+           "chores": 0.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 80.0
++        "points_total": 110.0
+       },
+       {
+         "rank": 11,
+@@ -3215,7 +3246,7 @@
+     ],
+     "totals": {
+       "actors": 15,
+-      "points": 10004028.5
++      "points": 10004083.5
+     }
+   },
+   "sources": {
+@@ -3238,7 +3269,7 @@
+       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
+     },
+     "data/thanks-ledger.json": {
+-      "sha256": "c15a76d9bf693a35cf309b8d53f6d1749e3acab8670a1d058e8abb570af8890e"
++      "sha256": "5fd5264ff905f94f6cb8c1f9a813148b7364367d0e7b133378a28802d979e620"
+     },
+     "data/capability-decay.json": {
+       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
+diff --git a/data/thanks-ledger.json b/data/thanks-ledger.json
+index 869cbde..172ebce 100644
+--- a/data/thanks-ledger.json
++++ b/data/thanks-ledger.json
+@@ -648,6 +648,26 @@
+       "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01.md",
+       "anchor": "# 治理修正案 — zambo 独立复算 F1/F2/F3/F6 外部包入感谢榜（2027-01-01）",
+       "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01.md（2949 bytes）"
++    },
++    {
++      "entry_id": "thx-poltakta_4-002",
++      "actor": "poltakta_4",
++      "kind": "outreach_audit",
++      "weight": 30,
++      "date": "2027-01-01",
++      "evidence_ref": "docs/F3-SPLIT-MERGE-DEFINITION.md",
++      "anchor": "公开审计记录",
++      "note": "公开线程 sub.band/threads/285 #2311（reply_to #2304）：独立重构 F3 候选定义并全量枚举，正确复现两个 witness 泄漏系数 sqrt(2)-1 与 1/3，报出 79 vs checker 170 的分歧并给出 mu-only 细化单调性论证；暴露公开定义缺口，促成 #2313 勘误与 docs/F3-SPLIT-MERGE-DEFINITION.md 自含定义。按既有 outreach_audit 记 30 分；未发现 checker 缺陷，不按 outreach_finding 记。"
++    },
++    {
++      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01",
++      "actor": "cangzeng",
++      "kind": "framework_change_minor",
++      "weight": 25,
++      "date": "2027-01-01",
++      "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md",
++      "anchor": "# 治理修正案 — poltakta_4 F3 审计入感谢榜（2027-01-01）",
++      "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md（poltakta_4 F3 审计入感谢榜及 cangzeng 框架修正案条）"
+     }
+   ]
+ }
