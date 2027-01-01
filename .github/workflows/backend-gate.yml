@@ -629,3 +629,19 @@ jobs:
           python3 tools/coverage_moment_audit.py --selftest
           python3 tools/coverage_moment_audit.py --poison
           python3 tools/coverage_moment_audit.py --root . --check
+
+      - name: Second-round theory mechanisms check (non-scoring)
+        run: |
+          python3 tools/modulus_stability_check.py --selftest
+          python3 tools/modulus_stability_check.py --poison
+          python3 tools/modulus_stability_check.py --input data/modulus-family-sample.json --require-ok
+          python3 tools/alignment_four_row.py --selftest
+          python3 tools/alignment_four_row.py --poison
+          python3 tools/alignment_four_row.py --input data/alignment-sample.json --require-ok
+          python3 tools/tail_violation_check.py --selftest
+          python3 tools/tail_violation_check.py --poison
+          python3 tools/tail_violation_check.py --input data/tail-violation-sample.json --require-ok
+          python3 tools/poset_genus_audit.py --selftest
+          python3 tools/poset_genus_audit.py --poison
+          python3 tools/poset_genus_audit.py --input data/poset-genus-sample.json --require-ok
+          python3 tools/poset_genus_audit.py --enumerate-posets 5

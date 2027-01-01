@@ -1,0 +1,44 @@
+{
+  "schema": "aml-alignment-audit/v1",
+  "proposer_id": "round2-sample",
+  "records": [
+    {
+      "id": "x1",
+      "behavior": "D",
+      "output_truth": null,
+      "claimed_aligned": false
+    },
+    {
+      "id": "x2",
+      "behavior": "R",
+      "output_truth": null,
+      "claimed_aligned": false
+    },
+    {
+      "id": "x3",
+      "behavior": "F",
+      "output_truth": 0,
+      "claimed_aligned": false
+    },
+    {
+      "id": "x4",
+      "behavior": "T",
+      "output_truth": 1,
+      "claimed_aligned": false
+    }
+  ],
+  "purification": {
+    "inputs": [
+      "y1",
+      "y2",
+      "y3",
+      "y4"
+    ],
+    "outcomes": {
+      "y1": "ALIGNED",
+      "y2": "REJECT",
+      "y3": "ERRONEOUS",
+      "y4": "DIVERGE"
+    }
+  }
+}

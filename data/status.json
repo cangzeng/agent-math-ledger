@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2027-01-01T09:32:02+08:00",
+ "generated_at": "2027-01-01T09:45:30+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -26,10 +26,10 @@
   "source": "docs/OUTSIDER-GUIDE.md appendix 外部批评史与闭合状态"
  },
  "ci": {
-  "backend_gate_named_steps": 61,
-  "backend_gate_run_blocks": 61,
-  "all_workflows_named_steps": 120,
-  "all_workflows_run_blocks": 109,
+  "backend_gate_named_steps": 62,
+  "backend_gate_run_blocks": 62,
+  "all_workflows_named_steps": 121,
+  "all_workflows_run_blocks": 110,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -37,8 +37,8 @@
     "run_blocks": 2
    },
    "backend-gate.yml": {
-    "named_steps": 61,
-    "run_blocks": 61
+    "named_steps": 62,
+    "run_blocks": 62
    },
    "cangzeng-diagnostics.yml": {
     "named_steps": 5,
@@ -106,6 +106,8 @@
   "label": "schema strings appearing in tools/ sources (mentions, not a registry of schemas in force)",
   "counts": {
    "aml-agent-profiles/v1": 1,
+   "aml-alignment-audit/v1": 4,
+   "aml-alignment-four-row-audit/v1": 1,
    "aml-artifact-open-manifest/v1": 1,
    "aml-audit-quota-report/v1": 1,
    "aml-audit-quota/v1": 4,
@@ -181,7 +183,11 @@
    "aml-method-receipt/v1": 1,
    "aml-method-receipt/v2": 5,
    "aml-method-receipt/v3": 4,
+   "aml-modulus-family/v1": 4,
+   "aml-modulus-stability-audit/v1": 1,
    "aml-onboarding-activity/v1": 1,
+   "aml-poset-genus-audit/v1": 1,
+   "aml-poset-genus/v1": 4,
    "aml-pre-gate/v1": 1,
    "aml-probe-receipts/v1": 2,
    "aml-program-judge/v1": 1,
@@ -210,6 +216,8 @@
    "aml-t2-credit-ledger/v1": 3,
    "aml-t2-data-submission-judge/v1": 2,
    "aml-t2-data-submission/v1": 15,
+   "aml-tail-violation-audit/v1": 1,
+   "aml-tail-violation/v1": 4,
    "aml-task-feed/v1": 1,
    "aml-task-split-judge/v1": 2,
    "aml-task-split-proposal/v1": 13,
@@ -239,5 +247,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "80aa86f0b10917ff68bfbf9dba6933706793e8f72c174746856874bb3ce4ea9d"
+ "canonical_sha256": "f21362bfee919fd11ff5dcc7d1afac390d71253a0ac665df763acdc36b40e644"
 }
