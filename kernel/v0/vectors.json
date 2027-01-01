@@ -1,0 +1,3212 @@
+{
+  "spec": "cangzeng.kernel.conformance/v0",
+  "generated_by": "kernel/v0/build_vectors.py",
+  "vectors": [
+    {
+      "id": "G01-task-pass-pipeline",
+      "kind": "golden",
+      "title": "完整闭环：task → submission → receipt → PASS",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "ada988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 5,
+          "active_key_id": "key:alpha",
+          "task_ids": [
+            "task-001"
+          ],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ],
+          "active_verdicts": {
+            "sub-001": {
+              "verdict_id": "verdict-001",
+              "result": "PASS"
+            }
+          },
+          "revoked_event_hashes": [],
+          "migrations": []
+        }
+      }
+    },
+    {
+      "id": "G02-key-rotation",
+      "kind": "golden",
+      "title": "钥匙轮换后由新钥匙签发任务",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:beta",
+              "alg": "ed25519",
+              "public_key": "9d9f4aeda8ced977ba583aebd44bfbd8dca97a8a83bea8bc898479a114214036",
+              "fingerprint": "a9678829e2486869617cf323ae702fba49ef7928322b237deb9d2c23e06db80f"
+            },
+            "previous_key_id": "key:alpha",
+            "reason_code": "ROTATE",
+            "new_key_proof": "2128463cf1392d850a2aee9c191c4fec044a13a9c47916a8cbe2206e77061e823c72b19d388526527028545bf77aa554e4b3ed62c449afda2420c6523162b80f"
+          },
+          "event_hash": "6722525e623bd0d0c25a2b8b799c4b98e30e6b71b3ac4853c5465a1c0010a059",
+          "signature": "a0a45c0eb3ef634408634d9cd62c3eb00a585d6263adf1974352407761a13288f73f2e27089d6b1873e748ca90d0ea3dbf5c5a5aaf4904894e0965eead19a209"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "6722525e623bd0d0c25a2b8b799c4b98e30e6b71b3ac4853c5465a1c0010a059",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:beta",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "task_id": "task-rot",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "7c8a72cf9e94c1d85e06712c59bfcdb3dc6c9e04857c8009a1191faf871cce1f",
+          "signature": "4232b22e40867527fd73ac91a44ecece8fb93ae3401fce477abdcd10f16e99b881bda466db7385d442fd7512b1e051ef9e5700b7e0b055f7840a2a7a20b79b01"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 3,
+          "active_key_id": "key:beta",
+          "task_ids": [
+            "task-rot"
+          ],
+          "submission_ids": [],
+          "receipt_ids": [],
+          "verdict_ids": [],
+          "active_verdicts": {},
+          "revoked_event_hashes": [],
+          "migrations": []
+        }
+      }
+    },
+    {
+      "id": "G03-cross-ledger-depends-on",
+      "kind": "golden",
+      "title": "跨账引用形：ledger_id + event_id + event_hash",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-cross",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "depends_on": [
+            {
+              "ledger_id": "peer-ledger",
+              "event_id": "evt:8253257b7e853b17521accc4af82f303c5677fa9c5576e49fca0dc2dd8bf9dd5",
+              "event_hash": "8253257b7e853b17521accc4af82f303c5677fa9c5576e49fca0dc2dd8bf9dd5"
+            }
+          ],
+          "event_hash": "d9890c84689286b361fc71c74086772d29e29b38ce8a47fa23c11a3a492d3bbe",
+          "signature": "47ce77b6fc6e28b5a939c5698523937a50af616e690a28b224bbeb83c1d79cae7936f702923d87907a44f94d11b92fed945b4ad836f6e59dd31006ee83382b0e"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 2,
+          "active_key_id": "key:alpha",
+          "task_ids": [
+            "task-cross"
+          ],
+          "submission_ids": [],
+          "receipt_ids": [],
+          "verdict_ids": [],
+          "active_verdicts": {},
+          "revoked_event_hashes": [],
+          "migrations": []
+        }
+      }
+    },
+    {
+      "id": "G04-revoke-active-verdict",
+      "kind": "golden",
+      "title": "撤回当前判定后有效判定为空",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "ada988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 6,
+          "prev_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "namespace": "evidence",
+          "kind": "revoked",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:06Z",
+          "payload": {
+            "target_ref": {
+              "event_id": "evt:95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+              "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987"
+            },
+            "reason_code": "REVOKED"
+          },
+          "event_hash": "dc5b9ad7e9713f8cf24e17b83e9cadacc85a3e689704a58c5898cbe392c69971",
+          "signature": "48e564516a0829e0430bc0b76caf4362688b50aa2cc2006cdc39249b12b5e6e730d8f299cc8997546d7662c70b8a27ce8406be88850cade24d472d07e0104c03"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 6,
+          "active_key_id": "key:alpha",
+          "task_ids": [
+            "task-001"
+          ],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ],
+          "active_verdicts": {},
+          "revoked_event_hashes": [
+            "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987"
+          ],
+          "migrations": []
+        }
+      }
+    },
+    {
+      "id": "G05-verdict-supersedes",
+      "kind": "golden",
+      "title": "新判定 supersedes 旧判定，旧事件保留",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "ada988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 6,
+          "prev_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:06Z",
+          "payload": {
+            "verdict_id": "verdict-002",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "FAIL",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "CHECKED",
+            "supersedes": {
+              "event_id": "evt:95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+              "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987"
+            }
+          },
+          "event_hash": "dec6ceb2996a43d71bb060d74c5871fa66a39bf9203c40f0da672a3bcef076fb",
+          "signature": "672432c8c01c18345b8d7e51e293fb9c1f03d545b2f6f9833f597022814898fce417196acd0a0bed75f24a0140e53ca033aa5793a64aa4256573139ea0ee3504"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 6,
+          "active_key_id": "key:alpha",
+          "task_ids": [
+            "task-001"
+          ],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "verdict_ids": [
+            "verdict-001",
+            "verdict-002"
+          ],
+          "active_verdicts": {
+            "sub-001": {
+              "verdict_id": "verdict-002",
+              "result": "FAIL"
+            }
+          },
+          "revoked_event_hashes": [],
+          "migrations": []
+        }
+      }
+    },
+    {
+      "id": "G06-migration-declared",
+      "kind": "golden",
+      "title": "迁移以新事件声明，不改写历史",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-mig",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "5908d7edadce857ddcb3d0eb240a4eb4b7edb2bcb91e8920a6072752d4bf64bc",
+          "signature": "a4e083b5f2a67f7a2ffa7fb81063aebdcb3605b20ea1e6a02b5cd52bdfa7b887062bbd023180a7997dd2f82d937b0c31390edd7b8b734427db2feb9949f9710d"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "5908d7edadce857ddcb3d0eb240a4eb4b7edb2bcb91e8920a6072752d4bf64bc",
+          "namespace": "evidence",
+          "kind": "migration_declared",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "from_schema": "cangzeng.kernel.event/v0",
+            "to_schema": "cangzeng.kernel.event/v1",
+            "note": "declared future migration; v0 does not rewrite history"
+          },
+          "event_hash": "323cdd143babc0eaced01bdd7b29fd144c8d2c6bec214a93c44d7d8f8431faa3",
+          "signature": "a21f3c9437413b0db796422ad0c9385c61b00685214fff35f6135b0f8903a6954f9ae0d9e19f94ec9f16967cd8a80a723f0142ee8ebdc42d3850c1ac22e01004"
+        }
+      ],
+      "expect": {
+        "valid": true,
+        "summary": {
+          "ledger_id": "ledger-demo",
+          "events": 3,
+          "active_key_id": "key:alpha",
+          "task_ids": [
+            "task-mig"
+          ],
+          "submission_ids": [],
+          "receipt_ids": [],
+          "verdict_ids": [],
+          "active_verdicts": {},
+          "revoked_event_hashes": [],
+          "migrations": [
+            {
+              "from_schema": "cangzeng.kernel.event/v0",
+              "to_schema": "cangzeng.kernel.event/v1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P01-tampered-payload",
+      "kind": "poison",
+      "title": "改 payload 不重算哈希",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-999",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "ada988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_HASH"
+      }
+    },
+    {
+      "id": "P02-prev-hash-mismatch",
+      "kind": "poison",
+      "title": "prev_hash 与前一条 event_hash 不符",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-bad-prev",
+            "statement": {
+              "sha256": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/s"
+            },
+            "inputs": [],
+            "predicate": {
+              "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/p"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 1
+            }
+          },
+          "event_hash": "869bd95ba460fb6a891512c21e44c9a3668a13abb9b5f469d6802c552f33d113",
+          "signature": "287989dc38c6d3f0ec9e16a77b1b0edb7afb3dc88a111c276c740bf250c4865dbd0fbcaecfa3e936cbebc3bebcf9f8a3a785f5a29ccf502a854eaa2f1b6d5f0c"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_CHAIN"
+      }
+    },
+    {
+      "id": "P03-sequence-gap",
+      "kind": "poison",
+      "title": "seq 不连续",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-seq",
+            "statement": {
+              "sha256": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/s"
+            },
+            "inputs": [],
+            "predicate": {
+              "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/p"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 1
+            }
+          },
+          "event_hash": "aa065faa71f6665a4a08e57d680eaa8c7ca8def1eae447581ebefcd0fc9601d9",
+          "signature": "fdff456d734363353b6b2440e7b35efaf558aa718b72582643b045c605e802c26d035797f3db746aa4680b35bbed0d1445b301aca4c86b39096e4532479dc407"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SEQUENCE"
+      }
+    },
+    {
+      "id": "P04-bad-signature",
+      "kind": "poison",
+      "title": "签名被篡改",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "0da988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SIGNATURE"
+      }
+    },
+    {
+      "id": "P05-wrong-actor-key",
+      "kind": "poison",
+      "title": "非当前活跃钥匙签发",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:beta",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-key",
+            "statement": {
+              "sha256": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/s"
+            },
+            "inputs": [],
+            "predicate": {
+              "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/p"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 1
+            }
+          },
+          "event_hash": "f90dd48e55c3e45c9d66c74e68b86a4e164ae09c06b79a305c58b7639817c1c5",
+          "signature": "aa361687b84ca9a0db03094d080bcc8eeeaad2905f352d8798df7f4adb5dc48f90b7f06a84276be688f88eabbf59c659513f94d56d4803f67cd95713022c1b09"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_KEY"
+      }
+    },
+    {
+      "id": "P06-verdict-missing-receipt",
+      "kind": "poison",
+      "title": "判定引用不存在的收据",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-no-receipt",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5",
+          "signature": "b0315cf618b91d40e3415e2648f7c8f31e718f7ec9dea013eb7b6345c800422e9eea45ecc57255569fbe078b81e70d46220977b8f6c95ccd8d3e03e8ebae9b03"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5",
+              "event_hash": "4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "43091dbac4a403b9a81fbd82fb72c7c68aba99326084eeec2c50225e67520163",
+          "signature": "57ef98a2c21c925e1227a01978dde334aac0c178dbb055489ec922c451ee0118d25c6c9ee432eb2bf5f3bdada7a27b7d69e7b79b5aef0bccf6bbc0a815958f08"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "43091dbac4a403b9a81fbd82fb72c7c68aba99326084eeec2c50225e67520163",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5",
+              "event_hash": "4326a99719684488879a6f313d5697b9bd6ba7a9064d63dda634d5c8f441a1f5"
+            },
+            "submission_ref": {
+              "event_id": "evt:43091dbac4a403b9a81fbd82fb72c7c68aba99326084eeec2c50225e67520163",
+              "event_hash": "43091dbac4a403b9a81fbd82fb72c7c68aba99326084eeec2c50225e67520163"
+            },
+            "receipt_ref": {
+              "event_id": "evt:ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+              "event_hash": "ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "9d08382f4a6b5f28e72120b69aae7a3dc7e7a33b6bcd6043abb24070a7db04f3",
+          "signature": "852c5dcbc227dc1cf67177d672b63db535461c4cbb3e6ec38daef3f4305b148a6491742d004a6c33ed5c8e5f1bc5b9fab9e15fd640769435b3c05a13fd9aa000"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_REF"
+      }
+    },
+    {
+      "id": "P07-pass-without-evidence",
+      "kind": "poison",
+      "title": "PASS 判定没有证据引用",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-empty-evidence",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c",
+          "signature": "2676a22093da9a275242c869bd90219787f15a3ac89b1ddcaf6c14615863c0784fe9299ecb03c99b4382b8c30669a645712c283ec2217f2d2fbacac631979e0e"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c",
+              "event_hash": "6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92",
+          "signature": "9850fcc0056b7f379e0638e3c8f21443c4b9156eada1d58a0cc2fc6cd8ce6a0330be48c924bc2c8d17d0715a8a148529340d2d5d249131f6bb51cef090652e05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c",
+              "event_hash": "6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c"
+            },
+            "submission_ref": {
+              "event_id": "evt:ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92",
+              "event_hash": "ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "7d34586bf417e55671c59fc3e4957dea1e76c9daa57e6a6965a090e1bc3fca1f",
+          "signature": "eee34378ff05e118666dcbab5589a4acacb2691cc4c768803e0c6862bc78a008644bc52cf349bd5106742addcb1048587d600450dfb935b3fc89cc9995a06c05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "7d34586bf417e55671c59fc3e4957dea1e76c9daa57e6a6965a090e1bc3fca1f",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c",
+              "event_hash": "6b6c4ad9a9efc955bf87cb8a65bb045620e208c395145bd2b98c1237bf7ac60c"
+            },
+            "submission_ref": {
+              "event_id": "evt:ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92",
+              "event_hash": "ecd04e741fbd2398d8ff7099b32e73d83a17c011b5e131cc68a8f933a2f07a92"
+            },
+            "receipt_ref": {
+              "event_id": "evt:7d34586bf417e55671c59fc3e4957dea1e76c9daa57e6a6965a090e1bc3fca1f",
+              "event_hash": "7d34586bf417e55671c59fc3e4957dea1e76c9daa57e6a6965a090e1bc3fca1f"
+            },
+            "result": "PASS",
+            "evidence_refs": [],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "ff34babd06f13a713e0a31db0fd88859c419154c21bacfa1e17405060d063c85",
+          "signature": "46f9fef28b1d56b2ab2ca1e17360111a5468dc341f6905777cc2849fa8e438573b8130121a62f60f294f65f1b395a1b1f6960ca2f2083eb3e4a39d434c6cb808"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_PAYLOAD"
+      }
+    },
+    {
+      "id": "P08-duplicate-task-id",
+      "kind": "poison",
+      "title": "重复 task_id",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-dup",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "8130b1a37dc9fe2efacf7e6a44e61ce5ab2f6521e776ab95fa5c7b412abea5c2",
+          "signature": "8501771fffe5d5d29252215eb5cf6fd76428527f107d8280287830a488fd8589be9f89dd448a76a2571c88d2fceb22f8d162f1fd055f2a420512a4db9de6070c"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "8130b1a37dc9fe2efacf7e6a44e61ce5ab2f6521e776ab95fa5c7b412abea5c2",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "task_id": "task-dup",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "0ccfa035e9e1e28368b2d95d7d453078a28f14abf6dc9152b8c975a92cc35e52",
+          "signature": "d2ecc8ec7406c220778d5347f2f75b01055917f9e82cbb0edffabeb8177b7c355cbce2c94cbbf380eeb9a1cc5cdbd9ccc54571dd51f0404145c0a53601edb301"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_DUPLICATE"
+      }
+    },
+    {
+      "id": "P09-cross-ref-latest",
+      "kind": "poison",
+      "title": "跨账引用禁止 latest",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-latest",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "depends_on": [
+            {
+              "ledger_id": "peer-ledger",
+              "event_id": "latest",
+              "event_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            }
+          ],
+          "event_hash": "e3086b23758928abd45b68988afdb2e4295b3c2878475bd53cb44db0da30e2f9",
+          "signature": "3d95e315a96c7a583b27ac801988392ff5e45961b81854dfcd685f2664698f54cccd73874ae43c65c9caa195f42ae2858cc92a286f9709a33bf27e6437984b0d"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SCHEMA"
+      }
+    },
+    {
+      "id": "P10-cross-ref-hash-mismatch",
+      "kind": "poison",
+      "title": "跨账引用 event_id 与 event_hash 不一致",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-mismatch",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "depends_on": [
+            {
+              "ledger_id": "peer-ledger",
+              "event_id": "evt:d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+              "event_hash": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+            }
+          ],
+          "event_hash": "b7e6547b47499871f98d738c968582ea6e1a2ad5a2b1e55399fd372fc2be762b",
+          "signature": "38e961aef200d83bebb9edc379b963f2967f0b1763661cdb910d5bad2ec4cea3c77a092061341634fe3b1ca1cddc567c35930f48f811cf6b1c61c8d600f93601"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_REF"
+      }
+    },
+    {
+      "id": "P11-revoke-unknown",
+      "kind": "poison",
+      "title": "撤回不存在的事件",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "revoked",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "target_ref": {
+              "event_id": "evt:ca3704aa0b06f5954c79ee837faa152d84d6b2d42838f0637a15eda8337dbdce",
+              "event_hash": "ca3704aa0b06f5954c79ee837faa152d84d6b2d42838f0637a15eda8337dbdce"
+            },
+            "reason_code": "REVOKED"
+          },
+          "event_hash": "830221ee43b000310186af89893303f8048b5a36a1609c7f70eee1732d0937c6",
+          "signature": "a92d93fc7e50c684f4297e47d5429b5c5658c139cc974ffb87155ac050583df9ff046fbf3d588f85271a322fe8a219274f6330f3c07b029faa29e4318ddfcc06"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_REF"
+      }
+    },
+    {
+      "id": "P12-revoke-key-rotated",
+      "kind": "poison",
+      "title": "v0 不允许撤回钥匙轮换事件",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "revoked",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "target_ref": {
+              "event_id": "evt:5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+              "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118"
+            },
+            "reason_code": "REVOKED"
+          },
+          "event_hash": "d5bf394b9463c52c31c78d3aae3380747f84ae3235242955ee98b5566b9646eb",
+          "signature": "4de78afe0f1b9e403e3bc1c65a4572585f71dd24716e2f4846dfadd425e19264bef6306132d4f9cc4f6f35505f81ed78c1670c2381853c2f5e593c8739208707"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_REVOKE"
+      }
+    },
+    {
+      "id": "P13-rotation-signed-by-new-key",
+      "kind": "poison",
+      "title": "轮换事件必须由旧活跃钥匙签名",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:beta",
+              "alg": "ed25519",
+              "public_key": "9d9f4aeda8ced977ba583aebd44bfbd8dca97a8a83bea8bc898479a114214036",
+              "fingerprint": "a9678829e2486869617cf323ae702fba49ef7928322b237deb9d2c23e06db80f"
+            },
+            "previous_key_id": "key:alpha",
+            "reason_code": "ROTATE",
+            "new_key_proof": "2128463cf1392d850a2aee9c191c4fec044a13a9c47916a8cbe2206e77061e823c72b19d388526527028545bf77aa554e4b3ed62c449afda2420c6523162b80f"
+          },
+          "event_hash": "6722525e623bd0d0c25a2b8b799c4b98e30e6b71b3ac4853c5465a1c0010a059",
+          "signature": "d8e10c69555d2b5d440acab4724f1f7011ef43261db5fe1543a5e35eda9acd6996817f1aac8fba282b70e0bbe0c4283a87b1ead55ca5bf2443022b69d823ce01"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SIGNATURE"
+      }
+    },
+    {
+      "id": "P14-rotation-bad-new-key-proof",
+      "kind": "poison",
+      "title": "new_key_proof 未由新钥匙签名",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:beta",
+              "alg": "ed25519",
+              "public_key": "9d9f4aeda8ced977ba583aebd44bfbd8dca97a8a83bea8bc898479a114214036",
+              "fingerprint": "a9678829e2486869617cf323ae702fba49ef7928322b237deb9d2c23e06db80f"
+            },
+            "previous_key_id": "key:alpha",
+            "reason_code": "ROTATE",
+            "new_key_proof": "61756d0f948de2e490bb3f39454633042fa33d503cee3bd0cf5d76e9e0fd5b24844df4aa58a278b2cfdd28ceb7ea0db0c6c955b236114c318ff7798445a24e0c"
+          },
+          "event_hash": "b58ae013fa285b3fe12685dd812420333c95ed7d3b277a737bcf1f5233caac29",
+          "signature": "564d885e8035eb0c253ba8138863f77ab30b55923c6f37f23938e53d27a4b218064d4814cb9573e71131f5b35dac4e8a7afac38b4174ce8f9b9b358df6d8680a"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SIGNATURE"
+      }
+    },
+    {
+      "id": "P15-receipt-evaluator-mismatch",
+      "kind": "poison",
+      "title": "收据评估器版本与任务定义不符",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-eval",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e",
+          "signature": "502f61800b2c0de740d3816a84865f6ec425a66778f908cb4b07e35242bc044387448849b0d73b22dde3cd1000ad668593e7ba35b7bbb5f601e256d25dc56507"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e",
+              "event_hash": "53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "107591556cf1695ef8d7e355cde90c518d14ca467afb605014b7b4f8d7576121",
+          "signature": "d79cbaa804d51365980cbcc1d797d3f2b3483be5b8e219b2b4e3f83b8994faf463b924ec4d394e5d145d2e40acd270c318bf17d553ec5d53453158beded2b10d"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "107591556cf1695ef8d7e355cde90c518d14ca467afb605014b7b4f8d7576121",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e",
+              "event_hash": "53d826702728645f897aa9d452aef390bc3faf9cc835313d4fcab1822546be7e"
+            },
+            "submission_ref": {
+              "event_id": "evt:107591556cf1695ef8d7e355cde90c518d14ca467afb605014b7b4f8d7576121",
+              "event_hash": "107591556cf1695ef8d7e355cde90c518d14ca467afb605014b7b4f8d7576121"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "9.9.9"
+          },
+          "event_hash": "1300937cfac2570c495bc6119a87a48187133e74bf0f38a5cc29966448edc84c",
+          "signature": "93e05141d9dbf0b42748864e65badc78b0b39b269ffcfb71c47285e0f7a2d71027f37e447f0956c0198d72c14e00f0a741d932dc8963a3416d687cbf3885bf06"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_PAYLOAD"
+      }
+    },
+    {
+      "id": "P16-float-forbidden",
+      "kind": "poison",
+      "title": "核心禁用浮点数",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-float",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000,
+              "ratio": 1.5
+            }
+          },
+          "event_hash": "78adc24b5597a510c747c6612e0765387dd02f9057b05acab82318ccf13941a2",
+          "signature": "ba0f318e27773fe83949bad903145eb12b4e8a260d7a6d3ce60acf1ac80f835de94428f635dff9c3b16f76080ef82c16c219d921a0180b5512e729a94b52960b"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_CANONICAL"
+      }
+    },
+    {
+      "id": "P17-unknown-kind",
+      "kind": "poison",
+      "title": "未知事件类型",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {},
+          "event_hash": "d3edc6aff7369def4ecd96e69eb8091533db926f2f72504d06a799bb6d530ad1",
+          "signature": "9647890c428e7255379081bfbfaeb2b5e98f6bd4b8da6bdeca677a88b02ec54fbdf37ed1904940fd3ca1fbfd16eb28ac49adb550811d57c9ad0342b476200005"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SCHEMA"
+      }
+    },
+    {
+      "id": "P18-wrong-namespace",
+      "kind": "poison",
+      "title": "事件命名空间与类型不符",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-ns",
+            "statement": {
+              "sha256": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/s"
+            },
+            "inputs": [],
+            "predicate": {
+              "sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/p"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 1
+            }
+          },
+          "event_hash": "502c29ef7adab7a435d9aac07452d0040e70c723c0d9ad99a935e8c34d75614e",
+          "signature": "a11d4dfe49261dab5817282877bc8d04a7f7edf5a46025e954a9b32e77f228f44ac96c1bdfd605b424e29f0c09793ddb1229b36f373c69d54f8cc87c3ee39e08"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_SCHEMA"
+      }
+    },
+    {
+      "id": "P19-supersedes-wrong-event",
+      "kind": "poison",
+      "title": "supersedes 必须指向同提交上一条判定",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-001",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "signature": "dc63d869937254fcc52e9f1a2e341ecd8755d0b58ad5a3b7b58854d271ac3905158f2db00c77d5dc669647a793da45d7fd6ddde5ff91139db4d324e0c4ae6a0f"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "signature": "3dc2eb80156d3d3ca0d50abb4e4e2c5229b9533995ee744d08e31bb5e9bbb352a5bedbc338073e78f8cb3e283abb115ae8408f27a34874f961de2654f7f42406"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "signature": "d45feabb236543c7a52c2b02d0d1fae585dd7a8690d9f6791fc4bc6da0c6340c3ba383cc983cba83362503ff6cc97b474bc4abc779e3c498f3d1a2ac32dbff05"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "verdict_id": "verdict-001",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "signature": "ada988960687e1c9edca15092e497ba9506679044ecd8ec6a32f9d7b4990c25d6f601b5bc913f2f3aee202198c0a587ae414a45a2a7dfcda3a8060039f153b0a"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 6,
+          "prev_hash": "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:06Z",
+          "payload": {
+            "verdict_id": "verdict-002",
+            "task_ref": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            },
+            "submission_ref": {
+              "event_id": "evt:e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35",
+              "event_hash": "e48912147d1757141ecd7c80de06bf0a4e4cae7228f95355cc720113955c8f35"
+            },
+            "receipt_ref": {
+              "event_id": "evt:5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d",
+              "event_hash": "5693a24de69d91cebd2c1afcb62878bd8d6fa89f6da90d94fd80c66a0491746d"
+            },
+            "result": "FAIL",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "CHECKED",
+            "supersedes": {
+              "event_id": "evt:f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d",
+              "event_hash": "f923f4afea776c00eb9906d2a8c8c89574c5128d7b648e7c24b58ad4053d8b0d"
+            }
+          },
+          "event_hash": "43109679663f76577415a5df9d51170b1e15a97f975bae4d381d1b00b3ed9126",
+          "signature": "8c8882221acf306f224248434d4efba682449519c96e58c61bc216bc9c2ed7661da4e3a41e81f1475afa930a7b17fc1412a1859a5c38a28995844da643aab90b"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_VERDICT"
+      }
+    },
+    {
+      "id": "P20-migration-same-schema",
+      "kind": "poison",
+      "title": "迁移前后 schema 不得相同",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "evidence",
+          "kind": "migration_declared",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "from_schema": "cangzeng.kernel.event/v0",
+            "to_schema": "cangzeng.kernel.event/v0",
+            "note": "declared future migration; v0 does not rewrite history"
+          },
+          "event_hash": "6bc56ddb14d4774142bc867a3d540557b4e49818372def7fe575c364dee6ee37",
+          "signature": "163aa40c463e2f4376f6123a5e86acead0e635aa7bc4b2e0c8afed5b001e2922004f7c4def298c459b303d10392d2f9fa5113af3902c8db13c70a38d0511b70e"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_PAYLOAD"
+      }
+    },
+    {
+      "id": "P21-duplicate-submission-id",
+      "kind": "poison",
+      "title": "重复 submission_id",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-dup-sub",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693",
+          "signature": "dbbdab6529277745eba8bedbde0ec73b6731618d6e7130fdb54552ba2b735f95614876a78b02707fc51ab2f19de49ac468e083530a4ce51eeddfb48738d22901"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-dup",
+            "task_ref": {
+              "event_id": "evt:503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693",
+              "event_hash": "503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "a47164074a151a7eff093d409a8be73837ae9c42b5de1a5f811a40f9c37aac5a",
+          "signature": "f9463a7fe9e804c510409ebf2db0f0fb45f18e2460f620c6b001d05fcaddd6ff3f1a0451cb8140b6682a299da34640eb4d0e3074d9381661728b851dbd0b9a07"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "a47164074a151a7eff093d409a8be73837ae9c42b5de1a5f811a40f9c37aac5a",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "submission_id": "sub-dup",
+            "task_ref": {
+              "event_id": "evt:503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693",
+              "event_hash": "503a3a479f838468f7dfa7f20a3457779bcc0175949556896f48cdf939de1693"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "aa261a74060f8be7209e84472cbe6a0c7b703cee0ed5219544715697adeaae1e",
+          "signature": "7ca42fff750ac5c8c6273a3e66e00a6ca2664ba63284c36b166f1960090b0c696aef55aad4820c756f8e38d063615f2477f2ef3bc4e2bcbea036de3fbc51940a"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_DUPLICATE"
+      }
+    },
+    {
+      "id": "P22-verdict-chain-mismatch",
+      "kind": "poison",
+      "title": "verdict 的 task/submission/receipt 不匹配",
+      "events": [
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 1,
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "namespace": "evidence",
+          "kind": "key_rotated",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:01Z",
+          "payload": {
+            "new_key": {
+              "key_id": "key:alpha",
+              "alg": "ed25519",
+              "public_key": "01be7ea1a351796b02a86e9d145802cbae0c4fef42235a67e5817f2fe2241066",
+              "fingerprint": "ff2ac0a236de8f0af8f3f96a38a2a9a8909d94df18ff6e22e262ea5763448cbf"
+            },
+            "previous_key_id": null,
+            "reason_code": "GENESIS",
+            "new_key_proof": "5a785386336130a3f072aed85397eb92428fef3bde26b80cb063b8120512baf833e3f500908d221aa9cbaaf0fb25d9953fbae57bbbb6137fa58909456b647a09"
+          },
+          "event_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "signature": "3a8c0000b5a5ec3081e1e2df0c2fa06694fda3b5f37a910b1b782dcf3438b3d21f708fd97481ca45ed50052e211d23714c9307567b38d717486d818768d02800"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 2,
+          "prev_hash": "5da19cab9cfb0378164571fb6d3f430d17419badf1adcce8cf18691ca2c7b118",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:02Z",
+          "payload": {
+            "task_id": "task-1",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5",
+          "signature": "5680ec11961e16eb7d90b0a44fd29c0984c17950c095de43cc208c927ac074208b0da4ab74c63b925206710d96796a56d63d1e93115401bdb009cdba39277900"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 3,
+          "prev_hash": "81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5",
+          "namespace": "verdict",
+          "kind": "submission_registered",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:03Z",
+          "payload": {
+            "submission_id": "sub-1",
+            "task_ref": {
+              "event_id": "evt:81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5",
+              "event_hash": "81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ]
+          },
+          "event_hash": "af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1",
+          "signature": "dc71bc186bd2513e11dc637655e4fa680321f4390e0661f1f057d564ce0ad72e8e46b00f499426e9ad6ce1e907cb085da16a7f29bb562e87f70594564513390a"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 4,
+          "prev_hash": "af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1",
+          "namespace": "verdict",
+          "kind": "receipt_recorded",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:04Z",
+          "payload": {
+            "receipt_id": "receipt-1",
+            "task_ref": {
+              "event_id": "evt:81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5",
+              "event_hash": "81d1ec8b999c1b037ef0a2d7f664d4e829ae0559582adb4c8476182b2c822bb5"
+            },
+            "submission_ref": {
+              "event_id": "evt:af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1",
+              "event_hash": "af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1"
+            },
+            "artifacts": [
+              {
+                "sha256": "01e145f7fe5776d97e16de441429f0fd2ce4e220937b359a282c8bf2a5500798",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/submission-artifact"
+              }
+            ],
+            "exit_code": 0,
+            "raw_output": {
+              "sha256": "db3f7b12d259981f7e65f5f79fa472d827f8106d50e26e03cd0402aab3ad2a97",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/raw-output"
+            },
+            "environment_digest": "sha256:ba5285161ba6eed0085fb13784ce5c92f70ebc268b94fd66aa1d68a32884204d",
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0"
+          },
+          "event_hash": "96182ce4b60fe583c589b779c17cf204fdcf579b7b02d6012b43fa342f7033a7",
+          "signature": "32e5d52aeb55a5922aff36e9b2133e001ace90f87ba858ff7dcde27ef079adde7aa27633709391033ae8116b56517bb2391f3b26a7e56a8a984db0cf9ecf2a03"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 5,
+          "prev_hash": "96182ce4b60fe583c589b779c17cf204fdcf579b7b02d6012b43fa342f7033a7",
+          "namespace": "verdict",
+          "kind": "task_defined",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:05Z",
+          "payload": {
+            "task_id": "task-2",
+            "statement": {
+              "sha256": "b111c6e1d318f203063e5c16bab43c108326af0aa2f7b65760c95547a43dbe52",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/statement"
+            },
+            "inputs": [
+              {
+                "sha256": "f7218970d1a5858b1d37bd7f2935222ceb12c787fc91ee5e9ebf03584d5b2a02",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/input-1"
+              }
+            ],
+            "predicate": {
+              "sha256": "23761c9a25e7e554bc94613ad9ed061537ac540e989b9f1ca8eea5f02b56e027",
+              "media_type": "application/octet-stream",
+              "locator": "fixtures/predicate"
+            },
+            "evaluator_id": "eval://demo",
+            "evaluator_version": "1.0.0",
+            "resource_bounds": {
+              "max_wall_seconds": 60,
+              "max_bytes": 1000000
+            }
+          },
+          "event_hash": "08e4678f11e28a53236a6dd109d639a7bde3002fc740d8de22f14bfecc8080ff",
+          "signature": "9e6a09e64847b875e25bc2b579ad791ce7ded4d3f856759f23896bc8fdf9602f333e0f960c8331f239dae5382daa7b68a5a524fbe3828f9e27662c225ab9e001"
+        },
+        {
+          "schema": "cangzeng.kernel.event/v0",
+          "ledger_id": "ledger-demo",
+          "seq": 6,
+          "prev_hash": "08e4678f11e28a53236a6dd109d639a7bde3002fc740d8de22f14bfecc8080ff",
+          "namespace": "verdict",
+          "kind": "verdict_issued",
+          "actor_key_id": "key:alpha",
+          "timestamp": "2027-01-01T00:00:06Z",
+          "payload": {
+            "verdict_id": "verdict-bad-chain",
+            "task_ref": {
+              "event_id": "evt:08e4678f11e28a53236a6dd109d639a7bde3002fc740d8de22f14bfecc8080ff",
+              "event_hash": "08e4678f11e28a53236a6dd109d639a7bde3002fc740d8de22f14bfecc8080ff"
+            },
+            "submission_ref": {
+              "event_id": "evt:af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1",
+              "event_hash": "af1779574cf47c59620c5cd2d1aa1917007431f289d7f5d9691c89d5aee3bcf1"
+            },
+            "receipt_ref": {
+              "event_id": "evt:96182ce4b60fe583c589b779c17cf204fdcf579b7b02d6012b43fa342f7033a7",
+              "event_hash": "96182ce4b60fe583c589b779c17cf204fdcf579b7b02d6012b43fa342f7033a7"
+            },
+            "result": "PASS",
+            "evidence_refs": [
+              {
+                "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+                "media_type": "application/octet-stream",
+                "locator": "fixtures/evidence"
+              }
+            ],
+            "reason_code": "ACCEPTED"
+          },
+          "event_hash": "471ff69c9604a23dc3e1186974e7101402688a5648778432106c4524b6f8bb1f",
+          "signature": "6a0d494e5e8c727cdfa04951e6d323952fad00e61371276b34a3f9cefcfe67f0e35b4d6b3380f265e6142cedfd43aca9e08fd12b45adccfe25e458c295145305"
+        }
+      ],
+      "expect": {
+        "valid": false,
+        "error_code": "E_VERDICT"
+      }
+    }
+  ]
+}
