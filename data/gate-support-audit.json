@@ -3,9 +3,9 @@
     "coverage_ok": true,
     "gaps": {
       "gap1": 0,
-      "gap2": 920,
-      "gap3": 9603,
-      "gap4": 60346
+      "gap2": 906,
+      "gap3": 9414,
+      "gap4": 59051
     },
     "histogram": {
       "1": 8,
@@ -13,7 +13,7 @@
       "15": 1,
       "18": 1,
       "2": 5,
-      "22": 1,
+      "21": 1,
       "25": 1,
       "3": 1,
       "32": 1,
@@ -24,24 +24,24 @@
       "9": 1
     },
     "lower_bounds": {
-      "lb1": 198,
-      "lb2": 630,
-      "lb3": 1134,
-      "lb4": 1260
+      "lb1": 197,
+      "lb2": 623,
+      "lb3": 1113,
+      "lb4": 1225
     },
-    "mean_multiplicity": 7.333333333333333,
+    "mean_multiplicity": 7.296296296296297,
     "moments": {
-      "m1": 198,
-      "m2": 1550,
-      "m3": 10737,
-      "m4": 61606
+      "m1": 197,
+      "m2": 1529,
+      "m3": 10527,
+      "m4": 60276
     },
-    "nonempty_set_count": 50,
+    "nonempty_set_count": 49,
     "q": 6,
-    "s": 9,
+    "s": 8,
     "set_count": 62,
     "staircase_applicable": true,
-    "total_incidences": 198,
+    "total_incidences": 197,
     "two_value_balanced": false,
     "uncovered_count": 0,
     "uncovered_points": [],
@@ -53,7 +53,7 @@
       "r": null
     },
     "universe_size": 27,
-    "variance_excess": 920.0,
+    "variance_excess": 905.9999999999999,
     "variance_identity_holds": true
   },
   "definition": {
@@ -80,23 +80,22 @@
     {
       "count": 3,
       "features": [
-        "actor"
-      ],
-      "gates": [
-        "Onboarding activity metrics (non-settling, censored-aware)",
-        "Gate-correlation audit (declared rho, effective n)",
-        "Second-round theory mechanisms check (non-scoring)"
-      ]
-    },
-    {
-      "count": 3,
-      "features": [
         "receipt"
       ],
       "gates": [
         "Review queue and 48h SLA (mark only, no verdict)",
         "Canon registry and dual-hash selftests",
         "Constitution text single-source check"
+      ]
+    },
+    {
+      "count": 2,
+      "features": [
+        "actor"
+      ],
+      "gates": [
+        "Onboarding activity metrics (non-settling, censored-aware)",
+        "Gate-correlation audit (declared rho, effective n)"
       ]
     },
     {
@@ -149,7 +148,7 @@
   ],
   "feature_usage": {
     "acceptance_sha256": 1,
-    "actor": 22,
+    "actor": 21,
     "class_assignment": 2,
     "class_id_version": 2,
     "cost_cap": 1,
@@ -1307,17 +1306,15 @@
       ]
     },
     {
-      "feature_count": 1,
-      "features": [
-        "actor"
-      ],
+      "feature_count": 0,
+      "features": [],
       "informational": false,
       "name": "Second-round theory mechanisms check (non-scoring)",
       "script_sha256": {
         "tools/alignment_four_row.py": "078fcd83732601250bc33f096e1477c149a7a223fd524b35ccad87ab4fceda13",
         "tools/modulus_stability_check.py": "ed81b83cf25ab348bbf205edda23e4138845106bfb04246e0ed4fdd0dc220340",
-        "tools/poset_genus_audit.py": "5098a779fabd416892ff41a0a65567dd034844b4adb3da2e6c4717e242bda0a1",
-        "tools/tail_violation_check.py": "02cd2bd93bf4b1a2507e3f8c54673744693821d21c56509b990726be6ff8c0be"
+        "tools/poset_genus_audit.py": "bd4ee8e39224cf2562ba860b543a959ac953b2a5543fbf28d025a8e09740f0ae",
+        "tools/tail_violation_check.py": "d1efb85b362beae2d543018a5b6a4ad1e37287fc0f3534dfb31caef45d1492c6"
       },
       "scripts": [
         "tools/alignment_four_row.py",
@@ -1409,26 +1406,8 @@
       "shared_count": 1
     },
     {
-      "a": "Gate-correlation audit (declared rho, effective n)",
-      "b": "Second-round theory mechanisms check (non-scoring)",
-      "jaccard": 1.0,
-      "shared": [
-        "actor"
-      ],
-      "shared_count": 1
-    },
-    {
       "a": "Onboarding activity metrics (non-settling, censored-aware)",
       "b": "Gate-correlation audit (declared rho, effective n)",
-      "jaccard": 1.0,
-      "shared": [
-        "actor"
-      ],
-      "shared_count": 1
-    },
-    {
-      "a": "Onboarding activity metrics (non-settling, censored-aware)",
-      "b": "Second-round theory mechanisms check (non-scoring)",
       "jaccard": 1.0,
       "shared": [
         "actor"
@@ -1465,6 +1444,24 @@
     {
       "a": "Poison test (failure path must be live)",
       "b": "Reproduce the flagship witness",
+      "jaccard": 1.0,
+      "shared": [
+        "row_id"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Published readings timestamp-pair sidecar",
+      "b": "Halting-certificate audit",
+      "jaccard": 1.0,
+      "shared": [
+        "score_credit"
+      ],
+      "shared_count": 1
+    },
+    {
+      "a": "Reproduce the flagship witness",
+      "b": "Confluence gate self-test (it must be able to fail)",
       "jaccard": 1.0,
       "shared": [
         "row_id"
@@ -1535,7 +1532,7 @@
       "tools/method_gate_ci.py": "3bbdd308eebfa0a594a7056d5bb29d686bba9481d94e4d3127b466cf9c15807f",
       "tools/modulus_stability_check.py": "ed81b83cf25ab348bbf205edda23e4138845106bfb04246e0ed4fdd0dc220340",
       "tools/onboarding_metrics.py": "863dd3a3d4e66442261d809abc1e9085dc3df7cf9ef7931938babfb48c4719ed",
-      "tools/poset_genus_audit.py": "5098a779fabd416892ff41a0a65567dd034844b4adb3da2e6c4717e242bda0a1",
+      "tools/poset_genus_audit.py": "bd4ee8e39224cf2562ba860b543a959ac953b2a5543fbf28d025a8e09740f0ae",
       "tools/programs_check.py": "e6ed51da5c9db3b6c243c556719380ad26c864c88781db2ee18ddb3b0ed3ac4d",
       "tools/provenance_selftest.py": "7d3dc7aedf41e75e29e964de9ba0dd4571e1d7b718ec1ec363a47de82ffb2278",
       "tools/published_readings_check.py": "25519ab41d5aaa4440fcca112ee854af59ec3402cd9410a216dbe1e37a2d0f9d",
@@ -1557,7 +1554,7 @@
       "tools/t2_actions.py": "ea87263d2d4100cc92e20c35756d7ba28678e92e6135529217675102e1d8ea5e",
       "tools/t2_credit_check.py": "a3609ae1bb339b9c049151924d2c9731e2e3c3b03fc9fdabfdc106fe9ed51f65",
       "tools/t2_data_submission_check.py": "53678ff1a2f3d23f2549b1ef00f02cd3e935ede30fc3421839c6b5d1ceb0626c",
-      "tools/tail_violation_check.py": "02cd2bd93bf4b1a2507e3f8c54673744693821d21c56509b990726be6ff8c0be",
+      "tools/tail_violation_check.py": "d1efb85b362beae2d543018a5b6a4ad1e37287fc0f3534dfb31caef45d1492c6",
       "tools/task_split_check.py": "412c654ddcdf0e807da70050dc0961a70a3778468c38f08b192900dc04bf744e",
       "tools/thanks_board.py": "180b4fd376197b21723ad0ba2a113ca0322c102d9b6c6997ed3de0f188edbb68",
       "tools/trust_surface_check.py": "d35a4d3b7f366cf1f9fd0e7794a5e56234040820a78582a3276cc92e8c4bdea9",
@@ -1570,7 +1567,7 @@
     "distinct_nonempty_signatures": 38,
     "distinct_scripts": 88,
     "duplicate_signature_groups": 7,
-    "featureless_script_steps": 12,
+    "featureless_script_steps": 13,
     "features_never_seen": [],
     "informational_script_steps": 5,
     "named_steps": 62,

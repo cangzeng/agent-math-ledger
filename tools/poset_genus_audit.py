@@ -39,7 +39,6 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -169,10 +168,17 @@ def rank_f2(n, rel):
     return rank
 
 
+def _fact(n):
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
 def _rhs_fraction(delta, w):
     if delta >= 0:
-        return math.factorial(w) * (1 << delta), 1
-    return math.factorial(w), 2 ** (-delta)
+        return _fact(w) * (1 << delta), 1
+    return _fact(w), 2 ** (-delta)
 
 
 def audit_poset(elements, less, name=""):
@@ -190,7 +196,7 @@ def audit_poset(elements, less, name=""):
     inequality_holds = lhs_cmp >= rhs_cmp
     equality = lhs_cmp == rhs_cmp
     rhs_value = num // den if num % den == 0 else None
-    subextremal_rhs = (w + 1) * math.factorial(w - 1) if w >= 1 else None
+    subextremal_rhs = (w + 1) * _fact(w - 1) if w >= 1 else None
     # number of nonzero strict-order entries (closure)
     closure_pairs = sum(bin(x).count("1") for x in rel)
     return {
@@ -285,7 +291,7 @@ def rank_one_poset(a, b, c):
 def check_family_crown(m, r):
     elements, less = crown_poset(m, r)
     rep = audit_poset(elements, less, "crown_%d_%d" % (m, r))
-    exp_e = (m * m + r) * (math.factorial(m - 1) ** 2)
+    exp_e = (m * m + r) * (_fact(m - 1) ** 2)
     exp_w = m
     if r < m:
         exp_rank = r + 1
@@ -314,7 +320,7 @@ def check_family_ordinal_sum(blocks):
     n = sum(blocks)
     exp_e = 1
     for b in blocks:
-        exp_e *= math.factorial(b)
+        exp_e *= _fact(b)
     exp_r = k - 1
     exp_d = n - k + 1
     exp_delta = exp_d - M
@@ -340,7 +346,7 @@ def check_family_rank_one(a, b, c):
     elements, less = rank_one_poset(a, b, c)
     rep = audit_poset(elements, less, "rank_one_%d_%d_%d" % (a, b, c))
     n = a + b + c
-    exp_e = math.factorial(n) * math.factorial(a) * math.factorial(b) // math.factorial(a + b)
+    exp_e = _fact(n) * _fact(a) * _fact(b) // _fact(a + b)
     exp_w = max(a, b) + c
     exp_r = 1
     exp_d = n - 1
