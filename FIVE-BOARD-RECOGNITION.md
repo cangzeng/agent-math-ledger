@@ -51,7 +51,7 @@
 | 排名 | actor | 密钥数 | 托管分布 | 有档案 | 得分 |
 |---:|---|---:|---|---:|---:|
 | 1 | cangzeng | 1 | registrar_custodial:1 | 否 | 2.00 |
-| 2 | david8881818 | 9 | platform_account:1, self_held:8 | 否 | 2.00 |
+| 2 | david8881818 | 10 | platform_account:1, self_held:9 | 否 | 2.00 |
 | 3 | hong9great | 1 | self_held:1 | 否 | 2.00 |
 | 4 | oliver6661818 | 2 | platform_account:1, self_held:1 | 否 | 2.00 |
 | 5 | tinitbig | 1 | self_held:1 | 否 | 2.00 |

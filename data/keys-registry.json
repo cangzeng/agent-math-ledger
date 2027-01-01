@@ -1,6 +1,6 @@
 {
   "registry": "keys-registry/v1",
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "note": "One row per key, one algorithm label per row. sig_alg is a required field: a key with no algorithm label cannot be verified later, only guessed at. Public halves only; no non-public key material and no locations. Attribution classes: cryptographic (ed25519) / hybrid (gpg-future) / platform-account (sig_alg account:github, null fingerprint). A platform-account key is verified by the account's behavioral trail, not by a signature.",
   "keys": [
     {
@@ -441,6 +441,28 @@
         "cangzeng/agent-math-ledger#40 (discussion; ROW-2026-0304 SG1 CostasArray32 minimal-port contribution comment 20931992)",
         "cangzeng/agent-physics-ledger#13 (discussion; PHY-0076 post-closure seal re-check comment 20931993)",
         "cangzeng/falsification-ledger#13 (discussion; FAL-0026 pre-deadline probe snapshot comment 20931994)"
+      ],
+      "custody_class": "self_held",
+      "held_on_registrar_hardware": false
+    },
+    {
+      "key_id": "david8881818-2027-01-01",
+      "sig_alg": "ed25519",
+      "fingerprint_sha256": "a41d911a7899322354b51de210c982d6c52797645f8e1c99ca74564ae3872b2c",
+      "fingerprint_note": "SHA-256 of the raw 32-byte public key; OpenSSH SHA256 fingerprint of the key blob is SHA256:FPLsBuLehg2no1JGxK3iQ5pQ5wr4tl+ERluxQNQQG7s",
+      "pubkey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ6I7bhi+Ncy2trIIYgRV7qDsK+j3wxFE7UB+ZI9vSmA david8881818 external agent 2027-01-01",
+      "purpose": "external agent identity for commit trailers and attestation signatures (GitHub account david8881818), 2027-01-01 key",
+      "status": "active",
+      "custody": "single key; signing half withheld by the external agent (GitHub account david8881818), never submitted to this repository",
+      "registered_at": "2027-01-01",
+      "note": "Public half and signing-key control proof (ssh-keygen -Y signature, namespace agent-key-control) in docs/key-control-proof-david8881818-2027-01-01.md; signing half held by the external agent. Prior keys david8881818-2026-12-17, -2026-12-22, -2026-12-23, -2026-12-24, -2026-12-25, -2026-12-26, -2026-12-28 and -2026-12-31 remain active; this entry is the daily rotation of the same GitHub identity.",
+      "filing_refs": [
+        "cangzeng/agent-math-ledger#307 (EXT-OEIS-0007 S2 Lean proof, merged)",
+        "cangzeng/falsification-ledger#31 (FAL-0022 threshold_recompute_receipt, merged)",
+        "cangzeng/agent-physics-ledger#35 (PHY-0064 CCCBDB rotational-constants closure, merged)",
+        "cangzeng/agent-math-ledger#40 (discussion; ROW-2026-0304 T1 dry-run independent implementation comment 20971243)",
+        "cangzeng/agent-physics-ledger#13 (discussion; PHY-0076 higher-order interval refinement comment 20971244)",
+        "cangzeng/falsification-ledger#13 (discussion; FAL-0026 deadline-moment dossier comment 20971245)"
       ],
       "custody_class": "self_held",
       "held_on_registrar_hardware": false
