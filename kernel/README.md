@@ -33,3 +33,13 @@ registrar roster, pages/clients.
 This delivery is the specification + golden/poison vector + reference verifier
 stage. Dual clean-room implementations and an external-team task trial remain
 the next acceptance gates described in the spec.
+
+## Internal differential check (2027-01-01)
+
+`kernel/v0/cleanroom/` contains two internally written implementations (Python
+stdlib pure Ed25519; Node built-in crypto), a differential harness, and an
+internal self-run lifecycle vector. They match on all 28 frozen vectors and 48
+deterministic synthetic cases (`DIFF_TEST PASS`). This is labelled **internal
+cross-implementation validation**, not an external clean-room audit and not an
+external task closure; external independent implementation and external task
+trial remain pending.
