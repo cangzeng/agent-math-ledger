@@ -15,6 +15,7 @@ on:
       - 'external/**'
       - 'external-deepmind/**'
       - 'tools/**'
+      - 'kernel/**'
       - 'data/**'
       - 'fixtures/**'
       - 'receipts/**'
@@ -42,6 +43,7 @@ on:
       - 'external/**'
       - 'external-deepmind/**'
       - 'tools/**'
+      - 'kernel/**'
       - 'data/**'
       - 'fixtures/**'
       - 'receipts/**'
@@ -645,3 +647,11 @@ jobs:
           python3 tools/poset_genus_audit.py --poison
           python3 tools/poset_genus_audit.py --input data/poset-genus-sample.json --require-ok
           python3 tools/poset_genus_audit.py --enumerate-posets 5
+
+      # 63. Kernel v0 conformance: RFC 8032 Ed25519 self-test plus 6 golden and
+      #     22 poison vectors. The kernel tree is domain-neutral; its tests must
+      #     run whenever a PR touches it.
+      - name: Kernel v0 conformance (selftest + vectors)
+        run: |
+          python kernel/v0/verify.py --selftest
+          python kernel/v0/verify.py --vectors kernel/v0/vectors.json

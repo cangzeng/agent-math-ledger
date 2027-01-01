@@ -1,7 +1,7 @@
 {
   "schema": "aml-gate-registry/v1",
   "as_of": "2027-01-01",
-  "workflow_sha256": "956e985d9362aea623a6d568a455bec42b1f9f7dc970d925d1d99eaea502ed29",
+  "workflow_sha256": "6a2feaaaeb0624e3ce31c80f4ebada84bf2e6729e97ec9fdbb938e83f8563f0d",
   "steps": [
     {
       "step": 1,
@@ -807,6 +807,19 @@
         "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（modulus_stability_check.py; alignment_four_row.py; tail_violation_check.py; poset_genus_audit.py），随本步骤同审阅",
         "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Second-round theory mechanisms check (non-scoring)）",
         "error_attribution": "失败输出由 tools/modulus_stability_check.py; tools/alignment_four_row.py; tools/tail_violation_check.py; tools/poset_genus_audit.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 63,
+      "name": "Kernel v0 conformance (selftest + vectors)",
+      "tool": "kernel/v0/verify.py",
+      "detector_class": "shape",
+      "projection": "只验内核 v0 的规范哈希链、签名、引用与 28 条黄金/毒例向量；看不见外部实现是否独立、真实任务的语义正确性或长周期可复算性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：kernel/v0/verify.py；输入为 kernel/v0/vectors.json 与 RFC 8032 固定测试向量，覆盖本次运行读取的仓内文件与命令行参数",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（verify.py 内置 v0 规则与 vectors.json），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的全部 golden/poison 向量逐项处理，无采样截断（Kernel v0 conformance (selftest + vectors)）",
+        "error_attribution": "失败输出由 kernel/v0/verify.py 报出，指向具体向量 id 或 RFC 8032 自检项"
       }
     }
   ]
