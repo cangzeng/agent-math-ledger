@@ -146,7 +146,7 @@ def audit_coverage(universe, sets):
         and sum(1 for p in uni if counts[p] == q + 1) == n - s
         and sum(1 for p in uni if counts[p] == q + 2) == s
     )
-    var_sum = sum((counts[p] - mu) ** 2 for p in uni)
+    var_sum = math.fsum((counts[p] - mu) ** 2 for p in uni)
     variance_excess = 0.5 * (var_sum - s * (n - s) / float(n))
     identity_holds = abs(gaps[2] - variance_excess) <= TOL
     if not identity_holds:

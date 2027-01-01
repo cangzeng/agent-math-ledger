@@ -38,19 +38,19 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-017 | `PHY-0073/measure` | 15 min | exit 0 and output contains 'OK cccbdb-rot-nitromethane-dichloromethane checks=8 measured_ok=8'; checker source: rows/PHY-0073.json |
 | WO-018 | `PHY-0074/measure` | 15 min | exit 0 and output contains 'OK cccbdb-rot-propyne-ethyl-chloride checks=8 measured_ok=8'; checker source: rows/PHY-0074.json |
 | WO-019 | `PHY-0075/measure` | 15 min | exit 0 and output contains 'OK cccbdb-rot-ethylamine-acetonitrile checks=8 measured_ok=8'; checker source: rows/PHY-0075.json |
-| WO-020 | `ROW-2026-0012/T3-hunt-P12` | 15 min | exit 0 and output contains 'DEFECT FOUND: interior value altered'; receipt format: python tools/run_proof.py <clean-root> |
-| WO-021 | `ROW-2026-0013/T3-hunt-P13` | 15 min | exit 0 and output contains 'DEFECT FOUND: budget tuple missing field(s): [k]'; receipt format: python tools/run_proof.py <clean-root> |
-| WO-022 | `ROW-2026-0024/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py < |
-| WO-023 | `ROW-2026-0091/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py < |
-| WO-024 | `ROW-2026-0128/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py < |
-| WO-025 | `ROW-2026-0132/Pi-witness-jacobian` | 15 min | exit 0 and output contains 'JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + witness_sha256'; receipt format: python tools/run_proof.py <cle |
-| WO-026 | `ROW-2026-0134/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py < |
-| WO-027 | `ROW-2026-0148/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; receipt format: python tools/run_proof.py < |
-| WO-028 | `ROW-2026-0209/C1-enumerate-2x2-box2` | 15 min | exit 0 and output contains 'PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf'; receipt f |
-| WO-029 | `ROW-2026-0336/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: N6_ATTAINER_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root> |
-| WO-030 | `ROW-2026-0347/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: N6_TWOBOUNDARY_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root> |
-| WO-031 | `ROW-2026-0398/cap-set-f3-8` | 15 min | exit 0 and output contains 'CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513 status=NO-WITNESS'; receipt format: python tools/run_proof.py <clean-roo |
-| WO-032 | `ROW-2026-0402/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: MOL_N4_CONTEXT_CENSUS_PASS'; receipt format: python tools/run_proof.py <clean-root> |
+| WO-020 | `ROW-2026-0012/T3-hunt-P12` | 15 min | exit 0 and output contains 'DEFECT FOUND: interior value altered'; submissions/ROW-2026-0012/T3-hunt-P12/ passes `python3 tools/submission_preflight.p |
+| WO-021 | `ROW-2026-0013/T3-hunt-P13` | 15 min | exit 0 and output contains 'DEFECT FOUND: budget tuple missing field(s): [k]'; submissions/ROW-2026-0013/T3-hunt-P13/ passes `python3 tools/submission |
+| WO-022 | `ROW-2026-0024/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; submissions/ROW-2026-0024/DERIVED-01/ passe |
+| WO-023 | `ROW-2026-0091/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; submissions/ROW-2026-0091/DERIVED-01/ passe |
+| WO-024 | `ROW-2026-0128/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; submissions/ROW-2026-0128/DERIVED-01/ passe |
+| WO-025 | `ROW-2026-0132/Pi-witness-jacobian` | 15 min | exit 0 and output contains 'JACOBIAN PASS: det(J) = -2 + FIBER PASS: collision found + witness_sha256'; submissions/ROW-2026-0132/Pi-witness-jacobian/ |
+| WO-026 | `ROW-2026-0134/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; submissions/ROW-2026-0134/DERIVED-01/ passe |
+| WO-027 | `ROW-2026-0148/DERIVED-01` | 15 min | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id> / NO_REFUTATION_GIVEN <n>'; submissions/ROW-2026-0148/DERIVED-01/ passe |
+| WO-028 | `ROW-2026-0209/C1-enumerate-2x2-box2` | 15 min | exit 0 and output contains 'PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493e4bf5e5bce42eb98cfc2fabcdc704c86a9bf53a07f8d6aca580c763f0faaf'; submissio |
+| WO-029 | `ROW-2026-0336/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: N6_ATTAINER_CENSUS_PASS'; submissions/ROW-2026-0336/T1-recompute/ passes `python3 tools/submission_preflight.py -- |
+| WO-030 | `ROW-2026-0347/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: N6_TWOBOUNDARY_CENSUS_PASS'; submissions/ROW-2026-0347/T1-recompute/ passes `python3 tools/submission_preflight.py |
+| WO-031 | `ROW-2026-0398/cap-set-f3-8` | 15 min | exit 0 and output contains 'CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513 status=NO-WITNESS'; submissions/ROW-2026-0398/cap-set-f3-8/ passes `pyth |
+| WO-032 | `ROW-2026-0402/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: MOL_N4_CONTEXT_CENSUS_PASS'; submissions/ROW-2026-0402/T1-recompute/ passes `python3 tools/submission_preflight.py |
 | WO-033 | `ROW-2026-0444/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: RFC_RANK45_DISTANCE_SPECTRUM r4_simple=88 r4_w=308 r5_simple=3724 r5_w=219260 sha256=723561de33529f6a699784879745a |
 | WO-034 | `ROW-2026-0454/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: PO_U_INTEGRALITY_2x2 instances=1250 frac_gt_int=160 strict_floor_gap=12 max_gap=1/2 sha256=73a6005b99c2629c9128dc7 |
 | WO-035 | `ROW-2026-0469/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: PO_X_COMPLETE_DFA_SMALL exhaustive_dplus1=3/3 matching_dplus1=0 witness_dplus2=3/3 checked_total=1054472 sha256=b0 |
@@ -63,16 +63,16 @@ Rules that are not negotiable (they are the reason this file exists):
 | WO-042 | `ROW-2026-0517/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: QDF_Q_O1_NON_EQUAL_BOUNDARY equal_k2_residue_classes=0 equal_det_nonzero=1 boundary_vectors=4 boundary_min_residue |
 | WO-043 | `ROW-2026-0518/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: QDF_R_R1_NON_EQUAL_WEIGHT n=4 unequal_vectors=14 all_non_binomial=14 min_nonzero_terms=4 first_forcing_mult=(1, 1, |
 | WO-044 | `ROW-2026-0519/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_T_T1_GENERALIZED_PENCIL pencils=2187 naive_diagonal_fails=1736 example_gram=0 example_v=-1,0,-1 example_nai |
-| WO-045 | `ROW-2026-0520/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_U_U1_DEGENERATE_BLOCK det_identity_terms=3 x0_leading_eps_order=4 x0_coefficient=1 evaluation_checks=6'; re |
+| WO-045 | `ROW-2026-0520/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_U_U1_DEGENERATE_BLOCK det_identity_terms=3 x0_leading_eps_order=4 x0_coefficient=1 evaluation_checks=6'; su |
 | WO-046 | `ROW-2026-0521/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_V_V3_ZERO_SET_CENSUS n=3 q=3 functions=6561 distinct_zero_sets=3280 size_distribution=0:1,4:54,6:270,7:972, |
-| WO-047 | `ROW-2026-0522/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_W_W1_TOR_COMPLEX ring=Z/4 H_sizes=2,1,2 F2_H_dims=1,1,1 Tor1_Z2_order=2 d2_compose_zero=1'; receipt format: |
+| WO-047 | `ROW-2026-0522/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_W_W1_TOR_COMPLEX ring=Z/4 H_sizes=2,1,2 F2_H_dims=1,1,1 Tor1_Z2_order=2 d2_compose_zero=1'; submissions/ROW |
 | WO-048 | `ROW-2026-0523/T1-recompute` | 15 min | exit 0 and output contains 'RESULT: LADDER_X_X5_NONREGULAR_LP n=5 r=3 hypergraphs=305 strict_inside_sandwich=220 lower_hit=10 upper_hit=85 m3_nonregul |
 
 ## C. One honest run from ADMISSIBLE (1)
 
 | # | card | effort | what proves it done |
 |---|---|---|---|
-| WO-001 | `ROW-2026-0009/T2-dual` | 15 min | python tools/run_proof.py <clean-root>  # writes data/run-proof.json, then: python tools/provenance_selftest.py . && python tools/feed_check.py feed . |
+| WO-001 | `ROW-2026-0009/T2-dual` | 15 min | exit 0 and output contains 'v0.1 demand=0.0, v0.2 demand=4.0, RESULT: ALL CHECKS PASS'; submissions/ROW-2026-0009/T2-dual/ passes `python3 tools/submi |
 
 ## C. Draft queue: registrar property, not agent work (1)
 

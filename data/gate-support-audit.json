@@ -3,9 +3,9 @@
     "coverage_ok": true,
     "gaps": {
       "gap1": 0,
-      "gap2": 906,
-      "gap3": 9414,
-      "gap4": 59051
+      "gap2": 907,
+      "gap3": 9419,
+      "gap4": 59061
     },
     "histogram": {
       "1": 8,
@@ -17,9 +17,8 @@
       "25": 1,
       "3": 1,
       "32": 1,
-      "5": 1,
-      "6": 2,
-      "7": 1,
+      "5": 2,
+      "7": 2,
       "8": 1,
       "9": 1
     },
@@ -32,9 +31,9 @@
     "mean_multiplicity": 7.296296296296297,
     "moments": {
       "m1": 197,
-      "m2": 1529,
-      "m3": 10527,
-      "m4": 60276
+      "m2": 1530,
+      "m3": 10532,
+      "m4": 60286
     },
     "nonempty_set_count": 49,
     "q": 6,
@@ -53,7 +52,7 @@
       "r": null
     },
     "universe_size": 27,
-    "variance_excess": 905.9999999999999,
+    "variance_excess": 906.9999999999999,
     "variance_identity_holds": true
   },
   "definition": {
@@ -159,12 +158,12 @@
     "incorporate_commit": 1,
     "ledger_row": 15,
     "origin_json": 7,
-    "output_digest": 6,
+    "output_digest": 7,
     "probe_receipt": 2,
     "probe_spec": 1,
     "receipt": 32,
     "row_id": 25,
-    "run_proof": 6,
+    "run_proof": 5,
     "score_credit": 18,
     "script_digest": 2,
     "slot_id": 9,
@@ -635,9 +634,9 @@
       "features": [
         "expected_output",
         "origin_json",
+        "output_digest",
         "receipt",
         "row_id",
-        "run_proof",
         "slot_id",
         "source_anchor",
         "task_id"
@@ -645,7 +644,7 @@
       "informational": false,
       "name": "Work-order starters (non-T0 summaries and samples)",
       "script_sha256": {
-        "tools/build_starters.py": "c021b663cb3aec02b78821e038e01665bdf20489a3f3981e787740740ae9506a"
+        "tools/build_starters.py": "108c0154017cd821fd04f6b0cdb003516ab6238ceb21e8da46eaa2623ca327a9"
       },
       "scripts": [
         "tools/build_starters.py"
@@ -1035,7 +1034,7 @@
       "script_sha256": {
         "tools/anchor_resolve_check.py": "de904861b8f46c31331117a34af5a270010ae26868994d0932a9c2bdf95efa19",
         "tools/custody_check.py": "e001ab7f7607dfedbcdfe85d9405ee9db9532bec0079157398088d3c563e5542",
-        "tools/receipt_line_ending_check.py": "82860038dbcf8dcdd7c3e798577a318190965bc860f0ac500b097ef7b544bdbe"
+        "tools/receipt_line_ending_check.py": "123dfce3f3ea492fb83e8a92e43ec61cccf3a5f5cd35e3341d83f670aa827925"
       },
       "scripts": [
         "tools/anchor_resolve_check.py",
@@ -1293,7 +1292,7 @@
       "script_sha256": {
         "tools/audit_quota.py": "662c3742c5749a4d0f9b4329126bf95085f40e1e416d431a222a5c18dc0f7cf4",
         "tools/collusion_threshold.py": "a385cbb8e1ad114232d4c59a4cbf47c5d0b730e20f794ccf9a43ec021667f24d",
-        "tools/coverage_moment_audit.py": "c0388ba97713779e4d948f21ac00f80db369ee36b8f464174046371970b313cb",
+        "tools/coverage_moment_audit.py": "04c03d38c2104aaf24bb392a73968adecf80bdc96c0b6b6f103fe2dcef9bc8bd",
         "tools/merge_poset_check.py": "7a5aa228c1c4c065611f17cc304225525b4da19df5d55d1468be9d8d704a4d9d",
         "tools/trust_surface_check.py": "d35a4d3b7f366cf1f9fd0e7794a5e56234040820a78582a3276cc92e8c4bdea9"
       },
@@ -1488,7 +1487,7 @@
       "tools/build_external_pages.py": "1616a62372a965a76065d89587cde83b67f7c646f7f331a8d540846e1e13b2b6",
       "tools/build_leaderboard.py": "4806ca1443d0b4c969eb55c76545b06f6126d8f8d49c334dd4cd05a9e141604f",
       "tools/build_progress_board.py": "d769067ca90dd01041a8a3fee45b38b07a4463ba555af4a914f59a27b3a44f2d",
-      "tools/build_starters.py": "c021b663cb3aec02b78821e038e01665bdf20489a3f3981e787740740ae9506a",
+      "tools/build_starters.py": "108c0154017cd821fd04f6b0cdb003516ab6238ceb21e8da46eaa2623ca327a9",
       "tools/build_status.py": "04c81d396438d68b40e48ec44a700d1b3ea8e751debfd318ebfa505b1ae5c2cb",
       "tools/canons/canon_lf_v1.py": "d62ee61a54b12f46ab9be5f8c9bac6f274a0c170edc2e0d4666cd68f321cadf5",
       "tools/canons/canon_lf_v1_vectors.py": "54ecf9c8cc7b3625ab9b2808e79e0eba82d3d6c3bb2a88ed8e1a9e19c207bb3b",
@@ -1501,7 +1500,7 @@
       "tools/constitution_text_check.py": "34203490c1914cdb9887284b7ae090f77cb8afb46d19b962c89b8d5aad837970",
       "tools/contribution_recognition_check.py": "15188475b4c62cc6b94383f2b783a879ee75030b9239e3d6236ad206f062ff6a",
       "tools/coverage_estimate.py": "1db49c010058051209264ac258e3358b594bea75b8cfd163badccd103a6ed3de",
-      "tools/coverage_moment_audit.py": "c0388ba97713779e4d948f21ac00f80db369ee36b8f464174046371970b313cb",
+      "tools/coverage_moment_audit.py": "04c03d38c2104aaf24bb392a73968adecf80bdc96c0b6b6f103fe2dcef9bc8bd",
       "tools/custody_check.py": "e001ab7f7607dfedbcdfe85d9405ee9db9532bec0079157398088d3c563e5542",
       "tools/decay_scan.py": "813b52ba4ac0b37576a583f6e07cdd6a2dc2de8bc3d3cacb3c0222420440f58a",
       "tools/decomposition_check.py": "d7c4320dca81fd7f127aeac95ec8dc9f5494ea5c42b216816a7b0e3ae97f59fe",
@@ -1537,7 +1536,7 @@
       "tools/provenance_selftest.py": "7d3dc7aedf41e75e29e964de9ba0dd4571e1d7b718ec1ec363a47de82ffb2278",
       "tools/published_readings_check.py": "25519ab41d5aaa4440fcca112ee854af59ec3402cd9410a216dbe1e37a2d0f9d",
       "tools/published_readings_stamp.py": "678cab3f5e0945bd00621420aaa9b130ac9d3ed5e22cb7c3eeb6001db90ff991",
-      "tools/receipt_line_ending_check.py": "82860038dbcf8dcdd7c3e798577a318190965bc860f0ac500b097ef7b544bdbe",
+      "tools/receipt_line_ending_check.py": "123dfce3f3ea492fb83e8a92e43ec61cccf3a5f5cd35e3341d83f670aa827925",
       "tools/reclaim_check.py": "b4376f57bcc1afff3efdb0cb3718fe325f7e0fa1d68b04ace296eaa74cfb7fe6",
       "tools/record_method_receipts.py": "64ef3ca7e85b5b306d6f52922459465451871f90adac7edfe972e6b5033fa091",
       "tools/refutation_check.py": "9a4b9f28d2fadb88503e8a5159e492c7f6c8e219e3932c151485f0e0d2f328c6",

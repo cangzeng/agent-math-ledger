@@ -64,10 +64,12 @@ TEMPLATES = {
         '  acceptance_check_output.txt 贴该 order accept 命令的原始输出。'
     ),
     'run_receipt': (
-        '在干净克隆运行 order 指定命令，保存：\n'
-        '  exit_code.txt  stdout.txt  stderr.txt  command.txt\n'
-        '  stdout 必须逐字含该 order accept 要求的声明短语；不要编辑 expected_output。\n'
-        '  # C-run-once 另运行 python tools/run_proof.py <clean-root> 写 data/run-proof.json'
+        'submissions/<task_id>/ 五件：receipt.json origin.json stdout.txt command.txt exit_code.txt\n'
+        '  python3 tools/make_run_once_submission.py --task-id <task_id> --agent <your-name>\n'
+        '  # 自动跑钉死命令、写 LF 无 BOM stdout、计算 stdout_sha256/bytes 与 origin 锚点\n'
+        '  # 已有原始输出可加 --stdout-file raw_stdout.txt --exit-code 0（自动去 BOM/规范换行）\n'
+        '  # 不要手抄哈希；不要用 PowerShell 5.1 Out-File -Encoding utf8（会偷偷加 BOM）\n'
+        '  python3 tools/submission_preflight.py --root .  # 提交前全量预检'
     ),
     'provenance_upgrade': (
         '在 PR 中替换 expected_output_provenance：\n'
@@ -161,11 +163,11 @@ def sample_for_work_order(o):
     if kind == 'A-provenance':
         return 'provenance_upgrade', TEMPLATES['provenance_upgrade']
     if kind == 'C-run-once':
-        return 'run_receipt', TEMPLATES['run_receipt']
+        return 'run_receipt', TEMPLATES['run_receipt'].replace('<task_id>', task)
     if kind == 'R-runnable':
         if is_physics_order(o):
             return 'physics_receipt', TEMPLATES['physics_receipt']
-        return 'run_receipt', TEMPLATES['run_receipt']
+        return 'run_receipt', TEMPLATES['run_receipt'].replace('<task_id>', task)
     return 'generic', '按 order 的 do / accept / forbidden 交付；不要自创 schema。'
 
 
@@ -440,7 +442,9 @@ def selftest(root):
     assert len(phy) == 18, len(phy)
     assert all(x['sample_kind'] == 'physics_receipt' for x in phy)
     r_nonphy = [x for x in doc['entries'] if x['group'] == 'R-runnable' and not str(x.get('task_id') or '').startswith('PHY-')]
-    assert all(x['sample_kind'] == 'run_receipt' and x['minimal_sample'] == TEMPLATES['run_receipt'] for x in r_nonphy)
+    assert all(x['sample_kind'] == 'run_receipt'
+               and x['minimal_sample'] == TEMPLATES['run_receipt'].replace('<task_id>', x['task_id'])
+               for x in r_nonphy)
     phy_feed = load_json(os.path.join(root, 'feed', 'physics.json'))
     phy_state = {c.get('card_id'): c.get('state') for c in phy_feed.get('cards', [])}
     assert all(phy_state.get(x['task_id']) == 'ADMISSIBLE' for x in phy), 'closed physics card leaked into starters'

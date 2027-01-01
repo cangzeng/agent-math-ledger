@@ -22,6 +22,8 @@ on:
     paths:
       - 'submissions/**'
       - 'tools/check_submission.py'
+      - 'tools/make_run_once_submission.py'
+      - 'tools/submission_preflight.py'
       - 'tools/anchor_resolve_check.py'
       - 'tools/receipt_line_ending_check.py'
       - 'tools/custody_check.py'
@@ -43,7 +45,10 @@ jobs:
           fetch-depth: 0
 
       - name: Method-lane poison fixtures
-        run: python3 tools/check_submission.py --poison
+        run: |
+          python3 tools/check_submission.py --poison
+          python3 tools/make_run_once_submission.py --selftest
+          python3 tools/submission_preflight.py --selftest
 
       - name: Mechanical checks
         run: python3 tools/check_submission.py
@@ -71,7 +76,8 @@ jobs:
             echo ""
             echo "Checked: layout (both lanes), forbidden tokens (\`sorry\` / \`axiom\` / \`admit\`),"
             echo "the shape of \`origin.json\` and \`receipt.json\`, local anchor resolution and"
-            echo "checker blob hashes, stdout line-ending declarations, and custody annotations."
+            echo "checker blob hashes, stdout line-ending declarations and companion stdout.txt"
+            echo "bytes, and custody annotations."
             echo ""
             echo "**Not checked here:** whether the pinned command was actually run at the"
             echo "anchor, whether \`lake build\` succeeds, and whether a semantic verdict is"
