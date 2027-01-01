@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2027-01-01T08:22:58Z`
-> pinned input sha256: `feb1fa7742ac70ebd657650772e6283cc6f24fade722916dd6e5ad5cf9735e08`
+> as_of: `2027-01-01T17:27:02Z`
+> pinned input sha256: `b5cefdfcbfd3bdfe32725b5a25dfd908ae996665d5d9fdd7ee33a3dd809a44ff`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,10 +12,10 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 1 |
+| 开放 PR 合计 | 0 |
 | R1 可合并外部收据 | 0 |
 | R2 检查/规则阻塞 | 0 |
-| R3 密钥登记类 | 1 |
+| R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
 | R5 草稿 PR | 0 |
 | R6 合并冲突 | 0 |
@@ -33,11 +33,9 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（1 件）
+## 1. 当前开放 PR（0 件）
 
-| 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
-|---|---|---|---|---|---|
-| R3 密钥登记类 | math #311 `keys: register david8881818-2027-01-01 (ed25519, control proof, 19 keys)` | open / CONFLICTING / DIRTY；diagnostics=COMPLETED/SUCCESS, gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS | 外部验签后补登记 key；登记本身不是许可 | 站外验签 + 1 次登记 | 1 次验签 + 1 次登记 |
+当前无开放 PR。
 
 ## 2. 开放 issue（9 件）
 
