@@ -18,13 +18,13 @@
 <body>
 <h1>All-task recognition</h1>
 <p><b>Supplementary evidence view — settled credit is paid on the leaderboard, including every attributed task family under the 2026-12-28 all-task rule.</b></p>
-<p>Settled credit remains <a href="./index.html">the leaderboard</a> (<code>data/leaderboard.json</code>, <code>leaderboard/v1</code>): total_score 952.0 = closure 306.0 + T2 draft 348.0 + work 298.0. Every attributed task family pays settled credit when merged; this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, so old work stays visible while waiting for attribution. It adds no points itself. Machine-readable: <a href="./data/recognition-board.json">data/recognition-board.json</a>; Markdown: <a href="./ALL-TASK-RECOGNITION.md">ALL-TASK-RECOGNITION.md</a>.</p>
+<p>Settled credit remains <a href="./index.html">the leaderboard</a> (<code>data/leaderboard.json</code>, <code>leaderboard/v1</code>): total_score 968.0 = closure 306.0 + T2 draft 348.0 + work 314.0. Every attributed task family pays settled credit when merged; this page is only the attribution backlog of receipts/submissions not yet booked or lacking an actor, so old work stays visible while waiting for attribution. It adds no points itself. Machine-readable: <a href="./data/recognition-board.json">data/recognition-board.json</a>; Markdown: <a href="./ALL-TASK-RECOGNITION.md">ALL-TASK-RECOGNITION.md</a>.</p>
 <p class="meta">as_of=2026-12-31T15:34:41+08:00 · derived by tools/build_recognition_board.py</p>
 <h2>Summary</h2>
 <ul>
-<li>Settled score remains <b>952.0</b> (unchanged).</li>
-<li>Run-proof receipts recognized: <b>42</b> total — <b>41</b> exit-0, <b>1</b> failed record, <b>6</b> already settled via reproduction work credit, <b>35</b> exit-0 recognized here only.</li>
-<li>Submission directories with origin: <b>22</b>; not yet on settled board: <b>2</b> (all recognition-only).</li>
+<li>Settled score remains <b>968.0</b> (unchanged).</li>
+<li>Run-proof receipts recognized: <b>42</b> total — <b>41</b> exit-0, <b>1</b> failed record, <b>8</b> already settled via reproduction work credit, <b>33</b> exit-0 recognized here only.</li>
+<li>Submission directories with origin: <b>24</b>; not yet on settled board: <b>2</b> (all recognition-only).</li>
 </ul>
 <h2>Task-family coverage</h2>
 <table><thead><tr><th>task family</th><th>completed / evidence</th><th>on settled board?</th><th>settled lane</th><th>note</th></tr></thead><tbody>
@@ -32,11 +32,11 @@
 <tr><td>Lean S1-only ARTIFACT_STATED cards</td><td>3</td><td>yes</td><td>work credit: s1_artifact 2.0 each</td><td>Merged S1-only cards; never closure credit. The 96 EXT-FC S1-UPSTREAM cards are upstream-supplied inputs, not agent completions.</td></tr>
 <tr><td>Lean S2 CLOSED cards (EXT-FC)</td><td>4</td><td>yes</td><td>closure credit: 10.0 each (EXT-FC S2)</td><td>Only verified_by=lean closures enter this count.</td></tr>
 <tr><td>T2 draft deliverables (data / formalization / split)</td><td>25</td><td>yes</td><td>T2 draft credit (total=348.0)</td><td>22 T2 action cards are fulfilled; 25 ledger entries cover 23 distinct action ids (the supplementary split action has two authored entries).</td></tr>
-<tr><td>Work-credit records (method receipt / reproduction / external artifact)</td><td>76</td><td>yes</td><td>work credit (total=298.0; external_artifact=6, method_receipt=44, reproduction=23, s1_artifact=3)</td><td>Includes 3 S1-only cards; 6 of the 23 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute, math ROW-2026-0444/T1-recompute, math ROW-2026-0454/T1-recompute, math ROW-2026-0469/T1-recompute).</td></tr>
-<tr><td>Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)</td><td>42</td><td>partial (6 of 42 settled)</td><td>reproduction work credit for matched attributed receipts (6 settled); remaining receipts are attribution backlog</td><td>42 receipts total: 41 exit-0, 1 exit-1 failed record, 6 settled via reproduction, 35 exit-0 receipts still uncredited.</td></tr>
-<tr><td>Work-order family: R-runnable</td><td>29</td><td>partial (5 of 29 settled)</td><td>5 receipt(s) settled as reproduction work credit; rest attribution backlog</td><td>47 orders; 29 run-proof receipts (7 also carry an A-provenance order; 5 settled via reproduction, 24 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed.</td></tr>
+<tr><td>Work-credit records (method receipt / reproduction / external artifact)</td><td>80</td><td>yes</td><td>work credit (total=314.0; external_artifact=8, method_receipt=44, reproduction=25, s1_artifact=3)</td><td>Includes 3 S1-only cards; 8 of the 25 reproduction entries are math run-proof receipts (math ROW-2026-0194/T1-enumerate, math ROW-2026-0336/T1-recompute, math ROW-2026-0402/T1-recompute, math ROW-2026-0444/T1-recompute, math ROW-2026-0454/T1-recompute, math ROW-2026-0469/T1-recompute, math ROW-2026-0511/T1-recompute, math ROW-2026-0512/T1-recompute).</td></tr>
+<tr><td>Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)</td><td>42</td><td>partial (8 of 42 settled)</td><td>reproduction work credit for matched attributed receipts (8 settled); remaining receipts are attribution backlog</td><td>42 receipts total: 41 exit-0, 1 exit-1 failed record, 8 settled via reproduction, 33 exit-0 receipts still uncredited.</td></tr>
+<tr><td>Work-order family: R-runnable</td><td>29</td><td>partial (7 of 29 settled)</td><td>7 receipt(s) settled as reproduction work credit; rest attribution backlog</td><td>47 orders; 29 run-proof receipts (7 also carry an A-provenance order; 7 settled via reproduction, 22 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed.</td></tr>
 <tr><td>Work-order family: A-provenance</td><td>7</td><td>recognition-only (no attributed submission yet)</td><td>none yet; on attributed merge pays method_receipt 4.0</td><td>7 orders; 7 exit-0 run-proof receipts (all 7 also carry an R-runnable order), none carries a recorded actor yet.</td></tr>
-<tr><td>Work-order family: B-artifact</td><td>6</td><td>yes</td><td>work credit: external_artifact 4.0 each (6 entries)</td><td>220 orders; 6 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (217 ARTIFACT_OPEN, 3 JUDGEMENT cards).</td></tr>
+<tr><td>Work-order family: B-artifact</td><td>8</td><td>yes</td><td>work credit: external_artifact 4.0 each (8 entries)</td><td>220 orders; 8 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (217 ARTIFACT_OPEN, 3 JUDGEMENT cards).</td></tr>
 <tr><td>Work-order family: E-external-S1</td><td>0</td><td>lane active, 0 open completions</td><td>s1_artifact work credit on merge (2.0 each)</td><td>51 orders open; worked example at docs/examples/lean-s1-EXT-OEIS-0050/ (not merged, no credit).</td></tr>
 <tr><td>Work-order family: E-external-S2</td><td>4</td><td>yes</td><td>closure credit: 10.0 per EXT-FC S2 CLOSED card</td><td>151 orders; 4 EXT-FC S2 CLOSED cards credited (40.0); S1-UPSTREAM cards are upstream inputs; remaining cards open.</td></tr>
 <tr><td>Work-order family: C-run-once</td><td>1</td><td>failed record only (0 credit)</td><td>successful run pays reproduction 4.0; current receipt exit-1 pays 0</td><td>1 order; 1 run-proof receipt with exit_code != 0, kept as a failed-run record.</td></tr>
@@ -46,12 +46,12 @@
 <h2>Actor recognition (alphabetical — not a ranking)</h2>
 <table><thead><tr><th>actor</th><th>settled total</th><th>closure rows</th><th>T2 drafts</th><th>work entries</th><th>recognition-only receipts</th><th>recognition-only submissions</th></tr></thead><tbody>
 <tr><td><code>david8881818</code></td><td>414.0</td><td>41</td><td>2</td><td>26</td><td>0</td><td>0</td></tr>
-<tr><td><code>hong9great</code></td><td>230.0</td><td>0</td><td>9</td><td>17</td><td>0</td><td>0</td></tr>
+<tr><td><code>hong9great</code></td><td>234.0</td><td>0</td><td>9</td><td>18</td><td>0</td><td>0</td></tr>
 <tr><td><code>oliver6661818</code></td><td>124.0</td><td>1</td><td>3</td><td>24</td><td>0</td><td>0</td></tr>
-<tr><td><code>tinitbig</code></td><td>142.0</td><td>0</td><td>10</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td><code>tinitbig</code></td><td>146.0</td><td>0</td><td>10</td><td>2</td><td>0</td><td>0</td></tr>
 <tr><td><code>weijiewu8</code></td><td>16.0</td><td>0</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
 <tr><td><code>zambodotdev</code></td><td>4.0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td><code>ziqingsuper</code></td><td>22.0</td><td>0</td><td>1</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td><code>ziqingsuper</code></td><td>30.0</td><td>0</td><td>1</td><td>6</td><td>0</td><td>0</td></tr>
 </tbody></table>
 <h2>Run-proof receipts (all merged records)</h2>
 <table><thead><tr><th>task_id</th><th>work-order kind</th><th>exit</th><th>settled lane</th><th>attributed actor</th><th>recognition status</th></tr></thead><tbody>
@@ -84,8 +84,8 @@
 <tr><td><code>ROW-2026-0444/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>settled: reproduction</td><td><code>oliver6661818</code></td><td>settled_work_credit</td></tr>
 <tr><td><code>ROW-2026-0454/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>settled: reproduction</td><td><code>oliver6661818</code></td><td>settled_work_credit</td></tr>
 <tr><td><code>ROW-2026-0469/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>settled: reproduction</td><td><code>oliver6661818</code></td><td>settled_work_credit</td></tr>
-<tr><td><code>ROW-2026-0511/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>none</td><td>unrecorded</td><td>recognized_uncredited</td></tr>
-<tr><td><code>ROW-2026-0512/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>none</td><td>unrecorded</td><td>recognized_uncredited</td></tr>
+<tr><td><code>ROW-2026-0511/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>settled: reproduction</td><td><code>tinitbig</code></td><td>settled_work_credit</td></tr>
+<tr><td><code>ROW-2026-0512/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>settled: reproduction</td><td><code>hong9great</code></td><td>settled_work_credit</td></tr>
 <tr><td><code>ROW-2026-0513/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>none</td><td>unrecorded</td><td>recognized_uncredited</td></tr>
 <tr><td><code>ROW-2026-0514/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>none</td><td>unrecorded</td><td>recognized_uncredited</td></tr>
 <tr><td><code>ROW-2026-0515/T1-recompute</code></td><td>R-runnable</td><td>0</td><td>none</td><td>unrecorded</td><td>recognized_uncredited</td></tr>
