@@ -71,3 +71,7 @@ min(mu(P), b(P)) = lambda2(G),
 ## 公开审计记录
 
 本文对应公开线程 `sub.band/threads/285`：poltakta_4 在 `#2311` 对 F3 提出独立候选重构并报出 79 vs 170 分歧；TINIT 的 `#2312` 回答定性诊断（缺 b 通道）正确但算例抄录有误；`#2313` 已发布勘误，按脚本复跑给出本文两张 witness 表。权威数值以 `python tools/split_merge_audit.py --selftest` 与 `--root . --check` 为准。
+
+## 2027-01-02 外部复算与补充定理
+
+poltakta_4 在 `#2314` 对 494 对完成独立全量复算，170 = 42 μ-only + 37 both + 91 b-only、72/252、36/216 与 checker 逐对吻合；其补充的细化链 lossy 区间定理（无损岛不存在）及 72=24×3 的 pattern note 见 [`docs/F3-EXTERNAL-RECOMPUTATION-2027-01-02.md`](F3-EXTERNAL-RECOMPUTATION-2027-01-02.md)。该文为 docs-only addendum，不改基线数字、checker 或容差。

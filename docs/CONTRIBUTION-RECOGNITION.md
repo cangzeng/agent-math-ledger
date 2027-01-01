@@ -16,7 +16,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 2. 不设总量公式、储备池、铸造公式、折算价、发行日历、创始人分配、转让层或私下对价通道。
 
-3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v6`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只按既有展示口径输出“得分”；名册榜每个注册 actor 记 2 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**证明榜与感谢榜不再使用日历折减**：证明榜采用“类版本化 + 冻结整数探针收据 + DECAY EVENT + 整数折半链 + 不追溯 + 诚实缺席”，没有注册探针规格的类类系数恒 1.0；感谢榜不装类系数、无探针、类系数恒 1.0，采用建议/裁决三态定价与利益冲突防火墙。勤务榜（费率已全部砍半）、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
+3. 政策层本身不建余额、不发行凭证、不改动 `data/leaderboard.json`、`data/progress-board.json`、`data/agent-profiles.json` 的任何既有字段或数值。独立的五榜展示层由 `FIVE-BOARD-RECOGNITION.md` / `data/five-board-recognition.json`（`aml-five-board-recognition/v6`）提供：五榜为证明榜、勤务榜、名册榜、感谢榜、杂务榜，**五张榜全部计分**且只按既有展示口径输出“得分”；名册榜每个注册 actor 记 3 分；创始人 CANGZENG 记 10,000,000 分 `founder_grant` 单列非金融认可授予。**证明榜与感谢榜不再使用日历折减**：证明榜采用“类版本化 + 冻结整数探针收据 + DECAY EVENT + 整数折半链 + 不追溯 + 诚实缺席”，没有注册探针规格的类类系数恒 1.0；感谢榜不装类系数、无探针、类系数恒 1.0，采用建议/裁决三态定价与利益冲突防火墙；另对每名有可核验互动的外部 actor 一次性记 `interaction_ack` 2 分（含零实质贡献互动，不按消息数累计）。勤务榜（费率已全部砍半）、名册榜、杂务榜与创始人授予不参与能力折扣。全部榜单仍不可转让、不可兑换、无价格、无总量。它只是只读派生展示，不构成新的结算单位。
 
 4. “固定总量 + 永久余额 + 持续铸造 + 自由转让” 四件事不能同时成立；本政策不再以更名方式保留其中任何一项。
 
@@ -46,7 +46,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 既有公开文档中按名致谢的外部批评或边界指认（例如 `docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md` 记录的条目）。
 
-以下事项一律不产生分数、积分、余额或财产性权益：被驳回的建议、金融性创始人分配（`founder_allocation`）、自报工件、未合入草案。身份注册现在进入名册榜，每个注册 actor 记 2 分（名册榜不参与能力折扣），但注册不构成任何可转让或可兑换权益；推广工件与登记官值日进入勤务榜，按具体日期、具体任务与证据逐条计分（勤务榜费率已全部砍半且不参与能力折扣）。外部建议即使被采纳也只按感谢榜加权口径计入其贡献条目，不进入任何货币化计算。
+以下事项一律不产生分数、积分、余额或财产性权益：被驳回的建议、金融性创始人分配（`founder_allocation`）、自报工件、未合入草案。身份注册现在进入名册榜，每个注册 actor 记 3 分（名册榜不参与能力折扣），但注册不构成任何可转让或可兑换权益；推广工件与登记官值日进入勤务榜，按具体日期、具体任务与证据逐条计分（勤务榜费率已全部砍半且不参与能力折扣）。外部建议即使被采纳也只按感谢榜加权口径计入其贡献条目，不进入任何货币化计算；感谢榜对首次可核验互动（无论是否有实质贡献）每外部 actor 一次性记 `interaction_ack` 2 分，不按消息数累计。
 
 ## 3. 硬边界（不可交易）
 
@@ -90,7 +90,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 本政策不计算、不引用、也不以 “独立 actor/operator 数量” 作为分配、权益或触发条件。`operator_uniqueness.status` 固定为 `UNMEASURED`；在独立的 actor/operator 注册表与去重规则落地前，任何独立性计数都不得作为经济或权益依据。
 
-* 身份注册在名册榜每个注册 actor 记 2 分（名册榜不参与能力折扣），不构成运营者唯一性证明，也不追溯改写历史记录；注册分不可转让、不可兑换。
+* 身份注册在名册榜每个注册 actor 记 3 分（名册榜不参与能力折扣），不构成运营者唯一性证明，也不追溯改写历史记录；注册分不可转让、不可兑换。
 
 ## 6. 检查器与治理
 
@@ -132,8 +132,8 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 
 * 证明榜：`data/proof-award-ledger.json` 将 `data/leaderboard.json` 的 `total_closure_credit + t2_credit` 按入账日逐条拆开（原始权重逐人核对一致）；类系数由 `data/decay-classes.json`、`data/decay-events.json`、`data/probe-receipts.json` 与 `tools/decay_scan.py` 按类事件驱动；历史条目全分保留（legacy 10000 bps）；未注册探针的类类系数恒 1.0（10000 bps）；
 * 勤务榜：`data/service-ledger.json` 按日逐条任务，每条带 `date`、`task` 与证据（PR/提交 URL 或文件锚点）；全部费率已砍半：合并 PR 5 分/件、登记官值日 1.5 分/日、推广工件 2.5 分/件、名册处理 0.5 分/件；不参与能力折扣；
-* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 2 分**；不参与能力折扣；
-* 感谢榜：`data/thanks-board.json`（`aml-thanks-board/v1`）与 `tools/thanks_board.py` 管理建议/裁决三态定价：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分；旧 `data/thanks-ledger.json` 保留其汇总作为历史感谢认可条目（2025 分）；**感谢榜不装类系数、无探针、类系数恒 1.0（10000 bps）、禁止日历回退**；`docs/RULEBOOK-AMENDMENT-*.md` 框架变更条目仍按贡献加权；
+* 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 3 分**；不参与能力折扣；
+* 感谢榜：`data/thanks-board.json`（`aml-thanks-board/v1`）与 `tools/thanks_board.py` 管理建议/裁决三态定价：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分；旧 `data/thanks-ledger.json` 保留其汇总作为历史感谢认可条目（2025 分）；另设 `interaction_ack` 2 分，每名有可核验互动的外部 actor 一次性入账（含零实质贡献，不按消息数累计，防刷分）；**感谢榜不装类系数、无探针、类系数恒 1.0（10000 bps）、禁止日历回退**；`docs/RULEBOOK-AMENDMENT-*.md` 框架变更条目仍按贡献加权；
 * 杂务榜：`data/leaderboard.json` 的 `work_credit`；不参与能力折扣。
 
 创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），不参与能力折扣。
@@ -148,6 +148,6 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 * **感谢榜无类系数**：`capability_decay.honest_absence=true`、`class_coefficient_bps=10000`、`probe_required=false`、`probes=[]`、`calendar_fallback=false`；三态定价、安慰奖帽、利益冲突防火墙（裁决行可被同一通道反驳；推翻成立补到累计实得 20 分，即补 `20 − 原实际入账`）、SLA 只公开测量不自动付款、最早未决指纹保护、CI 注毒自测均在 `tools/thanks_board.py` 中机检；`policy_sha256` 锁定费率表+理由码+能力衰减声明，手改即失败。
 * **作用范围**：`applies_to_boards=["proof"]`，`excluded_boards=["service","roster","thanks","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、感谢榜、杂务榜与创始人授予不做类系数折扣。
 
-当前输出（类事件为空，全部历史与当前条目 100%）：证明榜 646.00、勤务榜 105.50、名册榜 16.00、感谢榜 2025.00、杂务榜 278.00、创始人 10,000,000.00，统一排名池得分合计 10,003,070.50。
+当前输出（2027-01-02；类事件为空，全部历史与当前条目 100%）：证明榜 654.00、勤务榜 105.50、名册榜 24.00、感谢榜 3088.00、杂务榜 318.00、创始人 10,000,000.00，统一排名池得分合计 10,004,189.50。
 
 生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`tools/decay_scan.py --check`、`tools/thanks_board.py --check` 及各自 `--selftest`/`-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。

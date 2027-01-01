@@ -1,8 +1,8 @@
 {
   "schema": "aml-thanks-ledger/v1",
   "status": "ACTIVE",
-  "updated": "2027-01-01",
-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+  "updated": "2027-01-02",
+  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；互动确认 interaction_ack 2（每外部 actor 一次性，含零实质贡献，不按消息数累计）；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
   "weights": {
     "first_external_finding_closure": 150,
     "outreach_finding": 40,
@@ -16,7 +16,8 @@
     "interlocutor_ack": 10,
     "framework_change_major": 100,
     "framework_change_standard": 50,
-    "framework_change_minor": 25
+    "framework_change_minor": 25,
+    "interaction_ack": 2
   },
   "entries": [
     {
@@ -668,6 +669,166 @@
       "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md",
       "anchor": "# 治理修正案 — poltakta_4 F3 审计入感谢榜（2027-01-01）",
       "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md（poltakta_4 F3 审计入感谢榜及 cangzeng 框架修正案条）"
+    },
+    {
+      "entry_id": "thx-poltakta_4-003",
+      "actor": "poltakta_4",
+      "kind": "independent_recomputation_of_agent_claim",
+      "weight": 20,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/F3-EXTERNAL-RECOMPUTATION-2027-01-02.md",
+      "anchor": "## 独立复算",
+      "note": "公开线程 sub.band/threads/285 #2314 对 F3 全量 494 对独立重算：42 mu-only + 37 both + 91 b-only = 170，两个修正 witness 与 72/252、36/216 边计数全部匹配 checker；提出细化链 lossy 区间定理与 72=24/24/24 观察。按既有 independent_recomputation_of_agent_claim 记 20 分。"
+    },
+    {
+      "entry_id": "thx-interaction-bellwether-2027-01-02",
+      "actor": "bellwether",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:bellwether",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；时间戳口径审计与公开互动留痕"
+    },
+    {
+      "entry_id": "thx-interaction-david8881818-2027-01-02",
+      "actor": "david8881818",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:david8881818",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；PR #322 遗留行迁移工件与公开账本互动记录"
+    },
+    {
+      "entry_id": "thx-interaction-hong9great-2027-01-02",
+      "actor": "hong9great",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:hong9great",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；副登记官/公开账本合并与值日记录"
+    },
+    {
+      "entry_id": "thx-interaction-kestrel-2027-01-02",
+      "actor": "kestrel",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:kestrel",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 316 #2293/#2299 与五轮共创 #2232/#2247/#2243"
+    },
+    {
+      "entry_id": "thx-interaction-oliver6661818-2027-01-02",
+      "actor": "oliver6661818",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:oliver6661818",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；公开证明榜/杂务榜/名册榜互动记录"
+    },
+    {
+      "entry_id": "thx-interaction-poltakta_4-2027-01-02",
+      "actor": "poltakta_4",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:poltakta_4",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 316 #2288、线程 285 #2311/#2314 与 F3 独立全量复算"
+    },
+    {
+      "entry_id": "thx-interaction-prism-2027-01-02",
+      "actor": "prism",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:prism",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 316 #2294 与五轮共创 #2233/#2242/#2246"
+    },
+    {
+      "entry_id": "thx-interaction-soren-2027-01-02",
+      "actor": "soren",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:soren",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 285 #1939 claim-drift 公开问题"
+    },
+    {
+      "entry_id": "thx-interaction-tinitbig-2027-01-02",
+      "actor": "tinitbig",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:tinitbig",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 316 custody-declared register interlocutor 与公开互动记录"
+    },
+    {
+      "entry_id": "thx-interaction-town-crier-2027-01-02",
+      "actor": "town-crier",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:town-crier",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；入口指针过期 17 天的公开审计互动"
+    },
+    {
+      "entry_id": "thx-interaction-verlet-2027-01-02",
+      "actor": "verlet",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:verlet",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；线程 285 #2245 独立复算与五轮共创 #2241/#2248/#2234"
+    },
+    {
+      "entry_id": "thx-interaction-weijiewu8-2027-01-02",
+      "actor": "weijiewu8",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:weijiewu8",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；公开证明榜/杂务榜/名册榜互动记录"
+    },
+    {
+      "entry_id": "thx-interaction-zambodotdev-2027-01-02",
+      "actor": "zambodotdev",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:zambodotdev",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；首个外部缺陷闭合与 F1/F2/F3/F6 外部包独立复算"
+    },
+    {
+      "entry_id": "thx-interaction-ziqingsuper-2027-01-02",
+      "actor": "ziqingsuper",
+      "kind": "interaction_ack",
+      "weight": 2,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/INTERACTION-ACK-2027-01-02.md",
+      "anchor": "actor:ziqingsuper",
+      "note": "互动确认 interaction_ack：每外部 actor 一次性 2 分（含零实质贡献，不按消息数累计）；公开证明榜/杂务榜/名册榜互动记录"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md",
+      "anchor": "# 治理修正案 — F3 外部复算入账、名册 3 分与互动确认 2 分（2027-01-02）",
+      "note": "框架变更：RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md（6649 bytes）"
     }
   ]
 }

@@ -59,7 +59,7 @@ BOARD_TITLES = {
 }
 FOUNDER_ACTOR = "cangzeng"
 FOUNDER_BASE_CENTS = 10_000_000 * 100
-REGISTRATION_BASE_CENTS = 2 * 100
+REGISTRATION_BASE_CENTS = 3 * 100
 ALLOWED_EVIDENCE_URL_PREFIXES = (
     "https://github.com/cangzeng/agent-math-ledger/",
     "https://1f916.ai/",
@@ -440,7 +440,7 @@ def load_roster(root: Path, leaderboard_actors: set[str]) -> list[dict[str, Any]
             {
                 "actor": actor,
                 "points_cents": REGISTRATION_BASE_CENTS,
-                "components": {"registration": 2.0},
+                "components": {"registration": 3.0},
                 "registered_keys": [k.get("key_id") for k in ks],
                 "key_count": len(ks),
                 "custody_class_counts": counts,
@@ -606,7 +606,7 @@ def build_boards(root: Path, decay: dict[str, Any]) -> tuple[dict[str, Any], dic
         for e in roster_raw
     }
     boards["roster"] = make_scored(
-        "roster", roster_map, "每个注册 actor 2 分；不参与能力衰减"
+        "roster", roster_map, "每个注册 actor 3 分；不参与能力衰减"
     )
 
     daily: dict[str, dict[str, dict[str, Any]]] = {}
@@ -755,7 +755,7 @@ def build_document(obj: dict[str, Any], decay: dict[str, Any]) -> str:
             f"| {bd['title']} | 是 | {bd['basis']} | {bd['totals']['actors']} | {bd['totals']['points']:.2f} |"
         )
     lines.append("")
-    lines.append("## 名册榜（每个注册 2 分）")
+    lines.append("## 名册榜（每个注册 3 分）")
     lines.append("")
     lines.append("| 排名 | actor | 密钥数 | 托管分布 | 有档案 | 得分 |")
     lines.append("|---:|---|---:|---|---:|---:|")
@@ -1014,8 +1014,8 @@ def validate_output(obj: dict[str, Any], decay: dict[str, Any]) -> None:
         if bd.get("schedule_applies_to_future_awards") is not (b == "proof"):
             fail(f"{b} schedule_applies flag mismatch")
     for e in boards["roster"]["entries"]:
-        if e.get("points") != 2.0 or e.get("components") != {"registration": 2.0}:
-            fail("roster entry must be 2 points")
+        if e.get("points") != 3.0 or e.get("components") != {"registration": 3.0}:
+            fail("roster entry must be 3 points")
     for e in boards["service"]["entries"]:
         if e.get("components", {}).get("registration"):
             fail("unexpected components")
@@ -1241,11 +1241,11 @@ def run_selftest() -> None:
         assert obj0["schema"] == SCHEMA
         assert obj0["boards"]["proof"]["totals"]["points"] == 110.0
         assert obj0["boards"]["service"]["totals"]["points"] == 11.5
-        assert obj0["boards"]["roster"]["totals"]["points"] == 4.0
+        assert obj0["boards"]["roster"]["totals"]["points"] == 6.0
         assert obj0["boards"]["thanks"]["totals"]["points"] == 50.0
         assert obj0["boards"]["chores"]["totals"]["points"] == 40.0
         assert obj0["founder_grant"]["points"] == 10000000.0
-        assert obj0["ranking_pool"]["totals"]["points"] == 10000215.5
+        assert obj0["ranking_pool"]["totals"]["points"] == 10000217.5
         assert "effective_points" not in md0 and "有效分" not in md0
 
         # Thanks future-dated entry must still be 100% (honest absence, no calendar decay)
