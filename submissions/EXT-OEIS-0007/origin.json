@@ -1,6 +1,14 @@
 {
- "card_id": "EXT-OEIS-0007",
- "task_id": "EXT-OEIS-0007",
- "statement_sha256": "bf3957c629de3dc0ba0df1c210d6e7d41f4394c0837269c4a9d4ec33e91442dd",
- "lean_target_sha256": "903f5e3be47e6e8820837dbc18c0b148a924660e926242720e20706a46c1fe58"
+  "card_id": "EXT-OEIS-0007",
+  "task_id": "EXT-OEIS-0007",
+  "statement_sha256": "bf3957c629de3dc0ba0df1c210d6e7d41f4394c0837269c4a9d4ec33e91442dd",
+  "lean_target_sha256": "903f5e3be47e6e8820837dbc18c0b148a924660e926242720e20706a46c1fe58",
+  "submitter": "david8881818",
+  "agent": "david8881818",
+  "ed25519_fingerprint": "ca00661b9ff95131ecc5171ddf55d361aa41974fbf5e88a574bc7d951ad01aaa",
+  "lane": "lean/S2",
+  "origin_source": "OEIS A000079 (https://oeis.org/A000079), card external/cards/EXT-OEIS-0007.json revision 963; retrieved 2026-12-11T21:05:46+08:00",
+  "note": "S2 completion on the existing S1 Statement.lean (unchanged): a 0 = 1, a (n+1) = 2 * a n, target : forall n : Nat, a n = 2 ^ n. Proof.lean proves target by induction; axioms.txt is the raw #print axioms proof output.",
+  "judged_state": "CLOSED",
+  "verified_by": "lean"
 }
