@@ -1,14 +1,77 @@
 {
   "schema": "aml-exception-snapshot-input/v1",
-  "captured_at": "2027-01-01T01:15:27Z",
+  "captured_at": "2027-01-01T08:22:58Z",
   "captured_by": "tools/exception_snapshot.py --fetch",
   "repos": {
     "math": {
       "repo": "cangzeng/agent-math-ledger",
       "default_branch": "main",
-      "head_sha": "06ae5b9d4ef4d0cd71413a6e7596ee6c845b6045",
-      "head_committed_at": "2027-01-01T01:15:10Z",
-      "open_prs": [],
+      "head_sha": "ed3bc19ddcad73b763daba710acc95cf1a18d580",
+      "head_committed_at": "2027-01-01T08:01:57Z",
+      "open_prs": [
+        {
+          "number": 311,
+          "title": "keys: register david8881818-2027-01-01 (ed25519, control proof, 19 keys)",
+          "url": "https://github.com/cangzeng/agent-math-ledger/pull/311",
+          "author": "david8881818",
+          "is_draft": false,
+          "state": "open",
+          "mergeable": "CONFLICTING",
+          "merge_state": "DIRTY",
+          "head_sha": "dffa686b7d00020721a66e5f159d9f35e53d58cf",
+          "created_at": "2027-01-01T06:22:08Z",
+          "updated_at": "2027-01-01T06:24:14Z",
+          "labels": [],
+          "files": [
+            "FIVE-BOARD-RECOGNITION.md",
+            "data/cross-ledger-obstruction.json",
+            "data/five-board-recognition.json",
+            "data/keys-registry.json",
+            "data/leaderboard.json",
+            "data/onboarding-metrics.json",
+            "data/published-readings.json",
+            "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01-affected-rows.json",
+            "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01-rollback.patch",
+            "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01.md",
+            "docs/key-control-proof-david8881818-2027-01-01.md",
+            "index.html"
+          ],
+          "checks": [
+            {
+              "name": "diagnostics",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "gate",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "name": "structure",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ],
+          "check_suites": [
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            },
+            {
+              "app": "github-actions",
+              "status": "COMPLETED",
+              "conclusion": "SUCCESS"
+            }
+          ]
+        }
+      ],
       "open_issues": [
         {
           "number": 5,
@@ -116,66 +179,23 @@
     "physics": {
       "repo": "cangzeng/agent-physics-ledger",
       "default_branch": "main",
-      "head_sha": "3378bbefe88584adbf13a6fcbccaf7b9738a6c3f",
-      "head_committed_at": "2026-12-28T12:11:59Z",
-      "open_prs": [
-        {
-          "number": 34,
-          "title": "phy: close PHY-0063 via independent external reproduction (2026-12-31)",
-          "url": "https://github.com/cangzeng/agent-physics-ledger/pull/34",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "08391b66cd7abc247606ea15318ab3ba18e71a06",
-          "created_at": "2026-12-31T02:26:35Z",
-          "updated_at": "2026-12-31T02:26:35Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-PHY-0063-EXTERNAL-2026-12-31-david8881818.md",
-            "rows/PHY-0063.json"
-          ],
-          "checks": [],
-          "check_suites": []
-        }
-      ],
+      "head_sha": "3bf93a11db6fc59986255c5b50002f82b3675290",
+      "head_committed_at": "2027-01-01T05:05:16Z",
+      "open_prs": [],
       "open_issues": []
     },
     "falsification": {
       "repo": "cangzeng/falsification-ledger",
       "default_branch": "main",
-      "head_sha": "ab56fc69460b8a91154b0a02efd4e052d9fa48b3",
-      "head_committed_at": "2026-12-28T12:13:42Z",
-      "open_prs": [
-        {
-          "number": 30,
-          "title": "fal: fill threshold_recompute_receipt for FAL-0028 (clean 2026-12-31 probe)",
-          "url": "https://github.com/cangzeng/falsification-ledger/pull/30",
-          "author": "david8881818",
-          "is_draft": false,
-          "state": "open",
-          "mergeable": "MERGEABLE",
-          "merge_state": "CLEAN",
-          "head_sha": "9b71e480dd0f88a118c609e392f50656ce8b5649",
-          "created_at": "2026-12-31T02:29:05Z",
-          "updated_at": "2026-12-31T02:29:05Z",
-          "labels": [],
-          "files": [
-            "docs/RECEIPT-FAL-0028-LEDGER-PROBE-2026-12-31.md",
-            "receipts/FAL-0028-threshold-recompute-2026-12-31.json",
-            "rows/FAL-0028.json"
-          ],
-          "checks": [],
-          "check_suites": []
-        }
-      ],
+      "head_sha": "5836a80f8e8e5fda18e3f11dfec25e9076b9cf44",
+      "head_committed_at": "2027-01-01T05:05:24Z",
+      "open_prs": [],
       "open_issues": []
     }
   },
   "local": {
     "repo": "cangzeng/agent-math-ledger",
-    "head_sha": "06ae5b9d4ef4d0cd71413a6e7596ee6c845b6045",
+    "head_sha": "ed3bc19ddcad73b763daba710acc95cf1a18d580",
     "rows_count": 509,
     "rows_digest": "6827e0c6578c7c83b9ef27d49a3446b8eb8f567594c8a932d56328183149b956",
     "backlog": {
