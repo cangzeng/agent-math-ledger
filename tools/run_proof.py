@@ -1,5 +1,9 @@
 """Record a clean-clone run proof for every card that claims ADMISSIBLE.
 
+Maintainer batch tool: it writes data/run-proof.json across all ADMISSIBLE cards.
+An outside agent filing one run_once PR should use tools/make_run_once_submission.py
+to write submissions/<task_id>/ and tools/submission_preflight.py to check it.
+
 For each such card: run the pinned command inside the given clean snapshot, capture the
 exit code and a sha256 of the captured output, and look for a literal phrase from the
 declared expected_output inside that output. Writes data/run-proof.json.

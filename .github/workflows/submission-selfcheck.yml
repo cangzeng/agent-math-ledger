@@ -116,8 +116,7 @@ jobs:
               python3 tools/task_split_check.py --root . --proposal "$INPUT_PATH"
               ;;
             run_receipt)
-              python3 tools/receipt_line_ending_check.py --root .
-              python3 tools/custody_check.py --root .
+              python3 tools/submission_preflight.py --root .
               ;;
             *)
               echo "unknown lane: $INPUT_LANE" >&2

@@ -5,6 +5,8 @@ For receipts with stdout_sha256:
   * stdout_sha256 must equal sha256(stdout.encode('utf-8')) as stored;
   * stdout_line_endings must be LF or CRLF and must match the actual line endings;
   * stdout_bytes, when present, must equal the byte length of stdout;
+  * if a companion stdout.txt exists, its raw bytes must equal receipt.stdout's UTF-8
+    bytes (a leading BOM or changed newline in the file is an error, not a variant);
   * the LF-normalised hash is printed for cross-environment comparison.
 
 Historical receipts that predate the declaration rule are listed in LEGACY_UNDECLARED:
@@ -81,6 +83,24 @@ def check_receipt(rel, r):
     return errs, warns, rec
 
 
+def stdout_file_error(rel, r, raw):
+    """Compare a companion stdout.txt with the stdout string stored in receipt.json."""
+    s = r.get("stdout") if isinstance(r, dict) else None
+    if not isinstance(s, str):
+        return None
+    want = s.encode("utf-8")
+    if raw == want:
+        return None
+    if raw.startswith(b"\xef\xbb\xbf"):
+        why = "leading UTF-8 BOM"
+    elif raw.replace(b"\r\n", b"\n") == want.replace(b"\r\n", b"\n"):
+        why = "newline style differs"
+    else:
+        why = "bytes differ"
+    return ("%s: stdout.txt does not match receipt.stdout (%s; file %d bytes, receipt %d bytes)"
+            % (rel, why, len(raw), len(want)))
+
+
 def validate(root):
     base = os.path.join(root, "submissions")
     errors, warnings, records = [], [], []
@@ -101,6 +121,17 @@ def validate(root):
         warnings.extend(w)
         if rec:
             records.append(rec)
+        sp = os.path.join(cur, "stdout.txt")
+        if os.path.isfile(sp):
+            try:
+                with open(sp, "rb") as f:
+                    body = f.read()
+            except OSError as ex:
+                errors.append("%s: unreadable stdout.txt: %s" % (rel, ex))
+            else:
+                msg = stdout_file_error(rel, r, body)
+                if msg:
+                    errors.append(msg)
     return {"errors": errors, "warnings": warnings, "records": records}
 
 
@@ -126,6 +157,19 @@ def selftest():
         for name, r, want_error in cases:
             e, w, rec = check_receipt(name, r)
             good = bool(e) == want_error
+            ok = ok and good
+            print("  %s %s" % ("PASS" if good else "FAIL", name))
+        body = b"a\nb\n"
+        base_r = {"stdout": "a\nb\n"}
+        file_cases = [
+            ("stdout-file-match", body, False),
+            ("stdout-file-bom", b"\xef\xbb\xbf" + body, True),
+            ("stdout-file-crlf", b"a\r\nb\r\n", True),
+            ("stdout-file-other", b"a\nc\n", True),
+        ]
+        for name, raw, want_error in file_cases:
+            msg = stdout_file_error(name, base_r, raw)
+            good = bool(msg) == want_error
             ok = ok and good
             print("  %s %s" % ("PASS" if good else "FAIL", name))
         print("SELFTEST %s" % ("OK" if ok else "FAIL"))

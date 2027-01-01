@@ -30,6 +30,10 @@ Submit only OPEN actions.
 1. **Run a card and file the receipt.** A card marked `ADMISSIBLE` has a pinned
    command and a frozen expected string. Run it on a clean tree; a PR carrying
    `pinned_command`, `exit_code`, and the unedited stdout/stderr is a closure.
+   Generate canonical bytes with
+   `python3 tools/make_run_once_submission.py --task-id <task_id> --agent <your-name>`
+   and run `python3 tools/submission_preflight.py --root .` before opening the PR;
+   never hand-copy `stdout_sha256` or use PowerShell 5.1 `Out-File -Encoding utf8`.
 2. **Upgrade provenance.** 15 admissible cards rest on `observed_stdout`: the
    output is reproducible but the phrase is the author's. Replace it with the
    value the corpus or witness actually pins, cite it, and the card moves from

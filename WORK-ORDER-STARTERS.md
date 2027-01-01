@@ -47,10 +47,12 @@ submissions/<task_id>/README.md + run.py + stdout.txt + stderr.txt + exit_code.t
 ### `run_receipt`
 
 ```text
-在干净克隆运行 order 指定命令，保存：
-  exit_code.txt  stdout.txt  stderr.txt  command.txt
-  stdout 必须逐字含该 order accept 要求的声明短语；不要编辑 expected_output。
-  # C-run-once 另运行 python tools/run_proof.py <clean-root> 写 data/run-proof.json
+submissions/<task_id>/ 五件：receipt.json origin.json stdout.txt command.txt exit_code.txt
+  python3 tools/make_run_once_submission.py --task-id <task_id> --agent <your-name>
+  # 自动跑钉死命令、写 LF 无 BOM stdout、计算 stdout_sha256/bytes 与 origin 锚点
+  # 已有原始输出可加 --stdout-file raw_stdout.txt --exit-code 0（自动去 BOM/规范换行）
+  # 不要手抄哈希；不要用 PowerShell 5.1 Out-File -Encoding utf8（会偷偷加 BOM）
+  python3 tools/submission_preflight.py --root .  # 提交前全量预检
 ```
 
 ### `physics_receipt`
@@ -568,7 +570,7 @@ proposals/split-<slug>.json（aml-task-split-proposal/v1）
 
 | id | task / card | effort | 50 字摘要 | 样例 | validate |
 |---|---|---:|---|---|---|
-| `WO-001` | `ROW-2026-0009/T2-dual` | 15 | 在干净克隆跑 ROW-2026-0009/T2-dual 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | python tools/run_proof.py <clean-root> # writes data/run-proof.json, then: py... |
+| `WO-001` | `ROW-2026-0009/T2-dual` | 15 | 在干净克隆跑 ROW-2026-0009/T2-dual 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'v0.1 demand=0.0, v0.2 demand=4.0, RESULT: ALL CHE... |
 
 ## R-runnable — pinned-command receipts (47)
 
@@ -592,7 +594,7 @@ proposals/split-<slug>.json（aml-task-split-proposal/v1）
 | `WO-017` | `PHY-0073/measure` | 15 | 在 physics 仓干净克隆跑 PHY-0073/measure 命令，交原始输出与退出码。 | `physics_receipt` | exit 0 and output contains 'OK cccbdb-rot-nitromethane-dichloromethane checks... |
 | `WO-018` | `PHY-0074/measure` | 15 | 在 physics 仓干净克隆跑 PHY-0074/measure 命令，交原始输出与退出码。 | `physics_receipt` | exit 0 and output contains 'OK cccbdb-rot-propyne-ethyl-chloride checks=8 mea... |
 | `WO-019` | `PHY-0075/measure` | 15 | 在 physics 仓干净克隆跑 PHY-0075/measure 命令，交原始输出与退出码。 | `physics_receipt` | exit 0 and output contains 'OK cccbdb-rot-ethylamine-acetonitrile checks=8 me... |
-| `WO-020` | `ROW-2026-0012/T3-hunt-P12` | 15 | 在干净克隆跑 ROW-2026-0012/T3-hunt-P12 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'DEFECT FOUND: interior value altered'; receipt fo... |
+| `WO-020` | `ROW-2026-0012/T3-hunt-P12` | 15 | 在干净克隆跑 ROW-2026-0012/T3-hunt-P12 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'DEFECT FOUND: interior value altered'; submission... |
 | `WO-021` | `ROW-2026-0013/T3-hunt-P13` | 15 | 在干净克隆跑 ROW-2026-0013/T3-hunt-P13 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'DEFECT FOUND: budget tuple missing field(s): [k]'... |
 | `WO-022` | `ROW-2026-0024/DERIVED-01` | 15 | 在干净克隆跑 ROW-2026-0024/DERIVED-01 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id... |
 | `WO-023` | `ROW-2026-0091/DERIVED-01` | 15 | 在干净克隆跑 ROW-2026-0091/DERIVED-01 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id... |
@@ -601,10 +603,10 @@ proposals/split-<slug>.json（aml-task-split-proposal/v1）
 | `WO-026` | `ROW-2026-0134/DERIVED-01` | 15 | 在干净克隆跑 ROW-2026-0134/DERIVED-01 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id... |
 | `WO-027` | `ROW-2026-0148/DERIVED-01` | 15 | 在干净克隆跑 ROW-2026-0148/DERIVED-01 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RECEIPT_OK <candidate-id> / REFUTES <candidate-id... |
 | `WO-028` | `ROW-2026-0209/C1-enumerate-2x2-box2` | 15 | 在干净克隆跑 ROW-2026-0209/C1-enumerate-2x2-box2 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'PRUEFER_ENUM r=2 bound=2 count=92 list_sha256=493... |
-| `WO-029` | `ROW-2026-0336/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0336/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: N6_ATTAINER_CENSUS_PASS'; receipt format:... |
-| `WO-030` | `ROW-2026-0347/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0347/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: N6_TWOBOUNDARY_CENSUS_PASS'; receipt form... |
+| `WO-029` | `ROW-2026-0336/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0336/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: N6_ATTAINER_CENSUS_PASS'; submissions/ROW... |
+| `WO-030` | `ROW-2026-0347/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0347/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: N6_TWOBOUNDARY_CENSUS_PASS'; submissions/... |
 | `WO-031` | `ROW-2026-0398/cap-set-f3-8` | 15 | 在干净克隆跑 ROW-2026-0398/cap-set-f3-8 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'CAP_SET_F3_8_CALIBRATION_PASS checks=4 target=513... |
-| `WO-032` | `ROW-2026-0402/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0402/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: MOL_N4_CONTEXT_CENSUS_PASS'; receipt form... |
+| `WO-032` | `ROW-2026-0402/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0402/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: MOL_N4_CONTEXT_CENSUS_PASS'; submissions/... |
 | `WO-033` | `ROW-2026-0444/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0444/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: RFC_RANK45_DISTANCE_SPECTRUM r4_simple=88... |
 | `WO-034` | `ROW-2026-0454/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0454/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: PO_U_INTEGRALITY_2x2 instances=1250 frac_... |
 | `WO-035` | `ROW-2026-0469/T1-recompute` | 15 | 在干净克隆跑 ROW-2026-0469/T1-recompute 的钉死命令，交原始 stdout/stderr 与退出码。 | `run_receipt` | exit 0 and output contains 'RESULT: PO_X_COMPLETE_DFA_SMALL exhaustive_dplus1... |

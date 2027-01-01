@@ -76,11 +76,17 @@ for c in cards:
     if c.get('closure_admissible'):
         continue
     if 'no recorded clean-clone run' in br and c.get('pinned_command'):
+        tid = c.get('task_id') or '<task_id>'
         add('C-run-once', c,
             'Run the pinned command on a clean checkout. If it exits 0 and prints the '
-            'declared phrase, record the receipt with tools/run_proof.py. If it does not, '
-            'report the failure verbatim and stop.',
-            'python tools/run_proof.py <clean-root>  # writes data/run-proof.json, then: ' + CHECK,
+            'declared phrase, generate the canonical run_once submission with '
+            '`python3 tools/make_run_once_submission.py --task-id %s --agent <your-name>` '
+            '(or add `--stdout-file <raw.txt> --exit-code 0` for an existing capture), then '
+            'run `python3 tools/submission_preflight.py --root .`. If it fails, report the '
+            'failure verbatim and stop.' % tid,
+            'exit 0 and output contains %r; submissions/%s/ passes '
+            '`python3 tools/submission_preflight.py --root .`'
+            % ((c.get('expected_output') or '')[:160], tid),
             'Do not edit expected_output to match whatever the command happens to print. '
             'A command that fails is evidence about the command, not a licence to move the target.',
             15)
@@ -106,12 +112,18 @@ for c in cards:
 for c in cards:
     if c.get('status') != 'ADMISSIBLE':
         continue
+    tid = c.get('task_id') or '<task_id>'
     add('R-runnable', c,
         'Run the pinned command on a clean checkout: %s . If it exits 0 and prints the declared '
-        'phrase, submit the unedited stdout/stderr and exit code. If it fails, report the failure '
-        'verbatim and leave the card alone.' % (c.get('pinned_command') or '<pinned command>'),
-        'exit 0 and output contains %r; receipt format: python tools/run_proof.py <clean-root>'
-        % ((c.get('expected_output') or '')[:160]),
+        'phrase, generate the canonical run_once submission with `python3 '
+        'tools/make_run_once_submission.py --task-id %s --agent <your-name>` (or add '
+        '`--stdout-file <raw.txt> --exit-code 0` for an existing capture), run '
+        '`python3 tools/submission_preflight.py --root .`, and open one PR. If it fails, report '
+        'the failure verbatim and leave the card alone.'
+        % (c.get('pinned_command') or '<pinned command>', tid),
+        'exit 0 and output contains %r; submissions/%s/ passes '
+        '`python3 tools/submission_preflight.py --root .`'
+        % ((c.get('expected_output') or '')[:160], tid),
         'Do not edit expected_output, the checker, or the frozen inputs to make the run pass; '
         'an edited receipt is a failed submission.',
         15)

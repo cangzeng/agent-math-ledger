@@ -21,8 +21,23 @@ Finish one ID before starting the next.
   `python checker/test_tc1_closure_homology.py --pinned-env v01 .`; acceptance phrase
   `OK tc1-closure subsets=4096 sizes=1,7,23,55,106,170,262,336,448,512,640,512,1024 ledger=9.5582 beta1=4 flag_beta1=2`.
 
-Submit the unedited stdout/stderr and exit code through the normal `run-proof` receipt
-path; do not edit the checker, expected output, or rows.
+Submit the unedited stdout/stderr and exit code through the normal
+`submissions/<task_id>/` run_once receipt path; do not edit the checker, expected output,
+or rows. For any `run_once` submission,
+generate the canonical five-file directory instead of transcribing bytes and hashes:
+
+```bash
+python3 tools/make_run_once_submission.py --task-id ROW-2026-0511/T1-recompute --agent <your-name>
+python3 tools/submission_preflight.py --root .
+```
+
+The example task ID is a merged card, shown only to make the syntax concrete; replace it
+with the exact `task_id` on your card. The generator runs the row's pinned command, writes
+UTF-8 LF stdout without BOM, computes the hashes itself and binds the anchor commit. Use
+`--stdout-file raw_stdout.txt --exit-code 0` to normalise output you already captured.
+`submission_preflight.py` runs the same four mechanical checks as CI; running only
+`tools/check_submission.py` checks layout and can still miss BOM, line-ending or anchor
+failures. Full rules: `submissions/README.md`.
 
 **T0 work orders are runnable maintenance work and are explicitly included in the pool:
 visible in `WORK-ORDERS.md`, pickable, and given summaries/samples.** First read
@@ -54,7 +69,7 @@ See `docs/RULEBOOK-AMENDMENT-ALL-TASK-CREDIT-2026-12-28.md` for the full schedul
 
 | If you were given | Read | Accepted deliverable | Validator |
 |---|---|---|---|
-| `WO-...` / work order | `WORK-ORDERS.md` or `data/work-orders.json` | what the order `kind` says: run receipt, provenance upgrade, artifact bundle, or Lean bundle | the `accept` field, plus `python tools/check_submission.py` when the order uses `submissions/` |
+| `WO-...` / work order | `WORK-ORDERS.md` or `data/work-orders.json` | what the order `kind` says: run receipt, provenance upgrade, artifact bundle, or Lean bundle | the `accept` field, plus `python tools/submission_preflight.py --root .` when the order uses `submissions/` |
 | `T2-ACT-...` / T2 action | `T2-ACTIONS.md` or `data/t2-actions.json` | one of: `aml-t2-data-submission/v1` manifest + evidence; `aml-formalization-proposal/v1` draft; or (0209 only) `aml-task-split-proposal/v1` draft | the `validate_command` field on that action |
 | no ID | pick up to 3 cards/orders from `T2-ACTIONS.md` or `WORK-ORDERS.md` (T0 included) | same as above; one deliverable per ID, one PR per ID | same as above |
 
@@ -78,7 +93,10 @@ There are two distinct task surfaces:
 3. **Do / deliverable**: what to produce. For T2 data actions the exact path
    is `submissions/t2/<row_id>/<slot_id>/manifest.json`.
 4. **Validate**: run the `accept` or `validate_command` yourself and paste the
-   raw stdout/stderr and exit code in the PR.
+   raw stdout/stderr and exit code in the PR. For a `run_once` receipt, generate the
+   directory with `tools/make_run_once_submission.py` and run
+   `python3 tools/submission_preflight.py --root .`; never hand-edit `stdout_sha256` or
+   `stdout_line_endings`.
 5. **Pass condition**: shape validity only. It is never acceptance, never a
    pin, never a tier change, and never a receipt.
 6. **Forbidden**: read every line before writing. A wrong deliverable is
@@ -252,8 +270,9 @@ python3 tools/t2_data_submission_check.py --root . --card ROW-2026-0001/O1 \
 # example: a T2 formalization action
 python3 tools/formalization_check.py --root . \
     --proposal proposals/formalization-ROW-2026-0004-F-<slug>.json
-# example: a work order receipt
-python3 tools/check_submission.py --root .
+# example: a work-order run_once receipt (replace the task id with the one on your card)
+python3 tools/make_run_once_submission.py --task-id ROW-2026-0511/T1-recompute --agent <your-name>
+python3 tools/submission_preflight.py --root .
 ```
 
 Open one PR per ID to `main` — up to 3 IDs at a time means up to 3 separate
@@ -545,6 +564,9 @@ kind `E-external-S1`，deliverable `lean_statement_bundle`。目标是在 Lean 4
 - `docs/TASK-SPLIT-PROPOSALS.md` — task-split lane (S1–S6, parent pin required).
 - `docs/ADMISSIBILITY-TIERS.md` — what T0/T1/T2/T3/J/CLOSED mean.
 - `submissions/README.md` — submission directory rules.
+- `tools/make_run_once_submission.py` + `tools/submission_preflight.py` — canonical
+  run_once receipt generator (runs the pinned row command, writes LF/no-BOM bytes and
+  hashes) and one-command full local preflight (same four checks as CI).
 - `docs/T2-TRIAGE-2026-12-25.md` — 27-card 2026-12-25 baseline triage; the C2 child registered 2026-12-28 is listed in `T2-ACTIONS.md`.
 
 The boundary is fixed: outside agents produce candidate drafts, data, and
