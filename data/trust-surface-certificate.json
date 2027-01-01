@@ -1,0 +1,61 @@
+{
+  "schema": "aml-certificate-trust-surface/v1",
+  "certificate_id": "CERT-TS-2027-01-01-001",
+  "issued_at": "2027-01-01",
+  "subject": "CANGZENG trust-surface five-tuple conformance sample",
+  "trust_surface": {
+    "schema": "aml-trust-surface/v1",
+    "components": {
+      "hash_function": {
+        "pin": "SHA-256 (FIPS 180-4) for canonical JSON and git blobs",
+        "weight": 1.0,
+        "defect_probability": 0.02,
+        "sharing_ratio": 0.5
+      },
+      "verification_kernel": {
+        "pin": "CANGZENG checker/check_register_v03.py and tools/run_proof.py",
+        "weight": 1.0,
+        "defect_probability": 0.03,
+        "sharing_ratio": 0.5
+      },
+      "firmware_toolchain_bootstrap": {
+        "pin": "Python 3.8+ stdlib-only CI bootstrap",
+        "weight": 1.0,
+        "defect_probability": 0.01,
+        "sharing_ratio": 0.5
+      },
+      "statement_encoding": {
+        "pin": "UTF-8 canonical JSON with sorted keys",
+        "weight": 1.0,
+        "defect_probability": 0.02,
+        "sharing_ratio": 0.5
+      },
+      "axiom_set": {
+        "pin": "data/lean-axiom-policy.json",
+        "weight": 1.0,
+        "defect_probability": 0.01,
+        "sharing_ratio": 0.5
+      }
+    },
+    "claimed_weight": 5.0
+  },
+  "overlap_audit": {
+    "epsilon": 0.01,
+    "kernels": [
+      {
+        "id": "kernel-alpha",
+        "p": 0.9,
+        "rho": 0.5,
+        "w": 1.2,
+        "w_prime": 1.199
+      },
+      {
+        "id": "kernel-beta",
+        "p": 0.9,
+        "rho": 0.5,
+        "w": 1.0,
+        "w_prime": 0.999
+      }
+    ]
+  }
+}

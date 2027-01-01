@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2027-01-01T08:42:36+08:00",
+ "generated_at": "2027-01-01T09:32:02+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -26,10 +26,10 @@
   "source": "docs/OUTSIDER-GUIDE.md appendix 外部批评史与闭合状态"
  },
  "ci": {
-  "backend_gate_named_steps": 60,
-  "backend_gate_run_blocks": 60,
-  "all_workflows_named_steps": 119,
-  "all_workflows_run_blocks": 108,
+  "backend_gate_named_steps": 61,
+  "backend_gate_run_blocks": 61,
+  "all_workflows_named_steps": 120,
+  "all_workflows_run_blocks": 109,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -37,8 +37,8 @@
     "run_blocks": 2
    },
    "backend-gate.yml": {
-    "named_steps": 60,
-    "run_blocks": 60
+    "named_steps": 61,
+    "run_blocks": 61
    },
    "cangzeng-diagnostics.yml": {
     "named_steps": 5,
@@ -107,17 +107,24 @@
   "counts": {
    "aml-agent-profiles/v1": 1,
    "aml-artifact-open-manifest/v1": 1,
+   "aml-audit-quota-report/v1": 1,
+   "aml-audit-quota/v1": 4,
    "aml-batch-merge-queue/v1": 4,
    "aml-batch-merge-report/v1": 2,
    "aml-canons/v1": 2,
    "aml-capability-decay/v4": 1,
+   "aml-certificate-trust-surface/v1": 1,
    "aml-claim-ceilings/v1": 1,
    "aml-claim-event/v1": 1,
    "aml-claim/v1": 1,
+   "aml-collusion-audit-report/v1": 1,
+   "aml-collusion-audit/v1": 4,
    "aml-constitution-text/v1": 1,
    "aml-consumption-receipt/v1": 3,
    "aml-contribution-recognition/v1": 4,
+   "aml-coverage-cover/v1": 2,
    "aml-coverage-estimate/v1": 2,
+   "aml-coverage-moment-audit/v1": 1,
    "aml-credit-batch-audit/v1": 1,
    "aml-cross-ledger-obstruction/v1": 1,
    "aml-debt-knot-baseline/v1": 1,
@@ -155,7 +162,7 @@
    "aml-gate-coverage/v1": 2,
    "aml-gate-registry/v1": 1,
    "aml-gate-reliability/v1": 1,
-   "aml-gate-support-audit/v1": 1,
+   "aml-gate-support-audit/v1": 2,
    "aml-governance-affected-rows/v1": 1,
    "aml-halting-certificates/v1": 2,
    "aml-judge-verdict-policy/v1": 2,
@@ -166,6 +173,8 @@
    "aml-lean-judge/v2": 1,
    "aml-lean-judge/v3": 6,
    "aml-lean-judge/v4": 1,
+   "aml-merge-poset-report/v1": 1,
+   "aml-merge-poset/v1": 4,
    "aml-method-delta-baselines/v1": 1,
    "aml-method-gate/v1": 3,
    "aml-method-judge/v1": 6,
@@ -207,6 +216,8 @@
    "aml-thanks-board/v1": 2,
    "aml-thanks-confluence/v1": 1,
    "aml-thanks-ledger/v1": 2,
+   "aml-trust-surface-report/v1": 1,
+   "aml-trust-surface/v1": 2,
    "aml-verifier-defect/v1": 1,
    "aml-work-order-starters/v1": 1,
    "aml-work-orders/v1": 1
@@ -228,5 +239,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "40edb3b70ed0653545aa1ebb8a70f6127e56da73fe9de1e2b60c51be24a00385"
+ "canonical_sha256": "80aa86f0b10917ff68bfbf9dba6933706793e8f72c174746856874bb3ce4ea9d"
 }

@@ -1,4 +1,61 @@
 {
+  "coverage_moments": {
+    "coverage_ok": true,
+    "gaps": {
+      "gap1": 0,
+      "gap2": 906,
+      "gap3": 9414,
+      "gap4": 59051
+    },
+    "histogram": {
+      "1": 8,
+      "12": 2,
+      "15": 1,
+      "18": 1,
+      "2": 5,
+      "21": 1,
+      "25": 1,
+      "3": 1,
+      "32": 1,
+      "5": 1,
+      "6": 2,
+      "7": 1,
+      "8": 1,
+      "9": 1
+    },
+    "lower_bounds": {
+      "lb1": 197,
+      "lb2": 623,
+      "lb3": 1113,
+      "lb4": 1225
+    },
+    "mean_multiplicity": 7.296296296296297,
+    "moments": {
+      "m1": 197,
+      "m2": 1529,
+      "m3": 10527,
+      "m4": 60276
+    },
+    "nonempty_set_count": 49,
+    "q": 6,
+    "s": 8,
+    "set_count": 61,
+    "staircase_applicable": true,
+    "total_incidences": 197,
+    "two_value_balanced": false,
+    "uncovered_count": 0,
+    "uncovered_points": [],
+    "uniform_cover": {
+      "expected_m2": null,
+      "is_uniform": false,
+      "m1_criterion_holds": false,
+      "m2_criterion_holds": false,
+      "r": null
+    },
+    "universe_size": 27,
+    "variance_excess": 905.9999999999999,
+    "variance_identity_holds": true
+  },
   "definition": {
     "complement": "declared family correlation lives in data/gate-reliability.json",
     "mutates_credit": false,
@@ -1227,6 +1284,26 @@
         "tools/five_board_recognition.py",
         "tools/thanks_board.py"
       ]
+    },
+    {
+      "feature_count": 0,
+      "features": [],
+      "informational": false,
+      "name": "First-round theory mechanisms check (non-scoring)",
+      "script_sha256": {
+        "tools/audit_quota.py": "662c3742c5749a4d0f9b4329126bf95085f40e1e416d431a222a5c18dc0f7cf4",
+        "tools/collusion_threshold.py": "a385cbb8e1ad114232d4c59a4cbf47c5d0b730e20f794ccf9a43ec021667f24d",
+        "tools/coverage_moment_audit.py": "c0388ba97713779e4d948f21ac00f80db369ee36b8f464174046371970b313cb",
+        "tools/merge_poset_check.py": "7a5aa228c1c4c065611f17cc304225525b4da19df5d55d1468be9d8d704a4d9d",
+        "tools/trust_surface_check.py": "d35a4d3b7f366cf1f9fd0e7794a5e56234040820a78582a3276cc92e8c4bdea9"
+      },
+      "scripts": [
+        "tools/audit_quota.py",
+        "tools/collusion_threshold.py",
+        "tools/coverage_moment_audit.py",
+        "tools/merge_poset_check.py",
+        "tools/trust_surface_check.py"
+      ]
     }
   ],
   "missing_scripts": [],
@@ -1376,7 +1453,7 @@
   ],
   "schema": "aml-gate-support-audit/v1",
   "sources": {
-    ".github/workflows/backend-gate.yml": "d10a3f3bf8fbea779d362609968d0b6fcacafeb1d6c96c121e38c50e1110d313",
+    ".github/workflows/backend-gate.yml": "507a4c6d601badd5c413c34bccf32494b69fec1dd9ad673d85dd2cd2915ffa6a",
     "scripts": {
       "checker/backend_gate.py": "4655f867c5995b654974b78b40b91b3a9b542d03a026c4813534d06c82478daf",
       "checker/check_register_v03.py": "ceb7dc2f8a9163117a8c42e3789b209718f6a7618788344c8ad7f7f3e12d2806",
@@ -1387,6 +1464,7 @@
       "tools/anchor_sender.py": "05b1a22fd65fec4a0b337fb07a1a663de008401beea6d5b2456f4a4ed9551487",
       "tools/artifact_open_manifest_check.py": "d39a3f0557a1f410344df6be6aea6820551d90b768af5c9fbf59e5ae83e8f04d",
       "tools/audit_feed.py": "6abf4f27a4eda031b2af5a40c8adc7ca91e1c77a2a866fd892e8c5aefc60416c",
+      "tools/audit_quota.py": "662c3742c5749a4d0f9b4329126bf95085f40e1e416d431a222a5c18dc0f7cf4",
       "tools/build_external_deepmind.py": "5a104847604e28f95a486255aacaa6e494d744b009db554efd4fea9b97396251",
       "tools/build_external_pages.py": "1616a62372a965a76065d89587cde83b67f7c646f7f331a8d540846e1e13b2b6",
       "tools/build_leaderboard.py": "4806ca1443d0b4c969eb55c76545b06f6126d8f8d49c334dd4cd05a9e141604f",
@@ -1400,9 +1478,11 @@
       "tools/checkpoint_pricing.py": "4293b94cfa50fc11c80406e17556f51525b820623bc6fc159a95dfd71661b091",
       "tools/claim_ceiling_check.py": "a20a9af21d0b08c7e6b09a542696a24cd1c34869034c97e9615847e2ef178c04",
       "tools/claim_event_check.py": "612785055a0fc5db385b2dcc64722debcff725a8b0d9e751bea5a847977883eb",
+      "tools/collusion_threshold.py": "a385cbb8e1ad114232d4c59a4cbf47c5d0b730e20f794ccf9a43ec021667f24d",
       "tools/constitution_text_check.py": "34203490c1914cdb9887284b7ae090f77cb8afb46d19b962c89b8d5aad837970",
       "tools/contribution_recognition_check.py": "15188475b4c62cc6b94383f2b783a879ee75030b9239e3d6236ad206f062ff6a",
       "tools/coverage_estimate.py": "1db49c010058051209264ac258e3358b594bea75b8cfd163badccd103a6ed3de",
+      "tools/coverage_moment_audit.py": "c0388ba97713779e4d948f21ac00f80db369ee36b8f464174046371970b313cb",
       "tools/custody_check.py": "e001ab7f7607dfedbcdfe85d9405ee9db9532bec0079157398088d3c563e5542",
       "tools/decay_scan.py": "813b52ba4ac0b37576a583f6e07cdd6a2dc2de8bc3d3cacb3c0222420440f58a",
       "tools/decomposition_check.py": "d7c4320dca81fd7f127aeac95ec8dc9f5494ea5c42b216816a7b0e3ae97f59fe",
@@ -1428,6 +1508,7 @@
       "tools/judge_verdict_check.py": "75f3619e1659f350930cd294e447e9d9204ff3579308b7c5ca5601ec9c9a9a2c",
       "tools/lean_axiom_pin_check.py": "02c4c979b39dd11a0e1a3efb982706c407766c7f15576b78ab38804e403e9be6",
       "tools/lean_stage_check.py": "be695b98c5688dcf4a86c1d060cf2dff5f796cfc3c8fae188d52c7b84e815741",
+      "tools/merge_poset_check.py": "7a5aa228c1c4c065611f17cc304225525b4da19df5d55d1468be9d8d704a4d9d",
       "tools/method_gate.py": "4346dab46ba563328889ee06e278b87acd4542f3d694e8cffe00ab097c4c867e",
       "tools/method_gate_ci.py": "3bbdd308eebfa0a594a7056d5bb29d686bba9481d94e4d3127b466cf9c15807f",
       "tools/onboarding_metrics.py": "863dd3a3d4e66442261d809abc1e9085dc3df7cf9ef7931938babfb48c4719ed",
@@ -1454,6 +1535,7 @@
       "tools/t2_data_submission_check.py": "53678ff1a2f3d23f2549b1ef00f02cd3e935ede30fc3421839c6b5d1ceb0626c",
       "tools/task_split_check.py": "412c654ddcdf0e807da70050dc0961a70a3778468c38f08b192900dc04bf744e",
       "tools/thanks_board.py": "180b4fd376197b21723ad0ba2a113ca0322c102d9b6c6997ed3de0f188edbb68",
+      "tools/trust_surface_check.py": "d35a4d3b7f366cf1f9fd0e7794a5e56234040820a78582a3276cc92e8c4bdea9",
       "tools/vacuity_check.py": "a72178600854f9bbef160eb8d2e7eb0132146953806402d1b4a1dbd288546c0b",
       "tools/verify_anchor.py": "9c4d8f02816d361dd56e0ef1726e82c88822238d5f64549e3c33e554c5646430",
       "tools/wargame_check.py": "825013703c472d39d075b9aa43f870e78fcf2f2e80c4247c3841e5ef56b20a18"
@@ -1461,13 +1543,13 @@
   },
   "summary": {
     "distinct_nonempty_signatures": 38,
-    "distinct_scripts": 79,
+    "distinct_scripts": 84,
     "duplicate_signature_groups": 7,
-    "featureless_script_steps": 11,
+    "featureless_script_steps": 12,
     "features_never_seen": [],
     "informational_script_steps": 5,
-    "named_steps": 60,
-    "script_steps": 60,
+    "named_steps": 61,
+    "script_steps": 61,
     "support_span_dimension_gf2": 20
   }
 }

@@ -614,3 +614,18 @@ jobs:
           python3 tools/thanks_board.py --selftest
           python3 -O tools/thanks_board.py --selftest
           python3 tools/thanks_board.py --root . --check
+
+      - name: First-round theory mechanisms check (non-scoring)
+        run: |
+          python3 tools/merge_poset_check.py --selftest
+          python3 tools/merge_poset_check.py --poison
+          python3 tools/audit_quota.py --selftest
+          python3 tools/audit_quota.py --poison
+          python3 tools/collusion_threshold.py --selftest
+          python3 tools/collusion_threshold.py --poison
+          python3 tools/trust_surface_check.py --selftest
+          python3 tools/trust_surface_check.py --poison
+          python3 tools/trust_surface_check.py --check-cert data/trust-surface-certificate.json
+          python3 tools/coverage_moment_audit.py --selftest
+          python3 tools/coverage_moment_audit.py --poison
+          python3 tools/coverage_moment_audit.py --root . --check

@@ -25,6 +25,8 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 
+from coverage_moment_audit import audit_coverage
+
 
 WORKFLOW_REL = ".github/workflows/backend-gate.yml"
 REPORT_REL = "data/gate-support-audit.json"
@@ -219,6 +221,10 @@ def build_report(root):
             "features_never_seen": sorted(set(feat_index) - set(feature_usage)),
         },
         "feature_usage": dict(sorted(feature_usage.items())),
+        "coverage_moments": audit_coverage(
+            sorted(feat_index.keys()),
+            [g["features"] for g in gates],
+        ),
         "duplicate_signature_groups": duplicates,
         "pairwise_overlap_top": pairs[:15],
         "missing_scripts": missing_scripts,

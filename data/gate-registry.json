@@ -1,7 +1,7 @@
 {
   "schema": "aml-gate-registry/v1",
-  "as_of": "2026-12-31",
-  "workflow_sha256": "d10a3f3bf8fbea779d362609968d0b6fcacafeb1d6c96c121e38c50e1110d313",
+  "as_of": "2027-01-01",
+  "workflow_sha256": "507a4c6d601badd5c413c34bccf32494b69fec1dd9ad673d85dd2cd2915ffa6a",
   "steps": [
     {
       "step": 1,
@@ -781,6 +781,19 @@
         "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（agent_profiles_check.py; contribution_recognition_check.py; five_board_recognition.py），随本步骤同审阅",
         "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（Agent-profiles and contribution-recognition check (non-scoring)）",
         "error_attribution": "失败输出由 tools/agent_profiles_check.py; tools/contribution_recognition_check.py; tools/five_board_recognition.py 报出，指向本步骤的具体违规项"
+      }
+    },
+    {
+      "step": 61,
+      "name": "First-round theory mechanisms check (non-scoring)",
+      "tool": "tools/merge_poset_check.py; tools/audit_quota.py; tools/collusion_threshold.py; tools/trust_surface_check.py; tools/coverage_moment_audit.py",
+      "detector_class": "shape",
+      "projection": "只校验多写者偏序/审计配额/合谋门槛、信任面五元组与重叠截断、覆盖矩阶梯的本地自测、毒例与报告一致性；看不见外部输入是否真实发生、权重与罚金参数是否经治理批准，也看不见任意依赖下的概率正确性",
+      "interfaces": {
+        "prior_provenance": "步骤命令显式调用仓内工具：tools/merge_poset_check.py; tools/audit_quota.py; tools/collusion_threshold.py; tools/trust_surface_check.py; tools/coverage_moment_audit.py；输入覆盖本次运行读取的仓内文件、命令行参数与运行时刻",
+        "shared_threshold": "阈值与计数常量来自步骤命令参数或仓内声明文件（merge_poset_check.py; audit_quota.py; collusion_threshold.py; trust_surface_check.py; coverage_moment_audit.py），随本步骤同审阅",
+        "truncation_consistency": "对本次运行枚举的输入全集逐项处理，无采样截断（First-round theory mechanisms check (non-scoring)）",
+        "error_attribution": "失败输出由 tools/merge_poset_check.py; tools/audit_quota.py; tools/collusion_threshold.py; tools/trust_surface_check.py; tools/coverage_moment_audit.py 报出，指向本步骤的具体违规项"
       }
     }
   ]
