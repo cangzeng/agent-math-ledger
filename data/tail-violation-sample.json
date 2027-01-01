@@ -1,0 +1,36 @@
+{
+  "schema": "aml-tail-violation/v1",
+  "model_id": "round2-sample",
+  "vertices": [
+    "q0",
+    "q",
+    "d"
+  ],
+  "start": "q0",
+  "edges": [
+    [
+      "q0",
+      "q"
+    ],
+    [
+      "q0",
+      "d"
+    ],
+    [
+      "q",
+      "q"
+    ],
+    [
+      "d",
+      "d"
+    ]
+  ],
+  "defects": [
+    "d"
+  ],
+  "m": 0,
+  "measure": {
+    "mode": "constant_product",
+    "q": 0.1
+  }
+}
