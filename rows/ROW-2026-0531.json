@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0531",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-17-1: Decidability of the general alignment relation A",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 17 在对角族上只使用“对齐蕴含同真值”的必要条件，在锚族上只使用“输出恰为 a(n)”的窄成功准则；一般文本上的 A(σ,φ,κ) 是否可判定、若不可判定属于哪个复杂度层级，本文没有回答。需要给出具体的规范文本片段使 A 既非递归可枚举也非余递归可枚举，或证明它对某个具体层级完备；先固定 A 的形式定义与上下文编码。",
+    "statement_en": "SG 17 uses only the necessary condition that alignment implies equal truth value on the diagonal family, and only the narrow success criterion “outputs exactly a(n)” on the anchor family; whether A(σ,φ,κ) on general texts is decidable, and if not at which complexity level it lies, is not answered. Give a concrete canonical text fragment on which A is neither recursively enumerable nor co-recursively enumerable, or prove it complete for a concrete level; first fix the formal definition of A and the context encoding.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-1 (Decidability of the general alignment relation A).\"",
+    "source_quote": "Boundary R17-1 (Decidability of the general alignment relation A).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-1 (Decidability of the general alignment relation A).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-17.pdf",
+    "volume_pdf_sha256": "789f15558660c07cbc7193043c85f44aefb5177e036429b7fbc694238cf4c156",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "17",
+      "cell": "QSG-17-1"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 17 在对角族上只使用“对齐蕴含同真值”的必要条件，在锚族上只使用“输出恰为 a(n)”的窄成功准则；一般文本上的 A(σ,φ,κ) 是否可判定、若不可判定属于哪个复杂度层级，本文没有回答。需要给出具体的规范文本片段使 A 既非递归可枚举也非余递归可枚举，或证明它对某个具体层级完备；先固定 A 的形式定义与上下文编码。",
+    "statement_en": "SG 17 uses only the necessary condition that alignment implies equal truth value on the diagonal family, and only the narrow success criterion “outputs exactly a(n)” on the anchor family; whether A(σ,φ,κ) on general texts is decidable, and if not at which complexity level it lies, is not answered. Give a concrete canonical text fragment on which A is neither recursively enumerable nor co-recursively enumerable, or prove it complete for a concrete level; first fix the formal definition of A and the context encoding.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete canonical text fragment whose alignment relation A falls outside the claimed class, or an explicit flaw in the encoding/definition making the claim ill-posed.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-1 (Decidability of the general alignment relation A).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-17-1 @251bf734; text track ATT-17",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-17-1: determine decidability and exact complexity of the general alignment relation A.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A formal definition of A(σ,φ,κ) on general texts plus a proof of its exact recursion-theoretic complexity (decidability or a named complete level), with matching upper and lower reductions.",
+      "acceptance_sha256": "d5c02ea505b39785132e7df02fe9a2d91866cf06d6a8bdb85cca472d65af0cf9",
+      "material_debt": true,
+      "missing": [
+        "no formal definition and complexity classification of A for R17-1."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R17-1 (Decidability of the general alignment relation A).",
+          "sha256": "aea03a8fc2026639ac91a25455e82a0d4079a8b4edefbc45670f26af4b083916"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-17-1 at ATT-17@251bf734; routed mathematics; material debt: true (missing no formal definition and complexity classification of A for R17-1.)."
+    }
+  ]
+}

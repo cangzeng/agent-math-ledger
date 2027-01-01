@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0548",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-18: Zero-gap classification at radius 1 (Problem 8.1)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "对一般 n 与 M，刻画 g(n,1,M)=0 的充要条件。已知零间隙族包括 n=3 的全部 M=2,…,8（附录 G）、n=4 的 M∈{4,8,12,14,15,16}、所有存在 uniform r-fold cover 的参数（Theorem 8.3(i)）以及 t=n−1 时所有 M≥2（Theorem 8.3(iii)）。完美码只是来源之一；n=4 的 M=8,12,14 不是完美码，因此分类必须容纳非一致的两值平衡结构。",
+    "statement_en": "For general n and M, characterise the necessary and sufficient condition for g(n,1,M)=0. Known zero-gap families include all M=2,…,8 for n=3 (complete table in Appendix G); M∈{4,8,12,14,15,16} for n=4; every parameter admitting a uniform r-fold cover (Theorem 8.3(i)); and all M≥2 for t=n−1 (Theorem 8.3(iii)). Perfect codes are only one source; the zero-gap points M=8,12,14 for n=4 are not perfect codes, so the classification must accommodate non-uniform two-value balanced structures.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.1 (zero-gap classification at radius 1).\"",
+    "source_quote": "Problem 8.1 (zero-gap classification at radius 1).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.1 (zero-gap classification at radius 1).\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-18"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对一般 n 与 M，刻画 g(n,1,M)=0 的充要条件。已知零间隙族包括 n=3 的全部 M=2,…,8（附录 G）、n=4 的 M∈{4,8,12,14,15,16}、所有存在 uniform r-fold cover 的参数（Theorem 8.3(i)）以及 t=n−1 时所有 M≥2（Theorem 8.3(iii)）。完美码只是来源之一；n=4 的 M=8,12,14 不是完美码，因此分类必须容纳非一致的两值平衡结构。",
+    "statement_en": "For general n and M, characterise the necessary and sufficient condition for g(n,1,M)=0. Known zero-gap families include all M=2,…,8 for n=3 (complete table in Appendix G); M∈{4,8,12,14,15,16} for n=4; every parameter admitting a uniform r-fold cover (Theorem 8.3(i)); and all M≥2 for t=n−1 (Theorem 8.3(iii)). Perfect codes are only one source; the zero-gap points M=8,12,14 for n=4 are not perfect codes, so the classification must accommodate non-uniform two-value balanced structures.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit feasible (n,1,M) with g(n,1,M)=0 outside the proposed classification, or a triple satisfying the proposed criterion with g>0 verified by exact enumeration.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.1 (zero-gap classification at radius 1).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-18 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-18: classify all radius-1 zero-gap triples (n,1,M).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A necessary-and-sufficient characterisation of feasible triples with g(n,1,M)=0 for general n,M, encompassing the listed non-perfect zero-gap points; or an explicit feasible triple where the proposed criterion fails.",
+      "acceptance_sha256": "a42e423e70a679e3b307e464be3b96ed3e55fa5d74954e4f695ee1e87921a147",
+      "material_debt": true,
+      "missing": [
+        "no general zero-gap classification for Problem 8.1."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 8.1 (zero-gap classification at radius 1).",
+          "sha256": "bbc7066b73c9a372a0e27cfe94b592d3c8fc01d3f104ff8e5adda0d2089c37c9"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-18 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no general zero-gap classification for Problem 8.1.)."
+    }
+  ]
+}

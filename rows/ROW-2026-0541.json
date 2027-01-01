@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0541",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-19-3: Natural-measure boundary for the zeta-zero configuration",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 19 的测度定理对任意给定乘积测度或有限 Markov 测度成立；目前没有公认的 ζ 零点构形上的“自然”概率测度使其坐标独立或有限 Markov。Theorems 4.1–4.4 不声称关于零点统计分布的任何结论。问题是否有这样的自然测度，并使测度结论可转移到 ζ 零点统计。",
+    "statement_en": "The measure theorems of SG 19 hold for any given product measure or finite Markov measure. There is no agreed “natural” probability measure on the zeta-zero configuration making its coordinates independent or finite Markov; Theorems 4.1–4.4 do not claim any conclusion about the statistical distribution of the zeros. Does such a natural measure exist and transfer the measure conclusions to zeta-zero statistics?",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-3 (natural-measure boundary, Proposed).\"",
+    "source_quote": "Boundary R19-3 (natural-measure boundary, Proposed).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-3 (natural-measure boundary, Proposed).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-19.pdf",
+    "volume_pdf_sha256": "1a6682679522ff0da20e4c07804baebee19e5ad6f3259d07d5a97a8dbcce9b13",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "19",
+      "cell": "QSG-19-3"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 19 的测度定理对任意给定乘积测度或有限 Markov 测度成立；目前没有公认的 ζ 零点构形上的“自然”概率测度使其坐标独立或有限 Markov。Theorems 4.1–4.4 不声称关于零点统计分布的任何结论。问题是否有这样的自然测度，并使测度结论可转移到 ζ 零点统计。",
+    "statement_en": "The measure theorems of SG 19 hold for any given product measure or finite Markov measure. There is no agreed “natural” probability measure on the zeta-zero configuration making its coordinates independent or finite Markov; Theorems 4.1–4.4 do not claim any conclusion about the statistical distribution of the zeros. Does such a natural measure exist and transfer the measure conclusions to zeta-zero statistics?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A proof that any proposed candidate fails coordinate compatibility or product/finite-Markov structure, or a computation showing its predictions contradict known zero statistics.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-3 (natural-measure boundary, Proposed).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-19-3 @251bf734; text track ATT-19",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-19-3: existence and consequences of a natural measure on the zeta-zero configuration.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A construction of a canonical probability measure on the zeta-zero configuration compatible with its coordinates and either product or finite-Markov structure, with transfer of the SG 19 measure theorems; or a proof that no such natural measure exists.",
+      "acceptance_sha256": "f600d2a24675e4c61d6c7c812d037ca5673b038affac0ec1c5452e5593d412de",
+      "material_debt": true,
+      "missing": [
+        "no natural-measure construction or no-go proof for R19-3."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R19-3 (natural-measure boundary, Proposed).",
+          "sha256": "2d5ed19a438a02dfad1f9dc14842de9142f3eeb6beb3eae6f7874672220a502f"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-19-3 at ATT-19@251bf734; routed mathematics; material debt: true (missing no natural-measure construction or no-go proof for R19-3.)."
+    }
+  ]
+}

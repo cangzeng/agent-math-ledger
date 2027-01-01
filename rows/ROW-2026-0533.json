@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0533",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-17-3: Statistical failure rate under partial correctness",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 17 Theorem 5.2 表明任何提议者都可提纯为只输出对齐陈述或发散，但未给出随机输入下发散概率、拒绝概率与错误输出概率在提纯前后的定量关系。需要给出具体分布 μ 与提议者 P，计算提纯前后 μ 下失败率之差并证明不存在一致界；或固定输入分布与成功准则，把第五章的集合恒等式提升为测度恒等式。",
+    "statement_en": "Theorem 5.2 of SG 17 shows every proposer can be purified into one that outputs only aligned statements or diverges, but gives no quantitative relation for how divergence, rejection and erroneous-output probabilities on random inputs change after purification. Give a concrete distribution μ and proposer P, compute the failure-rate difference under μ before and after purification and prove no uniform bound exists; or fix the input distribution and success criterion and lift the set identities of Chapter 5 to measure identities.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-3 (Statistical failure rate under partial correctness).\"",
+    "source_quote": "Boundary R17-3 (Statistical failure rate under partial correctness).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-3 (Statistical failure rate under partial correctness).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-17.pdf",
+    "volume_pdf_sha256": "789f15558660c07cbc7193043c85f44aefb5177e036429b7fbc694238cf4c156",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "17",
+      "cell": "QSG-17-3"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 17 Theorem 5.2 表明任何提议者都可提纯为只输出对齐陈述或发散，但未给出随机输入下发散概率、拒绝概率与错误输出概率在提纯前后的定量关系。需要给出具体分布 μ 与提议者 P，计算提纯前后 μ 下失败率之差并证明不存在一致界；或固定输入分布与成功准则，把第五章的集合恒等式提升为测度恒等式。",
+    "statement_en": "Theorem 5.2 of SG 17 shows every proposer can be purified into one that outputs only aligned statements or diverges, but gives no quantitative relation for how divergence, rejection and erroneous-output probabilities on random inputs change after purification. Give a concrete distribution μ and proposer P, compute the failure-rate difference under μ before and after purification and prove no uniform bound exists; or fix the input distribution and success criterion and lift the set identities of Chapter 5 to measure identities.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit (μ,P) computation showing the proposed uniform bound is violated before/after purification.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-3 (Statistical failure rate under partial correctness).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-17-3 @251bf734; text track ATT-17",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-17-3: quantitative failure-rate change under purification of partial recursive proposers.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either a quantitative measure-theoretic relation between pre- and post-purification error/rejection/divergence probabilities under a fixed input distribution, or an explicit (μ,P) pair proving no uniform bound exists.",
+      "acceptance_sha256": "4c6a7e0cfe03f146ba6db0864d4c290942be3f40494a1bab8bf36f3ca4a8a3c3",
+      "material_debt": true,
+      "missing": [
+        "no measure-level quantitative analysis for R17-3."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R17-3 (Statistical failure rate under partial correctness).",
+          "sha256": "08085ce00d564cdf22afc16885d1de6d9db6ec2ad0c2857346e3efc57a2a32b9"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-17-3 at ATT-17@251bf734; routed mathematics; material debt: true (missing no measure-level quantitative analysis for R17-3.)."
+    }
+  ]
+}

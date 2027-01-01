@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0534",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-17-4: Noncontradiction alignment",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 17 §8.3 只用弱对齐判断：若弱对齐仍把相反真值判为不对齐，四行表原样成立；若弱对齐允许相反真值，对角构造第三、四行的论证失效，需要另一模型。需要给出一个不要求同真值的弱对齐关系 B 并构造在某对角族上 B-成功的部分递归提议者，或重新形式化 B 与上下文并证明新的四行表充分条件。",
+    "statement_en": "Section 8.3 of SG 17 notes: if weak alignment still judges opposite truth values as non-aligned, the four-row table holds verbatim; if weak alignment allows opposite truth values, the third and fourth row arguments of the diagonal construction fail and another model is needed. Give a weak alignment relation B that does not require equal truth values, and construct a partial recursive proposer that B-succeeds on some diagonal family; or formalise B and its context and redo the sufficient condition for the four-row table.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-4 (Noncontradiction alignment).\"",
+    "source_quote": "Boundary R17-4 (Noncontradiction alignment).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-4 (Noncontradiction alignment).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-17.pdf",
+    "volume_pdf_sha256": "789f15558660c07cbc7193043c85f44aefb5177e036429b7fbc694238cf4c156",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "17",
+      "cell": "QSG-17-4"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 17 §8.3 只用弱对齐判断：若弱对齐仍把相反真值判为不对齐，四行表原样成立；若弱对齐允许相反真值，对角构造第三、四行的论证失效，需要另一模型。需要给出一个不要求同真值的弱对齐关系 B 并构造在某对角族上 B-成功的部分递归提议者，或重新形式化 B 与上下文并证明新的四行表充分条件。",
+    "statement_en": "Section 8.3 of SG 17 notes: if weak alignment still judges opposite truth values as non-aligned, the four-row table holds verbatim; if weak alignment allows opposite truth values, the third and fourth row arguments of the diagonal construction fail and another model is needed. Give a weak alignment relation B that does not require equal truth values, and construct a partial recursive proposer that B-succeeds on some diagonal family; or formalise B and its context and redo the sufficient condition for the four-row table.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete B and partial recursive proposer achieving B-success on the diagonal family, or a proof that the proposed four-row condition fails for a named weak alignment.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-4 (Noncontradiction alignment).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-17-4 @251bf734; text track ATT-17",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-17-4: alignment under noncontradiction when opposite truth values are allowed.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A formally defined noncontradiction alignment relation B allowing opposite truth values, together with either a proof that the diagonal failure theorem still holds, or a partial recursive proposer that B-succeeds on a diagonal family.",
+      "acceptance_sha256": "c4e95755fce8c2df9e6163b89565fa4b3805459530a3439119bfe6126a165e7e",
+      "material_debt": true,
+      "missing": [
+        "no formal B or diagonal construction analysis for R17-4."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R17-4 (Noncontradiction alignment).",
+          "sha256": "9497f416a52143421ad5206a8509459b8b65b5f5d3c7ab3a8c7e479fdaeeb3dd"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-17-4 at ATT-17@251bf734; routed mathematics; material debt: true (missing no formal B or diagonal construction analysis for R17-4.)."
+    }
+  ]
+}

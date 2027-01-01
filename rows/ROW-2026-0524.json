@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0524",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-15-1: Exact characterization of the full Δ⁰₂ minimum-modulus degree spectrum",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "Semantic Grounding 0B 的 Theorem 4.2 声称最小模数度谱恰好是 {d : d ≤ 0′}，但其证明在“从极限近似读出稳定点”处缺少闭合论证。本文（SG 15）证明谱包含一切 c.e. 度、对并封闭且包含 A′ 自身，但尚未证明任意 Δ⁰₂ 度 d < A′ 都能由某个最小模数实现。究竟是给出从每个 A′-可计算 f 构造一致 A-可判定族的算法，还是给出可实现与不可实现的度论反例？",
+    "statement_en": "SG 0B Theorem 4.2 claims the minimum-modulus degree spectrum is exactly {d : d ≤ 0′}, but its proof lacks a closed argument at reading the stabilization point off the limit approximation of f. SG 15 proves the spectrum contains all c.e. degrees, is closed under join and contains A′ itself, but has not proved that an arbitrary Δ⁰₂ degree d < A′ is realized by some minimum modulus. Is there an explicit algorithm that, from every A′-computable f, constructs a uniformly A-decidable family with m ≡_T f, or is there a degree-theoretic realizable-vs-unrealizable counterexample?",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-1 (exact characterization of the full\"",
+    "source_quote": "Boundary R15-1 (exact characterization of the full",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-1 (exact characterization of the full\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-15.pdf",
+    "volume_pdf_sha256": "7f81e54f368a153f48111e9c660a7ca5ac769da9a9deda1db626d7f9a8295136",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "15",
+      "cell": "QSG-15-1"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "Semantic Grounding 0B 的 Theorem 4.2 声称最小模数度谱恰好是 {d : d ≤ 0′}，但其证明在“从极限近似读出稳定点”处缺少闭合论证。本文（SG 15）证明谱包含一切 c.e. 度、对并封闭且包含 A′ 自身，但尚未证明任意 Δ⁰₂ 度 d < A′ 都能由某个最小模数实现。究竟是给出从每个 A′-可计算 f 构造一致 A-可判定族的算法，还是给出可实现与不可实现的度论反例？",
+    "statement_en": "SG 0B Theorem 4.2 claims the minimum-modulus degree spectrum is exactly {d : d ≤ 0′}, but its proof lacks a closed argument at reading the stabilization point off the limit approximation of f. SG 15 proves the spectrum contains all c.e. degrees, is closed under join and contains A′ itself, but has not proved that an arbitrary Δ⁰₂ degree d < A′ is realized by some minimum modulus. Is there an explicit algorithm that, from every A′-computable f, constructs a uniformly A-decidable family with m ≡_T f, or is there a degree-theoretic realizable-vs-unrealizable counterexample?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit degree d with |d| ≤ 0′ shown unrealizable by a minimum modulus despite satisfying the claimed criterion, or a proof that the claimed characterization fails at a named degree.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-1 (exact characterization of the full\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-15-1 @251bf734; text track ATT-15",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-15-1: characterize the full Δ⁰₂ degree spectrum of minimum convergence moduli.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof constructing a uniformly A-decidable family with the prescribed minimum-modulus degree for every A′-computable f, or a degree-theoretic counterexample separating realizable from unrealizable Δ⁰₂ degrees below A′; a full characterization of the spectrum matching the paper’s claimed or corrected endpoint.",
+      "acceptance_sha256": "a7933a65331d6d7c12d1d1bf47460703aafe2b70056ced36f72fe7820a6f796b",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling R15-1."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R15-1 (exact characterization of the full",
+          "sha256": "18ad44a07debdbc6c65a8d9d10e7cb0a01cf0c89b1de7555eb3d4fbbbb018853"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-15-1 at ATT-15@251bf734; routed mathematics; material debt: true (missing no proof or counterexample settling R15-1.)."
+    }
+  ]
+}

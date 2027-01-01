@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0527",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-15-5: Exact measure of non-monotonicity",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 15 只证明“非单调性允许最后一次偏离”足以产生 A′-度模数，并未刻画哪些非单调族的最小模数必可计算、哪些必不可计算。需要定义偏离次数层级或对角化，给出不可计算性的第一个充要条件。",
+    "statement_en": "SG 15 proves only that “non-monotonicity allows a last deviation” suffices to produce an A′-degree modulus; it does not characterize which non-monotone families must be computable and which must be incomputable. Define a hierarchy of deviation counts or diagonalize to give the first necessary-and-sufficient condition for incomputability.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-5 (exact measure of non-monotonicity). This paper only proves that\"",
+    "source_quote": "Boundary R15-5 (exact measure of non-monotonicity). This paper only proves that",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-5 (exact measure of non-monotonicity). This paper only proves that\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-15.pdf",
+    "volume_pdf_sha256": "7f81e54f368a153f48111e9c660a7ca5ac769da9a9deda1db626d7f9a8295136",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "15",
+      "cell": "QSG-15-5"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 15 只证明“非单调性允许最后一次偏离”足以产生 A′-度模数，并未刻画哪些非单调族的最小模数必可计算、哪些必不可计算。需要定义偏离次数层级或对角化，给出不可计算性的第一个充要条件。",
+    "statement_en": "SG 15 proves only that “non-monotonicity allows a last deviation” suffices to produce an A′-degree modulus; it does not characterize which non-monotone families must be computable and which must be incomputable. Define a hierarchy of deviation counts or diagonalize to give the first necessary-and-sufficient condition for incomputability.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "Two non-monotone families with the same stated deviation measure but opposite computability status, showing the proposed criterion fails.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-5 (exact measure of non-monotonicity). This paper only proves that\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-15-5 @251bf734; text track ATT-15",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-15-5: give a necessary-and-sufficient condition for computability/incomputability of minimum moduli of non-monotone families.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A necessary-and-sufficient criterion on non-monotone truncation families for the minimum modulus to be computable (or incomputable), with a proof covering both directions and exact examples at the boundary.",
+      "acceptance_sha256": "6f9bff78ecaaf39b003982be4dff62574dca60f8f5b0cd808e17be8d6abc8077",
+      "material_debt": true,
+      "missing": [
+        "no characterization or hierarchy for R15-5."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R15-5 (exact measure of non-monotonicity). This paper only proves that",
+          "sha256": "d39c52b6eb1eb0dc71cfd210fe03a3a2e95301a5d3c5f6db1ec59c4c7c067893"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-15-5 at ATT-15@251bf734; routed mathematics; material debt: true (missing no characterization or hierarchy for R15-5.)."
+    }
+  ]
+}

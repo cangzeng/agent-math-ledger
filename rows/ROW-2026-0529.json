@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0529",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-16-2: Optimal upper bound under arbitrary dependence",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "当只知道边际 p_i 与共享比例 ρ_i、不假设嵌套或条件独立时，重叠概率的精确范围由 Fréchet 界与一个线性规划给出；SG 16 未写出该一般范围。需要构造达到一般上下界的两个联合分布，并把典范模型嵌入一般联合分布多胞形、解线性规划对偶、核对端点。",
+    "statement_en": "When only the marginals p_i and sharing ratios ρ_i are known, without assuming nesting or conditional independence, the exact range of the overlap probability is given by Fréchet bounds and a linear program; SG 16 does not write out that general range. Construct two joint distributions attaining the general upper and lower bounds, embed the canonical model in the general joint-distribution polytope, solve the LP dual and check the endpoints.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-2 (optimal upper bound under arbitrary dependence). When\"",
+    "source_quote": "Boundary R16-2 (optimal upper bound under arbitrary dependence). When",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-2 (optimal upper bound under arbitrary dependence). When\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-16.pdf",
+    "volume_pdf_sha256": "ecbb051b59c98f293aec05f8baf4dcb76ca909d40dcfcd8275303eb5a8a54931",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "16",
+      "cell": "QSG-16-2"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "当只知道边际 p_i 与共享比例 ρ_i、不假设嵌套或条件独立时，重叠概率的精确范围由 Fréchet 界与一个线性规划给出；SG 16 未写出该一般范围。需要构造达到一般上下界的两个联合分布，并把典范模型嵌入一般联合分布多胞形、解线性规划对偶、核对端点。",
+    "statement_en": "When only the marginals p_i and sharing ratios ρ_i are known, without assuming nesting or conditional independence, the exact range of the overlap probability is given by Fréchet bounds and a linear program; SG 16 does not write out that general range. Construct two joint distributions attaining the general upper and lower bounds, embed the canonical model in the general joint-distribution polytope, solve the LP dual and check the endpoints.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A marginal/sharing-ratio profile and an admissible joint distribution whose overlap probability lies outside the proposed interval, or a gap between the proposed bound and the true LP optimum at an explicit instance.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-2 (optimal upper bound under arbitrary dependence). When\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-16-2 @251bf734; text track ATT-16",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-16-2: exact optimal overlap-probability bounds under arbitrary dependence given marginals and sharing ratios.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An exact characterization of the achievable overlap-probability interval from (p_i, ρ_i) alone: explicit Fréchet/LP bounds with matching primal joint distributions at both endpoints and a verified dual certificate.",
+      "acceptance_sha256": "0b20c42b50dad34235443e416936d2f1526a637d408197c2151b7e8ce381e859",
+      "material_debt": true,
+      "missing": [
+        "no exact general range/LP dual proof for R16-2."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R16-2 (optimal upper bound under arbitrary dependence). When",
+          "sha256": "1ceb2449b99541a614f7428e4ed9fa9dbd9335a68a09ca68fe47cb587dbc3afd"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-16-2 at ATT-16@251bf734; routed mathematics; material debt: true (missing no exact general range/LP dual proof for R16-2.)."
+    }
+  ]
+}

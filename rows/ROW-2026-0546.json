@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0546",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-16: Strictness of the q≥3 overlap (O2)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "二元奇偶平台来自 q−2=0 的奇偶不可解性。q=3,4 的小维读数严格递减，但 GB M 只证明 Equations (6.3)、(6.6)，未证明对一般 q≥3 且 d≤min(n,2t) 时 I_{q,d} 严格递减。若成立可沿 Theorem 4.3 得到 q 元分层界；若不成立需定位平台条件。",
+    "statement_en": "The binary parity plateau comes from the parity insolubility caused by q−2=0. Small-dimension readings for q=3,4 decrease strictly, but GB M proves only Equations (6.3) and (6.6) and does not prove that I_{q,d} is strictly decreasing for d≤min(n,2t) for general q≥3. If true, q-ary stratified bounds follow along Theorem 4.3; if false, the plateau conditions must be located.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O2) Strictness of the q ≥3 overlap.\"",
+    "source_quote": "(O2) Strictness of the q ≥3 overlap.",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O2) Strictness of the q ≥3 overlap.\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-16"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "二元奇偶平台来自 q−2=0 的奇偶不可解性。q=3,4 的小维读数严格递减，但 GB M 只证明 Equations (6.3)、(6.6)，未证明对一般 q≥3 且 d≤min(n,2t) 时 I_{q,d} 严格递减。若成立可沿 Theorem 4.3 得到 q 元分层界；若不成立需定位平台条件。",
+    "statement_en": "The binary parity plateau comes from the parity insolubility caused by q−2=0. Small-dimension readings for q=3,4 decrease strictly, but GB M proves only Equations (6.3) and (6.6) and does not prove that I_{q,d} is strictly decreasing for d≤min(n,2t) for general q≥3. If true, q-ary stratified bounds follow along Theorem 4.3; if false, the plateau conditions must be located.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit parameter tuple q≥3 with I_{q,d}=I_{q,d+1} (or non-strict decrease) inside the claimed range.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O2) Strictness of the q ≥3 overlap.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-16 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-16: prove or refute strict decrease of the q-ary overlap polynomial for q≥3.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of strict decrease of I_{q,d} for all q≥3 and d≤min(n,2t), or an explicit counterexample (q,n,t,d) with equal consecutive overlap values, with exact computation.",
+      "acceptance_sha256": "f74aa3fad09f08f278483bbebd714b0abad8d54739973aec0867ccadf8f3be14",
+      "material_debt": true,
+      "missing": [
+        "no general-q strict-decrease proof or plateau counterexample for O2."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "(O2) Strictness of the q ≥3 overlap.",
+          "sha256": "7731addafef42e6a976f84c3be5a8ec892b3e9441a4bd85bdacb294f58ab5506"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-16 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no general-q strict-decrease proof or plateau counterexample for O2.)."
+    }
+  ]
+}
