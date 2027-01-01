@@ -1,0 +1,135 @@
+{
+  "adapter_version": "go-legacy-adapter/v0.1.0",
+  "artifact_sha256": {
+    "beacon_lucas_lehmer.py": "59f73928245433fcb8d623fe30f3b31c160af7ac966cf7216060701c11faf2c9",
+    "environment.json": "320cc8d11384d12af8b9581cbc17253ef366a49e70697650834c1ffbcc0b6f74",
+    "predicate.json": "edf103dba3055f6e90606e17a65778641e90a3e89a17dffab5660b5e102330fc",
+    "source-row.json": "d6debce6d488e4ed3b25aa3a18a871a7800e0aff8a827a48c913f51009db8ec5",
+    "statement.txt": "3127ec2723f3e1ccf8c05ec22b409f41bd39d7af439d4095f5f546c6bccd41c3",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.txt": "6093891f73082cd6b6dcbca08cb0ed2bae668a3b35df424a2848ca7536efbf4f",
+    "submission-material.json": "0bcab5e19afb0be3caf183373f42830e4a67147827dd26810069b033932ab682"
+  },
+  "artifacts": {
+    "checker": {
+      "locator": "legacy/ROW-2026-0006/artifacts/beacon_lucas_lehmer.py",
+      "media_type": "text/x-python; charset=utf-8",
+      "sha256": "59f73928245433fcb8d623fe30f3b31c160af7ac966cf7216060701c11faf2c9"
+    },
+    "environment": {
+      "locator": "legacy/ROW-2026-0006/artifacts/environment.json",
+      "media_type": "application/json",
+      "sha256": "320cc8d11384d12af8b9581cbc17253ef366a49e70697650834c1ffbcc0b6f74"
+    },
+    "predicate": {
+      "locator": "legacy/ROW-2026-0006/artifacts/predicate.json",
+      "media_type": "application/json",
+      "sha256": "edf103dba3055f6e90606e17a65778641e90a3e89a17dffab5660b5e102330fc"
+    },
+    "source_row": {
+      "locator": "legacy/ROW-2026-0006/source-row.json",
+      "media_type": "application/json",
+      "sha256": "d6debce6d488e4ed3b25aa3a18a871a7800e0aff8a827a48c913f51009db8ec5"
+    },
+    "statement": {
+      "locator": "legacy/ROW-2026-0006/artifacts/statement.txt",
+      "media_type": "text/plain; charset=utf-8",
+      "sha256": "3127ec2723f3e1ccf8c05ec22b409f41bd39d7af439d4095f5f546c6bccd41c3"
+    },
+    "stderr": {
+      "locator": "legacy/ROW-2026-0006/artifacts/stderr.txt",
+      "media_type": "text/plain; charset=utf-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "locator": "legacy/ROW-2026-0006/artifacts/stdout.txt",
+      "media_type": "text/plain; charset=utf-8",
+      "sha256": "6093891f73082cd6b6dcbca08cb0ed2bae668a3b35df424a2848ca7536efbf4f"
+    },
+    "submission_material": {
+      "locator": "legacy/ROW-2026-0006/artifacts/submission-material.json",
+      "media_type": "application/json",
+      "sha256": "0bcab5e19afb0be3caf183373f42830e4a67147827dd26810069b033932ab682"
+    }
+  },
+  "deterministic_test": false,
+  "distinction": "legacy schema -\u003e Kernel v0 migration replay; not v0 -\u003e v1 cross-version validation",
+  "evaluator": {
+    "evaluator_id": "legacy:checker/beacon_lucas_lehmer.py",
+    "evaluator_version": "de9e9e9e5be70a5b504374b85a5b4b9d4a9484a1",
+    "resource_bounds": {
+      "L": "50",
+      "environment": "python3 \u003e= 3.8, stdlib only",
+      "k": "1",
+      "t_seconds": "600"
+    }
+  },
+  "events": [
+    {
+      "event_hash": "1bd75a6735769f4f2850136e961db860975adc50d969fa13d1759aca7de16c3f",
+      "event_id": "evt:1bd75a6735769f4f2850136e961db860975adc50d969fa13d1759aca7de16c3f",
+      "kind": "key_rotated",
+      "seq": 1
+    },
+    {
+      "event_hash": "23c2f808a466188543430036dc15dea42ca9a380757d7fcfb43366f81177264e",
+      "event_id": "evt:23c2f808a466188543430036dc15dea42ca9a380757d7fcfb43366f81177264e",
+      "kind": "task_defined",
+      "seq": 2
+    },
+    {
+      "event_hash": "1a18158adb19801f945afa40e952306ee34d878484f1f9158d7c5d7ade056547",
+      "event_id": "evt:1a18158adb19801f945afa40e952306ee34d878484f1f9158d7c5d7ade056547",
+      "kind": "submission_registered",
+      "seq": 3
+    },
+    {
+      "event_hash": "7dda8daf2d2b68053216296f9cd65576361b9cd4408d5f8d130c1821f9791580",
+      "event_id": "evt:7dda8daf2d2b68053216296f9cd65576361b9cd4408d5f8d130c1821f9791580",
+      "kind": "receipt_recorded",
+      "seq": 4
+    },
+    {
+      "event_hash": "4b20574cab3770354dd2d1f782c9db0be0ca44b1e4e89161435bd547ad576c3e",
+      "event_id": "evt:4b20574cab3770354dd2d1f782c9db0be0ca44b1e4e89161435bd547ad576c3e",
+      "kind": "verdict_issued",
+      "seq": 5
+    }
+  ],
+  "id_mapping": {
+    "receipt_id": "receipt:ROW-2026-0006:legacy-replay",
+    "submission_id": "legacy:ROW-2026-0006:zambodotdev",
+    "task_id_requested_by_work_package": "ROW-2026-0006/Sigma-trace",
+    "task_id_substitution_reason": "Kernel v0 object-id syntax forbids '/', so ':' is substituted; see discrepancies/DISC-001-task-id-slash.md",
+    "task_id_used": "ROW-2026-0006:Sigma-trace",
+    "verdict_id": "verdict:ROW-2026-0006:LEGACY_REPLAY_MATCH"
+  },
+  "ledger_id": "legacy-row-2026-0006",
+  "legacy_semantics": {
+    "history_is_not_forged": true,
+    "iterations": 59,
+    "legacy_result": "VERIFIED",
+    "original_actor": "zambodotdev",
+    "original_closure_timestamp": "2026-11-28T01:02:15Z",
+    "residue": 0,
+    "task_slot": "Sigma-trace",
+    "trace_sha256": "3cf8f9ccf322b125fb8d1de4482db28b09d6e11455ba6de3e3661dffc0c6192e"
+  },
+  "migration_key": {
+    "alg": "ed25519",
+    "fingerprint": "20ff80c29dfa21cd787b9771e30c4098f27ba2300b1677e128822af3ef785d1a",
+    "key_id": "key:david8881818-legacy-row-0006-2027-01-01",
+    "private_key_in_repo": false,
+    "public_key": "b0a4b982451447e48f3f71dbdaece0057be7c8225fb458bfe9ddd9ae10d30ea5",
+    "test_only": false
+  },
+  "migration_time": "2027-01-01T09:22:11Z",
+  "row_id": "ROW-2026-0006",
+  "schema": "cangzeng.legacy-migration.mapping/v0",
+  "source": {
+    "commit": "47649e0cd18c11bf2d870bfc4a99b390f4fb61f7",
+    "path": "rows/ROW-2026-0006.json",
+    "repository": "cangzeng/agent-math-ledger",
+    "sha256": "d6debce6d488e4ed3b25aa3a18a871a7800e0aff8a827a48c913f51009db8ec5"
+  }
+}

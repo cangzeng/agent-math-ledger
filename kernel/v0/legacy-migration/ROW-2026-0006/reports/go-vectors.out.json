@@ -1,0 +1,630 @@
+{
+  "spec": "cangzeng.kernel.conformance/v0",
+  "vectors_sha256": "e4629091b483135f6cb2ee28c19c127fde7ef43d3ad3904e70a5a1f9a56c9877",
+  "passed": 28,
+  "total": 28,
+  "golden_passed": 6,
+  "poison_passed": 22,
+  "results": [
+    {
+      "id": "G01-task-pass-pipeline",
+      "kind": "golden",
+      "title": "完整闭环：task → submission → receipt → PASS",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {
+            "sub-001": {
+              "result": "PASS",
+              "verdict_id": "verdict-001"
+            }
+          },
+          "events": "5",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ]
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {
+            "sub-001": {
+              "result": "PASS",
+              "verdict_id": "verdict-001"
+            }
+          },
+          "events": "5",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ]
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "G02-key-rotation",
+      "kind": "golden",
+      "title": "钥匙轮换后由新钥匙签发任务",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:beta",
+          "active_verdicts": {},
+          "events": "3",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-rot"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:beta",
+          "active_verdicts": {},
+          "events": "3",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-rot"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "G03-cross-ledger-depends-on",
+      "kind": "golden",
+      "title": "跨账引用形：ledger_id + event_id + event_hash",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "2",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-cross"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "2",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-cross"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "G04-revoke-active-verdict",
+      "kind": "golden",
+      "title": "撤回当前判定后有效判定为空",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "6",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [
+            "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987"
+          ],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ]
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "6",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [
+            "95f2242958e61b0a3724a85cde70dfa61cf5a58db0fc8625e18bb07239f2f987"
+          ],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001"
+          ]
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "G05-verdict-supersedes",
+      "kind": "golden",
+      "title": "新判定 supersedes 旧判定，旧事件保留",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {
+            "sub-001": {
+              "result": "FAIL",
+              "verdict_id": "verdict-002"
+            }
+          },
+          "events": "6",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001",
+            "verdict-002"
+          ]
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {
+            "sub-001": {
+              "result": "FAIL",
+              "verdict_id": "verdict-002"
+            }
+          },
+          "events": "6",
+          "ledger_id": "ledger-demo",
+          "migrations": [],
+          "receipt_ids": [
+            "receipt-001"
+          ],
+          "revoked_event_hashes": [],
+          "submission_ids": [
+            "sub-001"
+          ],
+          "task_ids": [
+            "task-001"
+          ],
+          "verdict_ids": [
+            "verdict-001",
+            "verdict-002"
+          ]
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "G06-migration-declared",
+      "kind": "golden",
+      "title": "迁移以新事件声明，不改写历史",
+      "passed": true,
+      "expected": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "3",
+          "ledger_id": "ledger-demo",
+          "migrations": [
+            {
+              "from_schema": "cangzeng.kernel.event/v0",
+              "to_schema": "cangzeng.kernel.event/v1"
+            }
+          ],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-mig"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      },
+      "actual": {
+        "summary": {
+          "active_key_id": "key:alpha",
+          "active_verdicts": {},
+          "events": "3",
+          "ledger_id": "ledger-demo",
+          "migrations": [
+            {
+              "from_schema": "cangzeng.kernel.event/v0",
+              "to_schema": "cangzeng.kernel.event/v1"
+            }
+          ],
+          "receipt_ids": [],
+          "revoked_event_hashes": [],
+          "submission_ids": [],
+          "task_ids": [
+            "task-mig"
+          ],
+          "verdict_ids": []
+        },
+        "valid": true
+      }
+    },
+    {
+      "id": "P01-tampered-payload",
+      "kind": "poison",
+      "title": "改 payload 不重算哈希",
+      "passed": true,
+      "expected": {
+        "error_code": "E_HASH",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_HASH",
+        "valid": false
+      }
+    },
+    {
+      "id": "P02-prev-hash-mismatch",
+      "kind": "poison",
+      "title": "prev_hash 与前一条 event_hash 不符",
+      "passed": true,
+      "expected": {
+        "error_code": "E_CHAIN",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_CHAIN",
+        "valid": false
+      }
+    },
+    {
+      "id": "P03-sequence-gap",
+      "kind": "poison",
+      "title": "seq 不连续",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SEQUENCE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SEQUENCE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P04-bad-signature",
+      "kind": "poison",
+      "title": "签名被篡改",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P05-wrong-actor-key",
+      "kind": "poison",
+      "title": "非当前活跃钥匙签发",
+      "passed": true,
+      "expected": {
+        "error_code": "E_KEY",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_KEY",
+        "valid": false
+      }
+    },
+    {
+      "id": "P06-verdict-missing-receipt",
+      "kind": "poison",
+      "title": "判定引用不存在的收据",
+      "passed": true,
+      "expected": {
+        "error_code": "E_REF",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_REF",
+        "valid": false
+      }
+    },
+    {
+      "id": "P07-pass-without-evidence",
+      "kind": "poison",
+      "title": "PASS 判定没有证据引用",
+      "passed": true,
+      "expected": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      }
+    },
+    {
+      "id": "P08-duplicate-task-id",
+      "kind": "poison",
+      "title": "重复 task_id",
+      "passed": true,
+      "expected": {
+        "error_code": "E_DUPLICATE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_DUPLICATE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P09-cross-ref-latest",
+      "kind": "poison",
+      "title": "跨账引用禁止 latest",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      }
+    },
+    {
+      "id": "P10-cross-ref-hash-mismatch",
+      "kind": "poison",
+      "title": "跨账引用 event_id 与 event_hash 不一致",
+      "passed": true,
+      "expected": {
+        "error_code": "E_REF",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_REF",
+        "valid": false
+      }
+    },
+    {
+      "id": "P11-revoke-unknown",
+      "kind": "poison",
+      "title": "撤回不存在的事件",
+      "passed": true,
+      "expected": {
+        "error_code": "E_REF",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_REF",
+        "valid": false
+      }
+    },
+    {
+      "id": "P12-revoke-key-rotated",
+      "kind": "poison",
+      "title": "v0 不允许撤回钥匙轮换事件",
+      "passed": true,
+      "expected": {
+        "error_code": "E_REVOKE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_REVOKE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P13-rotation-signed-by-new-key",
+      "kind": "poison",
+      "title": "轮换事件必须由旧活跃钥匙签名",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P14-rotation-bad-new-key-proof",
+      "kind": "poison",
+      "title": "new_key_proof 未由新钥匙签名",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SIGNATURE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P15-receipt-evaluator-mismatch",
+      "kind": "poison",
+      "title": "收据评估器版本与任务定义不符",
+      "passed": true,
+      "expected": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      }
+    },
+    {
+      "id": "P16-float-forbidden",
+      "kind": "poison",
+      "title": "核心禁用浮点数",
+      "passed": true,
+      "expected": {
+        "error_code": "E_CANONICAL",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_CANONICAL",
+        "valid": false
+      }
+    },
+    {
+      "id": "P17-unknown-kind",
+      "kind": "poison",
+      "title": "未知事件类型",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      }
+    },
+    {
+      "id": "P18-wrong-namespace",
+      "kind": "poison",
+      "title": "事件命名空间与类型不符",
+      "passed": true,
+      "expected": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_SCHEMA",
+        "valid": false
+      }
+    },
+    {
+      "id": "P19-supersedes-wrong-event",
+      "kind": "poison",
+      "title": "supersedes 必须指向同提交上一条判定",
+      "passed": true,
+      "expected": {
+        "error_code": "E_VERDICT",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_VERDICT",
+        "valid": false
+      }
+    },
+    {
+      "id": "P20-migration-same-schema",
+      "kind": "poison",
+      "title": "迁移前后 schema 不得相同",
+      "passed": true,
+      "expected": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_PAYLOAD",
+        "valid": false
+      }
+    },
+    {
+      "id": "P21-duplicate-submission-id",
+      "kind": "poison",
+      "title": "重复 submission_id",
+      "passed": true,
+      "expected": {
+        "error_code": "E_DUPLICATE",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_DUPLICATE",
+        "valid": false
+      }
+    },
+    {
+      "id": "P22-verdict-chain-mismatch",
+      "kind": "poison",
+      "title": "verdict 的 task/submission/receipt 不匹配",
+      "passed": true,
+      "expected": {
+        "error_code": "E_VERDICT",
+        "valid": false
+      },
+      "actual": {
+        "error_code": "E_VERDICT",
+        "valid": false
+      }
+    }
+  ]
+}
