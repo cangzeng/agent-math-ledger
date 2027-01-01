@@ -26,5 +26,8 @@ unlabeled cross-regime conclusion is a misreading (F-v class).
 statistics): a reading taken under an old regime is not invalidated, but it must
 not be pooled with readings from the new regime without an explicit label.
 
-**Enforcement:** the status.json generator carries a regime field; any published
-comparison across amendments must name the regimes being compared.
+**Enforcement status:** normative rule only; no mechanism is wired yet. The
+status.json generator does not currently carry a regime field. Any published
+comparison across amendments must name the regimes being compared; mechanical
+enforcement is follow-up work, to be recorded as a debt entry rather than
+assumed here.

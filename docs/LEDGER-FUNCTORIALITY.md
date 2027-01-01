@@ -22,5 +22,7 @@ If any condition cannot be satisfied, the operation is downgraded to
 **Precedent:** the 0209 split into C1(T0) and C2(T2) satisfies all three
 conditions and is the registered compliant form.
 
-**Enforcement:** the split template carries these three as checkboxes; a split
-proposal that fails any checkbox is refused at intake, not at merge.
+**Enforcement status:** normative rule only; no mechanism is wired yet. The
+split template does not currently carry these three checkboxes and intake does
+not yet mechanically refuse a failing split. Wiring those checks is follow-up
+work, to be recorded as a debt entry rather than assumed here.
