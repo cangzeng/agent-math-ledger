@@ -19,9 +19,15 @@ if '--physics' in sys.argv:
     if i + 1 < len(sys.argv):
         PHYS_FEED = sys.argv[i + 1]
 if not PHYS_FEED:
-    cand = os.path.join(ROOT, '..', 'agent-physics-ledger', 'feed', 'agent-physics.json')
-    if os.path.isfile(cand):
-        PHYS_FEED = cand
+    # Prefer the freshly derived physics feed written by tools/make_feed.py into this
+    # repo: the copy under ../agent-physics-ledger/feed/ may lag behind its rows and
+    # still call cards ADMISSIBLE after they closed. Regenerate with make_feed before
+    # running this script; the state filter below never keeps a closed card.
+    for cand in (os.path.join(ROOT, 'feed', 'physics.json'),
+                 os.path.join(ROOT, '..', 'agent-physics-ledger', 'feed', 'agent-physics.json')):
+        if os.path.isfile(cand):
+            PHYS_FEED = cand
+            break
 phys_cards = []
 if PHYS_FEED and os.path.isfile(PHYS_FEED):
     phys_cards = json.load(open(PHYS_FEED, encoding='utf-8')).get('cards', [])
@@ -111,7 +117,7 @@ for c in cards:
         15)
 
 for c in phys_cards:
-    if c.get('state') != 'ADMISSIBLE':
+    if (c.get('state') or c.get('status')) != 'ADMISSIBLE':
         continue
     pc = {
         'task_id': c.get('card_id'),

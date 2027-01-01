@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0549",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-19: Finite-gap conjecture (Problem 8.2)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "在所有已计算的 n≤5 三元组中最大 g 为 2；据此问是否存在绝对常数 C 使所有可行 (n,t,M) 都有 g(n,t,M)≤C？若 C=2 成立，称有限间隙假设；其可证伪判据是一个可行三元组使 g≥3。GB M 既未证明 C=2，也未找到 g=3 的例子。",
+    "statement_en": "Among all computed triples with n≤5, the largest g is 2; on this basis ask whether there is an absolute constant C such that all feasible (n,t,M) satisfy g(n,t,M)≤C. If C=2 holds, call it the finite-gap hypothesis; its refutable criterion is a feasible triple with g≥3. GB M has neither proved C=2 nor found an example with g=3.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.2 (finite-gap conjecture, provisional).\"",
+    "source_quote": "Problem 8.2 (finite-gap conjecture, provisional).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.2 (finite-gap conjecture, provisional).\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-19"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "在所有已计算的 n≤5 三元组中最大 g 为 2；据此问是否存在绝对常数 C 使所有可行 (n,t,M) 都有 g(n,t,M)≤C？若 C=2 成立，称有限间隙假设；其可证伪判据是一个可行三元组使 g≥3。GB M 既未证明 C=2，也未找到 g=3 的例子。",
+    "statement_en": "Among all computed triples with n≤5, the largest g is 2; on this basis ask whether there is an absolute constant C such that all feasible (n,t,M) satisfy g(n,t,M)≤C. If C=2 holds, call it the finite-gap hypothesis; its refutable criterion is a feasible triple with g≥3. GB M has neither proved C=2 nor found an example with g=3.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A feasible triple with g(n,t,M)≥3, computed by exact enumeration of covers and the moment lower bound.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.2 (finite-gap conjecture, provisional).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-19 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-19: prove or refute the finite-gap conjecture g(n,t,M)≤C.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of an absolute upper bound g(n,t,M)≤C for all feasible triples, or an explicit feasible triple (n,t,M) with g≥3 verified by exact enumeration and an explicit covering code attaining it.",
+      "acceptance_sha256": "056e7f1a324a846b5968c89231c4034ccd0dcd1c127b7bfa440d0d6eae8b235b",
+      "material_debt": true,
+      "missing": [
+        "no proof of bounded gap or g≥3 example for Problem 8.2."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 8.2 (finite-gap conjecture, provisional).",
+          "sha256": "83798f9a5228939676304cdeda2d6d88432341a81645565b09554ad687dc4c27"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-19 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no proof of bounded gap or g≥3 example for Problem 8.2.)."
+    }
+  ]
+}

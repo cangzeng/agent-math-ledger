@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0544",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-14: The 2^δ w! lower bound for general finite posets (Conjecture 6.4)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "对每个有限偏序 P，是否都有 e(P) ≥ 2^{δ(P)} w(P)!，其中 e(P) 为线性扩张数、w(P) 为宽度、r(P) 为严格序矩阵在 F₂ 上的秩、d(P)=n−r(P)、δ(P)=d(P)−w(P)？GB L 已在广义冠族、反链序和族、rank-one 族及其 ⊔/⊕ 闭包上证明，且 n≤6 的 130,023 个 labelled posets 与 374 个族实例零反例；一般情形缺一个同时控制最大反链与核空间的工具，最小反例必在 n≥7。",
+    "statement_en": "For every finite poset P, does e(P) ≥ 2^{δ(P)} w(P)! hold, where e(P) is the number of linear extensions, w(P) the width, r(P) the F₂-rank of the strict order matrix, d(P)=n−r(P) and δ(P)=d(P)−w(P)? GB L proves it on the generalized crown, antichain ordinal-sum and rank-one families and their ⊔/⊕ closures, with zero counterexamples among the 130,023 labelled posets on n≤6 and 374 family instances; the general case lacks a tool controlling a maximum antichain and the kernel space simultaneously, and the smallest possible counterexample is at n≥7.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Conjecture 6.4 (2δw! lower bound for general posets, programme). For every finite\"",
+    "source_quote": "Conjecture 6.4 (2δw! lower bound for general posets, programme). For every finite",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Conjecture 6.4 (2δw! lower bound for general posets, programme). For every finite\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-12.pdf",
+    "volume_pdf_sha256": "c4f2c77ef6f7f0cb433911eecfab2f62215200e7a7d84ab402fa65f8a62da43e",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "L",
+      "cell": "QGB-14"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "对每个有限偏序 P，是否都有 e(P) ≥ 2^{δ(P)} w(P)!，其中 e(P) 为线性扩张数、w(P) 为宽度、r(P) 为严格序矩阵在 F₂ 上的秩、d(P)=n−r(P)、δ(P)=d(P)−w(P)？GB L 已在广义冠族、反链序和族、rank-one 族及其 ⊔/⊕ 闭包上证明，且 n≤6 的 130,023 个 labelled posets 与 374 个族实例零反例；一般情形缺一个同时控制最大反链与核空间的工具，最小反例必在 n≥7。",
+    "statement_en": "For every finite poset P, does e(P) ≥ 2^{δ(P)} w(P)! hold, where e(P) is the number of linear extensions, w(P) the width, r(P) the F₂-rank of the strict order matrix, d(P)=n−r(P) and δ(P)=d(P)−w(P)? GB L proves it on the generalized crown, antichain ordinal-sum and rank-one families and their ⊔/⊕ closures, with zero counterexamples among the 130,023 labelled posets on n≤6 and 374 family instances; the general case lacks a tool controlling a maximum antichain and the kernel space simultaneously, and the smallest possible counterexample is at n≥7.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "Any finite poset P (necessarily n≥7 if n≤6 is settled) with exact e(P) < 2^{δ(P)} w(P)!, verified by an exhaustive linear-extension count and exact F₂ rank computation.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Conjecture 6.4 (2δw! lower bound for general posets, programme). For every finite\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-14 @fe470dd6; text track ATT-12",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-14: prove or refute e(P) ≥ 2^{δ(P)} w(P)! for all finite posets.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either a proof of e(P) ≥ 2^{δ(P)} w(P)! for all finite posets P (for example by decomposing the kernel space into interlevel blocks compatible with a maximum antichain), or an explicit finite poset P with n≥7, e(P), w(P), r(P), d(P), δ(P) computed exactly, and e(P) < 2^{δ(P)} w(P)!; the counterexample refutes the conjecture.",
+      "acceptance_sha256": "767381de27c54d52fc6d35fef829a4ab09a4c5798414df9335372a406c4c6c17",
+      "material_debt": true,
+      "missing": [
+        "no proof or n≥7 counterexample for Conjecture 6.4."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Conjecture 6.4 (2δw! lower bound for general posets, programme). For every finite",
+          "sha256": "28e7d18e3b1994555bf08d4b615a21f5081407adc7bfb795ee917f06aa42da79"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-14 at ATT-12@fe470dd6; routed mathematics; material debt: true (missing no proof or n≥7 counterexample for Conjecture 6.4.)."
+    }
+  ]
+}

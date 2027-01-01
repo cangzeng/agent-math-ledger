@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0538",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-18-4: Round-robin position bound with a dependency graph",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 18 Theorem 3.6 的精确位置界只适用于无跨写者依赖的链族。有跨写者依赖时，轮转必须跳过被阻塞的写者；无环图保证最终终止，但某写者的第 k 个事件可能被另一写者的长链阻塞，位置上界由最长依赖路径与写者链长的组合决定，而非简单的 m(k−1)+i。本文只证明无依赖界；带依赖图的一般位置界与最优合并调度尚未闭合。",
+    "statement_en": "The exact position bound of SG 18 Theorem 3.6 applies only to chain families without cross-writer dependencies. With cross-writer dependencies, round robin must skip blocked writers; the acyclic graph guarantees eventual termination, but one writer’s k-th event may be blocked by another writer’s long chain, and the position upper bound is determined by the longest dependency path combined with writer chain lengths, not the simple m(k−1)+i. Only the dependency-free bound is proved; the general position bound and optimal merge schedule for graphs with dependencies are not closed.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-4 (Round-robin position bound with a dependency graph).\"",
+    "source_quote": "Boundary R18-4 (Round-robin position bound with a dependency graph).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-4 (Round-robin position bound with a dependency graph).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-18.pdf",
+    "volume_pdf_sha256": "2beced7894131b4cfd76d79b3efeefffcdad5dc28e57f230afe40d5c7e45aa95",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "18",
+      "cell": "QSG-18-4"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 18 Theorem 3.6 的精确位置界只适用于无跨写者依赖的链族。有跨写者依赖时，轮转必须跳过被阻塞的写者；无环图保证最终终止，但某写者的第 k 个事件可能被另一写者的长链阻塞，位置上界由最长依赖路径与写者链长的组合决定，而非简单的 m(k−1)+i。本文只证明无依赖界；带依赖图的一般位置界与最优合并调度尚未闭合。",
+    "statement_en": "The exact position bound of SG 18 Theorem 3.6 applies only to chain families without cross-writer dependencies. With cross-writer dependencies, round robin must skip blocked writers; the acyclic graph guarantees eventual termination, but one writer’s k-th event may be blocked by another writer’s long chain, and the position upper bound is determined by the longest dependency path combined with writer chain lengths, not the simple m(k−1)+i. Only the dependency-free bound is proved; the general position bound and optimal merge schedule for graphs with dependencies are not closed.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit acyclic dependency graph and schedule exceeding the proposed bound, or a lower-bound family showing the proposed formula is not tight.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-4 (Round-robin position bound with a dependency graph).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-18-4 @251bf734; text track ATT-18",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-18-4: exact round-robin position bound and optimal merge schedule under cross-writer dependencies.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A round-robin rule over the available event set for acyclic cross-writer dependency graphs, a proved completion-position upper bound (critical-path length plus chain sparsity terms), and tight examples; or an optimal merge schedule with matching lower bound.",
+      "acceptance_sha256": "901077f93d882c9702293a0ca26e87699be0b6cdde422838aecb336830dd7738",
+      "material_debt": true,
+      "missing": [
+        "no dependency-graph position bound or tight example for R18-4."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R18-4 (Round-robin position bound with a dependency graph).",
+          "sha256": "bcc9c87a2f1da97c923a4a26f6a9197d0b991dca79c235d9257e39de22746a19"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-18-4 at ATT-18@251bf734; routed mathematics; material debt: true (missing no dependency-graph position bound or tight example for R18-4.)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0551",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-21: Algebraic source of the second obstruction (Problem 8.4)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "奇偶障碍只解释了奇数 W_min 的间隙；M=6,n=4 与 M=7,n=5 的间隙 2 发生在偶数 W_min 上。是否存在第二障碍（与球系统的线性相关、覆盖重数模 2、码字距离奇偶性有关），能在不枚举的情况下给出 g≥2 的解析判据，仍未知。",
+    "statement_en": "The parity obstruction explains only the gap of odd W_min; the gap 2 at M=6,n=4 and M=7,n=5 occurs on even W_min. Whether there is a second obstruction — related to linear dependence of the ball system, covering multiplicity modulo 2, or parity of codeword distances — that gives an analytic criterion g≥2 without enumeration remains unknown.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.4 (algebraic source of the second obstruction).\"",
+    "source_quote": "Problem 8.4 (algebraic source of the second obstruction).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.4 (algebraic source of the second obstruction).\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-21"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "奇偶障碍只解释了奇数 W_min 的间隙；M=6,n=4 与 M=7,n=5 的间隙 2 发生在偶数 W_min 上。是否存在第二障碍（与球系统的线性相关、覆盖重数模 2、码字距离奇偶性有关），能在不枚举的情况下给出 g≥2 的解析判据，仍未知。",
+    "statement_en": "The parity obstruction explains only the gap of odd W_min; the gap 2 at M=6,n=4 and M=7,n=5 occurs on even W_min. Whether there is a second obstruction — related to linear dependence of the ball system, covering multiplicity modulo 2, or parity of codeword distances — that gives an analytic criterion g≥2 without enumeration remains unknown.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A feasible triple with even W_min and g<2 that satisfies the proposed obstruction, or a proof that no linear-algebraic invariant distinguishes the gap-2 cases.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.4 (algebraic source of the second obstruction).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-21 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-21: identify an algebraic source/criterion for the second, even-W_min gap obstruction.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An analytic criterion (algebraic or linear-algebraic over F₂ and distance parity) that forces g(n,t,M)≥2 without enumeration, covering the even-W_min gaps at (n=4,M=6) and (n=5,M=7); or a counterexample showing no such criterion holds.",
+      "acceptance_sha256": "157c36ed8fd57d2c9ec6a78c4e451e985769227bdeac8890a6e505c042238d6b",
+      "material_debt": true,
+      "missing": [
+        "no algebraic criterion or counterexample for Problem 8.4."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 8.4 (algebraic source of the second obstruction).",
+          "sha256": "b6c12ad4c1d3d79dd2bc56bf6a5a9ed5e1d82b53e6df78c626949c6dc6c6baea"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-21 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no algebraic criterion or counterexample for Problem 8.4.)."
+    }
+  ]
+}

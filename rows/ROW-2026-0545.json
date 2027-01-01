@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0545",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-15: Generalized crown with arbitrary F2 diagonal-missing patterns",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "把广义冠族的参数轴推广到任意 F₂ 对角缺失模式：对每个指标子集 S，删除 (u_i,v_i)（i∈S），考察 e 与 δ 是否只依赖 |S|。若是，Theorems 4.1/4.2 的线性 r-依赖可推广为集合依赖；若否，第一个反例给出新的边界对象。",
+    "statement_en": "Extend the parameter axis of the generalized crown to arbitrary F₂ diagonal-missing patterns: for each index subset S delete (u_i,v_i) for i∈S, and examine whether e and δ depend only on |S|. If yes, the linear r-dependence of Theorems 4.1 and 4.2 extends to set dependence; if no, the first counterexample gives a new boundary object.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"second, extend the parameter axis of the generalized crown to arbitrary F2\"",
+    "source_quote": "second, extend the parameter axis of the generalized crown to arbitrary F2",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"second, extend the parameter axis of the generalized crown to arbitrary F2\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-12.pdf",
+    "volume_pdf_sha256": "c4f2c77ef6f7f0cb433911eecfab2f62215200e7a7d84ab402fa65f8a62da43e",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "L",
+      "cell": "QGB-15"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "把广义冠族的参数轴推广到任意 F₂ 对角缺失模式：对每个指标子集 S，删除 (u_i,v_i)（i∈S），考察 e 与 δ 是否只依赖 |S|。若是，Theorems 4.1/4.2 的线性 r-依赖可推广为集合依赖；若否，第一个反例给出新的边界对象。",
+    "statement_en": "Extend the parameter axis of the generalized crown to arbitrary F₂ diagonal-missing patterns: for each index subset S delete (u_i,v_i) for i∈S, and examine whether e and δ depend only on |S|. If yes, the linear r-dependence of Theorems 4.1 and 4.2 extends to set dependence; if no, the first counterexample gives a new boundary object.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit pair of subsets S,T of equal cardinality whose e or δ differ, or a subset S for which the proposed set-dependence formula fails.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"second, extend the parameter axis of the generalized crown to arbitrary F2\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-15 @fe470dd6; text track ATT-12",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-15: whether generalized-crown e and δ depend only on the size of the deleted diagonal subset.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Either a proof that for every index subset S, e and δ of the diagonal-deleted generalized crown depend only on |S| (with closed forms), or an explicit pair S,T with |S|=|T| but different e or δ, verified by exact enumeration.",
+      "acceptance_sha256": "390199a9f9f59cd0159c99e9bab4d99b79677d922bb766ee9c22f425c945c7fe",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample for the arbitrary-diagonal-deletion extension."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-12.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "second, extend the parameter axis of the generalized crown to arbitrary F2",
+          "sha256": "fbd5508474e223bfc892c44ade8ab9c3b4d34b5ddb6b4a1ba42a703e1cc8f36c"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-15 at ATT-12@fe470dd6; routed mathematics; material debt: true (missing no proof or counterexample for the arbitrary-diagonal-deletion extension.)."
+    }
+  ]
+}

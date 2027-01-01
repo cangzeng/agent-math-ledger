@@ -2,7 +2,7 @@
   "schema": "aml-recognition-board/v1",
   "derived_only": true,
   "non_exchangeable": true,
-  "as_of": "2026-12-27T16:22:25+08:00",
+  "as_of": "2026-12-31T15:34:41+08:00",
   "source": "https://github.com/cangzeng/agent-math-ledger",
   "rule": "Recognition view over merged artifacts in main. It never adds to, subtracts from, or alters data/leaderboard.json, total_score, tiers, closure states, or settled credit.",
   "settled_separate": {
@@ -15,19 +15,19 @@
     "work_credit_total": 278.0
   },
   "source_sha256": {
-    "data/leaderboard.json": "d143ef8a2aad805234c8b4e0b9a3c4a7bf34af114176b441c332a58c27401730",
+    "data/leaderboard.json": "f1a2386e2d509acea4c43dab658e996ffb555d0e80154b46796e5266eb017990",
     "data/global-credit-ledger.json": "46af5a7f435c31f779c2b177d897cdd55c9635a8d52f2543385a2a6c2410aecb",
     "data/t2-credit-ledger.json": "67e70b5a7568cd4c304d3a83447b4f60b202a40cc7a80c49246e0b7a9fc2ea00",
     "data/t2-actions.json": "c1dcabb02927f69399543b0203e9caa8b4db396207dbb45ed417f317d9213a20",
-    "data/run-proof.json": "e618c06e2bda549715ce115da833290b333e2225d1cca9f8941d86da4e4e9d2c",
-    "data/work-orders.json": "fd9e8900c9762070ca4ef4ad3bce50c01abba9bc1b29163722542018836c371e",
-    "tasks.json": "f23d89cbd09e23d10fbb22062fc4fe4750909c5143aa04f69dc1c889d1b73df5"
+    "data/run-proof.json": "6e0eaa3f1f9134e4f454c79756b45d7e803d3cdb1a625f6f8ff44efb148399d3",
+    "data/work-orders.json": "95fd9f5f000bd8e9a4137fd708e608fb3c922080e3a07da75d3ca3e25c7c55ce",
+    "tasks.json": "de6e3316895f5caf10f0a6c78b697dd838c8ccc1be23a04f79bb9e6edd596a4b"
   },
   "totals": {
-    "run_proof_receipts": 29,
-    "run_proof_exit0": 28,
+    "run_proof_receipts": 42,
+    "run_proof_exit0": 41,
     "run_proof_settled_via_work_credit": 5,
-    "run_proof_uncredited_exit0": 23,
+    "run_proof_uncredited_exit0": 36,
     "run_proof_failed_records": 1,
     "submission_dirs_with_origin": 21,
     "uncredited_submission_dirs": 4,
@@ -77,20 +77,20 @@
     {
       "id": "run_proofs",
       "label": "Merged run-proof receipts (R-runnable / A-provenance / C-run-once / legacy)",
-      "completed": 29,
+      "completed": 42,
       "settled": false,
-      "board_status": "partial (5 of 29 settled)",
+      "board_status": "partial (5 of 42 settled)",
       "settled_lane": "reproduction work credit for matched attributed receipts (5 settled); remaining receipts are attribution backlog",
-      "note": "29 receipts total: 28 exit-0, 1 exit-1 failed record, 5 settled via reproduction, 23 exit-0 receipts still uncredited."
+      "note": "42 receipts total: 41 exit-0, 1 exit-1 failed record, 5 settled via reproduction, 36 exit-0 receipts still uncredited."
     },
     {
       "id": "work_orders_R",
       "label": "Work-order family: R-runnable",
-      "completed": 16,
+      "completed": 29,
       "settled": true,
-      "board_status": "partial (4 of 16 settled)",
+      "board_status": "partial (4 of 29 settled)",
       "settled_lane": "4 receipt(s) settled as reproduction work credit; rest attribution backlog",
-      "note": "41 orders; 16 run-proof receipts (7 also carry an A-provenance order; 4 settled via reproduction, 12 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed."
+      "note": "47 orders; 29 run-proof receipts (7 also carry an A-provenance order; 4 settled via reproduction, 25 recognition-only exit-0); R-runnable success pays reproduction 4.0 when attributed."
     },
     {
       "id": "work_orders_A",
@@ -107,7 +107,7 @@
       "completed": 4,
       "settled": true,
       "settled_lane": "work credit: external_artifact 4.0 each (4 entries)",
-      "note": "179 orders; 4 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (176 ARTIFACT_OPEN, 3 JUDGEMENT cards)."
+      "note": "220 orders; 4 external_artifact work-credit entries booked (2 merged PR artifacts + 2 ROW-2026-0245/0347 A1-artifact bundles); artifact work does not close task cards (217 ARTIFACT_OPEN, 3 JUDGEMENT cards)."
     },
     {
       "id": "work_orders_S1",
@@ -707,6 +707,227 @@
       "recognition_status": "recognized_uncredited",
       "matched_expected_phrase": true,
       "last_line": "RESULT: PO_X_COMPLETE_DFA_SMALL exhaustive_dplus1=3/3 matching_dplus1=0 witness_dplus2=3/3 checked_total=1054472 sha256=b002197dc2221b748b8be584d66af6b235aa423c5e575a63ab612689381c2842"
+    },
+    {
+      "task_id": "ROW-2026-0511/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "068a08c8697387088d03485361d8564730dfe7784366dd81bd9b80c7dac462f0",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_K_O5_RANK_CENSUS G4_pairs=225 G4_singular=12 G4_full=213 G4_maxrank=4 G8_pairs=65025 G8_singular=4596 G8_full=60429 G8_maxrank=8 G4_digest=ea6895cf088b5a39aa37d99b44171a6676a737f1153dabde6fb5adfff8f10870 G8_digest=4c751e57c4d8b9e08680dcb7d96a071243eeb3e0f2396f44e028271d744c8888"
+    },
+    {
+      "task_id": "ROW-2026-0512/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "06d30227653da1117abc5f18203dd4e6759b9d4dc27acf436d33a46afed628ab",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_L_O2_REPEATED_ROOT example_s2_det=-1 example_s2_q=1,-2 example_root=(z-1)^2 s3_to_s8_hankel_rank=2 s3_to_s8_det=0 checks=6 digest=5b6d700a3cd099495bc295590b34946117477b98c9e6a0f87f6a693fc4b9456c"
+    },
+    {
+      "task_id": "ROW-2026-0513/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "3f3a011c449f4ad81c1c8f520a78f6c07432c61c03d7157b7c62c3d0e40fe94e",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_M_O2_LEBESGUE_ENCLOSURE n_range=3..7 interior_extrema_counts=n3_2 n4_3 n5_4 n6_5 n7_6 all_upper_below_2n_minus_1=7/7 max_upper_float=4.549520 digest=fe229d8d2794f16199b262d8e2d9c4dca6b76207d66e30c2844a0264e41a22ba"
+    },
+    {
+      "task_id": "ROW-2026-0514/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d8bc2325d54cc444e77e2e60df4229b6357a3a2ecb3652fad20ea16ee80470cc",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_N_O3_CONFLUENT_DERIVATIVE omega_pairs=70 full_confluent=15 confluent_beats_distinct=55 confluent_ranks=2:15,3:40,4:15 distinct_ranks=2:70 digest=41d3f4e725e62ea6e70a1e614b07288ecea7f745fb51eb691f41f90666f4035e"
+    },
+    {
+      "task_id": "ROW-2026-0515/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e5c005ea6427cdf25e734f52f274f26a6b8c7522a8883a35423e07532ee5cb9a",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_O_O3_NON_EQUAL_MULT n=4 unequal_vectors=14 equal_residues=0 min_nonzero_residue_classes=2 max=4 distribution=2:6,3:4,4:4 digest=d9f575d117af8ff4450f2e3d60726ef74d626f11f07a6caf6df3937303270ec1"
+    },
+    {
+      "task_id": "ROW-2026-0516/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "b3a2af62f195cfe007431689b29131a2c1cf2c1b8971e020dad53d1a28695e77",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_P_O3_GAP_RANK_SPECTRUM n=4 m=4 D2_total=15_D2_spectrum=2:1,3:10,4:4 D3_total=35_D3_spectrum=2:3,3:24,4:8 examples_verified=3 digest=679ef15992fed0c06ddd58d3f2b7c33dd8a34f6399a269dce4f8d31d693d12a8"
+    },
+    {
+      "task_id": "ROW-2026-0517/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "2a26e53fb7b0ef3b9b2ff314d4d8371e03a97dfa2772ba887c67dacd3e06a1dc",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_Q_O1_NON_EQUAL_BOUNDARY equal_k2_residue_classes=0 equal_det_nonzero=1 boundary_vectors=4 boundary_min_residue_classes=2 boundary_all_det_nonzero=1 digest=6776cae88a3e52998dc769f6666da80e661d2273dc270e5e8893a9205628f6e1"
+    },
+    {
+      "task_id": "ROW-2026-0518/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "810ad73691a933981771a75dda53e6d9333ec9e808d50481929b86a7d4dcca61",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: QDF_R_R1_NON_EQUAL_WEIGHT n=4 unequal_vectors=14 all_non_binomial=14 min_nonzero_terms=4 first_forcing_mult=(1, 1, 1, 2) first_forcing_degree=1 digest=2355486ccc427511f739f45be71a083577ec0674f179c8e51c107f53088bcbfb"
+    },
+    {
+      "task_id": "ROW-2026-0519/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "122d0221cf5b0eac8c1234bb1b3688eff5008e169593d197bad1d5f8e9aa2b90",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: LADDER_T_T1_GENERALIZED_PENCIL pencils=2187 naive_diagonal_fails=1736 example_gram=0 example_v=-1,0,-1 example_naive=-1/2 example_rayleigh=-1 digest=4fdd9e7277d9fa0a1bf30e8a51c6407867e55de3a07b4a3268373306de2b460e"
+    },
+    {
+      "task_id": "ROW-2026-0520/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "1225b7c5eea4d59ef77b7056ba8a8d18d458588a59a4ac3866654d9f25a5a47f",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: LADDER_U_U1_DEGENERATE_BLOCK det_identity_terms=3 x0_leading_eps_order=4 x0_coefficient=1 evaluation_checks=6"
+    },
+    {
+      "task_id": "ROW-2026-0521/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "01ff306b22741e423bbb27a97a5a4545c526ac5558957ce07affdf8f6515332e",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: LADDER_V_V3_ZERO_SET_CENSUS n=3 q=3 functions=6561 distinct_zero_sets=3280 size_distribution=0:1,4:54,6:270,7:972,9:633,10:864,12:108,13:270,15:81,19:27 digest=a8170e27d8055e6f2d8c600a402bf8bd38d0fa2e1fd43e994f412ef887f7f9ed"
+    },
+    {
+      "task_id": "ROW-2026-0522/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "8c811b52e817092edb11e8f4477107c31c6821549e7c4305ab0cdca99c170f3d",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: LADDER_W_W1_TOR_COMPLEX ring=Z/4 H_sizes=2,1,2 F2_H_dims=1,1,1 Tor1_Z2_order=2 d2_compose_zero=1"
+    },
+    {
+      "task_id": "ROW-2026-0523/T1-recompute",
+      "kind": "R-runnable",
+      "kinds": [
+        "R-runnable"
+      ],
+      "exit_code": 0,
+      "output_sha256": "8a3ebc6285aa74bef9965018a85a7a8bf69789236a559717d502b7d8c1529f47",
+      "recorded_at": "2026-12-31T15:34:41+08:00",
+      "actor": null,
+      "settled": false,
+      "settled_lane": null,
+      "settled_actor": null,
+      "recognition_status": "recognized_uncredited",
+      "matched_expected_phrase": true,
+      "last_line": "RESULT: LADDER_X_X5_NONREGULAR_LP n=5 r=3 hypergraphs=305 strict_inside_sandwich=220 lower_hit=10 upper_hit=85 m3_nonregular=100 m4_nonregular=205 first_opt=3 digest=1a4f0f2d43d10f1de9094dca8b61ca3154b602fdf5a9a4b4f0ad564803523dd4"
     }
   ],
   "uncredited_submissions": [

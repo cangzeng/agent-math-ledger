@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0543",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-19-5: Finite-type approximation boundary",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "用有限型子移位或有限 Markov 链逼近解析律空间，并证明内点、测度与复杂度性质在逼近下稳定，目前没有定量估计；第八篇 §6.3 所需的三道缺口（零点排除的一致化、短区间余项控制、统计向个体对象的转移）仍未填补，SG 19 的符号模型不填这些缺口。",
+    "statement_en": "Approximating the analytic law space by finite-type subshifts or finite Markov chains, and proving that the interior, measure and complexity properties are stable under approximation, has no quantitative estimate yet; the three gaps required by Section 6.3 of the eighth paper — uniformization of zero exclusion, short-interval remainder control, and transfer of statistics to individual objects — still remain, and the symbolic models of SG 19 do not fill them.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-5 (finite-type approximation boundary, Proposed).\"",
+    "source_quote": "Boundary R19-5 (finite-type approximation boundary, Proposed).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-5 (finite-type approximation boundary, Proposed).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-19.pdf",
+    "volume_pdf_sha256": "1a6682679522ff0da20e4c07804baebee19e5ad6f3259d07d5a97a8dbcce9b13",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "19",
+      "cell": "QSG-19-5"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "用有限型子移位或有限 Markov 链逼近解析律空间，并证明内点、测度与复杂度性质在逼近下稳定，目前没有定量估计；第八篇 §6.3 所需的三道缺口（零点排除的一致化、短区间余项控制、统计向个体对象的转移）仍未填补，SG 19 的符号模型不填这些缺口。",
+    "statement_en": "Approximating the analytic law space by finite-type subshifts or finite Markov chains, and proving that the interior, measure and complexity properties are stable under approximation, has no quantitative estimate yet; the three gaps required by Section 6.3 of the eighth paper — uniformization of zero exclusion, short-interval remainder control, and transfer of statistics to individual objects — still remain, and the symbolic models of SG 19 do not fill them.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit analytic law for which finite-type approximations fail to converge for interior/measure/complexity, or a quantitative lower bound showing the approximation error cannot vanish.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-5 (finite-type approximation boundary, Proposed).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-19-5 @251bf734; text track ATT-19",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-19-5: quantitative finite-type approximation and stability for the analytic law space.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A quantitative finite-type/finite-Markov approximation theorem for the analytic law space with stability of interior, measure and complexity properties under approximation, including explicit bounds for the three named gaps.",
+      "acceptance_sha256": "ca324a229d4d89ba1aaf324ffcc0dd179bbcc0552884d667c9ddf56b1f1076c7",
+      "material_debt": true,
+      "missing": [
+        "no quantitative finite-type approximation estimate for R19-5."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R19-5 (finite-type approximation boundary, Proposed).",
+          "sha256": "f9ce35d7dc38cb2f0fbd6f1f5989643c690bc3d793e35e7f65c81435bbfec25a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-19-5 at ATT-19@251bf734; routed mathematics; material debt: true (missing no quantitative finite-type approximation estimate for R19-5.)."
+    }
+  ]
+}

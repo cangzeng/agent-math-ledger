@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0539",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-19-1: Analytic coding boundary for the zeta zero configuration",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "把 ζ 函数实际零点构形（高度截断后的实部与虚部记录）连续或可测地编码为有限字母表上的符号记录，并证明安全性与尾段违背前件模式在编码下保持，尚未建立。SG 19 的 Theorems 2.1–5.3 只对该编码成立，不直接对 ζ 函数成立。",
+    "statement_en": "Coding the actual zero configuration of the zeta function (records of real and imaginary parts after height truncation) continuously or measurably into symbolic records over a finite alphabet, and proving that safety and tail-violation antecedent patterns are preserved under the coding, has not been established. Theorems 2.1–5.3 of SG 19 hold only for this coding and do not hold directly for the zeta function.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-1 (analytic coding boundary, Proposed).\"",
+    "source_quote": "Boundary R19-1 (analytic coding boundary, Proposed).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-1 (analytic coding boundary, Proposed).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-19.pdf",
+    "volume_pdf_sha256": "1a6682679522ff0da20e4c07804baebee19e5ad6f3259d07d5a97a8dbcce9b13",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "19",
+      "cell": "QSG-19-1"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "把 ζ 函数实际零点构形（高度截断后的实部与虚部记录）连续或可测地编码为有限字母表上的符号记录，并证明安全性与尾段违背前件模式在编码下保持，尚未建立。SG 19 的 Theorems 2.1–5.3 只对该编码成立，不直接对 ζ 函数成立。",
+    "statement_en": "Coding the actual zero configuration of the zeta function (records of real and imaginary parts after height truncation) continuously or measurably into symbolic records over a finite alphabet, and proving that safety and tail-violation antecedent patterns are preserved under the coding, has not been established. Theorems 2.1–5.3 of SG 19 hold only for this coding and do not hold directly for the zeta function.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A proof that no such finite-alphabet coding can preserve the required safety/tail-violation structure (for example a topological obstruction), or an explicit failure of preservation on a named zero configuration.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-1 (analytic coding boundary, Proposed).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-19-1 @251bf734; text track ATT-19",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-19-1: existence of a finite-alphabet analytic coding preserving safety and tail violations for zeta zeros.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit finite-alphabet continuous or measurable coding of the height-truncated zeta zero configuration that preserves low-segment records, maps safety to a clopen condition and tail violation to an open pattern, with proof.",
+      "acceptance_sha256": "f91dd2a1dccbbc750de02c8766e5a0992bd287ffd7ad7e223d0efa4a1b7a3e4e",
+      "material_debt": true,
+      "missing": [
+        "no coding construction or obstruction proof for R19-1."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R19-1 (analytic coding boundary, Proposed).",
+          "sha256": "1027e4f45398e46be945844abfb18b1e97347b42846ff9074411fc505a0f4b45"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-19-1 at ATT-19@251bf734; routed mathematics; material debt: true (missing no coding construction or obstruction proof for R19-1.)."
+    }
+  ]
+}

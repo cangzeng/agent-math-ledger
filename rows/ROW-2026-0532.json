@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0532",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-17-2: Index-set upper bound on the full text space",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 17 的 Theorems 6.1–6.3 只在锚族 X0 上证明完备性；若把成功准则换成一般文本上的 A，或要求提议者对全部规范文本都成功，指标集的复杂度可能高于 Π⁰₂/Σ⁰₂。需要从更高层集合构造到“全文本都对齐”指标集的归约，或先确定 A 的复杂度上界并用带 A-判定谓词的关系替换第六章的 R(e,n,s)。",
+    "statement_en": "Theorems 6.1–6.3 of SG 17 prove completeness only on the anchor family X0; if the success criterion is replaced by A on general texts, or the proposer is required to succeed on all canonical texts, the complexity of the index set may be higher than Π⁰₂/Σ⁰₂. Construct a reduction from a higher-level set to the index set of “full alignment on all texts”, or first determine the complexity upper bound of A and replace the relation R(e,n,s) of Chapter 6 by one carrying the A-deciding predicate.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-2 (Index-set upper bound on the full text space).\"",
+    "source_quote": "Boundary R17-2 (Index-set upper bound on the full text space).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-2 (Index-set upper bound on the full text space).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-17.pdf",
+    "volume_pdf_sha256": "789f15558660c07cbc7193043c85f44aefb5177e036429b7fbc694238cf4c156",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "17",
+      "cell": "QSG-17-2"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 17 的 Theorems 6.1–6.3 只在锚族 X0 上证明完备性；若把成功准则换成一般文本上的 A，或要求提议者对全部规范文本都成功，指标集的复杂度可能高于 Π⁰₂/Σ⁰₂。需要从更高层集合构造到“全文本都对齐”指标集的归约，或先确定 A 的复杂度上界并用带 A-判定谓词的关系替换第六章的 R(e,n,s)。",
+    "statement_en": "Theorems 6.1–6.3 of SG 17 prove completeness only on the anchor family X0; if the success criterion is replaced by A on general texts, or the proposer is required to succeed on all canonical texts, the complexity of the index set may be higher than Π⁰₂/Σ⁰₂. Construct a reduction from a higher-level set to the index set of “full alignment on all texts”, or first determine the complexity upper bound of A and replace the relation R(e,n,s) of Chapter 6 by one carrying the A-deciding predicate.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete reduction showing the index set is complete at a strictly higher level than proposed, or a gap in the upper-bound reduction at a named relation.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R17-2 (Index-set upper bound on the full text space).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-17-2 @251bf734; text track ATT-17",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-17-2: exact complexity of the alignment index set on the full text space.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof of the upper and lower complexity bounds for the full-text-space alignment index set (including the all-canonical-texts quantifier version), with a valid reduction from a named complete set.",
+      "acceptance_sha256": "d5ee65c2d17c99c53a7d007fd38e325f0b3cc7f08e87e0204213bf6a23d2b49c",
+      "material_debt": true,
+      "missing": [
+        "no reduction or upper bound for R17-2."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-17.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R17-2 (Index-set upper bound on the full text space).",
+          "sha256": "4dc22287d3eb8348606f529d804cb6329e50c11a9dee29611968b8f1e60f1412"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-17-2 at ATT-17@251bf734; routed mathematics; material debt: true (missing no reduction or upper bound for R17-2.)."
+    }
+  ]
+}

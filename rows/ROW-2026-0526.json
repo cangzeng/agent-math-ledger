@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0526",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-15-3: Exact arithmetical complexity of the index set",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "族指标集“最小模数可计算”的算术复杂度，SG 15 只给出 Σ⁰₃ 上界的直觉，没有完成精确归约证明。需要写出相应的完备性归约并逐项核对量词顺序。",
+    "statement_en": "For the index set “the minimum modulus is computable”, SG 15 gives only the intuition of the upper bound Σ⁰₃, without a completed exact reduction proof. A Σ⁰₃-completeness reduction must be written out and its quantifier order checked item by item.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-3 (complexity of the index set). As the arithmetical complexity of\"",
+    "source_quote": "Boundary R15-3 (complexity of the index set). As the arithmetical complexity of",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-3 (complexity of the index set). As the arithmetical complexity of\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-15.pdf",
+    "volume_pdf_sha256": "7f81e54f368a153f48111e9c660a7ca5ac769da9a9deda1db626d7f9a8295136",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "15",
+      "cell": "QSG-15-3"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "族指标集“最小模数可计算”的算术复杂度，SG 15 只给出 Σ⁰₃ 上界的直觉，没有完成精确归约证明。需要写出相应的完备性归约并逐项核对量词顺序。",
+    "statement_en": "For the index set “the minimum modulus is computable”, SG 15 gives only the intuition of the upper bound Σ⁰₃, without a completed exact reduction proof. A Σ⁰₃-completeness reduction must be written out and its quantifier order checked item by item.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A lower- or higher-level reduction showing the index set lies outside the claimed Σ⁰₃ class, or a gap in the proposed completeness reduction at a named quantifier step.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-3 (complexity of the index set). As the arithmetical complexity of\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-15-3 @251bf734; text track ATT-15",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-15-3: determine the exact arithmetical complexity of the computable-minimum-modulus index set.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A complete arithmetical-complexity classification of the family-index set “the minimum modulus is computable”: matching upper bound and hardness reduction with every quantifier block verified.",
+      "acceptance_sha256": "415737f5294c8053090c8f53b8e215774d1f35669b92c26ac239225ee7a0f0ac",
+      "material_debt": true,
+      "missing": [
+        "no completed exact reduction proof for R15-3."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R15-3 (complexity of the index set). As the arithmetical complexity of",
+          "sha256": "194890a66cd4a5e21da6aa91c524c4e53cb922389d5ae640d1c249fce3e68380"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-15-3 at ATT-15@251bf734; routed mathematics; material debt: true (missing no completed exact reduction proof for R15-3.)."
+    }
+  ]
+}

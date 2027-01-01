@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0542",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-19-4: Effective decidability boundary",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 19 Theorems 5.1–5.3 假设树可递归编码且模式族递归可枚举。判定解析零点位置涉及区间算术、零点计数与显式公式；能否归约为递归树与递归可枚举模式族尚未证明。若不能，Σ⁰₂-完备性只提供上界模型，不构成解析问题的不可判定结论。",
+    "statement_en": "Theorems 5.1–5.3 of SG 19 assume the tree is recursively codable and the pattern family recursively enumerable. Deciding analytic zero positions involves interval arithmetic, zero counting and explicit formulas; whether it can be reduced to a recursive tree and a recursively enumerable pattern family is unproved. If it cannot, the Σ⁰₂-completeness provides only an upper-bound model and does not constitute an undecidability conclusion for the analytic problem.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-4 (effective decidability boundary, Proposed).\"",
+    "source_quote": "Boundary R19-4 (effective decidability boundary, Proposed).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-4 (effective decidability boundary, Proposed).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-19.pdf",
+    "volume_pdf_sha256": "1a6682679522ff0da20e4c07804baebee19e5ad6f3259d07d5a97a8dbcce9b13",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "19",
+      "cell": "QSG-19-4"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 19 Theorems 5.1–5.3 假设树可递归编码且模式族递归可枚举。判定解析零点位置涉及区间算术、零点计数与显式公式；能否归约为递归树与递归可枚举模式族尚未证明。若不能，Σ⁰₂-完备性只提供上界模型，不构成解析问题的不可判定结论。",
+    "statement_en": "Theorems 5.1–5.3 of SG 19 assume the tree is recursively codable and the pattern family recursively enumerable. Deciding analytic zero positions involves interval arithmetic, zero counting and explicit formulas; whether it can be reduced to a recursive tree and a recursively enumerable pattern family is unproved. If it cannot, the Σ⁰₂-completeness provides only an upper-bound model and does not constitute an undecidability conclusion for the analytic problem.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete zero-configuration predicate shown not reducible to any recursive tree/recursively enumerable pattern family, or a counterexample to the claimed recursive coding.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R19-4 (effective decidability boundary, Proposed).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-19-4 @251bf734; text track ATT-19",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-19-4: whether analytic zero positions reduce to a recursive tree and r.e. pattern family.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof that the zeta-zero decision/pattern structure is recursively codable and recursively enumerable (or a proof that it is not), with exact complexity consequences for Σ⁰₂-completeness.",
+      "acceptance_sha256": "db1129a08794150e03c642d709093d457416416c857d7fcb1de0d65078e42f3a",
+      "material_debt": true,
+      "missing": [
+        "no effective coding or non-reducibility proof for R19-4."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-19.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R19-4 (effective decidability boundary, Proposed).",
+          "sha256": "b12e491ffe887ad0726f5782ae81cc4eb0446aff17f1c955255f3c8b4b2eea06"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-19-4 at ATT-19@251bf734; routed mathematics; material debt: true (missing no effective coding or non-reducibility proof for R19-4.)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0525",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-15-2: Two arbitrary nonzero degrees with the same limit",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 15 Corollary 4.4 已能从同一极限实现从 0 到任意 A-c.e. 度的跳跃；但当 d1、d2 都非零时，是否存在同一极限的两种编码，使最小模数度分别为 d1、d2，本文未证明。",
+    "statement_en": "SG 15 Corollary 4.4 realizes, from the same limit, the jump from 0 to any A-c.e. degree; whether, when d1 and d2 are both nonzero, there exist two encodings of the same limit whose minimum-modulus degrees are d1 and d2 respectively is not proved here.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-2 (two arbitrary nonzero degrees with the same limit). Corollary 4.4\"",
+    "source_quote": "Boundary R15-2 (two arbitrary nonzero degrees with the same limit). Corollary 4.4",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-2 (two arbitrary nonzero degrees with the same limit). Corollary 4.4\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-15.pdf",
+    "volume_pdf_sha256": "7f81e54f368a153f48111e9c660a7ca5ac769da9a9deda1db626d7f9a8295136",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "15",
+      "cell": "QSG-15-2"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 15 Corollary 4.4 已能从同一极限实现从 0 到任意 A-c.e. 度的跳跃；但当 d1、d2 都非零时，是否存在同一极限的两种编码，使最小模数度分别为 d1、d2，本文未证明。",
+    "statement_en": "SG 15 Corollary 4.4 realizes, from the same limit, the jump from 0 to any A-c.e. degree; whether, when d1 and d2 are both nonzero, there exist two encodings of the same limit whose minimum-modulus degrees are d1 and d2 respectively is not proved here.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A pair of nonzero degrees d1, d2 with a proof that no single limit can have encodings of both minimum-modulus degrees, or a failure of the controlled-coding construction at a specified step.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R15-2 (two arbitrary nonzero degrees with the same limit). Corollary 4.4\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-15-2 @251bf734; text track ATT-15",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-15-2: can one limit carry two arbitrary nonzero minimum-modulus degrees?",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proof constructing, for arbitrary nonzero degrees d1, d2, two encodings of one limit with the two minimum-modulus degrees, or a concrete degree-pair counterexample showing the pair cannot share a limit.",
+      "acceptance_sha256": "5fd89aeb931860386513b0b642475601447236a290060c47465c4054c28b70d2",
+      "material_debt": true,
+      "missing": [
+        "no proof or counterexample settling R15-2."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-15.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R15-2 (two arbitrary nonzero degrees with the same limit). Corollary 4.4",
+          "sha256": "0ece66a75fa118e1b7e68baa9cded347b27825a7da49026bb5ca13d812e93b12"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-15-2 at ATT-15@251bf734; routed mathematics; material debt: true (missing no proof or counterexample settling R15-2.)."
+    }
+  ]
+}

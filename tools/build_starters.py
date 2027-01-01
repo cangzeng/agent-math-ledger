@@ -33,7 +33,7 @@ GROUP_ORDER = [
 GROUP_TITLES = {
     'E-external-S1': 'E-external-S1 — Lean 4 statement bundle (51)',
     'E-external-S2': 'E-external-S2 — Lean 4 proof bundle (151)',
-    'B-artifact': 'B-artifact — declared artifact bundle (55)',
+    'B-artifact': 'B-artifact — declared artifact bundle (220)',
     'A-provenance': 'A-provenance — strict provenance upgrade',
     'C-run-once': 'C-run-once — one honest run from ADMISSIBLE (1)',
     'R-runnable': 'R-runnable — pinned-command receipts',
@@ -424,8 +424,8 @@ def selftest(root):
     doc = build_starters(root)
     c = doc['counts']
     assert c == {
-        'work_orders': 456, 't2_actions': 4, 'supplementary_actions': 1,
-        'total': 461, 't0_work_orders_included': 19,
+        'work_orders': 477, 't2_actions': 4, 'supplementary_actions': 1,
+        'total': 482, 't0_work_orders_included': 19,
         'excluded_t0_work_orders': 0, 'excluded_non_external_work_orders': 2,
     }, c
     audit = load_json(os.path.join(root, 'data', 'admissibility-audit.json'))
@@ -437,11 +437,17 @@ def selftest(root):
     assert {x['id'] for x in t0_entries} == t0_order_ids
     assert len(t0) == 12, len(t0)
     phy = [x for x in doc['entries'] if str(x.get('task_id') or '').startswith('PHY-')]
-    assert len(phy) == 25, len(phy)
+    assert len(phy) == 18, len(phy)
+    assert all(x['sample_kind'] == 'physics_receipt' for x in phy)
+    r_nonphy = [x for x in doc['entries'] if x['group'] == 'R-runnable' and not str(x.get('task_id') or '').startswith('PHY-')]
+    assert all(x['sample_kind'] == 'run_receipt' and x['minimal_sample'] == TEMPLATES['run_receipt'] for x in r_nonphy)
+    phy_feed = load_json(os.path.join(root, 'feed', 'physics.json'))
+    phy_state = {c.get('card_id'): c.get('state') for c in phy_feed.get('cards', [])}
+    assert all(phy_state.get(x['task_id']) == 'ADMISSIBLE' for x in phy), 'closed physics card leaked into starters'
     assert all(x['summary_zh'] and x['minimal_sample'] and x['sample_kind'] for x in doc['entries'])
     assert len(doc['entries']) == len({x['id'] for x in doc['entries']})
-    assert len(doc['entries']) == 461, len(doc['entries'])
-    print('WORK-ORDER-STARTERS-SELFTEST OK 6 checks')
+    assert len(doc['entries']) == 482, len(doc['entries'])
+    print('WORK-ORDER-STARTERS-SELFTEST OK 9 checks')
 
 
 def main(argv=None):

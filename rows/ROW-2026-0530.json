@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0530",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-16-5: Dynamic weights and infinitely many kernels",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 16 的权重 w 与证明 π 无关，内核数 N 为有限正整数。若权重随 π 变化，或 N 趋于无穷，交错级数的极限与截断界需另行处理。需要给出两个权重随 π 变化而加权值不可比较的证明，或 F_N(ρ,p) 当 N→∞ 不收敛到端点 min p 的例子；或先固定动态权重协议，再证明 F_N 的单调收敛与截断界的极限版本。",
+    "statement_en": "The weights w of SG 16 are independent of the proof π and the kernel count N is a finite positive integer. If weights vary with π or N tends to infinity, the limits of the alternating series and truncation must be treated separately. Give two proofs with π-varying weights whose weighted values are incomparable, or an example where F_N(ρ,p) does not converge to the endpoint min p as N→∞; alternatively fix a dynamic-weight protocol and prove monotone convergence of F_N and the limiting truncation bound.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-5 (dynamic weights and infinitely many kernels). The weights\"",
+    "source_quote": "Boundary R16-5 (dynamic weights and infinitely many kernels). The weights",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-5 (dynamic weights and infinitely many kernels). The weights\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-16.pdf",
+    "volume_pdf_sha256": "ecbb051b59c98f293aec05f8baf4dcb76ca909d40dcfcd8275303eb5a8a54931",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "16",
+      "cell": "QSG-16-5"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 16 的权重 w 与证明 π 无关，内核数 N 为有限正整数。若权重随 π 变化，或 N 趋于无穷，交错级数的极限与截断界需另行处理。需要给出两个权重随 π 变化而加权值不可比较的证明，或 F_N(ρ,p) 当 N→∞ 不收敛到端点 min p 的例子；或先固定动态权重协议，再证明 F_N 的单调收敛与截断界的极限版本。",
+    "statement_en": "The weights w of SG 16 are independent of the proof π and the kernel count N is a finite positive integer. If weights vary with π or N tends to infinity, the limits of the alternating series and truncation must be treated separately. Give two proofs with π-varying weights whose weighted values are incomparable, or an example where F_N(ρ,p) does not converge to the endpoint min p as N→∞; alternatively fix a dynamic-weight protocol and prove monotone convergence of F_N and the limiting truncation bound.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "An explicit π-varying weight assignment with incomparable weighted values, or an explicit F_N sequence not converging to the claimed limit.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-5 (dynamic weights and infinitely many kernels). The weights\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-16-5 @251bf734; text track ATT-16",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-16-5: dynamic-weight and infinite-kernel limits of weighted truncation.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "For a fixed dynamic-weight protocol: a proof of monotone convergence of F_N and the limiting version of the truncation bound; or explicit counterexamples showing incomparability/non-convergence under dynamic weights or N→∞.",
+      "acceptance_sha256": "fd2ef3d9678456b2e904e6d67068114838be0246538330cac7a8cae1e96472ee",
+      "material_debt": true,
+      "missing": [
+        "no dynamic-weight protocol or convergence proof for R16-5."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R16-5 (dynamic weights and infinitely many kernels). The weights",
+          "sha256": "218213575c8129c5252cfe5c222d0e911d2c5dc33eb27d39da6f8cec091767f4"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-16-5 at ATT-16@251bf734; routed mathematics; material debt: true (missing no dynamic-weight protocol or convergence proof for R16-5.)."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0528",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-16-1: Non-nested sharing and general dependence",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 16 的 Theorems 3.1–3.5 限于公共变量 U 上的嵌套阈值 a_i 与给定 U 后条件独立的私有变量 V_i。对一般联合分布，共享事件 A_i 不必嵌套（此时 P(∩A_i) 仅被 min a_i 界住而不相等），私有事件在条件化后也可能仍相关。需要给出非嵌套共享的 N=2 例子说明 Theorem 3.1 的积分公式与真实重叠概率不同，并用容斥或 copula 写出一般截断上界。",
+    "statement_en": "Theorems 3.1–3.5 of SG 16 are restricted to nested thresholds a_i on a common variable U and private variables V_i conditionally independent given U. In a general joint distribution the shared events A_i need not be nested (then P(∩A_i) is bounded by min a_i but not equal to it), and private events may remain correlated after conditioning. Give an N=2 non-nested-sharing example where the integral formula of Theorem 3.1 differs from the true overlap probability, and write the corresponding truncated upper bound via inclusion–exclusion or a copula.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-1 (non-nested sharing and general dependence). Theorems 3.1\"",
+    "source_quote": "Boundary R16-1 (non-nested sharing and general dependence). Theorems 3.1",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-1 (non-nested sharing and general dependence). Theorems 3.1\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-16.pdf",
+    "volume_pdf_sha256": "ecbb051b59c98f293aec05f8baf4dcb76ca909d40dcfcd8275303eb5a8a54931",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "16",
+      "cell": "QSG-16-1"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 16 的 Theorems 3.1–3.5 限于公共变量 U 上的嵌套阈值 a_i 与给定 U 后条件独立的私有变量 V_i。对一般联合分布，共享事件 A_i 不必嵌套（此时 P(∩A_i) 仅被 min a_i 界住而不相等），私有事件在条件化后也可能仍相关。需要给出非嵌套共享的 N=2 例子说明 Theorem 3.1 的积分公式与真实重叠概率不同，并用容斥或 copula 写出一般截断上界。",
+    "statement_en": "Theorems 3.1–3.5 of SG 16 are restricted to nested thresholds a_i on a common variable U and private variables V_i conditionally independent given U. In a general joint distribution the shared events A_i need not be nested (then P(∩A_i) is bounded by min a_i but not equal to it), and private events may remain correlated after conditioning. Give an N=2 non-nested-sharing example where the integral formula of Theorem 3.1 differs from the true overlap probability, and write the corresponding truncated upper bound via inclusion–exclusion or a copula.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete N=2 joint distribution with non-nested sharing whose exact overlap probability contradicts the proposed general formula or bound.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R16-1 (non-nested sharing and general dependence). Theorems 3.1\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-16-1 @251bf734; text track ATT-16",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-16-1: extend truncated overlap bounds beyond nested sharing and conditional independence.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A general joint-distribution formulation for non-nested shared events and conditionally dependent private events, including a concrete N=2 witness where the nested formula differs from the true overlap probability, and a proved corresponding truncated upper bound.",
+      "acceptance_sha256": "c0752990ccbb9ab8be1221193b332c1bf99d1d472c28658dc8119e54c354684e",
+      "material_debt": true,
+      "missing": [
+        "no general non-nested/dependent truncated bound proof for R16-1."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-16.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R16-1 (non-nested sharing and general dependence). Theorems 3.1",
+          "sha256": "0b7fa2ba28198247a37162f8c808465131b94230ddd9b4b60fe884e091a6a7bc"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-16-1 at ATT-16@251bf734; routed mathematics; material debt: true (missing no general non-nested/dependent truncated bound proof for R16-1.)."
+    }
+  ]
+}

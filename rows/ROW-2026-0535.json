@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0535",
+  "object_registration": {
+    "class": "S",
+    "name": "QSG-18-1: Byzantine writers and forged dependencies",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "semantic-grounding-corpus",
+    "field": "mathematics",
+    "text": "SG 18 假设每个写者如实记录本地链与跨写者依赖边、合并算法信任 R 中的边。若写者可伪造依赖、删除已读边、向不同审计者展示不同本地链，无环性判据只能检查展示的依赖图，不能保证该图等于真实历史，冲突自由可能在局部成立而全局失败。需要引入签名因果收据、可验证版本向量或可信时间戳，把写者不端纳入对抗模型，并证明合并安全与冲突检测下界。",
+    "statement_en": "SG 18 assumes every writer truthfully records its local chain and cross-writer dependency edges, and the merge algorithm trusts edges in R. If a writer can forge dependencies, delete edges it has read, or show different local chains to different auditors, the acyclicity criterion can still check the displayed dependency graph but cannot guarantee the displayed graph equals the true history, and conflict freedom may hold locally while failing globally. Introduce signed causal receipts, verifiable version vectors or trusted timestamps, bring writer misconduct into the adversarial model, and prove merge safety and conflict-detection lower bounds.",
+    "source_anchor": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-1 (Byzantine writers and forged dependencies).\"",
+    "source_quote": "Boundary R18-1 (Byzantine writers and forged dependencies).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-1 (Byzantine writers and forged dependencies).\"",
+    "volume_pdf": "semantic-grounding-corpus/attachments/ATT-18.pdf",
+    "volume_pdf_sha256": "2beced7894131b4cfd76d79b3efeefffcdad5dc28e57f230afe40d5c7e45aa95",
+    "provenance": {
+      "corpus": "semantic-grounding-corpus",
+      "commit": "251bf734233bf9b2aa818165f6596a5d207a63ed",
+      "volume": "18",
+      "cell": "QSG-18-1"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "SG 18 假设每个写者如实记录本地链与跨写者依赖边、合并算法信任 R 中的边。若写者可伪造依赖、删除已读边、向不同审计者展示不同本地链，无环性判据只能检查展示的依赖图，不能保证该图等于真实历史，冲突自由可能在局部成立而全局失败。需要引入签名因果收据、可验证版本向量或可信时间戳，把写者不端纳入对抗模型，并证明合并安全与冲突检测下界。",
+    "statement_en": "SG 18 assumes every writer truthfully records its local chain and cross-writer dependency edges, and the merge algorithm trusts edges in R. If a writer can forge dependencies, delete edges it has read, or show different local chains to different auditors, the acyclicity criterion can still check the displayed dependency graph but cannot guarantee the displayed graph equals the true history, and conflict freedom may hold locally while failing globally. Introduce signed causal receipts, verifiable version vectors or trusted timestamps, bring writer misconduct into the adversarial model, and prove merge safety and conflict-detection lower bounds.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A concrete Byzantine execution producing a global conflict while every local displayed dependency graph passes the proposed safety check, or a lower bound showing the authenticated evidence is insufficient.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed:\"Boundary R18-1 (Byzantine writers and forged dependencies).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: semantic-grounding-corpus QUESTIONS.md QSG-18-1 @251bf734; text track ATT-18",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QSG-18-1: merge safety and conflict detection with Byzantine writers and forged dependencies.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A Byzantine-writer model with authenticated dependency evidence (signed receipts, verifiable version vectors or trusted timestamps), plus proofs of merge safety and conflict-detection lower bounds under that model.",
+      "acceptance_sha256": "eae564dcbfb378be68f8c7391dad3a32f9c5be079da2d9f659828053ce8efe26",
+      "material_debt": true,
+      "missing": [
+        "no adversarial-writer model or safety proof for R18-1."
+      ],
+      "definition_refs": [
+        {
+          "source": "semantic-grounding-corpus/attachments/text/ATT-18.md@251bf734233bf9b2aa818165f6596a5d207a63ed",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Boundary R18-1 (Byzantine writers and forged dependencies).",
+          "sha256": "09c2ff7141fda3a0e7724fa7e41cc13987bb7f0f4870f3419ce9e818aed8ff4c"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "semantic-grounding-corpus SG 15-19 intake batch; QSG-18-1 at ATT-18@251bf734; routed mathematics; material debt: true (missing no adversarial-writer model or safety proof for R18-1.)."
+    }
+  ]
+}

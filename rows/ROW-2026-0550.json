@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0550",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-20: The other branch of unbounded growth (Problem 8.3)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "若 Problem 8.2 的有限上界不成立，则 g 必沿某参数序列趋于无穷；此时需构造显式覆盖码参数族使 g→∞ 并给出下界证明。可证伪判据有两面：g→∞ 的族否定有限间隙假设，而绝对上界的证明否定无界分支。",
+    "statement_en": "If the finite upper bound of Problem 8.2 fails, then g must tend to infinity along some parameter sequence; in that case construct an explicit covering-code parameter family with g→∞ and give a lower-bound proof. The refutable criterion has two sides: a family with g→∞ negates the finite-gap hypothesis, and a proof of an absolute upper bound negates the unbounded branch.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.3 (the other branch of unbounded growth).\"",
+    "source_quote": "Problem 8.3 (the other branch of unbounded growth).",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.3 (the other branch of unbounded growth).\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-20"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "若 Problem 8.2 的有限上界不成立，则 g 必沿某参数序列趋于无穷；此时需构造显式覆盖码参数族使 g→∞ 并给出下界证明。可证伪判据有两面：g→∞ 的族否定有限间隙假设，而绝对上界的证明否定无界分支。",
+    "statement_en": "If the finite upper bound of Problem 8.2 fails, then g must tend to infinity along some parameter sequence; in that case construct an explicit covering-code parameter family with g→∞ and give a lower-bound proof. The refutable criterion has two sides: a family with g→∞ negates the finite-gap hypothesis, and a proof of an absolute upper bound negates the unbounded branch.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "For the unbounded branch: a proof that g is bounded by an absolute constant on all feasible triples; for a proposed bounded branch: an explicit family with g→∞.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"Problem 8.3 (the other branch of unbounded growth).\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-20 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-20: decide whether the gap g is unbounded, with an explicit family and lower bound or a uniform upper-bound proof.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "An explicit infinite parameter family of feasible covering-code triples with a proved lower bound g(n,t,M)→∞, or a proof of an absolute upper bound on g for all feasible triples.",
+      "acceptance_sha256": "50fbd9b6507801819600e86d21018fd4a5ba2f8751d863b6aca333e6d798adaa",
+      "material_debt": true,
+      "missing": [
+        "no unbounded family/lower bound and no uniform upper bound for Problem 8.3."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Problem 8.3 (the other branch of unbounded growth).",
+          "sha256": "52f82d5ec56d0d2ef2f23a441fffb96e9276e65da1ed19387321bc60f7a4941b"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-20 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no unbounded family/lower bound and no uniform upper bound for Problem 8.3.)."
+    }
+  ]
+}

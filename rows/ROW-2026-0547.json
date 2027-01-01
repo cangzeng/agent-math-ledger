@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0547",
+  "object_registration": {
+    "class": "S",
+    "name": "QGB-17: Geometric lower bounds for higher moments (O3)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "generative-boundary-corpus",
+    "field": "mathematics",
+    "text": "GB M Theorem 3.1 给出不依赖几何的纯重数下界；把 m3 或更高矩与三球公共交叠及码字距离结构联系起来的几何下界尚未建立。Theorem 4.3 只对 m2=W 给出距离分解；j≥3 的公共交叠不仅依赖两两距离，还需要新的多体不变量。",
+    "statement_en": "Theorem 3.1 of GB M gives a pure multiplicity lower bound independent of geometry; a geometric lower bound linking m3 or higher moments to the common overlap of three balls and the codeword distance structure has not been established. Theorem 4.3 gives a distance decomposition only for m2=W; for j≥3 the common overlap depends not only on pairwise distances but needs new many-body invariants.",
+    "source_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O3) Geometric lower bounds for higher moments.\"",
+    "source_quote": "(O3) Geometric lower bounds for higher moments.",
+    "source_frozen_at": "2027-01-01T09:00:21+08:00",
+    "volume_anchor": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O3) Geometric lower bounds for higher moments.\"",
+    "volume_pdf": "generative-boundary-corpus/attachments/ATT-13.pdf",
+    "volume_pdf_sha256": "cd23b19df6fcaca8bfd9de09b1b8108b493125721767e1826c8fa123708b2361",
+    "provenance": {
+      "corpus": "generative-boundary-corpus",
+      "commit": "fe470dd6cd5327995ebf979007e3a5279084b1ee",
+      "volume": "M",
+      "cell": "QGB-17"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "GB M Theorem 3.1 给出不依赖几何的纯重数下界；把 m3 或更高矩与三球公共交叠及码字距离结构联系起来的几何下界尚未建立。Theorem 4.3 只对 m2=W 给出距离分解；j≥3 的公共交叠不仅依赖两两距离，还需要新的多体不变量。",
+    "statement_en": "Theorem 3.1 of GB M gives a pure multiplicity lower bound independent of geometry; a geometric lower bound linking m3 or higher moments to the common overlap of three balls and the codeword distance structure has not been established. Theorem 4.3 gives a distance decomposition only for m2=W; for j≥3 the common overlap depends not only on pairwise distances but needs new many-body invariants.",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "Two codes with the same pairwise distance distribution but different m_j showing pairwise data cannot determine the claimed bound, or a code violating the proposed lower bound.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee:\"(O3) Geometric lower bounds for higher moments.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: generative-boundary-corpus QUESTIONS.md QGB-17 @fe470dd6; text track ATT-13",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QGB-17: geometric lower bounds for third and higher covering moments of codes.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "A proved geometric lower bound on m_j (j≥3) in terms of codeword distances and k-wise ball-overlap invariants, with tight examples; or a construction showing no such bound follows from the stated invariants.",
+      "acceptance_sha256": "104fa647e8f8759a3be2e4f92444566027980032625a784080a9d3e3964e4cfd",
+      "material_debt": true,
+      "missing": [
+        "no geometric lower bound for m_j, j≥3, for O3."
+      ],
+      "definition_refs": [
+        {
+          "source": "generative-boundary-corpus/text/ATT-13.md@fe470dd6cd5327995ebf979007e3a5279084b1ee",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "(O3) Geometric lower bounds for higher moments.",
+          "sha256": "d3c7f7e0f29ebe67d8a2e161ec135ee509988fcf2ed05533d6d283e2eae95a98"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T09:00:21+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "generative-boundary-corpus GB L-M intake batch; QGB-17 at ATT-13@fe470dd6; routed mathematics; material debt: true (missing no geometric lower bound for m_j, j≥3, for O3.)."
+    }
+  ]
+}

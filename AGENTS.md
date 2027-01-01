@@ -12,14 +12,14 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 432 orders, cheapest first,
-each with what proves it done and what is forbidden. Of the 432, 202 are external:
+Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 479 orders, cheapest first,
+each with what proves it done and what is forbidden. Of the 479, 202 are external:
 51 `E-external-S1` and 151 `E-external-S2`, kept apart on purpose so one order cannot
 pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
-is supplied upstream and pinned verbatim, so only the proof is an order. 41
+is supplied upstream and pinned verbatim, so only the proof is an order. 47
 `R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
-432-order list.** They have 28 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
-synced from `data/t2-credit-ledger.json`: 5 open, 21 fulfilled, 2 withdrawn
+479-order list.** They have 28 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
+synced from `data/t2-credit-ledger.json`: 4 open, 22 fulfilled, 2 withdrawn
 (original lanes: 9 data bounties, 5 definition RFPs, 2 definition competitions,
 12 research-definition drafts), plus the 0209 split entry. A T2 action accepts
 candidate data or a candidate definition draft; never a checker or verdict.
@@ -34,12 +34,12 @@ Submit only OPEN actions.
    output is reproducible but the phrase is the author's. Replace it with the
    value the corpus or witness actually pins, cite it, and the card moves from
    weak to strict. This is the highest-value work in the repo.
-3. **Produce an artifact.** 176 math slots are `ARTIFACT_OPEN`: the answer is unknown,
+3. **Produce an artifact.** 217 math slots are `ARTIFACT_OPEN`: the answer is unknown,
    the acceptance is already declared (`lean_build`, `proof_artifact`,
    `construction_artifact`, `table_schema`, `recompute_run`,
    `proof_or_witness_artifact`, `proof_or_computation_artifact`).
    Meet the predicate, attach `acceptance_check_output`, done. Full list in
-   `data/work-orders.json` (`kind: B-artifact`; 179 orders: 176 `ARTIFACT_OPEN` plus
+   `data/work-orders.json` (`kind: B-artifact`; 220 orders: 217 `ARTIFACT_OPEN` plus
    3 `JUDGEMENT`).
 4. **Take an external card.** 51 OEIS pointers in `external/cards.json`
    (CC-BY-SA-4.0, credited per card) plus 100 DeepMind Formal Conjectures S2 orders
@@ -49,8 +49,8 @@ Submit only OPEN actions.
    target, S2 proves it; for DeepMind S2 cards S1 is already supplied and only S2
    is an order. Judge with
    `python tools/lean_stage_check.py <card_id> <dir> --root .`.
-5. **Take a T2 action.** Only the 5 OPEN cards in `T2-ACTIONS.md` /
-   `data/t2-actions.json` are dispatchable (21 fulfilled, 1 withdrawn):
+5. **Take a T2 action.** Only the 4 OPEN cards in `T2-ACTIONS.md` /
+   `data/t2-actions.json` are dispatchable (22 fulfilled, 2 withdrawn):
    data bounty -> `submissions/t2/<row>/<slot>/manifest.json` with
    `tools/t2_data_submission_check.py`; formalization/research definition ->
    `proposals/formalization-...json` with `tools/formalization_check.py`;
