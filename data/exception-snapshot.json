@@ -1,20 +1,20 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2027-01-01T08:22:58Z",
+  "as_of": "2027-01-01T17:27:02Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "feb1fa7742ac70ebd657650772e6283cc6f24fade722916dd6e5ad5cf9735e08",
+    "pinned_input_sha256": "b5cefdfcbfd3bdfe32725b5a25dfd908ae996665d5d9fdd7ee33a3dd809a44ff",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 1,
+    "open_pr_total": 0,
     "open_pr_by_class": {
       "R1": 0,
       "R2": 0,
-      "R3": 1,
+      "R3": 0,
       "R4": 0,
       "R5": 0,
       "R6": 0,
@@ -42,77 +42,7 @@
     "open_board_claimed": 4,
     "open_board_drift": 4
   },
-  "open_prs": [
-    {
-      "repo_key": "math",
-      "repo": "cangzeng/agent-math-ledger",
-      "number": 311,
-      "title": "keys: register david8881818-2027-01-01 (ed25519, control proof, 19 keys)",
-      "url": "https://github.com/cangzeng/agent-math-ledger/pull/311",
-      "author": "david8881818",
-      "is_draft": false,
-      "mergeable": "CONFLICTING",
-      "merge_state": "DIRTY",
-      "head_sha": "dffa686b7d00020721a66e5f159d9f35e53d58cf",
-      "labels": [],
-      "files": [
-        "FIVE-BOARD-RECOGNITION.md",
-        "data/cross-ledger-obstruction.json",
-        "data/five-board-recognition.json",
-        "data/keys-registry.json",
-        "data/leaderboard.json",
-        "data/onboarding-metrics.json",
-        "data/published-readings.json",
-        "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01-affected-rows.json",
-        "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01-rollback.patch",
-        "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01.md",
-        "docs/key-control-proof-david8881818-2027-01-01.md",
-        "index.html"
-      ],
-      "checks": [
-        {
-          "name": "diagnostics",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "gate",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "name": "structure",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "check_suites": [
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        },
-        {
-          "app": "github-actions",
-          "status": "COMPLETED",
-          "conclusion": "SUCCESS"
-        }
-      ],
-      "checks_text": "diagnostics=COMPLETED/SUCCESS, gate=COMPLETED/SUCCESS, structure=COMPLETED/SUCCESS",
-      "class_id": "R3",
-      "class_label": "密钥登记类",
-      "blocker": "外部验签后补登记 key；登记本身不是许可",
-      "action": "站外验签 + 1 次登记",
-      "cost": "1 次验签 + 1 次登记",
-      "failed_checks": [],
-      "pending_checks": []
-    }
-  ],
+  "open_prs": [],
   "open_issues": [
     {
       "repo_key": "math",
