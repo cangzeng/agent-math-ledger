@@ -148,6 +148,6 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
 * **感谢榜无类系数**：`capability_decay.honest_absence=true`、`class_coefficient_bps=10000`、`probe_required=false`、`probes=[]`、`calendar_fallback=false`；三态定价、安慰奖帽、利益冲突防火墙（裁决行可被同一通道反驳；推翻成立补到累计实得 20 分，即补 `20 − 原实际入账`）、SLA 只公开测量不自动付款、最早未决指纹保护、CI 注毒自测均在 `tools/thanks_board.py` 中机检；`policy_sha256` 锁定费率表+理由码+能力衰减声明，手改即失败。
 * **作用范围**：`applies_to_boards=["proof"]`，`excluded_boards=["service","roster","thanks","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、感谢榜、杂务榜与创始人授予不做类系数折扣。
 
-当前输出（2027-01-02；类事件为空，全部历史与当前条目 100%）：证明榜 654.00、勤务榜 105.50、名册榜 24.00、感谢榜 3088.00、杂务榜 318.00、创始人 10,000,000.00，统一排名池得分合计 10,004,189.50。
+当前输出（2027-01-02；类事件为空，全部历史与当前条目 100%）：证明榜 654.00、勤务榜 105.50、名册榜 24.00、感谢榜 3092.00、杂务榜 318.00、创始人 10,000,000.00，统一排名池得分合计 10,004,193.50。
 
 生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`tools/decay_scan.py --check`、`tools/thanks_board.py --check` 及各自 `--selftest`/`-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。
