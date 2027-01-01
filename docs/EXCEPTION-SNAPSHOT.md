@@ -2,8 +2,8 @@
 
 > **Derived-only**：由 `tools/exception_snapshot.py` 从 `data/exception-snapshot-input.json` 生成，请勿手改；当前读数 = pinned 输入 + 生成器字节。
 >
-> as_of: `2026-12-31T07:47:13Z`
-> pinned input sha256: `3573979e63839f7c661189fd0671195a4fcc469fd472e448f70cd504ab0e7de2`
+> as_of: `2027-01-01T00:39:15Z`
+> pinned input sha256: `1bb6b28579b6f00a84bb984b5320c39454bfe596d2b3bd109bd8feacb932b4bb`
 > generator sha256: `ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403`
 >
 > 本页只读快照，不是门禁，不改变任何行状态、credit、demand、reservation 或定价；离线可复算：`python tools/exception_snapshot.py --root . --check`。
@@ -12,8 +12,8 @@
 
 | 指标 | 数量 |
 |---|---|
-| 开放 PR 合计 | 2 |
-| R1 可合并外部收据 | 2 |
+| 开放 PR 合计 | 4 |
+| R1 可合并外部收据 | 4 |
 | R2 检查/规则阻塞 | 0 |
 | R3 密钥登记类 | 0 |
 | R4 检查/合并状态待完成 | 0 |
@@ -33,10 +33,12 @@
 | BACKLOG 冻结项 | 7（已过触发日 6 / 外部触发 1） |
 | OPEN-BOARD 引用漂移 | 4 / 4 |
 
-## 1. 当前开放 PR（2 件）
+## 1. 当前开放 PR（4 件）
 
 | 类 | 条目 | 实测状态 | 阻塞/待办 | 关闭动作 | 关闭代价 |
 |---|---|---|---|---|---|
+| R1 可合并外部收据 | math #295 `F1: bridge-gate audit tool + coverage seed (tinitbig)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
+| R1 可合并外部收据 | math #296 `F2/F3/F5: ledger functoriality + three-piece paradigm + regime boundaries (tinitbig)` | open / MERGEABLE / CLEAN；gate=COMPLETED/SUCCESS | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | physics #34 `phy: close PHY-0063 via independent external reproduction (2026-12-31)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 | R1 可合并外部收据 | falsification #30 `fal: fill threshold_recompute_receipt for FAL-0028 (clean 2026-12-31 probe)` | open / MERGEABLE / CLEAN；无 check | 等待 registrar 判词；不改行状态 | 判词 + 合并 | 1 次判词 + 1 次合并 |
 
