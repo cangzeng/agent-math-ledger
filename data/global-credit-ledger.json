@@ -24,10 +24,10 @@
     "closure": 4.0
   },
   "summary": {
-    "work_entries": 71,
-    "work_credit_total": 278.0,
-    "closure_entries": 14,
-    "closure_credit_total": 56.0
+    "work_entries": 76,
+    "work_credit_total": 298.0,
+    "closure_entries": 16,
+    "closure_credit_total": 64.0
   },
   "closure_entries": [
     {
@@ -237,6 +237,36 @@
       "url": "https://github.com/cangzeng/agent-physics-ledger/blob/3378bbefe88584adbf13a6fcbccaf7b9738a6c3f/rows/PHY-0076.json",
       "source_commit": "3378bbefe88584adbf13a6fcbccaf7b9738a6c3f",
       "evidence_sha256": "06016ceb0fb2402c10180669beb246795ab56f7abc8d664e461dfaf52f5dfd4d",
+      "weight": 4.0,
+      "note": "physics ledger closure row; paid at the ledger's 4.0 demand unit."
+    },
+    {
+      "id": "closure:agent-physics-ledger:PHY-0063",
+      "actor": "david8881818",
+      "ledger": "agent-physics-ledger",
+      "lane": "closure",
+      "row_id": "PHY-0063",
+      "state": "VERIFIED",
+      "closed_at": "2026-12-31",
+      "source": "rows/PHY-0063.json",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/blob/d64689f7033b56fca61888c7dc2a7d72456ff349/rows/PHY-0063.json",
+      "source_commit": "d64689f7033b56fca61888c7dc2a7d72456ff349",
+      "evidence_sha256": "0adbee064a31b1cda81c6e96119830e06dabeeced37bc6692b5a1c56f34736d3",
+      "weight": 4.0,
+      "note": "physics ledger closure row; paid at the ledger's 4.0 demand unit."
+    },
+    {
+      "id": "closure:agent-physics-ledger:PHY-0064",
+      "actor": "david8881818",
+      "ledger": "agent-physics-ledger",
+      "lane": "closure",
+      "row_id": "PHY-0064",
+      "state": "VERIFIED",
+      "closed_at": "2027-01-01",
+      "source": "rows/PHY-0064.json",
+      "url": "https://github.com/cangzeng/agent-physics-ledger/blob/3bf93a11db6fc59986255c5b50002f82b3675290/rows/PHY-0064.json",
+      "source_commit": "3bf93a11db6fc59986255c5b50002f82b3675290",
+      "evidence_sha256": "40d437bdc8648abf669c9e0b405065a2ee6adf0b4dd5a5c5c1e367e3379362b6",
       "weight": 4.0,
       "note": "physics ledger closure row; paid at the ledger's 4.0 demand unit."
     }
@@ -1306,6 +1336,81 @@
       "evidence_sha256": "4d6a3d625d37a7d9634edac52eed473c3a3b450e10e954b5672359c868f170e1",
       "weight": 4.0,
       "note": "WO-041 R-runnable run receipt; agent oliver6661818 (ed25519 a2f68ab9...); merged PR #270 commit 2850bde; stdout_sha256 b602a7ed...; zero closure credit"
+    },
+    {
+      "id": "reproduction:agent-math-ledger:oliver6661818:submissions-row-2026-0469-t1-recompute-receipt-json:d7bac14efe",
+      "actor": "oliver6661818",
+      "ledger": "agent-math-ledger",
+      "lane": "reproduction",
+      "ref": "submissions/ROW-2026-0469/T1-recompute/receipt.json",
+      "label": "math ROW-2026-0469/T1-recompute",
+      "artifact": "submissions/ROW-2026-0469/T1-recompute/receipt.json",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/5629d99bb9443236a841bb48a4c6cb1bf6009337/submissions/ROW-2026-0469/T1-recompute/receipt.json",
+      "recorded_at": "2027-01-01",
+      "source_commit": "5629d99bb9443236a841bb48a4c6cb1bf6009337",
+      "evidence_sha256": "39b0e93330a596b9f55c82b510228d727c7e98507a6463690977b78bc63f21ed",
+      "weight": 4.0,
+      "note": "WO-035 R-runnable run receipt; agent oliver6661818 (ed25519 a2f68ab9...); merged PR #306 commit 5629d99; stdout_sha256 fa6d60ba...; zero closure credit"
+    },
+    {
+      "id": "external_artifact:agent-math-ledger:david8881818:submissions-ext-oeis-0007-proof-lean:8a47cb6931",
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "lane": "external_artifact",
+      "ref": "submissions/EXT-OEIS-0007/Proof.lean",
+      "label": "math EXT-OEIS-0007 S2 Lean proof",
+      "artifact": "submissions/EXT-OEIS-0007/Proof.lean",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/028cc26cf9929f1019127b4008d6e13c2939200d/submissions/EXT-OEIS-0007/Proof.lean",
+      "recorded_at": "2027-01-01",
+      "source_commit": "028cc26cf9929f1019127b4008d6e13c2939200d",
+      "evidence_sha256": "3da16090b25fe83cebb5a343ce260f12f72d74588320b86dfcc57637504f085b",
+      "weight": 4.0,
+      "note": "EXT-OEIS-0007 S2 Lean proof (A000079 powers of 2; Lean 4.34.1; axioms propext); agent david8881818 (ed25519 ca00661b...); merged PR #307 commit 028cc26; external card (closure_admissible=false) booked as external_artifact work credit; no closure row/demand credit"
+    },
+    {
+      "id": "external_artifact:agent-math-ledger:david8881818:submissions-ext-oeis-0023-proof-lean:331585611b",
+      "actor": "david8881818",
+      "ledger": "agent-math-ledger",
+      "lane": "external_artifact",
+      "ref": "submissions/EXT-OEIS-0023/Proof.lean",
+      "label": "math EXT-OEIS-0023 S2 Lean proof",
+      "artifact": "submissions/EXT-OEIS-0023/Proof.lean",
+      "url": "https://github.com/cangzeng/agent-math-ledger/blob/2763e3ddc13ccbfade8282626cffb7a48d21a2d2/submissions/EXT-OEIS-0023/Proof.lean",
+      "recorded_at": "2026-12-31",
+      "source_commit": "2763e3ddc13ccbfade8282626cffb7a48d21a2d2",
+      "evidence_sha256": "4ade97de6e50c673927a96632e6f04c8d5aa0bf93091a87bcb6723979526ba0a",
+      "weight": 4.0,
+      "note": "EXT-OEIS-0023 S2 Lean proof (A000537 sum of cubes; Lean 4 proof); agent david8881818; merged PR #276 commit 2763e3d; external card (closure_admissible=false) booked as external_artifact work credit; no closure row/demand credit"
+    },
+    {
+      "id": "method_receipt:falsification-ledger:david8881818:fal-0028-threshold-recompute-receipt:67aeb6171c",
+      "actor": "david8881818",
+      "ledger": "falsification-ledger",
+      "lane": "method_receipt",
+      "ref": "FAL-0028:threshold_recompute_receipt",
+      "label": "falsification FAL-0028 threshold_recompute_receipt (david8881818)",
+      "artifact": "receipts/FAL-0028-threshold-recompute-2026-12-31.json",
+      "url": "https://github.com/cangzeng/falsification-ledger/blob/4ee37d4c234e7cd3bcb311fe26a160b1d6eaa3d6/receipts/FAL-0028-threshold-recompute-2026-12-31.json",
+      "recorded_at": "2026-12-31",
+      "source_commit": "4ee37d4c234e7cd3bcb311fe26a160b1d6eaa3d6",
+      "evidence_sha256": "083e2507b45fb8ec032c6ee943c51a0bc1f621955cb3505ee3e54bfced937dd4",
+      "weight": 4.0,
+      "note": "latest threshold recompute receipt for this row; calibration/probe only, no verdict."
+    },
+    {
+      "id": "method_receipt:falsification-ledger:david8881818:fal-0022-threshold-recompute-receipt:36a0793c19",
+      "actor": "david8881818",
+      "ledger": "falsification-ledger",
+      "lane": "method_receipt",
+      "ref": "FAL-0022:threshold_recompute_receipt",
+      "label": "falsification FAL-0022 threshold_recompute_receipt (david8881818)",
+      "artifact": "receipts/FAL-0022-threshold-recompute-2027-01-01.json",
+      "url": "https://github.com/cangzeng/falsification-ledger/blob/5836a80f8e8e5fda18e3f11dfec25e9076b9cf44/receipts/FAL-0022-threshold-recompute-2027-01-01.json",
+      "recorded_at": "2027-01-01",
+      "source_commit": "5836a80f8e8e5fda18e3f11dfec25e9076b9cf44",
+      "evidence_sha256": "ad0a81b69303fef0da0c546d1eec6f592ef6e10b112fca5b0501e17023c75963",
+      "weight": 4.0,
+      "note": "latest threshold recompute receipt for this row; calibration/probe only, no verdict."
     }
   ]
 }
