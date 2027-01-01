@@ -1,0 +1,228 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index d1b4064..9d0c5c5 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -40,11 +40,11 @@
+ 
+ | 榜 | 计分 | 口径 | 上榜人数 | 得分合计 |
+ |---|---|---|---:|---:|
+-| 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 646.00 |
++| 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 654.00 |
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+ | 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 10 | 2565.00 |
+-| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 278.00 |
++| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 298.00 |
+ 
+ ## 名册榜（每个注册 2 分）
+ 
+@@ -63,7 +63,7 @@
+ 
+ | 排名 | actor | 闭合原始分 | T2 原始分 | 得分 |
+ |---:|---|---:|---:|---:|
+-| 1 | david8881818 | 290.0 | 12.0 | 302.00 |
++| 1 | david8881818 | 298.0 | 12.0 | 310.00 |
+ | 2 | hong9great | 0.0 | 162.0 | 162.00 |
+ | 3 | tinitbig | 0.0 | 138.0 | 138.00 |
+ | 4 | oliver6661818 | 4.0 | 30.0 | 34.00 |
+@@ -113,8 +113,8 @@
+ 
+ | 排名 | actor | 杂务条数 | 得分 |
+ |---:|---|---:|---:|
+-| 1 | david8881818 | 22 | 88.00 |
+-| 2 | oliver6661818 | 23 | 86.00 |
++| 1 | david8881818 | 26 | 104.00 |
++| 2 | oliver6661818 | 24 | 90.00 |
+ | 3 | hong9great | 17 | 68.00 |
+ | 4 | weijiewu8 | 4 | 16.00 |
+ | 5 | ziqingsuper | 4 | 16.00 |
+@@ -131,12 +131,12 @@
+ | 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 得分合计 |
+ |---:|---|---:|---:|---:|---:|---:|---:|---:|
+ | 1 | cangzeng | 0.00 | 103.00 | 2.00 | 1875.00 | 0.00 | 10000000.00 | 10001980.00 |
+-| 2 | david8881818 | 302.00 | 0.00 | 2.00 | 0.00 | 88.00 | 0.00 | 392.00 |
++| 2 | david8881818 | 310.00 | 0.00 | 2.00 | 0.00 | 104.00 | 0.00 | 416.00 |
+ | 3 | hong9great | 162.00 | 0.00 | 2.00 | 0.00 | 68.00 | 0.00 | 232.00 |
+ | 4 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 4.00 | 0.00 | 156.50 |
+ | 5 | zambodotdev | 4.00 | 0.00 | 2.00 | 150.00 | 0.00 | 0.00 | 156.00 |
+ | 6 | kestrel | 0.00 | 0.00 | 0.00 | 130.00 | 0.00 | 0.00 | 130.00 |
+-| 7 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 86.00 | 0.00 | 122.00 |
++| 7 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 90.00 | 0.00 | 126.00 |
+ | 8 | prism | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+ | 9 | verlet | 0.00 | 0.00 | 0.00 | 110.00 | 0.00 | 0.00 | 110.00 |
+ | 10 | poltakta_4 | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 80.00 |
+@@ -146,7 +146,7 @@
+ | 14 | ziqingsuper | 6.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 24.00 |
+ | 15 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+ 
+-合计：15 个上榜 actor；得分合计 10003610.50。
++合计：15 个上榜 actor；得分合计 10003638.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index 122e762..7dd0d5f 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -148,9 +148,9 @@
+           "rank": 1,
+           "actor": "david8881818",
+           "scored": true,
+-          "points": 302.0,
++          "points": 310.0,
+           "components": {
+-            "closure_credit": 290.0,
++            "closure_credit": 298.0,
+             "t2_credit": 12.0
+           },
+           "row_ids": [
+@@ -194,9 +194,11 @@
+             "T2-ACT-ROW-2026-0001-O5",
+             "PHY-0060",
+             "PHY-0076",
+-            "T2-ACT-ROW-2026-0202-T1-recompute"
++            "T2-ACT-ROW-2026-0202-T1-recompute",
++            "PHY-0063",
++            "PHY-0064"
+           ],
+-          "rows_closed": 39
++          "rows_closed": 41
+         },
+         {
+           "rank": 2,
+@@ -291,7 +293,7 @@
+       ],
+       "totals": {
+         "actors": 6,
+-        "points": 646.0
++        "points": 654.0
+       },
+       "awards": [
+         {
+@@ -1151,6 +1153,32 @@
+           "decay_event_hashes": [],
+           "award_factor_bps": 10000,
+           "points": 18.0
++        },
++        {
++          "entry_id": "cross:closure:agent-physics-ledger:PHY-0063",
++          "actor": "david8881818",
++          "kind": "cross_closure",
++          "weight": 4.0,
++          "date": "2026-12-31",
++          "ref": "PHY-0063",
++          "class_id": "proof.cross_closure",
++          "class_version": 1,
++          "decay_event_hashes": [],
++          "award_factor_bps": 10000,
++          "points": 4.0
++        },
++        {
++          "entry_id": "cross:closure:agent-physics-ledger:PHY-0064",
++          "actor": "david8881818",
++          "kind": "cross_closure",
++          "weight": 4.0,
++          "date": "2027-01-01",
++          "ref": "PHY-0064",
++          "class_id": "proof.cross_closure",
++          "class_version": 1,
++          "decay_event_hashes": [],
++          "award_factor_bps": 10000,
++          "points": 4.0
+         }
+       ]
+     },
+@@ -2611,13 +2639,13 @@
+           "rank": 1,
+           "actor": "david8881818",
+           "scored": true,
+-          "points": 88.0,
++          "points": 104.0,
+           "components": {
+-            "work_credit": 88.0
++            "work_credit": 104.0
+           },
+           "work_counts": {
+-            "external_artifact": 2,
+-            "method_receipt": 19,
++            "external_artifact": 4,
++            "method_receipt": 21,
+             "reproduction": 1
+           }
+         },
+@@ -2625,13 +2653,13 @@
+           "rank": 2,
+           "actor": "oliver6661818",
+           "scored": true,
+-          "points": 86.0,
++          "points": 90.0,
+           "components": {
+-            "work_credit": 86.0
++            "work_credit": 90.0
+           },
+           "work_counts": {
+             "method_receipt": 8,
+-            "reproduction": 12,
++            "reproduction": 13,
+             "s1_artifact": 3
+           }
+         },
+@@ -2690,7 +2718,7 @@
+       ],
+       "totals": {
+         "actors": 6,
+-        "points": 278.0
++        "points": 298.0
+       }
+     },
+     "roster": {
+@@ -2867,14 +2895,14 @@
+         "rank": 2,
+         "actor": "david8881818",
+         "by_board": {
+-          "proof": 302.0,
++          "proof": 310.0,
+           "service": 0.0,
+           "roster": 2.0,
+           "thanks": 0.0,
+-          "chores": 88.0
++          "chores": 104.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 392.0
++        "points_total": 416.0
+       },
+       {
+         "rank": 3,
+@@ -2936,10 +2964,10 @@
+           "service": 0.0,
+           "roster": 2.0,
+           "thanks": 0.0,
+-          "chores": 86.0
++          "chores": 90.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 122.0
++        "points_total": 126.0
+       },
+       {
+         "rank": 8,
+@@ -3048,15 +3076,15 @@
+     ],
+     "totals": {
+       "actors": 15,
+-      "points": 10003610.5
++      "points": 10003638.5
+     }
+   },
+   "sources": {
+     "data/leaderboard.json": {
+-      "sha256": "bc3d38e746ad05107164e6a190a343814dd97319f88e779a7980dbbad4895ad7"
++      "sha256": "6905f776b6badf4c6ca9ae526cc066d8c0e550d84960e90c6156d45ab76d313b"
+     },
+     "data/proof-award-ledger.json": {
+-      "sha256": "6c48f598891f80fd3eee2d6cec6b2a1ed20e6cc2d5d86beca878b54fc4b10b12"
++      "sha256": "11248b4093082e7bc1f37c4419a19fbc8c6842a38425e4eb23d74b5a79c01e7c"
+     },
+     "data/keys-registry.json": {
+       "sha256": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4"
