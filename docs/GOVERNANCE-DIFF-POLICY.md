@@ -189,3 +189,33 @@ amendment from passing as complete prose.
 
 The gate remains shape-only: it checks the declared lane and exception coverage, not whether the
 structural claim is substantively correct. Existing historical receipts are not rescanned.
+
+## 11. Constraint graph and machine-readable receipt readings (2027-01-02)
+
+The constraint-graph amendment adds `data/constraint-graph.json`,
+`data/constraint-graph-audit.json`, and `tools/constraint_graph_audit.py` to the
+`GOVERNANCE_PATHS` manifest above. Every new governance receipt must carry three
+machine-readable objects checked against the graph by
+`constraint_graph_audit.validate_receipt_constraints`:
+
+- `compliance_vector`: an object with exactly the four constitutional dimensions in the
+  graph's priority order. Each entry is `{"before": 0|1, "after": 0|1}`; `after >= before`
+  coordinate-wise; the first dimension `ART15_NO_ATTENTION_ORGAN` is `1` before and after.
+- `potential_drop`: non-negative integers `phi_before`, `phi_after`, `delta`, with
+  `delta == phi_before - phi_after` and `delta >= min_delta` (1 in the current graph).
+- `merge_split_budget`: non-negative integers `f0`, `delta_energy`, `accepted_merges`,
+  `accepted_splits`, with `delta_energy >= 1` and
+  `accepted_merges + accepted_splits <= floor(f0 / delta_energy)`.
+
+The constitutional dimensions are ordered:
+`ART15_NO_ATTENTION_ORGAN`, `ART19_1_ENCODING_NOT_AUDIT`,
+`ART19_2_SINGLE_LOGIC_NOT_COMPLETE`, `ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT`.
+`binding_edges` bind all four dimensions to the statutory `POTENTIAL_DESCENT` node and
+then to the executive `MERGE_SPLIT_BUDGET` node; the binding graph must be acyclic.
+`audit_edges` are stored separately and do not enter the binding DAG. The audit report
+`data/constraint-graph-audit.json` records graph validation, the four dimensions, the
+one-step descent parameter (`min_delta`), the budget formula, and the count of historical
+receipts not backfilled (`legacy_receipts_unbackfilled`); historical receipts are not
+rescanned or rewritten. A receipt missing any of these fields is rejected by the same
+shape gate. `tools/governance_diff_check.py --selftest` covers the missing-field,
+coordinate-decrease, zero-descent, and budget-exceed poison fixtures.

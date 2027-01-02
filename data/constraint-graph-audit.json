@@ -1,0 +1,32 @@
+{
+  "schema": "aml-constraint-graph-audit/v1",
+  "graph_path": "data/constraint-graph.json",
+  "graph_sha256": "5b5772981ddc18d8cdff9671f80fe3f1302498759d084595225866a6b239c92d",
+  "dimensions": [
+    "ART15_NO_ATTENTION_ORGAN",
+    "ART19_1_ENCODING_NOT_AUDIT",
+    "ART19_2_SINGLE_LOGIC_NOT_COMPLETE",
+    "ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT"
+  ],
+  "summary": {
+    "constitutional_dimensions": 4,
+    "top_dimension": "ART15_NO_ATTENTION_ORGAN",
+    "statutory_nodes": 1,
+    "executive_nodes": 1,
+    "binding_edges": 5,
+    "audit_edges": 4,
+    "potential_min_delta": 1,
+    "budget_formula": "accepted_merges + accepted_splits <= floor(f0 / delta_energy)",
+    "receipt_documents_total": 58,
+    "receipts_parsed": 45,
+    "receipts_with_constraint_fields": 1,
+    "legacy_receipts_unbackfilled": 44
+  },
+  "checks": {
+    "schema_valid": true,
+    "top_priority_first": true,
+    "binding_graph_acyclic": true,
+    "receipt_schema_hooks_present": true
+  },
+  "pass": true
+}

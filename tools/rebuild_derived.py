@@ -126,6 +126,13 @@ NODES = [
         "writes": ["data/proof-skeleton-audit.json"],
     },
     {
+        "id": "constraint_graph", "kind": "cmd",
+        "cmd": ["tools/constraint_graph_audit.py", "--root", "{root}", "--write"],
+        "after": ["tasks"],
+        "reads": ["data/constraint-graph.json", "docs/RULEBOOK-AMENDMENT-*.md"],
+        "writes": ["data/constraint-graph-audit.json"],
+    },
+    {
         "id": "published_readings_stamp", "kind": "stamp",
         "cmd": [],
         "after": ["tasks", "leaderboard", "progress_board", "onboarding_metrics", "status"],
@@ -136,7 +143,7 @@ NODES = [
     {
         "id": "gate_order", "kind": "cmd",
         "cmd": ["tools/gate_order_audit.py", "--root", "{root}", "--write"],
-        "after": ["published_readings_stamp", "proof_skeletons", "gate_support",
+        "after": ["published_readings_stamp", "proof_skeletons", "constraint_graph", "gate_support",
                   "cross_ledger", "five_board", "evidence_rank", "recognition",
                   "starters", "work_orders", "decay_window"],
         "reads": ["tools/rebuild_derived.py", "tools/gate_order_audit.py"],

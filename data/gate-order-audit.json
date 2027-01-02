@@ -1,7 +1,7 @@
 {
   "schema": "aml-gate-order-audit/v1",
   "source": "tools/rebuild_derived.py",
-  "source_sha256": "75db27e0cca066996ae1eb27df81acbf868e0452279a054015f0341cf777d2c7",
+  "source_sha256": "e88a7c027d2861073cfda90713fa9c5c4e8edc0c1fe63950129d63ed73921bf6",
   "nodes": [
     "tasks",
     "decay_window",
@@ -17,10 +17,15 @@
     "cross_ledger",
     "gate_support",
     "proof_skeletons",
+    "constraint_graph",
     "published_readings_stamp",
     "gate_order"
   ],
   "edges": [
+    [
+      "constraint_graph",
+      "gate_order"
+    ],
     [
       "cross_ledger",
       "gate_order"
@@ -84,6 +89,10 @@
     [
       "status",
       "published_readings_stamp"
+    ],
+    [
+      "tasks",
+      "constraint_graph"
     ],
     [
       "tasks",
@@ -157,17 +166,18 @@
     "cross_ledger",
     "gate_support",
     "proof_skeletons",
+    "constraint_graph",
     "published_readings_stamp",
     "gate_order"
   ],
   "summary": {
-    "nodes": 16,
-    "edges": 30,
+    "nodes": 17,
+    "edges": 32,
     "overlap_pairs": 18,
     "reverse_overlaps": 0,
     "missing_dependencies": 0,
     "duplicate_writers": 0,
-    "file_disjoint_pairs": 102,
+    "file_disjoint_pairs": 118,
     "errors": 0
   },
   "overlaps": [
