@@ -1,0 +1,133 @@
+{
+  "schema": "aml-proof-skeleton-audit/v1",
+  "registry_path": "data/proof-skeleton-registry.json",
+  "registry_sha256": "1ce615910b93d4de7833c1e3af55cc55209d9c18dc944c4fa04df95bf56e070c",
+  "summary": {
+    "universe_sources": 26,
+    "equivalence_classes": 4,
+    "grouped_sources": 11,
+    "singleton_sources": 15,
+    "effective_source_units": 19,
+    "deduplicated_source_units": 7,
+    "max_extra_class_jaccard": 0.41,
+    "post_bayesian_rows": 10,
+    "distinct_skeletons_referenced": 2,
+    "raw_source_docs_referenced": 2,
+    "explicit_proof_skeleton_fields": 0,
+    "rows_scanned": true
+  },
+  "equivalence_classes": [
+    {
+      "skeleton_id": "SKEL-GRK",
+      "label": "reconstruction-constraint-v1",
+      "paper_labels": [
+        "G",
+        "G2",
+        "H",
+        "K"
+      ],
+      "sources": [
+        "ATT-09",
+        "ATT-10",
+        "ATT-11",
+        "ATT-14"
+      ],
+      "class_size": 4,
+      "support_weight_per_source": 0.25,
+      "intra_min": 0.736,
+      "intra_max": 0.759
+    },
+    {
+      "skeleton_id": "SKEL-LNN",
+      "label": "lattice-reconstruction-v1",
+      "paper_labels": [
+        "L",
+        "N",
+        "N2"
+      ],
+      "sources": [
+        "ATT-15",
+        "ATT-17",
+        "ATT-18"
+      ],
+      "class_size": 3,
+      "support_weight_per_source": 0.3333,
+      "intra_min": 0.808,
+      "intra_max": 0.832
+    },
+    {
+      "skeleton_id": "SKEL-IJ",
+      "label": "observational-equivalence-v1",
+      "paper_labels": [
+        "I",
+        "J"
+      ],
+      "sources": [
+        "ATT-12",
+        "ATT-13"
+      ],
+      "class_size": 2,
+      "support_weight_per_source": 0.5,
+      "intra_min": 0.753,
+      "intra_max": 0.753
+    },
+    {
+      "skeleton_id": "SKEL-MO",
+      "label": "behavioral-order-adjudication-v1",
+      "paper_labels": [
+        "M",
+        "O"
+      ],
+      "sources": [
+        "ATT-16",
+        "ATT-19"
+      ],
+      "class_size": 2,
+      "support_weight_per_source": 0.5,
+      "intra_min": 0.827,
+      "intra_max": 0.827
+    }
+  ],
+  "row_support_projection": [
+    {
+      "skeleton_id": "SKEL-SRC-ATT-01",
+      "sources": [
+        "ATT-01"
+      ],
+      "row_ids": [
+        "ROW-2026-0559",
+        "ROW-2026-0560",
+        "ROW-2026-0561"
+      ],
+      "raw_rows": 3,
+      "class_size": 1,
+      "support_weight_per_source": 1.0
+    },
+    {
+      "skeleton_id": "SKEL-SRC-ATT-26",
+      "sources": [
+        "ATT-26"
+      ],
+      "row_ids": [
+        "ROW-2026-0552",
+        "ROW-2026-0553",
+        "ROW-2026-0554",
+        "ROW-2026-0555",
+        "ROW-2026-0556",
+        "ROW-2026-0557",
+        "ROW-2026-0558"
+      ],
+      "raw_rows": 7,
+      "class_size": 1,
+      "support_weight_per_source": 1.0
+    }
+  ],
+  "checks": {
+    "registry_valid": true,
+    "classes_disjoint": true,
+    "measurement_record_present": true,
+    "corpus_text_option_available": true,
+    "pass": true
+  },
+  "pass": true
+}

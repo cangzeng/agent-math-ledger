@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2027-01-01T15:21:24+08:00",
+ "generated_at": "2027-01-02T17:46:51+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -28,8 +28,8 @@
  "ci": {
   "backend_gate_named_steps": 63,
   "backend_gate_run_blocks": 63,
-  "all_workflows_named_steps": 122,
-  "all_workflows_run_blocks": 111,
+  "all_workflows_named_steps": 124,
+  "all_workflows_run_blocks": 113,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -41,8 +41,8 @@
     "run_blocks": 63
    },
    "cangzeng-diagnostics.yml": {
-    "named_steps": 5,
-    "run_blocks": 5
+    "named_steps": 7,
+    "run_blocks": 7
    },
    "channel-audit-check.yml": {
     "named_steps": 4,
@@ -162,6 +162,7 @@
    "aml-front-door-status/v2": 3,
    "aml-gate-correlation/v1": 2,
    "aml-gate-coverage/v1": 2,
+   "aml-gate-order-audit/v1": 1,
    "aml-gate-registry/v1": 1,
    "aml-gate-reliability/v1": 1,
    "aml-gate-support-audit/v1": 2,
@@ -194,6 +195,8 @@
    "aml-program/v1": 3,
    "aml-progress-board/v1": 6,
    "aml-proof-award-ledger/v1": 2,
+   "aml-proof-skeleton-audit/v1": 1,
+   "aml-proof-skeleton-registry/v1": 1,
    "aml-published-readings/v1": 4,
    "aml-readout-schemes/v1": 1,
    "aml-recognition-board/v1": 1,
@@ -247,5 +250,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "c669fd3b457ea5d6af9580764a8f63799fa1c332d59c4a46d66dc3ef14b2951e"
+ "canonical_sha256": "2a40d775446443f56dbcbf421e9044a66fdc736a1c7637155cb28996d57b041d"
 }

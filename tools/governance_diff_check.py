@@ -86,6 +86,8 @@ RECEIPT_END = "<!-- GOVERNANCE-RECEIPT-END -->"
 ROWS_SCHEMA = "aml-governance-affected-rows/v1"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+CHANGE_LANES = ("PARAMETER_ONLY", "STRUCTURAL", "HYBRID")
+PLACEHOLDER_RX = re.compile(r"\b(?:TBD|TODO|FIXME)\b|placeholder|占位符|date\s+per\s+the\s+rulebook|待补", re.I)
 
 
 def sha256_file(path):
@@ -122,7 +124,75 @@ def parse_receipt(text):
     return json.loads(m.group(1))
 
 
-def validate_bundle(root, receipt_path, doc, changed, base):
+def validate_lane(doc, root, changed, receipt_text):
+    """Validate the parameter/structural lane declaration and exception scan."""
+    errs = []
+    lane = doc.get("change_lane")
+    if lane not in CHANGE_LANES:
+        errs.append("receipt: change_lane must be one of " + "/".join(CHANGE_LANES))
+        lane = None
+    ev = doc.get("lane_evidence")
+    if not isinstance(ev, dict):
+        errs.append("receipt: lane_evidence object required")
+        ev = {}
+    if lane in ("PARAMETER_ONLY", "HYBRID"):
+        pcs = ev.get("parameter_changes")
+        if not isinstance(pcs, list) or not pcs:
+            errs.append("receipt: %s requires non-empty lane_evidence.parameter_changes" % lane)
+        else:
+            for i, pc in enumerate(pcs):
+                if not isinstance(pc, dict):
+                    errs.append("receipt: parameter_changes[%d] must be an object" % i)
+                    continue
+                for k in ("path", "parameter", "before", "after"):
+                    v = pc.get(k)
+                    if not isinstance(v, str) or not v.strip():
+                        errs.append("receipt: parameter_changes[%d].%s must be non-empty" % (i, k))
+                path = pc.get("path")
+                if isinstance(path, str) and path and path not in changed:
+                    errs.append("receipt: parameter_changes[%d].path %s not in this diff" % (i, path))
+    if lane in ("STRUCTURAL", "HYBRID"):
+        trig = ev.get("structural_trigger")
+        op = ev.get("structural_operator")
+        if not isinstance(trig, str) or not trig.strip():
+            errs.append("receipt: %s requires non-empty lane_evidence.structural_trigger" % lane)
+        elif "warning_only" in trig.lower() or "warning-only" in trig.lower():
+            errs.append("receipt: warning-only track cannot be the sole structural trigger")
+        if not isinstance(op, str) or not op.strip():
+            errs.append("receipt: %s requires non-empty lane_evidence.structural_operator" % lane)
+    exceptions = doc.get("known_exceptions", [])
+    if not isinstance(exceptions, list):
+        errs.append("receipt: known_exceptions must be a list")
+        exceptions = []
+    covered_markers = set()
+    for i, ex in enumerate(exceptions):
+        if not isinstance(ex, dict):
+            errs.append("receipt: known_exceptions[%d] must be an object" % i)
+            continue
+        for k in ("path", "locator", "reason"):
+            v = ex.get(k)
+            if not isinstance(v, str) or not v.strip():
+                errs.append("receipt: known_exceptions[%d].%s must be non-empty" % (i, k))
+        ep = ex.get("path")
+        if isinstance(ep, str) and ep.strip():
+            if ep in ("*", "**", "all", "./*"):
+                errs.append("receipt: known_exceptions[%d].path cannot be a blanket wildcard" % i)
+            elif not (Path(root) / ep).exists() and ep not in changed:
+                errs.append("receipt: known_exceptions[%d].path %s does not exist" % (i, ep))
+        desc = " ".join(str(ex.get(k, "")) for k in ("locator", "reason")).lower()
+        for marker in ("tbd", "todo", "fixme", "placeholder", "占位符", "date per the rulebook", "待补"):
+            if marker in desc:
+                covered_markers.add(marker)
+    hits = sorted({m.group(0).lower() for m in PLACEHOLDER_RX.finditer(receipt_text or "")})
+    if hits:
+        uncovered = [h for h in hits if not any(h in cm or cm in h for cm in covered_markers)]
+        if uncovered:
+            errs.append("receipt: placeholder markers in amendment text without known_exceptions coverage: " +
+                        ", ".join(uncovered))
+    return errs
+
+
+def validate_bundle(root, receipt_path, doc, changed, base, receipt_text=""):
     root = Path(root)
     errs = []
     notes = []
@@ -209,6 +279,7 @@ def validate_bundle(root, receipt_path, doc, changed, base):
                 split_merge_audit.validate_lossless_declaration(decl)
             except Exception as exc:  # noqa: BLE001
                 errs.append("receipt: split_merge_declaration invalid: %s" % exc)
+    errs.extend(validate_lane(doc, root, changed, receipt_text))
     return errs, notes
 
 
@@ -236,11 +307,12 @@ def check_repo(root, base):
             candidate_errors.append("%s: missing" % rel)
             continue
         try:
-            doc = parse_receipt(p.read_text(encoding="utf-8"))
+            receipt_text = p.read_text(encoding="utf-8")
+            doc = parse_receipt(receipt_text)
         except Exception as exc:
             candidate_errors.append("%s: %s" % (rel, exc))
             continue
-        b_errs, b_notes = validate_bundle(root, rel, doc, changed, base)
+        b_errs, b_notes = validate_bundle(root, rel, doc, changed, base, receipt_text=receipt_text)
         cover = doc.get("changed_governance_paths") if isinstance(doc, dict) else []
         if isinstance(cover, list):
             for gp in gov_changed:
@@ -277,7 +349,9 @@ def selftest():
 
     def build_governance_change(td, *, add_receipt=True, add_manifest=True, add_patch=True,
                                 bad_hash=False, bad_parent=False, omit_cover=False,
-                                target_path="docs/GOVERNANCE-DIFF-POLICY.md", declaration=None):
+                                target_path="docs/GOVERNANCE-DIFF-POLICY.md", declaration=None,
+                                omit_lane=False, lane="STRUCTURAL", lane_evidence=None,
+                                known_exceptions=None, extra_text=""):
         root = Path(td)
         base = git(td, "rev-parse", "HEAD").strip()
         target = root / target_path
@@ -305,10 +379,28 @@ def selftest():
                 "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
                 "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
             }
+            if not omit_lane:
+                receipt["change_lane"] = lane
+                if lane_evidence is None:
+                    if lane == "PARAMETER_ONLY":
+                        lane_evidence = {"parameter_changes": [
+                            {"path": target_path, "parameter": "fixture", "before": "v1", "after": "v2"}]}
+                    elif lane == "HYBRID":
+                        lane_evidence = {
+                            "parameter_changes": [
+                                {"path": target_path, "parameter": "fixture", "before": "v1", "after": "v2"}],
+                            "structural_trigger": "fixture structural rule change with parameter edit",
+                            "structural_operator": "selftest fixture hybrid operator"}
+                    else:
+                        lane_evidence = {
+                            "structural_trigger": "fixture structural rule change",
+                            "structural_operator": "selftest fixture structural operator"}
+                receipt["lane_evidence"] = lane_evidence
+                receipt["known_exceptions"] = list(known_exceptions or [])
             if declaration is not None:
                 receipt["split_merge_declaration"] = declaration
             text = ("# test amendment\n\n" + RECEIPT_BEGIN + "\n```json\n"
-                    + json.dumps(receipt, indent=2) + "\n```\n" + RECEIPT_END + "\n")
+                    + json.dumps(receipt, indent=2) + "\n```\n" + RECEIPT_END + "\n" + extra_text)
             (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(text, encoding="utf-8")
         head = commit_all(td, "change")
         return base, head
@@ -340,6 +432,11 @@ def selftest():
             "affected_rows_manifest": "docs/RULEBOOK-AMENDMENT-TEST-affected-rows.json",
             "rollback_patch": "docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
             "rollback_command": "git apply -R docs/RULEBOOK-AMENDMENT-TEST-rollback.patch",
+            "change_lane": "STRUCTURAL",
+            "lane_evidence": {
+                "structural_trigger": "fixture policy rule change",
+                "structural_operator": "selftest fixture operator"},
+            "known_exceptions": [],
         }
         (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(
             RECEIPT_BEGIN + "\n```json\n" + json.dumps(receipt) + "\n```\n" + RECEIPT_END + "\n", encoding="utf-8")
@@ -461,6 +558,57 @@ def selftest():
                          "fixture_ref": "P4_refinement"})
         errs, _ = check_repo(td, base)
         check_case("lossy fixture declared lossless rejected", bool(errs))
+
+    # 16. change_lane / lane_evidence gates.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, omit_lane=True)
+        errs, _ = check_repo(td, base)
+        check_case("missing change_lane rejected", bool(errs))
+
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(
+            td, lane="STRUCTURAL",
+            lane_evidence={"structural_trigger": "warning_only: drawdown track",
+                           "structural_operator": "none"})
+        errs, _ = check_repo(td, base)
+        check_case("warning-only structural trigger rejected", bool(errs))
+
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, lane="PARAMETER_ONLY", lane_evidence={})
+        errs, _ = check_repo(td, base)
+        check_case("PARAMETER_ONLY without parameter_changes rejected", bool(errs))
+
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, lane="HYBRID")
+        errs, _ = check_repo(td, base)
+        check_case("HYBRID with both evidences passes", not errs)
+
+    # 17. placeholder scan and known exceptions.
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(td, extra_text="\nTBD\n")
+        errs, _ = check_repo(td, base)
+        check_case("placeholder marker in amendment without exception rejected", bool(errs))
+
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(
+            td, extra_text="\nTBD\n",
+            known_exceptions=[{"path": "docs/GOVERNANCE-DIFF-POLICY.md",
+                               "locator": "line 1", "reason": "TBD token is documented debt"}])
+        errs, _ = check_repo(td, base)
+        check_case("placeholder marker covered by known exception passes", not errs)
+
+    with tempfile.TemporaryDirectory() as td:
+        setup_base(td)
+        base, _ = build_governance_change(
+            td, known_exceptions=[{"path": "*", "locator": "all", "reason": "blanket"}])
+        errs, _ = check_repo(td, base)
+        check_case("blanket known exception rejected", bool(errs))
 
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases:

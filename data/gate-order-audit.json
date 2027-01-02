@@ -1,0 +1,314 @@
+{
+  "schema": "aml-gate-order-audit/v1",
+  "source": "tools/rebuild_derived.py",
+  "source_sha256": "75db27e0cca066996ae1eb27df81acbf868e0452279a054015f0341cf777d2c7",
+  "nodes": [
+    "tasks",
+    "decay_window",
+    "work_orders",
+    "starters",
+    "recognition",
+    "leaderboard",
+    "progress_board",
+    "onboarding_metrics",
+    "status",
+    "evidence_rank",
+    "five_board",
+    "cross_ledger",
+    "gate_support",
+    "proof_skeletons",
+    "published_readings_stamp",
+    "gate_order"
+  ],
+  "edges": [
+    [
+      "cross_ledger",
+      "gate_order"
+    ],
+    [
+      "decay_window",
+      "gate_order"
+    ],
+    [
+      "evidence_rank",
+      "gate_order"
+    ],
+    [
+      "five_board",
+      "gate_order"
+    ],
+    [
+      "gate_support",
+      "gate_order"
+    ],
+    [
+      "leaderboard",
+      "five_board"
+    ],
+    [
+      "leaderboard",
+      "progress_board"
+    ],
+    [
+      "leaderboard",
+      "published_readings_stamp"
+    ],
+    [
+      "leaderboard",
+      "status"
+    ],
+    [
+      "onboarding_metrics",
+      "published_readings_stamp"
+    ],
+    [
+      "progress_board",
+      "published_readings_stamp"
+    ],
+    [
+      "proof_skeletons",
+      "gate_order"
+    ],
+    [
+      "published_readings_stamp",
+      "gate_order"
+    ],
+    [
+      "recognition",
+      "gate_order"
+    ],
+    [
+      "starters",
+      "gate_order"
+    ],
+    [
+      "status",
+      "published_readings_stamp"
+    ],
+    [
+      "tasks",
+      "cross_ledger"
+    ],
+    [
+      "tasks",
+      "decay_window"
+    ],
+    [
+      "tasks",
+      "evidence_rank"
+    ],
+    [
+      "tasks",
+      "gate_support"
+    ],
+    [
+      "tasks",
+      "leaderboard"
+    ],
+    [
+      "tasks",
+      "onboarding_metrics"
+    ],
+    [
+      "tasks",
+      "progress_board"
+    ],
+    [
+      "tasks",
+      "proof_skeletons"
+    ],
+    [
+      "tasks",
+      "published_readings_stamp"
+    ],
+    [
+      "tasks",
+      "recognition"
+    ],
+    [
+      "tasks",
+      "status"
+    ],
+    [
+      "tasks",
+      "work_orders"
+    ],
+    [
+      "work_orders",
+      "gate_order"
+    ],
+    [
+      "work_orders",
+      "starters"
+    ]
+  ],
+  "canonical_order": [
+    "tasks",
+    "decay_window",
+    "work_orders",
+    "starters",
+    "recognition",
+    "leaderboard",
+    "progress_board",
+    "onboarding_metrics",
+    "status",
+    "evidence_rank",
+    "five_board",
+    "cross_ledger",
+    "gate_support",
+    "proof_skeletons",
+    "published_readings_stamp",
+    "gate_order"
+  ],
+  "summary": {
+    "nodes": 16,
+    "edges": 30,
+    "overlap_pairs": 18,
+    "reverse_overlaps": 0,
+    "missing_dependencies": 0,
+    "duplicate_writers": 0,
+    "file_disjoint_pairs": 102,
+    "errors": 0
+  },
+  "overlaps": [
+    {
+      "writer": "leaderboard",
+      "reader": "five_board",
+      "paths": [
+        "data/leaderboard.json"
+      ]
+    },
+    {
+      "writer": "leaderboard",
+      "reader": "progress_board",
+      "paths": [
+        "data/leaderboard.json"
+      ]
+    },
+    {
+      "writer": "leaderboard",
+      "reader": "published_readings_stamp",
+      "paths": [
+        "data/leaderboard.json"
+      ]
+    },
+    {
+      "writer": "leaderboard",
+      "reader": "status",
+      "paths": [
+        "data/leaderboard.json"
+      ]
+    },
+    {
+      "writer": "onboarding_metrics",
+      "reader": "published_readings_stamp",
+      "paths": [
+        "data/onboarding-metrics.json"
+      ]
+    },
+    {
+      "writer": "progress_board",
+      "reader": "published_readings_stamp",
+      "paths": [
+        "data/progress-board.json"
+      ]
+    },
+    {
+      "writer": "status",
+      "reader": "published_readings_stamp",
+      "paths": [
+        "data/status.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "cross_ledger",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "decay_window",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "evidence_rank",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "leaderboard",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "onboarding_metrics",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "progress_board",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "published_readings_stamp",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "recognition",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "status",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "tasks",
+      "reader": "work_orders",
+      "paths": [
+        "tasks.json"
+      ]
+    },
+    {
+      "writer": "work_orders",
+      "reader": "starters",
+      "paths": [
+        "data/work-orders.json"
+      ]
+    }
+  ],
+  "reverse_overlaps": [],
+  "missing_dependencies": [],
+  "duplicate_writers": [],
+  "errors": [],
+  "checks": {
+    "acyclic": true,
+    "unique_writer": true,
+    "declared_order_is_topological": true,
+    "all_overlaps_have_dag_path": true,
+    "no_reverse_overlaps": true,
+    "pass": true
+  },
+  "pass": true
+}
