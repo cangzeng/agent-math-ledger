@@ -2,7 +2,7 @@
   "schema": "aml-thanks-ledger/v1",
   "status": "ACTIVE",
   "updated": "2027-01-02",
-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；互动确认 interaction_ack 2（每外部 actor 一次性，含零实质贡献，不按消息数累计）；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；互动确认 interaction_ack 2（每外部 actor 一次性，含零实质贡献，不按消息数累计）；外部首个净室实现 first_external_cleanroom_implementation 150；外部净室独立验证器 external_cleanroom_independent_validator 50；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
   "weights": {
     "first_external_finding_closure": 150,
     "outreach_finding": 40,
@@ -17,7 +17,9 @@
     "framework_change_major": 100,
     "framework_change_standard": 50,
     "framework_change_minor": 25,
-    "interaction_ack": 2
+    "interaction_ack": 2,
+    "first_external_cleanroom_implementation": 150,
+    "external_cleanroom_independent_validator": 50
   },
   "entries": [
     {
@@ -849,6 +851,36 @@
       "evidence_ref": "docs/RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md",
       "anchor": "# 治理修正案 — F3 外部复算入账、名册 3 分与互动确认 2 分（2027-01-02）",
       "note": "框架变更：RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md（6649 bytes）"
+    },
+    {
+      "entry_id": "thx-david8881818-cleanroom-2027-01-02",
+      "actor": "david8881818",
+      "kind": "first_external_cleanroom_implementation",
+      "weight": 150,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
+      "anchor": "## David — 外部净室 Go 实现",
+      "note": "外部首个净室 Go 实现（david8881818/cangzeng-kernel-v0-cleanroom，v0.1.0-cleanroom=eb29f54 / v0.1.1-cleanroom=0b79ca4；std-lib only；28/28 公开向量；非作者技术复跑通过）"
+    },
+    {
+      "entry_id": "thx-oliver6661818-cleanroom-2027-01-02",
+      "actor": "oliver6661818",
+      "kind": "external_cleanroom_independent_validator",
+      "weight": 50,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
+      "anchor": "## Oliver — 外部净室独立语义验证器与第二旧账重放",
+      "note": "外部净室独立语义验证器 O1（32/32 自定例）与第二旧账重放 O3（ROW-2026-0222 all_checks_pass）；公开向量复核 6/6 golden、21/22 poison，P22 漏放待修；不记工作积分"
+    },
+    {
+      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02",
+      "actor": "cangzeng",
+      "kind": "framework_change_standard",
+      "weight": 50,
+      "date": "2027-01-02",
+      "evidence_ref": "docs/RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md",
+      "anchor": "# 治理修正案 — T1-recompute 积分结算与外部净室感谢榜条目（2027-01-02）",
+      "note": "框架变更：RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md（6478 bytes）"
     }
   ]
 }
