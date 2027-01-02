@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0557",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-06: Discount beta > 1 or time-varying beta = 1 (V F5a)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷指出 β>1 或时变 β_t=1 使压缩论证失效，并把加权范数或有限时域截断列为强制对象。在这些情形下，能否用加权范数或有限时域截断恢复 Snell 最优性、阈值界与有限停止？还是存在参数序列使值函数发散/无不动点或有限时域近似失败？",
+    "statement_en": "Post-Bayesian V records that β>1 or time-varying β_t=1 makes contraction fail, with a weighted norm or finite-horizon truncation as forced objects. Can a weighted norm or finite-horizon truncation recover Snell optimality, a threshold bound and finite stopping in these regimes, or is there a parameter sequence with a divergent value sequence/no fixed point or failed finite-horizon approximation?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Time-varying discounting with β > 1\"",
+    "source_quote": "Time-varying discounting with β > 1",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Time-varying discounting with β > 1\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-06"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷指出 β>1 或时变 β_t=1 使压缩论证失效，并把加权范数或有限时域截断列为强制对象。在这些情形下，能否用加权范数或有限时域截断恢复 Snell 最优性、阈值界与有限停止？还是存在参数序列使值函数发散/无不动点或有限时域近似失败？",
+    "statement_en": "Post-Bayesian V records that β>1 or time-varying β_t=1 makes contraction fail, with a weighted norm or finite-horizon truncation as forced objects. Can a weighted norm or finite-horizon truncation recover Snell optimality, a threshold bound and finite stopping in these regimes, or is there a parameter sequence with a divergent value sequence/no fixed point or failed finite-horizon approximation?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A weighted-norm or finite-horizon-truncation theorem with explicit conditions, or an explicit parameter sequence where contraction, fixed-point existence or finite-stopping fails.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Time-varying discounting with β > 1\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-06 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-06: prove or refute a weighted-norm/finite-horizon threshold theorem for β>1 or time-varying β=1 (V F5a).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem using an explicit weighted norm or finite-horizon truncation that proves Snell optimality, a threshold bound and finite stopping for β>1 or time-varying β_t=1 under named boundedness conditions; or (ii) an explicit parameter sequence and odds/stopping model whose value sequence diverges, lacks a fixed point, or whose finite-horizon approximations fail to converge, with proof. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "4bc67876dfc424e41b7c4b8d200a920c78cbf40467f2b6fd42f634de7819012f",
+      "material_debt": true,
+      "missing": [
+        "no weighted-norm/finite-horizon proof and no divergence counterexample for V F5a."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Time-varying discounting with β > 1",
+          "sha256": "ec24dc8faa746b1669c7203ec6ad8e4b021e450f284795293a6c53e93e26a638"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-06 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no weighted-norm/finite-horizon proof and no divergence counterexample for V F5a.)"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0555",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-04: Online adaptive stopping as a control game (V F4b)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷把在线自适应策略列为开放边界，强制对象是一个控制博弈与遗憾界。若策略可依据已观察历史在线调整，单阈值 Snell 规则能否在合适的控制博弈中保留？自适应策略相对最佳阈值策略的遗憾界能否得到证明？还是存在自适应策略问题使最优策略非阈值型或相对固定阈值策略的遗憾无界？",
+    "statement_en": "Post-Bayesian V lists online adaptive strategies as an open boundary, with a control game and a regret bound as forced objects. If a policy may adapt online to observed history, does a single-threshold Snell rule survive in a suitable control game, and what regret bound separates adaptive policies from the best fixed threshold policy? Or is there an adaptive stopping problem with a non-threshold optimum or unbounded regret?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Online adaptive strategies require a control game and a\"",
+    "source_quote": "Online adaptive strategies require a control game and a",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Online adaptive strategies require a control game and a\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-04"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷把在线自适应策略列为开放边界，强制对象是一个控制博弈与遗憾界。若策略可依据已观察历史在线调整，单阈值 Snell 规则能否在合适的控制博弈中保留？自适应策略相对最佳阈值策略的遗憾界能否得到证明？还是存在自适应策略问题使最优策略非阈值型或相对固定阈值策略的遗憾无界？",
+    "statement_en": "Post-Bayesian V lists online adaptive strategies as an open boundary, with a control game and a regret bound as forced objects. If a policy may adapt online to observed history, does a single-threshold Snell rule survive in a suitable control game, and what regret bound separates adaptive policies from the best fixed threshold policy? Or is there an adaptive stopping problem with a non-threshold optimum or unbounded regret?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A control-game formulation with a proved threshold policy and regret bound, or an explicit adaptive stopping problem with a non-threshold optimum or unbounded regret.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"Online adaptive strategies require a control game and a\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-04 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-04: formulate and prove or refute a threshold/regret theorem for online adaptive stopping (V F4b).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) an explicit online control-game formulation and a theorem that a single-threshold policy is optimal (or attains a stated regret bound against the best threshold policy) under named assumptions; or (ii) an explicit online adaptive stopping instance whose optimal policy is not single-threshold, or whose regret against the best fixed threshold policy is unbounded, with proof. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "b41cc264b5d079381762f734ed7798d03f3764a06ce1854177f37eb7f5dd79bb",
+      "material_debt": true,
+      "missing": [
+        "no control-game/regret theorem and no adaptive counterexample for V F4b."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "Online adaptive strategies require a control game and a",
+          "sha256": "a1e34a544173b9b55f9f5e28912f552a29c1407e71c3268c1fa78e67a11642cb"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-04 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no control-game/regret theorem and no adaptive counterexample for V F4b.)"
+    }
+  ]
+}

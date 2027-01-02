@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0554",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-03: History-dependent or random stopping parameters (V F4a)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷在确定性时变参数下证明了停止阈值保持单区间、Snell 最优性与有限停止；对依赖历史或随机的停止参数，V 要求把状态扩张到路径信息域或隐藏状态。该扩张能否保持单区间阈值与 Snell 最优性并可证明有限停止？还是存在历史依赖/随机参数使继续域分裂为多个区间或阈值最优性失败？",
+    "statement_en": "Post-Bayesian V proves the single-interval threshold, Snell optimality and finite stopping for deterministic time-varying stopping parameters. For history-dependent or random stopping parameters the source requires enlarging the state to a path filtration or hidden state. Does the enlarged-state problem preserve a single threshold interval and Snell optimality with finite stopping, or is there a history-dependent/random parameter stopping problem whose continuation region splits or whose threshold rule fails?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"History-dependent or random stopping parameters\"",
+    "source_quote": "History-dependent or random stopping parameters",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"History-dependent or random stopping parameters\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-03"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷在确定性时变参数下证明了停止阈值保持单区间、Snell 最优性与有限停止；对依赖历史或随机的停止参数，V 要求把状态扩张到路径信息域或隐藏状态。该扩张能否保持单区间阈值与 Snell 最优性并可证明有限停止？还是存在历史依赖/随机参数使继续域分裂为多个区间或阈值最优性失败？",
+    "statement_en": "Post-Bayesian V proves the single-interval threshold, Snell optimality and finite stopping for deterministic time-varying stopping parameters. For history-dependent or random stopping parameters the source requires enlarging the state to a path filtration or hidden state. Does the enlarged-state problem preserve a single threshold interval and Snell optimality with finite stopping, or is there a history-dependent/random parameter stopping problem whose continuation region splits or whose threshold rule fails?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A proof for an explicit enlarged Markov state/filtration model, or an explicit history-dependent or random stopping problem whose continuation region is disconnected or whose single-threshold Snell rule fails.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"History-dependent or random stopping parameters\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-03 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-03: prove or refute the single-interval/Snell threshold conclusion for history-dependent or random stopping parameters (V F4a).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem in which the state is explicitly enlarged to a path filtration or hidden Markov state, proving a single interval threshold, Snell optimality and finite stopping under stated integrability/regularity conditions; or (ii) an explicit history-dependent or random stopping model with computed posterior odds showing a disconnected continuation region or failure of the single-threshold Snell rule. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "6e5c992c400dc4719661c6389aa42e658b9741d6f862f87895dd48162deffb47",
+      "material_debt": true,
+      "missing": [
+        "no enlarged-state proof and no explicit disconnected-continuation-region counterexample for V F4a."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "History-dependent or random stopping parameters",
+          "sha256": "40dcbfcd9bc1042aa913d0cc05e6d1bdf205cb1e593d77eac992ef1baef5a183"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-03 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no enlarged-state proof and no explicit disconnected-continuation-region counterexample for V F4a.)"
+    }
+  ]
+}
