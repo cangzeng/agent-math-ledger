@@ -46,8 +46,8 @@
     {
       "actual_sha256": "9d1d619dcce0056ecfd5e72084eb918beb5da18e10b5d7a4bb2a10b2a02f1b27",
       "exists": true,
-      "expected_sha256": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
-      "match": false,
+      "expected_sha256": "9d1d619dcce0056ecfd5e72084eb918beb5da18e10b5d7a4bb2a10b2a02f1b27",
+      "match": true,
       "path": "data/decay-classes.json"
     },
     {
@@ -67,8 +67,8 @@
     {
       "actual_sha256": "51b79ff7dcee4ce43625b20cde3da32d018da4304c632900cdc64e8f26064909",
       "exists": true,
-      "expected_sha256": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c",
-      "match": false,
+      "expected_sha256": "51b79ff7dcee4ce43625b20cde3da32d018da4304c632900cdc64e8f26064909",
+      "match": true,
       "path": "data/leaderboard.json"
     },
     {
@@ -182,11 +182,11 @@
       ],
       "note": "work orders include sibling-register and placeholder orders; only dangling refs are obstructions",
       "null_task_order_ids": [
-        "WO-488",
+        "WO-486",
         "E-quantum-SLH-1"
       ],
       "null_task_orders": 2,
-      "sibling_register_orders": 18,
+      "sibling_register_orders": 16,
       "sibling_register_sample": [
         {
           "order_id": "WO-002",
@@ -210,26 +210,26 @@
         },
         {
           "order_id": "WO-007",
-          "task_id": "PHY-0063/measure"
-        },
-        {
-          "order_id": "WO-008",
-          "task_id": "PHY-0064/measure"
-        },
-        {
-          "order_id": "WO-009",
           "task_id": "PHY-0065/measure"
         },
         {
-          "order_id": "WO-010",
+          "order_id": "WO-008",
           "task_id": "PHY-0066/measure"
         },
         {
-          "order_id": "WO-011",
+          "order_id": "WO-009",
           "task_id": "PHY-0067/measure"
+        },
+        {
+          "order_id": "WO-010",
+          "task_id": "PHY-0068/measure"
+        },
+        {
+          "order_id": "WO-011",
+          "task_id": "PHY-0069/measure"
         }
       ],
-      "work_orders_total": 489
+      "work_orders_total": 487
     },
     {
       "id": "starter_to_task_join",
@@ -241,40 +241,23 @@
         "PHY-0054/measure",
         "PHY-0055/measure",
         "PHY-0062/measure",
-        "PHY-0063/measure",
-        "PHY-0064/measure",
         "PHY-0065/measure",
         "PHY-0066/measure",
-        "PHY-0067/measure"
+        "PHY-0067/measure",
+        "PHY-0068/measure",
+        "PHY-0069/measure"
       ],
-      "starter_task_ids": 434,
-      "starter_task_ids_not_in_tasks": 18
+      "starter_task_ids": 432,
+      "starter_task_ids_not_in_tasks": 16
     }
   ],
-  "obstructions": [
-    {
-      "code": "FIVE_BOARD_SOURCE_HASH_MISMATCH",
-      "detail": {
-        "actual": "9d1d619dcce0056ecfd5e72084eb918beb5da18e10b5d7a4bb2a10b2a02f1b27",
-        "expected": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
-        "path": "data/decay-classes.json"
-      }
-    },
-    {
-      "code": "FIVE_BOARD_SOURCE_HASH_MISMATCH",
-      "detail": {
-        "actual": "51b79ff7dcee4ce43625b20cde3da32d018da4304c632900cdc64e8f26064909",
-        "expected": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c",
-        "path": "data/leaderboard.json"
-      }
-    }
-  ],
+  "obstructions": [],
   "schema": "aml-cross-ledger-obstruction/v1",
   "sources": {
-    "data/five-board-recognition.json": "e0b914e6deb4c6a4249c66dd139b7a0b73cb4ae8280bf663b290658ae2dca68e",
+    "data/five-board-recognition.json": "b5a8e2fdc1dc8510ec78c9d3ddf5f838b3af9e99a4d913562d3faeb5e7678245",
     "data/t2-actions.json": "c1dcabb02927f69399543b0203e9caa8b4db396207dbb45ed417f317d9213a20",
-    "data/work-order-starters.json": "b362148bdb90ae87eab00f0620ec3857c3afc463f984d1cd2616815a55ea2ed2",
-    "data/work-orders.json": "1bb233ed969dad822f90a268b20646083edb97576dc5b6bceeb0de87e62816ff",
+    "data/work-order-starters.json": "038f542023ab87b36d26a90460fe2e2f8f9c7efd9ab11a0208297ee6b8d706d7",
+    "data/work-orders.json": "9a57804b22c8cfb10c4c58490a7e440352dc0fa392eca0923fd6d76e386901ee",
     "feed/falsification.json": "c0b4ccf238929e1de3e68e845c73a2c511c5713a0fa1b2a1d177a9e156a605f8",
     "feed/index.json": "53625eb0672802c921cbbe8d625616eafc901f6342492102d365178dd0c990db",
     "feed/math.json": "138d9a55d57c8c42350040aa7ca0e7ecb88cbda4ceb9d5b652eb234e26230b14",
@@ -286,20 +269,20 @@
     "dangling_work_order_refs": 0,
     "duplicate_layers_checked": 7,
     "feed_index_registers_checked": 3,
-    "five_board_hash_mismatches": 2,
+    "five_board_hash_mismatches": 0,
     "five_board_sources_checked": 12,
     "invariant_checks": 8,
     "math_feed_cards": 545,
     "math_tasks": 549,
-    "obstructions": 2,
+    "obstructions": 0,
     "starter_ref_errors": 0,
-    "starters": 492,
-    "work_orders": 489
+    "starters": 490,
+    "work_orders": 487
   },
   "work_orders_without_starter": [
     {
       "kind": "C-ratify-queue",
-      "order_id": "WO-488",
+      "order_id": "WO-486",
       "task_id": null
     },
     {
