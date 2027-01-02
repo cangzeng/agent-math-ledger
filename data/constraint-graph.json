@@ -1,0 +1,117 @@
+{
+  "schema": "aml-constraint-graph/v1",
+  "what_this_is": "Machine-readable top-level governance constraint graph for Art. 15 and Art. 19 receipts. Receipt fields compliance_vector, potential_drop, and merge_split_budget are checked against this graph by tools/governance_diff_check.py via tools/constraint_graph_audit.py.",
+  "applies_to": "every new governance receipt in the checked diff; historical receipts are not rescanned",
+  "constitutional": {
+    "priority_order": [
+      "ART15_NO_ATTENTION_ORGAN",
+      "ART19_1_ENCODING_NOT_AUDIT",
+      "ART19_2_SINGLE_LOGIC_NOT_COMPLETE",
+      "ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT"
+    ],
+    "nodes": [
+      {
+        "id": "ART15_NO_ATTENTION_ORGAN",
+        "article": "Art. 15",
+        "priority": 1,
+        "rule": "no attention feed, recommendation engine, trending/hot list, engagement metric, or notification-bait mechanic in any layer",
+        "forbidden_classes": [
+          "attention_feed",
+          "recommendation_engine",
+          "trending_list",
+          "engagement_metrics",
+          "notification_bait"
+        ]
+      },
+      {
+        "id": "ART19_1_ENCODING_NOT_AUDIT",
+        "article": "Art. 19.1",
+        "priority": 2,
+        "rule": "encoding expressibility does not imply audit reliability; encoding fidelity is a registration object"
+      },
+      {
+        "id": "ART19_2_SINGLE_LOGIC_NOT_COMPLETE",
+        "article": "Art. 19.2",
+        "priority": 3,
+        "rule": "single-logic completeness claims are forbidden; single-backend reports must display the projection disclaimer"
+      },
+      {
+        "id": "ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT",
+        "article": "Art. 19.3",
+        "priority": 4,
+        "rule": "a principled boundary cannot be treated as a temporary engineering limit in REGISTER moves"
+      }
+    ]
+  },
+  "statutory": {
+    "nodes": [
+      {
+        "id": "POTENTIAL_DESCENT",
+        "article": "Art. 19 / T1",
+        "rule": "phi_after <= phi_before - min_delta",
+        "potential_kind": "nonnegative_integer",
+        "min_delta": 1,
+        "termination_bound": "phi_before - phi_after steps"
+      }
+    ]
+  },
+  "executive": {
+    "nodes": [
+      {
+        "id": "MERGE_SPLIT_BUDGET",
+        "article": "Art. 15 / T8",
+        "rule": "accepted_merges + accepted_splits <= floor(f0 / delta_energy)",
+        "formula": "accepted_merges + accepted_splits <= floor(f0 / delta_energy)"
+      }
+    ]
+  },
+  "binding_edges": [
+    {
+      "from": "ART15_NO_ATTENTION_ORGAN",
+      "to": "POTENTIAL_DESCENT",
+      "kind": "binds"
+    },
+    {
+      "from": "ART19_1_ENCODING_NOT_AUDIT",
+      "to": "POTENTIAL_DESCENT",
+      "kind": "binds"
+    },
+    {
+      "from": "ART19_2_SINGLE_LOGIC_NOT_COMPLETE",
+      "to": "POTENTIAL_DESCENT",
+      "kind": "binds"
+    },
+    {
+      "from": "ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT",
+      "to": "POTENTIAL_DESCENT",
+      "kind": "binds"
+    },
+    {
+      "from": "POTENTIAL_DESCENT",
+      "to": "MERGE_SPLIT_BUDGET",
+      "kind": "binds"
+    }
+  ],
+  "audit_edges": [
+    {
+      "from": "MERGE_SPLIT_BUDGET",
+      "to": "ART15_NO_ATTENTION_ORGAN",
+      "kind": "audit"
+    },
+    {
+      "from": "MERGE_SPLIT_BUDGET",
+      "to": "ART19_1_ENCODING_NOT_AUDIT",
+      "kind": "audit"
+    },
+    {
+      "from": "MERGE_SPLIT_BUDGET",
+      "to": "ART19_2_SINGLE_LOGIC_NOT_COMPLETE",
+      "kind": "audit"
+    },
+    {
+      "from": "MERGE_SPLIT_BUDGET",
+      "to": "ART19_3_BOUNDARY_NOT_ENGINEERING_LIMIT",
+      "kind": "audit"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "schema": "aml-front-door-status/v2",
- "generated_at": "2027-01-02T17:46:51+08:00",
+ "generated_at": "2027-01-02T18:19:26+08:00",
  "what": "A public register of mathematical claims. A machine-checkable certificate is the only thing that changes a row's state; refutation is priced the same as a proof; prose changes nothing.",
  "case_law": {
   "count": 9,
@@ -28,8 +28,8 @@
  "ci": {
   "backend_gate_named_steps": 63,
   "backend_gate_run_blocks": 63,
-  "all_workflows_named_steps": 124,
-  "all_workflows_run_blocks": 113,
+  "all_workflows_named_steps": 125,
+  "all_workflows_run_blocks": 114,
   "definition": "named_steps = '- name:' items (includes informational steps and selftests; not every step is an adversarial gate). run_blocks = 'run:' keys.",
   "per_file": {
    "auto-merge-receipts.yml": {
@@ -41,8 +41,8 @@
     "run_blocks": 63
    },
    "cangzeng-diagnostics.yml": {
-    "named_steps": 7,
-    "run_blocks": 7
+    "named_steps": 8,
+    "run_blocks": 8
    },
    "channel-audit-check.yml": {
     "named_steps": 4,
@@ -122,6 +122,8 @@
    "aml-collusion-audit-report/v1": 1,
    "aml-collusion-audit/v1": 4,
    "aml-constitution-text/v1": 1,
+   "aml-constraint-graph-audit/v1": 1,
+   "aml-constraint-graph/v1": 1,
    "aml-consumption-receipt/v1": 3,
    "aml-contribution-recognition/v1": 4,
    "aml-coverage-cover/v1": 2,
@@ -250,5 +252,5 @@
   "rejections": "public, zero penalty, priced like a pass"
  },
  "honesty": "Every field names its source. Absent means absent. Rates below 10 events read UNMEASURED.",
- "canonical_sha256": "2a40d775446443f56dbcbf421e9044a66fdc736a1c7637155cb28996d57b041d"
+ "canonical_sha256": "9aed16908599a3e74c1bd80436436b1fbca41e64a74adeb1cd0019b4aa7cb0dc"
 }

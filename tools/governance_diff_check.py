@@ -22,6 +22,21 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import split_merge_audit
+import constraint_graph_audit as cga
+
+CONSTRAINT_GRAPH_PATH = "data/constraint-graph.json"
+CONSTRAINT_AUDIT_PATH = "data/constraint-graph-audit.json"
+
+
+def valid_receipt_constraints():
+    """Canonical machine readings for a receipt whose change preserves all dimensions."""
+    dims = cga.default_graph_doc()["constitutional"]["priority_order"]
+    return {
+        "compliance_vector": {d: {"before": 1, "after": 1} for d in dims},
+        "potential_drop": {"phi_before": 2, "phi_after": 1, "delta": 1},
+        "merge_split_budget": {"f0": 2, "delta_energy": 1,
+                               "accepted_merges": 0, "accepted_splits": 0},
+    }
 
 GOVERNANCE_PATHS = (
     "docs/CHANNEL-CONSTITUTION.md",
@@ -63,6 +78,9 @@ GOVERNANCE_PATHS = (
     "data/registrar-actions.jsonl",
     "data/registrar-actions.head.json",
     "data/registrar-actions.anchor-set.json",
+    "data/constraint-graph.json",
+    "data/constraint-graph-audit.json",
+    "tools/constraint_graph_audit.py",
     "registry/backend-scope.json",
     "registry/gate-baseline.json",
 )
@@ -280,6 +298,7 @@ def validate_bundle(root, receipt_path, doc, changed, base, receipt_text=""):
             except Exception as exc:  # noqa: BLE001
                 errs.append("receipt: split_merge_declaration invalid: %s" % exc)
     errs.extend(validate_lane(doc, root, changed, receipt_text))
+    errs.extend(cga.validate_receipt_constraints(root, doc))
     return errs, notes
 
 
@@ -351,7 +370,7 @@ def selftest():
                                 bad_hash=False, bad_parent=False, omit_cover=False,
                                 target_path="docs/GOVERNANCE-DIFF-POLICY.md", declaration=None,
                                 omit_lane=False, lane="STRUCTURAL", lane_evidence=None,
-                                known_exceptions=None, extra_text=""):
+                                known_exceptions=None, extra_text="", constraint_mode="valid"):
         root = Path(td)
         base = git(td, "rev-parse", "HEAD").strip()
         target = root / target_path
@@ -397,6 +416,17 @@ def selftest():
                             "structural_operator": "selftest fixture structural operator"}
                 receipt["lane_evidence"] = lane_evidence
                 receipt["known_exceptions"] = list(known_exceptions or [])
+            c = valid_receipt_constraints()
+            if constraint_mode == "missing":
+                del c["compliance_vector"]
+            elif constraint_mode == "vector":
+                c["compliance_vector"]["ART19_1_ENCODING_NOT_AUDIT"]["after"] = 0
+            elif constraint_mode == "budget":
+                c["merge_split_budget"] = {"f0": 1, "delta_energy": 1,
+                                           "accepted_merges": 2, "accepted_splits": 0}
+            elif constraint_mode == "potential":
+                c["potential_drop"] = {"phi_before": 1, "phi_after": 1, "delta": 0}
+            receipt.update(c)
             if declaration is not None:
                 receipt["split_merge_declaration"] = declaration
             text = ("# test amendment\n\n" + RECEIPT_BEGIN + "\n```json\n"
@@ -413,6 +443,9 @@ def selftest():
         (root / "docs" / "GOVERNANCE-DIFF-POLICY.md").write_text("policy v1\n", encoding="utf-8")
         (root / "docs" / "OUTSIDER-GUIDE.md").write_text("guide v1\n", encoding="utf-8")
         (root / "rows" / "ROW-X.json").write_text('{"x": 1}\n', encoding="utf-8")
+        (root / "data").mkdir(exist_ok=True)
+        (root / "data" / "constraint-graph.json").write_text(
+            json.dumps(cga.default_graph_doc(), indent=2) + "\n", encoding="utf-8")
         return commit_all(td, "base")
 
     # 1. valid three-piece bundle passes.
@@ -438,6 +471,7 @@ def selftest():
                 "structural_operator": "selftest fixture operator"},
             "known_exceptions": [],
         }
+        receipt.update(valid_receipt_constraints())
         (root / "docs" / "RULEBOOK-AMENDMENT-TEST.md").write_text(
             RECEIPT_BEGIN + "\n```json\n" + json.dumps(receipt) + "\n```\n" + RECEIPT_END + "\n", encoding="utf-8")
         commit_all(td, "valid")
@@ -609,6 +643,19 @@ def selftest():
             td, known_exceptions=[{"path": "*", "locator": "all", "reason": "blanket"}])
         errs, _ = check_repo(td, base)
         check_case("blanket known exception rejected", bool(errs))
+
+    # 18. constraint graph fields on receipts (Art. 15/19).
+    for mode, name in (
+        ("missing", "receipt missing compliance_vector rejected"),
+        ("vector", "receipt compliance_vector coordinate decrease rejected"),
+        ("budget", "receipt merge_split_budget exceed rejected"),
+        ("potential", "receipt zero potential drop rejected"),
+    ):
+        with tempfile.TemporaryDirectory() as td:
+            setup_base(td)
+            base, _ = build_governance_change(td, constraint_mode=mode)
+            errs, _ = check_repo(td, base)
+            check_case(name, bool(errs))
 
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases:

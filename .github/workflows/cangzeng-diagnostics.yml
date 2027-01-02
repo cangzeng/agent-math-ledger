@@ -11,7 +11,10 @@ on:
       - 'tools/finite_decision_table_check.py'
       - 'tools/proof_skeleton_audit.py'
       - 'tools/gate_order_audit.py'
+      - 'tools/constraint_graph_audit.py'
       - 'tools/rebuild_derived.py'
+      - 'data/constraint-graph.json'
+      - 'data/constraint-graph-audit.json'
       - 'data/proof-skeleton-registry.json'
       - 'data/proof-skeleton-audit.json'
       - 'data/gate-order-audit.json'
@@ -41,7 +44,10 @@ on:
       - 'tools/finite_decision_table_check.py'
       - 'tools/proof_skeleton_audit.py'
       - 'tools/gate_order_audit.py'
+      - 'tools/constraint_graph_audit.py'
       - 'tools/rebuild_derived.py'
+      - 'data/constraint-graph.json'
+      - 'data/constraint-graph-audit.json'
       - 'data/proof-skeleton-registry.json'
       - 'data/proof-skeleton-audit.json'
       - 'data/gate-order-audit.json'
@@ -106,6 +112,12 @@ jobs:
           python tools/proof_skeleton_audit.py --selftest
           python -O tools/proof_skeleton_audit.py --selftest
           python tools/proof_skeleton_audit.py --root . --check
+
+      - name: Constraint graph and receipt readings (read-only)
+        run: |
+          python tools/constraint_graph_audit.py --selftest
+          python -O tools/constraint_graph_audit.py --selftest
+          python tools/constraint_graph_audit.py --root . --check
 
       - name: Rebuild DAG order audit (read-only)
         run: |
