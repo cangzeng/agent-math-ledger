@@ -12,13 +12,13 @@ python tools/work_orders.py .            # regenerates WORK-ORDERS.md from tasks
 python tools/provenance_selftest.py .    # the gate that will judge your PR
 ```
 
-Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 489 orders, cheapest first,
-each with what proves it done and what is forbidden. Of the 489, 202 are external:
+Then open `EXTERNAL-AGENT-START.md` and `WORK-ORDERS.md`: 487 orders, cheapest first,
+each with what proves it done and what is forbidden. Of the 487, 202 are external:
 51 `E-external-S1` and 151 `E-external-S2`, kept apart on purpose so one order cannot
 pay both stages. The DeepMind batch (`EXT-FC-*`, 100 cards) is S2-only: the statement
-is supplied upstream and pinned verbatim, so only the proof is an order. 47
+is supplied upstream and pinned verbatim, so only the proof is an order. 45
 `R-runnable` orders cover runnable math and physics cards. **T2 cards are not in this
-489-order list.** They have 28 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
+487-order list.** They have 28 separate action cards in [`T2-ACTIONS.md`](T2-ACTIONS.md),
 synced from `data/t2-credit-ledger.json`: 4 open, 22 fulfilled, 2 withdrawn
 (original lanes: 9 data bounties, 5 definition RFPs, 2 definition competitions,
 12 research-definition drafts), plus the 0209 split entry. A T2 action accepts

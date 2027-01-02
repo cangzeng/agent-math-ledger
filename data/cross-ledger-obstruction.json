@@ -7,9 +7,9 @@
   "derived_only": true,
   "feed_index_checks": [
     {
-      "actual_cards": 535,
+      "actual_cards": 545,
       "counts_match": true,
-      "declared_cards": 535,
+      "declared_cards": 545,
       "register": "math",
       "states_match": true
     },
@@ -21,9 +21,9 @@
       "states_match": true
     },
     {
-      "actual_cards": 35,
+      "actual_cards": 37,
       "counts_match": true,
-      "declared_cards": 35,
+      "declared_cards": 37,
       "register": "falsification",
       "states_match": true
     }
@@ -44,10 +44,10 @@
       "path": "data/capability-decay.json"
     },
     {
-      "actual_sha256": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
+      "actual_sha256": "9d1d619dcce0056ecfd5e72084eb918beb5da18e10b5d7a4bb2a10b2a02f1b27",
       "exists": true,
       "expected_sha256": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
-      "match": true,
+      "match": false,
       "path": "data/decay-classes.json"
     },
     {
@@ -65,10 +65,10 @@
       "path": "data/keys-registry.json"
     },
     {
-      "actual_sha256": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c",
+      "actual_sha256": "51b79ff7dcee4ce43625b20cde3da32d018da4304c632900cdc64e8f26064909",
       "exists": true,
       "expected_sha256": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c",
-      "match": true,
+      "match": false,
       "path": "data/leaderboard.json"
     },
     {
@@ -116,7 +116,7 @@
   ],
   "joint_gaps": [
     {
-      "feed_math_total": 535,
+      "feed_math_total": 545,
       "feed_not_in_tasks_by_state": {
         "CLOSED": 23,
         "MATERIAL_DEBT": 124
@@ -135,7 +135,7 @@
         "ROW-2026-0174/prose"
       ],
       "id": "tasks_vs_math_feed_card_ids",
-      "intersection": 388,
+      "intersection": 398,
       "kind": "projection_non_identity",
       "note": "feed and tasks are independently derived; counts are reported, not treated as a gate failure",
       "tasks_not_in_feed_by_state": {
@@ -156,13 +156,13 @@
         "EXT-FC-0009",
         "EXT-FC-0010"
       ],
-      "tasks_total": 539
+      "tasks_total": 549
     },
     {
       "id": "tasks_vs_work_orders",
       "kind": "projection_non_identity",
-      "math_task_orders": 459,
-      "math_tasks_total": 539,
+      "math_task_orders": 469,
+      "math_tasks_total": 549,
       "math_tasks_without_work_order_by_state": {
         "SUSPENDED": 137,
         "VERIFIED": 1
@@ -182,7 +182,7 @@
       ],
       "note": "work orders include sibling-register and placeholder orders; only dangling refs are obstructions",
       "null_task_order_ids": [
-        "WO-478",
+        "WO-488",
         "E-quantum-SLH-1"
       ],
       "null_task_orders": 2,
@@ -229,7 +229,7 @@
           "task_id": "PHY-0067/measure"
         }
       ],
-      "work_orders_total": 479
+      "work_orders_total": 489
     },
     {
       "id": "starter_to_task_join",
@@ -247,42 +247,59 @@
         "PHY-0066/measure",
         "PHY-0067/measure"
       ],
-      "starter_task_ids": 424,
+      "starter_task_ids": 434,
       "starter_task_ids_not_in_tasks": 18
     }
   ],
-  "obstructions": [],
+  "obstructions": [
+    {
+      "code": "FIVE_BOARD_SOURCE_HASH_MISMATCH",
+      "detail": {
+        "actual": "9d1d619dcce0056ecfd5e72084eb918beb5da18e10b5d7a4bb2a10b2a02f1b27",
+        "expected": "308d12d6c17fa74b3cde7198f6d5a16bb4b08defcc1681c38fdeabbe3810e85b",
+        "path": "data/decay-classes.json"
+      }
+    },
+    {
+      "code": "FIVE_BOARD_SOURCE_HASH_MISMATCH",
+      "detail": {
+        "actual": "51b79ff7dcee4ce43625b20cde3da32d018da4304c632900cdc64e8f26064909",
+        "expected": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c",
+        "path": "data/leaderboard.json"
+      }
+    }
+  ],
   "schema": "aml-cross-ledger-obstruction/v1",
   "sources": {
     "data/five-board-recognition.json": "e0b914e6deb4c6a4249c66dd139b7a0b73cb4ae8280bf663b290658ae2dca68e",
     "data/t2-actions.json": "c1dcabb02927f69399543b0203e9caa8b4db396207dbb45ed417f317d9213a20",
-    "data/work-order-starters.json": "ac7efd2558cf338e2bb376927eb696088a42fb8c3e0155c3c921dcc7faadf1da",
-    "data/work-orders.json": "ab69ba7da35f81c0bcb3e36f7ed9f84e0a1c839471b7e93ea3859d4180919613",
-    "feed/falsification.json": "7e50ad1e14b52705f2afc385ed862e08e7a477764756d9d2ac3df3eb6f6502d3",
-    "feed/index.json": "94b2683b35e2bf54c57f64e89b8a97adda1d36ac1485e67a969256189d543bbe",
-    "feed/math.json": "b0ae1b8e7fd575f0c60da10a96ab0a39523a4707e6b9494673079c0365f3a7e7",
-    "feed/physics.json": "fa6808bc30861458eee363477eccb359a425f2f1078be5ecdab951f94379e52e",
-    "tasks.json": "0c151c589cb8c6fa6b6ece76c94d5cabfb2add57e83b0e45d9a8fb6e68e2660e"
+    "data/work-order-starters.json": "b362148bdb90ae87eab00f0620ec3857c3afc463f984d1cd2616815a55ea2ed2",
+    "data/work-orders.json": "1bb233ed969dad822f90a268b20646083edb97576dc5b6bceeb0de87e62816ff",
+    "feed/falsification.json": "c0b4ccf238929e1de3e68e845c73a2c511c5713a0fa1b2a1d177a9e156a605f8",
+    "feed/index.json": "53625eb0672802c921cbbe8d625616eafc901f6342492102d365178dd0c990db",
+    "feed/math.json": "138d9a55d57c8c42350040aa7ca0e7ecb88cbda4ceb9d5b652eb234e26230b14",
+    "feed/physics.json": "1f961de918003a833af1eeb35ba20e886b75e6e6f41f6f9dd983f26405b67a9f",
+    "tasks.json": "4b21c02fd34ba01ba845b33c89b2b804fda007c9c9e97b440f40146d0b2c0f60"
   },
   "starter_reference_errors": [],
   "summary": {
     "dangling_work_order_refs": 0,
     "duplicate_layers_checked": 7,
     "feed_index_registers_checked": 3,
-    "five_board_hash_mismatches": 0,
+    "five_board_hash_mismatches": 2,
     "five_board_sources_checked": 12,
     "invariant_checks": 8,
-    "math_feed_cards": 535,
-    "math_tasks": 539,
-    "obstructions": 0,
+    "math_feed_cards": 545,
+    "math_tasks": 549,
+    "obstructions": 2,
     "starter_ref_errors": 0,
-    "starters": 482,
-    "work_orders": 479
+    "starters": 492,
+    "work_orders": 489
   },
   "work_orders_without_starter": [
     {
       "kind": "C-ratify-queue",
-      "order_id": "WO-478",
+      "order_id": "WO-488",
       "task_id": null
     },
     {
