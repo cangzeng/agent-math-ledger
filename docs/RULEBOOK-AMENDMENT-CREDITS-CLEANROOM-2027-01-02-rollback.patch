@@ -1,0 +1,643 @@
+diff --git a/FIVE-BOARD-RECOGNITION.md b/FIVE-BOARD-RECOGNITION.md
+index 4e6c911..659a19f 100644
+--- a/FIVE-BOARD-RECOGNITION.md
++++ b/FIVE-BOARD-RECOGNITION.md
+@@ -43,8 +43,8 @@
+ | 证明榜 | 是 | data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 | 6 | 654.00 |
+ | 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+ | 名册榜 | 是 | 每个注册 actor 3 分；不参与能力衰减 | 8 | 24.00 |
+-| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 17 | 3092.00 |
+-| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 318.00 |
++| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 | 17 | 3342.00 |
++| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 350.00 |
+ 
+ ## 名册榜（每个注册 3 分）
+ 
+@@ -98,21 +98,21 @@
+ 
+ | 排名 | actor | 条目数 | 得分 |
+ |---:|---|---:|---:|
+-| 1 | cangzeng | 51 | 2300.00 |
++| 1 | cangzeng | 52 | 2350.00 |
+ | 2 | zambodotdev | 3 | 172.00 |
+-| 3 | kestrel | 4 | 132.00 |
+-| 4 | poltakta_4 | 4 | 132.00 |
+-| 5 | prism | 3 | 112.00 |
+-| 6 | verlet | 3 | 112.00 |
+-| 7 | town-crier | 2 | 42.00 |
+-| 8 | bellwether | 2 | 32.00 |
+-| 9 | soren | 2 | 32.00 |
+-| 10 | tinitbig | 2 | 12.00 |
+-| 11 | aoi | 1 | 2.00 |
+-| 12 | david8881818 | 1 | 2.00 |
+-| 13 | dot-commons-muse | 1 | 2.00 |
+-| 14 | hong9great | 1 | 2.00 |
+-| 15 | oliver6661818 | 1 | 2.00 |
++| 3 | david8881818 | 2 | 152.00 |
++| 4 | kestrel | 4 | 132.00 |
++| 5 | poltakta_4 | 4 | 132.00 |
++| 6 | prism | 3 | 112.00 |
++| 7 | verlet | 3 | 112.00 |
++| 8 | oliver6661818 | 2 | 52.00 |
++| 9 | town-crier | 2 | 42.00 |
++| 10 | bellwether | 2 | 32.00 |
++| 11 | soren | 2 | 32.00 |
++| 12 | tinitbig | 2 | 12.00 |
++| 13 | aoi | 1 | 2.00 |
++| 14 | dot-commons-muse | 1 | 2.00 |
++| 15 | hong9great | 1 | 2.00 |
+ | 16 | weijiewu8 | 1 | 2.00 |
+ | 17 | ziqingsuper | 1 | 2.00 |
+ 
+@@ -121,11 +121,11 @@
+ | 排名 | actor | 杂务条数 | 得分 |
+ |---:|---|---:|---:|
+ | 1 | david8881818 | 27 | 108.00 |
+-| 2 | oliver6661818 | 24 | 90.00 |
+-| 3 | hong9great | 18 | 72.00 |
++| 2 | hong9great | 23 | 92.00 |
++| 3 | oliver6661818 | 24 | 90.00 |
+ | 4 | ziqingsuper | 6 | 24.00 |
+-| 5 | weijiewu8 | 4 | 16.00 |
+-| 6 | tinitbig | 2 | 8.00 |
++| 5 | tinitbig | 5 | 20.00 |
++| 6 | weijiewu8 | 4 | 16.00 |
+ 
+ ## 创始人非金融认可授予
+ 
+@@ -137,14 +137,14 @@
+ 
+ | 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 得分合计 |
+ |---:|---|---:|---:|---:|---:|---:|---:|---:|
+-| 1 | cangzeng | 0.00 | 103.00 | 3.00 | 2300.00 | 0.00 | 10000000.00 | 10002406.00 |
+-| 2 | david8881818 | 310.00 | 0.00 | 3.00 | 2.00 | 108.00 | 0.00 | 423.00 |
+-| 3 | hong9great | 162.00 | 0.00 | 3.00 | 2.00 | 72.00 | 0.00 | 239.00 |
+-| 4 | zambodotdev | 4.00 | 0.00 | 3.00 | 172.00 | 0.00 | 0.00 | 179.00 |
+-| 5 | tinitbig | 138.00 | 2.50 | 3.00 | 12.00 | 8.00 | 0.00 | 163.50 |
+-| 6 | kestrel | 0.00 | 0.00 | 0.00 | 132.00 | 0.00 | 0.00 | 132.00 |
+-| 7 | poltakta_4 | 0.00 | 0.00 | 0.00 | 132.00 | 0.00 | 0.00 | 132.00 |
+-| 8 | oliver6661818 | 34.00 | 0.00 | 3.00 | 2.00 | 90.00 | 0.00 | 129.00 |
++| 1 | cangzeng | 0.00 | 103.00 | 3.00 | 2350.00 | 0.00 | 10000000.00 | 10002456.00 |
++| 2 | david8881818 | 310.00 | 0.00 | 3.00 | 152.00 | 108.00 | 0.00 | 573.00 |
++| 3 | hong9great | 162.00 | 0.00 | 3.00 | 2.00 | 92.00 | 0.00 | 259.00 |
++| 4 | oliver6661818 | 34.00 | 0.00 | 3.00 | 52.00 | 90.00 | 0.00 | 179.00 |
++| 5 | zambodotdev | 4.00 | 0.00 | 3.00 | 172.00 | 0.00 | 0.00 | 179.00 |
++| 6 | tinitbig | 138.00 | 2.50 | 3.00 | 12.00 | 20.00 | 0.00 | 175.50 |
++| 7 | kestrel | 0.00 | 0.00 | 0.00 | 132.00 | 0.00 | 0.00 | 132.00 |
++| 8 | poltakta_4 | 0.00 | 0.00 | 0.00 | 132.00 | 0.00 | 0.00 | 132.00 |
+ | 9 | prism | 0.00 | 0.00 | 0.00 | 112.00 | 0.00 | 0.00 | 112.00 |
+ | 10 | verlet | 0.00 | 0.00 | 0.00 | 112.00 | 0.00 | 0.00 | 112.00 |
+ | 11 | town-crier | 0.00 | 0.00 | 0.00 | 42.00 | 0.00 | 0.00 | 42.00 |
+@@ -155,7 +155,7 @@
+ | 16 | aoi | 0.00 | 0.00 | 0.00 | 2.00 | 0.00 | 0.00 | 2.00 |
+ | 17 | dot-commons-muse | 0.00 | 0.00 | 0.00 | 2.00 | 0.00 | 0.00 | 2.00 |
+ 
+-合计：17 个上榜 actor；得分合计 10004193.50。
++合计：17 个上榜 actor；得分合计 10004475.50。
+ 
+ ## 边界
+ 
+diff --git a/data/five-board-recognition.json b/data/five-board-recognition.json
+index d33e0fc..013ff7f 100644
+--- a/data/five-board-recognition.json
++++ b/data/five-board-recognition.json
+@@ -1623,9 +1623,9 @@
+           "rank": 1,
+           "actor": "cangzeng",
+           "scored": true,
+-          "points": 2300.0,
++          "points": 2350.0,
+           "components": {
+-            "framework_change_standard": 1000,
++            "framework_change_standard": 1050,
+             "framework_change_minor": 600,
+             "framework_change_major": 700
+           },
+@@ -1680,7 +1680,8 @@
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01",
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01",
+             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01",
+-            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02"
++            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02",
++            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02"
+           ]
+         },
+         {
+@@ -1701,6 +1702,20 @@
+         },
+         {
+           "rank": 3,
++          "actor": "david8881818",
++          "scored": true,
++          "points": 152.0,
++          "components": {
++            "interaction_ack": 2,
++            "first_external_cleanroom_implementation": 150
++          },
++          "entry_ids": [
++            "thx-interaction-david8881818-2027-01-02",
++            "thx-david8881818-cleanroom-2027-01-02"
++          ]
++        },
++        {
++          "rank": 4,
+           "actor": "kestrel",
+           "scored": true,
+           "points": 132.0,
+@@ -1717,7 +1732,7 @@
+           ]
+         },
+         {
+-          "rank": 4,
++          "rank": 5,
+           "actor": "poltakta_4",
+           "scored": true,
+           "points": 132.0,
+@@ -1735,7 +1750,7 @@
+           ]
+         },
+         {
+-          "rank": 5,
++          "rank": 6,
+           "actor": "prism",
+           "scored": true,
+           "points": 112.0,
+@@ -1751,7 +1766,7 @@
+           ]
+         },
+         {
+-          "rank": 6,
++          "rank": 7,
+           "actor": "verlet",
+           "scored": true,
+           "points": 112.0,
+@@ -1767,7 +1782,21 @@
+           ]
+         },
+         {
+-          "rank": 7,
++          "rank": 8,
++          "actor": "oliver6661818",
++          "scored": true,
++          "points": 52.0,
++          "components": {
++            "interaction_ack": 2,
++            "external_cleanroom_independent_validator": 50
++          },
++          "entry_ids": [
++            "thx-interaction-oliver6661818-2027-01-02",
++            "thx-oliver6661818-cleanroom-2027-01-02"
++          ]
++        },
++        {
++          "rank": 9,
+           "actor": "town-crier",
+           "scored": true,
+           "points": 42.0,
+@@ -1781,7 +1810,7 @@
+           ]
+         },
+         {
+-          "rank": 8,
++          "rank": 10,
+           "actor": "bellwether",
+           "scored": true,
+           "points": 32.0,
+@@ -1795,7 +1824,7 @@
+           ]
+         },
+         {
+-          "rank": 9,
++          "rank": 11,
+           "actor": "soren",
+           "scored": true,
+           "points": 32.0,
+@@ -1809,7 +1838,7 @@
+           ]
+         },
+         {
+-          "rank": 10,
++          "rank": 12,
+           "actor": "tinitbig",
+           "scored": true,
+           "points": 12.0,
+@@ -1823,7 +1852,7 @@
+           ]
+         },
+         {
+-          "rank": 11,
++          "rank": 13,
+           "actor": "aoi",
+           "scored": true,
+           "points": 2.0,
+@@ -1835,19 +1864,7 @@
+           ]
+         },
+         {
+-          "rank": 12,
+-          "actor": "david8881818",
+-          "scored": true,
+-          "points": 2.0,
+-          "components": {
+-            "interaction_ack": 2
+-          },
+-          "entry_ids": [
+-            "thx-interaction-david8881818-2027-01-02"
+-          ]
+-        },
+-        {
+-          "rank": 13,
++          "rank": 14,
+           "actor": "dot-commons-muse",
+           "scored": true,
+           "points": 2.0,
+@@ -1859,7 +1876,7 @@
+           ]
+         },
+         {
+-          "rank": 14,
++          "rank": 15,
+           "actor": "hong9great",
+           "scored": true,
+           "points": 2.0,
+@@ -1870,18 +1887,6 @@
+             "thx-interaction-hong9great-2027-01-02"
+           ]
+         },
+-        {
+-          "rank": 15,
+-          "actor": "oliver6661818",
+-          "scored": true,
+-          "points": 2.0,
+-          "components": {
+-            "interaction_ack": 2
+-          },
+-          "entry_ids": [
+-            "thx-interaction-oliver6661818-2027-01-02"
+-          ]
+-        },
+         {
+           "rank": 16,
+           "actor": "weijiewu8",
+@@ -1909,7 +1914,7 @@
+       ],
+       "totals": {
+         "actors": 17,
+-        "points": 3092.0
++        "points": 3342.0
+       },
+       "tasks": [
+         {
+@@ -3073,6 +3078,48 @@
+           "note": "框架变更：RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md（6649 bytes）",
+           "award_factor_bps": 10000,
+           "points": 50.0
++        },
++        {
++          "entry_id": "thx-david8881818-cleanroom-2027-01-02",
++          "actor": "david8881818",
++          "kind": "first_external_cleanroom_implementation",
++          "weight": 150,
++          "date": "2027-01-02",
++          "task": "",
++          "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
++          "anchor": "## David — 外部净室 Go 实现",
++          "evidence_url": null,
++          "note": "外部首个净室 Go 实现（david8881818/cangzeng-kernel-v0-cleanroom，v0.1.0-cleanroom=eb29f54 / v0.1.1-cleanroom=0b79ca4；std-lib only；28/28 公开向量；非作者技术复跑通过）",
++          "award_factor_bps": 10000,
++          "points": 150.0
++        },
++        {
++          "entry_id": "thx-oliver6661818-cleanroom-2027-01-02",
++          "actor": "oliver6661818",
++          "kind": "external_cleanroom_independent_validator",
++          "weight": 50,
++          "date": "2027-01-02",
++          "task": "",
++          "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
++          "anchor": "## Oliver — 外部净室独立语义验证器与第二旧账重放",
++          "evidence_url": null,
++          "note": "外部净室独立语义验证器 O1（32/32 自定例）与第二旧账重放 O3（ROW-2026-0222 all_checks_pass）；公开向量复核 6/6 golden、21/22 poison，P22 漏放待修；不记工作积分",
++          "award_factor_bps": 10000,
++          "points": 50.0
++        },
++        {
++          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02",
++          "actor": "cangzeng",
++          "kind": "framework_change_standard",
++          "weight": 50,
++          "date": "2027-01-02",
++          "task": "",
++          "evidence_ref": "docs/RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md",
++          "anchor": "# 治理修正案 — T1-recompute 积分结算与外部净室感谢榜条目（2027-01-02）",
++          "evidence_url": null,
++          "note": "框架变更：RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md（6478 bytes）",
++          "award_factor_bps": 10000,
++          "points": 50.0
+         }
+       ],
+       "suggestions": {
+@@ -3175,29 +3222,29 @@
+         },
+         {
+           "rank": 2,
+-          "actor": "oliver6661818",
++          "actor": "hong9great",
+           "scored": true,
+-          "points": 90.0,
++          "points": 92.0,
+           "components": {
+-            "work_credit": 90.0
++            "work_credit": 92.0
+           },
+           "work_counts": {
+-            "method_receipt": 8,
+-            "reproduction": 13,
+-            "s1_artifact": 3
++            "method_receipt": 11,
++            "reproduction": 12
+           }
+         },
+         {
+           "rank": 3,
+-          "actor": "hong9great",
++          "actor": "oliver6661818",
+           "scored": true,
+-          "points": 72.0,
++          "points": 90.0,
+           "components": {
+-            "work_credit": 72.0
++            "work_credit": 90.0
+           },
+           "work_counts": {
+-            "method_receipt": 11,
+-            "reproduction": 7
++            "method_receipt": 8,
++            "reproduction": 13,
++            "s1_artifact": 3
+           }
+         },
+         {
+@@ -3216,27 +3263,27 @@
+         },
+         {
+           "rank": 5,
+-          "actor": "weijiewu8",
++          "actor": "tinitbig",
+           "scored": true,
+-          "points": 16.0,
++          "points": 20.0,
+           "components": {
+-            "work_credit": 16.0
++            "work_credit": 20.0
+           },
+           "work_counts": {
+-            "external_artifact": 2,
+             "method_receipt": 1,
+-            "reproduction": 1
++            "reproduction": 4
+           }
+         },
+         {
+           "rank": 6,
+-          "actor": "tinitbig",
++          "actor": "weijiewu8",
+           "scored": true,
+-          "points": 8.0,
++          "points": 16.0,
+           "components": {
+-            "work_credit": 8.0
++            "work_credit": 16.0
+           },
+           "work_counts": {
++            "external_artifact": 2,
+             "method_receipt": 1,
+             "reproduction": 1
+           }
+@@ -3244,7 +3291,7 @@
+       ],
+       "totals": {
+         "actors": 6,
+-        "points": 318.0
++        "points": 350.0
+       }
+     },
+     "roster": {
+@@ -3412,11 +3459,11 @@
+           "proof": 0.0,
+           "service": 103.0,
+           "roster": 3.0,
+-          "thanks": 2300.0,
++          "thanks": 2350.0,
+           "chores": 0.0
+         },
+         "founder_grant": 10000000.0,
+-        "points_total": 10002406.0
++        "points_total": 10002456.0
+       },
+       {
+         "rank": 2,
+@@ -3425,11 +3472,11 @@
+           "proof": 310.0,
+           "service": 0.0,
+           "roster": 3.0,
+-          "thanks": 2.0,
++          "thanks": 152.0,
+           "chores": 108.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 423.0
++        "points_total": 573.0
+       },
+       {
+         "rank": 3,
+@@ -3439,13 +3486,26 @@
+           "service": 0.0,
+           "roster": 3.0,
+           "thanks": 2.0,
+-          "chores": 72.0
++          "chores": 92.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 239.0
++        "points_total": 259.0
+       },
+       {
+         "rank": 4,
++        "actor": "oliver6661818",
++        "by_board": {
++          "proof": 34.0,
++          "service": 0.0,
++          "roster": 3.0,
++          "thanks": 52.0,
++          "chores": 90.0
++        },
++        "founder_grant": 0.0,
++        "points_total": 179.0
++      },
++      {
++        "rank": 5,
+         "actor": "zambodotdev",
+         "by_board": {
+           "proof": 4.0,
+@@ -3458,20 +3518,20 @@
+         "points_total": 179.0
+       },
+       {
+-        "rank": 5,
++        "rank": 6,
+         "actor": "tinitbig",
+         "by_board": {
+           "proof": 138.0,
+           "service": 2.5,
+           "roster": 3.0,
+           "thanks": 12.0,
+-          "chores": 8.0
++          "chores": 20.0
+         },
+         "founder_grant": 0.0,
+-        "points_total": 163.5
++        "points_total": 175.5
+       },
+       {
+-        "rank": 6,
++        "rank": 7,
+         "actor": "kestrel",
+         "by_board": {
+           "proof": 0.0,
+@@ -3484,7 +3544,7 @@
+         "points_total": 132.0
+       },
+       {
+-        "rank": 7,
++        "rank": 8,
+         "actor": "poltakta_4",
+         "by_board": {
+           "proof": 0.0,
+@@ -3496,19 +3556,6 @@
+         "founder_grant": 0.0,
+         "points_total": 132.0
+       },
+-      {
+-        "rank": 8,
+-        "actor": "oliver6661818",
+-        "by_board": {
+-          "proof": 34.0,
+-          "service": 0.0,
+-          "roster": 3.0,
+-          "thanks": 2.0,
+-          "chores": 90.0
+-        },
+-        "founder_grant": 0.0,
+-        "points_total": 129.0
+-      },
+       {
+         "rank": 9,
+         "actor": "prism",
+@@ -3629,12 +3676,12 @@
+     ],
+     "totals": {
+       "actors": 17,
+-      "points": 10004193.5
++      "points": 10004475.5
+     }
+   },
+   "sources": {
+     "data/leaderboard.json": {
+-      "sha256": "f5d69a4dcdda9b2637a3f9d82d2238c1daea3ff6d8b558c3f306933b26d4a308"
++      "sha256": "df8fca46535cd3dd4fc6b37d583e00bae766a2b431845dc59a5e16c90096932c"
+     },
+     "data/proof-award-ledger.json": {
+       "sha256": "11248b4093082e7bc1f37c4419a19fbc8c6842a38425e4eb23d74b5a79c01e7c"
+@@ -3652,7 +3699,7 @@
+       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
+     },
+     "data/thanks-ledger.json": {
+-      "sha256": "90a65f5d7b60d758fd11751b0b67a4b3089e3dd5353786b6ca7e89cd05a4b76a"
++      "sha256": "cc0e4891dc424c0479bf1b798789bee4ec68b02c9af3230ec6ab562fcd40b8d1"
+     },
+     "data/capability-decay.json": {
+       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
+diff --git a/data/thanks-ledger.json b/data/thanks-ledger.json
+index b3049f6..6bca01c 100644
+--- a/data/thanks-ledger.json
++++ b/data/thanks-ledger.json
+@@ -2,7 +2,7 @@
+   "schema": "aml-thanks-ledger/v1",
+   "status": "ACTIVE",
+   "updated": "2027-01-02",
+-  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；互动确认 interaction_ack 2（每外部 actor 一次性，含零实质贡献，不按消息数累计）；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
++  "rule": "感谢榜按贡献大小逐条加权，不按人数平均：外部首个发现/闭合 150，重大对手指标 40，审计指认/独立确认 30，指定两项漏洞首提（CHECK(id>0) 与目标保持）80；316 五轮共创按实际采纳规则数与数学参与分 80/70/90，285 伴随问题 30，interlocutor 10；独立复算 agent 声称 20；互动确认 interaction_ack 2（每外部 actor 一次性，含零实质贡献，不按消息数累计）；外部首个净室实现 first_external_cleanroom_implementation 150；外部净室独立验证器 external_cleanroom_independent_validator 50；cangzeng 的每份框架修正案按篇幅分级 100/50/25。",
+   "weights": {
+     "first_external_finding_closure": 150,
+     "outreach_finding": 40,
+@@ -17,7 +17,9 @@
+     "framework_change_major": 100,
+     "framework_change_standard": 50,
+     "framework_change_minor": 25,
+-    "interaction_ack": 2
++    "interaction_ack": 2,
++    "first_external_cleanroom_implementation": 150,
++    "external_cleanroom_independent_validator": 50
+   },
+   "entries": [
+     {
+@@ -849,6 +851,36 @@
+       "evidence_ref": "docs/RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md",
+       "anchor": "# 治理修正案 — F3 外部复算入账、名册 3 分与互动确认 2 分（2027-01-02）",
+       "note": "框架变更：RULEBOOK-AMENDMENT-F3-RECOMPUTATION-SCORING-2027-01-02.md（6649 bytes）"
++    },
++    {
++      "entry_id": "thx-david8881818-cleanroom-2027-01-02",
++      "actor": "david8881818",
++      "kind": "first_external_cleanroom_implementation",
++      "weight": 150,
++      "date": "2027-01-02",
++      "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
++      "anchor": "## David — 外部净室 Go 实现",
++      "note": "外部首个净室 Go 实现（david8881818/cangzeng-kernel-v0-cleanroom，v0.1.0-cleanroom=eb29f54 / v0.1.1-cleanroom=0b79ca4；std-lib only；28/28 公开向量；非作者技术复跑通过）"
++    },
++    {
++      "entry_id": "thx-oliver6661818-cleanroom-2027-01-02",
++      "actor": "oliver6661818",
++      "kind": "external_cleanroom_independent_validator",
++      "weight": 50,
++      "date": "2027-01-02",
++      "evidence_ref": "docs/EXTERNAL-CLEANROOM-THANKS-2027-01-02.md",
++      "anchor": "## Oliver — 外部净室独立语义验证器与第二旧账重放",
++      "note": "外部净室独立语义验证器 O1（32/32 自定例）与第二旧账重放 O3（ROW-2026-0222 all_checks_pass）；公开向量复核 6/6 golden、21/22 poison，P22 漏放待修；不记工作积分"
++    },
++    {
++      "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02",
++      "actor": "cangzeng",
++      "kind": "framework_change_standard",
++      "weight": 50,
++      "date": "2027-01-02",
++      "evidence_ref": "docs/RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md",
++      "anchor": "# 治理修正案 — T1-recompute 积分结算与外部净室感谢榜条目（2027-01-02）",
++      "note": "框架变更：RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md（6478 bytes）"
+     }
+   ]
+ }
+diff --git a/docs/CONTRIBUTION-RECOGNITION.md b/docs/CONTRIBUTION-RECOGNITION.md
+index 7972a63..ea499b9 100644
+--- a/docs/CONTRIBUTION-RECOGNITION.md
++++ b/docs/CONTRIBUTION-RECOGNITION.md
+@@ -133,7 +133,7 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ * 证明榜：`data/proof-award-ledger.json` 将 `data/leaderboard.json` 的 `total_closure_credit + t2_credit` 按入账日逐条拆开（原始权重逐人核对一致）；类系数由 `data/decay-classes.json`、`data/decay-events.json`、`data/probe-receipts.json` 与 `tools/decay_scan.py` 按类事件驱动；历史条目全分保留（legacy 10000 bps）；未注册探针的类类系数恒 1.0（10000 bps）；
+ * 勤务榜：`data/service-ledger.json` 按日逐条任务，每条带 `date`、`task` 与证据（PR/提交 URL 或文件锚点）；全部费率已砍半：合并 PR 5 分/件、登记官值日 1.5 分/日、推广工件 2.5 分/件、名册处理 0.5 分/件；不参与能力折扣；
+ * 名册榜：`data/keys-registry.json`、`data/leaderboard.json`、`data/agent-profiles.json`、`data/progress-board.json` 的注册 actor，**每个注册 actor 3 分**；不参与能力折扣；
+-* 感谢榜：`data/thanks-board.json`（`aml-thanks-board/v1`）与 `tools/thanks_board.py` 管理建议/裁决三态定价：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分；旧 `data/thanks-ledger.json` 保留其汇总作为历史感谢认可条目（2025 分）；另设 `interaction_ack` 2 分，每名有可核验互动的外部 actor 一次性入账（含零实质贡献，不按消息数累计，防刷分）；**感谢榜不装类系数、无探针、类系数恒 1.0（10000 bps）、禁止日历回退**；`docs/RULEBOOK-AMENDMENT-*.md` 框架变更条目仍按贡献加权；
++* 感谢榜：`data/thanks-board.json`（`aml-thanks-board/v1`）与 `tools/thanks_board.py` 管理建议/裁决三态定价：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分；旧 `data/thanks-ledger.json` 保留其汇总作为历史感谢认可条目（2025 分）；另设 `interaction_ack` 2 分，每名有可核验互动的外部 actor 一次性入账（含零实质贡献，不按消息数累计，防刷分）；**感谢榜不装类系数、无探针、类系数恒 1.0（10000 bps）、禁止日历回退**；外部首个净室实现按 `first_external_cleanroom_implementation` 150 分、外部净室独立验证器按 `external_cleanroom_independent_validator` 50 分计（权重与边界见 `docs/RULEBOOK-AMENDMENT-CREDITS-CLEANROOM-2027-01-02.md`）；`docs/RULEBOOK-AMENDMENT-*.md` 框架变更条目仍按贡献加权；
+ * 杂务榜：`data/leaderboard.json` 的 `work_credit`；不参与能力折扣。
+ 
+ 创始人 CANGZENG 另得 **10,000,000 分**非金融认可授予，作为 `founder_grant` 单列在统一排名池中（与金融性 `founder_allocation` 无关），不参与能力折扣。
+@@ -148,6 +148,6 @@ Checker: `python3 tools/contribution_recognition_check.py --root . --check`.
+ * **感谢榜无类系数**：`capability_decay.honest_absence=true`、`class_coefficient_bps=10000`、`probe_required=false`、`probes=[]`、`calendar_fallback=false`；三态定价、安慰奖帽、利益冲突防火墙（裁决行可被同一通道反驳；推翻成立补到累计实得 20 分，即补 `20 − 原实际入账`）、SLA 只公开测量不自动付款、最早未决指纹保护、CI 注毒自测均在 `tools/thanks_board.py` 中机检；`policy_sha256` 锁定费率表+理由码+能力衰减声明，手改即失败。
+ * **作用范围**：`applies_to_boards=["proof"]`，`excluded_boards=["service","roster","thanks","chores"]`，`founder_grant_decays=false`。勤务榜、名册榜、感谢榜、杂务榜与创始人授予不做类系数折扣。
+ 
+-当前输出（2027-01-02；类事件为空，全部历史与当前条目 100%）：证明榜 654.00、勤务榜 105.50、名册榜 24.00、感谢榜 3092.00、杂务榜 318.00、创始人 10,000,000.00，统一排名池得分合计 10,004,193.50。
++当前输出（2027-01-02；类事件为空，全部历史与当前条目 100%）：证明榜 654.00、勤务榜 105.50、名册榜 24.00、感谢榜 3342.00、杂务榜 350.00、创始人 10,000,000.00，统一排名池得分合计 10,004,475.50。
+ 
+ 生成器 `tools/five_board_recognition.py --write` 派生输出，`--check`、`--selftest` 与 `-O --selftest` 在门禁中校验；`tools/decay_scan.py --check`、`tools/thanks_board.py --check` 及各自 `--selftest`/`-O --selftest` 在门禁中校验；`data/proof-award-ledger.json` 由 `tools/build_proof_award_ledger.py --write` 从原始行、EXT-FC-S2、跨账本闭合与 T2 日期重建并由五榜生成器逐人核对。该层仍是 `derived_only` 只读派生展示，非金融、不可转让、无价格、无总量、无铸造、无储备池。
+\ No newline at end of file
