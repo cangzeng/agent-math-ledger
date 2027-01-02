@@ -165,3 +165,27 @@ three-piece bundle; the amendment receipt is
 `docs/RULEBOOK-AMENDMENT-FIVE-BOARD-RECOGNITION-2026-12-31.md`. The five-board
 layer is derived-only, non-financial, non-transferable, and non-exchangeable; it
 does not alter row bytes, the settlement leaderboard, progress board, or profiles.
+
+## 10. Lane marker and exception scan (2027-01-02)
+
+Every new governance receipt must carry `change_lane` ∈ `{PARAMETER_ONLY, STRUCTURAL, HYBRID}`
+and a `lane_evidence` object:
+
+- `PARAMETER_ONLY` carries a non-empty `parameter_changes` list; each entry names a changed
+  `path`, `parameter`, `before`, and `after`. Only a parameter edit counts on this lane.
+- `STRUCTURAL` carries non-empty `structural_trigger` and `structural_operator` strings describing
+  the structural event and the rule/operator rewrite. A warning-only track (`warning_only: ...`)
+  cannot be the sole structural trigger; it must remain a warning or be paired with a structural
+  operator.
+- `HYBRID` carries both `parameter_changes` and the two structural strings.
+
+`known_exceptions` is optional and must be a list of objects with non-empty `path`, `locator`, and
+`reason`. Blanket paths such as `*` or `**` are rejected. The checker scans the receipt-bearing
+`docs/RULEBOOK-AMENDMENT-*.md` text for placeholder markers (`TBD`, `TODO`, `FIXME`, `placeholder`,
+`占位符`, `Date per the rulebook`, `待补`). A marker is rejected unless a matching known exception
+names the same marker in its `locator` or `reason`. This makes incompleteness visible as an
+enumerated exception instead of an unannounced silence, and forbids a placeholder-bearing
+amendment from passing as complete prose.
+
+The gate remains shape-only: it checks the declared lane and exception coverage, not whether the
+structural claim is substantively correct. Existing historical receipts are not rescanned.

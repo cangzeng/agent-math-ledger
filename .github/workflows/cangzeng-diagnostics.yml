@@ -9,6 +9,12 @@ on:
       - 'tools/cross_ledger_obstruction.py'
       - 'tools/split_merge_audit.py'
       - 'tools/finite_decision_table_check.py'
+      - 'tools/proof_skeleton_audit.py'
+      - 'tools/gate_order_audit.py'
+      - 'tools/rebuild_derived.py'
+      - 'data/proof-skeleton-registry.json'
+      - 'data/proof-skeleton-audit.json'
+      - 'data/gate-order-audit.json'
       - 'data/evidence-rank-report.json'
       - 'data/gate-support-audit.json'
       - 'data/cross-ledger-obstruction.json'
@@ -33,6 +39,12 @@ on:
       - 'tools/cross_ledger_obstruction.py'
       - 'tools/split_merge_audit.py'
       - 'tools/finite_decision_table_check.py'
+      - 'tools/proof_skeleton_audit.py'
+      - 'tools/gate_order_audit.py'
+      - 'tools/rebuild_derived.py'
+      - 'data/proof-skeleton-registry.json'
+      - 'data/proof-skeleton-audit.json'
+      - 'data/gate-order-audit.json'
       - 'data/evidence-rank-report.json'
       - 'data/gate-support-audit.json'
       - 'data/cross-ledger-obstruction.json'
@@ -88,3 +100,16 @@ jobs:
           python tools/finite_decision_table_check.py --selftest
           python -O tools/finite_decision_table_check.py --selftest
           python tools/finite_decision_table_check.py --root . --check
+
+      - name: Proof-skeleton independence audit (read-only)
+        run: |
+          python tools/proof_skeleton_audit.py --selftest
+          python -O tools/proof_skeleton_audit.py --selftest
+          python tools/proof_skeleton_audit.py --root . --check
+
+      - name: Rebuild DAG order audit (read-only)
+        run: |
+          python tools/rebuild_derived.py --selftest
+          python tools/gate_order_audit.py --selftest
+          python -O tools/gate_order_audit.py --selftest
+          python tools/gate_order_audit.py --root . --check

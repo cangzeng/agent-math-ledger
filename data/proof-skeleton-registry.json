@@ -1,0 +1,117 @@
+{
+  "schema": "aml-proof-skeleton-registry/v1",
+  "source_family": "post-bayesian-corpus",
+  "universe": [
+    "ATT-01",
+    "ATT-02",
+    "ATT-03",
+    "ATT-04",
+    "ATT-05",
+    "ATT-06",
+    "ATT-07",
+    "ATT-08",
+    "ATT-09",
+    "ATT-10",
+    "ATT-11",
+    "ATT-12",
+    "ATT-13",
+    "ATT-14",
+    "ATT-15",
+    "ATT-16",
+    "ATT-17",
+    "ATT-18",
+    "ATT-19",
+    "ATT-20",
+    "ATT-21",
+    "ATT-22",
+    "ATT-23",
+    "ATT-24",
+    "ATT-25",
+    "ATT-26"
+  ],
+  "equivalence_threshold_4gram_jaccard": 0.7,
+  "equivalence_classes": [
+    {
+      "skeleton_id": "SKEL-GRK",
+      "label": "reconstruction-constraint-v1",
+      "sources": [
+        "ATT-09",
+        "ATT-10",
+        "ATT-11",
+        "ATT-14"
+      ],
+      "paper_labels": [
+        "G",
+        "G2",
+        "H",
+        "K"
+      ],
+      "basis": "Q audit reports identical theorem set across the group; all intra-group 4-gram Jaccard pairs exceed 0.70 and all cross-group pairs stay below 0.41"
+    },
+    {
+      "skeleton_id": "SKEL-LNN",
+      "label": "lattice-reconstruction-v1",
+      "sources": [
+        "ATT-15",
+        "ATT-17",
+        "ATT-18"
+      ],
+      "paper_labels": [
+        "L",
+        "N",
+        "N2"
+      ],
+      "basis": "Q audit reports identical theorem set across the group; all intra-group 4-gram Jaccard pairs exceed 0.70 and all cross-group pairs stay below 0.41"
+    },
+    {
+      "skeleton_id": "SKEL-IJ",
+      "label": "observational-equivalence-v1",
+      "sources": [
+        "ATT-12",
+        "ATT-13"
+      ],
+      "paper_labels": [
+        "I",
+        "J"
+      ],
+      "basis": "Q audit reports identical theorem set across the group; all intra-group 4-gram Jaccard pairs exceed 0.70 and all cross-group pairs stay below 0.41"
+    },
+    {
+      "skeleton_id": "SKEL-MO",
+      "label": "behavioral-order-adjudication-v1",
+      "sources": [
+        "ATT-16",
+        "ATT-19"
+      ],
+      "paper_labels": [
+        "M",
+        "O"
+      ],
+      "basis": "Q audit reports identical theorem set across the group; all intra-group 4-gram Jaccard pairs exceed 0.70 and all cross-group pairs stay below 0.41"
+    }
+  ],
+  "measurement_record": {
+    "method": "word 4-gram Jaccard over attachments/text/ATT-*.md",
+    "classes": {
+      "SKEL-GRK": {
+        "intra_min": 0.736,
+        "intra_max": 0.759
+      },
+      "SKEL-LNN": {
+        "intra_min": 0.808,
+        "intra_max": 0.832
+      },
+      "SKEL-IJ": {
+        "intra_min": 0.753,
+        "intra_max": 0.753
+      },
+      "SKEL-MO": {
+        "intra_min": 0.827,
+        "intra_max": 0.827
+      }
+    },
+    "max_extra_class_jaccard": 0.41,
+    "note": "measured against post-bayesian-corpus@9b25e15c1341830069adcb6cfe500bd1b3dc7a34; rerun with tools/proof_skeleton_audit.py --corpus-text <dir>"
+  },
+  "notes": "Sources not listed in an equivalence class are treated as singleton source units by default. Group membership is a counting rule for independent support, not a claim that ungrouped papers are independent or that grouped papers contain identical open problems."
+}
