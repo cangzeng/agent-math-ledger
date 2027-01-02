@@ -1,0 +1,15 @@
+{
+ "task_id": "ROW-2026-0513/T1-recompute",
+ "pinned_command": "python3 checker/qdf_m_lebesgue_interval_bound.py",
+ "pinned_environment": "python 3.12.11 (CPython), Windows 11 x86_64, stdlib only, no network, no third-party packages",
+ "exit_code": 0,
+ "stdout": "RESULT: QDF_M_O2_LEBESGUE_ENCLOSURE n_range=3..7 interior_extrema_counts=n3_2 n4_3 n5_4 n6_5 n7_6 all_upper_below_2n_minus_1=7/7 max_upper_float=4.549520 digest=fe229d8d2794f16199b262d8e2d9c4dca6b76207d66e30c2844a0264e41a22ba\n",
+ "stderr": "",
+ "stdout_sha256": "3ebcabc17194f09e878bed5a346e5777cd1a8257139322a1d6754664c5470c6e",
+ "stdout_bytes": 226,
+ "stdout_line_endings": "LF",
+ "expected_output": "RESULT: QDF_M_O2_LEBESGUE_ENCLOSURE n_range=3..7 interior_extrema_counts=n3_2 n4_3 n5_4 n6_5 n7_6 all_upper_below_2n_minus_1=7/7 max_upper_float=4.549520 digest=fe229d8d2794f16199b262d8e2d9c4dca6b76207d66e30c2844a0264e41a22ba",
+ "reproduced": true,
+ "cross_check": "independent float scan (product-form Lagrange, parabolic refine): extrema counts 2/3/4/5/6 for n=3..7; n=7 max 4.549342 < certified upper 4.549520; crude bound 2n-1 holds 7/7",
+ "ran_at": "2027-01-02T02:30:00Z"
+}
