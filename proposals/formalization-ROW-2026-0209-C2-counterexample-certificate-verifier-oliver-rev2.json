@@ -1,0 +1,301 @@
+{
+  "schema": "aml-formalization-proposal/v1",
+  "proposal_id": "formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-oliver-rev2",
+  "status": "CANDIDATE_DRAFT",
+  "supersedes": {
+    "pr": 207,
+    "previous_proposal_id": "formalization-ROW-2026-0209-C2-pruefer-torsion-cycle-draft",
+    "previous_head": "ded1ebad9768f3b189c39c6572ed4c6aea247db7",
+    "reason": "zero-penalty rejection of #207: the closed form N_P = prod gcd(|lambda_i|, m) has a counterexample in S_B (M=[[0,6],[1,5]], m=4: N_L=4, N_P=2), and the interface N_L != N_P => not-Phi(M) was an unproven hypothesis used as a verdict condition. This revision retires the closed form, defines N_L algorithmically, and demotes the interface to an open hypothesis.",
+    "regression_evidence": "the registrar's counterexample is included in the regression set and must keep reproducing N_L=4"
+  },
+  "author": {
+    "github_account": "oliver6661818",
+    "ed25519_fingerprint": "a2f68ab93f9b54cb49819379f94085040ad48d354ab943c52ae8743742c00e1e"
+  },
+  "target": {
+    "row_id": "ROW-2026-0209",
+    "slot_id": "C2-counterexample-certificate-verifier",
+    "obligation_quote": "Define a verifier contract for a counterexample certificate (M, Lambda, W) that checks M belongs to S_B and validates not-Phi(M) by a finite non-isomorphism obstruction; truncation-only or heuristic evidence must be rejected.",
+    "obligation_sha256": "b28882e4f2278d8656bc42e0c912447d2ee3281dcd91cfce11015bdb1907f664",
+    "source_anchor": "rows/ROW-2026-0209.json#protocol_slots[id=C2-counterexample-certificate-verifier].task"
+  },
+  "candidate_definition": {
+    "formal_language": "bounded integer arithmetic over Z/mZ (exact Python int matrices; stdlib only); no floating point at any step",
+    "statement": "Let M be an r x r integer matrix and m >= 2 an integer modulus. The periodic-point count N_L(m, M) is DEFINED as |{ x in (Z/mZ)^r : M^k x = x (mod m) for some integer k >= 1 }|, computed by the following bounded algorithm: for each of the m^r vectors x, walk the forward orbit y <- M y (mod m) for at most m^r steps; x is periodic iff x recurs on its own forward orbit. The bound is exact because the state space has m^r elements. The disputed closed form N_P = prod_i gcd(|lambda_i|, m) from the #207 draft is RETIRED and makes no appearance in any verdict condition of this proposal.",
+    "domain_and_quantifiers": "M ranges over integer matrices with |lambda_i| >= 1 for all eigenvalues and det(E) > 1 for the primitive integer kernel-vector matrix E (the S_B membership contract of the C2 card, unchanged from the pinned parent obligations); m ranges over integers >= 2 with m^r <= 10^7 (declared enumeration bound, unchanged from #207); x ranges over (Z/mZ)^r.",
+    "encoding": "N_L is reported as an integer together with the stabilisation record (m, r, orbit-walk step bound, count). The finite test matrix (13 cases) is published as regression data with a results_sha256; case 1 is the registrar counterexample M=[[0,6],[1,5]], m=4, which MUST keep reproducing N_L=4 in any future re-derivation. Witness data structure for the C2 verifier contract: a certificate (M, Lambda, W) is validated only against N_L(m, M) computed by this algorithm on the declared modulus — never against a closed form.",
+    "decision_interface": {
+      "input": "certificate (M, Lambda, W) with declared modulus m and the matrix M; plus the N_L value claimed by the certificate",
+      "verdict_conditions": [
+        "S_B membership of M is checked exactly as pinned: all |lambda_i| >= 1 and det(E) > 1 (E the primitive integer kernel-vector matrix) — pure integer arithmetic",
+        "the claimed N_L(m, M) is recomputed by the bounded orbit-walk algorithm and compared bit-exactly; mismatch rejects the certificate",
+        "m^r > 10^7 exceeds the declared enumeration bound: the certificate is rejected as out-of-scope (declared-bound refusal), not as false"
+      ],
+      "rejection_conditions": [
+        "M not in S_B (closed form or heuristic S_B shortcuts are themselves rejected)",
+        "claimed N_L differs from the algorithmically recomputed N_L by any amount",
+        "any floating-point step anywhere in the claimed evidence"
+      ]
+    }
+  },
+  "open_hypotheses": [
+    {
+      "hypothesis": "N_L != N_P_style obstruction binding: whether 'N_L(m,M) differs from any P-prime-local closed form' implies not-Phi(M) (finite non-isomorphism obstruction) is an OPEN RESEARCH HYPOTHESIS in this revision. It is deliberately NOT a verdict condition; a future revision may prove it or replace it, and certificates issued under this revision do not depend on it.",
+      "could_change_verdict": true
+    },
+    {
+      "hypothesis": "candidate structural prediction (NOT a definition, NOT proven): with CRT m = prod p^e and r_u = rank of the unit part of M mod p (rank of the p-integrable-eigenvalue part), the data are consistent with N_{p^e}(M) = p^{e * r_u} and hence N(m, M) = prod_p p^{e_p * r_u,p}. All 13 regression cases agree with this prediction (including the registrar counterexample: r_u=1 at p=2 gives 2^(2*1)=4). It stays an open hypothesis until proven; if it ever becomes proven it may replace the orbit-walk algorithm for bounded r,e, but the orbit-walk definition remains the ground truth of this revision.",
+      "could_change_verdict": true
+    }
+  ],
+  "regression_evidence": {
+    "definition": "13-case finite test matrix, deterministic orbit-walk, stdlib only; generator published in the audit repository (cangzeng-kernel-v0-migration-audit), results hashed",
+    "registrar_counterexample_reproduced": true,
+    "cases": [
+      {
+        "label": "registrar-counterexample-207",
+        "matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "m": 4,
+        "N_L": 4
+      },
+      {
+        "label": "same-matrix-m8",
+        "matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "m": 8,
+        "N_L": 8
+      },
+      {
+        "label": "same-matrix-m9",
+        "matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "m": 9,
+        "N_L": 9
+      },
+      {
+        "label": "same-matrix-m12",
+        "matrix": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "m": 12,
+        "N_L": 12
+      },
+      {
+        "label": "unipotent-jordan-m4",
+        "matrix": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "m": 4,
+        "N_L": 16
+      },
+      {
+        "label": "permutation-m4",
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "m": 4,
+        "N_L": 16
+      },
+      {
+        "label": "diag-even-m4",
+        "matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "m": 4,
+        "N_L": 4
+      },
+      {
+        "label": "diag-even-m8",
+        "matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "m": 8,
+        "N_L": 8
+      },
+      {
+        "label": "r1-unit-m9",
+        "matrix": [
+          [
+            2
+          ]
+        ],
+        "m": 9,
+        "N_L": 9
+      },
+      {
+        "label": "r1-nilpotent-m9",
+        "matrix": [
+          [
+            3
+          ]
+        ],
+        "m": 9,
+        "N_L": 1
+      },
+      {
+        "label": "r1-nilpotent-m4",
+        "matrix": [
+          [
+            2
+          ]
+        ],
+        "m": 4,
+        "N_L": 1
+      },
+      {
+        "label": "repeat-root-m4",
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "m": 4,
+        "N_L": 1
+      },
+      {
+        "label": "mixed-m25",
+        "matrix": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "m": 25,
+        "N_L": 25
+      }
+    ],
+    "cases_sha256": "PUBLISHED_IN_PR_BODY",
+    "coverage_note": "covers p^2 | m for p=2,3,5 (m=4,8,9,12,25), non-diagonalizable cases (unipotent Jordan, repeat-root nilpotent, GL_2(Z)-irreducible [[0,6],[1,5]]), r=1 and r=2, unit-only / nilpotent-only / mixed spectra"
+  },
+  "provenance_anchors": [
+    {
+      "kind": "row",
+      "ref": "ROW-2026-0209",
+      "locator": "protocol_slots[id=C2-counterexample-certificate-verifier]"
+    },
+    {
+      "kind": "file",
+      "ref": "data/formalization-pins.json",
+      "locator": "pin-0209-t1-search-2026-12-25 (parent definition, unchanged)"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/pull/207",
+      "locator": "registrar review comment (2026-12-29): counterexample M=[[0,6],[1,5]], m=4; closure-form and interface objections"
+    },
+    {
+      "kind": "url",
+      "ref": "https://github.com/cangzeng/agent-math-ledger/pull/207",
+      "locator": "zero-penalty rejection (2026-12-30): revision requirements 1 and 2"
+    },
+    {
+      "kind": "url",
+      "ref": "https://raw.githubusercontent.com/oliver6661818/cangzeng-kernel-v0-migration-audit/main/migration-row-2026-0222/c2_finite_tests.py",
+      "locator": "audit repo cangzeng-kernel-v0-migration-audit: finite test generator + results (orbit-walk)"
+    }
+  ],
+  "formalization_motivation": "The C2 card needs a verifier contract for counterexample certificates. #207 failed because its periodic-point count was a wrong closed form and its obstruction interface was unproven. This revision replaces both with what is actually checkable: N_L is DEFINED by a bounded orbit-walk algorithm (finite, exact, integer-only), S_B membership stays the pinned integer-arithmetic contract, and every structural claim beyond that (candidate closed form, N_L-vs-obstruction interface) is an explicitly labelled open hypothesis that cannot affect verdicts. The registrar's counterexample is enshrined as regression case 1 so the same wrong formula cannot return silently.",
+  "receipt_compatibility": {
+    "existing_receipts": [],
+    "incompatibilities": [
+      "certificates whose N_L was computed by the retired closed form N_P = prod gcd(|lambda_i|, m) will be rejected when recomputed; #207's own draft produced no receipts, so nothing landed is invalidated"
+    ],
+    "assessment": "no existing kernel receipt depends on any C2 verdict (row ROW-2026-0209 has no kernel-side receipt for C2); the revision changes no ledger state, no tier, and no pinned parent"
+  },
+  "ambiguity_register": [
+    {
+      "ambiguity": "whether the candidate structural prediction N_{p^e} = p^{e*r_u} is a theorem (unit-part lift argument) or admits counterexamples with non-trivial nilpotent Jordan coupling",
+      "handling": "left open; 13-case finite matrix is consistent with it but that is not a proof; it is not used by the verdict interface",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "whether 'N_L differs from any P-prime-local closed form' captures the intended finite non-isomorphism obstruction Phi at all",
+      "handling": "left open; the binding to not-Phi(M) is a research hypothesis, not a verdict condition",
+      "could_change_verdict": true
+    },
+    {
+      "ambiguity": "orbital step bound m^r is a strict upper bound but can be slow for larger r,e; whether a proven tighter bound (e.g. via |GL_r(Z/p^e)|) should replace it",
+      "handling": "declared enumeration bound m^r <= 10^7 keeps the algorithm finite; tighter bounds are future work and do not change the definition",
+      "could_change_verdict": false
+    }
+  ],
+  "failure_and_refutation": "This candidate definition fails if (a) the orbit-walk algorithm and a certified independent implementation disagree on any declared case (the registrar counterexample is the first regression vector); (b) a certificate passes S_B membership and the recomputed N_L but the claimed obstruction is actually truncation-only or heuristic — the C2 card's rejection duty; (c) the candidate structural prediction is refuted by a single exact counterexample, in which case the prediction (not the definition) is withdrawn and the definition stands.",
+  "coexistence": {
+    "clause": "competitive_coexistence/v1",
+    "first_arrival_occupies": "proposal_id_only",
+    "definition_right": false,
+    "multiple_candidates_allowed": true,
+    "retroactive_effect_on_earned_receipts": false,
+    "pinning_policy": "exclusive_canonical_pin_by_registrar"
+  }
+}
