@@ -1,18 +1,18 @@
 {
   "schema": "aml-exception-snapshot/v1",
   "derived_only": true,
-  "as_of": "2027-01-01T17:27:02Z",
+  "as_of": "2027-01-02T06:21:34Z",
   "inputs": {
     "pinned_input": "data/exception-snapshot-input.json",
-    "pinned_input_sha256": "b5cefdfcbfd3bdfe32725b5a25dfd908ae996665d5d9fdd7ee33a3dd809a44ff",
+    "pinned_input_sha256": "26b11541c73f5444df60728dee509c653e44afcc486444a6eb37e0573d6d9515",
     "generator": "tools/exception_snapshot.py",
     "generator_sha256": "ac6a6ea8cde718792e2d75d8619fd7527d203a1a0647c16c7260ff82715e6403"
   },
   "note": "Derived from a pinned input snapshot; desktop report only, not a gate and not a state change.",
   "counts": {
-    "open_pr_total": 0,
+    "open_pr_total": 1,
     "open_pr_by_class": {
-      "R1": 0,
+      "R1": 1,
       "R2": 0,
       "R3": 0,
       "R4": 0,
@@ -22,10 +22,10 @@
       "R8": 0,
       "R9": 0
     },
-    "open_issue_total": 9,
+    "open_issue_total": 10,
     "open_issue_by_class": {
       "N1": 1,
-      "I1": 8
+      "I1": 9
     },
     "proposal_total": 41,
     "proposal_by_class": {
@@ -42,7 +42,46 @@
     "open_board_claimed": 4,
     "open_board_drift": 4
   },
-  "open_prs": [],
+  "open_prs": [
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 332,
+      "title": "Supersedes #207: C2 counterexample-certificate research-definition revision (DRAFT_VALID)",
+      "url": "https://github.com/cangzeng/agent-math-ledger/pull/332",
+      "author": "oliver6661818",
+      "is_draft": false,
+      "mergeable": "MERGEABLE",
+      "merge_state": "CLEAN",
+      "head_sha": "9576a47bc1d68edc15e0a351ca82291d3de5a96b",
+      "labels": [],
+      "files": [
+        "proposals/formalization-ROW-2026-0209-C2-counterexample-certificate-verifier-oliver-rev2.json"
+      ],
+      "checks": [
+        {
+          "name": "draft-shape",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "check_suites": [
+        {
+          "app": "github-actions",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ],
+      "checks_text": "draft-shape=COMPLETED/SUCCESS",
+      "class_id": "R1",
+      "class_label": "可合并外部收据",
+      "blocker": "等待 registrar 判词；不改行状态",
+      "action": "判词 + 合并",
+      "cost": "1 次判词 + 1 次合并",
+      "failed_checks": [],
+      "pending_checks": []
+    }
+  ],
   "open_issues": [
     {
       "repo_key": "math",
@@ -173,6 +212,21 @@
       "author": "github-actions[bot]",
       "created_at": "2026-12-31T05:53:28Z",
       "updated_at": "2026-12-31T05:53:28Z",
+      "class_id": "I1",
+      "class_label": "待分诊 issue",
+      "blocker": "未识别为锚点；不改变任何行状态",
+      "action": "人工分诊 / 决定是否转为工作项",
+      "cost": "1 次分诊"
+    },
+    {
+      "repo_key": "math",
+      "repo": "cangzeng/agent-math-ledger",
+      "number": 334,
+      "title": "Oliver side (O2) stop report: audit is gated on David's v0.1.0-cleanroom frozen tag",
+      "url": "https://github.com/cangzeng/agent-math-ledger/issues/334",
+      "author": "oliver6661818",
+      "created_at": "2027-01-02T03:30:15Z",
+      "updated_at": "2027-01-02T03:30:15Z",
       "class_id": "I1",
       "class_label": "待分诊 issue",
       "blocker": "未识别为锚点；不改变任何行状态",
