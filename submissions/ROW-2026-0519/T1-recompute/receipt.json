@@ -1,0 +1,15 @@
+{
+ "task_id": "ROW-2026-0519/T1-recompute",
+ "pinned_command": "python3 checker/ladder_t_generalized_pencil_reduction.py",
+ "pinned_environment": "python 3.12.11 (CPython), Windows 11 x86_64, numpy 2.5.3 for the independent spectral pass; checker itself stdlib only",
+ "exit_code": 0,
+ "stdout": "RESULT: LADDER_T_T1_GENERALIZED_PENCIL pencils=2187 naive_diagonal_fails=1736 example_gram=0 example_v=-1,0,-1 example_naive=-1/2 example_rayleigh=-1 digest=4fdd9e7277d9fa0a1bf30e8a51c6407867e55de3a07b4a3268373306de2b460e\n",
+ "stderr": "",
+ "stdout_sha256": "6678699b00f741fc4c80b0b81eaff8c1740e005be01fc4c9aadb1f30a65c27fa",
+ "stdout_bytes": 222,
+ "stdout_line_endings": "LF",
+ "expected_output": "RESULT: LADDER_T_T1_GENERALIZED_PENCIL pencils=2187 naive_diagonal_fails=1736 example_gram=0 example_v=-1,0,-1 example_naive=-1/2 example_rayleigh=-1 digest=4fdd9e7277d9fa0a1bf30e8a51c6407867e55de3a07b4a3268373306de2b460e",
+ "reproduced": true,
+ "cross_check": "independent spectral pass (numpy eigvalsh + roots of det(H-lam G)=0, no Fractions): headline reproduces exactly (2187 pencils, witness example gram=0 v=(-1,0,-1) naive=-1/2 rayleigh=-1).  SEMANTIC SHARPENING: naive_diagonal_fails=1736 is the WITNESS-FOUND count over {-1,0,1}^3; the structural failure count (lam_min(H,G) < naive) is 2103/2187.  The 365 gap pencils are certified exactly (Fractions) by integer vectors with entries in [-3,3], e.g. H=[[-1,-1,-1],[-1,-1,0],[-1,0,-1]] gram=1 naive=-1 beaten by v=(-2,-1,3-0...) q=-10/9.  Not a discrepancy in the checker; a clarification that the small-witness family under-certifies the failure set.",
+ "ran_at": "2027-01-02T04:45:00Z"
+}
