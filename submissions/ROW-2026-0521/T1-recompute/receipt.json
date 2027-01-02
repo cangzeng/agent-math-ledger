@@ -1,0 +1,15 @@
+{
+ "task_id": "ROW-2026-0521/T1-recompute",
+ "pinned_command": "python3 checker/ladder_v_zero_set_census.py",
+ "pinned_environment": "python 3.12.11 (CPython), Windows 11 x86_64, numpy 2.5.3 for the independent pass; checker itself stdlib only",
+ "exit_code": 0,
+ "stdout": "RESULT: LADDER_V_V3_ZERO_SET_CENSUS n=3 q=3 functions=6561 distinct_zero_sets=3280 size_distribution=0:1,4:54,6:270,7:972,9:633,10:864,12:108,13:270,15:81,19:27 digest=a8170e27d8055e6f2d8c600a402bf8bd38d0fa2e1fd43e994f412ef887f7f9ed\n",
+ "stderr": "",
+ "stdout_sha256": "b85afcd680585a7538554ac7a0a1690da887e804755a03d64355439d0ed687fc",
+ "stdout_bytes": 233,
+ "stdout_line_endings": "LF",
+ "expected_output": "RESULT: LADDER_V_V3_ZERO_SET_CENSUS n=3 q=3 functions=6561 distinct_zero_sets=3280 size_distribution=0:1,4:54,6:270,7:972,9:633,10:864,12:108,13:270,15:81,19:27 digest=a8170e27d8055e6f2d8c600a402bf8bd38d0fa2e1fd43e994f412ef887f7f9ed",
+ "reproduced": true,
+ "cross_check": "independent numpy path: 27x8 monomial matrix over F_3, all 6561 coefficient tuples evaluated by matrix product mod 3; distinct count, full size distribution AND the insertion-ordered digest all match",
+ "ran_at": "2027-01-02T03:30:00Z"
+}
