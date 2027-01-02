@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0558",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-07: Vanishing costs without a positive lower bound (V F5b)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷指出当成本 c_t→0 且无正下界时，停止时间可能不有限；强制对象是 Σc_t 的发散或 KL 漂移的下界。Σc_t 发散、KL 漂移下界与几乎必然有限停止之间的必要/充分条件是什么？缺少这些条件时，是否存在正概率永不停止的显式例？",
+    "statement_en": "Post-Bayesian V notes that when costs c_t tend to zero with no positive lower bound, the stopping time may fail to be finite; the forced objects are divergence of Σc_t or a lower bound on the KL drift. What necessary-and-sufficient conditions on Σc_t and the KL drift give almost-sure finite stopping, and can a positive probability of never stopping occur when they fail?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"When costs only tend to zero with no positive lower bound, the stopping\"",
+    "source_quote": "When costs only tend to zero with no positive lower bound, the stopping",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"When costs only tend to zero with no positive lower bound, the stopping\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-07"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷指出当成本 c_t→0 且无正下界时，停止时间可能不有限；强制对象是 Σc_t 的发散或 KL 漂移的下界。Σc_t 发散、KL 漂移下界与几乎必然有限停止之间的必要/充分条件是什么？缺少这些条件时，是否存在正概率永不停止的显式例？",
+    "statement_en": "Post-Bayesian V notes that when costs c_t tend to zero with no positive lower bound, the stopping time may fail to be finite; the forced objects are divergence of Σc_t or a lower bound on the KL drift. What necessary-and-sufficient conditions on Σc_t and the KL drift give almost-sure finite stopping, and can a positive probability of never stopping occur when they fail?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A necessary-and-sufficient theorem for finite stopping under explicit cost/drift conditions, or an explicit model with c_t→0 and positive probability of infinite stopping time.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"When costs only tend to zero with no positive lower bound, the stopping\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-07 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-07: prove or refute necessary-and-sufficient finite-stopping conditions when costs vanish without a positive lower bound (V F5b).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem proving almost-sure finite stopping iff explicit conditions on Σc_t and/or a lower bound on the KL drift hold (with all assumptions and proof); or (ii) an explicit probability/odds model with c_t→0, no positive lower bound, and a proof that the stopping time is infinite with positive probability. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "2929413c1c34ab5438e6566215b36de406e4a8113de09bb0d80df39f82f21029",
+      "material_debt": true,
+      "missing": [
+        "no necessary-and-sufficient stopping theorem and no positive-non-stopping-probability example for V F5b."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "When costs only tend to zero with no positive lower bound, the stopping",
+          "sha256": "51ebfc18181ccaaaf9a1fa458e4f541210aa9718a84f25b0c1cab62669688b05"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-07 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no necessary-and-sufficient stopping theorem and no positive-non-stopping-probability example for V F5b.)"
+    }
+  ]
+}

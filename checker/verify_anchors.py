@@ -44,6 +44,7 @@ PUBLIC_PREFIXES = (
     "truncation-spacetime-corpus/",
     "NP-Complexity-Reduction-corpus/",
     "boundary-sieve-corpus/",
+    "post-bayesian-corpus/",
 )
 
 LOCAL_PATH_PATTERNS = [

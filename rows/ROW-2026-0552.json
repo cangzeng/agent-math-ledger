@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0552",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-01: Infinite-state Markov Hellinger boundary (V F3a)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷的有限状态 Markov 核四块 Hellinger 分解与路径二分已证，但无限状态 Markov 核仍缺一致谱隙与紧性控制；V 将 Foster–Lyapunov 函数与本质谱半径估计列为强制对象。在何种明确假设下，有限状态的路径 Hellinger 绝对连续/奇异/混合分类及指数率可推广到无限状态核？或者存在无限状态核使该分类或率结论失败？",
+    "statement_en": "Post-Bayesian V proves the four-block path Hellinger decomposition and classification for finite-state kernels only. For infinite-state Markov kernels without compactness or a uniform spectral gap, the source leaves a Foster–Lyapunov function and an essential spectral-radius estimate as forced objects. Does the finite-state absolute-continuity/singularity/mixed classification and exponential rate extend under explicit Foster–Lyapunov drift and essential-spectrum hypotheses, or is there an infinite-state counterexample where it fails?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The infinite-state Markov kernel lacks a\"",
+    "source_quote": "The infinite-state Markov kernel lacks a",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The infinite-state Markov kernel lacks a\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-01"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷的有限状态 Markov 核四块 Hellinger 分解与路径二分已证，但无限状态 Markov 核仍缺一致谱隙与紧性控制；V 将 Foster–Lyapunov 函数与本质谱半径估计列为强制对象。在何种明确假设下，有限状态的路径 Hellinger 绝对连续/奇异/混合分类及指数率可推广到无限状态核？或者存在无限状态核使该分类或率结论失败？",
+    "statement_en": "Post-Bayesian V proves the four-block path Hellinger decomposition and classification for finite-state kernels only. For infinite-state Markov kernels without compactness or a uniform spectral gap, the source leaves a Foster–Lyapunov function and an essential spectral-radius estimate as forced objects. Does the finite-state absolute-continuity/singularity/mixed classification and exponential rate extend under explicit Foster–Lyapunov drift and essential-spectrum hypotheses, or is there an infinite-state counterexample where it fails?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A complete proof under named Foster–Lyapunov and essential-spectrum hypotheses, or an explicit infinite-state Markov kernel pair whose path measures violate the finite-state classification or rate conclusion.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The infinite-state Markov kernel lacks a\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-01 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-01: prove or refute the infinite-state Markov-kernel Hellinger boundary (V F3a).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem extending the path Hellinger absolute-continuity / singularity / mixed-block classification and exponential rate to an explicitly specified class of infinite-state Markov kernels, with named Foster–Lyapunov and essential-spectrum hypotheses and a complete proof; or (ii) an explicit infinite-state kernel pair and initial distribution for which the finite-state classification or exponential-rate conclusion fails, with exact verification. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "6c4f23a5f81d01028dcf29220cdbe465591c495a5c8dab831dc6ee6bb32b035a",
+      "material_debt": true,
+      "missing": [
+        "no infinite-state extension proof and no explicit infinite-state counterexample for V F3a."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The infinite-state Markov kernel lacks a",
+          "sha256": "c3652a84656e5865c9a47e9303d5134791cd8d423b53fced688757e30f2739a4"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-01 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no infinite-state extension proof and no explicit infinite-state counterexample for V F3a.)"
+    }
+  ]
+}

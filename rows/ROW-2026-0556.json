@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0556",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-05: State-dependent stopping costs (V F4c)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷指出状态依赖成本 c_t(x) 会破坏 (1+O) 因子分解，并把二维状态与联合凹成本列为强制对象。能否在显式联合凹性与二维状态假设下恢复因子分解、区间阈值与 Snell 最优性？还是存在状态依赖成本反例使继续域不是单区间？",
+    "statement_en": "Post-Bayesian V states that state-dependent costs c_t(x) break the (1+O) factorization, with a two-dimensional state and a jointly concave cost as forced objects. Can the factorization, threshold interval and Snell optimality be recovered under explicit joint-concavity and two-dimensional-state hypotheses, or does a state-dependent cost example force a non-interval continuation region?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"State-dependent costs break the (1 + O) factorization, with forced objects\"",
+    "source_quote": "State-dependent costs break the (1 + O) factorization, with forced objects",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"State-dependent costs break the (1 + O) factorization, with forced objects\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-05"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷指出状态依赖成本 c_t(x) 会破坏 (1+O) 因子分解，并把二维状态与联合凹成本列为强制对象。能否在显式联合凹性与二维状态假设下恢复因子分解、区间阈值与 Snell 最优性？还是存在状态依赖成本反例使继续域不是单区间？",
+    "statement_en": "Post-Bayesian V states that state-dependent costs c_t(x) break the (1+O) factorization, with a two-dimensional state and a jointly concave cost as forced objects. Can the factorization, threshold interval and Snell optimality be recovered under explicit joint-concavity and two-dimensional-state hypotheses, or does a state-dependent cost example force a non-interval continuation region?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A theorem under explicit two-dimensional-state and joint-concavity assumptions, or an explicit state-dependent cost model whose continuation set is not a single interval.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"State-dependent costs break the (1 + O) factorization, with forced objects\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-05 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-05: prove or refute the single-interval threshold theorem under state-dependent stopping costs (V F4c).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem with explicit two-dimensional state and joint-concavity conditions proving the factorization, single-interval threshold and Snell optimality for state-dependent costs; or (ii) an explicit state-dependent cost and transition model with computed odds/thresholds whose continuation set has at least two disjoint intervals or violates the threshold characterization. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "fed8ce9a0af9e012f31cc54583b95618cd2801c293e092272647c2cff87a8212",
+      "material_debt": true,
+      "missing": [
+        "no two-dimensional-state/joint-concavity proof and no state-dependent-cost counterexample for V F4c."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "State-dependent costs break the (1 + O) factorization, with forced objects",
+          "sha256": "08781d7ed8bfc39316fc6959e070b5dedb2aacdc633ab55d8a89215b89bdc23a"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-05 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no two-dimensional-state/joint-concavity proof and no state-dependent-cost counterexample for V F4c.)"
+    }
+  ]
+}

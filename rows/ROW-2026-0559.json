@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0559",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-08: Growing-buffer monotonicity lemma for cycle exclusion (A)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "A 卷的条件循环排除命题在冻结窗口评估机制下成立；对带增长缓冲的在线学习，该命题只“模去一个留待未来工作的单调性引理”成立。这个单调性引理是否成立？或者增长缓冲下是否存在显式轨迹/参数设置使单调性破坏或出现循环？",
+    "statement_en": "Post-Bayesian A states conditional cycle exclusion under the frozen-window evaluation regime; for online learning with a growing buffer it holds only modulo a monotonicity lemma left for future work. Does such a monotonicity lemma hold for the growing-buffer update dynamics, or does the enlarged buffer admit an explicit trajectory/parameter regime exhibiting a cycle or a monotonicity violation?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-01.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"modulo a monotonicity lemma that we leave for future work.\"",
+    "source_quote": "modulo a monotonicity lemma that we leave for future work.",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-01.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"modulo a monotonicity lemma that we leave for future work.\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-01.pdf",
+    "volume_pdf_sha256": "370eeb55b80b9b2666e1c689272dc0bbc114efb8075ce4bc9e6adfbf2d0c8f99",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "A",
+      "cell": "QPB-08"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "A 卷的条件循环排除命题在冻结窗口评估机制下成立；对带增长缓冲的在线学习，该命题只“模去一个留待未来工作的单调性引理”成立。这个单调性引理是否成立？或者增长缓冲下是否存在显式轨迹/参数设置使单调性破坏或出现循环？",
+    "statement_en": "Post-Bayesian A states conditional cycle exclusion under the frozen-window evaluation regime; for online learning with a growing buffer it holds only modulo a monotonicity lemma left for future work. Does such a monotonicity lemma hold for the growing-buffer update dynamics, or does the enlarged buffer admit an explicit trajectory/parameter regime exhibiting a cycle or a monotonicity violation?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A proved monotonicity lemma with its proof obligations, or an explicit growing-buffer trajectory/parameter setting exhibiting a cycle or monotonicity violation.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-01.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"modulo a monotonicity lemma that we leave for future work.\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-08 @9b25e15; text track ATT-01",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-08: prove or refute the growing-buffer monotonicity lemma used for cycle exclusion in volume A.",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a stated monotonicity functional and a complete proof that it is nonincreasing (or strictly decreases) along growing-buffer online-learning updates, implying the conditional cycle-exclusion proposition without the frozen-window assumption; or (ii) an explicit growing-buffer initial state, update sequence and parameter values where the proposed monotonicity fails or a cycle occurs, with reproducible calculation. Restating the remark does not satisfy the predicate.",
+      "acceptance_sha256": "75a084e75ae2f1d4d9751c1afff2202e513c427afee7f7edd3757a16ebbe7b99",
+      "material_debt": true,
+      "missing": [
+        "no monotonicity-lemma proof and no explicit growing-buffer cycle/monotonicity counterexample for volume A."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-01.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "modulo a monotonicity lemma that we leave for future work.",
+          "sha256": "575216b5bf96538d0d941d1986e106b2ffe413577281fe573e9c6abef68527b7"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-08 at ATT-01@9b25e15 (PDF p. 43); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no monotonicity-lemma proof and no explicit growing-buffer cycle/monotonicity counterexample for volume A.)"
+    }
+  ]
+}

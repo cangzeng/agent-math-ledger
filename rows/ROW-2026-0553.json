@@ -1,0 +1,87 @@
+{
+  "row_id": "ROW-2026-0553",
+  "object_registration": {
+    "class": "S",
+    "name": "QPB-02: Continuous-time diffusion Hellinger boundary (V F3b)",
+    "formal_object_status": "mined-open-item",
+    "lane": "internal",
+    "series": "post-bayesian-corpus",
+    "field": "mathematics",
+    "text": "V 卷的连续时间 Hellinger 半群方法依赖有限状态跳核的矩阵半群 B；连续时间扩散没有该矩阵半群，V 明确留下扩散系数的平方根算子与 carré du champ 作为强制对象。能否在这些对象上建立扩散路径的 Hellinger 亲和度、长时分类与指数率，或者存在扩散反例使有限状态二分/率结论失败？",
+    "statement_en": "Post-Bayesian V constructs the continuous-time Hellinger semigroup from a finite-state jump kernel via the matrix semigroup B. A continuous-time diffusion has no such matrix semigroup; the source leaves the square-root operator of the diffusion coefficient and the carré du champ as forced objects. Can the path Hellinger affinity, long-time classification and exponential rate be established for diffusions via those objects, or is there a diffusion counterexample where the finite-state dichotomy/rate fails?",
+    "source_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The continuous-time diffusion has\"",
+    "source_quote": "The continuous-time diffusion has",
+    "source_frozen_at": "2027-01-02T16:50:06+08:00",
+    "volume_anchor": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The continuous-time diffusion has\"",
+    "volume_pdf": "post-bayesian-corpus/attachments/ATT-26.pdf",
+    "volume_pdf_sha256": "57afcfc7cb22c288ab07d9656d75fc1703bffb258d2b7f28f48ffe8974560627",
+    "provenance": {
+      "corpus": "post-bayesian-corpus",
+      "commit": "9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+      "volume": "V",
+      "cell": "QPB-02"
+    }
+  },
+  "proposition_registration": {
+    "status": "unestablished",
+    "text": "V 卷的连续时间 Hellinger 半群方法依赖有限状态跳核的矩阵半群 B；连续时间扩散没有该矩阵半群，V 明确留下扩散系数的平方根算子与 carré du champ 作为强制对象。能否在这些对象上建立扩散路径的 Hellinger 亲和度、长时分类与指数率，或者存在扩散反例使有限状态二分/率结论失败？",
+    "statement_en": "Post-Bayesian V constructs the continuous-time Hellinger semigroup from a finite-state jump kernel via the matrix semigroup B. A continuous-time diffusion has no such matrix semigroup; the source leaves the square-root operator of the diffusion coefficient and the carré du champ as forced objects. Can the path Hellinger affinity, long-time classification and exponential rate be established for diffusions via those objects, or is there a diffusion counterexample where the finite-state dichotomy/rate fails?",
+    "settlement_certificate_class": "Pi",
+    "d_deficit": 0,
+    "refutation_shape": "A proof using square-root diffusion operator and carré du champ hypotheses, or an explicit diffusion process whose path measure classification or rate violates the finite-state conclusion.",
+    "failure_branch_pays": "the specific witness/counterexample or proof step with its verification; restating the open sentence does not pay.",
+    "source_anchor_zh": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34:\"The continuous-time diffusion has\"",
+    "truth_note": "the corpus records the question; no claim that the paper's statement is true or current in the literature",
+    "translation_debt": "English source PDF; the zh text is the registrar rendering"
+  },
+  "certificate_status": {
+    "state": "SUSPENDED",
+    "certificates": [],
+    "marker_scope": "certificate-only",
+    "alignment": {
+      "L0": "filed: post-bayesian-corpus QUESTIONS.md QPB-02 @9b25e15; text track ATT-26",
+      "L1": "partial: question, refutation shape and artifact slot stated",
+      "L2": "incomplete: no receipt artifact and no independent run",
+      "L3": "none"
+    }
+  },
+  "protocol_slots": [
+    {
+      "id": "A1-artifact",
+      "class": "artifact",
+      "status": "open",
+      "task": "Settle QPB-02: prove or refute the continuous-time diffusion Hellinger boundary (V F3b).",
+      "artifact_form": "written proof, classification, explicit witness/counterexample, or obstruction proof with a reproducible check",
+      "acceptance_mode": "proof_or_witness_artifact",
+      "acceptance_predicate": "Provide either (i) a theorem for an explicitly specified class of continuous-time diffusions proving the path Hellinger affinity / absolute-continuity-singularity-mixed classification and exponential rate via the square-root diffusion coefficient and carré du champ, with all regularity assumptions and proof; or (ii) an explicit diffusion process with exact path-measure computation showing the finite-state classification or rate fails. Restating the boundary does not satisfy the predicate.",
+      "acceptance_sha256": "6735712dc92be1b2df2d5a7bf77a5a91b46dd28b44d7f359a875124b85ad5909",
+      "material_debt": true,
+      "missing": [
+        "no diffusion-path Hellinger theorem and no explicit diffusion counterexample for V F3b."
+      ],
+      "definition_refs": [
+        {
+          "source": "post-bayesian-corpus/attachments/text/ATT-26.md@9b25e15c1341830069adcb6cfe500bd1b3dc7a34",
+          "kind": "corpus text track open-problem paragraph",
+          "quote": "The continuous-time diffusion has",
+          "sha256": "ee308a70571747949e4937a43cced6153ff6609115f87b55ec79ab3cb350874c"
+        }
+      ],
+      "est_minutes": null
+    }
+  ],
+  "budget": {
+    "t": "research-grade",
+    "L": "1 row",
+    "k": "1",
+    "E": "corpus text track + exact proof/witness/recompute"
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T16:50:06+08:00",
+      "event": "registered",
+      "actor": "registrar",
+      "note": "post-bayesian-corpus QPB-02 at ATT-26@9b25e15 (PDF p. 60); quote verified in text track and PDF text layer; routed mathematics; material debt: true (no diffusion-path Hellinger theorem and no explicit diffusion counterexample for V F3b.)"
+    }
+  ]
+}
